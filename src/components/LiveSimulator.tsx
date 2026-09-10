@@ -1,0 +1,638 @@
+import React, { useState, useEffect, useRef } from 'react';
+import { SIMULATED_WEBSITES } from '../data/simulatedSites';
+import { MediaItem, SimulatedWebsite } from '../types';
+import { NexusExtractorDock } from './NexusExtractorDock';
+import { LightboxModal } from './LightboxModal';
+import { ArtStudioModal } from './ArtStudioModal';
+import { FaceScenarioModal } from './FaceScenarioModal';
+import { 
+  Globe, RotateCw, Shield, Layers, ChevronRight, MessageSquare, 
+  Heart, Share2, Play, ExternalLink, Sparkles, SlidersHorizontal, 
+  CheckCircle2, ArrowDown
+} from 'lucide-react';
+
+import { useTheme } from '../context/ThemeContext';
+
+export const LiveSimulator: React.FC = () => {
+  const { theme } = useTheme();
+  const isDark = theme === 'dark';
+  const [activeSiteIndex, setActiveSiteIndex] = useState<number>(0);
+  const activeSite: SimulatedWebsite = SIMULATED_WEBSITES[activeSiteIndex];
+
+  const [dockOpen, setDockOpen] = useState<boolean>(true);
+  const [isMining, setIsMining] = useState<boolean>(false);
+  const [isFocusMode, setIsFocusMode] = useState<boolean>(false);
+  const [isSniperMode, setIsSniperMode] = useState<boolean>(false);
+  const [highlightedElementId, setHighlightedElementId] = useState<string | null>(null);
+  
+  // Workspace State
+  const [workspace, setWorkspace] = useState<'user' | 'artist' | 'dev' | 'researcher'>('user');
+  const [activeArtMedia, setActiveArtMedia] = useState<MediaItem | null>(null);
+  const [activeFaceSearchMedia, setActiveFaceSearchMedia] = useState<MediaItem | null>(null);
+
+  // Sniper Tooltip State
+  const [sniperTarget, setSniperTarget] = useState<{ src: string, type: 'img' | 'video', x: number, y: number, id: string } | null>(null);
+  const [sniperStatus, setSniperStatus] = useState<'idle' | 'captured'>('idle');
+
+  // Lightbox state
+  const [lightboxOpen, setLightboxOpen] = useState<boolean>(false);
+  const [activeLightboxItem, setActiveLightboxItem] = useState<MediaItem | null>(null);
+  const [lightboxIndex, setLightboxIndex] = useState<number>(0);
+
+  // Extracted media list state
+  const [mediaList, setMediaList] = useState<MediaItem[]>([]);
+
+  // Simulator scroll container ref
+  const viewportRef = useRef<HTMLDivElement>(null);
+
+  // Comments visibility state for posts (for Deep Miner simulation)
+  const [expandedComments, setExpandedComments] = useState<Record<string, boolean>>({});
+
+  // Function to scan current DOM of the simulated website
+  const scanSimulatedPage = () => {
+    const list: MediaItem[] = [];
+    let idCounter = 0;
+
+    activeSite.posts.forEach((post) => {
+      // Add post media
+      post.media.forEach((m) => {
+        list.push({
+          id: idCounter++,
+          src: m.src,
+          type: m.type,
+          title: post.caption,
+          alt: m.alt,
+          width: m.width,
+          height: m.height,
+          elementId: `media-${post.id}-${idCounter}`,
+          originTag: m.type === 'video' ? 'video' : 'img',
+        });
+      });
+
+      // Add user avatar
+      list.push({
+        id: idCounter++,
+        src: post.author.avatar,
+        type: 'img',
+        title: `Avatar de ${post.author.name}`,
+        alt: post.author.name,
+        width: 150,
+        height: 150,
+        elementId: `avatar-${post.id}`,
+        originTag: 'img',
+      });
+
+      // Add comment media if expanded
+      if (expandedComments[post.id] && post.hiddenComments) {
+        post.hiddenComments.forEach((c) => {
+          if (c.gifUrl) {
+            list.push({
+              id: idCounter++,
+              src: c.gifUrl,
+              type: 'gif',
+              title: `GIF de comentário por ${c.author}`,
+              alt: 'GIF de comentário',
+              width: 480,
+              height: 270,
+              elementId: `comment-gif-${post.id}`,
+              originTag: 'img',
+            });
+          }
+          list.push({
+            id: idCounter++,
+            src: c.avatar,
+            type: 'img',
+            title: `Avatar de ${c.author}`,
+            alt: c.author,
+            width: 100,
+            height: 100,
+            elementId: `comment-avatar-${post.id}`,
+            originTag: 'img',
+          });
+        });
+      }
+    });
+
+    setMediaList(list);
+  };
+
+  // Initial scan on load or site change
+  useEffect(() => {
+    setExpandedComments({});
+    setIsMining(false);
+    scanSimulatedPage();
+  }, [activeSiteIndex]);
+
+  // Handle Deep Miner: Auto-expanding comments
+  const handleToggleComments = (postId: string) => {
+    setExpandedComments((prev) => {
+      const next = { ...prev, [postId]: !prev[postId] };
+      return next;
+    });
+  };
+
+  // Auto-Miner Loop
+  useEffect(() => {
+    let interval: any = null;
+    if (isMining) {
+      interval = setInterval(() => {
+        if (viewportRef.current) {
+          viewportRef.current.scrollBy({ top: 350, behavior: 'smooth' });
+        }
+        // Auto expand one comment section if deep miner is active
+        activeSite.posts.forEach((p) => {
+          if (!expandedComments[p.id] && p.hiddenComments && p.hiddenComments.length > 0) {
+            setExpandedComments((prev) => ({ ...prev, [p.id]: true }));
+          }
+        });
+        scanSimulatedPage();
+      }, 1800);
+    }
+    return () => {
+      if (interval) clearInterval(interval);
+    };
+  }, [isMining, activeSite, expandedComments]);
+
+  // Handle Sniper Tooltip hover
+  const handleMediaHover = (e: React.MouseEvent<HTMLElement>, src: string, type: 'img' | 'video', id: string) => {
+    if (!isSniperMode) return;
+    const rect = e.currentTarget.getBoundingClientRect();
+    setSniperTarget({
+      src,
+      type,
+      id,
+      x: rect.right - 140, // Positioning slightly left of the right edge
+      y: rect.top + 10,
+    });
+  };
+
+  const handleMediaLeave = () => {
+    if (isSniperMode && sniperStatus === 'idle') {
+      // Small timeout to allow moving mouse to tooltip
+      setTimeout(() => setSniperTarget(null), 100);
+    }
+  };
+
+  const handleSniperCapture = () => {
+    if (!sniperTarget) return;
+    setSniperStatus('captured');
+    
+    // Simulate finding the media
+    const item = mediaList.find(m => m.elementId === sniperTarget.id);
+    if (item) {
+      handleDownloadSingle(item);
+    }
+    
+    setTimeout(() => {
+      setSniperStatus('idle');
+      setSniperTarget(null);
+    }, 1500);
+  };
+
+  // Handle "Espiar" (Track Origin)
+  const handlePeek = (elementId?: string) => {
+    if (!elementId) {
+      alert('Elemento de origem não mapeado.');
+      return;
+    }
+
+    setIsFocusMode(false); // Turn off dim if active
+
+    const el = document.getElementById(elementId);
+    if (el && viewportRef.current) {
+      el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      setHighlightedElementId(elementId);
+      setTimeout(() => {
+        setHighlightedElementId(null);
+      }, 3200);
+    } else {
+      alert('⚠️ Mídia não está visível no momento. Role a página do simulador para carregá-la.');
+    }
+  };
+
+  // Lightbox navigation
+  const openLightbox = (item: MediaItem) => {
+    const idx = mediaList.findIndex((m) => m.id === item.id);
+    setLightboxIndex(idx !== -1 ? idx : 0);
+    setActiveLightboxItem(item);
+    setLightboxOpen(true);
+  };
+
+  const handleNavigateLightbox = (direction: number) => {
+    if (mediaList.length === 0) return;
+    const newIdx = (lightboxIndex + direction + mediaList.length) % mediaList.length;
+    setLightboxIndex(newIdx);
+    setActiveLightboxItem(mediaList[newIdx]);
+  };
+
+  const handleDownloadSingle = (item: MediaItem) => {
+    const a = document.createElement('a');
+    a.href = item.src;
+    a.download = `nexus_${item.id}_${item.type}`;
+    a.target = '_blank';
+    a.click();
+  };
+
+  return (
+    <section id="simulator" className={`py-24 border-y transition-colors duration-300 ${
+      isDark ? 'bg-neutral-950 border-neutral-800' : 'bg-neutral-50 border-neutral-200'
+    }`}>
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        {/* Section Header */}
+        <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
+          <div>
+            <div className={`flex items-center gap-2 font-bold text-xs uppercase tracking-wider mb-2 ${
+              isDark ? 'text-neutral-400' : 'text-neutral-500'
+            }`}>
+              <Sparkles className="w-4 h-4" />
+              <span>Playground Interativo</span>
+            </div>
+            <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-tight">
+              Simulador da Extensão
+            </h2>
+            <p className={`text-sm mt-2 max-w-2xl leading-relaxed ${
+              isDark ? 'text-neutral-400' : 'text-neutral-600'
+            }`}>
+              Teste o robô funcionando em tempo real. Alterne entre cenários de páginas reais, ative o Auto-Miner, experimente o botão "Espiar" para ver o salto até o post original, e teste o modo Feed!
+            </p>
+          </div>
+
+          {/* Scenario Picker */}
+          <div className={`flex items-center gap-1.5 p-1.5 rounded-lg border ${
+            isDark ? 'bg-neutral-900 border-neutral-800' : 'bg-white border-neutral-200'
+          }`}>
+            {SIMULATED_WEBSITES.map((site, index) => (
+              <button
+                key={site.id}
+                onClick={() => setActiveSiteIndex(index)}
+                className={`px-4 py-2 rounded text-xs font-bold flex items-center gap-2 transition-all ${
+                  activeSiteIndex === index
+                    ? isDark ? 'bg-neutral-800 text-white shadow-sm' : 'bg-neutral-100 text-neutral-900 shadow-sm'
+                    : isDark ? 'text-neutral-500 hover:text-neutral-300' : 'text-neutral-500 hover:text-neutral-700'
+                }`}
+              >
+                <span>{site.name.split(' ')[0]}</span>
+                <span className="hidden sm:inline text-[10px] font-normal opacity-80">({site.category.split('&')[0]})</span>
+              </button>
+            ))}
+          </div>
+        </div>
+
+        {/* Mock Browser Container */}
+        <div className={`relative rounded-xl overflow-hidden border shadow-sm transition-colors ${
+          isDark ? 'border-neutral-800 bg-neutral-900' : 'border-neutral-200 bg-white'
+        }`}>
+          {/* Simulated Browser Chrome Topbar */}
+          <div className={`px-4 py-3 border-b flex items-center justify-between gap-4 select-none ${
+            isDark ? 'bg-neutral-950 border-neutral-800' : 'bg-neutral-50 border-neutral-200'
+          }`}>
+            {/* Window control dots */}
+            <div className="flex items-center gap-2">
+              <span className="w-3 h-3 rounded-full bg-neutral-300 dark:bg-neutral-700 block" />
+              <span className="w-3 h-3 rounded-full bg-neutral-300 dark:bg-neutral-700 block" />
+              <span className="w-3 h-3 rounded-full bg-neutral-300 dark:bg-neutral-700 block" />
+            </div>
+
+            {/* Address bar */}
+            <div className={`flex-1 max-w-xl border rounded-md px-3 py-1.5 flex items-center gap-2 text-xs ${
+              isDark ? 'bg-neutral-900 border-neutral-800 text-neutral-400' : 'bg-white border-neutral-200 text-neutral-500'
+            }`}>
+              <Shield className={`w-3.5 h-3.5 shrink-0 ${isDark ? 'text-neutral-500' : 'text-neutral-400'}`} />
+              <span>https://</span>
+              <span className={`font-medium truncate ${isDark ? 'text-neutral-300' : 'text-neutral-700'}`}>
+                {activeSite.id === 'social' && 'pulse-social.app/explore'}
+                {activeSite.id === 'ecommerce' && 'aurastudio.com/shop/audio-gear'}
+                {activeSite.id === 'portfolio' && 'vortexvisuals.gallery/horizons'}
+              </span>
+            </div>
+
+            {/* Quick Actions */}
+            <div className="flex items-center gap-2">
+              <button
+                onClick={() => {
+                  if (viewportRef.current) viewportRef.current.scrollTo({ top: 0, behavior: 'smooth' });
+                  scanSimulatedPage();
+                }}
+                className={`p-1.5 rounded-md transition-colors ${
+                  isDark ? 'hover:bg-neutral-800 text-neutral-400 hover:text-white' : 'hover:bg-neutral-200 text-neutral-500 hover:text-black'
+                }`}
+                title="Recarregar Página"
+              >
+                <RotateCw className="w-4 h-4" />
+              </button>
+
+              <button
+                onClick={() => setDockOpen(!dockOpen)}
+                className={`px-3 py-1.5 rounded-md text-xs font-bold flex items-center gap-1.5 border transition-all ${
+                  dockOpen
+                    ? isDark ? 'bg-neutral-800 border-neutral-700 text-white' : 'bg-neutral-200 border-neutral-300 text-neutral-900'
+                    : isDark ? 'bg-transparent border-neutral-800 text-neutral-400 hover:bg-neutral-800' : 'bg-transparent border-neutral-200 text-neutral-600 hover:bg-neutral-100'
+                }`}
+              >
+                <Layers className="w-3.5 h-3.5" />
+                {dockOpen ? 'Dock Ativa' : 'Abrir Dock'}
+              </button>
+            </div>
+          </div>
+
+          {/* Webpage Content Body + Floating Dock Container */}
+          <div className={`relative h-[620px] overflow-hidden ${
+            isDark ? 'bg-neutral-950' : 'bg-neutral-100'
+          }`}>
+            {/* Focus Mode Dimmer Backdrop */}
+            {isFocusMode && (
+              <div 
+                className="absolute inset-0 bg-neutral-950/80 z-30 transition-opacity duration-300"
+                onClick={() => setIsFocusMode(false)}
+              />
+            )}
+
+            {/* Sniper Hover Tooltip Overlay */}
+            {isSniperMode && sniperTarget && (
+              <div 
+                className={`fixed z-40 px-3 py-1.5 rounded-lg text-xs font-bold text-white shadow-xl cursor-pointer flex items-center gap-1.5 transition-all transform ${
+                  sniperStatus === 'captured' ? 'bg-emerald-600 scale-105' : 'bg-purple-600 hover:bg-purple-500 hover:scale-105'
+                }`}
+                style={{ top: sniperTarget.y, left: sniperTarget.x }}
+                onMouseEnter={() => {}} // Keep active
+                onClick={handleSniperCapture}
+              >
+                {sniperStatus === 'captured' ? (
+                  <>
+                    <CheckCircle2 className="w-3.5 h-3.5" />
+                    Capturado!
+                  </>
+                ) : (
+                  <>
+                    <ArrowDown className="w-3.5 h-3.5" />
+                    Capturar Mídia
+                  </>
+                )}
+              </div>
+            )}
+
+            {/* Simulated Website Scrollable Viewport */}
+            <div
+              ref={viewportRef}
+              className="h-full overflow-y-auto p-4 sm:p-8 space-y-8 scroll-smooth"
+            >
+              {/* Site Header Banner */}
+              <div className={`p-6 rounded-xl border flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 ${
+                isDark ? 'bg-neutral-900 border-neutral-800' : 'bg-white border-neutral-200'
+              }`}>
+                <div>
+                  <h3 className="text-xl font-bold flex items-center gap-2">
+                    <span>{activeSite.name}</span>
+                  </h3>
+                  <p className={`text-xs mt-1 ${isDark ? 'text-neutral-400' : 'text-neutral-500'}`}>
+                    {activeSite.description}
+                  </p>
+                </div>
+                <div className="flex items-center gap-2">
+                  <button
+                    onClick={() => {
+                      if (viewportRef.current) {
+                        viewportRef.current.scrollBy({ top: 400, behavior: 'smooth' });
+                      }
+                    }}
+                    className={`px-3 py-1.5 rounded-md text-xs flex items-center gap-1 border ${
+                      isDark ? 'bg-neutral-800 border-neutral-700 text-neutral-300 hover:bg-neutral-700' : 'bg-neutral-50 border-neutral-200 text-neutral-600 hover:bg-neutral-100'
+                    }`}
+                  >
+                    <ArrowDown className="w-3.5 h-3.5" />
+                    Rolar Conteúdo
+                  </button>
+                </div>
+              </div>
+
+              {/* Feed Posts */}
+              <div className="max-w-2xl mx-auto space-y-6">
+                {activeSite.posts.map((post) => (
+                  <article
+                    key={post.id}
+                    id={`post-container-${post.id}`}
+                    className={`rounded-xl border p-5 transition-all duration-300 ${
+                      highlightedElementId?.includes(post.id)
+                        ? isDark ? 'border-neutral-400 ring-2 ring-neutral-400/50' : 'border-neutral-500 ring-2 ring-neutral-500/50'
+                        : isDark ? 'bg-neutral-900 border-neutral-800 hover:border-neutral-700' : 'bg-white border-neutral-200 hover:border-neutral-300'
+                    }`}
+                  >
+                    {/* Author row */}
+                    <div className="flex items-center justify-between mb-4">
+                      <div className="flex items-center gap-3">
+                        <img
+                          id={`avatar-${post.id}`}
+                          src={post.author.avatar}
+                          alt={post.author.name}
+                          className={`w-10 h-10 rounded-full object-cover border ${isDark ? 'border-neutral-700' : 'border-neutral-200'}`}
+                        />
+                        <div>
+                          <div className="font-bold text-sm">{post.author.name}</div>
+                          <div className={`text-xs ${isDark ? 'text-neutral-400' : 'text-neutral-500'}`}>
+                            {post.author.handle} · {post.timeAgo}
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* Caption */}
+                    <p className={`text-sm mb-4 leading-relaxed ${isDark ? 'text-neutral-300' : 'text-neutral-700'}`}>
+                      {post.caption}
+                    </p>
+
+                    {/* Media Items */}
+                    <div className="space-y-3 mb-4">
+                      {post.media.map((m, mIdx) => (
+                        <div
+                          key={mIdx}
+                          id={`media-${post.id}-${mIdx + 1}`}
+                          className={`relative rounded-lg overflow-hidden border transition-all duration-300 ${
+                            isDark ? 'bg-neutral-950 border-neutral-800' : 'bg-neutral-100 border-neutral-200'
+                          } ${
+                            highlightedElementId === `media-${post.id}-${mIdx + 1}`
+                              ? isDark ? 'ring-2 ring-neutral-400' : 'ring-2 ring-neutral-500'
+                              : ''
+                          }`}
+                        >
+                          {m.type === 'video' ? (
+                            <video
+                              src={m.src}
+                              controls
+                              preload="metadata"
+                              crossOrigin="anonymous"
+                              className="w-full max-h-[380px] object-cover rounded-lg"
+                              onMouseEnter={(e) => handleMediaHover(e, m.src, 'video', `media-${post.id}-${mIdx + 1}`)}
+                              onMouseLeave={handleMediaLeave}
+                            />
+                          ) : (
+                            <img
+                              src={m.src}
+                              alt={m.alt}
+                              className="w-full max-h-[420px] object-cover rounded-lg"
+                              onMouseEnter={(e) => handleMediaHover(e, m.src, 'img', `media-${post.id}-${mIdx + 1}`)}
+                              onMouseLeave={handleMediaLeave}
+                            />
+                          )}
+                          <span className={`absolute bottom-2 right-2 px-2 py-0.5 rounded text-[10px] uppercase font-bold backdrop-blur-md border ${
+                            isDark ? 'bg-neutral-950/60 text-neutral-300 border-neutral-800' : 'bg-white/80 text-neutral-700 border-neutral-200'
+                          }`}>
+                            {m.type} · {m.width}x{m.height}
+                          </span>
+                        </div>
+                      ))}
+                    </div>
+
+                    {/* Engagement bar */}
+                    <div className={`flex items-center justify-between text-xs pt-3 border-t ${
+                      isDark ? 'text-neutral-400 border-neutral-800' : 'text-neutral-500 border-neutral-200'
+                    }`}>
+                      <div className="flex items-center gap-4">
+                        <span className="flex items-center gap-1 cursor-pointer hover:opacity-80">
+                          <Heart className="w-4 h-4" /> {post.likes}
+                        </span>
+                        <span className="flex items-center gap-1 cursor-pointer hover:opacity-80">
+                          <MessageSquare className="w-4 h-4" /> {post.commentsCount}
+                        </span>
+                      </div>
+                      <span className="flex items-center gap-1 cursor-pointer hover:opacity-80">
+                        <Share2 className="w-4 h-4" /> Compartilhar
+                      </span>
+                    </div>
+
+                    {/* Hidden Comments Section */}
+                    {post.hiddenComments && post.hiddenComments.length > 0 && (
+                      <div className={`mt-4 pt-3 border-t ${isDark ? 'border-neutral-800' : 'border-neutral-200'}`}>
+                        {!expandedComments[post.id] ? (
+                          <button
+                            role="button"
+                            onClick={() => {
+                              handleToggleComments(post.id);
+                              setTimeout(scanSimulatedPage, 200);
+                            }}
+                            className={`w-full py-2 px-3 rounded-lg font-semibold text-xs border flex items-center justify-center gap-1.5 transition-colors ${
+                              isDark ? 'bg-neutral-950 border-neutral-800 text-neutral-400 hover:bg-neutral-800' : 'bg-neutral-50 border-neutral-200 text-neutral-600 hover:bg-neutral-100'
+                            }`}
+                          >
+                            <span>Ver mais comentários ({post.hiddenComments.length} ocultos)</span>
+                            <ChevronRight className="w-3.5 h-3.5" />
+                          </button>
+                        ) : (
+                          <div className="space-y-3 pt-2">
+                            <div className={`flex items-center justify-between text-[11px] mb-2 ${
+                              isDark ? 'text-neutral-500' : 'text-neutral-400'
+                            }`}>
+                              <span>Comentários expandidos</span>
+                              <button
+                                onClick={() => handleToggleComments(post.id)}
+                                className="hover:opacity-80"
+                              >
+                                Ocultar
+                              </button>
+                            </div>
+
+                            {post.hiddenComments.map((comment, cIdx) => (
+                              <div
+                                key={cIdx}
+                                className={`flex items-start gap-2.5 p-3 rounded-lg border ${
+                                  isDark ? 'bg-neutral-950 border-neutral-800' : 'bg-neutral-50 border-neutral-200'
+                                }`}
+                              >
+                                <img
+                                  id={`comment-avatar-${post.id}`}
+                                  src={comment.avatar}
+                                  alt={comment.author}
+                                  className="w-7 h-7 rounded-full object-cover"
+                                />
+                                <div className="space-y-1 flex-1">
+                                  <div className="font-bold text-xs">{comment.author}</div>
+                                  <p className={`text-xs ${isDark ? 'text-neutral-400' : 'text-neutral-600'}`}>
+                                    {comment.text}
+                                  </p>
+                                  {comment.gifUrl && (
+                                    <div
+                                      id={`comment-gif-${post.id}`}
+                                      className={`mt-2 rounded-md overflow-hidden border w-48 ${
+                                        isDark ? 'border-neutral-800' : 'border-neutral-200'
+                                      } ${
+                                        highlightedElementId === `comment-gif-${post.id}`
+                                          ? isDark ? 'ring-2 ring-neutral-400' : 'ring-2 ring-neutral-500'
+                                          : ''
+                                      }`}
+                                    >
+                                      <img
+                                        src={comment.gifUrl}
+                                        alt="GIF de resposta"
+                                        className="w-full h-auto object-cover"
+                                      />
+                                    </div>
+                                  )}
+                                </div>
+                              </div>
+                            ))}
+                          </div>
+                        )}
+                      </div>
+                    )}
+                  </article>
+                ))}
+              </div>
+            </div>
+
+            {/* The Real Draggable Nexus Extractor Dock Component */}
+            <NexusExtractorDock
+              mediaList={mediaList}
+              isOpen={dockOpen}
+              onClose={() => setDockOpen(false)}
+              onPeek={handlePeek}
+              onScanNow={scanSimulatedPage}
+              isMining={isMining}
+              onToggleMining={() => setIsMining(!isMining)}
+              onOpenLightbox={openLightbox}
+              onFocusModeToggle={() => setIsFocusMode(!isFocusMode)}
+              isFocusMode={isFocusMode}
+              isSniperMode={isSniperMode}
+              onToggleSniperMode={() => setIsSniperMode(!isSniperMode)}
+              workspace={workspace}
+              onWorkspaceChange={setWorkspace}
+              onOpenArtStudio={setActiveArtMedia}
+              onOpenFaceSearch={setActiveFaceSearchMedia}
+            />
+          </div>
+        </div>
+
+        {/* Lightbox Cinema Modal */}
+        <LightboxModal
+          item={activeLightboxItem}
+          items={mediaList}
+          currentIndex={lightboxIndex}
+          isOpen={lightboxOpen}
+          onClose={() => setLightboxOpen(false)}
+          onNavigate={handleNavigateLightbox}
+          onDownload={handleDownloadSingle}
+          workspace={workspace}
+          onWorkspaceChange={setWorkspace}
+          onOpenArtStudio={setActiveArtMedia}
+          onOpenFaceSearch={setActiveFaceSearchMedia}
+        />
+
+        {/* Art Studio Modal */}
+        {activeArtMedia && (
+          <ArtStudioModal
+            item={activeArtMedia}
+            isOpen={true}
+            onClose={() => setActiveArtMedia(null)}
+          />
+        )}
+
+        {/* Face & Scenario Intelligence Modal (Lenso.ai engine) */}
+        {activeFaceSearchMedia && (
+          <FaceScenarioModal
+            item={activeFaceSearchMedia}
+            isOpen={true}
+            onClose={() => setActiveFaceSearchMedia(null)}
+          />
+        )}
+      </div>
+    </section>
+  );
+};

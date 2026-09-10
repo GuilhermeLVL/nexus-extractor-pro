@@ -1,0 +1,6 @@
+{
+  "name": "Nexus Extractor Pro",
+  "description": "Extrator avançado de mídia para web e extensão de navegador com modos Galeria e Feed, Deep Miner e download em lote.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
