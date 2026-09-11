@@ -11,8 +11,13 @@ export const ExtensionDockApp: React.FC = () => {
   const [isMining, setIsMining] = useState<boolean>(false);
   const [isFocusMode, setIsFocusMode] = useState<boolean>(false);
   const [isSniperMode, setIsSniperMode] = useState<boolean>(false);
+  const [isExtensionPaused, setIsExtensionPaused] = useState<boolean>(false);
   const [workspace, setWorkspace] = useState<'user' | 'artist' | 'dev' | 'researcher'>('user');
   const [isMaximized, setIsMaximized] = useState<boolean>(false);
+
+  // Multitab Global Feed State
+  const [isGlobalHub, setIsGlobalHub] = useState<boolean>(false);
+  const [globalMediaList, setGlobalMediaList] = useState<MediaItem[]>([]);
 
   // Lightbox State
   const [lightboxOpen, setLightboxOpen] = useState<boolean>(false);
@@ -39,6 +44,56 @@ export const ExtensionDockApp: React.FC = () => {
     }
   }, []);
 
+function deduplicateMediaList(items: MediaItem[]): MediaItem[] {
+  const seenKeys = new Set<string>();
+  const result: MediaItem[] = [];
+
+  for (const item of items) {
+    let key = '';
+    if (item.type === 'video') {
+      if (item.postUrl && (item.postUrl.includes('/status/') || item.postUrl.includes('/p/') || item.postUrl.includes('/reel/'))) {
+        key = `vpost:${item.postUrl.split('?')[0]}`;
+      } else if (item.elementId) {
+        key = `vel:${item.elementId}`;
+      } else if (item.videoUrl && item.videoUrl.startsWith('http') && !item.videoUrl.startsWith('blob:')) {
+        key = `vurl:${item.videoUrl.split('?')[0]}`;
+      } else if (item.thumbSrc && !item.thumbSrc.startsWith('data:')) {
+        key = `vthumb:${item.thumbSrc.split('?')[0]}`;
+      } else {
+        key = `vsrc:${(item.src || '').split('?')[0]}`;
+      }
+    } else {
+      try {
+        const u = new URL(item.src);
+        key = `img:${u.origin}${u.pathname}`;
+      } catch {
+        key = `img:${item.src}`;
+      }
+    }
+
+    if (!key || seenKeys.has(key)) {
+      if (key && seenKeys.has(key) && item.type === 'video') {
+        const existingIdx = result.findIndex(r => (item.postUrl && r.postUrl === item.postUrl) || (item.elementId && r.elementId === item.elementId));
+        if (existingIdx !== -1) {
+          if ((!result[existingIdx].thumbSrc || result[existingIdx].thumbSrc.length < 50) && item.thumbSrc) {
+            result[existingIdx].thumbSrc = item.thumbSrc;
+          }
+          if (item.videoUrl && item.videoUrl.startsWith('http') && !item.videoUrl.startsWith('blob:')) {
+            result[existingIdx].videoUrl = item.videoUrl;
+            result[existingIdx].isProtectedStream = false;
+          }
+        }
+      }
+      continue;
+    }
+
+    seenKeys.add(key);
+    result.push(item);
+  }
+
+  return result;
+}
+
   // Listen to messages from host content.js
   useEffect(() => {
     const handleMessage = (event: MessageEvent) => {
@@ -48,7 +103,7 @@ export const ExtensionDockApp: React.FC = () => {
       switch (data.type) {
         case 'NEXUS_SYNC_MEDIA':
           if (Array.isArray(data.mediaList)) {
-            setMediaList(data.mediaList);
+            setMediaList(deduplicateMediaList(data.mediaList));
           }
           if (data.pageUrl || data.pageTitle) {
             setPageInfo({ url: data.pageUrl || '', title: data.pageTitle || '' });
@@ -57,17 +112,36 @@ export const ExtensionDockApp: React.FC = () => {
 
         case 'NEXUS_APPEND_MEDIA':
           if (Array.isArray(data.newItems) && data.newItems.length > 0) {
-            setMediaList((prev) => {
-              const existingUrls = new Set(prev.map((m) => m.src));
-              const uniqueNew = data.newItems.filter((m: MediaItem) => !existingUrls.has(m.src));
-              return [...prev, ...uniqueNew];
-            });
+            setMediaList((prev) => deduplicateMediaList([...prev, ...data.newItems]));
+          }
+          break;
+
+        case 'NEXUS_GLOBAL_FEED_UPDATE':
+          if (Array.isArray(data.globalList)) {
+            setGlobalMediaList(deduplicateMediaList(data.globalList));
           }
           break;
 
         case 'NEXUS_SNIPER_CAPTURED':
           if (data.item) {
-            setMediaList((prev) => [data.item, ...prev.filter((m) => m.src !== data.item.src)]);
+            setMediaList((prev) => deduplicateMediaList([data.item, ...prev]));
+          }
+          break;
+
+        case 'NEXUS_UPDATE_MEDIA_THUMB':
+          if (data.id && data.src) {
+            setMediaList((prev) =>
+              prev.map((m) => (m.id === data.id ? { ...m, src: data.src, thumbSrc: data.src } : m))
+            );
+            setGlobalMediaList((prev) =>
+              prev.map((m) => (m.id === data.id ? { ...m, src: data.src, thumbSrc: data.src } : m))
+            );
+          }
+          break;
+
+        case 'NEXUS_EXTENSION_PAUSE_STATE':
+          if (typeof data.isPaused === 'boolean') {
+            setIsExtensionPaused(data.isPaused);
           }
           break;
 
@@ -80,13 +154,20 @@ export const ExtensionDockApp: React.FC = () => {
         case 'NEXUS_TOGGLE_DOCK':
           setIsOpen((prev) => (data.isOpen !== undefined ? data.isOpen : !prev));
           break;
+
+        case 'NEXUS_SELECTED_TEXT':
+          if (data.text) {
+            console.log('[Nexus Extractor Pro] Texto/Citação detectada na página:', data.text);
+          }
+          break;
       }
     };
 
     window.addEventListener('message', handleMessage);
 
-    // Announce ready to host page to request initial media scan
+    // Announce ready to host page to request initial media scan & global feed status
     postToHost({ type: 'NEXUS_DOCK_MOUNTED' });
+    postToHost({ type: 'NEXUS_GET_GLOBAL_FEED' });
 
     return () => {
       window.removeEventListener('message', handleMessage);
@@ -94,6 +175,12 @@ export const ExtensionDockApp: React.FC = () => {
   }, [postToHost]);
 
   // Handlers communicating with host page
+  const handleTogglePause = () => {
+    const next = !isExtensionPaused;
+    setIsExtensionPaused(next);
+    postToHost({ type: 'NEXUS_TOGGLE_EXTENSION_PAUSE', isPaused: next });
+  };
+
   const handleScanNow = () => {
     postToHost({ type: 'NEXUS_SCAN_REQUEST' });
   };
@@ -116,12 +203,18 @@ export const ExtensionDockApp: React.FC = () => {
     postToHost({ type: 'NEXUS_TOGGLE_FOCUS', isFocusMode: next });
   };
 
-  const handlePeek = (elementId?: string) => {
-    const item = mediaList.find((m) => m.elementId === elementId);
+  const handlePeek = (elementId?: string, src?: string, scrollOffset?: number) => {
+    // Auto-pause Auto-Miner if active so the host page stops scrolling down while inspecting!
+    if (isMining) {
+      setIsMining(false);
+      postToHost({ type: 'NEXUS_TOGGLE_MINING', isMining: false });
+    }
+    const item = mediaList.find((m) => (elementId && m.elementId === elementId) || (src && m.src === src));
     postToHost({
       type: 'NEXUS_PEEK_ELEMENT',
-      elementId,
-      src: item?.src,
+      elementId: elementId || item?.elementId,
+      src: src || item?.src,
+      scrollOffset: scrollOffset ?? item?.scrollOffset,
     });
   };
 
@@ -134,6 +227,14 @@ export const ExtensionDockApp: React.FC = () => {
   const handlePresetSize = (preset: 'mini' | 'standard' | 'sidebar' | 'fullscreen') => {
     setIsMaximized(preset === 'fullscreen');
     postToHost({ type: 'NEXUS_RESIZE_DOCK', preset });
+  };
+
+  const handleTriggerPiP = (elementId?: string) => {
+    postToHost({ type: 'NEXUS_TRIGGER_PIP', elementId });
+  };
+
+  const handleSyncPlay = (elementId?: string) => {
+    postToHost({ type: 'NEXUS_SYNC_PLAY', elementId });
   };
 
   const handleClose = () => {
@@ -152,7 +253,7 @@ export const ExtensionDockApp: React.FC = () => {
     if (mediaList.length === 0) return;
     const newIdx = (lightboxIndex + direction + mediaList.length) % mediaList.length;
     setLightboxIndex(newIdx);
-    setActiveLightboxItem(mediaList[newIdx]);
+    setActiveLightboxItem(currentList[newIdx]);
   };
 
   const handleDownloadSingle = (item: MediaItem) => {
@@ -163,14 +264,31 @@ export const ExtensionDockApp: React.FC = () => {
     a.click();
   };
 
+  const handleToggleGlobalHub = () => {
+    const next = !isGlobalHub;
+    setIsGlobalHub(next);
+    if (next) {
+      postToHost({ type: 'NEXUS_GET_GLOBAL_FEED' });
+    }
+  };
+
+  const handleClearGlobalFeed = () => {
+    setGlobalMediaList([]);
+    postToHost({ type: 'NEXUS_CLEAR_GLOBAL_FEED' });
+  };
+
+  const currentList = isGlobalHub ? (globalMediaList.length > 0 ? globalMediaList : mediaList) : mediaList;
+
   return (
-    <div className="w-full h-full relative overflow-hidden bg-neutral-950 text-neutral-50 flex flex-col font-sans select-none antialiased">
-      {/* Real Nexus Extractor Dock (Identical to React Web App) */}
+    <div className="w-full h-full bg-transparent overflow-hidden select-none font-sans">
+      {/* React Floating Dock */}
       <NexusExtractorDock
-        mediaList={mediaList}
+        mediaList={currentList}
         isOpen={isOpen}
         onClose={handleClose}
         onPeek={handlePeek}
+        onTriggerPiP={handleTriggerPiP}
+        onSyncPlay={handleSyncPlay}
         onScanNow={handleScanNow}
         isMining={isMining}
         onToggleMining={handleToggleMining}
@@ -187,12 +305,18 @@ export const ExtensionDockApp: React.FC = () => {
         isMaximized={isMaximized}
         onPresetSize={handlePresetSize}
         onOpenFaceSearch={setActiveFaceSearchMedia}
+        isGlobalHub={isGlobalHub}
+        onToggleGlobalHub={handleToggleGlobalHub}
+        globalCount={globalMediaList.length}
+        onClearGlobalFeed={handleClearGlobalFeed}
+        isExtensionPaused={isExtensionPaused}
+        onTogglePause={handleTogglePause}
       />
 
       {/* Lightbox Cinema Modal */}
       <LightboxModal
         item={activeLightboxItem}
-        items={mediaList}
+        items={currentList}
         currentIndex={lightboxIndex}
         isOpen={lightboxOpen}
         onClose={() => setLightboxOpen(false)}
@@ -203,6 +327,8 @@ export const ExtensionDockApp: React.FC = () => {
         onOpenArtStudio={setActiveArtMedia}
         onOpenFaceSearch={setActiveFaceSearchMedia}
         onPeek={handlePeek}
+        onTriggerPiP={handleTriggerPiP}
+        onSyncPlay={handleSyncPlay}
       />
 
       {/* Art Studio Modal */}

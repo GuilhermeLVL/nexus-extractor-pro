@@ -81,7 +81,7 @@ export const BookmarkletSection: React.FC<BookmarkletSectionProps> = ({ id = 'bo
                 isDark ? 'bg-neutral-950 border-neutral-700' : 'bg-white border-neutral-300'
               }`}>
                 <p className={`text-xs mb-4 ${isDark ? 'text-neutral-400' : 'text-neutral-500'}`}>
-                  👇 Arraste para a barra de favoritos:
+                  Arraste para a barra de favoritos:
                 </p>
                 <a
                   href={BOOKMARKLET_CODE}

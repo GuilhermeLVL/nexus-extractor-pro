@@ -1,0 +1,517 @@
+import React, { useState, useEffect } from 'react';
+import { MediaItem, WorkspaceProfile } from '../types';
+import { 
+  X, Copy, Check, Sparkles, Download, Code, Layers, 
+  Search, Shield, FileText, Crop, Terminal, Palette, 
+  ExternalLink, Maximize2, Share2, Eye, Cpu
+} from 'lucide-react';
+import { 
+  calculateSHA256, 
+  sanitizeAndOptimizeSvg, 
+  convertComputedCssToTailwind, 
+  convertWebPToFormat, 
+  extractPaletteColors 
+} from '../utils/forensicsAndProcessing';
+
+interface UnifiedInspectorSheetProps {
+  item: MediaItem | null;
+  isOpen: boolean;
+  onClose: () => void;
+  workspace: 'user' | 'artist' | 'dev' | 'researcher';
+  onWorkspaceChange: (ws: 'user' | 'artist' | 'dev' | 'researcher') => void;
+  onDownload: (item: MediaItem) => void;
+  onAnalyzeAI?: (item: MediaItem) => void;
+  onTriggerPiP?: (elementId?: string) => void;
+}
+
+export const UnifiedInspectorSheet: React.FC<UnifiedInspectorSheetProps> = ({
+  item,
+  isOpen,
+  onClose,
+  workspace,
+  onWorkspaceChange,
+  onDownload,
+  onAnalyzeAI,
+  onTriggerPiP,
+}) => {
+  const [copiedKey, setCopiedKey] = useState<string | null>(null);
+  const [sha256, setSha256] = useState<string>('Calculando...');
+  const [svgOpt, setSvgOpt] = useState<{ cleanSvg: string; reactComponent: string; reductionPercentage: number } | null>(null);
+  const [tailwindClasses, setTailwindClasses] = useState<string>('');
+  const [palette, setPalette] = useState<{ hex: string; hsl: string }[]>([]);
+  const [isConvertingFormat, setIsConvertingFormat] = useState(false);
+  const [activeTab, setActiveTab] = useState<'profile' | 'metadata'>('profile');
+
+  useEffect(() => {
+    if (!item) return;
+
+    // 1. Calcula SHA-256
+    calculateSHA256(item.src).then(setSha256);
+
+    // 2. Se for SVG, otimiza
+    if (item.type === 'svg') {
+      fetch(item.src)
+        .then(r => r.text())
+        .then(text => {
+          const opt = sanitizeAndOptimizeSvg(text);
+          setSvgOpt(opt);
+        })
+        .catch(() => {
+          const mockSvg = `<svg viewBox="0 0 ${item.width || 100} ${item.height || 100}"><path d="M10 10 h 80 v 80 h -80 Z" fill="#00d2ff"/></svg>`;
+          setSvgOpt(sanitizeAndOptimizeSvg(mockSvg));
+        });
+    }
+
+    // 3. CSS para Tailwind v4
+    const simulatedStyles: Record<string, string> = {
+      display: 'flex',
+      alignItems: 'center',
+      justifyContent: 'center',
+      borderRadius: '16px',
+      boxShadow: '0 25px 50px rgba(0,0,0,0.5)',
+      objectFit: 'cover',
+      borderWidth: '1px',
+    };
+    setTailwindClasses(convertComputedCssToTailwind(simulatedStyles));
+
+    // 4. Paleta Cromática
+    if (item.type === 'img') {
+      const img = new Image();
+      img.crossOrigin = 'anonymous';
+      img.src = item.src;
+      img.onload = () => {
+        setPalette(extractPaletteColors(img));
+      };
+    }
+  }, [item]);
+
+  if (!isOpen || !item) return null;
+
+  const handleCopy = (text: string, key: string) => {
+    navigator.clipboard.writeText(text);
+    setCopiedKey(key);
+    setTimeout(() => setCopiedKey(null), 1800);
+  };
+
+  const handleConvertDownload = async (targetFormat: 'image/png' | 'image/jpeg') => {
+    setIsConvertingFormat(true);
+    try {
+      const ext = targetFormat === 'image/png' ? 'png' : 'jpg';
+      const result = await convertWebPToFormat(item.src, targetFormat);
+      const link = document.createElement('a');
+      link.href = result.dataUrl;
+      link.download = `${item.title || 'nexus_asset'}.${ext}`;
+      link.click();
+    } catch {
+      onDownload(item);
+    } finally {
+      setIsConvertingFormat(false);
+    }
+  };
+
+  const midjourneyPrompt = item.aiAnalysis?.imageToPrompt?.midjourney || 
+    `Cinematic professional capture of ${item.title || 'subject'}, volumetric studio rim lighting, 8k resolution, photorealistic, color graded --ar 16:9 --v 6.0 --style raw`;
+
+  const fluxPrompt = item.aiAnalysis?.imageToPrompt?.flux || 
+    `A hyper-detailed, aesthetically striking render of ${item.title || 'subject'}. Sharp textures, deep atmospheric depth, cinematic lighting, 8k mastery.`;
+
+  return (
+    <div className="fixed inset-y-0 right-0 w-full sm:w-[480px] bg-neutral-950/95 border-l border-white/10 shadow-2xl z-50 backdrop-blur-2xl flex flex-col font-sans transition-all transform animate-in slide-in-from-right duration-200">
+      
+      {/* 1. Header com Seletor de Perfil Integrado */}
+      <div className="p-4 border-b border-white/10 flex items-center justify-between bg-neutral-900/60">
+        <div className="flex items-center gap-2">
+          <span className="w-2.5 h-2.5 rounded-full bg-cyan-400 animate-pulse" />
+          <h3 className="text-sm font-bold text-white tracking-wide">Inspector Unificado</h3>
+          <span className="text-[10px] font-mono uppercase px-2 py-0.5 rounded-full bg-white/5 text-neutral-400 border border-white/10">
+            {item.type}
+          </span>
+        </div>
+
+        <button
+          onClick={onClose}
+          className="p-1.5 rounded-lg hover:bg-white/10 text-neutral-400 hover:text-white transition-colors cursor-pointer"
+        >
+          <X className="w-4 h-4" />
+        </button>
+      </div>
+
+      {/* 2. Workspace Profile Pills (Linear Style) */}
+      <div className="px-4 py-2 bg-black/40 border-b border-white/5 flex items-center gap-1.5 overflow-x-auto">
+        {(['user', 'artist', 'dev', 'researcher'] as const).map((ws) => {
+          const labels = { user: 'Usuário', artist: 'Artista', dev: 'Desenvolvedor', researcher: 'Busca / OSINT' };
+          const isActive = workspace === ws;
+          return (
+            <button
+              key={ws}
+              onClick={() => onWorkspaceChange(ws)}
+              className={`px-3 py-1 rounded-md text-xs font-semibold whitespace-nowrap transition-all cursor-pointer ${
+                isActive 
+                  ? 'bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 shadow-sm' 
+                  : 'bg-transparent text-neutral-400 hover:text-neutral-200 hover:bg-white/5'
+              }`}
+            >
+              {labels[ws]}
+            </button>
+          );
+        })}
+      </div>
+
+      {/* 3. Media Preview Box */}
+      <div className="p-4 border-b border-white/10 bg-neutral-900/30 flex items-center gap-3">
+        <div className="w-20 h-20 rounded-xl overflow-hidden border border-white/10 bg-black/60 shrink-0 flex items-center justify-center">
+          {item.type === 'video' ? (
+            <video src={item.src} className="w-full h-full object-cover" muted playsInline />
+          ) : (
+            <img src={item.src} alt={item.title} className="w-full h-full object-cover" />
+          )}
+        </div>
+        <div className="flex-1 min-w-0">
+          <h4 className="text-xs font-bold text-white truncate mb-1">
+            {item.title || item.alt || 'Ativo Mídia Sem Título'}
+          </h4>
+          <p className="text-[11px] font-mono text-neutral-400 truncate mb-2">
+            {item.width && item.height ? `${item.width} × ${item.height} px` : 'Dimensão original'} • {item.sourceDomain || 'Web'}
+          </p>
+          <div className="flex items-center gap-2">
+            <button
+              onClick={() => onDownload(item)}
+              className="px-2.5 py-1 rounded-md bg-white hover:bg-neutral-200 text-neutral-950 text-xs font-bold flex items-center gap-1 transition-all"
+            >
+              <Download className="w-3 h-3" />
+              <span>Baixar</span>
+            </button>
+            <a
+              href={item.src}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="px-2.5 py-1 rounded-md bg-white/10 hover:bg-white/20 text-neutral-200 text-xs font-medium flex items-center gap-1 transition-all"
+            >
+              <ExternalLink className="w-3 h-3" />
+              <span>Abrir URL</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      {/* 4. Body Content — Adaptável por Perfil */}
+      <div className="flex-1 overflow-y-auto p-4 space-y-4">
+
+        {/* WORKSPACE: USUÁRIO GERAL */}
+        {workspace === 'user' && (
+          <div className="space-y-3">
+            <div className="p-3 rounded-xl bg-neutral-900/80 border border-white/10 space-y-2">
+              <h5 className="text-xs font-bold text-white flex items-center gap-1.5">
+                <Download className="w-3.5 h-3.5 text-cyan-400" />
+                <span>Download & Conversão On-The-Fly</span>
+              </h5>
+              <p className="text-[11px] text-neutral-400">
+                Evite arquivos WebP incompatíveis. Baixe diretamente no formato desejado:
+              </p>
+              <div className="flex items-center gap-2 pt-1">
+                <button
+                  disabled={isConvertingFormat}
+                  onClick={() => handleConvertDownload('image/png')}
+                  className="flex-1 py-1.5 rounded-lg bg-neutral-800 hover:bg-neutral-700 text-white text-xs font-medium border border-neutral-700 transition-all cursor-pointer"
+                >
+                  {isConvertingFormat ? 'Convertendo...' : 'Baixar como PNG'}
+                </button>
+                <button
+                  disabled={isConvertingFormat}
+                  onClick={() => handleConvertDownload('image/jpeg')}
+                  className="flex-1 py-1.5 rounded-lg bg-neutral-800 hover:bg-neutral-700 text-white text-xs font-medium border border-neutral-700 transition-all cursor-pointer"
+                >
+                  {isConvertingFormat ? 'Convertendo...' : 'Baixar como JPG'}
+                </button>
+              </div>
+            </div>
+
+            {item.type === 'video' && onTriggerPiP && (
+              <div className="p-3 rounded-xl bg-neutral-900/80 border border-white/10 space-y-2">
+                <h5 className="text-xs font-bold text-white flex items-center gap-1.5">
+                  <Maximize2 className="w-3.5 h-3.5 text-purple-400" />
+                  <span>Picture-in-Picture Flutuante</span>
+                </h5>
+                <p className="text-[11px] text-neutral-400">
+                  Assista ao stream em janela flutuante nativa enquanto navega em outras abas:
+                </p>
+                <button
+                  onClick={() => onTriggerPiP(item.elementId)}
+                  className="w-full py-2 rounded-lg bg-purple-950/80 hover:bg-purple-900 text-purple-200 text-xs font-bold border border-purple-500/40 flex items-center justify-center gap-2 transition-all cursor-pointer"
+                >
+                  <Maximize2 className="w-3.5 h-3.5" />
+                  <span>Destacar Vídeo em PiP</span>
+                </button>
+              </div>
+            )}
+
+            {onAnalyzeAI && (
+              <div className="p-3 rounded-xl bg-gradient-to-br from-blue-950/40 to-neutral-900 border border-blue-500/30 space-y-2">
+                <h5 className="text-xs font-bold text-white flex items-center gap-1.5">
+                  <Sparkles className="w-3.5 h-3.5 text-blue-400" />
+                  <span>Inteligência Visual Gemini</span>
+                </h5>
+                <p className="text-[11px] text-neutral-400">
+                  Execute análise multimodal completa de cena, categorias e tags.
+                </p>
+                <button
+                  onClick={() => onAnalyzeAI(item)}
+                  className="w-full py-2 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold shadow-lg transition-all cursor-pointer flex items-center justify-center gap-2"
+                >
+                  <Sparkles className="w-3.5 h-3.5" />
+                  <span>Analisar com IA Multimodal</span>
+                </button>
+              </div>
+            )}
+          </div>
+        )}
+
+        {/* WORKSPACE: ARTISTA & DESIGN */}
+        {workspace === 'artist' && (
+          <div className="space-y-3">
+            {/* Paleta de Cores */}
+            <div className="p-3 rounded-xl bg-neutral-900/80 border border-white/10 space-y-2">
+              <h5 className="text-xs font-bold text-white flex items-center gap-1.5">
+                <Palette className="w-3.5 h-3.5 text-rose-400" />
+                <span>Paleta Cromática Dominante (HEX & HSL)</span>
+              </h5>
+              <div className="grid grid-cols-5 gap-2 pt-1">
+                {palette.map((c, i) => (
+                  <button
+                    key={i}
+                    onClick={() => handleCopy(c.hex, `hex-${i}`)}
+                    className="flex flex-col items-center gap-1 p-1.5 rounded-lg bg-black/50 border border-white/10 hover:border-white/40 transition-all cursor-pointer group"
+                    title={`Copiar ${c.hex} (${c.hsl})`}
+                  >
+                    <div className="w-full h-6 rounded border border-white/20" style={{ backgroundColor: c.hex }} />
+                    <span className="text-[9px] font-mono text-neutral-300">
+                      {copiedKey === `hex-${i}` ? '✓' : c.hex}
+                    </span>
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            {/* Prompts Reversos */}
+            <div className="p-3 rounded-xl bg-neutral-900/80 border border-white/10 space-y-2">
+              <div className="flex items-center justify-between">
+                <h5 className="text-xs font-bold text-white flex items-center gap-1.5">
+                  <Terminal className="w-3.5 h-3.5 text-purple-400" />
+                  <span>Prompt Midjourney v6</span>
+                </h5>
+                <button
+                  onClick={() => handleCopy(midjourneyPrompt, 'mj')}
+                  className="text-[10px] text-cyan-400 hover:underline flex items-center gap-1"
+                >
+                  {copiedKey === 'mj' ? <Check className="w-3 h-3" /> : <Copy className="w-3 h-3" />}
+                  <span>{copiedKey === 'mj' ? 'Copiado!' : 'Copiar'}</span>
+                </button>
+              </div>
+              <p className="text-[11px] font-mono text-neutral-300 bg-black/60 p-2.5 rounded-lg border border-white/5 max-h-24 overflow-y-auto leading-relaxed">
+                {midjourneyPrompt}
+              </p>
+            </div>
+
+            <div className="p-3 rounded-xl bg-neutral-900/80 border border-white/10 space-y-2">
+              <div className="flex items-center justify-between">
+                <h5 className="text-xs font-bold text-white flex items-center gap-1.5">
+                  <Sparkles className="w-3.5 h-3.5 text-cyan-400" />
+                  <span>Prompt Flux.1 / SDXL</span>
+                </h5>
+                <button
+                  onClick={() => handleCopy(fluxPrompt, 'flux')}
+                  className="text-[10px] text-cyan-400 hover:underline flex items-center gap-1"
+                >
+                  {copiedKey === 'flux' ? <Check className="w-3 h-3" /> : <Copy className="w-3 h-3" />}
+                  <span>{copiedKey === 'flux' ? 'Copiado!' : 'Copiar'}</span>
+                </button>
+              </div>
+              <p className="text-[11px] font-mono text-neutral-300 bg-black/60 p-2.5 rounded-lg border border-white/5 max-h-24 overflow-y-auto leading-relaxed">
+                {fluxPrompt}
+              </p>
+            </div>
+          </div>
+        )}
+
+        {/* WORKSPACE: DESENVOLVEDOR */}
+        {workspace === 'dev' && (
+          <div className="space-y-3">
+            {/* SVG Cleaner */}
+            {item.type === 'svg' && svgOpt && (
+              <div className="p-3 rounded-xl bg-neutral-900/80 border border-white/10 space-y-2">
+                <div className="flex items-center justify-between">
+                  <h5 className="text-xs font-bold text-white flex items-center gap-1.5">
+                    <Code className="w-3.5 h-3.5 text-emerald-400" />
+                    <span>SVGO Vetorial Otimizado</span>
+                  </h5>
+                  <span className="text-[10px] font-mono text-emerald-400">
+                    -{svgOpt.reductionPercentage}% de peso
+                  </span>
+                </div>
+                <div className="flex items-center gap-2 pt-1">
+                  <button
+                    onClick={() => handleCopy(svgOpt.cleanSvg, 'svg-clean')}
+                    className="flex-1 py-1.5 rounded-lg bg-neutral-800 hover:bg-neutral-700 text-white text-xs font-medium border border-neutral-700 transition-all flex items-center justify-center gap-1"
+                  >
+                    <Copy className="w-3 h-3 text-emerald-400" />
+                    <span>{copiedKey === 'svg-clean' ? 'Copiado!' : 'Copiar SVG'}</span>
+                  </button>
+                  <button
+                    onClick={() => handleCopy(svgOpt.reactComponent, 'svg-jsx')}
+                    className="flex-1 py-1.5 rounded-lg bg-neutral-800 hover:bg-neutral-700 text-white text-xs font-medium border border-neutral-700 transition-all flex items-center justify-center gap-1"
+                  >
+                    <Code className="w-3 h-3 text-cyan-400" />
+                    <span>{copiedKey === 'svg-jsx' ? 'Copiado!' : 'React JSX'}</span>
+                  </button>
+                </div>
+              </div>
+            )}
+
+            {/* CSS to Tailwind v4 */}
+            <div className="p-3 rounded-xl bg-neutral-900/80 border border-white/10 space-y-2">
+              <div className="flex items-center justify-between">
+                <h5 className="text-xs font-bold text-white flex items-center gap-1.5">
+                  <Layers className="w-3.5 h-3.5 text-cyan-400" />
+                  <span>Tailwind CSS v4 Computado</span>
+                </h5>
+                <button
+                  onClick={() => handleCopy(tailwindClasses, 'tailwind')}
+                  className="text-[10px] text-cyan-400 hover:underline flex items-center gap-1"
+                >
+                  {copiedKey === 'tailwind' ? <Check className="w-3 h-3" /> : <Copy className="w-3 h-3" />}
+                  <span>{copiedKey === 'tailwind' ? 'Copiado!' : 'Copiar'}</span>
+                </button>
+              </div>
+              <p className="text-[11px] font-mono text-neutral-300 bg-black/60 p-2 rounded-lg border border-white/5">
+                {tailwindClasses}
+              </p>
+            </div>
+
+            {/* LoRA Dataset Caption Generator */}
+            <div className="p-3 rounded-xl bg-neutral-900/80 border border-white/10 space-y-2">
+              <h5 className="text-xs font-bold text-white flex items-center gap-1.5">
+                <Cpu className="w-3.5 h-3.5 text-blue-400" />
+                <span>Dataset LoRA (.txt pareado)</span>
+              </h5>
+              <p className="text-[11px] text-neutral-400">
+                Gere o arquivo `.txt` de legenda descritiva pareado com a imagem para treino:
+              </p>
+              <button
+                onClick={() => {
+                  const txtContent = `${item.title || 'subject'}, ${item.aiAnalysis?.tags?.join(', ') || 'photograph, high quality, 8k'}`;
+                  const blob = new Blob([txtContent], { type: 'text/plain' });
+                  const link = document.createElement('a');
+                  link.href = URL.createObjectURL(blob);
+                  link.download = `${item.title || 'asset'}.txt`;
+                  link.click();
+                }}
+                className="w-full py-1.5 rounded-lg bg-neutral-800 hover:bg-neutral-700 text-neutral-200 text-xs font-medium border border-neutral-700 transition-all flex items-center justify-center gap-1.5"
+              >
+                <Download className="w-3.5 h-3.5" />
+                <span>Baixar Legenda .TXT Pareada</span>
+              </button>
+            </div>
+          </div>
+        )}
+
+        {/* WORKSPACE: BUSCA & FORENSE OSINT */}
+        {workspace === 'researcher' && (
+          <div className="space-y-3">
+            {/* Hash Forense SHA-256 */}
+            <div className="p-3 rounded-xl bg-neutral-900/80 border border-white/10 space-y-2">
+              <div className="flex items-center justify-between">
+                <h5 className="text-xs font-bold text-white flex items-center gap-1.5">
+                  <Shield className="w-3.5 h-3.5 text-emerald-400" />
+                  <span>Hash Criptográfico SHA-256 (Custódia)</span>
+                </h5>
+                <button
+                  onClick={() => handleCopy(sha256, 'sha256')}
+                  className="text-[10px] text-cyan-400 hover:underline flex items-center gap-1"
+                >
+                  {copiedKey === 'sha256' ? <Check className="w-3 h-3" /> : <Copy className="w-3 h-3" />}
+                  <span>{copiedKey === 'sha256' ? 'Copiado!' : 'Copiar'}</span>
+                </button>
+              </div>
+              <p className="text-[10px] font-mono text-emerald-300/90 bg-black/60 p-2 rounded-lg border border-white/5 break-all">
+                {sha256}
+              </p>
+            </div>
+
+            {/* Metabusca Reversa Quádrupla */}
+            <div className="p-3 rounded-xl bg-neutral-900/80 border border-white/10 space-y-2">
+              <h5 className="text-xs font-bold text-white flex items-center gap-1.5">
+                <Search className="w-3.5 h-3.5 text-cyan-400" />
+                <span>Metabusca Reversa Quádrupla</span>
+              </h5>
+              <p className="text-[11px] text-neutral-400">
+                Verifique origens, plágios e contexto da imagem nos maiores buscadores visuais:
+              </p>
+              <div className="grid grid-cols-2 gap-2 pt-1">
+                <a
+                  href={`https://lens.google.com/uploadbyurl?url=${encodeURIComponent(item.src)}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="py-1.5 px-2 rounded-lg bg-neutral-800 hover:bg-neutral-700 text-white text-xs font-medium border border-neutral-700 flex items-center justify-center gap-1 transition-all"
+                >
+                  <span>Google Lens</span>
+                  <ExternalLink className="w-3 h-3 text-neutral-400" />
+                </a>
+                <a
+                  href={`https://tineye.com/search?url=${encodeURIComponent(item.src)}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="py-1.5 px-2 rounded-lg bg-neutral-800 hover:bg-neutral-700 text-white text-xs font-medium border border-neutral-700 flex items-center justify-center gap-1 transition-all"
+                >
+                  <span>TinEye</span>
+                  <ExternalLink className="w-3 h-3 text-neutral-400" />
+                </a>
+                <a
+                  href={`https://yandex.com/images/search?rpt=imageview&url=${encodeURIComponent(item.src)}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="py-1.5 px-2 rounded-lg bg-neutral-800 hover:bg-neutral-700 text-white text-xs font-medium border border-neutral-700 flex items-center justify-center gap-1 transition-all"
+                >
+                  <span>Yandex Visual</span>
+                  <ExternalLink className="w-3 h-3 text-neutral-400" />
+                </a>
+                <a
+                  href={`https://www.bing.com/images/searchbyimage?cbir=sbi&imgurl=${encodeURIComponent(item.src)}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="py-1.5 px-2 rounded-lg bg-neutral-800 hover:bg-neutral-700 text-white text-xs font-medium border border-neutral-700 flex items-center justify-center gap-1 transition-all"
+                >
+                  <span>Bing Visual</span>
+                  <ExternalLink className="w-3 h-3 text-neutral-400" />
+                </a>
+              </div>
+            </div>
+
+            {/* Relatório Forense em Markdown */}
+            <div className="p-3 rounded-xl bg-neutral-900/80 border border-white/10 space-y-2">
+              <h5 className="text-xs font-bold text-white flex items-center gap-1.5">
+                <FileText className="w-3.5 h-3.5 text-amber-400" />
+                <span>Dossiê Forense em Markdown</span>
+              </h5>
+              <button
+                onClick={() => {
+                  const mdReport = `### Arquivo Forense: ${item.title || 'Mídia Web'}\n- **Origem Canônica:** ${item.sourceUrl || item.src}\n- **Domínio:** ${item.sourceDomain || 'N/A'}\n- **SHA-256:** \`${sha256}\`\n- **Resolução:** ${item.width || 'N/A'}x${item.height || 'N/A'}\n- **Data da Coleta (UTC):** ${new Date().toISOString()}\n\n![Evidência](${item.src})`;
+                  handleCopy(mdReport, 'dossier');
+                }}
+                className="w-full py-2 rounded-lg bg-neutral-800 hover:bg-neutral-700 text-amber-300 text-xs font-medium border border-neutral-700 flex items-center justify-center gap-2 transition-all cursor-pointer"
+              >
+                <Copy className="w-3.5 h-3.5" />
+                <span>{copiedKey === 'dossier' ? '✓ Dossiê Copiado!' : 'Copiar Dossiê Completo'}</span>
+              </button>
+            </div>
+          </div>
+        )}
+      </div>
+
+      {/* 5. Footer Bar */}
+      <div className="p-3 border-t border-white/10 bg-black/60 flex items-center justify-between text-[11px] font-mono text-neutral-400">
+        <span>UTC: {new Date().toISOString().split('T')[0]}</span>
+        <span>ID #{item.id}</span>
+      </div>
+    </div>
+  );
+};

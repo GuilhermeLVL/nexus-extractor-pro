@@ -61,23 +61,140 @@ export const EXTENSION_MANIFEST: string = JSON.stringify({
 }, null, 2);
 
 export const EXTENSION_BACKGROUND_JS: string = `// Nexus Extractor Pro — Background Service Worker (Manifest V3)
+
+// 1. Global Multitab Media Pool (Stores & synchronizes media extracted across all open tabs)
+const globalMediaPool = new Map(); // src -> MediaItem with source metadata
+
+// Broadcast global media updates to all active tabs running the dock
+function broadcastGlobalFeed() {
+  const globalList = Array.from(globalMediaPool.values());
+  chrome.tabs.query({}, (tabs) => {
+    tabs.forEach((tab) => {
+      if (tab.id && tab.id >= 0) {
+        chrome.tabs.sendMessage(tab.id, {
+          action: "GLOBAL_FEED_UPDATED",
+          globalList,
+          totalGlobalCount: globalList.length,
+        }).catch(() => {});
+      }
+    });
+  });
+}
+
+// 2. Clear any legacy DeclarativeNetRequest rules that could interfere with video streaming
+function clearLegacyNetRules() {
+  if (chrome.declarativeNetRequest) {
+    try {
+      if (chrome.declarativeNetRequest.updateDynamicRules) {
+        chrome.declarativeNetRequest.updateDynamicRules({
+          removeRuleIds: [1001, 1002, 1003, 1, 2, 3],
+        }).catch(() => {});
+      }
+      if (chrome.declarativeNetRequest.getDynamicRules) {
+        chrome.declarativeNetRequest.getDynamicRules((rules) => {
+          if (chrome.runtime.lastError) return;
+          if (Array.isArray(rules) && rules.length > 0) {
+            chrome.declarativeNetRequest.updateDynamicRules({
+              removeRuleIds: rules.map((r) => r.id),
+            });
+          }
+        });
+      }
+    } catch (err) {
+      console.warn("Legacy rule cleanup ignored:", err);
+    }
+  }
+}
+
+clearLegacyNetRules();
+
 chrome.runtime.onInstalled.addListener(() => {
-  console.log("Nexus Extractor Pro 7.0 instalado com sucesso!");
+  console.log("Nexus Extractor Pro inicializado.");
+  clearLegacyNetRules();
 });
 
-// Interceptador de Streams HLS & m3u8 (Network Sniffing)
+chrome.runtime.onStartup.addListener(() => {
+  clearLegacyNetRules();
+});
+
+// 3. Network Sniffer for Video & HLS Streams (.m3u8, .mp4, .webm, social media CDNs)
 chrome.webRequest.onCompleted.addListener((details) => {
-  if (details.url.includes('.m3u8') || details.url.includes('.ts')) {
-    chrome.tabs.sendMessage(details.tabId, {
-      action: "hls_stream_detected",
-      url: details.url,
-      type: "hls"
-    }).catch(() => {});
+  if (!details.url) return;
+  // Ignore YouTube/Google video requests to prevent player interference
+  if (details.url.includes('googlevideo.com') || details.url.includes('youtube.com') || details.url.includes('ytimg.com')) {
+    return;
+  }
+
+  const url = details.url.toLowerCase();
+  const isHls = url.includes('.m3u8');
+  const isDirectVideo = url.match(/\\.(mp4|webm|mov|m4v)(\\?.*)?$/i);
+  const isSocialVideoCdn = 
+    (url.includes('cdninstagram.com') || url.includes('fbcdn.net') || url.includes('tiktokcdn.com') || url.includes('byteoversea.com') || url.includes('twimg.com')) &&
+    (url.includes('video') || url.includes('bytestart') || url.includes('.mp4'));
+
+  if (isHls || isDirectVideo || isSocialVideoCdn) {
+    if (typeof details.tabId === 'number' && details.tabId >= 0) {
+      chrome.tabs.sendMessage(details.tabId, {
+        action: "video_stream_detected",
+        url: details.url,
+        type: isHls ? "hls" : "video",
+      }).catch(() => {});
+    }
   }
 }, { urls: ["<all_urls>"] });
 
-// Listener para mensagens de download e controle do content script
+// 4. Message Dispatcher (Downloads, Proxy, Multitab Feed & UI Controls)
 chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
+  // A. Multitab Global Media Synchronization
+  if (message.action === "REPORT_MEDIA_ITEMS") {
+    if (Array.isArray(message.items) && message.items.length > 0) {
+      const originUrl = message.pageUrl || sender.tab?.url || '';
+      let domain = 'web';
+      try {
+        if (originUrl) domain = new URL(originUrl).hostname.replace('www.', '');
+      } catch {}
+
+      let addedCount = 0;
+      message.items.forEach((item) => {
+        if (!item || !item.src) return;
+        if (!globalMediaPool.has(item.src)) {
+          globalMediaPool.set(item.src, {
+            ...item,
+            sourceTabId: sender.tab?.id,
+            sourceDomain: domain,
+            sourceUrl: originUrl,
+            sourceTitle: message.pageTitle || sender.tab?.title || domain,
+            discoveredAt: Date.now(),
+          });
+          addedCount++;
+        }
+      });
+
+      if (addedCount > 0) {
+        broadcastGlobalFeed();
+      }
+    }
+    sendResponse({ success: true, totalGlobalCount: globalMediaPool.size });
+    return false;
+  }
+
+  if (message.action === "GET_GLOBAL_FEED") {
+    sendResponse({
+      success: true,
+      globalList: Array.from(globalMediaPool.values()),
+      totalGlobalCount: globalMediaPool.size,
+    });
+    return false;
+  }
+
+  if (message.action === "CLEAR_GLOBAL_FEED") {
+    globalMediaPool.clear();
+    broadcastGlobalFeed();
+    sendResponse({ success: true });
+    return false;
+  }
+
+  // B. Native Chrome Downloads
   if (message.action === "downloadMedia") {
     chrome.downloads.download({
       url: message.url,
@@ -94,6 +211,27 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
     return true; // async response
   }
 
+  // C. Proxy Fetch for Cross-Origin Media
+  if (message.action === "proxyFetchMedia" && message.url) {
+    fetch(message.url, { mode: 'cors' })
+      .then((res) => {
+        if (!res.ok) throw new Error(\`HTTP \${res.status}\`);
+        return res.blob();
+      })
+      .then((blob) => {
+        const reader = new FileReader();
+        reader.onloadend = () => {
+          sendResponse({ success: true, dataUrl: reader.result });
+        };
+        reader.readAsDataURL(blob);
+      })
+      .catch((err) => {
+        sendResponse({ success: false, error: err.message });
+      });
+    return true; // async response
+  }
+
+  // D. Badge & Dock Toggle
   if (message.action === "updateBadge") {
     const text = message.count > 0 ? String(message.count) : "";
     chrome.action.setBadgeText({ text, tabId: sender.tab?.id });
@@ -216,11 +354,11 @@ export const EXTENSION_POPUP_HTML: string = `<!DOCTYPE html>
   </div>
 
   <button class="btn" id="btnToggle">
-    ⚡ Abrir Painel na Página
+    Abrir Painel na Página
   </button>
 
   <button class="btn btn-secondary" id="btnQuickScan">
-    🔍 Varredura Rápida
+    Varredura Rápida
   </button>
 
   <div class="hint">
@@ -316,10 +454,10 @@ export const EXTENSION_CONTENT_JS: string = `/**
   panel.id = 'gal-pro-panel';
   panel.innerHTML = \`
     <div class="gal-header" id="gal-header">
-      <div class="gal-title">✦ Nexus Extractor Pro v7.0</div>
+      <div class="gal-title">Nexus Extractor Pro v7.0</div>
       <div class="gal-tabs" style="margin: 0 10px;">
-        <button class="gal-tab active" id="btn-view-gallery">🖼️ Galeria</button>
-        <button class="gal-tab" id="btn-view-feed">📱 Feed</button>
+        <button class="gal-tab active" id="btn-view-gallery">Galeria</button>
+        <button class="gal-tab" id="btn-view-feed">Feed</button>
       </div>
       <div style="display:flex; gap:6px;">
         <button class="gal-btn" id="btn-settings" title="Configurações">\${icons.gear}</button>
@@ -338,12 +476,12 @@ export const EXTENSION_CONTENT_JS: string = `/**
       </div>
       <div class="gal-batch-bar">
         <span style="color:var(--gal-sel); font-weight:bold; font-size:12px;">
-          ✓ <span id="sel-count">0</span> Selecionadas
+          <span id="sel-count">0</span> Selecionadas
         </span>
         <div style="display:flex; gap:6px;">
           <button class="gal-btn" id="btn-sel-all" style="padding:4px 8px;font-size:11px;">Tudo</button>
           <button class="gal-btn" id="btn-sel-none" style="padding:4px 8px;font-size:11px;">Nenhum</button>
-          <button class="gal-btn-batch" id="btn-batch-download">⬇️ Baixar</button>
+          <button class="gal-btn-batch" id="btn-batch-download">Baixar Seleção</button>
         </div>
       </div>
       <div class="gal-tools-row" style="margin-top:4px;">
@@ -362,21 +500,21 @@ export const EXTENSION_CONTENT_JS: string = `/**
       <div class="gal-grid layout-gallery" id="gal-grid"></div>
     </div>
     <div id="gal-settings-panel">
-      <h3 style="margin:0 0 10px 0; color:var(--gal-theme); font-size:16px;">⚙️ Configurações do Robô</h3>
+      <h3 style="margin:0 0 10px 0; color:var(--gal-theme); font-size:16px;">Configurações do Robô</h3>
       <div class="gal-setting-group">
-        <label>⛏️ Deep Miner (Clica em "Ver Mais")</label>
+        <label>Deep Miner (Clica em "Ver Mais")</label>
         <input type="checkbox" id="cfg-deep" style="transform:scale(1.2);">
       </div>
       <div class="gal-setting-group">
-        <label>📐 Tamanho Mínimo (px)</label>
+        <label>Tamanho Mínimo (px)</label>
         <input type="number" id="cfg-min-size" value="80" style="width:70px;padding:4px;border-radius:4px;">
       </div>
       <div class="gal-setting-group">
-        <label>🔥 Limite de Mídias</label>
+        <label>Limite de Mídias</label>
         <input type="number" id="cfg-max" value="1500" style="width:70px;padding:4px;border-radius:4px;">
       </div>
       <div class="gal-setting-group">
-        <label>🚀 Distância do Scroll (px)</label>
+        <label>Distância do Scroll (px)</label>
         <input type="range" id="cfg-speed" min="300" max="1500" value="800">
       </div>
       <button class="gal-btn" id="btn-save-cfg" style="justify-content:center;margin-top:auto;background:#00d2ff;color:#000;font-weight:bold;">Salvar Configurações</button>

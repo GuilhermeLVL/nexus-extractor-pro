@@ -1,7 +1,7 @@
 import React from 'react';
 import { 
   Layers, Smartphone, Target, Bot, Archive, ShieldCheck, 
-  Sparkles, Maximize2, Filter, Eye, Cpu, Zap, Code, Database 
+  Sparkles, Maximize2, Filter, Eye, Cpu, Zap, Code, Database, Terminal 
 } from 'lucide-react';
 import { useTheme } from '../context/ThemeContext';
 
@@ -15,64 +15,76 @@ export const FeaturesSection: React.FC<FeaturesSectionProps> = ({ id = 'features
 
   const features = [
     {
+      icon: Terminal,
+      title: 'Paleta de Comandos (⌘K)',
+      tag: 'Produtividade v8.0',
+      description: 'Navegação sem mouse inspirada em Raycast e Linear. Pressione ⌘K ou Ctrl+K para alternar entre perfis, filtrar formatos, disparar deduplicações e exportar lotes instantaneamente.',
+    },
+    {
+      icon: Eye,
+      title: 'Inspector Unificado (Adaptive Sheet)',
+      tag: 'UX Raycast',
+      description: 'Painel lateral dinâmico que consolida ferramentas para Desenvolvedores (SVGO e Tailwind), Artistas (HEX/HSL e Prompts), Pesquisadores (SHA-256 e Metabusca) e Usuários.',
+    },
+    {
+      icon: Sparkles,
+      title: 'Deduplicação Visual por pHash',
+      tag: 'Inteligência',
+      description: 'Algoritmo de hash perceptual de 64 bits que detecta variações de dimensão da mesma imagem ou avatares repetidos em feeds longos, fundindo redundâncias com zero perda de dados.',
+    },
+    {
+      icon: Code,
+      title: 'SVGO & Tailwind CSS v4 Computado',
+      tag: 'Dev Tools',
+      description: 'Limpeza vetorial em tempo real para ícones do Figma/Illustrator com geração de componentes React JSX e tradução de estilos computados em classes do Tailwind CSS v4.',
+    },
+    {
+      icon: ShieldCheck,
+      title: 'Custódia Forense SHA-256 & OSINT',
+      tag: 'Pesquisa Forense',
+      description: 'Geração imediata de hash criptográfico SHA-256 para cada ativo web, acompanhado de relatórios probatórios em Markdown e metabusca reversa integrada nos 4 maiores buscadores.',
+    },
+    {
+      icon: Cpu,
+      title: 'IA Multimodal & Datasets LoRA',
+      tag: 'LLMOps Gemini',
+      description: 'Pipelines estruturados para Image-to-Prompt (Midjourney v6 e Flux.1) e geração automática de pares de legenda (.txt) para fine-tuning e treinamento de modelos neurais.',
+    },
+    {
       icon: Smartphone,
       title: 'Modo Feed (TikTok Snap Scroll)',
-      tag: 'Inovação v6.0',
+      tag: 'Visualização',
       description: 'Navegue pelas mídias com rolagem vertical suave que trava exatamente no centro da tela. Vídeos dão play automático via Intersection Observer e contam com controle de volume nativo.',
     },
     {
-      icon: Layers,
-      title: 'Modo Galeria com Zoom Dinâmico',
-      tag: 'Produtividade',
-      description: 'Visão panorâmica em grade de cards. Ajuste o tamanho das miniaturas de 90px a 280px com slider em tempo real, passe o mouse para testar vídeos e selecione com caixas de marcação rápida.',
+      icon: Archive,
+      title: 'Download em Lote com ZIP em Memória',
+      tag: 'Performance MV3',
+      description: 'Compactação assíncrona que não trava o navegador e não dispara dezenas de pop-ups. Opção integrada de conversão WebP para PNG/JPG sem perda de fidelidade.',
     },
     {
       icon: Target,
       title: 'Botão "Espiar" (Track Origin)',
       tag: 'Exclusivo Nexus',
-      description: 'Toda mídia salva a coordenada exata de onde nasceu na página. Clique no botão de alvo para o site rolar suavemente até o post original e destacar a imagem com um halo neon pulsante.',
+      description: 'Toda mídia salva a coordenada exata de onde nasceu na página. Clique no botão de alvo para o site rolar suavemente até o post original e destacar o item com um halo neon pulsante.',
     },
     {
       icon: Bot,
       title: 'Deep Miner Cirúrgico & Seguro',
       tag: 'Automação',
-      description: 'Varre a página em segundo plano procurando por botões como "Ver mais", "Mostrar comentários" e "Carregar mais". Possui trava inteligente de rota para não navegar acidentalmente para fora da página.',
-    },
-    {
-      icon: Archive,
-      title: 'Download em Lote com ZIP',
-      tag: 'Performance',
-      description: 'Esqueça o navegador abrindo 80 janelas de download. O Nexus empacota todas as mídias selecionadas em um único arquivo .zip organizado com relatório JSON de metadados.',
-    },
-    {
-      icon: Code,
-      title: 'Exportação para Desenvolvedores',
-      tag: 'API Ready',
-      description: 'Gere payloads JSON estruturados com metadados (alt, url, dimensões, IA tags) ou scripts bash .sh com comandos cURL para download automatizado no seu backend.',
+      description: 'Varre a página em segundo plano procurando por botões como "Ver mais", "Mostrar comentários" e "Carregar mais". Possui trava inteligente para não navegar para fora da página.',
     },
     {
       icon: Filter,
-      title: 'Filtro Sniper de Resolução',
-      tag: 'Qualidade',
-      description: 'Defina a régua de tamanho mínimo em pixels. O robô ignora sumariamente botões, avatares de 30px, favicons e pixels invisíveis de rastreamento de anunciantes.',
+      title: 'Filtros Proporcionais & Canal Alfa',
+      tag: 'Precisão',
+      description: 'Filtre mídias por aspecto geométrico (1:1, 9:16, 16:9) ou selecione exclusivamente arquivos com transparência real (canal alfa), descartando fundos opacos e lixo visual.',
     },
     {
-      icon: Database,
-      title: 'Integração via Webhook',
-      tag: 'Automação',
-      description: 'Configure URLs de Webhook no painel do Nexus para receber payloads em tempo real (HTTP POST) à medida que novas mídias são mineradas em uma página web.',
-    },
-    {
-      icon: Maximize2,
-      title: 'Lightbox Modo Cinema PRO',
-      tag: 'Visualização',
-      description: 'Abra qualquer foto ou vídeo em tela cheia com fundo translúcido e navegue pela galeria inteira usando as setas do teclado (← e →) ou faça download em alta definição instantaneamente.',
-    },
-    {
-      icon: ShieldCheck,
+      icon: Layers,
       title: 'Blindagem Total contra CSS do Site',
       tag: 'Engenharia',
-      description: 'O layout do painel flutuante e do lightbox possui proteção rigorosa com regras !important e dimensões rígidas, impedindo que o CSS agressivo de redes sociais esmague os botões.',
+      description: 'Layout isolado por regras estritas e Shadow DOM, garantindo que temas e estilos agressivos de páginas terceiras nunca distorçam os controles nem quebrem a interface.',
     },
   ];
 

@@ -196,6 +196,11 @@ export const LiveSimulator: React.FC = () => {
       return;
     }
 
+    // Auto-pause Auto-Miner if active so simulator viewport stops scrolling down!
+    if (isMining) {
+      setIsMining(false);
+    }
+
     setIsFocusMode(false); // Turn off dim if active
 
     const el = document.getElementById(elementId);
@@ -207,6 +212,40 @@ export const LiveSimulator: React.FC = () => {
       }, 3200);
     } else {
       alert('⚠️ Mídia não está visível no momento. Role a página do simulador para carregá-la.');
+    }
+  };
+
+  // Picture-in-Picture & SyncPlay for Videos
+  const handleTriggerPiP = (elementId?: string) => {
+    let target = elementId ? document.getElementById(elementId) : null;
+    if (!target) {
+      target = document.querySelector('video');
+    }
+    if (target && target instanceof HTMLVideoElement) {
+      if (document.pictureInPictureElement) {
+        document.exitPictureInPicture().catch(() => {});
+      } else if (target.requestPictureInPicture) {
+        target.requestPictureInPicture().catch(() => {
+          handlePeek(elementId);
+        });
+      }
+    } else {
+      handlePeek(elementId);
+    }
+  };
+
+  const handleSyncPlay = (elementId?: string) => {
+    handlePeek(elementId);
+    let target = elementId ? document.getElementById(elementId) : null;
+    if (!target) {
+      target = document.querySelector('video');
+    }
+    if (target && target instanceof HTMLVideoElement) {
+      target.muted = false;
+      target.play().catch(() => {
+        target.muted = true;
+        target.play().catch(() => {});
+      });
     }
   };
 
@@ -596,6 +635,8 @@ export const LiveSimulator: React.FC = () => {
               onWorkspaceChange={setWorkspace}
               onOpenArtStudio={setActiveArtMedia}
               onOpenFaceSearch={setActiveFaceSearchMedia}
+              onTriggerPiP={handleTriggerPiP}
+              onSyncPlay={handleSyncPlay}
             />
           </div>
         </div>
@@ -613,6 +654,8 @@ export const LiveSimulator: React.FC = () => {
           onWorkspaceChange={setWorkspace}
           onOpenArtStudio={setActiveArtMedia}
           onOpenFaceSearch={setActiveFaceSearchMedia}
+          onTriggerPiP={handleTriggerPiP}
+          onSyncPlay={handleSyncPlay}
         />
 
         {/* Art Studio Modal */}

@@ -177,18 +177,42 @@ Responda ESTRITAMENTE em formato JSON válido, sem qualquer texto adicional fora
         contentPayload = `${promptText}\n\nNota: Analise com base na URL da imagem: ${imageUrl}`;
       }
 
+      const startTime = Date.now();
       const response = await ai.models.generateContent({
         model: "gemini-2.5-flash",
         contents: contentPayload,
+        config: {
+          responseMimeType: "application/json",
+          temperature: 0.2,
+        },
       });
+      const latencyMs = Date.now() - startTime;
 
-      const responseText = response.text || "{}";
-      const cleanJson = responseText.replace(/```json/g, "").replace(/```/g, "").trim();
-      const parsed = JSON.parse(cleanJson);
+      let parsed: any = {};
+      try {
+        const responseText = response.text || "{}";
+        parsed = JSON.parse(responseText);
+      } catch (parseErr) {
+        const responseText = response.text || "{}";
+        const cleanJson = responseText.replace(/```json/g, "").replace(/```/g, "").trim();
+        parsed = JSON.parse(cleanJson);
+      }
+
+      // LLMOps / Langfuse Tracing Structured Metric Log
+      const tracePayload = {
+        traceName: "nexus-multimodal-media-analysis",
+        model: "gemini-2.5-flash",
+        latencyMs,
+        tokenUsage: response.usageMetadata || null,
+        schemaValid: Boolean(parsed.caption && parsed.palette && parsed.imageToPrompt),
+        timestamp: new Date().toISOString(),
+      };
+      console.log(`[LLMOps Trace]`, JSON.stringify(tracePayload));
 
       res.json({
         success: true,
         source: "gemini-2.5-flash",
+        latencyMs,
         caption: parsed.caption || "Mídia analisada via Nexus AI",
         category: parsed.category || "Fotografia / Mídia Web",
         tags: Array.isArray(parsed.tags) ? parsed.tags : ["web-asset", "nexus-pro"],
@@ -198,9 +222,10 @@ Responda ESTRITAMENTE em formato JSON válido, sem qualquer texto adicional fora
           midjourney: `Cinematic capture of ${title || "subject"}, ultra-detailed, photorealistic --ar 16:9 --v 6.0`,
           flux: `A high-quality image of ${title || "subject"}, fine details, balanced lighting.`,
         },
+        trace: tracePayload,
       });
     } catch (err: any) {
-      console.error("Erro na análise multimodal Gemini:", err);
+      console.error("[LLMOps Error] Erro na análise multimodal Gemini:", err);
       res.json(generateHeuristicData(imageUrl, title));
     }
   });

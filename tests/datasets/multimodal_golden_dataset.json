@@ -1,0 +1,62 @@
+[
+  {
+    "id": "eval-01-ecommerce-sneaker",
+    "title": "Air Jordan 1 Retro High OG Chicago",
+    "imageUrl": "https://images.unsplash.com/photo-1552346154-21d32810aba3?w=800&q=80",
+    "expectedCategory": "Produto E-commerce",
+    "profileTarget": "artist",
+    "evalCriteria": {
+      "mustContainTags": ["sneaker", "footwear", "calçado", "design"],
+      "paletteMinColors": 5,
+      "promptMustInclude": ["--ar", "--v 6.0"]
+    }
+  },
+  {
+    "id": "eval-02-concept-art-cyberpunk",
+    "title": "Cyberpunk Neon Tokyo Alley Rain Concept Art",
+    "imageUrl": "https://images.unsplash.com/photo-1514565131-fce0801e5785?w=800&q=80",
+    "expectedCategory": "Arte Digital",
+    "profileTarget": "artist",
+    "evalCriteria": {
+      "mustContainTags": ["cyberpunk", "neon", "noite", "conceito"],
+      "paletteMinColors": 5,
+      "promptMustInclude": ["volumetric lighting", "cinematic"]
+    }
+  },
+  {
+    "id": "eval-03-ui-dashboard-dark",
+    "title": "Minimalist Dark Mode SaaS Analytics Dashboard UI",
+    "imageUrl": "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800&q=80",
+    "expectedCategory": "Design UI/Web",
+    "profileTarget": "developer",
+    "evalCriteria": {
+      "mustContainTags": ["dashboard", "analytics", "ui", "interface"],
+      "paletteMinColors": 5,
+      "promptMustInclude": ["ui", "minimalist"]
+    }
+  },
+  {
+    "id": "eval-04-portrait-cinematic",
+    "title": "Studio Cinematic Portrait with Dramatic Rim Lighting",
+    "imageUrl": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=800&q=80",
+    "expectedCategory": "Fotografia",
+    "profileTarget": "artist",
+    "evalCriteria": {
+      "mustContainTags": ["retrato", "iluminação", "fotografia", "estúdio"],
+      "paletteMinColors": 5,
+      "promptMustInclude": ["portrait", "8k"]
+    }
+  },
+  {
+    "id": "eval-05-forensic-social-post",
+    "title": "Screenshot de Conversa Viral em Rede Social",
+    "imageUrl": "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=800&q=80",
+    "expectedCategory": "Tecnologia",
+    "profileTarget": "researcher",
+    "evalCriteria": {
+      "mustContainTags": ["mídia", "digital", "comunicação"],
+      "paletteMinColors": 3,
+      "promptMustInclude": ["composition"]
+    }
+  }
+]

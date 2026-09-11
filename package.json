@@ -10,6 +10,8 @@
     "preview": "vite preview",
     "clean": "rm -rf dist server.js",
     "lint": "tsc --noEmit",
+    "test": "npx tsx scripts/run-unit-tests.ts",
+    "eval:ai": "npx tsx scripts/eval-ai-pipeline.ts",
     "build:extension": "vite build --config vite.extension.config.ts && npx tsx scripts/sync-extension.ts",
     "extension:sync": "npx tsx scripts/sync-extension.ts"
   },
