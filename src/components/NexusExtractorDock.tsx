@@ -390,15 +390,15 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
   });
 
   // Window placement & resizing states (Fluid 60FPS Drag & Resize)
-  const [position, setPosition] = useState<{ x: number; y: number }>({ x: 24, y: 24 });
+  const [position, setPosition] = useState<{ x: number; y: number }>({ x: 24, y: 76 });
   const [dockSize, setDockSize] = useState<{ width: number; height: number }>({ width: 580, height: 720 });
   const [isDragging, setIsDragging] = useState<boolean>(false);
   const [resizingDirection, setResizingDirection] = useState<string | null>(null);
   const dragStartRef = useRef<{ x: number; y: number; posX: number; posY: number; startW: number; startH: number }>({
-    x: 0,
-    y: 0,
+    x: 24,
+    y: 76,
     posX: 24,
-    posY: 24,
+    posY: 76,
     startW: 580,
     startH: 720,
   });
@@ -1033,19 +1033,6 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
             <Search className="w-3.5 h-3.5" />
           </button>
 
-          <button
-            onClick={() => {
-              if (typeof window !== 'undefined') {
-                window.postMessage({ type: 'NEXUS_TOGGLE_LENS' }, '*');
-                window.parent?.postMessage({ type: 'NEXUS_TOGGLE_LENS' }, '*');
-              }
-            }}
-            className="px-2 py-1 rounded-lg bg-cyan-950/60 hover:bg-cyan-900/80 border border-cyan-500/30 text-cyan-300 hover:text-cyan-100 text-[10px] font-semibold flex items-center gap-1.5 transition-all cursor-pointer shrink-0"
-            title="Nexus Lens — Recortar e Analisar na Tela (Alt + S)"
-          >
-            <Crop className="w-3 h-3 text-cyan-400" />
-            <span className="hidden sm:inline">Nexus Lens</span>
-          </button>
 
           <button
             onClick={() => setIsCommandPaletteOpen(true)}

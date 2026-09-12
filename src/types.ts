@@ -164,6 +164,55 @@ export interface FaviconExportItem {
   dataUrl: string;
 }
 
+export interface RawScrapedComment {
+  id: string;
+  author: string;
+  avatar?: string;
+  text: string;
+  timestamp?: string;
+  upvotes?: number;
+  platform?: string;
+}
+
+export interface ScrapedSourceData {
+  url: string;
+  domain: string;
+  title: string;
+  author?: string;
+  publishedAt?: string;
+  mainTextExcerpt: string;
+  commentsCount: number;
+  comments: RawScrapedComment[];
+  status: 'scraped' | 'failed' | 'cached';
+  error?: string;
+}
+
+export interface AnalyzedComment {
+  id: string;
+  author: string;
+  text: string;
+  platform: string;
+  sentiment: 'positive' | 'neutral' | 'negative' | 'critical' | 'technical';
+  relevanceScore: number; // 0 a 100
+  topicCategory: string;
+  highlightReason?: string;
+}
+
+export interface CommentTopicCluster {
+  topicName: string;
+  percentage: number;
+  description: string;
+  representativeQuote: string;
+}
+
+export interface AudienceProfile {
+  name: string;
+  percentage: number;
+  keyInterests: string[];
+  engagementType: string;
+  demographicContext: string;
+}
+
 export interface NexusOriginDossier {
   entityName: string;
   contextSummary: string;
@@ -182,6 +231,15 @@ export interface NexusOriginDossier {
     queryUrl: string;
     notes: string;
   }[];
+  publicSentimentSummary?: {
+    dominantSentiment: string;
+    overallTone: string;
+    summaryText: string;
+    topicClusters: CommentTopicCluster[];
+  };
+  audienceProfiles?: AudienceProfile[];
+  curatedComments?: AnalyzedComment[];
+  scrapedSources?: ScrapedSourceData[];
   forensicMetadata: {
     aspectRatio: string;
     dimensions: string;
@@ -197,3 +255,4 @@ export interface NexusOriginDossier {
     bingVisual: string;
   };
 }
+

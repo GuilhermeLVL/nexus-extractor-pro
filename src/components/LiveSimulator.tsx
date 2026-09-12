@@ -4,7 +4,6 @@ import { MediaItem, SimulatedWebsite } from '../types';
 import { NexusExtractorDock } from './NexusExtractorDock';
 import { LightboxModal } from './LightboxModal';
 import { ArtStudioModal } from './ArtStudioModal';
-import { ReverseSearchModal } from './ReverseSearchModal';
 import { AiAnalysisModal } from './AiAnalysisModal';
 import { InlineMediaAccordion } from './InlineMediaAccordion';
 import { NexusLensOverlay } from './NexusLensOverlay';
@@ -24,7 +23,7 @@ export const LiveSimulator: React.FC = () => {
   const activeSite: SimulatedWebsite = SIMULATED_WEBSITES[activeSiteIndex];
 
   const [dockOpen, setDockOpen] = useState<boolean>(true);
-  const [inlineBadgesOpen, setInlineBadgesOpen] = useState<boolean>(true);
+  const [inlineBadgesOpen, setInlineBadgesOpen] = useState<boolean>(false);
   const [isMining, setIsMining] = useState<boolean>(false);
   const [isFocusMode, setIsFocusMode] = useState<boolean>(false);
   const [isSniperMode, setIsSniperMode] = useState<boolean>(false);
@@ -33,7 +32,6 @@ export const LiveSimulator: React.FC = () => {
   // Workspace State
   const [workspace, setWorkspace] = useState<'user' | 'artist' | 'dev' | 'researcher'>('user');
   const [activeArtMedia, setActiveArtMedia] = useState<MediaItem | null>(null);
-  const [activeReverseSearchMedia, setActiveReverseSearchMedia] = useState<MediaItem | null>(null);
   const [activeAiMedia, setActiveAiMedia] = useState<MediaItem | null>(null);
 
   // Sniper Tooltip State
@@ -60,6 +58,12 @@ export const LiveSimulator: React.FC = () => {
     setDossierTarget({ url: croppedDataUrl, dims });
     setDossierOpen(true);
     setLensOpen(false);
+  };
+
+  const handleOpenItemDossier = (item: MediaItem) => {
+    const url = item.src || item.thumbSrc || '';
+    const dims = `${item.width || 480}x${item.height || 480}px`;
+    handleLaunchDossier(url, dims);
   };
 
   // Keyboard shortcut for Nexus Lens (Alt + S)
@@ -627,7 +631,7 @@ export const LiveSimulator: React.FC = () => {
                                 elementId: `media-${post.id}-${mIdx + 1}`,
                               }}
                               onDownload={(item) => handleDownloadSingle(item)}
-                              onReverseSearch={(item) => setActiveReverseSearchMedia(item)}
+                              onReverseSearch={handleOpenItemDossier}
                               onAnalyzeAI={(item) => setActiveAiMedia(item)}
                               onOpenArtStudio={(item) => setActiveArtMedia(item)}
                               onOpenLightbox={(item) => openLightbox(item)}
@@ -736,7 +740,7 @@ export const LiveSimulator: React.FC = () => {
                                             elementId: `comment-gif-${post.id}`,
                                           }}
                                           onDownload={(item) => handleDownloadSingle(item)}
-                                          onReverseSearch={(item) => setActiveReverseSearchMedia(item)}
+                                          onReverseSearch={handleOpenItemDossier}
                                           onAnalyzeAI={(item) => setActiveAiMedia(item)}
                                           onOpenArtStudio={(item) => setActiveArtMedia(item)}
                                           onOpenLightbox={(item) => openLightbox(item)}
@@ -813,15 +817,6 @@ export const LiveSimulator: React.FC = () => {
           />
         )}
 
-        {/* Reverse Search Modal */}
-        {activeReverseSearchMedia && (
-          <ReverseSearchModal
-            item={activeReverseSearchMedia}
-            isOpen={true}
-            onClose={() => setActiveReverseSearchMedia(null)}
-            mediaList={mediaList}
-          />
-        )}
 
         {/* AI Vision Multimodal Analysis Modal */}
         {activeAiMedia && (
