@@ -44,6 +44,35 @@ export const SIMULATED_WEBSITES: SimulatedWebsite[] = [
         ],
       },
       {
+        id: 'post-re-dlss',
+        author: {
+          name: 'Gaming & Tech Insights',
+          handle: '@digital_foundry_fan',
+          avatar: 'https://images.unsplash.com/photo-1566492031773-4f4e44671857?w=150&auto=format&fit=crop&q=80',
+        },
+        timeAgo: 'há 10 min',
+        caption: 'Comparativo gráfico: Reconstrução facial em Resident Evil Zero Remaster com DLSS 5 On vs Off. Olhem o nível de detalhe nos olhos da Rebecca Chambers!',
+        media: [
+          {
+            type: 'img',
+            src: 'https://images.unsplash.com/photo-1542751371-adc38448a05e?w=1200&auto=format&fit=crop&q=80',
+            alt: 'Comparativo Rebecca Chambers Resident Evil Zero com DLSS 5 On',
+            width: 1280,
+            height: 720,
+          },
+        ],
+        likes: 1840,
+        commentsCount: 92,
+        commentsHidden: true,
+        hiddenComments: [
+          {
+            author: 'Leon Kennedy Fan',
+            avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&auto=format&fit=crop&q=80',
+            text: 'O jogo original do GameCube de 2002 já era lindo, mas o remaster com upscaling ficou absurdo!',
+          },
+        ],
+      },
+      {
         id: 'post-2',
         author: {
           name: 'Tech & Motion Studios',

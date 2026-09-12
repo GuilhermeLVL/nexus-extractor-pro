@@ -164,3 +164,36 @@ export interface FaviconExportItem {
   dataUrl: string;
 }
 
+export interface NexusOriginDossier {
+  entityName: string;
+  contextSummary: string;
+  category: string;
+  earliestDateEstimate?: string;
+  primarySourceEstimate?: string;
+  provenanceTimeline: {
+    period: string;
+    event: string;
+    description: string;
+    sourceType?: 'original' | 'remaster' | 'viral' | 'current';
+  }[];
+  crossPlatformFootprint: {
+    platform: string;
+    relevance: 'high' | 'medium' | 'low';
+    queryUrl: string;
+    notes: string;
+  }[];
+  forensicMetadata: {
+    aspectRatio: string;
+    dimensions: string;
+    pHashEstimate: string;
+    verdict: string;
+    colorPalette: string[];
+  };
+  markdownDossier: string;
+  directSearchLinks: {
+    googleLens: string;
+    tineye: string;
+    yandex: string;
+    bingVisual: string;
+  };
+}

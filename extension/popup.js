@@ -41,6 +41,8 @@ document.addEventListener('DOMContentLoaded', () => {
   const statusDesc = document.getElementById('statusDesc');
   const controlsGroup = document.getElementById('controlsGroup');
   const autoLoadToggle = document.getElementById('autoLoadToggle');
+  const modeDockToggle = document.getElementById('modeDockToggle');
+  const modeInlineToggle = document.getElementById('modeInlineToggle');
 
   function updateStatusUI(isEnabled) {
     if (isEnabled) {
@@ -60,13 +62,18 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Load saved preferences from chrome.storage
   if (typeof chrome !== 'undefined' && chrome.storage?.local) {
-    chrome.storage.local.get(['nexus_disabled', 'nexus_auto_load'], (res) => {
+    chrome.storage.local.get(['nexus_disabled', 'nexus_auto_load', 'nexus_mode_dock', 'nexus_mode_inline'], (res) => {
       const isDisabled = Boolean(res.nexus_disabled);
       masterToggle.checked = !isDisabled;
       updateStatusUI(!isDisabled);
 
       const autoLoad = Boolean(res.nexus_auto_load);
       autoLoadToggle.checked = autoLoad;
+
+      const modeDock = res.nexus_mode_dock !== undefined ? Boolean(res.nexus_mode_dock) : true;
+      const modeInline = res.nexus_mode_inline !== undefined ? Boolean(res.nexus_mode_inline) : true;
+      if (modeDockToggle) modeDockToggle.checked = modeDock;
+      if (modeInlineToggle) modeInlineToggle.checked = modeInline;
 
       // If disabled, immediately ensure the active tab and all tabs purge and close the dock
       if (isDisabled) {
@@ -91,6 +98,31 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
+  // Display Modes Listeners
+  if (modeDockToggle) {
+    modeDockToggle.addEventListener('change', () => {
+      const isChecked = modeDockToggle.checked;
+      if (typeof chrome !== 'undefined' && chrome.storage?.local) {
+        chrome.storage.local.set({ nexus_mode_dock: isChecked }, () => {
+          sendTabMessage({ action: 'SET_MODE_DOCK', enabled: isChecked });
+          broadcastMessage({ action: 'SET_MODE_DOCK', enabled: isChecked });
+        });
+      }
+    });
+  }
+
+  if (modeInlineToggle) {
+    modeInlineToggle.addEventListener('change', () => {
+      const isChecked = modeInlineToggle.checked;
+      if (typeof chrome !== 'undefined' && chrome.storage?.local) {
+        chrome.storage.local.set({ nexus_mode_inline: isChecked }, () => {
+          sendTabMessage({ action: 'SET_MODE_INLINE', enabled: isChecked });
+          broadcastMessage({ action: 'SET_MODE_INLINE', enabled: isChecked });
+        });
+      }
+    });
+  }
+
   // Auto-Load preference toggle
   autoLoadToggle.addEventListener('change', () => {
     const autoLoad = autoLoadToggle.checked;
@@ -112,4 +144,9 @@ document.addEventListener('DOMContentLoaded', () => {
   document.getElementById('btnDeepMiner').addEventListener('click', () => triggerAction('toggleMining'));
   document.getElementById('btnFocusMode').addEventListener('click', () => triggerAction('toggleFocus'));
   document.getElementById('btnQuickScan').addEventListener('click', () => triggerAction('scanNow'));
+
+  const btnQuickLens = document.getElementById('btnQuickLens');
+  if (btnQuickLens) {
+    btnQuickLens.addEventListener('click', () => triggerAction('TOGGLE_NEXUS_LENS'));
+  }
 });

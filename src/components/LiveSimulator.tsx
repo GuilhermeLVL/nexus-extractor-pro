@@ -4,10 +4,15 @@ import { MediaItem, SimulatedWebsite } from '../types';
 import { NexusExtractorDock } from './NexusExtractorDock';
 import { LightboxModal } from './LightboxModal';
 import { ArtStudioModal } from './ArtStudioModal';
+import { ReverseSearchModal } from './ReverseSearchModal';
+import { AiAnalysisModal } from './AiAnalysisModal';
+import { InlineMediaAccordion } from './InlineMediaAccordion';
+import { NexusLensOverlay } from './NexusLensOverlay';
+import { NexusOriginDossierPanel } from './NexusOriginDossierPanel';
 import { 
   Globe, RotateCw, Shield, Layers, ChevronRight, MessageSquare, 
   Heart, Share2, Play, ExternalLink, Sparkles, SlidersHorizontal, 
-  CheckCircle2, ArrowDown
+  CheckCircle2, ArrowDown, Eye, Maximize2, Crop, Compass
 } from 'lucide-react';
 
 import { useTheme } from '../context/ThemeContext';
@@ -19,6 +24,7 @@ export const LiveSimulator: React.FC = () => {
   const activeSite: SimulatedWebsite = SIMULATED_WEBSITES[activeSiteIndex];
 
   const [dockOpen, setDockOpen] = useState<boolean>(true);
+  const [inlineBadgesOpen, setInlineBadgesOpen] = useState<boolean>(true);
   const [isMining, setIsMining] = useState<boolean>(false);
   const [isFocusMode, setIsFocusMode] = useState<boolean>(false);
   const [isSniperMode, setIsSniperMode] = useState<boolean>(false);
@@ -27,6 +33,8 @@ export const LiveSimulator: React.FC = () => {
   // Workspace State
   const [workspace, setWorkspace] = useState<'user' | 'artist' | 'dev' | 'researcher'>('user');
   const [activeArtMedia, setActiveArtMedia] = useState<MediaItem | null>(null);
+  const [activeReverseSearchMedia, setActiveReverseSearchMedia] = useState<MediaItem | null>(null);
+  const [activeAiMedia, setActiveAiMedia] = useState<MediaItem | null>(null);
 
   // Sniper Tooltip State
   const [sniperTarget, setSniperTarget] = useState<{ src: string, type: 'img' | 'video', x: number, y: number, id: string } | null>(null);
@@ -42,6 +50,29 @@ export const LiveSimulator: React.FC = () => {
 
   // Simulator scroll container ref
   const viewportRef = useRef<HTMLDivElement>(null);
+
+  // Nexus Lens Screen Snip & Origin Dossier State
+  const [lensOpen, setLensOpen] = useState<boolean>(false);
+  const [dossierOpen, setDossierOpen] = useState<boolean>(false);
+  const [dossierTarget, setDossierTarget] = useState<{ url: string; dims: string } | null>(null);
+
+  const handleLaunchDossier = (croppedDataUrl: string, dims: string) => {
+    setDossierTarget({ url: croppedDataUrl, dims });
+    setDossierOpen(true);
+    setLensOpen(false);
+  };
+
+  // Keyboard shortcut for Nexus Lens (Alt + S)
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.altKey && (e.key === 's' || e.key === 'S')) {
+        e.preventDefault();
+        setLensOpen((prev) => !prev);
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, []);
 
   // Comments visibility state for posts (for Deep Miner simulation)
   const [expandedComments, setExpandedComments] = useState<Record<string, boolean>>({});
@@ -401,17 +432,48 @@ export const LiveSimulator: React.FC = () => {
                 <RotateCw className="w-4 h-4" />
               </button>
 
-              <button
-                onClick={() => setDockOpen(!dockOpen)}
-                className={`px-3 py-1.5 rounded-md text-xs font-bold flex items-center gap-1.5 border transition-all ${
-                  dockOpen
-                    ? isDark ? 'bg-neutral-800 border-neutral-700 text-white' : 'bg-neutral-200 border-neutral-300 text-neutral-900'
-                    : isDark ? 'bg-transparent border-neutral-800 text-neutral-400 hover:bg-neutral-800' : 'bg-transparent border-neutral-200 text-neutral-600 hover:bg-neutral-100'
-                }`}
-              >
-                <Layers className="w-3.5 h-3.5" />
-                {dockOpen ? 'Dock Ativa' : 'Abrir Dock'}
-              </button>
+              {/* Dual View Modes Toggles */}
+              <div className="flex items-center gap-1.5 border-l border-neutral-700/50 pl-2">
+                <button
+                  onClick={() => setDockOpen(!dockOpen)}
+                  className={`px-2.5 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1.5 border transition-all ${
+                    dockOpen
+                      ? isDark ? 'bg-cyan-950/60 border-cyan-500/50 text-cyan-400 shadow-sm' : 'bg-cyan-50 border-cyan-300 text-cyan-800'
+                      : isDark ? 'bg-transparent border-neutral-800 text-neutral-400 hover:bg-neutral-800' : 'bg-transparent border-neutral-200 text-neutral-600 hover:bg-neutral-100'
+                  }`}
+                  title="Modo 1: Abrir / Ocultar Painel Flutuante (Dock Extractor)"
+                >
+                  <Layers className="w-3.5 h-3.5" />
+                  <span>Dock Lateral</span>
+                </button>
+
+                <button
+                  onClick={() => setInlineBadgesOpen(!inlineBadgesOpen)}
+                  className={`px-2.5 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1.5 border transition-all ${
+                    inlineBadgesOpen
+                      ? isDark ? 'bg-purple-950/60 border-purple-500/50 text-purple-400 shadow-sm' : 'bg-purple-50 border-purple-300 text-purple-800'
+                      : isDark ? 'bg-transparent border-neutral-800 text-neutral-400 hover:bg-neutral-800' : 'bg-transparent border-neutral-200 text-neutral-600 hover:bg-neutral-100'
+                  }`}
+                  title="Modo 2: Injetar Botões Minimalistas Inline nas Mídias (Acordeão no Feed)"
+                >
+                  <Sparkles className="w-3.5 h-3.5" />
+                  <span>Botões Inline (Feed)</span>
+                </button>
+
+                <button
+                  onClick={() => setLensOpen(!lensOpen)}
+                  className={`px-3 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1.5 border transition-all ${
+                    lensOpen
+                      ? 'bg-gradient-to-r from-cyan-500 to-indigo-600 text-white border-transparent shadow-md shadow-cyan-500/20'
+                      : isDark ? 'bg-indigo-950/50 border-indigo-500/40 text-indigo-300 hover:bg-indigo-900/60' : 'bg-indigo-50 border-indigo-200 text-indigo-700 hover:bg-indigo-100'
+                  }`}
+                  title="Nexus Lens: Ferramenta de Seleção e Recorte na Tela (Atalho: Alt + S)"
+                >
+                  <Crop className="w-3.5 h-3.5 text-cyan-400" />
+                  <span>Nexus Lens</span>
+                  <span className="text-[9px] px-1 py-0.2 rounded bg-black/30 font-mono opacity-80">Alt+S</span>
+                </button>
+              </div>
             </div>
           </div>
 
@@ -553,6 +615,27 @@ export const LiveSimulator: React.FC = () => {
                               onMouseLeave={handleMediaLeave}
                             />
                           )}
+                          {/* In-Page Minimalist Accordion Badge */}
+                          {inlineBadgesOpen && (
+                            <InlineMediaAccordion
+                              media={m}
+                              postContext={{
+                                authorName: post.author.name,
+                                authorHandle: post.author.handle,
+                                caption: post.caption,
+                                timeAgo: post.timeAgo,
+                                elementId: `media-${post.id}-${mIdx + 1}`,
+                              }}
+                              onDownload={(item) => handleDownloadSingle(item)}
+                              onReverseSearch={(item) => setActiveReverseSearchMedia(item)}
+                              onAnalyzeAI={(item) => setActiveAiMedia(item)}
+                              onOpenArtStudio={(item) => setActiveArtMedia(item)}
+                              onOpenLightbox={(item) => openLightbox(item)}
+                              onTriggerPiP={handleTriggerPiP}
+                              isDark={isDark}
+                            />
+                          )}
+
                           <span className={`absolute bottom-2 right-2 px-2 py-0.5 rounded text-[10px] uppercase font-bold backdrop-blur-md border ${
                             isDark ? 'bg-neutral-950/60 text-neutral-300 border-neutral-800' : 'bg-white/80 text-neutral-700 border-neutral-200'
                           }`}>
@@ -644,6 +727,22 @@ export const LiveSimulator: React.FC = () => {
                                         alt="GIF de resposta"
                                         className="w-full h-auto object-cover"
                                       />
+                                      {inlineBadgesOpen && (
+                                        <InlineMediaAccordion
+                                          media={{ src: comment.gifUrl, type: 'img', alt: 'GIF de comentário' }}
+                                          postContext={{
+                                            authorName: comment.author,
+                                            caption: comment.text,
+                                            elementId: `comment-gif-${post.id}`,
+                                          }}
+                                          onDownload={(item) => handleDownloadSingle(item)}
+                                          onReverseSearch={(item) => setActiveReverseSearchMedia(item)}
+                                          onAnalyzeAI={(item) => setActiveAiMedia(item)}
+                                          onOpenArtStudio={(item) => setActiveArtMedia(item)}
+                                          onOpenLightbox={(item) => openLightbox(item)}
+                                          isDark={isDark}
+                                        />
+                                      )}
                                     </div>
                                   )}
                                 </div>
@@ -678,6 +777,14 @@ export const LiveSimulator: React.FC = () => {
               onTriggerPiP={handleTriggerPiP}
               onSyncPlay={handleSyncPlay}
             />
+
+            {/* Nexus Lens Screen Snip Tool Overlay */}
+            <NexusLensOverlay
+              isOpen={lensOpen}
+              containerRef={viewportRef}
+              onClose={() => setLensOpen(false)}
+              onLaunchDossier={handleLaunchDossier}
+            />
           </div>
         </div>
 
@@ -705,6 +812,37 @@ export const LiveSimulator: React.FC = () => {
             onClose={() => setActiveArtMedia(null)}
           />
         )}
+
+        {/* Reverse Search Modal */}
+        {activeReverseSearchMedia && (
+          <ReverseSearchModal
+            item={activeReverseSearchMedia}
+            isOpen={true}
+            onClose={() => setActiveReverseSearchMedia(null)}
+            mediaList={mediaList}
+          />
+        )}
+
+        {/* AI Vision Multimodal Analysis Modal */}
+        {activeAiMedia && (
+          <AiAnalysisModal
+            item={activeAiMedia}
+            isOpen={true}
+            onClose={() => setActiveAiMedia(null)}
+          />
+        )}
+
+        {/* Nexus Origin Dossier Side Panel */}
+        <NexusOriginDossierPanel
+          isOpen={dossierOpen}
+          croppedImageUrl={dossierTarget?.url || null}
+          dimensions={dossierTarget?.dims}
+          contextTitle={activeSite.posts.find(p => p.id === 'post-re-dlss')?.caption || activeSite.posts[0]?.caption || 'Comparativo Visual'}
+          onClose={() => {
+            setDossierOpen(false);
+            setDossierTarget(null);
+          }}
+        />
 
       </div>
     </section>

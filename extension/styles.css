@@ -547,3 +547,134 @@
   50% { box-shadow: 0 0 45px rgba(0, 210, 255, 0.9); }
   100% { box-shadow: 0 0 20px rgba(0, 210, 255, 0.5); }
 }
+
+/* In-DOM Inline Media Badges & Accordion */
+.nexus-inline-badge-container {
+  position: absolute !important;
+  top: 8px !important;
+  right: 8px !important;
+  z-index: 2147483640 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-end !important;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+  user-select: none !important;
+  pointer-events: auto !important;
+  transition: opacity 0.2s ease !important;
+}
+.nexus-inline-trigger-btn {
+  width: 32px !important;
+  height: 32px !important;
+  border-radius: 50% !important;
+  background: rgba(10, 14, 23, 0.72) !important;
+  border: 1.5px solid rgba(0, 210, 255, 0.45) !important;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.5) !important;
+  cursor: pointer !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  opacity: 0.65 !important;
+  backdrop-filter: blur(8px) !important;
+  -webkit-backdrop-filter: blur(8px) !important;
+  transition: opacity 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease !important;
+}
+.nexus-inline-trigger-btn:hover {
+  opacity: 1 !important;
+  transform: scale(1.08) !important;
+  border-color: #00d2ff !important;
+  box-shadow: 0 0 16px rgba(0, 210, 255, 0.6), 0 4px 20px rgba(0, 0, 0, 0.7) !important;
+}
+.nexus-inline-trigger-btn svg {
+  width: 15px !important;
+  height: 15px !important;
+  color: #00d2ff !important;
+  transition: transform 0.25s ease !important;
+}
+.nexus-inline-trigger-btn:hover svg {
+  transform: rotate(20deg) scale(1.1) !important;
+}
+.nexus-inline-accordion-bar {
+  display: none;
+  align-items: center !important;
+  gap: 3px !important;
+  background: rgba(8, 11, 18, 0.95) !important;
+  border: 1px solid rgba(0, 210, 255, 0.45) !important;
+  border-radius: 24px !important;
+  padding: 3px 6px !important;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8), 0 0 15px rgba(0, 210, 255, 0.2) !important;
+  backdrop-filter: blur(16px) !important;
+  -webkit-backdrop-filter: blur(16px) !important;
+  animation: nexusAccordionSlide 0.22s cubic-bezier(0.16, 1, 0.3, 1) !important;
+  max-width: 90vw !important;
+  overflow-x: auto !important;
+}
+@keyframes nexusAccordionSlide {
+  from { opacity: 0; transform: scale(0.92) translateY(-4px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+.nexus-inline-accordion-bar.is-open {
+  display: flex !important;
+}
+.nexus-inline-act-btn {
+  display: flex !important;
+  align-items: center !important;
+  gap: 5px !important;
+  background: transparent !important;
+  border: none !important;
+  color: #e2e8f0 !important;
+  padding: 5px 9px !important;
+  border-radius: 18px !important;
+  font-size: 11px !important;
+  font-weight: 500 !important;
+  cursor: pointer !important;
+  transition: all 0.15s ease !important;
+  white-space: nowrap !important;
+}
+.nexus-inline-act-btn:hover {
+  background: rgba(0, 210, 255, 0.15) !important;
+  color: #38bdf8 !important;
+}
+.nexus-inline-act-btn.primary {
+  color: #00d2ff !important;
+  font-weight: 600 !important;
+}
+.nexus-inline-act-btn.primary:hover {
+  background: rgba(0, 210, 255, 0.25) !important;
+}
+.nexus-inline-act-btn svg {
+  width: 13px !important;
+  height: 13px !important;
+  flex-shrink: 0 !important;
+}
+.nexus-inline-close-btn {
+  width: 22px !important;
+  height: 22px !important;
+  border-radius: 50% !important;
+  background: transparent !important;
+  border: none !important;
+  color: #94a3b8 !important;
+  cursor: pointer !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  transition: all 0.15s ease !important;
+}
+.nexus-inline-close-btn:hover {
+  background: rgba(255, 255, 255, 0.1) !important;
+  color: #fff !important;
+}
+.nexus-inline-toast {
+  position: absolute !important;
+  top: -36px !important;
+  right: 0 !important;
+  background: linear-gradient(135deg, #0284c7, #0369a1) !important;
+  color: #ffffff !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  padding: 5px 10px !important;
+  border-radius: 6px !important;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.5) !important;
+  pointer-events: none !important;
+  white-space: nowrap !important;
+  z-index: 2147483645 !important;
+}

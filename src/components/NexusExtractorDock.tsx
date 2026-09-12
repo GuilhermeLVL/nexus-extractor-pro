@@ -1034,6 +1034,20 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
           </button>
 
           <button
+            onClick={() => {
+              if (typeof window !== 'undefined') {
+                window.postMessage({ type: 'NEXUS_TOGGLE_LENS' }, '*');
+                window.parent?.postMessage({ type: 'NEXUS_TOGGLE_LENS' }, '*');
+              }
+            }}
+            className="px-2 py-1 rounded-lg bg-cyan-950/60 hover:bg-cyan-900/80 border border-cyan-500/30 text-cyan-300 hover:text-cyan-100 text-[10px] font-semibold flex items-center gap-1.5 transition-all cursor-pointer shrink-0"
+            title="Nexus Lens — Recortar e Analisar na Tela (Alt + S)"
+          >
+            <Crop className="w-3 h-3 text-cyan-400" />
+            <span className="hidden sm:inline">Nexus Lens</span>
+          </button>
+
+          <button
             onClick={() => setIsCommandPaletteOpen(true)}
             className="hidden min-[840px]:flex px-2 py-1 rounded-lg bg-zinc-900 hover:bg-zinc-800 border border-white/5 text-zinc-400 hover:text-zinc-200 text-[10px] font-mono items-center gap-1 transition-all cursor-pointer shrink-0"
             title="Paleta de Comandos (⌘K)"

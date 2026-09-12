@@ -9,8 +9,18 @@
     "scripting",
     "downloads",
     "storage",
-    "webRequest"
+    "webRequest",
+    "contextMenus"
   ],
+  "commands": {
+    "trigger_nexus_lens": {
+      "suggested_key": {
+        "default": "Alt+S",
+        "mac": "Alt+S"
+      },
+      "description": "Ativar Nexus Lens (Recorte e Dossiê Visual)"
+    }
+  },
   "host_permissions": [
     "<all_urls>"
   ],
