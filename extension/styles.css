@@ -2,7 +2,7 @@
 :root {
   --nexus-primary: #00d2ff;
   --nexus-secondary: #3b82f6;
-  --nexus-purple: #a855f7;
+  --nexus-cyan: #00d2ff;
   --nexus-emerald: #10b981;
   --nexus-amber: #f59e0b;
   --nexus-bg: rgba(13, 17, 23, 0.98);
@@ -134,9 +134,9 @@
 }
 
 .nexus-ws-tab.active.artist {
-  background: rgba(168, 85, 247, 0.18) !important;
-  border-color: rgba(168, 85, 247, 0.4) !important;
-  color: #d8b4fe !important;
+  background: rgba(0, 210, 255, 0.18) !important;
+  border-color: rgba(0, 210, 255, 0.4) !important;
+  color: #a5f3fc !important;
 }
 
 .nexus-ws-tab.active.dev {
@@ -196,13 +196,13 @@
   color: var(--nexus-primary) !important;
 }
 
-.gal-btn.purple {
-  background: rgba(168, 85, 247, 0.15) !important;
-  border-color: rgba(168, 85, 247, 0.3) !important;
-  color: #c084fc !important;
+.gal-btn.cyan {
+  background: rgba(0, 210, 255, 0.15) !important;
+  border-color: rgba(0, 210, 255, 0.3) !important;
+  color: #67e8f9 !important;
 }
-.gal-btn.purple:hover {
-  background: rgba(168, 85, 247, 0.28) !important;
+.gal-btn.cyan:hover {
+  background: rgba(0, 210, 255, 0.28) !important;
 }
 
 .gal-btn.emerald {

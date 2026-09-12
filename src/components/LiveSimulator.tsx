@@ -4,7 +4,6 @@ import { MediaItem, SimulatedWebsite } from '../types';
 import { NexusExtractorDock } from './NexusExtractorDock';
 import { LightboxModal } from './LightboxModal';
 import { ArtStudioModal } from './ArtStudioModal';
-import { FaceScenarioModal } from './FaceScenarioModal';
 import { 
   Globe, RotateCw, Shield, Layers, ChevronRight, MessageSquare, 
   Heart, Share2, Play, ExternalLink, Sparkles, SlidersHorizontal, 
@@ -28,7 +27,6 @@ export const LiveSimulator: React.FC = () => {
   // Workspace State
   const [workspace, setWorkspace] = useState<'user' | 'artist' | 'dev' | 'researcher'>('user');
   const [activeArtMedia, setActiveArtMedia] = useState<MediaItem | null>(null);
-  const [activeFaceSearchMedia, setActiveFaceSearchMedia] = useState<MediaItem | null>(null);
 
   // Sniper Tooltip State
   const [sniperTarget, setSniperTarget] = useState<{ src: string, type: 'img' | 'video', x: number, y: number, id: string } | null>(null);
@@ -66,6 +64,27 @@ export const LiveSimulator: React.FC = () => {
           height: m.height,
           elementId: `media-${post.id}-${idCounter}`,
           originTag: m.type === 'video' ? 'video' : 'img',
+          postUrl: `https://pulse.social/@${post.author.handle.replace('@', '')}/status/${post.id}`,
+          sourceDomain: 'pulse.social',
+          contextualData: {
+            author: {
+              name: post.author.name,
+              handle: post.author.handle,
+              avatar: post.author.avatar,
+            },
+            publishedAt: {
+              raw: post.timeAgo,
+            },
+            caption: post.caption,
+            commentsCount: post.commentsCount,
+            commentsSample: post.hiddenComments?.map((hc, idx) => ({
+              id: `hc-${idx}`,
+              author: hc.author,
+              avatar: hc.avatar,
+              text: hc.text,
+              hasAttachment: Boolean(hc.gifUrl),
+            })),
+          },
         });
       });
 
@@ -80,6 +99,15 @@ export const LiveSimulator: React.FC = () => {
         height: 150,
         elementId: `avatar-${post.id}`,
         originTag: 'img',
+        sourceDomain: 'pulse.social',
+        contextualData: {
+          author: {
+            name: post.author.name,
+            handle: post.author.handle,
+            avatar: post.author.avatar,
+          },
+          caption: `Foto de perfil de ${post.author.name} (${post.author.handle})`,
+        },
       });
 
       // Add comment media if expanded
@@ -90,12 +118,24 @@ export const LiveSimulator: React.FC = () => {
               id: idCounter++,
               src: c.gifUrl,
               type: 'gif',
-              title: `GIF de comentário por ${c.author}`,
+              title: `Evidência em resposta: ${c.text}`,
               alt: 'GIF de comentário',
               width: 480,
               height: 270,
               elementId: `comment-gif-${post.id}`,
               originTag: 'img',
+              postUrl: `https://pulse.social/@${post.author.handle.replace('@', '')}/status/${post.id}`,
+              sourceDomain: 'pulse.social',
+              contextualData: {
+                author: {
+                  name: c.author,
+                  avatar: c.avatar,
+                },
+                caption: `Anexo de resposta por ${c.author}: "${c.text}"`,
+                isCommentAttachment: true,
+                parentCommentText: c.text,
+                parentPostUrl: `https://pulse.social/@${post.author.handle.replace('@', '')}/status/${post.id}`,
+              },
             });
           }
           list.push({
@@ -108,6 +148,7 @@ export const LiveSimulator: React.FC = () => {
             height: 100,
             elementId: `comment-avatar-${post.id}`,
             originTag: 'img',
+            sourceDomain: 'pulse.social',
           });
         });
       }
@@ -211,7 +252,7 @@ export const LiveSimulator: React.FC = () => {
         setHighlightedElementId(null);
       }, 3200);
     } else {
-      alert('⚠️ Mídia não está visível no momento. Role a página do simulador para carregá-la.');
+      alert('Mídia não está visível no momento. Role a página do simulador para carregá-la.');
     }
   };
 
@@ -389,8 +430,8 @@ export const LiveSimulator: React.FC = () => {
             {/* Sniper Hover Tooltip Overlay */}
             {isSniperMode && sniperTarget && (
               <div 
-                className={`fixed z-40 px-3 py-1.5 rounded-lg text-xs font-bold text-white shadow-xl cursor-pointer flex items-center gap-1.5 transition-all transform ${
-                  sniperStatus === 'captured' ? 'bg-emerald-600 scale-105' : 'bg-purple-600 hover:bg-purple-500 hover:scale-105'
+                className={`fixed z-40 px-3 py-1.5 rounded-lg text-xs font-bold shadow-xl cursor-pointer flex items-center gap-1.5 transition-all transform ${
+                  sniperStatus === 'captured' ? 'bg-emerald-600 text-white scale-105' : 'bg-cyan-500 hover:bg-cyan-400 text-neutral-950 hover:scale-105'
                 }`}
                 style={{ top: sniperTarget.y, left: sniperTarget.x }}
                 onMouseEnter={() => {}} // Keep active
@@ -634,7 +675,6 @@ export const LiveSimulator: React.FC = () => {
               workspace={workspace}
               onWorkspaceChange={setWorkspace}
               onOpenArtStudio={setActiveArtMedia}
-              onOpenFaceSearch={setActiveFaceSearchMedia}
               onTriggerPiP={handleTriggerPiP}
               onSyncPlay={handleSyncPlay}
             />
@@ -653,7 +693,6 @@ export const LiveSimulator: React.FC = () => {
           workspace={workspace}
           onWorkspaceChange={setWorkspace}
           onOpenArtStudio={setActiveArtMedia}
-          onOpenFaceSearch={setActiveFaceSearchMedia}
           onTriggerPiP={handleTriggerPiP}
           onSyncPlay={handleSyncPlay}
         />
@@ -667,14 +706,6 @@ export const LiveSimulator: React.FC = () => {
           />
         )}
 
-        {/* Face & Scenario Intelligence Modal (Lenso.ai engine) */}
-        {activeFaceSearchMedia && (
-          <FaceScenarioModal
-            item={activeFaceSearchMedia}
-            isOpen={true}
-            onClose={() => setActiveFaceSearchMedia(null)}
-          />
-        )}
       </div>
     </section>
   );

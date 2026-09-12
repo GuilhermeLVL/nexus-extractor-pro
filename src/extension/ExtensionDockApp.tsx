@@ -3,7 +3,6 @@ import { MediaItem } from '../types';
 import { NexusExtractorDock } from '../components/NexusExtractorDock';
 import { LightboxModal } from '../components/LightboxModal';
 import { ArtStudioModal } from '../components/ArtStudioModal';
-import { FaceScenarioModal } from '../components/FaceScenarioModal';
 
 export const ExtensionDockApp: React.FC = () => {
   const [mediaList, setMediaList] = useState<MediaItem[]>([]);
@@ -27,8 +26,6 @@ export const ExtensionDockApp: React.FC = () => {
   // Art Studio State
   const [activeArtMedia, setActiveArtMedia] = useState<MediaItem | null>(null);
 
-  // Face & Scenario Search State (Lenso AI Engine)
-  const [activeFaceSearchMedia, setActiveFaceSearchMedia] = useState<MediaItem | null>(null);
 
   // Host Page Info
   const [pageInfo, setPageInfo] = useState<{ url: string; title: string }>({ url: '', title: '' });
@@ -304,7 +301,6 @@ function deduplicateMediaList(items: MediaItem[]): MediaItem[] {
         onToggleMaximize={handleToggleMaximize}
         isMaximized={isMaximized}
         onPresetSize={handlePresetSize}
-        onOpenFaceSearch={setActiveFaceSearchMedia}
         isGlobalHub={isGlobalHub}
         onToggleGlobalHub={handleToggleGlobalHub}
         globalCount={globalMediaList.length}
@@ -325,7 +321,6 @@ function deduplicateMediaList(items: MediaItem[]): MediaItem[] {
         workspace={workspace}
         onWorkspaceChange={setWorkspace}
         onOpenArtStudio={setActiveArtMedia}
-        onOpenFaceSearch={setActiveFaceSearchMedia}
         onPeek={handlePeek}
         onTriggerPiP={handleTriggerPiP}
         onSyncPlay={handleSyncPlay}
@@ -340,14 +335,6 @@ function deduplicateMediaList(items: MediaItem[]): MediaItem[] {
         />
       )}
 
-      {/* Face & Scenario Intelligence Modal (Lenso.ai engine) */}
-      {activeFaceSearchMedia && (
-        <FaceScenarioModal
-          item={activeFaceSearchMedia}
-          isOpen={true}
-          onClose={() => setActiveFaceSearchMedia(null)}
-        />
-      )}
     </div>
   );
 };

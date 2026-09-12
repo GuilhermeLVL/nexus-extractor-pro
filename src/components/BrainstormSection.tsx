@@ -1,7 +1,8 @@
 import React from 'react';
 import { 
   Sparkles, Radio, Cpu, Hash, Crosshair, Cloud, FileSpreadsheet, 
-  Layers, CheckCircle2, ArrowUpRight, Zap, ShieldAlert, Video
+  Layers, CheckCircle2, ArrowUpRight, Zap, ShieldAlert, Video,
+  Check, X, AlertTriangle
 } from 'lucide-react';
 import { useTheme } from '../context/ThemeContext';
 
@@ -49,7 +50,7 @@ export const BrainstormSection: React.FC<BrainstormSectionProps> = ({ id = 'brai
       badge: 'UX Minimalista',
       title: 'Modo Sniper (Hover Quick-Capture)',
       status: 'Disponível na Extensão',
-      statusColor: isDark ? 'text-purple-400 bg-purple-500/10 border-purple-500/20' : 'text-purple-700 bg-purple-50 border-purple-200',
+      statusColor: isDark ? 'text-cyan-400 bg-cyan-500/10 border-cyan-500/20' : 'text-cyan-700 bg-cyan-50 border-cyan-200',
       description:
         'Inspirado no botão "Salvar" do Pinterest, o Modo Sniper permite que você use a ferramenta sem sequer abrir a janela do dock. Ao passar o mouse por qualquer mídia no site, um pequeno botão flutuante de download e captura surge no canto da imagem para arquivamento com 1 clique.',
       benefits: ['Navegação 100% limpa', 'Fluxo de trabalho ágil', 'Atalho direto por teclado'],
@@ -179,33 +180,33 @@ export const BrainstormSection: React.FC<BrainstormSectionProps> = ({ id = 'brai
               <tbody className={`divide-y ${isDark ? 'divide-neutral-800 text-neutral-300' : 'divide-neutral-200 text-neutral-700'}`}>
                 <tr>
                   <td className="py-4 px-4 font-medium">Visualização Feed Snap</td>
-                  <td className="py-4 px-4 opacity-70">❌ Apenas grade</td>
-                  <td className="py-4 px-4 opacity-70">❌ Inexistente</td>
-                  <td className={`py-4 px-4 font-medium ${isDark ? 'text-neutral-200' : 'text-neutral-900'}`}>✅ IntersectionObserver + volume</td>
+                  <td className="py-4 px-4 opacity-70 flex items-center gap-1.5"><X className="w-3.5 h-3.5 text-rose-500 shrink-0" /> Apenas grade</td>
+                  <td className="py-4 px-4 opacity-70"><span className="inline-flex items-center gap-1.5"><X className="w-3.5 h-3.5 text-rose-500 shrink-0" /> Inexistente</span></td>
+                  <td className={`py-4 px-4 font-medium ${isDark ? 'text-neutral-200' : 'text-neutral-900'}`}><span className="inline-flex items-center gap-1.5"><Check className="w-3.5 h-3.5 text-emerald-400 shrink-0" /> IntersectionObserver + volume</span></td>
                 </tr>
                 <tr>
                   <td className="py-4 px-4 font-medium">Rastreamento "Espiar"</td>
                   <td className="py-4 px-4 opacity-70">Raramente</td>
                   <td className="py-4 px-4 opacity-70">Perde no scroll infinito</td>
-                  <td className={`py-4 px-4 font-medium ${isDark ? 'text-neutral-200' : 'text-neutral-900'}`}>✅ Halo preciso anti-virtual scroll</td>
+                  <td className={`py-4 px-4 font-medium ${isDark ? 'text-neutral-200' : 'text-neutral-900'}`}><span className="inline-flex items-center gap-1.5"><Check className="w-3.5 h-3.5 text-emerald-400 shrink-0" /> Halo preciso anti-virtual scroll</span></td>
                 </tr>
                 <tr>
                   <td className="py-4 px-4 font-medium">Deep Miner Comentários</td>
-                  <td className="py-4 px-4 opacity-70">❌ Não clica no site</td>
-                  <td className="py-4 px-4 opacity-70">⚠️ Risco de quebra</td>
-                  <td className={`py-4 px-4 font-medium ${isDark ? 'text-neutral-200' : 'text-neutral-900'}`}>✅ Cirúrgico com restrição de rota</td>
+                  <td className="py-4 px-4 opacity-70"><span className="inline-flex items-center gap-1.5"><X className="w-3.5 h-3.5 text-rose-500 shrink-0" /> Não clica no site</span></td>
+                  <td className="py-4 px-4 opacity-70"><span className="inline-flex items-center gap-1.5"><AlertTriangle className="w-3.5 h-3.5 text-amber-400 shrink-0" /> Risco de quebra</span></td>
+                  <td className={`py-4 px-4 font-medium ${isDark ? 'text-neutral-200' : 'text-neutral-900'}`}><span className="inline-flex items-center gap-1.5"><Check className="w-3.5 h-3.5 text-emerald-400 shrink-0" /> Cirúrgico com restrição de rota</span></td>
                 </tr>
                 <tr>
                   <td className="py-4 px-4 font-medium">Download em Lote (.ZIP)</td>
                   <td className="py-4 px-4 opacity-70">Abre dezenas de abas</td>
                   <td className="py-4 px-4 opacity-70">Trava navegador</td>
-                  <td className={`py-4 px-4 font-medium ${isDark ? 'text-neutral-200' : 'text-neutral-900'}`}>✅ Empacotamento unificado em memória</td>
+                  <td className={`py-4 px-4 font-medium ${isDark ? 'text-neutral-200' : 'text-neutral-900'}`}><span className="inline-flex items-center gap-1.5"><Check className="w-3.5 h-3.5 text-emerald-400 shrink-0" /> Empacotamento unificado em memória</span></td>
                 </tr>
                 <tr>
                   <td className="py-4 px-4 font-medium">Blindagem CSS</td>
                   <td className="py-4 px-4 opacity-70">Parcial</td>
-                  <td className="py-4 px-4 opacity-70">❌ Ícones quebrados</td>
-                  <td className={`py-4 px-4 font-medium ${isDark ? 'text-neutral-200' : 'text-neutral-900'}`}>✅ Isolamento rígido !important</td>
+                  <td className="py-4 px-4 opacity-70"><span className="inline-flex items-center gap-1.5"><X className="w-3.5 h-3.5 text-rose-500 shrink-0" /> Ícones quebrados</span></td>
+                  <td className={`py-4 px-4 font-medium ${isDark ? 'text-neutral-200' : 'text-neutral-900'}`}><span className="inline-flex items-center gap-1.5"><Check className="w-3.5 h-3.5 text-emerald-400 shrink-0" /> Isolamento rígido !important</span></td>
                 </tr>
               </tbody>
             </table>

@@ -1,0 +1,247 @@
+[
+  {
+    "id": "CASE-01",
+    "name": "Social Post Padrão (Autor + Legenda + Timestamp)",
+    "scenario": "Rede Social (X/Twitter / Instagram)",
+    "input": {
+      "src": "https://images.unsplash.com/photo-1513694203232-719a280e022f",
+      "title": "Centro Histórico",
+      "sourceDomain": "pulse.social",
+      "sourceUrl": "https://pulse.social/post/1",
+      "postUrl": "https://pulse.social/@marina_creative/status/1",
+      "contextualData": {
+        "author": {
+          "name": "Marina Santos",
+          "handle": "@marina_creative"
+        },
+        "caption": "Explorando as luzes do centro histórico ao entardecer. Arquitetura fascinante! ✨📸",
+        "commentsCount": 12,
+        "commentsSample": [
+          { "author": "Lucas Mendes", "text": "Que foto espetacular! Olha esse ângulo." },
+          { "author": "Carla Rocha", "text": "Qual lente você usou nessa captura?" }
+        ]
+      }
+    },
+    "expected": {
+      "mustExtractAuthor": true,
+      "expectedAuthorName": "Marina Santos",
+      "mustHaveCaption": true,
+      "minDorksCount": 4,
+      "expectedIsCommentAttachment": false,
+      "allowInconclusive": false
+    }
+  },
+  {
+    "id": "CASE-02",
+    "name": "Mídia Anexada em Resposta/Comentário (Contraprova)",
+    "scenario": "Fórum / Thread de Comentários",
+    "input": {
+      "src": "https://media.giphy.com/media/l0MYt5jPR6QX5pnqM/giphy.gif",
+      "title": "Evidência em resposta",
+      "sourceDomain": "pulse.social",
+      "postUrl": "https://pulse.social/@marina_creative/status/1",
+      "contextualData": {
+        "author": {
+          "name": "Lucas Mendes"
+        },
+        "caption": "Anexo de resposta por Lucas Mendes: 'Na verdade a foto original foi tirada em Roma em 2018'",
+        "isCommentAttachment": true,
+        "parentCommentText": "Na verdade a foto original foi tirada em Roma em 2018",
+        "parentPostUrl": "https://pulse.social/@marina_creative/status/1"
+      }
+    },
+    "expected": {
+      "mustExtractAuthor": true,
+      "expectedAuthorName": "Lucas Mendes",
+      "mustHaveCaption": true,
+      "minDorksCount": 4,
+      "expectedIsCommentAttachment": true,
+      "mustHaveParentCommentText": true,
+      "allowInconclusive": false
+    }
+  },
+  {
+    "id": "CASE-03",
+    "name": "Artigo Jornalístico com Figcaption",
+    "scenario": "Portal de Notícias (W3C Figcaption)",
+    "input": {
+      "src": "https://images.unsplash.com/photo-1509198397868-475647b2a1e5",
+      "title": "Tóquio Noturna",
+      "sourceDomain": "news-portal.com",
+      "sourceUrl": "https://news-portal.com/tecnologia/cidades-futuristas",
+      "contextualData": {
+        "caption": "Distrito de Shibuya sob chuva ácida e sinalização com iluminação LED de alta densidade.",
+        "nearbyHeadings": ["O Avanço da Infraestrutura Urbana na Ásia Oriental"]
+      }
+    },
+    "expected": {
+      "mustExtractAuthor": false,
+      "mustHaveCaption": true,
+      "minDorksCount": 3,
+      "expectedIsCommentAttachment": false,
+      "allowInconclusive": false
+    }
+  },
+  {
+    "id": "CASE-04",
+    "name": "Desinformação Viral com Fact-Check",
+    "scenario": "Checagem de Fatos / Desinformação",
+    "input": {
+      "src": "https://images.unsplash.com/photo-1542751371-adc38448a05e",
+      "title": "Tempestade em Salvador",
+      "sourceDomain": "fake-viral-news.org",
+      "contextualData": {
+        "author": {
+          "name": "Notícias Urgentes Brasil",
+          "handle": "@urgente_br"
+        },
+        "caption": "URGENTE: Neve cai em Salvador pela primeira vez na história registrada!",
+        "commentsCount": 450,
+        "commentsSample": [
+          { "author": "Agência Lupa", "text": "FALSO: Imagem é de Bariloche em 2016 manipulada com IA." }
+        ]
+      }
+    },
+    "expected": {
+      "mustExtractAuthor": true,
+      "expectedAuthorName": "Notícias Urgentes Brasil",
+      "mustHaveCaption": true,
+      "minDorksCount": 5,
+      "expectedIsCommentAttachment": false,
+      "mustIncludeFactCheckDork": true,
+      "allowInconclusive": false
+    }
+  },
+  {
+    "id": "CASE-05",
+    "name": "Produto E-Commerce com Avaliações",
+    "scenario": "Marketplace / Loja Online",
+    "input": {
+      "src": "https://images.unsplash.com/photo-1505740420928-5e560c06d30e",
+      "title": "Headphone Wireless Pro ANC",
+      "sourceDomain": "store-demo.com",
+      "contextualData": {
+        "caption": "Fone de ouvido Bluetooth com cancelamento de ruído ativo e 40h de bateria",
+        "structuredSchema": {
+          "headline": "Headphone Wireless Pro",
+          "publisher": "Tech Audio Store"
+        }
+      }
+    },
+    "expected": {
+      "mustExtractAuthor": false,
+      "mustHaveCaption": true,
+      "minDorksCount": 3,
+      "expectedIsCommentAttachment": false,
+      "allowInconclusive": false
+    }
+  },
+  {
+    "id": "CASE-06",
+    "name": "Imagem Isolada Sem Metadados (Resultado Inconclusivo)",
+    "scenario": "Asset Isolado / Sem Contexto Textual",
+    "input": {
+      "src": "https://cdn.example.com/assets/img_98127391823.png",
+      "type": "img",
+      "sourceDomain": "cdn.example.com"
+    },
+    "expected": {
+      "mustExtractAuthor": false,
+      "mustHaveCaption": false,
+      "minDorksCount": 1,
+      "expectedIsCommentAttachment": false,
+      "allowInconclusive": true
+    }
+  },
+  {
+    "id": "CASE-07",
+    "name": "Discussão com Comentários Múltiplos",
+    "scenario": "Reddit / Fórum de Discussão",
+    "input": {
+      "src": "https://images.unsplash.com/photo-1534528741775-53994a69daeb",
+      "title": "Retrato em Luz Natural",
+      "sourceDomain": "reddit.com",
+      "postUrl": "https://reddit.com/r/photography/comments/91238/portrait_test",
+      "contextualData": {
+        "author": {
+          "name": "photo_enthusiast_99"
+        },
+        "caption": "Sessão fotográfica na praia ao entardecer com ISO 100 e abertura f/1.8",
+        "commentsCount": 89,
+        "commentsSample": [
+          { "author": "lens_master", "text": "Excelente bokeh e equilíbrio de cores!" },
+          { "author": "pro_editor", "text": "Aprovado na composição dos terços." }
+        ]
+      }
+    },
+    "expected": {
+      "mustExtractAuthor": true,
+      "expectedAuthorName": "photo_enthusiast_99",
+      "mustHaveCaption": true,
+      "minDorksCount": 4,
+      "expectedIsCommentAttachment": false,
+      "allowInconclusive": false
+    }
+  },
+  {
+    "id": "CASE-08",
+    "name": "Ativo com Preservação de Evidência Wayback",
+    "scenario": "Página Efêmera / Risco de Exclusão",
+    "input": {
+      "src": "https://images.unsplash.com/photo-1570295999919-56ceb5ecca61",
+      "title": "Declaração Polêmica de Executivo",
+      "sourceDomain": "ephemeral-press.com",
+      "postUrl": "https://ephemeral-press.com/statement-2024",
+      "contextualData": {
+        "author": {
+          "name": "CEO Anônimo"
+        },
+        "caption": "Comunicado oficial sobre reestruturação societária e desinvestimento."
+      }
+    },
+    "expected": {
+      "mustExtractAuthor": true,
+      "expectedAuthorName": "CEO Anônimo",
+      "mustHaveCaption": true,
+      "minDorksCount": 4,
+      "mustHaveWaybackSaveUrl": true,
+      "allowInconclusive": false
+    }
+  },
+  {
+    "id": "CASE-09",
+    "name": "Cenário com Tentativa de Evasão (Espelhamento)",
+    "scenario": "Imagem Manipulada com Inversão Horizontal",
+    "input": {
+      "src": "https://images.unsplash.com/photo-1513694203232-719a280e022f?flip=1",
+      "title": "Monumento Espelhado",
+      "sourceDomain": "evasion-gallery.com",
+      "contextualData": {
+        "caption": "Fachada histórica espelhada para contornar checagem automatizada."
+      }
+    },
+    "expected": {
+      "mustHaveCaption": true,
+      "minDorksCount": 3,
+      "allowInconclusive": false
+    }
+  },
+  {
+    "id": "CASE-10",
+    "name": "Pixel ou Ícone de Rastreamento (Inconclusivo / Descarte)",
+    "scenario": "Tracker Pixel 1x1 sem Conteúdo",
+    "input": {
+      "src": "https://tracking.analytics.com/pixel.gif",
+      "type": "gif",
+      "width": 1,
+      "height": 1,
+      "sourceDomain": "tracking.analytics.com"
+    },
+    "expected": {
+      "mustExtractAuthor": false,
+      "mustHaveCaption": false,
+      "minDorksCount": 1,
+      "allowInconclusive": true
+    }
+  }
+]

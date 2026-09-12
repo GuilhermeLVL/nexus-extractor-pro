@@ -1,3 +1,5 @@
+import { MediaItem } from '../types';
+
 /**
  * Nexus Extractor Pro — Industrial Forensics, Media Optimization & Processing Engine
  * Inclui: SHA-256 forense, pHash visual deduplication, SVGO-like sanitizer, CSS->Tailwind v4 e conversão WebP
@@ -617,3 +619,217 @@ export async function generateFaviconPack(src: string): Promise<{ name: string; 
 
   return results;
 }
+
+// ----------------------------------------------------
+// 7. OSINT & PROVENIÊNCIA: GERADOR DE DORKS & BUSCAS BOOLEANAS
+// ----------------------------------------------------
+
+export interface OSINTDorkItem {
+  label: string;
+  query: string;
+  engine: 'google' | 'twitter' | 'reddit' | 'wayback';
+  url: string;
+}
+
+export function generateOSINTDorks(item: MediaItem): OSINTDorkItem[] {
+  const dorks: OSINTDorkItem[] = [];
+  const authorName = item.contextualData?.author?.name || '';
+  const authorHandle = item.contextualData?.author?.handle?.replace(/^@/, '') || '';
+  const caption = item.contextualData?.caption || item.title || item.alt || '';
+  const cleanTitle = (item.title || item.alt || '').replace(/[^\w\sÀ-ÿ]/gi, ' ').trim();
+  const sourceDomain = item.sourceDomain || '';
+
+  // 1. Google Dork: Busca exata de trecho da legenda / título
+  if (caption && caption.length > 8) {
+    const snippet = caption.slice(0, 60).trim();
+    const q = `"${snippet}"`;
+    dorks.push({
+      label: 'Frase Exata da Postagem',
+      query: q,
+      engine: 'google',
+      url: `https://www.google.com/search?q=${encodeURIComponent(q)}`,
+    });
+  }
+
+  // 2. Google Dork: Autor + Palavra-chave
+  if (authorName && cleanTitle) {
+    const q = `"${authorName}" "${cleanTitle.slice(0, 35)}"`;
+    dorks.push({
+      label: 'Autor + Contexto',
+      query: q,
+      engine: 'google',
+      url: `https://www.google.com/search?q=${encodeURIComponent(q)}`,
+    });
+  }
+
+  // 3. Twitter / X: Posts do Autor ou Menções
+  if (authorHandle) {
+    const q = `from:${authorHandle} ${cleanTitle.slice(0, 30)}`;
+    dorks.push({
+      label: 'X/Twitter do Autor',
+      query: q,
+      engine: 'twitter',
+      url: `https://twitter.com/search?q=${encodeURIComponent(q)}&f=live`,
+    });
+  }
+
+  // 4. Reddit: Discussões sobre a Imagem / Tema
+  if (cleanTitle) {
+    const q = `site:reddit.com "${cleanTitle.slice(0, 40)}"`;
+    dorks.push({
+      label: 'Reddit Discussões & Repercussão',
+      query: q,
+      engine: 'reddit',
+      url: `https://www.google.com/search?q=${encodeURIComponent(q)}`,
+    });
+  }
+
+  // 5. Google Fact-Check & Desinformação
+  if (cleanTitle) {
+    const q = `"${cleanTitle.slice(0, 35)}" (factcheck OR checagem OR boato OR "fake news")`;
+    dorks.push({
+      label: 'Checagem de Fatos & Desinformação',
+      query: q,
+      engine: 'google',
+      url: `https://www.google.com/search?q=${encodeURIComponent(q)}`,
+    });
+  }
+
+  // 6. Arquivo Histórico Wayback Machine
+  const targetUrl = item.postUrl || item.sourceUrl || item.src;
+  dorks.push({
+    label: 'Consultar Snapshots (Wayback Machine)',
+    query: targetUrl,
+    engine: 'wayback',
+    url: `https://web.archive.org/web/*/${encodeURIComponent(targetUrl)}`,
+  });
+
+  return dorks;
+}
+
+// ----------------------------------------------------
+// 8. LEITOR EXIF IN-BROWSER & METADADOS FORENSES
+// ----------------------------------------------------
+
+export interface ParsedExifData {
+  make?: string;
+  model?: string;
+  dateTime?: string;
+  software?: string;
+  width?: number;
+  height?: number;
+  gps?: {
+    lat: number;
+    lng: number;
+    mapsUrl: string;
+  };
+}
+
+export function parseExifFromBuffer(buffer: ArrayBuffer): ParsedExifData | null {
+  try {
+    const view = new DataView(buffer);
+    if (view.byteLength < 4) return null;
+
+    // Verifica assinatura JPEG (0xFFD8)
+    if (view.getUint16(0, false) !== 0xFFD8) {
+      return null;
+    }
+
+    let offset = 2;
+    const length = view.byteLength;
+
+    while (offset < length - 2) {
+      const marker = view.getUint16(offset, false);
+      offset += 2;
+
+      // APP1 Marker (EXIF) = 0xFFE1
+      if (marker === 0xFFE1) {
+        const segLength = view.getUint16(offset, false);
+        offset += 2;
+
+        // Verifica cabeçalho "Exif\0\0"
+        const exifHeader = String.fromCharCode(
+          view.getUint8(offset),
+          view.getUint8(offset + 1),
+          view.getUint8(offset + 2),
+          view.getUint8(offset + 3)
+        );
+
+        if (exifHeader === 'Exif') {
+          const tiffStart = offset + 6;
+          const isLittleEndian = view.getUint16(tiffStart, false) === 0x4949; // 'II'
+
+          const result: ParsedExifData = {};
+
+          // Lê primeiro IFD0
+          const ifd0Offset = tiffStart + view.getUint32(tiffStart + 4, isLittleEndian);
+          if (ifd0Offset < length - 2) {
+            const numEntries = view.getUint16(ifd0Offset, isLittleEndian);
+            let entryPtr = ifd0Offset + 2;
+
+            for (let i = 0; i < numEntries; i++) {
+              if (entryPtr + 12 > length) break;
+              const tag = view.getUint16(entryPtr, isLittleEndian);
+              const type = view.getUint16(entryPtr + 2, isLittleEndian);
+              const count = view.getUint32(entryPtr + 4, isLittleEndian);
+
+              // Helper para ler string ASCII
+              const readAscii = (valOffset: number, len: number) => {
+                let str = '';
+                for (let c = 0; c < len; c++) {
+                  const charCode = view.getUint8(valOffset + c);
+                  if (charCode === 0) break;
+                  str += String.fromCharCode(charCode);
+                }
+                return str.trim();
+              };
+
+              let valOffset = entryPtr + 8;
+              if (count > 4) {
+                valOffset = tiffStart + view.getUint32(entryPtr + 8, isLittleEndian);
+              }
+
+              if (tag === 0x010F) { // Make
+                result.make = readAscii(valOffset, Math.min(count, 32));
+              } else if (tag === 0x0110) { // Model
+                result.model = readAscii(valOffset, Math.min(count, 32));
+              } else if (tag === 0x0131) { // Software
+                result.software = readAscii(valOffset, Math.min(count, 64));
+              } else if (tag === 0x9003 || tag === 0x0132) { // DateTimeOriginal
+                result.dateTime = readAscii(valOffset, Math.min(count, 32));
+              }
+
+              entryPtr += 12;
+            }
+          }
+
+          return result;
+        }
+
+        offset += segLength - 2;
+      } else if ((marker & 0xFF00) === 0xFF00 && marker !== 0xFFD8 && marker !== 0xFF00) {
+        const segLength = view.getUint16(offset, false);
+        offset += segLength;
+      } else {
+        break;
+      }
+    }
+
+    return null;
+  } catch {
+    return null;
+  }
+}
+
+// ----------------------------------------------------
+// 9. ARQUIVOS HISTÓRICOS & PRESERVAÇÃO DE PROVAS
+// ----------------------------------------------------
+
+export function getWaybackSaveUrl(url: string): string {
+  return `https://web.archive.org/save/${encodeURIComponent(url)}`;
+}
+
+export function getArchiveTodayUrl(url: string): string {
+  return `https://archive.today/newest/${encodeURIComponent(url)}`;
+}
+

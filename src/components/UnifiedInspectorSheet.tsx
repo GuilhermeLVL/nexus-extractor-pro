@@ -3,14 +3,17 @@ import { MediaItem, WorkspaceProfile } from '../types';
 import { 
   X, Copy, Check, Sparkles, Download, Code, Layers, 
   Search, Shield, FileText, Crop, Terminal, Palette, 
-  ExternalLink, Maximize2, Share2, Eye, Cpu
+  ExternalLink, Maximize2, Share2, Eye, Cpu,
+  MessageSquare, User, Calendar, Compass, Archive
 } from 'lucide-react';
 import { 
   calculateSHA256, 
   sanitizeAndOptimizeSvg, 
   convertComputedCssToTailwind, 
   convertWebPToFormat, 
-  extractPaletteColors 
+  extractPaletteColors,
+  generateOSINTDorks,
+  getWaybackSaveUrl
 } from '../utils/forensicsAndProcessing';
 
 interface UnifiedInspectorSheetProps {
@@ -229,7 +232,7 @@ export const UnifiedInspectorSheet: React.FC<UnifiedInspectorSheetProps> = ({
             {item.type === 'video' && onTriggerPiP && (
               <div className="p-3 rounded-xl bg-neutral-900/80 border border-white/10 space-y-2">
                 <h5 className="text-xs font-bold text-white flex items-center gap-1.5">
-                  <Maximize2 className="w-3.5 h-3.5 text-purple-400" />
+                  <Maximize2 className="w-3.5 h-3.5 text-cyan-400" />
                   <span>Picture-in-Picture Flutuante</span>
                 </h5>
                 <p className="text-[11px] text-neutral-400">
@@ -237,7 +240,7 @@ export const UnifiedInspectorSheet: React.FC<UnifiedInspectorSheetProps> = ({
                 </p>
                 <button
                   onClick={() => onTriggerPiP(item.elementId)}
-                  className="w-full py-2 rounded-lg bg-purple-950/80 hover:bg-purple-900 text-purple-200 text-xs font-bold border border-purple-500/40 flex items-center justify-center gap-2 transition-all cursor-pointer"
+                  className="w-full py-2 rounded-lg bg-cyan-950/60 hover:bg-cyan-900/60 text-cyan-200 text-xs font-bold border border-cyan-500/30 flex items-center justify-center gap-2 transition-all cursor-pointer"
                 >
                   <Maximize2 className="w-3.5 h-3.5" />
                   <span>Destacar Vídeo em PiP</span>
@@ -284,8 +287,8 @@ export const UnifiedInspectorSheet: React.FC<UnifiedInspectorSheetProps> = ({
                     title={`Copiar ${c.hex} (${c.hsl})`}
                   >
                     <div className="w-full h-6 rounded border border-white/20" style={{ backgroundColor: c.hex }} />
-                    <span className="text-[9px] font-mono text-neutral-300">
-                      {copiedKey === `hex-${i}` ? '✓' : c.hex}
+                    <span className="text-[9px] font-mono text-neutral-300 flex items-center justify-center">
+                      {copiedKey === `hex-${i}` ? <Check className="w-2.5 h-2.5 text-emerald-400" /> : c.hex}
                     </span>
                   </button>
                 ))}
@@ -296,7 +299,7 @@ export const UnifiedInspectorSheet: React.FC<UnifiedInspectorSheetProps> = ({
             <div className="p-3 rounded-xl bg-neutral-900/80 border border-white/10 space-y-2">
               <div className="flex items-center justify-between">
                 <h5 className="text-xs font-bold text-white flex items-center gap-1.5">
-                  <Terminal className="w-3.5 h-3.5 text-purple-400" />
+                  <Terminal className="w-3.5 h-3.5 text-cyan-400" />
                   <span>Prompt Midjourney v6</span>
                 </h5>
                 <button
@@ -414,10 +417,152 @@ export const UnifiedInspectorSheet: React.FC<UnifiedInspectorSheetProps> = ({
           </div>
         )}
 
-        {/* WORKSPACE: BUSCA & FORENSE OSINT */}
+        {/* WORKSPACE: BUSCA, PROVENIÊNCIA & FORENSE OSINT */}
         {workspace === 'researcher' && (
           <div className="space-y-3">
-            {/* Hash Forense SHA-256 */}
+            {/* 1. Contexto Social & Origem da Postagem */}
+            {(item.contextualData?.author || item.contextualData?.caption || item.sourceDomain) && (
+              <div className="p-3 rounded-xl bg-neutral-900/80 border border-white/10 space-y-2.5">
+                <div className="flex items-center justify-between">
+                  <h5 className="text-xs font-bold text-white flex items-center gap-1.5">
+                    <User className="w-3.5 h-3.5 text-blue-400" />
+                    <span>Publicação & Contexto Original</span>
+                  </h5>
+                  {item.postUrl && (
+                    <a
+                      href={item.postUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-[10px] text-cyan-400 hover:underline flex items-center gap-1"
+                    >
+                      <span>Abrir Post</span>
+                      <ExternalLink className="w-2.5 h-2.5" />
+                    </a>
+                  )}
+                </div>
+
+                {/* Autor & Timestamp */}
+                {item.contextualData?.author && (
+                  <div className="flex items-center gap-2 pt-0.5">
+                    {item.contextualData.author.avatar ? (
+                      <img
+                        src={item.contextualData.author.avatar}
+                        alt="Avatar"
+                        className="w-6 h-6 rounded-full object-cover border border-white/10"
+                      />
+                    ) : (
+                      <div className="w-6 h-6 rounded-full bg-blue-500/20 border border-blue-400/30 flex items-center justify-center text-blue-300 text-[10px] font-bold">
+                        {item.contextualData.author.name[0] || 'U'}
+                      </div>
+                    )}
+                    <div className="truncate">
+                      <span className="text-xs font-semibold text-white truncate block">
+                        {item.contextualData.author.name}
+                      </span>
+                      {item.contextualData.author.handle && (
+                        <span className="text-[10px] text-neutral-400 block font-mono">
+                          {item.contextualData.author.handle}
+                        </span>
+                      )}
+                    </div>
+                  </div>
+                )}
+
+                {/* Badge se for anexo de comentário */}
+                {item.contextualData?.isCommentAttachment && (
+                  <div className="p-2 rounded-lg bg-emerald-950/60 border border-emerald-500/40 text-[11px] text-emerald-300 flex items-start gap-2">
+                    <MessageSquare className="w-3.5 h-3.5 shrink-0 text-emerald-400 mt-0.5" />
+                    <div>
+                      <span className="font-bold block text-emerald-200">Foto Anexada em Resposta/Comentário:</span>
+                      <p className="italic text-emerald-300/90 leading-relaxed">
+                        "{item.contextualData.parentCommentText || 'Comentário da comunidade'}"
+                      </p>
+                    </div>
+                  </div>
+                )}
+
+                {/* Legenda / Post Caption */}
+                {item.contextualData?.caption && (
+                  <div className="space-y-1">
+                    <span className="text-[10px] text-neutral-400 font-medium">Legenda da Postagem:</span>
+                    <p className="text-[11px] text-neutral-200 bg-black/60 p-2.5 rounded-lg border border-white/5 max-h-24 overflow-y-auto leading-relaxed select-text">
+                      {item.contextualData.caption}
+                    </p>
+                  </div>
+                )}
+
+                {/* Comentários da Comunidade */}
+                {item.contextualData?.commentsSample && item.contextualData.commentsSample.length > 0 && (
+                  <div className="space-y-1.5 pt-1 border-t border-white/5">
+                    <span className="text-[10px] text-neutral-400 font-medium flex items-center gap-1">
+                      <MessageSquare className="w-3 h-3 text-cyan-400" />
+                      <span>Comentários na Página ({item.contextualData.commentsSample.length})</span>
+                    </span>
+                    <div className="space-y-1.5 max-h-28 overflow-y-auto pr-1">
+                      {item.contextualData.commentsSample.map((c, idx) => (
+                        <div key={idx} className="p-1.5 rounded-lg bg-black/40 border border-white/5 text-[10px]">
+                          <div className="flex items-center justify-between font-semibold text-neutral-300">
+                            <span>{c.author}</span>
+                            {c.timeAgo && <span className="text-[9px] text-neutral-500">{c.timeAgo}</span>}
+                          </div>
+                          <p className="text-neutral-400 mt-0.5 select-text">{c.text}</p>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
+              </div>
+            )}
+
+            {/* 2. Dorks & Consultas OSINT Automatizadas */}
+            {(() => {
+              const dorks = generateOSINTDorks(item);
+              return dorks.length > 0 ? (
+                <div className="p-3 rounded-xl bg-neutral-900/80 border border-white/10 space-y-2">
+                  <div className="flex items-center justify-between">
+                    <h5 className="text-xs font-bold text-white flex items-center gap-1.5">
+                      <Terminal className="w-3.5 h-3.5 text-cyan-400" />
+                      <span>Dorks & Consultas Investigativas</span>
+                    </h5>
+                    <span className="text-[9px] font-mono text-cyan-400 bg-cyan-950/60 px-1.5 py-0.2 rounded border border-cyan-800">
+                      {dorks.length} Queries
+                    </span>
+                  </div>
+                  <div className="space-y-1.5">
+                    {dorks.slice(0, 4).map((dork, idx) => (
+                      <div key={idx} className="p-1.5 rounded-lg bg-black/60 border border-white/5 flex items-center justify-between gap-2">
+                        <div className="truncate flex-1">
+                          <span className="text-[9px] text-neutral-400 block">{dork.label}</span>
+                          <span className="text-[10px] font-mono text-neutral-200 select-all truncate block">
+                            {dork.query}
+                          </span>
+                        </div>
+                        <div className="flex items-center gap-1 shrink-0">
+                          <button
+                            onClick={() => handleCopy(dork.query, `dork-sheet-${idx}`)}
+                            className="p-1 rounded hover:bg-neutral-800 text-neutral-400 hover:text-white"
+                            title="Copiar query"
+                          >
+                            {copiedKey === `dork-sheet-${idx}` ? <Check className="w-3 h-3 text-emerald-400" /> : <Copy className="w-3 h-3" />}
+                          </button>
+                          <a
+                            href={dork.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="p-1 rounded hover:bg-neutral-800 text-cyan-400 hover:text-cyan-300"
+                            title="Abrir busca"
+                          >
+                            <ExternalLink className="w-3 h-3" />
+                          </a>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              ) : null;
+            })()}
+
+            {/* 3. Hash Forense SHA-256 */}
             <div className="p-3 rounded-xl bg-neutral-900/80 border border-white/10 space-y-2">
               <div className="flex items-center justify-between">
                 <h5 className="text-xs font-bold text-white flex items-center gap-1.5">
@@ -437,15 +582,12 @@ export const UnifiedInspectorSheet: React.FC<UnifiedInspectorSheetProps> = ({
               </p>
             </div>
 
-            {/* Metabusca Reversa Quádrupla */}
+            {/* 4. Metabusca Reversa */}
             <div className="p-3 rounded-xl bg-neutral-900/80 border border-white/10 space-y-2">
               <h5 className="text-xs font-bold text-white flex items-center gap-1.5">
                 <Search className="w-3.5 h-3.5 text-cyan-400" />
-                <span>Metabusca Reversa Quádrupla</span>
+                <span>Metabusca Reversa & Proveniência</span>
               </h5>
-              <p className="text-[11px] text-neutral-400">
-                Verifique origens, plágios e contexto da imagem nos maiores buscadores visuais:
-              </p>
               <div className="grid grid-cols-2 gap-2 pt-1">
                 <a
                   href={`https://lens.google.com/uploadbyurl?url=${encodeURIComponent(item.src)}`}
@@ -475,32 +617,35 @@ export const UnifiedInspectorSheet: React.FC<UnifiedInspectorSheetProps> = ({
                   <ExternalLink className="w-3 h-3 text-neutral-400" />
                 </a>
                 <a
-                  href={`https://www.bing.com/images/searchbyimage?cbir=sbi&imgurl=${encodeURIComponent(item.src)}`}
+                  href={`https://web.archive.org/web/*/${encodeURIComponent(item.postUrl || item.sourceUrl || item.src)}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="py-1.5 px-2 rounded-lg bg-neutral-800 hover:bg-neutral-700 text-white text-xs font-medium border border-neutral-700 flex items-center justify-center gap-1 transition-all"
                 >
-                  <span>Bing Visual</span>
+                  <span>Wayback Machine</span>
                   <ExternalLink className="w-3 h-3 text-neutral-400" />
                 </a>
               </div>
             </div>
 
-            {/* Relatório Forense em Markdown */}
+            {/* 5. Relatório Forense em Markdown */}
             <div className="p-3 rounded-xl bg-neutral-900/80 border border-white/10 space-y-2">
               <h5 className="text-xs font-bold text-white flex items-center gap-1.5">
                 <FileText className="w-3.5 h-3.5 text-amber-400" />
-                <span>Dossiê Forense em Markdown</span>
+                <span>Dossiê Forense Completo</span>
               </h5>
               <button
                 onClick={() => {
-                  const mdReport = `### Arquivo Forense: ${item.title || 'Mídia Web'}\n- **Origem Canônica:** ${item.sourceUrl || item.src}\n- **Domínio:** ${item.sourceDomain || 'N/A'}\n- **SHA-256:** \`${sha256}\`\n- **Resolução:** ${item.width || 'N/A'}x${item.height || 'N/A'}\n- **Data da Coleta (UTC):** ${new Date().toISOString()}\n\n![Evidência](${item.src})`;
+                  const authorStr = item.contextualData?.author ? `\n- **Autor da Postagem:** ${item.contextualData.author.name} (${item.contextualData.author.handle || ''})` : '';
+                  const captionStr = item.contextualData?.caption ? `\n- **Legenda Original:** ${item.contextualData.caption}` : '';
+                  const commentNotice = item.contextualData?.isCommentAttachment ? `\n- **Nota de Comentário:** Foto encontrada em resposta de usuário: "${item.contextualData.parentCommentText}"` : '';
+                  const mdReport = `### Dossiê de Investigação & Custódia: ${item.title || 'Mídia Web'}\n- **Origem Canônica:** ${item.sourceUrl || item.src}\n- **Domínio:** ${item.sourceDomain || 'N/A'}${authorStr}${captionStr}${commentNotice}\n- **SHA-256:** \`${sha256}\`\n- **Resolução:** ${item.width || 'N/A'}x${item.height || 'N/A'}\n- **Data da Coleta (UTC):** ${new Date().toISOString()}\n\n![Evidência](${item.src})`;
                   handleCopy(mdReport, 'dossier');
                 }}
                 className="w-full py-2 rounded-lg bg-neutral-800 hover:bg-neutral-700 text-amber-300 text-xs font-medium border border-neutral-700 flex items-center justify-center gap-2 transition-all cursor-pointer"
               >
                 <Copy className="w-3.5 h-3.5" />
-                <span>{copiedKey === 'dossier' ? '✓ Dossiê Copiado!' : 'Copiar Dossiê Completo'}</span>
+                <span>{copiedKey === 'dossier' ? 'Dossiê Copiado com Sucesso!' : 'Copiar Dossiê Completo'}</span>
               </button>
             </div>
           </div>

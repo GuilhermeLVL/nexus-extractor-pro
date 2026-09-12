@@ -5,7 +5,7 @@ import {
   X, ChevronLeft, ChevronRight, ChevronDown, Download, ExternalLink, Sparkles, 
   Target, Code, Palette, Check, Copy, Shield, Terminal, FileText, 
   Layers, AlertTriangle, Play, Scan, Camera, MonitorPlay, Gauge, Maximize2,
-  Crop, Search, Volume2, VolumeX, Wand2, Music, FileArchive 
+  Crop, Search, Volume2, VolumeX, Wand2, Music, FileArchive, ScanFace 
 } from 'lucide-react';
 import { DevToolsPanel } from './DevToolsPanel';
 import { ArtConverterModal } from './ArtConverterModal';
@@ -26,7 +26,6 @@ interface LightboxModalProps {
   workspace?: 'user' | 'artist' | 'dev' | 'researcher';
   onWorkspaceChange?: (ws: 'user' | 'artist' | 'dev' | 'researcher') => void;
   onOpenArtStudio?: (item: MediaItem) => void;
-  onOpenFaceSearch?: (item: MediaItem) => void;
   onPeek?: (elementId?: string, src?: string, scrollOffset?: number) => void;
   onTriggerPiP?: (elementId?: string) => void;
   onSyncPlay?: (elementId?: string) => void;
@@ -44,11 +43,15 @@ export const LightboxModal: React.FC<LightboxModalProps> = ({
   workspace = 'user',
   onWorkspaceChange,
   onOpenArtStudio,
-  onOpenFaceSearch,
   onPeek,
   onTriggerPiP,
   onSyncPlay,
 }) => {
+  const [zoomLevel, setZoomLevel] = useState<number>(1);
+  const [isPanning, setIsPanning] = useState<boolean>(false);
+  const [panPosition, setPanPosition] = useState<{ x: number; y: number }>({ x: 0, y: 0 });
+  const [startPan, setStartPan] = useState<{ x: number; y: number }>({ x: 0, y: 0 });
+  const [showMetadata, setShowMetadata] = useState<boolean>(true);
   const [copiedState, setCopiedState] = useState<string | null>(null);
   const [sha256Hash, setSha256Hash] = useState<string>('Calculando hash...');
   const [videoError, setVideoError] = useState<boolean>(false);
@@ -58,6 +61,7 @@ export const LightboxModal: React.FC<LightboxModalProps> = ({
   const [showConverter, setShowConverter] = useState<boolean>(false);
   const [showDevTools, setShowDevTools] = useState<boolean>(false);
   const [showReverseSearch, setShowReverseSearch] = useState<boolean>(false);
+  const [reverseSearchCategory, setReverseSearchCategory] = useState<'all' | 'web' | 'video' | 'facial' | 'art' | 'community' | 'archive' | 'forensic'>('all');
   const [showAssetTreatmentsModal, setShowAssetTreatmentsModal] = useState<boolean>(false);
   const [showToolsMenu, setShowToolsMenu] = useState<boolean>(false);
   const [toolsMenuAlign, setToolsMenuAlign] = useState<'left' | 'right'>('right');
@@ -375,7 +379,7 @@ export const LightboxModal: React.FC<LightboxModalProps> = ({
       label === 'markdown_note' ? 'Dossiê Forense Markdown' :
       label === 'image' ? 'Imagem' : 'Item'
     );
-    setToastMessage(`✓ ${friendlyName} copiado para a área de transferência!`);
+    setToastMessage(`${friendlyName} copiado para a área de transferência!`);
     setTimeout(() => {
       setCopiedState(null);
       setToastMessage(null);
@@ -664,7 +668,7 @@ export const LightboxModal: React.FC<LightboxModalProps> = ({
                         className="absolute top-4 left-1/2 -translate-x-1/2 z-20 flex items-center gap-2 px-4 py-2 rounded-full bg-cyan-500 hover:bg-cyan-400 text-neutral-950 font-bold text-xs shadow-xl shadow-cyan-950/60 animate-bounce cursor-pointer transition-transform active:scale-95"
                       >
                         <Volume2 className="w-4 h-4" />
-                        <span>🔊 Clique para Ativar o Som</span>
+                        <span>Clique para Ativar o Som</span>
                       </button>
                     )}
                   </div>
@@ -816,7 +820,7 @@ export const LightboxModal: React.FC<LightboxModalProps> = ({
                         }}
                         className="w-full px-2.5 py-2 rounded-xl text-left text-xs font-medium text-neutral-200 hover:bg-neutral-800 hover:text-white flex items-center gap-2.5 transition-colors cursor-pointer"
                       >
-                        <Crop className="w-4 h-4 text-purple-400" />
+                        <Crop className="w-4 h-4 text-cyan-400" />
                         <div>
                           <div className="font-semibold">Otimizar & Recortar (Crop)</div>
                           <div className="text-[10px] text-neutral-400">Converter para WebP/PNG/JPEG</div>
@@ -845,10 +849,10 @@ export const LightboxModal: React.FC<LightboxModalProps> = ({
                       <div className="grid grid-cols-2 gap-1.5 my-1.5 px-1">
                         <button
                           onClick={() => handleOpenPromptModal('midjourney')}
-                          className="px-2.5 py-2 rounded-xl bg-neutral-800/90 hover:bg-neutral-700 text-neutral-200 hover:text-white border border-purple-500/30 text-[11px] font-semibold flex items-center justify-center gap-1.5 cursor-pointer transition-all shadow-sm active:scale-95"
+                          className="px-2.5 py-2 rounded-xl bg-neutral-800/90 hover:bg-neutral-700 text-neutral-200 hover:text-white border border-cyan-500/30 text-[11px] font-semibold flex items-center justify-center gap-1.5 cursor-pointer transition-all shadow-sm active:scale-95"
                           title="Abrir estúdio e copiar prompt Midjourney v6"
                         >
-                          <Terminal className="w-3.5 h-3.5 text-purple-400 shrink-0" />
+                          <Terminal className="w-3.5 h-3.5 text-cyan-400 shrink-0" />
                           <span>Prompt MJ v6</span>
                         </button>
                         <button
@@ -870,6 +874,7 @@ export const LightboxModal: React.FC<LightboxModalProps> = ({
                     </div>
                     <button
                       onClick={() => {
+                        setReverseSearchCategory('all');
                         setShowReverseSearch(true);
                         setShowToolsMenu(false);
                       }}
@@ -877,26 +882,29 @@ export const LightboxModal: React.FC<LightboxModalProps> = ({
                     >
                       <Search className="w-4 h-4 text-cyan-400" />
                       <div>
-                        <div className="font-semibold">Metabusca Reversa & Facial OSINT</div>
-                        <div className="text-[10px] text-neutral-400">Google Lens, Lenso, FaceCheck, PimEyes, TinEye, Yandex, Bing</div>
+                        <div className="font-semibold">
+                          {item.type === 'video' ? 'Busca Reversa por Frames (OSINT)' : 'Metabusca Reversa & Forense'}
+                        </div>
+                        <div className="text-[10px] text-neutral-400">
+                          {item.type === 'video' ? 'Extrair keyframes, pausar frame e buscar no Lens/Yandex/TinEye' : 'Pesquisar em 16+ motores de busca visual'}
+                        </div>
                       </div>
                     </button>
 
-                    {item.type === 'img' && onOpenFaceSearch && (
-                      <button
-                        onClick={() => {
-                          onOpenFaceSearch(item);
-                          setShowToolsMenu(false);
-                        }}
-                        className="w-full px-2.5 py-2 rounded-xl text-left text-xs font-medium text-neutral-200 hover:bg-neutral-800 hover:text-white flex items-center gap-2.5 transition-colors cursor-pointer"
-                      >
-                        <Scan className="w-4 h-4 text-emerald-400" />
-                        <div>
-                          <div className="font-semibold">Reconhecimento Facial (Lenso)</div>
-                          <div className="text-[10px] text-neutral-400">Identificar rostos e cenários</div>
-                        </div>
-                      </button>
-                    )}
+                    <button
+                      onClick={() => {
+                        setReverseSearchCategory('facial');
+                        setShowReverseSearch(true);
+                        setShowToolsMenu(false);
+                      }}
+                      className="w-full px-2.5 py-2 rounded-xl text-left text-xs font-medium text-neutral-200 hover:bg-neutral-800 hover:text-white flex items-center gap-2.5 transition-colors cursor-pointer"
+                    >
+                      <ScanFace className="w-4 h-4 text-cyan-400" />
+                      <div>
+                        <div className="font-semibold">Biometria Facial & Identidade (I-XRAY)</div>
+                        <div className="text-[10px] text-neutral-400">Deteccao IA de rostos, recorte 1:1, PimEyes, FaceCheck & Dorks</div>
+                      </div>
+                    </button>
 
                     {item.type === 'img' && (
                       <button
@@ -924,7 +932,7 @@ export const LightboxModal: React.FC<LightboxModalProps> = ({
                       >
                         <Music className="w-4 h-4 text-cyan-400" />
                         <div>
-                          <div className="font-semibold">Extrair Áudio do Vídeo</div>
+                          <div className="font-semibold">Extrair Audio do Video</div>
                           <div className="text-[10px] text-neutral-400">Salvar trilha sonora em arquivo</div>
                         </div>
                       </button>
@@ -1055,6 +1063,8 @@ export const LightboxModal: React.FC<LightboxModalProps> = ({
           item={item}
           isOpen={true}
           onClose={() => setShowReverseSearch(false)}
+          mediaList={items}
+          initialCategory={reverseSearchCategory}
         />
       )}
 
@@ -1078,13 +1088,13 @@ export const LightboxModal: React.FC<LightboxModalProps> = ({
             {/* Header */}
             <div className="px-5 py-4 bg-neutral-950 border-b border-neutral-800 flex items-center justify-between">
               <div className="flex items-center gap-2.5">
-                <div className="w-8 h-8 rounded-xl bg-purple-500/15 border border-purple-500/30 flex items-center justify-center text-purple-400">
+                <div className="w-8 h-8 rounded-xl bg-cyan-500/15 border border-cyan-500/30 flex items-center justify-center text-cyan-400">
                   <Sparkles className="w-4 h-4" />
                 </div>
                 <div>
                   <h3 className="text-sm font-bold text-white flex items-center gap-2">
                     <span>Engenharia Reversa de Prompt</span>
-                    <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-purple-950/80 text-purple-300 border border-purple-500/30 font-bold">
+                    <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-cyan-950/80 text-cyan-300 border border-cyan-500/30 font-bold">
                       IA Generativa
                     </span>
                   </h3>
@@ -1110,7 +1120,7 @@ export const LightboxModal: React.FC<LightboxModalProps> = ({
                   }}
                   className={`px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-all cursor-pointer ${
                     promptEngine === 'midjourney'
-                      ? 'bg-purple-600 text-white shadow-md shadow-purple-600/30'
+                      ? 'bg-cyan-500 text-neutral-950 font-bold shadow-md shadow-cyan-500/20'
                       : 'text-neutral-400 hover:text-neutral-200'
                   }`}
                 >
@@ -1146,7 +1156,7 @@ export const LightboxModal: React.FC<LightboxModalProps> = ({
                   value={editablePrompt}
                   onChange={(e) => setEditablePrompt(e.target.value)}
                   rows={4}
-                  className="w-full p-3.5 rounded-xl bg-neutral-950 border border-neutral-800 text-xs font-mono text-neutral-200 leading-relaxed focus:border-purple-500 focus:outline-none resize-none selection:bg-purple-500/30"
+                  className="w-full p-3.5 rounded-xl bg-neutral-950 border border-neutral-800 text-xs font-mono text-neutral-200 leading-relaxed focus:border-cyan-500 focus:outline-none resize-none selection:bg-cyan-500/30"
                   placeholder="Prompt gerado pela IA..."
                 />
               </div>
@@ -1191,7 +1201,7 @@ export const LightboxModal: React.FC<LightboxModalProps> = ({
 
                 <button
                   onClick={() => copyToClipboard(editablePrompt, promptEngine)}
-                  className="px-4 py-2 rounded-xl bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white text-xs font-bold flex items-center gap-1.5 shadow-md shadow-purple-950/40 transition-all cursor-pointer active:scale-95"
+                  className="px-4 py-2 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-neutral-950 text-xs font-bold flex items-center gap-1.5 shadow-md shadow-cyan-950/40 transition-all cursor-pointer active:scale-95"
                 >
                   {copiedState === promptEngine ? (
                     <>

@@ -181,7 +181,7 @@ export const AssetTreatmentsModal: React.FC<AssetTreatmentsModalProps> = ({
             onClick={() => setActiveTab('favicon')}
             className={`px-3 py-2 text-xs font-semibold rounded-t-lg transition-colors flex items-center gap-2 cursor-pointer border-b-2 ${
               activeTab === 'favicon'
-                ? 'text-purple-400 border-purple-400 bg-neutral-900'
+                ? 'text-cyan-400 border-cyan-400 bg-neutral-900'
                 : 'text-neutral-400 border-transparent hover:text-white hover:bg-neutral-800/40'
             }`}
           >
@@ -337,7 +337,7 @@ export const AssetTreatmentsModal: React.FC<AssetTreatmentsModalProps> = ({
                   <button
                     onClick={handleDownloadFaviconZip}
                     disabled={isProcessing}
-                    className="px-3 py-1.5 rounded-xl bg-purple-600 hover:bg-purple-500 text-white font-bold text-xs flex items-center gap-1.5 shadow-lg shadow-purple-600/30 cursor-pointer transition-transform active:scale-95"
+                    className="px-3 py-1.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-neutral-950 font-bold text-xs flex items-center gap-1.5 shadow-lg shadow-cyan-500/20 cursor-pointer transition-transform active:scale-95"
                   >
                     <FileArchive className="w-3.5 h-3.5" />
                     <span>Baixar Pacote ZIP Completo</span>
@@ -429,7 +429,7 @@ export const AssetTreatmentsModal: React.FC<AssetTreatmentsModalProps> = ({
 
                 <div className="p-3.5 rounded-xl bg-neutral-950 border border-neutral-800">
                   <div className="text-[10px] uppercase font-bold text-neutral-500 tracking-wider mb-1">Densidade de Display</div>
-                  <div className="text-base font-bold text-purple-400">
+                  <div className="text-base font-bold text-sky-400">
                     {resolutionTier === '4k' ? '3x Ultra Retina' : resolutionTier === 'fhd' ? '2x Retina HD' : '1x Standard Web'}
                   </div>
                   <div className="text-[11px] text-neutral-400 mt-1">Adequado para telas de alta densidade</div>

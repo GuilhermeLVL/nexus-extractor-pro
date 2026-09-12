@@ -250,5 +250,16 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
       }
     });
   }
+
+  // E. Open Multiple OSINT Search Tabs (Immune to browser popup blocker)
+  if (message.action === "OPEN_SEARCH_TABS" && Array.isArray(message.urls)) {
+    message.urls.forEach((url) => {
+      if (url && typeof url === 'string') {
+        chrome.tabs.create({ url, active: false });
+      }
+    });
+    sendResponse({ success: true, count: message.urls.length });
+    return false;
+  }
 });
 

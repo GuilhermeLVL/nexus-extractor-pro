@@ -297,6 +297,117 @@
       return '';
     }
 
+    // Helper to extract rich contextual metadata surrounding any media element in the DOM
+    function resolveElementContext(el) {
+      if (!el) return null;
+      try {
+        const alt = el.alt || el.getAttribute('alt') || '';
+        const title = el.title || el.getAttribute('title') || '';
+
+        // 1. Check if inside a <figure>
+        const figure = el.closest('figure');
+        const figcaption = figure ? figure.querySelector('figcaption')?.innerText?.trim() : '';
+
+        // 2. Check for surrounding headings
+        let headingText = '';
+        let sibling = el.previousElementSibling || el.parentElement?.previousElementSibling;
+        let depth = 0;
+        while (sibling && depth < 4) {
+          if (/^H[1-4]$/i.test(sibling.tagName)) {
+            headingText = sibling.innerText?.trim();
+            break;
+          }
+          sibling = sibling.previousElementSibling;
+          depth++;
+        }
+
+        // 3. Social / Card container
+        const card = el.closest('article, [role="article"], div[data-testid*="tweet"], div[data-testid*="post"], div[class*="Post"], div[class*="entry"], div[class*="card"]');
+        let author = null;
+        let caption = figcaption || '';
+        let publishedAt = null;
+        let postUrl = '';
+
+        if (card) {
+          // Author
+          const authorEl = card.querySelector('[data-testid="User-Name"], [rel="author"], a[class*="author"], span[class*="author"], [class*="user"], [class*="username"]');
+          if (authorEl) {
+            const lines = (authorEl.innerText || '').split('\n').map((s) => s.trim()).filter(Boolean);
+            const name = lines[0] || 'Autor';
+            const handle = lines.find((l) => l.startsWith('@')) || '';
+            const avatarImg = card.querySelector('img[alt*="avatar"], img[class*="avatar"], img[src*="profile_images"]');
+            author = {
+              name,
+              handle,
+              avatar: avatarImg ? avatarImg.src : '',
+            };
+          }
+
+          // Timestamp
+          const timeEl = card.querySelector('time[datetime], [class*="time"], [class*="date"]');
+          if (timeEl) {
+            publishedAt = {
+              raw: timeEl.innerText?.trim() || '',
+              isoDate: timeEl.getAttribute('datetime') || '',
+            };
+          }
+
+          // Caption / Post Body
+          if (!caption) {
+            const textEl = card.querySelector('[data-testid="tweetText"], [class*="caption"], [class*="content"], [class*="post-body"], p');
+            if (textEl) {
+              caption = textEl.innerText?.trim() || '';
+            }
+          }
+
+          // Post Permalink
+          const postLink = card.querySelector('a[href*="/status/"], a[href*="/p/"], a[href*="/reel/"], a[href*="/comments/"]');
+          if (postLink && postLink.href) {
+            postUrl = toAbsolute(postLink.href);
+          }
+        }
+
+        // 4. Check if image is an attachment inside a comment/reply
+        const commentContainer = el.closest('div[data-testid*="comment"], div[class*="comment"], li[class*="comment"], div[class*="reply"]');
+        const isCommentAttachment = Boolean(commentContainer);
+        let parentCommentText = '';
+        if (isCommentAttachment) {
+          const commentP = commentContainer.querySelector('p, [class*="text"], [class*="body"]');
+          parentCommentText = commentP?.innerText?.trim() || '';
+        }
+
+        // 5. Sample comments on the page/post
+        const commentsSample = [];
+        const commentNodes = (card || document).querySelectorAll('div[data-testid*="comment"], div[class*="comment"], li[class*="comment"]');
+        for (let i = 0; i < Math.min(commentNodes.length, 3); i++) {
+          const cNode = commentNodes[i];
+          const cAuthor = cNode.querySelector('[class*="author"], [class*="user"]')?.innerText?.trim() || 'Usuário';
+          const cText = cNode.querySelector('p, [class*="text"], [class*="body"]')?.innerText?.trim() || '';
+          if (cText && cText.length > 3) {
+            commentsSample.push({
+              id: `comment-${i}`,
+              author: cAuthor,
+              text: cText.slice(0, 140),
+            });
+          }
+        }
+
+        return {
+          author,
+          caption: caption || headingText || alt || title,
+          publishedAt,
+          nearbyHeadings: headingText ? [headingText] : [],
+          commentsCount: commentNodes.length,
+          commentsSample,
+          isCommentAttachment,
+          parentCommentText,
+          parentPostUrl: postUrl,
+        };
+      } catch {
+        return null;
+      }
+    }
+
     // A. Scan <img> elements
     document.querySelectorAll('img').forEach((img) => {
       const src = resolveBestImageSrc(img);
@@ -311,17 +422,23 @@
       }
       const elementId = img.getAttribute('data-nexus-id');
 
+      const context = resolveElementContext(img);
       const isGif = src.includes('.gif') || src.toLowerCase().endsWith('.gif');
       const item = {
         id: idCounter,
         src,
         type: isGif ? 'gif' : 'img',
-        title: img.alt || img.title || document.title || 'Imagem da Página',
+        title: context?.caption || img.alt || img.title || document.title || 'Imagem da Página',
         alt: img.alt || '',
         width: w,
         height: h,
         elementId,
         originTag: 'img',
+        postUrl: context?.parentPostUrl || '',
+        sourceDomain: window.location.hostname,
+        sourceUrl: window.location.href,
+        sourceTitle: document.title,
+        contextualData: context,
       };
       mediaCache.set(src, item);
       newItems.push(item);
@@ -1713,4 +1830,90 @@
       }
     });
   }
+
+  // Automated OSINT Search Input Injector for services requiring direct file upload (PimEyes, FaceCheck, TinEye, Lenso, Baidu)
+  (function setupAutoSearchInjector() {
+    const hostname = window.location.hostname;
+    const isSearchTarget = [
+      'facecheck.id',
+      'pimeyes.com',
+      'lenso.ai',
+      'tineye.com',
+      'baidu.com'
+    ].some((domain) => hostname.includes(domain));
+
+    if (!isSearchTarget || typeof chrome === 'undefined' || !chrome.storage?.local) {
+      return;
+    }
+
+    chrome.storage.local.get('nexus_pending_search', async (data) => {
+      const pending = data?.nexus_pending_search;
+      if (!pending || !pending.imageUrl) return;
+
+      // Only process if within the last 70 seconds
+      if (Date.now() - pending.timestamp > 70000) {
+        chrome.storage.local.remove('nexus_pending_search');
+        return;
+      }
+
+      try {
+        let selector = 'input[type=file]';
+        if (hostname.includes('facecheck.id')) selector = '#fileElem, input[type=file]';
+        else if (hostname.includes('pimeyes.com')) selector = '#file-input, input[type=file]';
+        else if (hostname.includes('tineye.com')) selector = 'input#upload-box, input[type=file]';
+        else if (hostname.includes('lenso.ai')) selector = 'input[type=file]';
+        else if (hostname.includes('baidu.com')) selector = 'input[type=file]';
+
+        let input = null;
+        for (let attempt = 0; attempt < 20; attempt++) {
+          input = document.querySelector(selector);
+          if (input) break;
+          await new Promise((r) => setTimeout(r, 350));
+        }
+
+        if (!input) return;
+
+        // Fetch image blob via cross-origin fetch
+        const res = await fetch(pending.imageUrl);
+        const blob = await res.blob();
+        const file = new File([blob], 'nexus_osint_target.png', { type: blob.type || 'image/png' });
+        const dt = new DataTransfer();
+        dt.items.add(file);
+        input.files = dt.files;
+        input.dispatchEvent(new Event('change', { bubbles: true }));
+
+        // Show friendly on-page floating feedback banner
+        const banner = document.createElement('div');
+        banner.style.cssText = `
+          position: fixed !important;
+          top: 24px !important;
+          left: 50% !important;
+          transform: translateX(-50%) !important;
+          background: linear-gradient(135deg, #0284c7, #0369a1) !important;
+          color: #ffffff !important;
+          padding: 12px 24px !important;
+          border-radius: 12px !important;
+          font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+          font-weight: 700 !important;
+          font-size: 13px !important;
+          z-index: 2147483647 !important;
+          box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45) !important;
+          border: 1.5px solid #38bdf8 !important;
+          display: flex !important;
+          align-items: center !important;
+          gap: 8px !important;
+        `;
+        banner.innerHTML = '<span>⚡</span><span>Nexus Extractor Pro: Imagem inserida com sucesso para busca reversa!</span>';
+        document.body.appendChild(banner);
+        setTimeout(() => {
+          banner.style.opacity = '0';
+          banner.style.transition = 'opacity 0.5s ease';
+          setTimeout(() => banner.remove(), 500);
+        }, 4500);
+      } catch (err) {
+        console.warn('[Nexus Extractor] Auto-search injection error:', err);
+      }
+    });
+  })();
 })();
+

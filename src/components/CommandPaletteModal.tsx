@@ -67,7 +67,7 @@ export const CommandPaletteModal: React.FC<CommandPaletteModalProps> = ({
     {
       id: 'dedup-phash',
       title: 'Deduplicar Galeria Automaticamente (pHash Perceptual)',
-      icon: <Sparkles className="w-4 h-4 text-purple-400" />,
+      icon: <Sparkles className="w-4 h-4 text-cyan-400" />,
       category: 'Inteligência Visual',
       run: () => onDeduplicatePHash && onDeduplicatePHash(),
     },

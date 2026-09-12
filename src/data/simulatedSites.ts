@@ -16,7 +16,7 @@ export const SIMULATED_WEBSITES: SimulatedWebsite[] = [
           avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150&auto=format&fit=crop&q=80',
         },
         timeAgo: 'há 15 min',
-        caption: 'Explorando as luzes do centro histórico ao entardecer. Arquitetura fascinante! ✨📸',
+        caption: 'Explorando as luzes do centro histórico ao entardecer. Arquitetura fascinante.',
         media: [
           {
             type: 'img',
@@ -51,11 +51,11 @@ export const SIMULATED_WEBSITES: SimulatedWebsite[] = [
           avatar: 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=150&auto=format&fit=crop&q=80',
         },
         timeAgo: 'há 42 min',
-        caption: 'Prévia da nossa nova simulação de iluminação 3D e renderização volumétrica em tempo real 🌊🎬',
+        caption: 'Prévia da nossa nova simulação de iluminação 3D e renderização volumétrica em tempo real.',
         media: [
           {
             type: 'video',
-            src: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4#t=1.0',
+            src: 'https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4',
             alt: 'Vídeo demo de chamas e partículas em alta definição',
             width: 1280,
             height: 720,
@@ -86,7 +86,7 @@ export const SIMULATED_WEBSITES: SimulatedWebsite[] = [
           avatar: 'https://images.unsplash.com/photo-1570295999919-56ceb5ecca61?w=150&auto=format&fit=crop&q=80',
         },
         timeAgo: 'há 2 horas',
-        caption: 'Noites de chuva em Neo-Tóquio. Reflexos de neon no asfalto molhado. ☔🪩',
+        caption: 'Noites de chuva em Neo-Tóquio. Reflexos de neon no asfalto molhado.',
         media: [
           {
             type: 'img',
@@ -122,11 +122,11 @@ export const SIMULATED_WEBSITES: SimulatedWebsite[] = [
           avatar: 'https://images.unsplash.com/photo-1527980965255-d3b416303d12?w=150&auto=format&fit=crop&q=80',
         },
         timeAgo: 'há 3 horas',
-        caption: 'Momento raro capturado na floresta nórdica. Olha a tranquilidade deste cervo. 🦌🌲',
+        caption: 'Momento raro capturado na floresta nórdica. Olha a tranquilidade deste cervo.',
         media: [
           {
             type: 'video',
-            src: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4#t=1.0',
+            src: 'https://interactive-examples.mdn.mozilla.net/media/cc0-videos/friday.mp4',
             alt: 'Vídeo da natureza em movimento e paisagem verde',
             width: 1280,
             height: 720,
@@ -231,7 +231,7 @@ export const SIMULATED_WEBSITES: SimulatedWebsite[] = [
           },
           {
             type: 'video',
-            src: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/WeAreGoingOnBullrun.mp4#t=1.0',
+            src: 'https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4',
             alt: 'Apresentação em vídeo do produto',
             width: 1280,
             height: 720,
@@ -407,7 +407,7 @@ export const SIMULATED_WEBSITES: SimulatedWebsite[] = [
           },
           {
             type: 'video',
-            src: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ElephantsDream.mp4#t=5.0',
+            src: 'https://interactive-examples.mdn.mozilla.net/media/cc0-videos/friday.mp4',
             alt: 'Animação 3D de demonstração',
             width: 1280,
             height: 720,

@@ -7,13 +7,12 @@ import {
   Code, Terminal, Database, Palette, Maximize2, Minimize2, Minus,
   Table, PanelRight, LayoutGrid, Activity, ShieldCheck,
   ChevronLeft, ChevronRight, ChevronsLeft, ChevronsRight, ChevronDown,
-  Globe, Play, Pause, Crop, Wrench, Search, Shield, Wand2, Music, ArrowUpDown, Filter
+  Globe, Play, Pause, Crop, Wrench, Search, Shield, Wand2, Music, ArrowUpDown, Filter, ScanFace
 } from 'lucide-react';
 import JSZip from 'jszip';
 import Hls from 'hls.js';
 import { ArtStudioModal } from './ArtStudioModal';
 import { SearchModule } from './SearchModule';
-import { FaceScenarioModal } from './FaceScenarioModal';
 import { DevToolsPanel } from './DevToolsPanel';
 import { ArtConverterModal } from './ArtConverterModal';
 import { ReverseSearchModal } from './ReverseSearchModal';
@@ -45,7 +44,6 @@ interface NexusExtractorDockProps {
   workspace: 'user' | 'artist' | 'dev' | 'researcher';
   onWorkspaceChange: (ws: 'user' | 'artist' | 'dev' | 'researcher') => void;
   onOpenArtStudio: (item: MediaItem) => void;
-  onOpenFaceSearch?: (item: MediaItem) => void;
   isEmbedded?: boolean;
   onToggleMaximize?: () => void;
   isMaximized?: boolean;
@@ -254,7 +252,7 @@ const FeedVideoPlayer: React.FC<FeedVideoPlayerProps> = ({
           className="absolute top-4 left-1/2 -translate-x-1/2 z-30 flex items-center gap-2 px-4 py-2 rounded-full bg-cyan-500 hover:bg-cyan-400 text-neutral-950 font-bold text-xs shadow-2xl shadow-cyan-950/70 animate-bounce cursor-pointer transition-transform active:scale-95"
         >
           <Volume2 className="w-4 h-4" />
-          <span>🔊 Clique para Ativar o Som</span>
+          <span>Clique para Ativar o Som</span>
         </button>
       )}
 
@@ -314,7 +312,6 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
   workspace,
   onWorkspaceChange,
   onOpenArtStudio,
-  onOpenFaceSearch,
   isEmbedded = false,
   onToggleMaximize,
   isMaximized = false,
@@ -335,10 +332,10 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
   const [selectedIds, setSelectedIds] = useState<Set<number>>(new Set());
   const [showSettings, setShowSettings] = useState<boolean>(false);
   const [settingsTab, setSettingsTab] = useState<'config' | 'diagnostic'>('config');
-  const [activeFaceSearchMedia, setActiveFaceSearchMedia] = useState<MediaItem | null>(null);
   const [activeDevMedia, setActiveDevMedia] = useState<MediaItem | null>(null);
   const [activeConverterMedia, setActiveConverterMedia] = useState<MediaItem | null>(null);
   const [activeReverseSearchMedia, setActiveReverseSearchMedia] = useState<MediaItem | null>(null);
+  const [reverseSearchInitialCategory, setReverseSearchInitialCategory] = useState<'all' | 'web' | 'video' | 'facial' | 'art' | 'community' | 'archive' | 'forensic'>('all');
   const [activeAssetTreatmentsMedia, setActiveAssetTreatmentsMedia] = useState<MediaItem | null>(null);
   const [showDevExportMenu, setShowDevExportMenu] = useState<boolean>(false);
 
@@ -952,7 +949,7 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
       >
         {/* Left: Minimalist Brand & Count */}
         <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
-          <div className="w-6 h-6 rounded-lg bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center text-white shadow-md shadow-indigo-500/30">
+          <div className="w-6 h-6 rounded-lg bg-gradient-to-br from-cyan-500 to-blue-600 flex items-center justify-center text-white shadow-md shadow-cyan-500/20">
             <Layers className="w-3.5 h-3.5" />
           </div>
           <div className="flex items-center gap-1.5">
@@ -1172,7 +1169,7 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
                   { hue: 'yellow', color: '#eab308', label: 'Amarelos' },
                   { hue: 'green', color: '#22c55e', label: 'Verdes' },
                   { hue: 'blue', color: '#06b6d4', label: 'Azuis' },
-                  { hue: 'purple', color: '#a855f7', label: 'Roxos' },
+                  { hue: 'purple', color: '#6366f1', label: 'Violetas' },
                   { hue: 'light', color: '#ffffff', label: 'Claros' },
                   { hue: 'dark', color: '#27272a', label: 'Escuros' },
                 ].map((item) => (
@@ -1182,7 +1179,7 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
                     style={{ backgroundColor: item.color }}
                     className={`w-3.5 h-3.5 rounded-full border transition-all cursor-pointer ${
                       dominantHueFilter === item.hue
-                        ? 'ring-2 ring-indigo-400 scale-125 border-white'
+                        ? 'ring-2 ring-cyan-400 scale-125 border-white'
                         : 'border-white/20 hover:scale-110 opacity-80 hover:opacity-100'
                     }`}
                     title={item.label}
@@ -1289,12 +1286,12 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
 
       {/* pHash Deduplication Feedback Banner */}
       {dedupNotification && (
-        <div className="mx-3 my-1 px-3 py-1.5 rounded-lg bg-purple-950/90 border border-purple-500/50 text-purple-200 text-xs font-semibold flex items-center justify-between shadow-lg shrink-0 animate-in fade-in duration-200">
+        <div className="mx-3 my-1 px-3 py-1.5 rounded-lg bg-cyan-950/90 border border-cyan-500/40 text-cyan-200 text-xs font-semibold flex items-center justify-between shadow-lg shrink-0 animate-in fade-in duration-200">
           <div className="flex items-center gap-2">
-            <Sparkles className="w-3.5 h-3.5 text-purple-400" />
+            <Sparkles className="w-3.5 h-3.5 text-cyan-400" />
             <span>{dedupNotification}</span>
           </div>
-          <button onClick={() => setDedupNotification(null)} className="text-purple-400 hover:text-white cursor-pointer">
+          <button onClick={() => setDedupNotification(null)} className="text-cyan-400 hover:text-white cursor-pointer">
             <X className="w-3 h-3" />
           </button>
         </div>
@@ -1454,8 +1451,11 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
 
                         {/* Bottom Scrim: Resolution / Specs */}
                         <div className="absolute inset-x-0 bottom-0 px-2.5 py-1.5 bg-gradient-to-t from-black/90 via-black/50 to-transparent flex items-center justify-between text-[10px] font-mono text-zinc-300 pointer-events-none z-10">
-                          <span className="truncate max-w-[75%] text-zinc-300 font-medium">
-                            {item.width && item.height ? `${item.width}×${item.height}` : (item.sourceDomain || item.type.toUpperCase())}
+                          <span className="truncate max-w-[75%] text-zinc-300 font-medium flex items-center gap-1">
+                            {item.contextualData?.isCommentAttachment && (
+                              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 shrink-0 inline-block animate-pulse" title="Foto em comentário de resposta" />
+                            )}
+                            {item.contextualData?.author?.name ? `@${item.contextualData.author.name.slice(0, 12)}` : (item.width && item.height ? `${item.width}×${item.height}` : (item.sourceDomain || item.type.toUpperCase()))}
                           </span>
                           {item.type === 'video' && (
                             <span className="text-indigo-400 font-bold text-[9px] uppercase tracking-wider">
@@ -1621,7 +1621,7 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
                             {workspace === 'artist' && item.type === 'img' && (
                               <button
                                 onClick={() => setActiveConverterMedia(item)}
-                                className="p-1.5 rounded hover:bg-neutral-800 text-purple-400 hover:text-purple-300"
+                                className="p-1.5 rounded hover:bg-neutral-800 text-cyan-400 hover:text-cyan-300"
                                 title="Otimizar / Converter WebP & Crop"
                               >
                                 <Crop className="w-3.5 h-3.5" />
@@ -1636,24 +1636,32 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
                                 <Code className="w-3.5 h-3.5" />
                               </button>
                             )}
-                            {workspace === 'researcher' && item.type === 'img' && (
+                            {(workspace === 'researcher' || item.type === 'video' || item.type === 'hls' || item.type === 'img') && (
                               <button
-                                onClick={() => setActiveReverseSearchMedia(item)}
+                                onClick={() => {
+                                  setReverseSearchInitialCategory('all');
+                                  setActiveReverseSearchMedia(item);
+                                }}
                                 className="p-1.5 rounded hover:bg-neutral-800 text-cyan-400 hover:text-cyan-300"
-                                title="Metabusca Reversa & Dossiê Forense"
+                                title={item.type === 'video' || item.type === 'hls' ? "Busca Reversa por Frames de Vídeo (Keyframe OSINT)" : "Metabusca Reversa & Dossiê Forense"}
                               >
                                 <Search className="w-3.5 h-3.5" />
                               </button>
                             )}
+
                             {item.type === 'img' && (
                               <button
-                                onClick={() => setActiveFaceSearchMedia(item)}
+                                onClick={() => {
+                                  setReverseSearchInitialCategory('facial');
+                                  setActiveReverseSearchMedia(item);
+                                }}
                                 className="p-1.5 rounded hover:bg-neutral-800 text-neutral-400 hover:text-cyan-300"
-                                title="Buscar Rosto / Cenário (Lenso.ai, PimEyes, FaceCheck)"
+                                title="Biometria Facial & Identidade OSINT (I-XRAY Engine)"
                               >
-                                <Scan className="w-3.5 h-3.5" />
+                                <ScanFace className="w-3.5 h-3.5" />
                               </button>
                             )}
+
                             {item.elementId && (
                               <button 
                                 onClick={() => handleSafePeek(item)}
@@ -1988,7 +1996,7 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
                         onClick={() => { handleDeduplicatePHash(); setShowPowerMenu(false); }}
                         className="w-full px-2.5 py-1.5 rounded-xl hover:bg-zinc-800 text-left text-zinc-200 flex items-center gap-2 transition-colors cursor-pointer"
                       >
-                        <Sparkles className="w-3.5 h-3.5 text-purple-400" />
+                        <Sparkles className="w-3.5 h-3.5 text-cyan-400" />
                         <span>pHash Deduplicação</span>
                       </button>
                       <button
@@ -2017,7 +2025,7 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
                         onClick={() => { handleExportCSV(); setShowPowerMenu(false); }}
                         className="w-full px-2.5 py-1.5 rounded-xl hover:bg-zinc-800 text-left text-zinc-200 flex items-center gap-2 transition-colors cursor-pointer"
                       >
-                        <FileText className="w-3.5 h-3.5 text-indigo-400" />
+                        <FileText className="w-3.5 h-3.5 text-blue-400" />
                         <span>Exportar Planilha (CSV)</span>
                       </button>
                       <button
@@ -2036,7 +2044,7 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
               <button
                 onClick={handleBatchDownload}
                 disabled={isZipping || filteredList.length === 0}
-                className="px-4 py-2 rounded-xl bg-gradient-to-r from-indigo-600 via-indigo-500 to-purple-600 hover:from-indigo-500 hover:to-purple-500 text-white font-semibold shadow-lg shadow-indigo-600/30 flex items-center gap-2 transition-all duration-200 cursor-pointer disabled:opacity-50 disabled:pointer-events-none active:scale-95"
+                className="px-4 py-2 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-neutral-950 font-bold shadow-lg shadow-cyan-500/25 flex items-center gap-2 transition-all duration-200 cursor-pointer disabled:opacity-50 disabled:pointer-events-none active:scale-95"
               >
                 {isZipping ? (
                   <>
@@ -2423,7 +2431,7 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
                     <div className="p-3 rounded-xl bg-neutral-900/60 border border-neutral-800/80 space-y-2.5">
                       <div className="flex items-center justify-between">
                         <div className="flex items-center gap-1.5">
-                          <Terminal className="w-3.5 h-3.5 text-purple-400" />
+                          <Terminal className="w-3.5 h-3.5 text-cyan-400" />
                           <h5 className="text-[11px] font-semibold text-neutral-300">
                             Engenharia Reversa (Image-to-Prompt)
                           </h5>
@@ -2547,14 +2555,7 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
           />
         )}
 
-        {/* 7. Face & Scenario Visual Intelligence Modal (Lenso AI Engine) */}
-        {activeFaceSearchMedia && (
-          <FaceScenarioModal
-            item={activeFaceSearchMedia}
-            isOpen={true}
-            onClose={() => setActiveFaceSearchMedia(null)}
-          />
-        )}
+
 
         {/* 8. Dev Tools Inspector Modal */}
         {activeDevMedia && (
@@ -2580,6 +2581,8 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
             item={activeReverseSearchMedia}
             isOpen={true}
             onClose={() => setActiveReverseSearchMedia(null)}
+            mediaList={mediaList}
+            initialCategory={reverseSearchInitialCategory}
           />
         )}
 

@@ -36,6 +36,62 @@ export interface MediaItem {
     };
     detectedObjects?: string[];
   };
+  contextualData?: {
+    author?: {
+      name: string;
+      handle?: string;
+      avatar?: string;
+    };
+    publishedAt?: {
+      raw?: string;
+      isoDate?: string;
+      timestampUtc?: number;
+    };
+    caption?: string;
+    nearbyHeadings?: string[];
+    surroundingText?: string;
+    structuredSchema?: {
+      headline?: string;
+      datePublished?: string;
+      publisher?: string;
+      keywords?: string[];
+    };
+    commentsCount?: number;
+    commentsSample?: {
+      id: string;
+      author: string;
+      avatar?: string;
+      text: string;
+      timeAgo?: string;
+      upvotes?: number;
+      hasAttachment?: boolean;
+    }[];
+    isCommentAttachment?: boolean;
+    parentCommentText?: string;
+    parentPostUrl?: string;
+  };
+  osintIntelligence?: {
+    exifData?: {
+      make?: string;
+      model?: string;
+      dateTime?: string;
+      software?: string;
+      gps?: {
+        lat: number;
+        lng: number;
+      };
+    };
+    generatedDorks?: {
+      label: string;
+      query: string;
+      engine: 'google' | 'twitter' | 'reddit';
+    }[];
+    waybackSnapshot?: {
+      available: boolean;
+      url?: string;
+      timestamp?: string;
+    };
+  };
 }
 
 export interface ExtractorConfig {
