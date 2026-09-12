@@ -58,6 +58,23 @@ chrome.runtime.onStartup.addListener(() => {
 // 2b. Global Pause State (Zero CPU/Network Overhead when paused)
 let isGlobalExtensionPaused = false;
 
+if (typeof chrome !== 'undefined' && chrome.storage?.local) {
+  chrome.storage.local.get(['nexus_disabled'], (res) => {
+    isGlobalExtensionPaused = Boolean(res?.nexus_disabled);
+  });
+}
+
+if (typeof chrome !== 'undefined' && chrome.storage?.onChanged) {
+  chrome.storage.onChanged.addListener((changes, area) => {
+    if (area === 'local' && changes.nexus_disabled) {
+      isGlobalExtensionPaused = Boolean(changes.nexus_disabled.newValue);
+      if (isGlobalExtensionPaused) {
+        chrome.action.setBadgeText({ text: "" });
+      }
+    }
+  });
+}
+
 // 3. Network Sniffer for Video & HLS Streams (.m3u8, .mp4, .webm, social media CDNs)
 chrome.webRequest.onCompleted.addListener((details) => {
   if (isGlobalExtensionPaused || !details.url) return;
@@ -103,6 +120,22 @@ chrome.webRequest.onCompleted.addListener((details) => {
 chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
   if (message.action === "SET_GLOBAL_PAUSE") {
     isGlobalExtensionPaused = Boolean(message.isPaused);
+    if (isGlobalExtensionPaused) {
+      chrome.action.setBadgeText({ text: "" });
+    }
+    // Broadcast immediately to all tabs to purge or disable dock
+    chrome.tabs.query({}, (tabs) => {
+      if (Array.isArray(tabs)) {
+        tabs.forEach((t) => {
+          if (t.id && t.id >= 0) {
+            chrome.tabs.sendMessage(t.id, {
+              action: "SET_GLOBAL_DISABLED",
+              disabled: isGlobalExtensionPaused,
+            }).catch(() => {});
+          }
+        });
+      }
+    });
     sendResponse({ success: true, isPaused: isGlobalExtensionPaused });
     return false;
   }
@@ -195,6 +228,11 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
 
   // D. Badge & Dock Toggle
   if (message.action === "updateBadge") {
+    if (isGlobalExtensionPaused) {
+      chrome.action.setBadgeText({ text: "", tabId: sender.tab?.id });
+      sendResponse({ success: true });
+      return;
+    }
     const text = message.count > 0 ? String(message.count) : "";
     chrome.action.setBadgeText({ text, tabId: sender.tab?.id });
     chrome.action.setBadgeBackgroundColor({ color: "#00d2ff", tabId: sender.tab?.id });
@@ -202,6 +240,10 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
   }
 
   if (message.action === "toggleExtractor") {
+    if (isGlobalExtensionPaused) {
+      sendResponse({ success: false, reason: 'Extension is disabled' });
+      return false;
+    }
     chrome.tabs.query({ active: true, currentWindow: true }, (tabs) => {
       if (tabs[0]?.id) {
         chrome.tabs.sendMessage(tabs[0].id, { action: "toggleDock" });

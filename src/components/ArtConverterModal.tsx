@@ -4,6 +4,7 @@ import {
   Copy, Image as ImageIcon, Sparkles, Layers, Maximize
 } from 'lucide-react';
 import { MediaItem } from '../types';
+import { extractColorsFromImageData } from '../utils/forensicsAndProcessing';
 
 interface ArtConverterModalProps {
   item: MediaItem;
@@ -117,21 +118,17 @@ export const ArtConverterModal: React.FC<ArtConverterModalProps> = ({ item, isOp
           // Sample Dominant Palette
           try {
             const sampleCanvas = document.createElement('canvas');
-            sampleCanvas.width = 10;
-            sampleCanvas.height = 10;
-            const sCtx = sampleCanvas.getContext('2d');
+            sampleCanvas.width = 24;
+            sampleCanvas.height = 24;
+            const sCtx = sampleCanvas.getContext('2d', { willReadFrequently: true });
             if (sCtx) {
-              sCtx.drawImage(img, 0, 0, 10, 10);
-              const pData = sCtx.getImageData(0, 0, 10, 10).data;
-              const extracted: string[] = [];
-              for (let i = 0; i < pData.length; i += 16) {
-                const r = pData[i].toString(16).padStart(2, '0');
-                const g = pData[i + 1].toString(16).padStart(2, '0');
-                const b = pData[i + 2].toString(16).padStart(2, '0');
-                extracted.push(`#${r}${g}${b}`);
+              sCtx.drawImage(img, 0, 0, 24, 24);
+              const pData = sCtx.getImageData(0, 0, 24, 24).data;
+              const colors = extractColorsFromImageData(pData, 6);
+              const hexList = colors.map(c => c.hex);
+              if (hexList.length > 0) {
+                setPalette(hexList);
               }
-              const unique = Array.from(new Set(extracted)).slice(0, 6);
-              setPalette(unique.length >= 3 ? unique : ['#00d2ff', '#1e293b', '#f8fafc', '#ec4899', '#8b5cf6']);
             }
           } catch {}
         }

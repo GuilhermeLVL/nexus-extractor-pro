@@ -86,57 +86,25 @@ export interface SimulatedPost {
 }
 
 // ----------------------------------------------------
-// Cognitive Knowledge & Quotes Harvester Types
+// Filtros Avançados & Tratativas de Mídia
 // ----------------------------------------------------
 
-export type QuoteVerificationStatus = 'canonical' | 'attributed' | 'apocryphal' | 'unverified';
+export type ResolutionTier = 'all' | '4k' | 'fhd' | 'hd' | 'standard' | 'icon';
+export type AspectCategory = 'all' | 'landscape' | 'portrait' | 'square';
+export type ChromaticHue = 'red' | 'orange' | 'yellow' | 'green' | 'blue' | 'purple' | 'light' | 'dark';
+export type MediaSortOrder = 'default' | 'pixels-desc' | 'pixels-asc' | 'title-asc';
 
-export interface QuoteItem {
-  id: string;
-  text: string;
-  author: string;
-  work?: string;
-  yearOrEra?: string;
-  schoolOrMovement?: string; // e.g. "Estoicismo", "Existencialismo", "Romantismo"
-  status: QuoteVerificationStatus;
-  sourceUrl?: string;
-  tags?: string[];
-  associatedMediaId?: number;
-  extractedFromUrl?: string;
-  extractedAt?: number;
+export interface AdvancedFilterOptions {
+  resolutionTier: ResolutionTier;
+  aspectRatio: AspectCategory;
+  onlyTransparent: boolean;
+  dominantColorHue: ChromaticHue | null;
+  sortBy: MediaSortOrder;
 }
 
-export interface PhilosopherProfile {
+export interface FaviconExportItem {
   name: string;
-  wikidataId?: string;
-  era?: string;
-  birthDeath?: string;
-  school?: string;
-  notableWorks: string[];
-  keyIdeas: string[];
-  imageUrl?: string;
-  description?: string;
-  contemporaryThinkers?: string[];
-}
-
-export interface ConceptParallel {
-  concept: string; // e.g. "Amor Fati", "Ataraxia", "Imperativo Categórico"
-  description: string;
-  primaryAuthor: string;
-  parallelAuthors: {
-    author: string;
-    school: string;
-    relationType: 'contemporary' | 'influencer' | 'counterpoint' | 'lineage';
-    context: string;
-  }[];
-  relatedQuotes: string[];
-}
-
-export interface CitationExport {
-  abnt: string;
-  apa: string;
-  chicago: string;
-  bibtex: string;
-  markdown: string;
+  size: number;
+  dataUrl: string;
 }
 

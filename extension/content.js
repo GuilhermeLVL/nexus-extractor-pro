@@ -4,28 +4,31 @@
  */
 (function () {
   if (window.__NEXUS_EXTRACTOR_CONTENT_LOADED__) {
-    toggleDock();
     return;
   }
   window.__NEXUS_EXTRACTOR_CONTENT_LOADED__ = true;
 
-  // Clean up any legacy panels from earlier versions
-  ['gal-pro-panel', 'gal-pro-lightbox', 'gal-pro-focus', 'nexus-extractor-container'].forEach((id) => {
+  // Clean up any legacy panels or floating badges from earlier versions
+  ['gal-pro-panel', 'gal-pro-lightbox', 'gal-pro-focus', 'nexus-extractor-container', 'nexus-floating-badge', 'nexus-sniper-card', 'nexus-focus-overlay', 'nexus-universal-video-hud'].forEach((id) => {
     const el = document.getElementById(id);
     if (el) el.remove();
   });
+  document.querySelectorAll('.nexus-universal-video-hud, #nexus-floating-badge').forEach((el) => el.remove());
 
-  let isDockOpen = true;
+  let isDockOpen = false;
   let isMining = false;
   let isSniperMode = false;
   let isFocusMode = false;
   let isExtensionPaused = false;
+  let isExtensionDisabled = false;
+  let isAutoLoadEnabled = false;
+  let isInitialized = false;
   let minerTimer = null;
   let mediaCache = new Map(); // url -> MediaItem
   let idCounter = 0;
   let sniperHoverEl = null;
 
-  // 1. Focus Mode Backdrop Overlay
+  // 1. Focus Mode Backdrop Overlay (Created lazily)
   const focusOverlay = document.createElement('div');
   focusOverlay.id = 'nexus-focus-overlay';
   focusOverlay.style.cssText = `
@@ -42,9 +45,8 @@
     opacity: 0 !important;
     transition: opacity 0.3s ease !important;
   `;
-  document.body.appendChild(focusOverlay);
 
-  // 2. Floating Container for React Dock
+  // 2. Floating Container for React Dock (Hidden by default, opened on demand)
   const container = document.createElement('div');
   container.id = 'nexus-extractor-container';
   container.style.cssText = `
@@ -61,7 +63,7 @@
     border-radius: 16px !important;
     box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.88), 0 0 0 1px rgba(255, 255, 255, 0.14) !important;
     background: #0a0c10 !important;
-    display: flex !important;
+    display: none !important;
     flex-direction: column !important;
     overflow: hidden !important;
     transition: box-shadow 0.2s ease, opacity 0.2s ease !important;
@@ -123,9 +125,7 @@
   `;
   container.appendChild(resizeGripLeft);
 
-  document.body.appendChild(container);
-
-  // Manual Drag-to-Resize on Corner Grips
+  // Manual Drag-to-Resize on Corner Grips (Smooth 60FPS)
   function initResize(e, direction) {
     e.preventDefault();
     e.stopPropagation();
@@ -133,32 +133,44 @@
     const startY = e.clientY;
     const startRect = container.getBoundingClientRect();
 
+    setContainerStyles({
+      transition: 'none',
+      'will-change': 'width, height, top, left',
+    });
+
     // Disable iframe pointer-events so mouse doesn't get trapped
     iframe.style.pointerEvents = 'none';
 
+    let animId = null;
+
     function onMouseMove(moveEvent) {
-      if (direction === 'se') {
-        const newWidth = Math.max(380, startRect.width + (moveEvent.clientX - startX));
-        const newHeight = Math.max(420, startRect.height + (moveEvent.clientY - startY));
-        setContainerStyles({
-          width: `${newWidth}px`,
-          height: `${newHeight}px`,
-        });
-      } else if (direction === 'sw') {
-        const newWidth = Math.max(380, startRect.width - (moveEvent.clientX - startX));
-        const newHeight = Math.max(420, startRect.height + (moveEvent.clientY - startY));
-        const newLeft = Math.min(startRect.right - 380, startRect.left + (moveEvent.clientX - startX));
-        setContainerStyles({
-          width: `${newWidth}px`,
-          height: `${newHeight}px`,
-          left: `${newLeft}px`,
-          right: 'auto',
-        });
-      }
+      if (animId) cancelAnimationFrame(animId);
+      animId = requestAnimationFrame(() => {
+        if (direction === 'se') {
+          const newWidth = Math.max(380, startRect.width + (moveEvent.clientX - startX));
+          const newHeight = Math.max(420, startRect.height + (moveEvent.clientY - startY));
+          setContainerStyles({
+            width: `${newWidth}px`,
+            height: `${newHeight}px`,
+          });
+        } else if (direction === 'sw') {
+          const newWidth = Math.max(380, startRect.width - (moveEvent.clientX - startX));
+          const newHeight = Math.max(420, startRect.height + (moveEvent.clientY - startY));
+          const newLeft = Math.min(startRect.right - 380, startRect.left + (moveEvent.clientX - startX));
+          setContainerStyles({
+            width: `${newWidth}px`,
+            height: `${newHeight}px`,
+            left: `${newLeft}px`,
+            right: 'auto',
+          });
+        }
+      });
     }
 
     function onMouseUp() {
+      if (animId) cancelAnimationFrame(animId);
       iframe.style.pointerEvents = 'auto';
+      container.style.removeProperty('will-change');
       window.removeEventListener('mousemove', onMouseMove);
       window.removeEventListener('mouseup', onMouseUp);
     }
@@ -170,40 +182,7 @@
   resizeGrip.addEventListener('mousedown', (e) => initResize(e, 'se'));
   resizeGripLeft.addEventListener('mousedown', (e) => initResize(e, 'sw'));
 
-  // 3. Floating Launcher Badge (Shows count when dock is hidden)
-  const launcher = document.createElement('div');
-  launcher.id = 'nexus-floating-badge';
-  launcher.innerHTML = `
-    <div style="display:flex; align-items:center; gap:8px;">
-      <span style="display:inline-block; width:8px; height:8px; border-radius:50%; background:#00d2ff; box-shadow:0 0 10px #00d2ff;"></span>
-      <span style="font-weight:700; letter-spacing:0.02em;">✦ Nexus</span>
-      <span id="nexus-badge-counter" style="background:rgba(0,210,255,0.18); color:#00d2ff; padding:2px 7px; border-radius:10px; font-size:11px; font-family:monospace;">0</span>
-    </div>
-  `;
-  launcher.style.cssText = `
-    position: fixed !important;
-    bottom: 24px !important;
-    right: 24px !important;
-    padding: 10px 16px !important;
-    border-radius: 9999px !important;
-    background: rgba(13, 17, 23, 0.92) !important;
-    backdrop-filter: blur(16px) !important;
-    -webkit-backdrop-filter: blur(16px) !important;
-    border: 1px solid rgba(0, 210, 255, 0.4) !important;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6), 0 0 20px rgba(0, 210, 255, 0.25) !important;
-    color: #ffffff !important;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
-    font-size: 13px !important;
-    z-index: 2147483646 !important;
-    cursor: pointer !important;
-    user-select: none !important;
-    transition: transform 0.2s ease, box-shadow 0.2s ease !important;
-    display: none !important;
-  `;
-  launcher.addEventListener('click', () => toggleDock(true));
-  document.body.appendChild(launcher);
-
-  // 4. Sniper Mode Hover Target & Reticle
+  // 3. Sniper Mode Hover Target & Reticle
   const sniperCard = document.createElement('div');
   sniperCard.id = 'nexus-sniper-card';
   sniperCard.style.cssText = `
@@ -229,7 +208,26 @@
       CAPTURAR
     </button>
   `;
-  document.body.appendChild(sniperCard);
+
+  // Lazy Initializer: Only prepares elements; NEVER injects container unless user opens dock
+  function ensureInitialized() {
+    if (isExtensionDisabled) return;
+    if (isInitialized) return;
+    isInitialized = true;
+
+    if (!iframe.src) {
+      iframe.src = chrome.runtime.getURL('dock.html');
+    }
+    if (!document.getElementById('nexus-focus-overlay')) {
+      document.body.appendChild(focusOverlay);
+    }
+    if (!document.getElementById('nexus-sniper-card')) {
+      document.body.appendChild(sniperCard);
+    }
+    if (!isExtensionPaused && !isExtensionDisabled) {
+      observer.observe(document.body, { childList: true, subtree: true });
+    }
+  }
 
   // Send message helper to React iframe
   function postToDock(type, payload = {}) {
@@ -242,7 +240,7 @@
 
   // 5. High-Fidelity DOM Scanner (Images, Videos, Canvas, Backgrounds, SVGs)
   function scanPageDOM() {
-    if (isExtensionPaused) return [];
+    if (isExtensionPaused || isExtensionDisabled) return [];
     const newItems = [];
 
     function toAbsolute(url) {
@@ -630,6 +628,7 @@
 
         mediaCache.set(dedupKey, item);
         newItems.push(item);
+        attachUniversalVideoHUD(vid);
       });
     }
 
@@ -724,16 +723,13 @@
       }
     });
 
-    // Update floating launcher badge count
+    // Report badge count if extension is active
     const totalCount = mediaCache.size;
-    const badgeCounter = document.getElementById('nexus-badge-counter');
-    if (badgeCounter) {
-      badgeCounter.innerText = String(totalCount);
+    if (!isExtensionDisabled && !isExtensionPaused) {
+      try {
+        chrome.runtime.sendMessage({ action: 'updateBadge', count: totalCount }).catch(() => {});
+      } catch {}
     }
-
-    try {
-      chrome.runtime.sendMessage({ action: 'updateBadge', count: totalCount }).catch(() => {});
-    } catch {}
 
     // Report newly discovered items to background for Multitab Global Feed
     if (newItems.length > 0) {
@@ -752,7 +748,7 @@
 
   // Full scan and sync to React dock
   function fullScanAndSync() {
-    if (isExtensionPaused) return;
+    if (isExtensionPaused || isExtensionDisabled) return;
     scanPageDOM();
     const mediaList = Array.from(mediaCache.values());
     postToDock('NEXUS_SYNC_MEDIA', {
@@ -773,10 +769,10 @@
     }
   }
 
-  // MutationObserver for infinite scroll feeds (Scrolller, Instagram, Erome, Pinterest, etc.)
+  // MutationObserver for infinite scroll feeds (Scrolller, Instagram, Erome,   // 5. MutationObserver with intelligent debounce for SPAs
   let mutationTimeout = null;
   const observer = new MutationObserver(() => {
-    if (isExtensionPaused) return;
+    if (isExtensionPaused || isExtensionDisabled) return;
     if (mutationTimeout) clearTimeout(mutationTimeout);
     mutationTimeout = setTimeout(() => {
       const newItems = scanPageDOM();
@@ -785,26 +781,44 @@
       }
     }, 400);
   });
-  observer.observe(document.body, { childList: true, subtree: true });
 
   // Master Pause / Sleep Mode for 0% CPU/RAM consumption
   function setExtensionPauseState(paused) {
     isExtensionPaused = Boolean(paused);
-    if (isExtensionPaused) {
+    if (isExtensionPaused || isExtensionDisabled) {
       if (mutationTimeout) clearTimeout(mutationTimeout);
       observer.disconnect();
       if (isMining) setMiningState(false);
       if (isSniperMode) setSniperState(false);
-      console.log('[Nexus Extractor] Extensão pausada: monitoramento e observers suspensos (0% CPU).');
+      if (isFocusMode) setFocusState(false);
+      isDockOpen = false;
+      if (container) {
+        setContainerStyles({ display: 'none' });
+        if (container.parentNode) {
+          container.parentNode.removeChild(container);
+        }
+      }
+      if (activeVideoHud) {
+        activeVideoHud.remove();
+        activeVideoHud = null;
+      }
+      ['nexus-extractor-container', 'nexus-focus-overlay', 'nexus-sniper-card', 'nexus-floating-badge', 'gal-pro-panel', 'nexus-universal-video-hud'].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) el.remove();
+      });
+      document.querySelectorAll('.nexus-universal-video-hud, #nexus-floating-badge').forEach((el) => el.remove());
+      console.log('[Nexus Extractor] Extensão pausada/desativada: dock purgada do DOM (0% CPU/RAM).');
     } else {
-      observer.observe(document.body, { childList: true, subtree: true });
-      fullScanAndSync();
-      console.log('[Nexus Extractor] Extensão retomada: monitoramento ativo.');
+      if (isInitialized) {
+        observer.observe(document.body, { childList: true, subtree: true });
+        fullScanAndSync();
+      }
+      console.log('[Nexus Extractor] Extensão ativa.');
     }
     try {
-      chrome.runtime.sendMessage({ action: 'SET_GLOBAL_PAUSE', isPaused: isExtensionPaused }).catch(() => {});
+      chrome.runtime.sendMessage({ action: 'SET_GLOBAL_PAUSE', isPaused: isExtensionPaused || isExtensionDisabled }).catch(() => {});
     } catch {}
-    postToDock('NEXUS_EXTENSION_PAUSE_STATE', { isExtensionPaused });
+    postToDock('NEXUS_EXTENSION_PAUSE_STATE', { isExtensionPaused: isExtensionPaused || isExtensionDisabled });
   }
 
   // 6. Robust Peek / Espiar with Deep Scroll Virtualization Recovery & Frame-by-Frame Tracking Beacon
@@ -989,9 +1003,9 @@
   }
 
   document.addEventListener('mouseover', (e) => {
-    if (!isSniperMode) return;
+    if (isExtensionDisabled || isExtensionPaused || !isSniperMode) return;
     const target = e.target.closest('img, video, canvas');
-    if (target && !container.contains(target) && !launcher.contains(target)) {
+    if (target && !container.contains(target)) {
       sniperHoverEl = target;
       const rect = target.getBoundingClientRect();
       const w = target.naturalWidth || target.videoWidth || target.width || target.clientWidth || 300;
@@ -1042,7 +1056,7 @@
 
   // 9. Knowledge & Quote Text Selection Listener
   document.addEventListener('mouseup', () => {
-    if (isExtensionPaused) return;
+    if (isExtensionPaused || isExtensionDisabled) return;
     const selection = window.getSelection();
     if (!selection || selection.isCollapsed) return;
     const selectedText = selection.toString().trim();
@@ -1055,7 +1069,160 @@
     }
   });
 
-  // 9. Focus Mode (Dimmer)
+  // 9. Universal Video HUD Controller (Language Reactor Tech for YouTube, Reddit, Social & Web Videos)
+  let activeVideoHud = null;
+  const videoAudioContextMap = new WeakMap();
+
+  function attachUniversalVideoHUD(vid) {
+    if (isExtensionDisabled || isExtensionPaused) return;
+    if (vid.getAttribute('data-nexus-hud-attached')) return;
+    vid.setAttribute('data-nexus-hud-attached', 'true');
+
+    vid.addEventListener('mouseenter', () => {
+      if (isExtensionDisabled || isExtensionPaused) return;
+      if (activeVideoHud && activeVideoHud.dataset.targetId === vid.getAttribute('data-nexus-id')) return;
+      showVideoHUD(vid);
+    });
+  }
+
+  function showVideoHUD(vid) {
+    if (isExtensionDisabled || isExtensionPaused) return;
+    if (activeVideoHud) {
+      activeVideoHud.remove();
+      activeVideoHud = null;
+    }
+
+    const rect = vid.getBoundingClientRect();
+    if (rect.width < 180 || rect.height < 120) return;
+
+    const hud = document.createElement('div');
+    hud.className = 'nexus-universal-video-hud';
+    hud.dataset.targetId = vid.getAttribute('data-nexus-id') || '';
+    hud.style.cssText = `
+      position: fixed !important;
+      top: ${Math.max(10, rect.top + 10)}px !important;
+      left: ${Math.max(10, rect.left + 10)}px !important;
+      z-index: 2147483640 !important;
+      display: flex !important;
+      align-items: center !important;
+      gap: 5px !important;
+      padding: 4px 8px !important;
+      background: rgba(10, 12, 16, 0.92) !important;
+      border: 1px solid rgba(0, 210, 255, 0.4) !important;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.8), 0 0 15px rgba(0, 210, 255, 0.2) !important;
+      border-radius: 10px !important;
+      backdrop-filter: blur(12px) !important;
+      -webkit-backdrop-filter: blur(12px) !important;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+      font-size: 11px !important;
+      color: #fff !important;
+      pointer-events: auto !important;
+      user-select: none !important;
+      opacity: 0.96 !important;
+      transition: opacity 0.2s ease !important;
+    `;
+
+    hud.innerHTML = `
+      <span style="font-weight:800; color:#00d2ff; font-size:10px; margin-right:2px; font-family:monospace;">✦ VIDEO</span>
+      <button id="nx-step-back" style="background:#1e2330; color:#cbd5e1; border:1px solid #334155; border-radius:6px; padding:2px 6px; cursor:pointer; font-size:10px; font-weight:700;" title="Recuar 1 Frame Exato">◀ 1f</button>
+      <button id="nx-step-fwd" style="background:#1e2330; color:#cbd5e1; border:1px solid #334155; border-radius:6px; padding:2px 6px; cursor:pointer; font-size:10px; font-weight:700;" title="Avançar 1 Frame Exato">1f ▶</button>
+      <button id="nx-speed" style="background:#1e2330; color:#38bdf8; border:1px solid #334155; border-radius:6px; padding:2px 6px; cursor:pointer; font-size:10px; font-weight:700;" title="Alternar Velocidade">${vid.playbackRate || 1}x</button>
+      <button id="nx-boost" style="background:#1e2330; color:#fbbf24; border:1px solid #334155; border-radius:6px; padding:2px 6px; cursor:pointer; font-size:10px; font-weight:700;" title="Audio Booster via Web Audio API (Até 300%)">🔊 100%</button>
+      <button id="nx-snap" style="background:#1e2330; color:#facc15; border:1px solid #334155; border-radius:6px; padding:2px 6px; cursor:pointer; font-size:10px; font-weight:700;" title="Capturar Frame 4K sem UI">📸 Frame</button>
+      <button id="nx-pip" style="background:#1e2330; color:#34d399; border:1px solid #334155; border-radius:6px; padding:2px 6px; cursor:pointer; font-size:10px; font-weight:700;" title="Janela PiP Flutuante">⛶ PiP</button>
+      <button id="nx-close" style="background:transparent; color:#94a3b8; border:none; padding:2px 4px; cursor:pointer; font-size:11px;" title="Ocultar">✕</button>
+    `;
+
+    document.body.appendChild(hud);
+    activeVideoHud = hud;
+
+    hud.querySelector('#nx-step-back').onclick = (e) => {
+      e.stopPropagation();
+      vid.pause();
+      vid.currentTime = Math.max(0, vid.currentTime - (1 / 30));
+    };
+    hud.querySelector('#nx-step-fwd').onclick = (e) => {
+      e.stopPropagation();
+      vid.pause();
+      vid.currentTime = Math.min(vid.duration || 0, vid.currentTime + (1 / 30));
+    };
+    const speedBtn = hud.querySelector('#nx-speed');
+    const speeds = [0.5, 0.75, 1.0, 1.25, 1.5, 2.0, 3.0];
+    speedBtn.onclick = (e) => {
+      e.stopPropagation();
+      const curr = vid.playbackRate || 1.0;
+      const next = speeds[(speeds.indexOf(curr) + 1) % speeds.length];
+      vid.playbackRate = next;
+      speedBtn.innerText = `${next}x`;
+    };
+    const boostBtn = hud.querySelector('#nx-boost');
+    let currBoost = 1.0;
+    boostBtn.onclick = (e) => {
+      e.stopPropagation();
+      try {
+        let nodeData = videoAudioContextMap.get(vid);
+        if (!nodeData) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          const ctx = new AudioCtx();
+          const gain = ctx.createGain();
+          const src = ctx.createMediaElementSource(vid);
+          src.connect(gain);
+          gain.connect(ctx.destination);
+          nodeData = { ctx, gain };
+          videoAudioContextMap.set(vid, nodeData);
+        }
+        if (currBoost === 1.0) currBoost = 1.5;
+        else if (currBoost === 1.5) currBoost = 2.0;
+        else if (currBoost === 2.0) currBoost = 3.0;
+        else currBoost = 1.0;
+        nodeData.gain.gain.value = currBoost;
+        boostBtn.innerText = `🔊 ${Math.round(currBoost * 100)}%`;
+        boostBtn.style.color = currBoost > 1.0 ? '#f43f5e' : '#fbbf24';
+      } catch (err) {
+        console.warn('Audio booster aviso:', err);
+      }
+    };
+    hud.querySelector('#nx-snap').onclick = (e) => {
+      e.stopPropagation();
+      const frameData = captureVideoFrame(vid);
+      if (frameData) {
+        const a = document.createElement('a');
+        a.href = frameData;
+        a.download = `nexus_frame_${Date.now()}.png`;
+        a.click();
+      }
+    };
+    hud.querySelector('#nx-pip').onclick = (e) => {
+      e.stopPropagation();
+      if (document.pictureInPictureElement === vid) {
+        document.exitPictureInPicture().catch(() => {});
+      } else {
+        vid.requestPictureInPicture().catch(() => {});
+      }
+    };
+    hud.querySelector('#nx-close').onclick = (e) => {
+      e.stopPropagation();
+      hud.remove();
+      activeVideoHud = null;
+    };
+
+    let hideTimeout = null;
+    const scheduleHide = () => {
+      hideTimeout = setTimeout(() => {
+        if (activeVideoHud === hud) {
+          hud.remove();
+          activeVideoHud = null;
+        }
+      }, 3000);
+    };
+    vid.addEventListener('mouseleave', scheduleHide);
+    hud.addEventListener('mouseenter', () => {
+      if (hideTimeout) clearTimeout(hideTimeout);
+    });
+    hud.addEventListener('mouseleave', scheduleHide);
+  }
+
+  // 10. Focus Mode (Dimmer)
   function setFocusState(active) {
     isFocusMode = active;
     focusOverlay.style.opacity = isFocusMode ? '1' : '0';
@@ -1132,6 +1299,10 @@
   }
 
   function startDragMode() {
+    setContainerStyles({
+      transition: 'none',
+      'will-change': 'top, left',
+    });
     if (!dragOverlay) {
       dragOverlay = document.createElement('div');
       dragOverlay.id = 'nexus-drag-overlay';
@@ -1149,18 +1320,21 @@
 
       let lastX = null;
       let lastY = null;
+      let animId = null;
 
       function onMouseMove(e) {
         if (lastX !== null && lastY !== null) {
           const dx = e.clientX - lastX;
           const dy = e.clientY - lastY;
-          handleDragMove(dx, dy);
+          if (animId) cancelAnimationFrame(animId);
+          animId = requestAnimationFrame(() => handleDragMove(dx, dy));
         }
         lastX = e.clientX;
         lastY = e.clientY;
       }
 
       function onMouseUp() {
+        if (animId) cancelAnimationFrame(animId);
         endDragMode();
       }
 
@@ -1172,6 +1346,7 @@
 
   function endDragMode() {
     iframe.style.pointerEvents = 'auto';
+    container.style.removeProperty('will-change');
     if (dragOverlay && dragOverlay.parentNode) {
       dragOverlay.parentNode.removeChild(dragOverlay);
     }
@@ -1180,16 +1355,42 @@
 
   // 12. Toggle Dock Visibility
   function toggleDock(forceOpen = null) {
+    if (forceOpen === false || isExtensionDisabled) {
+      isDockOpen = false;
+      if (container) {
+        setContainerStyles({ display: 'none' });
+        if (container.parentNode) {
+          container.parentNode.removeChild(container);
+        }
+      }
+      const el = document.getElementById('nexus-extractor-container');
+      if (el) el.remove();
+      setMiningState(false);
+      setSniperState(false);
+      setFocusState(false);
+      postToDock('NEXUS_TOGGLE_DOCK', { isOpen: false });
+      return;
+    }
+
     isDockOpen = forceOpen !== null ? forceOpen : !isDockOpen;
     if (isDockOpen) {
-      container.style.display = 'flex';
-      container.style.opacity = '1';
-      container.style.pointerEvents = 'auto';
-      launcher.style.display = 'none';
+      ensureInitialized();
+      if (!document.getElementById('nexus-extractor-container')) {
+        document.body.appendChild(container);
+      }
+      setContainerStyles({
+        display: 'flex',
+        opacity: '1',
+        'pointer-events': 'auto',
+      });
       fullScanAndSync();
     } else {
-      container.style.display = 'none';
-      launcher.style.display = 'flex';
+      setContainerStyles({ display: 'none' });
+      if (container && container.parentNode) {
+        container.parentNode.removeChild(container);
+      }
+      const el = document.getElementById('nexus-extractor-container');
+      if (el) el.remove();
       setMiningState(false);
       setSniperState(false);
       setFocusState(false);
@@ -1201,6 +1402,7 @@
   window.addEventListener('message', (event) => {
     const data = event.data;
     if (!data || typeof data !== 'object') return;
+    if (isExtensionDisabled && data.type !== 'NEXUS_TOGGLE_EXTENSION_PAUSE') return;
 
     switch (data.type) {
       case 'NEXUS_DOCK_MOUNTED':
@@ -1247,6 +1449,44 @@
         }
         break;
 
+      case 'NEXUS_RESIZE_START':
+        setContainerStyles({
+          transition: 'none',
+          'will-change': 'width, height, left, top',
+        });
+        break;
+
+      case 'NEXUS_RESIZE_MOVE':
+        if (typeof data.dx === 'number' && typeof data.dy === 'number') {
+          const rect = container.getBoundingClientRect();
+          if (data.direction === 'se') {
+            setContainerStyles({
+              width: `${Math.max(380, rect.width + data.dx)}px`,
+              height: `${Math.max(420, rect.height + data.dy)}px`,
+            });
+          } else if (data.direction === 'sw') {
+            setContainerStyles({
+              width: `${Math.max(380, rect.width - data.dx)}px`,
+              height: `${Math.max(420, rect.height + data.dy)}px`,
+              left: `${rect.left + data.dx}px`,
+              right: 'auto',
+            });
+          } else if (data.direction === 's') {
+            setContainerStyles({
+              height: `${Math.max(420, rect.height + data.dy)}px`,
+            });
+          } else if (data.direction === 'e') {
+            setContainerStyles({
+              width: `${Math.max(380, rect.width + data.dx)}px`,
+            });
+          }
+        }
+        break;
+
+      case 'NEXUS_RESIZE_END':
+        container.style.removeProperty('will-change');
+        break;
+
       case 'NEXUS_DRAG_START':
         startDragMode();
         break;
@@ -1289,20 +1529,74 @@
   // 14. Keyboard shortcut: Alt + X to toggle dock
   window.addEventListener('keydown', (e) => {
     if (e.altKey && (e.key === 'x' || e.key === 'X')) {
+      if (isExtensionDisabled) return;
       e.preventDefault();
+      ensureInitialized();
       toggleDock();
     }
   });
 
   // 15. Listen to Chrome runtime messages (from Popup, Background, Multitab Feed, Video/HLS sniffer)
   chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
-    if (msg.action === 'toggleDock') {
-      toggleDock();
+    if (msg.action === 'SET_GLOBAL_DISABLED') {
+      isExtensionDisabled = Boolean(msg.disabled);
+      setExtensionPauseState(isExtensionDisabled);
+      toggleDock(false);
+      sendResponse({ success: true, isExtensionDisabled });
+      return;
+    }
+    if (msg.action === 'SET_AUTO_LOAD') {
+      isAutoLoadEnabled = Boolean(msg.autoLoad);
+      if (isAutoLoadEnabled && !isInitialized && !isExtensionDisabled) {
+        ensureInitialized();
+        fullScanAndSync();
+      }
+      sendResponse({ success: true, isAutoLoadEnabled });
+      return;
+    }
+    if (isExtensionDisabled) {
+      sendResponse({ success: false, reason: 'Extension is disabled' });
+      return;
+    }
+
+    if (msg.action === 'toggleDock' || msg.action === 'openDock') {
+      ensureInitialized();
+      toggleDock(true);
       sendResponse({ success: true, isOpen: isDockOpen });
+      return;
+    }
+    if (msg.action === 'toggleSniper') {
+      ensureInitialized();
+      setSniperState(!isSniperMode);
+      sendResponse({ success: true, isSniperMode });
+      return;
+    }
+    if (msg.action === 'toggleMining') {
+      ensureInitialized();
+      setMiningState(!isMining);
+      sendResponse({ success: true, isMining });
+      return;
+    }
+    if (msg.action === 'toggleFocus') {
+      ensureInitialized();
+      setFocusState(!isFocusMode);
+      sendResponse({ success: true, isFocusMode });
+      return;
+    }
+    if (msg.action === 'triggerVideoHUD') {
+      ensureInitialized();
+      const vids = Array.from(document.querySelectorAll('video'));
+      if (vids.length > 0) {
+        showVideoHUD(vids[0]);
+      }
+      sendResponse({ success: true });
+      return;
     }
     if (msg.action === 'quickScan' || msg.action === 'scanNow') {
+      ensureInitialized();
       fullScanAndSync();
       sendResponse({ success: true, count: mediaCache.size });
+      return;
     }
     if (msg.action === 'GLOBAL_FEED_UPDATED' && Array.isArray(msg.globalList)) {
       postToDock('NEXUS_GLOBAL_FEED_UPDATE', {
@@ -1366,12 +1660,57 @@
 
   // 16. SPA Navigation Listeners (YouTube, Instagram, TikTok transitions)
   window.addEventListener('yt-navigate-finish', () => {
-    setTimeout(fullScanAndSync, 500);
+    if (isInitialized && !isExtensionDisabled && !isExtensionPaused) {
+      setTimeout(fullScanAndSync, 500);
+    }
   });
   window.addEventListener('popstate', () => {
-    setTimeout(fullScanAndSync, 500);
+    if (isInitialized && !isExtensionDisabled && !isExtensionPaused) {
+      setTimeout(fullScanAndSync, 500);
+    }
   });
 
-  // Initial scan on injection
-  fullScanAndSync();
+  // Initial preference check: stay completely dormant unless auto-load is specifically enabled
+  if (typeof chrome !== 'undefined' && chrome.storage?.local) {
+    chrome.storage.local.get(['nexus_disabled', 'nexus_auto_load'], (res) => {
+      isExtensionDisabled = Boolean(res?.nexus_disabled);
+      isAutoLoadEnabled = Boolean(res?.nexus_auto_load);
+
+      if (isExtensionDisabled) {
+        setExtensionPauseState(true);
+        toggleDock(false);
+        return;
+      }
+
+      // Default: do NOT auto-scan or auto-open dock! Only scan DOM if user explicitly enabled auto-load.
+      if (isAutoLoadEnabled) {
+        fullScanAndSync();
+      }
+    });
+  }
+
+  // Real-time Storage Observer: Reacts instantly when popup toggles master switch
+  if (typeof chrome !== 'undefined' && chrome.storage?.onChanged) {
+    chrome.storage.onChanged.addListener((changes, area) => {
+      if (area === 'local') {
+        if (changes.nexus_disabled) {
+          isExtensionDisabled = Boolean(changes.nexus_disabled.newValue);
+          if (isExtensionDisabled) {
+            setExtensionPauseState(true);
+            toggleDock(false);
+            ['gal-pro-panel', 'gal-pro-lightbox', 'gal-pro-focus', 'nexus-extractor-container', 'nexus-floating-badge', 'nexus-sniper-card', 'nexus-focus-overlay', 'nexus-universal-video-hud'].forEach((id) => {
+              const el = document.getElementById(id);
+              if (el) el.remove();
+            });
+            document.querySelectorAll('.nexus-universal-video-hud, #nexus-floating-badge').forEach((el) => el.remove());
+          } else {
+            setExtensionPauseState(false);
+          }
+        }
+        if (changes.nexus_auto_load) {
+          isAutoLoadEnabled = Boolean(changes.nexus_auto_load.newValue);
+        }
+      }
+    });
+  }
 })();

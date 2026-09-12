@@ -3,22 +3,29 @@ import { MediaItem, ViewMode, MediaType, ExtractorConfig } from '../types';
 import { 
   Bot, Eye, Target, Scan, Settings, X, Download, ExternalLink, 
   Layers, Smartphone, CheckSquare, Square, Archive, FileText, 
-  Sparkles, ZoomIn, Sliders, RefreshCw, Volume2, Check, Copy,
+  Sparkles, ZoomIn, Sliders, RefreshCw, Volume2, VolumeX, Check, Copy,
   Code, Terminal, Database, Palette, Maximize2, Minimize2, Minus,
   Table, PanelRight, LayoutGrid, Activity, ShieldCheck,
   ChevronLeft, ChevronRight, ChevronsLeft, ChevronsRight, ChevronDown,
-  Globe, Play, Pause, Crop, Wrench, Search, Shield, BookOpen
+  Globe, Play, Pause, Crop, Wrench, Search, Shield, Wand2, Music, ArrowUpDown, Filter
 } from 'lucide-react';
 import JSZip from 'jszip';
+import Hls from 'hls.js';
 import { ArtStudioModal } from './ArtStudioModal';
 import { SearchModule } from './SearchModule';
 import { FaceScenarioModal } from './FaceScenarioModal';
 import { DevToolsPanel } from './DevToolsPanel';
 import { ArtConverterModal } from './ArtConverterModal';
 import { ReverseSearchModal } from './ReverseSearchModal';
-import { KnowledgeQuotesModal } from './KnowledgeQuotesModal';
+import { AssetTreatmentsModal } from './AssetTreatmentsModal';
 import { UnifiedInspectorSheet } from './UnifiedInspectorSheet';
 import { CommandPaletteModal } from './CommandPaletteModal';
+import { UniversalVideoController } from './UniversalVideoController';
+import { 
+  detectResolutionTier, 
+  detectAspectCategory, 
+  detectColorHue 
+} from '../utils/forensicsAndProcessing';
 
 interface NexusExtractorDockProps {
   mediaList: MediaItem[];
@@ -72,9 +79,95 @@ const FeedVideoPlayer: React.FC<FeedVideoPlayerProps> = ({
   onSyncPlay,
 }) => {
   const [hasError, setHasError] = useState(false);
+  const [isMuted, setIsMuted] = useState(false);
+  const [volume, setVolume] = useState(1.0);
+  const [showUnmutePrompt, setShowUnmutePrompt] = useState(false);
   const videoRef = useRef<HTMLVideoElement>(null);
 
   const isProtected = item.isProtectedStream || item.originTag === 'social_protected_video' || (item.src && item.src.startsWith('blob:'));
+
+  useEffect(() => {
+    if (!item?.src || isProtected) return;
+    setHasError(false);
+    setShowUnmutePrompt(false);
+
+    let hlsInstance: Hls | null = null;
+    const v = videoRef.current;
+    if (v) {
+      v.volume = volume;
+      v.muted = isMuted;
+
+      const isHls = item.src.includes('.m3u8');
+      if (isHls && Hls.isSupported()) {
+        hlsInstance = new Hls({ enableWorker: true, lowLatencyMode: true });
+        hlsInstance.loadSource(item.src);
+        hlsInstance.attachMedia(v);
+        hlsInstance.on(Hls.Events.MANIFEST_PARSED, () => {
+          v.volume = volume;
+          v.muted = isMuted;
+          if (isFirst) {
+            const playPromise = v.play();
+            if (playPromise !== undefined) {
+              playPromise.catch(() => {
+                v.muted = true;
+                v.play().catch(() => {});
+                setIsMuted(true);
+                setShowUnmutePrompt(true);
+              });
+            }
+          }
+        });
+        hlsInstance.on(Hls.Events.AUDIO_TRACK_LOADED, () => {
+          v.volume = volume;
+        });
+        hlsInstance.on(Hls.Events.ERROR, () => {
+          setHasError(true);
+        });
+      } else {
+        if (isFirst) {
+          const playPromise = v.play();
+          if (playPromise !== undefined) {
+            playPromise.catch(() => {
+              v.muted = true;
+              v.play().catch(() => {});
+              setIsMuted(true);
+              setShowUnmutePrompt(true);
+            });
+          }
+        }
+      }
+    }
+
+    return () => {
+      if (hlsInstance) {
+        hlsInstance.destroy();
+      }
+    };
+  }, [item?.src, isFirst, isProtected]);
+
+  const handleToggleMute = (e?: React.MouseEvent) => {
+    e?.stopPropagation();
+    if (!videoRef.current) return;
+    const nextMuted = !isMuted;
+    videoRef.current.muted = nextMuted;
+    setIsMuted(nextMuted);
+    if (!nextMuted) {
+      videoRef.current.volume = volume || 1.0;
+      setShowUnmutePrompt(false);
+      videoRef.current.play().catch(() => {});
+    }
+  };
+
+  const handleUnmuteExplicitly = (e?: React.MouseEvent) => {
+    e?.stopPropagation();
+    if (!videoRef.current) return;
+    videoRef.current.muted = false;
+    videoRef.current.volume = 1.0;
+    setVolume(1.0);
+    setIsMuted(false);
+    setShowUnmutePrompt(false);
+    videoRef.current.play().catch(() => {});
+  };
 
   if (hasError || (isProtected && (!item.src || !item.src.startsWith('http')))) {
     return (
@@ -141,10 +234,10 @@ const FeedVideoPlayer: React.FC<FeedVideoPlayerProps> = ({
   }
 
   return (
-    <div className="relative w-full h-full flex items-center justify-center">
+    <div className="relative w-full h-full flex items-center justify-center group/feedplayer">
       <video
         ref={videoRef}
-        src={item.src}
+        src={item.src.includes('.m3u8') ? undefined : item.src}
         controls
         autoPlay={isFirst}
         loop
@@ -154,31 +247,51 @@ const FeedVideoPlayer: React.FC<FeedVideoPlayerProps> = ({
         className="max-w-full max-h-full object-contain rounded-lg shadow-2xl"
       />
 
-      {/* Floating Quick Action overlay */}
-      {(onTriggerPiP || onSyncPlay) && (
-        <div className="absolute bottom-4 left-4 flex items-center gap-1.5 z-20 bg-neutral-900/90 backdrop-blur-md p-1.5 rounded-lg border border-neutral-800 shadow-xl opacity-80 hover:opacity-100 transition-opacity">
-          {onTriggerPiP && (
-            <button
-              onClick={() => onTriggerPiP(item.elementId)}
-              className="px-2 py-1 rounded bg-neutral-800 hover:bg-neutral-700 text-white text-[10px] font-semibold flex items-center gap-1 transition-colors cursor-pointer"
-              title="Destacar em janela Picture-in-Picture nativa"
-            >
-              <Maximize2 className="w-3 h-3 text-cyan-400" />
-              <span>PiP Flutuante</span>
-            </button>
-          )}
-          {onSyncPlay && (
-            <button
-              onClick={() => onSyncPlay(item.elementId)}
-              className="px-2 py-1 rounded bg-neutral-800 hover:bg-neutral-700 text-white text-[10px] font-semibold flex items-center gap-1 transition-colors cursor-pointer"
-              title="Sincronizar com página original"
-            >
-              <Target className="w-3 h-3 text-cyan-400" />
-              <span>Sincronizar</span>
-            </button>
-          )}
-        </div>
+      {/* Unmute floating banner if autoplay was muted by browser policy */}
+      {showUnmutePrompt && (
+        <button
+          onClick={handleUnmuteExplicitly}
+          className="absolute top-4 left-1/2 -translate-x-1/2 z-30 flex items-center gap-2 px-4 py-2 rounded-full bg-cyan-500 hover:bg-cyan-400 text-neutral-950 font-bold text-xs shadow-2xl shadow-cyan-950/70 animate-bounce cursor-pointer transition-transform active:scale-95"
+        >
+          <Volume2 className="w-4 h-4" />
+          <span>🔊 Clique para Ativar o Som</span>
+        </button>
       )}
+
+      {/* Floating Quick Action overlay (Audio, PiP, Sync) */}
+      <div className="absolute bottom-4 left-4 flex items-center gap-1.5 z-20 bg-neutral-900/90 backdrop-blur-md p-1.5 rounded-lg border border-neutral-800 shadow-xl opacity-90 hover:opacity-100 transition-opacity">
+        <button
+          onClick={handleToggleMute}
+          className={`px-2 py-1 rounded text-[10px] font-semibold flex items-center gap-1 transition-colors cursor-pointer ${
+            isMuted ? 'bg-rose-950/80 text-rose-300 border border-rose-800/60' : 'bg-neutral-800 hover:bg-neutral-700 text-cyan-300'
+          }`}
+          title={isMuted ? "Ativar Áudio (Desmutar)" : "Silenciar Áudio"}
+        >
+          {isMuted ? <VolumeX className="w-3 h-3 text-rose-400" /> : <Volume2 className="w-3 h-3 text-cyan-400" />}
+          <span>{isMuted ? 'Mudo' : 'Som Ativo'}</span>
+        </button>
+
+        {onTriggerPiP && (
+          <button
+            onClick={() => onTriggerPiP(item.elementId)}
+            className="px-2 py-1 rounded bg-neutral-800 hover:bg-neutral-700 text-white text-[10px] font-semibold flex items-center gap-1 transition-colors cursor-pointer"
+            title="Destacar em janela Picture-in-Picture nativa"
+          >
+            <Maximize2 className="w-3 h-3 text-cyan-400" />
+            <span>PiP Flutuante</span>
+          </button>
+        )}
+        {onSyncPlay && (
+          <button
+            onClick={() => onSyncPlay(item.elementId)}
+            className="px-2 py-1 rounded bg-neutral-800 hover:bg-neutral-700 text-white text-[10px] font-semibold flex items-center gap-1 transition-colors cursor-pointer"
+            title="Sincronizar com página original"
+          >
+            <Target className="w-3 h-3 text-cyan-400" />
+            <span>Sincronizar</span>
+          </button>
+        )}
+      </div>
     </div>
   );
 };
@@ -215,6 +328,8 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
 }) => {
   const [viewMode, setViewMode] = useState<ViewMode>('gallery');
   const [searchQuery, setSearchQuery] = useState<string>('');
+  const [isSearchOpen, setIsSearchOpen] = useState<boolean>(false);
+  const [showPowerMenu, setShowPowerMenu] = useState<boolean>(false);
   const [currentFilter, setCurrentFilter] = useState<string>('all');
   const [gridSize, setGridSize] = useState<number>(140);
   const [selectedIds, setSelectedIds] = useState<Set<number>>(new Set());
@@ -224,15 +339,35 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
   const [activeDevMedia, setActiveDevMedia] = useState<MediaItem | null>(null);
   const [activeConverterMedia, setActiveConverterMedia] = useState<MediaItem | null>(null);
   const [activeReverseSearchMedia, setActiveReverseSearchMedia] = useState<MediaItem | null>(null);
-  const [activeKnowledgeMedia, setActiveKnowledgeMedia] = useState<MediaItem | null>(null);
-  const [showKnowledgeModal, setShowKnowledgeModal] = useState<boolean>(false);
+  const [activeAssetTreatmentsMedia, setActiveAssetTreatmentsMedia] = useState<MediaItem | null>(null);
   const [showDevExportMenu, setShowDevExportMenu] = useState<boolean>(false);
-  const [selectedQuoteText, setSelectedQuoteText] = useState<string>('');
-  const [copiedDiag, setCopiedDiag] = useState<boolean>(false);
 
-  // Pagination & Layout states
+  // Advanced Filters & Sorting States
+  const [showAdvancedFilters, setShowAdvancedFilters] = useState<boolean>(false);
+  const [resolutionFilter, setResolutionFilter] = useState<'all' | '4k' | 'fhd' | 'hd' | 'icon'>('all');
+  const [aspectFilter, setAspectFilter] = useState<'all' | 'landscape' | 'portrait' | 'square'>('all');
+  const [onlyTransparentFilter, setOnlyTransparentFilter] = useState<boolean>(false);
+  const [dominantHueFilter, setDominantHueFilter] = useState<string | null>(null);
+  const [sortBy, setSortBy] = useState<'default' | 'pixels-desc' | 'pixels-asc' | 'title-asc'>('default');
+  const [copiedDiag, setCopiedDiag] = useState<boolean>(false);
+  const [powerMenuAlign, setPowerMenuAlign] = useState<'left' | 'right'>('right');
+  const powerMenuRef = useRef<HTMLDivElement | null>(null);
+
+  // Auto-posicionamento para evitar corte do menu Power em janelas estreitas
+  useEffect(() => {
+    if (showPowerMenu && powerMenuRef.current) {
+      const rect = powerMenuRef.current.getBoundingClientRect();
+      if (rect.left < 260) {
+        setPowerMenuAlign('left');
+      } else {
+        setPowerMenuAlign('right');
+      }
+    }
+  }, [showPowerMenu]);
+
+  // Pagination & Layout states (-1 por padrão para visualização contínua de todo o conteúdo)
   const [currentPage, setCurrentPage] = useState<number>(1);
-  const [itemsPerPage, setItemsPerPage] = useState<number>(36);
+  const [itemsPerPage, setItemsPerPage] = useState<number>(-1);
   const [minerPausedAlert, setMinerPausedAlert] = useState<boolean>(false);
   const galleryScrollRef = useRef<HTMLDivElement>(null);
   const tableScrollRef = useRef<HTMLDivElement>(null);
@@ -257,10 +392,19 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
     autoPlayInFeed: true,
   });
 
-  // Dragging states
-  const [position, setPosition] = useState<{ x: number; y: number }>({ x: 20, y: 30 });
+  // Window placement & resizing states (Fluid 60FPS Drag & Resize)
+  const [position, setPosition] = useState<{ x: number; y: number }>({ x: 24, y: 24 });
+  const [dockSize, setDockSize] = useState<{ width: number; height: number }>({ width: 580, height: 720 });
   const [isDragging, setIsDragging] = useState<boolean>(false);
-  const dragStartRef = useRef<{ x: number; y: number; posX: number; posY: number }>({ x: 0, y: 0, posX: 0, posY: 0 });
+  const [resizingDirection, setResizingDirection] = useState<string | null>(null);
+  const dragStartRef = useRef<{ x: number; y: number; posX: number; posY: number; startW: number; startH: number }>({
+    x: 0,
+    y: 0,
+    posX: 24,
+    posY: 24,
+    startW: 580,
+    startH: 720,
+  });
 
   // Unified Inspector & Command Palette State (Linear / Raycast Pattern)
   const [activeInspectorItem, setActiveInspectorItem] = useState<MediaItem | null>(null);
@@ -272,6 +416,14 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
       if ((e.metaKey || e.ctrlKey) && e.key === 'k') {
         e.preventDefault();
         setIsCommandPaletteOpen(prev => !prev);
+      }
+      if (e.altKey && (e.key === 'd' || e.key === 'D')) {
+        e.preventDefault();
+        handleBatchDownload();
+      }
+      if (e.key === 'Escape') {
+        setShowPowerMenu(false);
+        setIsSearchOpen(false);
       }
     };
     window.addEventListener('keydown', handleGlobalKeyDown);
@@ -309,13 +461,15 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
 
   // Handle Dragging
   const handleMouseDown = (e: React.MouseEvent) => {
-    if ((e.target as HTMLElement).closest('button') || (e.target as HTMLElement).closest('input')) return;
+    if ((e.target as HTMLElement).closest('button') || (e.target as HTMLElement).closest('input') || (e.target as HTMLElement).closest('select')) return;
     setIsDragging(true);
     dragStartRef.current = {
       x: e.clientX,
       y: e.clientY,
       posX: position.x,
       posY: position.y,
+      startW: dockSize.width,
+      startH: dockSize.height,
     };
     if (isEmbedded) {
       try {
@@ -326,27 +480,95 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
     }
   };
 
-  useEffect(() => {
-    const handleMouseMove = (e: MouseEvent) => {
-      if (!isDragging) return;
-      const dx = e.clientX - dragStartRef.current.x;
-      const dy = e.clientY - dragStartRef.current.y;
+  // Handle Free Resizing Start
+  const handleResizeStart = (direction: string, e: React.MouseEvent) => {
+    e.preventDefault();
+    e.stopPropagation();
+    setResizingDirection(direction);
+    dragStartRef.current = {
+      x: e.clientX,
+      y: e.clientY,
+      posX: position.x,
+      posY: position.y,
+      startW: dockSize.width,
+      startH: dockSize.height,
+    };
+    if (isEmbedded) {
+      try {
+        if (window.parent && window.parent !== window) {
+          window.parent.postMessage({ type: 'NEXUS_RESIZE_START', direction }, '*');
+        }
+      } catch {}
+    }
+  };
 
-      if (isEmbedded) {
-        // Post relative movement to parent container in content.js
-        try {
-          if (window.parent && window.parent !== window) {
-            window.parent.postMessage({ type: 'NEXUS_DRAG_MOVE', dx, dy }, '*');
+  // Fluid 60FPS Drag & Resize loop
+  useEffect(() => {
+    if (!isDragging && !resizingDirection) return;
+
+    let animFrameId: number | null = null;
+
+    const handleMouseMove = (e: MouseEvent) => {
+      if (animFrameId) cancelAnimationFrame(animFrameId);
+      animFrameId = requestAnimationFrame(() => {
+        const dx = e.clientX - dragStartRef.current.x;
+        const dy = e.clientY - dragStartRef.current.y;
+
+        if (isDragging) {
+          if (isEmbedded) {
+            try {
+              if (window.parent && window.parent !== window) {
+                window.parent.postMessage({ type: 'NEXUS_DRAG_MOVE', dx, dy }, '*');
+              }
+            } catch {}
+            dragStartRef.current.x = e.clientX;
+            dragStartRef.current.y = e.clientY;
+          } else {
+            // Fluid direct translation
+            setPosition({
+              x: Math.max(10, Math.min(window.innerWidth - 300, dragStartRef.current.posX + dx)),
+              y: Math.max(10, Math.min(window.innerHeight - 100, dragStartRef.current.posY + dy)),
+            });
           }
-        } catch {}
-        dragStartRef.current.x = e.clientX;
-        dragStartRef.current.y = e.clientY;
-      } else {
-        setPosition({
-          x: Math.max(10, dragStartRef.current.posX - dx),
-          y: Math.max(10, dragStartRef.current.posY + dy),
-        });
-      }
+        } else if (resizingDirection) {
+          if (isEmbedded) {
+            try {
+              if (window.parent && window.parent !== window) {
+                window.parent.postMessage({ type: 'NEXUS_RESIZE_MOVE', dx, dy, direction: resizingDirection }, '*');
+              }
+            } catch {}
+            dragStartRef.current.x = e.clientX;
+            dragStartRef.current.y = e.clientY;
+          } else {
+            if (resizingDirection === 'se') {
+              setDockSize({
+                width: Math.max(380, Math.min(window.innerWidth - 40, dragStartRef.current.startW + dx)),
+                height: Math.max(420, Math.min(window.innerHeight - 40, dragStartRef.current.startH + dy)),
+              });
+            } else if (resizingDirection === 'sw') {
+              const newW = Math.max(380, Math.min(window.innerWidth - 40, dragStartRef.current.startW - dx));
+              setDockSize({
+                width: newW,
+                height: Math.max(420, Math.min(window.innerHeight - 40, dragStartRef.current.startH + dy)),
+              });
+              setPosition(prev => ({
+                ...prev,
+                x: Math.max(10, dragStartRef.current.posX + dx),
+              }));
+            } else if (resizingDirection === 's') {
+              setDockSize(prev => ({
+                ...prev,
+                height: Math.max(420, Math.min(window.innerHeight - 40, dragStartRef.current.startH + dy)),
+              }));
+            } else if (resizingDirection === 'e') {
+              setDockSize(prev => ({
+                ...prev,
+                width: Math.max(380, Math.min(window.innerWidth - 40, dragStartRef.current.startW + dx)),
+              }));
+            }
+          }
+        }
+      });
     };
 
     const handleMouseUp = () => {
@@ -357,27 +579,63 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
           }
         } catch {}
       }
+      if (resizingDirection && isEmbedded) {
+        try {
+          if (window.parent && window.parent !== window) {
+            window.parent.postMessage({ type: 'NEXUS_RESIZE_END' }, '*');
+          }
+        } catch {}
+      }
       setIsDragging(false);
+      setResizingDirection(null);
     };
 
-    if (isDragging) {
-      window.addEventListener('mousemove', handleMouseMove);
-      window.addEventListener('mouseup', handleMouseUp);
-    }
+    window.addEventListener('mousemove', handleMouseMove, { passive: true });
+    window.addEventListener('mouseup', handleMouseUp);
     return () => {
+      if (animFrameId) cancelAnimationFrame(animFrameId);
       window.removeEventListener('mousemove', handleMouseMove);
       window.removeEventListener('mouseup', handleMouseUp);
     };
-  }, [isDragging, isEmbedded]);
+  }, [isDragging, resizingDirection, isEmbedded]);
 
-  // Filtering media
+  // Multi-dimensional Filtering
   const baseFilteredList = mediaList.filter((m) => {
     if (currentFilter !== 'all' && m.type !== currentFilter) return false;
     if (m.width && m.height && (m.width < config.minSize || m.height < config.minSize)) return false;
+
+    // Resolução / Qualidade (4K, Full HD, HD, Ícone)
+    if (resolutionFilter !== 'all') {
+      const tier = detectResolutionTier(m.width, m.height);
+      if (tier !== resolutionFilter) return false;
+    }
+
+    // Orientação / Proporção (Paisagem, Retrato, Quadrado)
+    if (aspectFilter !== 'all') {
+      const aspect = detectAspectCategory(m.width, m.height);
+      if (aspect !== aspectFilter) return false;
+    }
+
+    // Transparência (Alpha Channel / Sem fundo)
+    if (onlyTransparentFilter) {
+      const isAlpha = m.type === 'svg' || 
+        (m.src && (m.src.toLowerCase().includes('.png') || m.src.toLowerCase().includes('.webp') || m.src.startsWith('data:image/svg'))) ||
+        (m.mimeType && (m.mimeType.includes('png') || m.mimeType.includes('svg') || m.mimeType.includes('webp')));
+      if (!isAlpha) return false;
+    }
+
+    // Matiz Cromático / Cor Dominante
+    if (dominantHueFilter) {
+      const palette = m.aiAnalysis?.palette || [];
+      if (palette.length === 0) return false;
+      const matchesHue = palette.some(hex => detectColorHue(hex) === dominantHueFilter);
+      if (!matchesHue) return false;
+    }
+
     return true;
   });
 
-  const filteredList = searchQuery.trim() 
+  const searchFilteredList = searchQuery.trim() 
     ? baseFilteredList.filter(m => {
         const q = searchQuery.toLowerCase();
         const tags = m.aiAnalysis?.tags?.join(' ').toLowerCase() || '';
@@ -387,6 +645,32 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
         return tags.includes(q) || caption.includes(q) || alt.includes(q) || title.includes(q);
       })
     : baseFilteredList;
+
+  // Ordenação inteligente
+  const filteredList = [...searchFilteredList].sort((a, b) => {
+    if (sortBy === 'pixels-desc') {
+      const pxA = (a.width || 0) * (a.height || 0);
+      const pxB = (b.width || 0) * (b.height || 0);
+      return pxB - pxA;
+    }
+    if (sortBy === 'pixels-asc') {
+      const pxA = (a.width || 0) * (a.height || 0);
+      const pxB = (b.width || 0) * (b.height || 0);
+      return pxA - pxB;
+    }
+    if (sortBy === 'title-asc') {
+      const nameA = (a.title || a.alt || '').toLowerCase();
+      const nameB = (b.title || b.alt || '').toLowerCase();
+      return nameA.localeCompare(nameB);
+    }
+    return 0;
+  });
+
+  const activeFiltersCount = (resolutionFilter !== 'all' ? 1 : 0) +
+    (aspectFilter !== 'all' ? 1 : 0) +
+    (onlyTransparentFilter ? 1 : 0) +
+    (dominantHueFilter !== null ? 1 : 0) +
+    (sortBy !== 'default' ? 1 : 0);
 
   // Pagination calculations
   const totalFiltered = filteredList.length;
@@ -646,182 +930,156 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
         isEmbedded
           ? { width: '100%', height: '100%' }
           : {
-              position: 'absolute',
+              position: 'fixed',
               top: `${position.y}px`,
-              right: `${position.x}px`,
-              width: '560px',
-              height: '680px',
+              left: `${position.x}px`,
+              width: `${dockSize.width}px`,
+              height: `${dockSize.height}px`,
             }
       }
-      className={`z-[99999] bg-neutral-900/95 backdrop-blur-2xl border border-neutral-800 flex flex-col text-neutral-100 overflow-hidden transition-all duration-200 font-sans ${
+      className={`z-[99999] bg-neutral-900/95 backdrop-blur-2xl border border-neutral-800 flex flex-col text-neutral-100 overflow-hidden font-sans ${
+        isDragging || resizingDirection ? 'transition-none select-none shadow-[0_25px_60px_rgba(0,0,0,0.85)]' : 'transition-all duration-200'
+      } ${
         isEmbedded
           ? 'w-full h-full rounded-none border-0'
-          : 'max-w-[95vw] max-h-[90vh] rounded-xl shadow-2xl'
+          : 'max-w-[98vw] max-h-[96vh] rounded-xl shadow-2xl'
       }`}
     >
-      {/* 1. Header Row (Draggable, ~38px) */}
+      {/* 1. Raycast Floating Island Header (Clean Single Line, ~44px, Fully Responsive) */}
       <div
         onMouseDown={handleMouseDown}
-        className="px-3 py-2 bg-neutral-900/95 backdrop-blur border-b border-neutral-800 flex items-center justify-between select-none cursor-move shrink-0 gap-2 overflow-x-auto"
+        className="px-2.5 sm:px-4 py-2 bg-neutral-950/90 backdrop-blur-xl border-b border-white/5 flex items-center justify-between select-none cursor-move shrink-0 gap-1.5 sm:gap-3"
       >
-        {/* Brand + Inline Workspaces + Master Pause */}
-        <div className="flex items-center gap-2.5 shrink-0">
+        {/* Left: Minimalist Brand & Count */}
+        <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
+          <div className="w-6 h-6 rounded-lg bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center text-white shadow-md shadow-indigo-500/30">
+            <Layers className="w-3.5 h-3.5" />
+          </div>
           <div className="flex items-center gap-1.5">
-            <div className={`w-2 h-2 rounded-full ${isExtensionPaused ? 'bg-amber-400' : 'bg-emerald-400 animate-pulse'}`} />
-            <span className="font-bold text-xs tracking-tight text-white hidden sm:inline">
-              Nexus Pro
+            <span className="font-semibold text-xs tracking-tight text-white hidden min-[580px]:inline">
+              Nexus
             </span>
-            {onTogglePause && (
-              <button
-                onClick={onTogglePause}
-                className={`px-1.5 py-0.5 rounded text-[9px] font-mono font-bold flex items-center gap-1 border transition-all cursor-pointer ${
-                  isExtensionPaused
-                    ? 'bg-amber-950/80 border-amber-500/50 text-amber-300 hover:bg-amber-900/80'
-                    : 'bg-emerald-950/70 border-emerald-600/50 text-emerald-400 hover:bg-emerald-900/60'
-                }`}
-                title={isExtensionPaused ? "Extensão pausada (0% CPU). Clique para retomar monitoramento." : "Extensão ativa. Clique para suspender monitoramento e economizar recursos."}
-              >
-                {isExtensionPaused ? (
-                  <>
-                    <Play className="w-2.5 h-2.5 fill-current" />
-                    <span>PAUSADO</span>
-                  </>
-                ) : (
-                  <>
-                    <Pause className="w-2.5 h-2.5 fill-current" />
-                    <span>ATIVO</span>
-                  </>
-                )}
-              </button>
-            )}
+            <span className="text-[10px] text-zinc-400 bg-zinc-900 border border-white/10 px-1.5 py-0.2 rounded-full font-mono">
+              {mediaList.length}
+            </span>
           </div>
-
-          {/* Workspace Tabs (Padrão de Perfis de Trabalho) */}
-          <div className="flex items-center bg-neutral-950/80 p-0.5 rounded-lg border border-neutral-800/90">
-            {[
-              { id: 'user', label: 'Usuário' },
-              { id: 'artist', label: 'Artista' },
-              { id: 'dev', label: 'Dev' },
-              { id: 'researcher', label: 'Busca / OSINT' }
-            ].map((profile) => (
-              <button
-                key={profile.id}
-                onClick={() => {
-                  onWorkspaceChange(profile.id as 'user' | 'artist' | 'dev' | 'researcher');
-                  setSearchQuery('');
-                }}
-                className={`px-2.5 py-0.5 rounded-md text-[11px] font-medium transition-all cursor-pointer ${
-                  workspace === profile.id
-                    ? 'bg-neutral-100 text-neutral-950 shadow-xs font-semibold'
-                    : 'text-neutral-400 hover:text-neutral-200'
-                }`}
-              >
-                {profile.label}
-              </button>
-            ))}
-          </div>
-
-          {/* Command Palette Trigger Button (⌘K) */}
-          <button
-            onClick={() => setIsCommandPaletteOpen(true)}
-            className="px-2 py-0.5 rounded-md bg-neutral-900 hover:bg-neutral-800 border border-neutral-700/60 text-cyan-300 text-[10px] font-mono flex items-center gap-1 transition-all cursor-pointer"
-            title="Abrir Paleta de Comandos (Atalho: ⌘K ou Ctrl+K)"
-          >
-            <Terminal className="w-2.5 h-2.5 text-cyan-400" />
-            <span>⌘K</span>
-          </button>
         </div>
 
-        {/* View Mode + Size Presets + Window Controls */}
-        <div className="flex items-center gap-1.5 shrink-0">
-          {/* View Mode Switcher - Clean Icon Pills */}
-          <div className="flex items-center bg-neutral-950/80 p-0.5 rounded-lg border border-neutral-800">
+        {/* Center: Segmented Pill Tabs (Desktop >= 700px) */}
+        <div className="hidden min-[700px]:flex items-center bg-zinc-900/90 p-0.5 rounded-xl border border-white/10 text-[11px] font-medium">
+          {[
+            { id: 'all', label: 'Todas', count: counts.all },
+            { id: 'video', label: 'Vídeos', count: counts.video },
+            { id: 'img', label: 'Imagens', count: counts.img },
+            { id: 'gif', label: 'SVGs', count: counts.gif },
+          ].map((tab) => (
+            <button
+              key={tab.id}
+              onClick={() => handleFilterChange(tab.id)}
+              className={`px-3 py-1 rounded-lg transition-all duration-150 cursor-pointer flex items-center gap-1.5 ${
+                currentFilter === tab.id
+                  ? 'bg-zinc-800 text-white font-semibold shadow-xs'
+                  : 'text-zinc-400 hover:text-zinc-200'
+              }`}
+            >
+              <span>{tab.label}</span>
+              <span className={`text-[9px] ${currentFilter === tab.id ? 'text-indigo-400 font-bold' : 'text-zinc-600'}`}>
+                {tab.count}
+              </span>
+            </button>
+          ))}
+        </div>
+
+        {/* Center: Compact Responsive Dropdown (Narrow Screens < 700px) */}
+        <div className="flex min-[700px]:hidden items-center bg-zinc-900/90 px-2 py-1 rounded-xl border border-white/10 text-[11px] font-medium text-white relative shrink-0">
+          <select
+            value={currentFilter}
+            onChange={(e) => handleFilterChange(e.target.value)}
+            className="bg-transparent text-white text-[11px] font-semibold outline-none cursor-pointer pr-4 appearance-none"
+          >
+            <option value="all" className="bg-zinc-900">Todas ({counts.all})</option>
+            <option value="video" className="bg-zinc-900">Vídeos ({counts.video})</option>
+            <option value="img" className="bg-zinc-900">Imagens ({counts.img})</option>
+            <option value="gif" className="bg-zinc-900">SVGs ({counts.gif})</option>
+          </select>
+          <ChevronDown className="w-3 h-3 text-zinc-400 absolute right-1.5 pointer-events-none" />
+        </div>
+
+        {/* Right: Actions, Filters, Window Controls (Always visible and anchored) */}
+        <div className="flex items-center gap-1 shrink-0">
+          <button
+            onClick={() => setShowAdvancedFilters(!showAdvancedFilters)}
+            className={`p-1.5 rounded-lg border transition-all cursor-pointer relative shrink-0 ${
+              showAdvancedFilters || activeFiltersCount > 0
+                ? 'bg-zinc-800 border-indigo-500/50 text-indigo-400 shadow-xs'
+                : 'text-zinc-400 hover:text-white border-transparent hover:bg-zinc-800/80'
+            }`}
+            title="Filtros Inteligentes (Resolução, Proporção, Transparência, Cores)"
+          >
+            <Sliders className="w-3.5 h-3.5" />
+            {activeFiltersCount > 0 && (
+              <span className="absolute -top-1 -right-1 w-3.5 h-3.5 rounded-full bg-indigo-500 text-[9px] font-bold text-white flex items-center justify-center animate-in zoom-in-50">
+                {activeFiltersCount}
+              </span>
+            )}
+          </button>
+
+          <button
+            onClick={() => setIsSearchOpen(!isSearchOpen)}
+            className={`p-1.5 rounded-lg border transition-all cursor-pointer shrink-0 ${
+              isSearchOpen || searchQuery
+                ? 'bg-zinc-800 border-indigo-500/50 text-indigo-400 shadow-xs'
+                : 'text-zinc-400 hover:text-white border-transparent hover:bg-zinc-800/80'
+            }`}
+            title="Pesquisar Mídias"
+          >
+            <Search className="w-3.5 h-3.5" />
+          </button>
+
+          <button
+            onClick={() => setIsCommandPaletteOpen(true)}
+            className="hidden min-[840px]:flex px-2 py-1 rounded-lg bg-zinc-900 hover:bg-zinc-800 border border-white/5 text-zinc-400 hover:text-zinc-200 text-[10px] font-mono items-center gap-1 transition-all cursor-pointer shrink-0"
+            title="Paleta de Comandos (⌘K)"
+          >
+            <Terminal className="w-3 h-3 text-indigo-400" />
+            <span>⌘K</span>
+          </button>
+
+          {/* View mode switcher */}
+          <div className="hidden min-[780px]:flex items-center bg-zinc-900/90 p-0.5 rounded-lg border border-white/5 shrink-0">
             <button
               onClick={() => setViewMode('gallery')}
-              className={`p-1 rounded-md text-[11px] font-medium flex items-center transition-all ${
-                viewMode === 'gallery'
-                  ? 'bg-neutral-800 text-cyan-300 shadow-xs'
-                  : 'text-neutral-400 hover:text-neutral-200'
+              className={`p-1 rounded-md transition-all cursor-pointer ${
+                viewMode === 'gallery' ? 'bg-zinc-800 text-indigo-400' : 'text-zinc-400 hover:text-zinc-200'
               }`}
               title="Visualização em Grade"
             >
-              <Layers className="w-3.5 h-3.5" />
+              <LayoutGrid className="w-3 h-3" />
             </button>
             <button
               onClick={() => setViewMode('feed')}
-              className={`p-1 rounded-md text-[11px] font-medium flex items-center transition-all ${
-                viewMode === 'feed'
-                  ? 'bg-neutral-800 text-cyan-300 shadow-xs'
-                  : 'text-neutral-400 hover:text-neutral-200'
+              className={`p-1 rounded-md transition-all cursor-pointer ${
+                viewMode === 'feed' ? 'bg-zinc-800 text-indigo-400' : 'text-zinc-400 hover:text-zinc-200'
               }`}
               title="Visualização em Feed"
             >
-              <Smartphone className="w-3.5 h-3.5" />
-            </button>
-            <button
-              onClick={() => setViewMode('table')}
-              className={`p-1 rounded-md text-[11px] font-medium flex items-center transition-all ${
-                viewMode === 'table'
-                  ? 'bg-neutral-800 text-cyan-300 shadow-xs'
-                  : 'text-neutral-400 hover:text-neutral-200'
-              }`}
-              title="Visualização em Tabela"
-            >
-              <Table className="w-3.5 h-3.5" />
+              <Smartphone className="w-3 h-3" />
             </button>
           </div>
 
-          {/* Size Presets */}
-          {onPresetSize && (
-            <div className="hidden sm:flex items-center bg-neutral-950/80 p-0.5 rounded-lg border border-neutral-800 text-[10px]">
-              <button
-                onClick={() => onPresetSize('mini')}
-                className="px-2 py-0.5 rounded-md text-neutral-400 hover:text-white transition-colors"
-                title="Tamanho Compacto (480x580)"
-              >
-                Mini
-              </button>
-              <button
-                onClick={() => onPresetSize('standard')}
-                className="px-2 py-0.5 rounded-md text-neutral-400 hover:text-white transition-colors"
-                title="Tamanho Padrão (640x740)"
-              >
-                Padrão
-              </button>
-              <button
-                onClick={() => onPresetSize('sidebar')}
-                className="px-1.5 py-0.5 rounded-md text-neutral-400 hover:text-white transition-colors flex items-center gap-1"
-                title="Fixar na Barra Lateral Direita"
-              >
-                <PanelRight className="w-2.5 h-2.5" />
-                <span className="hidden lg:inline">Lateral</span>
-              </button>
-            </div>
-          )}
-
-          {onToggleMaximize && (
-            <button
-              onClick={onToggleMaximize}
-              className="p-1 rounded text-neutral-400 hover:bg-neutral-800 hover:text-white transition-colors"
-              title={isMaximized ? "Restaurar Janela" : "Maximizar"}
-            >
-              {isMaximized ? <Minimize2 className="w-3.5 h-3.5" /> : <Maximize2 className="w-3.5 h-3.5" />}
-            </button>
-          )}
-
           <button
             onClick={() => setShowSettings(!showSettings)}
-            className={`p-1 rounded transition-colors ${
-              showSettings ? 'bg-neutral-700 text-white' : 'text-neutral-400 hover:bg-neutral-800 hover:text-neutral-200'
+            className={`p-1.5 rounded-lg border transition-all cursor-pointer shrink-0 ${
+              showSettings ? 'bg-zinc-800 border-white/10 text-white' : 'text-zinc-400 hover:text-white border-transparent hover:bg-zinc-800/80'
             }`}
-            title="Configurações e Deep Miner"
+            title="Configurações do Extrator"
           >
             <Settings className="w-3.5 h-3.5" />
           </button>
 
           <button
             onClick={onClose}
-            className="p-1 rounded text-neutral-400 hover:bg-neutral-800 hover:text-white transition-colors"
+            className="p-1.5 rounded-lg text-zinc-400 hover:text-white hover:bg-zinc-800/80 border border-transparent transition-all cursor-pointer shrink-0"
             title="Minimizar"
           >
             <Minus className="w-3.5 h-3.5" />
@@ -829,387 +1087,175 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
 
           <button
             onClick={onClose}
-            className="p-1 rounded text-neutral-400 hover:bg-red-950/50 hover:text-red-400 transition-colors"
-            title="Fechar Painel"
+            className="p-1.5 rounded-lg text-zinc-400 hover:text-red-400 hover:bg-red-950/40 border border-transparent transition-all cursor-pointer shrink-0"
+            title="Fechar"
           >
             <X className="w-3.5 h-3.5" />
           </button>
         </div>
       </div>
 
-      {/* Conditional Researcher Search Row */}
-      {workspace === 'researcher' && (
-        <div className="px-3 py-1.5 bg-neutral-900 border-b border-neutral-800 shrink-0">
-          <SearchModule onSearch={setSearchQuery} />
-        </div>
-      )}
-
-      {/* 2. Unified Command, Filter & Batch Ribbon (~36px) */}
-      <div className="px-3 py-1.5 bg-neutral-900/90 border-b border-neutral-800 flex items-center justify-between gap-2 overflow-x-auto shrink-0 text-xs">
-        {/* Left: Workspace-Contextual Action Tools */}
-        <div className="flex items-center gap-1.5 shrink-0">
-          {/* Universal Core: Scan */}
-          <button
-            onClick={onScanNow}
-            className="px-2 py-1 rounded-md bg-neutral-800/90 hover:bg-neutral-700 border border-neutral-700/80 text-neutral-200 text-[11px] font-medium flex items-center gap-1 transition-all"
-            title="Escanear página neste instante"
-          >
-            <Scan className="w-3 h-3 text-cyan-400" />
-            <span>Scan</span>
-          </button>
-
-          {/* pHash Deduplication Button */}
-          <button
-            onClick={handleDeduplicatePHash}
-            className="px-2 py-1 rounded-md bg-purple-950/70 hover:bg-purple-900 border border-purple-500/40 text-purple-200 text-[11px] font-medium flex items-center gap-1 transition-all cursor-pointer"
-            title="Deduplicação Perceptual por pHash (elimina miniaturas e avatares repetidos)"
-          >
-            <Sparkles className="w-3 h-3 text-purple-400" />
-            <span>pHash Dedup</span>
-          </button>
-
-          {/* User Workspace Tools */}
-          {workspace === 'user' && (
-            <>
-              <button
-                onClick={onToggleMining}
-                className={`px-2 py-1 rounded-md text-[11px] font-medium flex items-center gap-1.5 border transition-all ${
-                  isMining
-                    ? 'bg-blue-600/20 border-blue-500/60 text-blue-400 shadow-[0_0_10px_rgba(59,130,246,0.25)]'
-                    : 'bg-neutral-800/80 hover:bg-neutral-700 border-neutral-700/80 text-neutral-200'
-                }`}
-                title="Rolagem automática e escaneamento contínuo"
-              >
-                <Bot className="w-3 h-3" />
-                {isMining ? (
-                  <span className="flex items-center gap-1">
-                    <span className="w-1.5 h-1.5 rounded-full bg-blue-400 animate-ping" />
-                    <span>Minerando</span>
-                  </span>
-                ) : (
-                  <span>Auto-Miner</span>
-                )}
-              </button>
-
-              <button
-                onClick={onFocusModeToggle}
-                className={`px-2 py-1 rounded-md border text-[11px] font-medium flex items-center gap-1 transition-all ${
-                  isFocusMode
-                    ? 'bg-neutral-700 border-neutral-600 text-white'
-                    : 'bg-neutral-800/80 hover:bg-neutral-700 border-neutral-700/80 text-neutral-300'
-                }`}
-                title="Escurecer site original para focar na extração"
-              >
-                <Eye className="w-3 h-3" />
-                <span className="hidden sm:inline">Foco</span>
-              </button>
-
-              <button
-                onClick={onToggleSniperMode}
-                className={`px-2 py-1 rounded-md border text-[11px] font-medium flex items-center gap-1 transition-all ${
-                  isSniperMode
-                    ? 'bg-cyan-950/80 border-cyan-500 text-cyan-300 shadow-[0_0_8px_rgba(0,210,255,0.2)]'
-                    : 'bg-neutral-800/80 hover:bg-neutral-700 border-neutral-700/80 text-neutral-300'
-                }`}
-                title="Modo Sniper: Hover sobre mídias para captura rápida"
-              >
-                <Target className="w-3 h-3" />
-                <span className="hidden sm:inline">Sniper</span>
-              </button>
-
-              {onToggleGlobalHub && (
-                <button
-                  onClick={onToggleGlobalHub}
-                  className={`px-2 py-1 rounded-md border text-[11px] font-medium flex items-center gap-1.5 transition-all ${
-                    isGlobalHub
-                      ? 'bg-gradient-to-r from-cyan-950/80 to-blue-950/80 border-cyan-400 text-cyan-300 shadow-[0_0_10px_rgba(0,210,255,0.25)]'
-                      : 'bg-neutral-800/80 hover:bg-neutral-700 border-neutral-700/80 text-neutral-300'
-                  }`}
-                  title="Modo Hub Global: Agrupa mídias capturadas em todas as abas abertas em um único feed"
-                >
-                  <Globe className={`w-3 h-3 ${isGlobalHub ? 'text-cyan-400 animate-pulse' : ''}`} />
-                  <span>{isGlobalHub ? `Abas (${globalCount || mediaList.length})` : 'Todas as Abas'}</span>
-                  {isGlobalHub && <span className="w-1 h-1 rounded-full bg-cyan-400" />}
-                </button>
-              )}
-            </>
-          )}
-
-          {/* Artist Workspace Tools */}
-          {workspace === 'artist' && (
-            <>
-              <button
-                onClick={() => {
-                  const target = filteredList.find(i => i.type === 'img') || filteredList[0];
-                  if (target) setActiveConverterMedia(target);
-                }}
-                disabled={filteredList.length === 0}
-                className="px-2 py-1 rounded-md bg-purple-950/50 hover:bg-purple-900/60 border border-purple-500/40 text-purple-300 text-[11px] font-medium flex items-center gap-1.5 transition-all shadow-sm disabled:opacity-40 disabled:pointer-events-none"
-                title="Converter WebP/PNG/JPEG, corte inteligente (Crop) e escala de resolução"
-              >
-                <Crop className="w-3 h-3 text-purple-400" />
-                <span>Otimizar & Crop</span>
-              </button>
-
-              <button
-                onClick={() => {
-                  const target = filteredList.find(i => i.type === 'img') || filteredList[0];
-                  if (target) setActiveArtMedia(target);
-                }}
-                disabled={filteredList.length === 0}
-                className="px-2 py-1 rounded-md bg-pink-950/40 hover:bg-pink-900/60 border border-pink-500/40 text-pink-300 text-[11px] font-medium flex items-center gap-1.5 transition-all disabled:opacity-40 disabled:pointer-events-none"
-                title="Abrir Estúdio Canvas para filtros e paleta"
-              >
-                <Palette className="w-3 h-3 text-pink-400" />
-                <span>Estúdio Canvas</span>
-              </button>
-
-              <button
-                onClick={onToggleMining}
-                className={`px-2 py-1 rounded-md text-[11px] font-medium flex items-center gap-1 border transition-all ${
-                  isMining
-                    ? 'bg-blue-600/20 border-blue-500/60 text-blue-400'
-                    : 'bg-neutral-800/80 hover:bg-neutral-700 border-neutral-700/80 text-neutral-300'
-                }`}
-                title="Rolagem automática e busca de ativos em alta resolução"
-              >
-                <Bot className="w-3 h-3" />
-                <span>Auto-Miner</span>
-              </button>
-            </>
-          )}
-
-          {/* Dev Workspace Tools */}
-          {workspace === 'dev' && (
-            <>
-              <button
-                onClick={() => {
-                  if (filteredList.length > 0) setActiveDevMedia(filteredList[0]);
-                }}
-                disabled={filteredList.length === 0}
-                className="px-2 py-1 rounded-md bg-blue-950/50 hover:bg-blue-900/60 border border-blue-500/40 text-blue-300 text-[11px] font-medium flex items-center gap-1.5 transition-all shadow-sm disabled:opacity-40 disabled:pointer-events-none"
-                title="Dev Tools: Gerador de HTML Picture, CSS background, Base64 URI e fetchers de código"
-              >
-                <Code className="w-3 h-3 text-blue-400" />
-                <span>Dev Inspector</span>
-              </button>
-
-              <button
-                onClick={onToggleSniperMode}
-                className={`px-2 py-1 rounded-md border text-[11px] font-medium flex items-center gap-1 transition-all ${
-                  isSniperMode
-                    ? 'bg-cyan-950/80 border-cyan-500 text-cyan-300'
-                    : 'bg-neutral-800/80 hover:bg-neutral-700 border-neutral-700/80 text-neutral-300'
-                }`}
-                title="Sniper: inspecione e capture elementos DOM diretamente"
-              >
-                <Target className="w-3 h-3" />
-                <span>Sniper</span>
-              </button>
-
-              <div className="relative">
-                <button
-                  onClick={() => setShowDevExportMenu(!showDevExportMenu)}
-                  className="px-2 py-1 rounded-md bg-neutral-800/90 hover:bg-neutral-700 border border-neutral-700/80 text-neutral-200 text-[11px] font-medium flex items-center gap-1 transition-all"
-                  title="Opções de Exportação de Dados"
-                >
-                  <FileText className="w-3 h-3 text-blue-400" />
-                  <span>Exportar</span>
-                  <ChevronDown className="w-3 h-3 text-neutral-400" />
-                </button>
-
-                {showDevExportMenu && (
-                  <>
-                    <div 
-                      className="fixed inset-0 z-40" 
-                      onClick={() => setShowDevExportMenu(false)} 
-                    />
-                    <div className="absolute top-full left-0 mt-1 w-38 bg-neutral-900/95 border border-neutral-700/80 rounded-lg shadow-2xl py-1 z-50 flex flex-col backdrop-blur-md">
-                      <button
-                        onClick={() => {
-                          handleExportCSV();
-                          setShowDevExportMenu(false);
-                        }}
-                        className="px-3 py-1.5 text-[11px] text-neutral-200 hover:bg-neutral-800/80 flex items-center gap-2 text-left transition-colors"
-                      >
-                        <FileText className="w-3 h-3 text-blue-400" />
-                        <span>Planilha (CSV)</span>
-                      </button>
-                      <button
-                        onClick={() => {
-                          handleExportJSON();
-                          setShowDevExportMenu(false);
-                        }}
-                        className="px-3 py-1.5 text-[11px] text-neutral-200 hover:bg-neutral-800/80 flex items-center gap-2 text-left transition-colors"
-                      >
-                        <Code className="w-3 h-3 text-yellow-400" />
-                        <span>Array JSON</span>
-                      </button>
-                      <button
-                        onClick={() => {
-                          handleExportBashScript();
-                          setShowDevExportMenu(false);
-                        }}
-                        className="px-3 py-1.5 text-[11px] text-neutral-200 hover:bg-neutral-800/80 flex items-center gap-2 text-left transition-colors"
-                      >
-                        <Terminal className="w-3 h-3 text-emerald-400" />
-                        <span>Script cURL</span>
-                      </button>
-                    </div>
-                  </>
-                )}
-              </div>
-            </>
-          )}
-
-          {/* Researcher / OSINT Workspace Tools */}
-          {workspace === 'researcher' && (
-            <>
-              <button
-                onClick={() => {
-                  const target = filteredList.find(i => i.type === 'img') || filteredList[0];
-                  if (target) setActiveReverseSearchMedia(target);
-                }}
-                disabled={filteredList.length === 0}
-                className="px-2 py-1 rounded-md bg-cyan-950/50 hover:bg-cyan-900/60 border border-cyan-500/40 text-cyan-300 text-[11px] font-medium flex items-center gap-1.5 transition-all shadow-sm disabled:opacity-40 disabled:pointer-events-none"
-                title="Metabusca Reversa Quádrupla (Google Lens, TinEye, Yandex, Bing Visual) e Dossiê SHA-256"
-              >
-                <Search className="w-3 h-3 text-cyan-400" />
-                <span>Metabusca Reversa</span>
-              </button>
-
-              <button
-                onClick={() => {
-                  setActiveKnowledgeMedia(filteredList[0] || null);
-                  setShowKnowledgeModal(true);
-                }}
-                className="px-2 py-1 rounded-md bg-amber-950/50 hover:bg-amber-900/60 border border-amber-500/40 text-amber-300 text-[11px] font-medium flex items-center gap-1.5 transition-all shadow-sm"
-                title="Módulo de Conhecimento, Citações Filosóficas, Paralelos e Referências Acadêmicas"
-              >
-                <BookOpen className="w-3 h-3 text-amber-400" />
-                <span>Citações & Filosofia</span>
-              </button>
-
-              <button
-                onClick={() => {
-                  const target = filteredList.find(i => i.type === 'img') || filteredList[0];
-                  if (target) setActiveFaceSearchMedia(target);
-                }}
-                disabled={filteredList.length === 0}
-                className="px-2 py-1 rounded-md bg-neutral-800/80 hover:bg-neutral-700 border border-neutral-700 text-neutral-300 text-[11px] font-medium flex items-center gap-1.5 transition-all disabled:opacity-40 disabled:pointer-events-none"
-                title="Busca Biométrica Facial em Lenso.ai, PimEyes e FaceCheck"
-              >
-                <Scan className="w-3 h-3 text-emerald-400" />
-                <span>Rostos (Lenso)</span>
-              </button>
-
-              <button
-                onClick={onToggleMining}
-                className={`px-2 py-1 rounded-md text-[11px] font-medium flex items-center gap-1 border transition-all ${
-                  isMining
-                    ? 'bg-blue-600/20 border-blue-500/60 text-blue-400'
-                    : 'bg-neutral-800/80 hover:bg-neutral-700 border-neutral-700/80 text-neutral-300'
-                }`}
-                title="Auto-Miner de evidências e mídias da página"
-              >
-                <Bot className="w-3 h-3" />
-                <span>Auto-Miner</span>
-              </button>
-            </>
-          )}
-        </div>
-
-        {/* Right: Filters + Selection & Batch Download + Grid Zoom */}
-        <div className="flex items-center gap-2 shrink-0">
-          {/* Media Type Filter Tabs */}
-          <div className="flex items-center bg-neutral-950/80 p-0.5 rounded-md border border-neutral-800">
-            {(['all', 'img', 'gif', 'video'] as const).map((filterType) => (
-              <button
-                key={filterType}
-                onClick={() => handleFilterChange(filterType)}
-                className={`px-2 py-0.5 rounded text-[10px] font-medium transition-all ${
-                  currentFilter === filterType
-                    ? 'bg-neutral-700 text-white shadow-sm font-semibold'
-                    : 'text-neutral-400 hover:text-neutral-200'
-                }`}
-              >
-                {filterType === 'all' && 'Tudo'}
-                {filterType === 'img' && 'Img'}
-                {filterType === 'gif' && 'GIF'}
-                {filterType === 'video' && 'Vid'}
-                <span className="ml-1 text-[9px] opacity-60">({counts[filterType]})</span>
-              </button>
-            ))}
-          </div>
-
-          {/* Selection Status & Batch Download */}
-          <div className="flex items-center gap-1.5 bg-neutral-800/60 border border-neutral-700/50 px-2 py-0.5 rounded-md">
-            <div className="flex items-center gap-1 text-[11px]">
-              {selectedIds.size > 0 ? (
-                <>
-                  <span className="text-cyan-400 font-bold">{selectedIds.size}</span>
-                  <span className="text-neutral-400 text-[10px]">sel.</span>
+      {/* Advanced Filters Drawer (Progressive Disclosure) */}
+      {showAdvancedFilters && (
+        <div className="px-4 py-3 bg-neutral-950/95 border-b border-white/10 shrink-0 animate-in fade-in slide-in-from-top-2 space-y-2.5 text-xs">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            
+            {/* Resolution Tier Pills */}
+            <div className="flex items-center gap-1.5">
+              <span className="text-[10px] uppercase font-bold text-zinc-500 tracking-wider">Resolução:</span>
+              <div className="flex items-center bg-zinc-900 p-0.5 rounded-lg border border-white/5">
+                {[
+                  { id: 'all', label: 'Todas' },
+                  { id: '4k', label: '4K UHD' },
+                  { id: 'fhd', label: '1080p' },
+                  { id: 'hd', label: '720p' },
+                  { id: 'icon', label: 'Ícones' },
+                ].map((tier) => (
                   <button
-                    onClick={clearSelection}
-                    className="text-neutral-400 hover:text-white text-[10px] underline ml-0.5 transition-colors"
-                    title="Limpar seleção"
+                    key={tier.id}
+                    onClick={() => setResolutionFilter(tier.id as any)}
+                    className={`px-2 py-0.5 rounded text-[10px] font-medium transition-colors cursor-pointer ${
+                      resolutionFilter === tier.id ? 'bg-indigo-600 text-white font-bold' : 'text-zinc-400 hover:text-white'
+                    }`}
                   >
-                    Limpar
+                    {tier.label}
                   </button>
-                </>
-              ) : (
-                <button
-                  onClick={selectAll}
-                  className="text-neutral-400 hover:text-neutral-200 text-[10px] transition-colors"
-                  title="Selecionar todas visíveis"
-                >
-                  Todos ({filteredList.length})
-                </button>
-              )}
+                ))}
+              </div>
             </div>
 
+            {/* Aspect Ratio Pills */}
+            <div className="flex items-center gap-1.5">
+              <span className="text-[10px] uppercase font-bold text-zinc-500 tracking-wider">Proporção:</span>
+              <div className="flex items-center bg-zinc-900 p-0.5 rounded-lg border border-white/5">
+                {[
+                  { id: 'all', label: 'Todas' },
+                  { id: 'landscape', label: '16:9 Paisagem' },
+                  { id: 'portrait', label: '9:16 Retrato' },
+                  { id: 'square', label: '1:1 Quadrado' },
+                ].map((asp) => (
+                  <button
+                    key={asp.id}
+                    onClick={() => setAspectFilter(asp.id as any)}
+                    className={`px-2 py-0.5 rounded text-[10px] font-medium transition-colors cursor-pointer ${
+                      aspectFilter === asp.id ? 'bg-indigo-600 text-white font-bold' : 'text-zinc-400 hover:text-white'
+                    }`}
+                  >
+                    {asp.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            {/* Transparency Toggle Chip */}
             <button
-              onClick={handleBatchDownload}
-              disabled={isZipping}
-              className="px-2 py-0.5 rounded bg-white hover:bg-neutral-200 text-neutral-950 font-semibold text-[10px] flex items-center gap-1 transition-colors disabled:opacity-50 ml-0.5"
-              title="Baixar mídias selecionadas ou visíveis em arquivo ZIP"
+              onClick={() => setOnlyTransparentFilter(!onlyTransparentFilter)}
+              className={`px-2.5 py-1 rounded-lg border text-[11px] font-semibold flex items-center gap-1.5 transition-colors cursor-pointer ${
+                onlyTransparentFilter
+                  ? 'bg-cyan-950/80 border-cyan-500/60 text-cyan-300 shadow-sm shadow-cyan-950'
+                  : 'bg-zinc-900 border-white/5 text-zinc-400 hover:text-white'
+              }`}
             >
-              {isZipping ? (
-                <>
-                  <RefreshCw className="w-2.5 h-2.5 animate-spin" />
-                  <span>Compactando...</span>
-                </>
-              ) : zipSuccess ? (
-                <>
-                  <Check className="w-2.5 h-2.5 text-emerald-600" />
-                  <span>Concluído</span>
-                </>
-              ) : (
-                <>
-                  <Archive className="w-2.5 h-2.5" />
-                  <span>ZIP {selectedIds.size > 0 ? `(${selectedIds.size})` : ''}</span>
-                </>
-              )}
+              <Sparkles className="w-3 h-3 text-cyan-400" />
+              <span>Sem Fundo (Transparente)</span>
             </button>
           </div>
 
-          {/* Gallery Zoom Slider */}
-          {viewMode === 'gallery' && (
-            <div className="hidden lg:flex items-center gap-1 text-neutral-400 pl-0.5">
-              <ZoomIn className="w-3 h-3" />
-              <input
-                type="range"
-                min="90"
-                max="260"
-                value={gridSize}
-                onChange={(e) => setGridSize(Number(e.target.value))}
-                className="w-14 accent-neutral-400 cursor-pointer h-1 bg-neutral-800 rounded-full appearance-none"
-                title="Ajustar tamanho da grade"
-              />
+          <div className="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-white/5">
+            {/* Chromatic Palette Filter */}
+            <div className="flex items-center gap-1.5">
+              <span className="text-[10px] uppercase font-bold text-zinc-500 tracking-wider">Cor Dominante:</span>
+              <div className="flex items-center gap-1">
+                {[
+                  { hue: 'red', color: '#ef4444', label: 'Vermelhos' },
+                  { hue: 'orange', color: '#f97316', label: 'Laranjas' },
+                  { hue: 'yellow', color: '#eab308', label: 'Amarelos' },
+                  { hue: 'green', color: '#22c55e', label: 'Verdes' },
+                  { hue: 'blue', color: '#06b6d4', label: 'Azuis' },
+                  { hue: 'purple', color: '#a855f7', label: 'Roxos' },
+                  { hue: 'light', color: '#ffffff', label: 'Claros' },
+                  { hue: 'dark', color: '#27272a', label: 'Escuros' },
+                ].map((item) => (
+                  <button
+                    key={item.hue}
+                    onClick={() => setDominantHueFilter(dominantHueFilter === item.hue ? null : item.hue)}
+                    style={{ backgroundColor: item.color }}
+                    className={`w-3.5 h-3.5 rounded-full border transition-all cursor-pointer ${
+                      dominantHueFilter === item.hue
+                        ? 'ring-2 ring-indigo-400 scale-125 border-white'
+                        : 'border-white/20 hover:scale-110 opacity-80 hover:opacity-100'
+                    }`}
+                    title={item.label}
+                  />
+                ))}
+                {dominantHueFilter && (
+                  <button
+                    onClick={() => setDominantHueFilter(null)}
+                    className="text-[10px] text-zinc-500 hover:text-white ml-1 underline cursor-pointer"
+                  >
+                    limpar cor
+                  </button>
+                )}
+              </div>
             </div>
+
+            {/* Sort & Reset */}
+            <div className="flex items-center gap-2">
+              <div className="flex items-center gap-1 bg-zinc-900 px-2 py-1 rounded-lg border border-white/5">
+                <ArrowUpDown className="w-3 h-3 text-zinc-400" />
+                <select
+                  value={sortBy}
+                  onChange={(e) => setSortBy(e.target.value as any)}
+                  className="bg-transparent text-[11px] text-zinc-300 outline-none cursor-pointer"
+                >
+                  <option value="default" className="bg-zinc-900">Ordem Padrão</option>
+                  <option value="pixels-desc" className="bg-zinc-900">Maior Resolução</option>
+                  <option value="pixels-asc" className="bg-zinc-900">Menor Resolução</option>
+                  <option value="title-asc" className="bg-zinc-900">Nome (A-Z)</option>
+                </select>
+              </div>
+
+              {activeFiltersCount > 0 && (
+                <button
+                  onClick={() => {
+                    setResolutionFilter('all');
+                    setAspectFilter('all');
+                    setOnlyTransparentFilter(false);
+                    setDominantHueFilter(null);
+                    setSortBy('default');
+                  }}
+                  className="px-2 py-1 rounded-lg bg-red-950/40 border border-red-800/40 text-red-300 text-[10px] font-semibold hover:bg-red-900/60 transition-colors cursor-pointer"
+                >
+                  Resetar Filtros
+                </button>
+              )}
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Inline Search Bar (Smooth Progressive Disclosure) */}
+      {isSearchOpen && (
+        <div className="px-4 py-2 bg-neutral-950/95 border-b border-white/5 flex items-center gap-2 shrink-0 animate-in fade-in slide-in-from-top-1">
+          <Search className="w-3.5 h-3.5 text-zinc-400 shrink-0" />
+          <input
+            type="text"
+            placeholder="Pesquisar por título, formato, resolução ou tags..."
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+            autoFocus
+            className="w-full bg-transparent text-xs text-white placeholder-zinc-500 outline-none"
+          />
+          {searchQuery && (
+            <button
+              onClick={() => setSearchQuery('')}
+              className="p-1 text-zinc-500 hover:text-white cursor-pointer"
+            >
+              <X className="w-3 h-3" />
+            </button>
           )}
         </div>
-      </div>
+      )}
 
       {/* Auto-Miner Paused Banner */}
       {minerPausedAlert && (
@@ -1280,252 +1326,144 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
                       <div
                         key={item.id}
                         style={{ height: `${gridSize}px` }}
-                        className={`group relative rounded-xl overflow-hidden border bg-neutral-900/90 transition-all duration-300 cursor-pointer hover:border-cyan-500/50 hover:shadow-[0_0_20px_rgba(0,210,255,0.25)] hover:scale-[1.02] ${
+                        className={`group relative rounded-2xl overflow-hidden border bg-zinc-900/80 transition-all duration-200 cursor-pointer hover:border-indigo-500/50 hover:shadow-xl hover:shadow-indigo-500/10 hover:scale-[1.02] ${
                           isSelected
-                            ? 'border-cyan-500 ring-2 ring-cyan-500/50 scale-[0.98]'
-                            : 'border-neutral-800'
+                            ? 'border-indigo-500 ring-2 ring-indigo-500/60 shadow-lg shadow-indigo-500/20'
+                            : 'border-white/5'
                         }`}
-                        onClick={() => onOpenLightbox(item)}
+                        onClick={() => toggleSelect(item.id)}
+                        onDoubleClick={() => onOpenLightbox(item)}
                       >
-                      {/* Media (Img / Video) */}
-                      {item.type === 'video' ? (
-                        (item.isProtectedStream || item.src.includes('ytimg.com') || item.thumbSrc || !item.src.match(/\.(mp4|webm|mov|m4v)(\?.*)?$/i)) ? (
-                          <div className="w-full h-full relative group/yt bg-neutral-950 flex items-center justify-center overflow-hidden">
-                            {(item.thumbSrc || item.src) ? (
-                              <img
-                                src={item.thumbSrc || item.src}
-                                alt={item.title || 'Vídeo Extraído'}
-                                onError={(e) => {
-                                  const target = e.currentTarget;
-                                  target.style.display = 'none';
-                                  const parent = target.parentElement;
-                                  if (parent && !parent.querySelector('.vid-fallback-tile')) {
-                                    const fallback = document.createElement('div');
-                                    fallback.className = 'vid-fallback-tile absolute inset-0 flex flex-col items-center justify-center p-3 text-center bg-gradient-to-b from-neutral-900 to-neutral-950 text-neutral-300';
-                                    fallback.innerHTML = `<span style="font-size:10px; font-weight:bold; color:#00d2ff; text-transform:uppercase;">VÍDEO</span><span style="font-size:10px; opacity:0.8; margin-top:4px; max-width:90%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${item.title || 'Mídia da Página'}</span>`;
-                                    parent.appendChild(fallback);
-                                  }
-                                }}
-                                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                              />
-                            ) : (
-                              <div className="absolute inset-0 flex flex-col items-center justify-center p-3 text-center bg-gradient-to-b from-neutral-900 to-neutral-950 text-neutral-300">
-                                <span className="text-[10px] font-bold text-cyan-400 uppercase">VÍDEO</span>
-                                <span className="text-[10px] text-neutral-400 mt-1 max-w-[90%] truncate">{item.title || 'Mídia da Página'}</span>
-                              </div>
-                            )}
-
-                            {/* Center Play Button Overlay */}
-                            <div className="absolute inset-0 bg-black/25 flex items-center justify-center group-hover/yt:bg-black/10 transition-colors z-10">
-                              <button
-                                onClick={(e) => {
-                                  e.stopPropagation();
-                                  if (item.elementId && onTriggerPiP) {
-                                    onTriggerPiP(item.elementId);
-                                  } else {
-                                    onOpenLightbox(item);
-                                  }
-                                }}
-                                className={`w-9 h-9 rounded-full ${item.originTag === 'youtube_video' ? 'bg-red-600 text-white' : 'bg-cyan-500 text-neutral-950'} flex items-center justify-center shadow-xl transform group-hover/yt:scale-115 transition-all hover:brightness-115 cursor-pointer`}
-                                title={item.elementId ? "Reproduzir agora em Janela Flutuante (PiP)" : "Abrir reprodutor"}
-                              >
-                                <Play className="w-4 h-4 fill-current ml-0.5" />
-                              </button>
+                        {/* Media (Img / Video) */}
+                        {item.type === 'video' ? (
+                          (item.isProtectedStream || item.src.includes('ytimg.com') || item.thumbSrc || !item.src.match(/\.(mp4|webm|mov|m4v)(\?.*)?$/i)) ? (
+                            <div className="w-full h-full relative group/yt bg-neutral-950 flex items-center justify-center overflow-hidden">
+                              {(item.thumbSrc || item.src) ? (
+                                <img
+                                  src={item.thumbSrc || item.src}
+                                  alt={item.title || 'Vídeo Extraído'}
+                                  onError={(e) => {
+                                    const target = e.currentTarget;
+                                    target.style.display = 'none';
+                                    const parent = target.parentElement;
+                                    if (parent && !parent.querySelector('.vid-fallback-tile')) {
+                                      const fallback = document.createElement('div');
+                                      fallback.className = 'vid-fallback-tile absolute inset-0 flex flex-col items-center justify-center p-3 text-center bg-gradient-to-b from-neutral-900 to-neutral-950 text-neutral-300';
+                                      fallback.innerHTML = `<span style="font-size:10px; font-weight:bold; color:#818cf8; text-transform:uppercase;">VÍDEO</span><span style="font-size:10px; opacity:0.8; margin-top:4px; max-width:90%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${item.title || 'Mídia da Página'}</span>`;
+                                      parent.appendChild(fallback);
+                                    }
+                                  }}
+                                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                                />
+                              ) : (
+                                <div className="absolute inset-0 flex flex-col items-center justify-center p-3 text-center bg-gradient-to-b from-neutral-900 to-neutral-950 text-neutral-300">
+                                  <span className="text-[10px] font-bold text-indigo-400 uppercase">VÍDEO</span>
+                                  <span className="text-[10px] text-neutral-400 mt-1 max-w-[90%] truncate">{item.title || 'Mídia da Página'}</span>
+                                </div>
+                              )}
                             </div>
-
-                            <span className="absolute bottom-1.5 right-1.5 px-1.5 py-0.5 rounded bg-black/85 text-[9px] font-bold text-cyan-300 border border-cyan-500/30 z-10">
-                              {item.originTag === 'youtube_video' ? 'YouTube' : 'VÍDEO'}
-                            </span>
-                          </div>
+                          ) : (
+                            <div className="relative w-full h-full group/cardvideo">
+                              <video
+                                src={item.src}
+                                poster={item.thumbSrc}
+                                muted
+                                loop
+                                playsInline
+                                preload="metadata"
+                                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                                onMouseOver={(e) => {
+                                  const v = e.target as HTMLVideoElement;
+                                  const playPromise = v.play();
+                                  if (playPromise !== undefined) {
+                                    playPromise.catch(() => {});
+                                  }
+                                }}
+                                onMouseOut={(e) => {
+                                  const v = e.target as HTMLVideoElement;
+                                  v.pause();
+                                }}
+                              />
+                            </div>
+                          )
                         ) : (
-                          <video
+                          <img
                             src={item.src}
-                            poster={item.thumbSrc}
-                            muted
-                            loop
-                            playsInline
-                            preload="metadata"
-                            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                            onMouseOver={(e) => {
-                              const v = e.target as HTMLVideoElement;
-                              const playPromise = v.play();
-                              if (playPromise !== undefined) {
-                                playPromise.catch(() => {});
+                            alt={item.alt || ''}
+                            loading="lazy"
+                            referrerPolicy="no-referrer"
+                            onError={(e) => {
+                              const target = e.currentTarget;
+                              target.style.display = 'none';
+                              const parent = target.parentElement;
+                              if (parent && !parent.querySelector('.img-fallback-tile')) {
+                                const fallback = document.createElement('div');
+                                fallback.className = 'img-fallback-tile w-full h-full flex flex-col items-center justify-center p-2 text-center bg-neutral-950/90 text-neutral-400';
+                                fallback.innerHTML = `<span style="font-size:10px; font-weight:bold; color:#818cf8; text-transform:uppercase;">${item.type || 'IMG'}</span><span style="font-size:9px; opacity:0.7; margin-top:2px;">${item.width ? item.width + 'x' + item.height : 'Protegido'}</span>`;
+                                parent.appendChild(fallback);
                               }
                             }}
-                            onMouseOut={(e) => {
-                              const v = e.target as HTMLVideoElement;
-                              v.pause();
-                            }}
+                            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                           />
-                        )
-                      ) : (
-                        <img
-                          src={item.src}
-                          alt={item.alt || ''}
-                          loading="lazy"
-                          referrerPolicy="no-referrer"
-                          onError={(e) => {
-                            const target = e.currentTarget;
-                            target.style.display = 'none';
-                            const parent = target.parentElement;
-                            if (parent && !parent.querySelector('.img-fallback-tile')) {
-                              const fallback = document.createElement('div');
-                              fallback.className = 'img-fallback-tile w-full h-full flex flex-col items-center justify-center p-2 text-center bg-neutral-950/90 text-neutral-400';
-                              fallback.innerHTML = `<span style="font-size:10px; font-weight:bold; color:#00d2ff; text-transform:uppercase;">${item.type || 'IMG'}</span><span style="font-size:9px; opacity:0.7; margin-top:2px;">${item.width ? item.width + 'x' + item.height : 'Protegido'}</span>`;
-                              parent.appendChild(fallback);
-                            }
-                          }}
-                          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                        />
-                      )}
+                        )}
 
-                      {/* Multitab Source Domain Badge */}
-                      {item.sourceDomain && (
-                        <div className="absolute top-2 left-9 z-10 px-1.5 py-0.5 rounded bg-neutral-950/85 backdrop-blur-md border border-neutral-700/60 text-[9px] font-mono text-cyan-300 flex items-center gap-1 shadow-md max-w-[100px]">
-                          <Globe className="w-2.5 h-2.5 text-cyan-400 shrink-0" />
-                          <span className="truncate">{item.sourceDomain}</span>
+                        {/* Top-Left: Type or Domain Chip */}
+                        <div className="absolute top-2.5 left-2.5 z-10 px-2 py-0.5 rounded-full bg-black/60 backdrop-blur-md border border-white/10 text-[9px] font-mono font-medium text-zinc-300 uppercase tracking-wider shadow-sm flex items-center gap-1">
+                          {item.type === 'video' ? 'MP4' : item.type === 'gif' ? 'GIF' : (item.src.includes('.svg') || item.type === 'svg') ? 'SVG' : 'IMG'}
                         </div>
-                      )}
 
-                      {/* Type badge */}
-                      <span className="absolute top-2 right-2 px-1.5 py-0.5 rounded bg-neutral-900/80 backdrop-blur-md text-[9px] uppercase font-bold text-cyan-300 border border-neutral-700">
-                        {item.type}
-                      </span>
-
-                      {/* Checkbox */}
-                      <button
-                        onClick={(e) => toggleSelect(item.id, e)}
-                        className={`absolute top-2 left-2 w-6 h-6 rounded flex items-center justify-center backdrop-blur-md transition-all ${
-                          isSelected
-                            ? 'bg-cyan-500 text-neutral-950 shadow-sm'
-                            : 'bg-neutral-900/60 text-neutral-400 hover:bg-neutral-800 hover:text-white border border-neutral-700'
-                        }`}
-                        title="Selecionar para download"
-                      >
-                        {isSelected ? <CheckSquare className="w-4 h-4 stroke-[2]" /> : <Square className="w-4 h-4" />}
-                      </button>
-
-                      {/* Bottom hover actions with clean backdrop */}
-                      <div className="absolute inset-x-0 bottom-0 p-1.5 bg-neutral-950/85 backdrop-blur-md border-t border-neutral-800/80 opacity-0 group-hover:opacity-100 translate-y-0.5 group-hover:translate-y-0 transition-all duration-200 flex items-center justify-between gap-1">
-                        
-                        {/* LEFT ACTION */}
-                        {workspace === 'user' && (
-                          <button
-                            onClick={(e) => { e.stopPropagation(); handleSafePeek(item); }}
-                            className="px-2 py-1 rounded bg-neutral-800 hover:bg-neutral-700 text-neutral-200 font-medium text-[10px] flex items-center gap-1 border border-neutral-700/60 transition-colors"
-                            title="Rastrear elemento na página"
-                          >
-                            <Target className="w-3 h-3 text-cyan-400" />
-                            Espiar
-                          </button>
-                        )}
-                        {workspace === 'artist' && item.type === 'img' && (
-                          <div className="flex items-center gap-1">
-                            <button
-                              onClick={(e) => { e.stopPropagation(); setActiveConverterMedia(item); }}
-                              className="px-2 py-1 rounded bg-neutral-800 hover:bg-neutral-700 text-purple-300 font-medium text-[10px] flex items-center gap-1 border border-purple-500/30 transition-colors"
-                              title="Otimizar formato (WebP/PNG/JPEG) e Crop"
-                            >
-                              <Crop className="w-3 h-3 text-purple-400" />
-                              Otimizar
-                            </button>
-                            <button
-                              onClick={(e) => { e.stopPropagation(); setActiveArtMedia(item); }}
-                              className="p-1 rounded bg-neutral-800 hover:bg-neutral-700 text-pink-300 border border-pink-500/30 transition-colors"
-                              title="Abrir no Estúdio Canvas"
-                            >
-                              <Palette className="w-3 h-3 text-pink-400" />
-                            </button>
-                          </div>
-                        )}
-                        {workspace === 'dev' && (
-                          <button
-                            onClick={(e) => { 
-                              e.stopPropagation(); 
-                              setActiveDevMedia(item);
-                            }}
-                            className="px-2 py-1 rounded bg-neutral-800 hover:bg-neutral-700 text-blue-300 font-medium text-[10px] flex items-center gap-1 border border-blue-500/30 transition-colors"
-                            title="Dev Tools: HTML Picture, CSS, Base64 e Fetchers"
-                          >
-                            <Code className="w-3 h-3 text-blue-400" />
-                            Dev Tools
-                          </button>
-                        )}
-                        {workspace === 'researcher' && (
-                          <button
-                            onClick={(e) => { 
-                              e.stopPropagation(); 
-                              setActiveReverseSearchMedia(item);
-                            }}
-                            className="px-2 py-1 rounded bg-neutral-800 hover:bg-neutral-700 text-cyan-300 font-medium text-[10px] flex items-center gap-1 border border-cyan-500/30 transition-colors"
-                            title="Metabusca Reversa Quádrupla (Google Lens, TinEye, Yandex, Bing) & Dossiê Forense"
-                          >
-                            <Search className="w-3 h-3 text-cyan-400" />
-                            Metabusca
-                          </button>
-                        )}
-
-                        {/* RIGHT ACTIONS */}
-                        <div className="flex items-center gap-1">
-                          {/* Unified Inspector Trigger */}
+                        {/* Top-Right: Circular Checkbox Pill & Quick Wand Action */}
+                        {item.type === 'img' && (
                           <button
                             onClick={(e) => {
                               e.stopPropagation();
-                              setActiveInspectorItem(item);
+                              setActiveAssetTreatmentsMedia(item);
                             }}
-                            className="p-1 rounded bg-neutral-800 hover:bg-neutral-700 text-cyan-300 border border-cyan-500/40 transition-colors"
-                            title="Abrir no Inspector Unificado (Atalhos, Cores, Código e Forense)"
+                            className="absolute top-2.5 right-10 w-6 h-6 rounded-full bg-black/60 hover:bg-cyan-500 hover:text-neutral-950 text-cyan-300 border border-white/20 backdrop-blur-md flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all z-20 cursor-pointer shadow-md"
+                            title="Tratativas Pro (Magic Cutout, Favicon Kit, Dark Mode)"
                           >
-                            <Eye className="w-3.5 h-3.5 text-cyan-400" />
+                            <Wand2 className="w-3 h-3" />
                           </button>
+                        )}
 
-                          {/* Face & Scenario Search (Lenso AI Engine) */}
-                          {item.type === 'img' && (
-                            <button
-                              onClick={(e) => {
-                                e.stopPropagation();
-                                setActiveFaceSearchMedia(item);
-                              }}
-                              className="p-1 rounded bg-neutral-800 hover:bg-neutral-700 text-neutral-300 border border-neutral-700/60 transition-colors"
-                              title="Reconhecimento Facial e Busca de Cenários (Lenso.ai, PimEyes, FaceCheck)"
-                            >
-                              <Scan className="w-3.5 h-3.5 text-emerald-400" />
-                            </button>
-                          )}
+                        <button
+                          onClick={(e) => toggleSelect(item.id, e)}
+                          className={`absolute top-2.5 right-2.5 w-6 h-6 rounded-full flex items-center justify-center backdrop-blur-md transition-all duration-150 z-20 cursor-pointer ${
+                            isSelected
+                              ? 'bg-indigo-600 border-2 border-indigo-400 text-white shadow-md shadow-indigo-600/50'
+                              : 'bg-black/50 border border-white/25 text-transparent opacity-0 group-hover:opacity-100 hover:border-white/70'
+                          }`}
+                          title={isSelected ? "Desmarcar mídia" : "Selecionar mídia"}
+                        >
+                          <Check className={`w-3.5 h-3.5 stroke-[3] ${isSelected ? 'text-white' : 'opacity-0'}`} />
+                        </button>
 
-                          {/* AI Inspect */}
-                          {(workspace === 'researcher' || workspace === 'user') && item.type === 'img' && (
-                            <button
-                              onClick={(e) => {
-                                e.stopPropagation();
-                                handleAnalyzeAI(item);
-                              }}
-                              className="p-1 rounded bg-neutral-800 hover:bg-neutral-700 text-neutral-300 border border-neutral-700/60 transition-colors"
-                              title="Analisar Imagem com IA"
-                            >
-                              <Sparkles className="w-3.5 h-3.5 text-amber-400" />
-                            </button>
-                          )}
-
-                          {/* Direct download */}
+                        {/* Center Hover Action (Preview / Lightbox) */}
+                        <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-200 z-10 pointer-events-none">
                           <button
                             onClick={(e) => {
                               e.stopPropagation();
-                              const a = document.createElement('a');
-                              a.href = item.src;
-                              a.download = `nexus_${item.id}`;
-                              a.target = '_blank';
-                              a.click();
+                              onOpenLightbox(item);
                             }}
-                            className="p-1 rounded bg-neutral-800 hover:bg-neutral-700 text-neutral-300 border border-neutral-700/60 transition-colors"
-                            title="Baixar Agora"
+                            className="pointer-events-auto p-2.5 rounded-full bg-zinc-950/85 hover:bg-indigo-600 text-white backdrop-blur-md border border-white/20 hover:border-indigo-400 shadow-2xl transition-all duration-150 hover:scale-110 cursor-pointer flex items-center justify-center"
+                            title="Visualizar e Inspecionar (Lightbox & Video Reactor)"
                           >
-                            <Download className="w-3.5 h-3.5" />
+                            {item.type === 'video' ? <Play className="w-4 h-4 fill-current ml-0.5" /> : <ZoomIn className="w-4 h-4" />}
                           </button>
+                        </div>
+
+                        {/* Bottom Scrim: Resolution / Specs */}
+                        <div className="absolute inset-x-0 bottom-0 px-2.5 py-1.5 bg-gradient-to-t from-black/90 via-black/50 to-transparent flex items-center justify-between text-[10px] font-mono text-zinc-300 pointer-events-none z-10">
+                          <span className="truncate max-w-[75%] text-zinc-300 font-medium">
+                            {item.width && item.height ? `${item.width}×${item.height}` : (item.sourceDomain || item.type.toUpperCase())}
+                          </span>
+                          {item.type === 'video' && (
+                            <span className="text-indigo-400 font-bold text-[9px] uppercase tracking-wider">
+                              {item.originTag === 'youtube_video' ? 'YouTube' : 'HD'}
+                            </span>
+                          )}
                         </div>
                       </div>
-                    </div>
                   );
                 })}
               </div>
@@ -1671,6 +1609,15 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
                         </td>
                         <td className="p-3 text-right" onClick={(e) => e.stopPropagation()}>
                           <div className="flex items-center justify-end gap-1.5">
+                            {item.type === 'img' && (
+                              <button
+                                onClick={() => setActiveAssetTreatmentsMedia(item)}
+                                className="p-1.5 rounded hover:bg-neutral-800 text-cyan-400 hover:text-cyan-300"
+                                title="Tratativas Pro (Magic Cutout, Favicons, Dark Mode)"
+                              >
+                                <Wand2 className="w-3.5 h-3.5" />
+                              </button>
+                            )}
                             {workspace === 'artist' && item.type === 'img' && (
                               <button
                                 onClick={() => setActiveConverterMedia(item)}
@@ -1972,6 +1919,145 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
             })}
           </div>
         )}
+
+        {/* Raycast Floating Action Island (Docked at Bottom) */}
+        <div className="absolute bottom-3 inset-x-0 mx-3 z-30 pointer-events-none">
+          <div className="pointer-events-auto rounded-2xl bg-zinc-950/90 backdrop-blur-xl border border-white/10 shadow-2xl px-4 py-2.5 flex items-center justify-between gap-3 text-xs transition-all duration-200">
+            {/* Left: Counter & Quick Selection */}
+            <div className="flex items-center gap-2">
+              <div className="flex items-center gap-1.5 font-medium text-zinc-200">
+                {selectedIds.size > 0 ? (
+                  <>
+                    <span className="w-2 h-2 rounded-full bg-indigo-400 shadow-[0_0_8px_rgba(129,140,248,0.8)]" />
+                    <span className="font-semibold text-white">{selectedIds.size}</span>
+                    <span className="text-zinc-400 text-[11px]">de {filteredList.length} selecionados</span>
+                  </>
+                ) : (
+                  <>
+                    <span className="w-2 h-2 rounded-full bg-emerald-400" />
+                    <span className="text-zinc-300 text-[11px]">{filteredList.length} mídias encontradas</span>
+                  </>
+                )}
+              </div>
+
+              <span className="text-zinc-600">•</span>
+
+              {selectedIds.size > 0 ? (
+                <button
+                  onClick={clearSelection}
+                  className="text-zinc-400 hover:text-white transition-colors cursor-pointer text-[11px] underline underline-offset-2"
+                >
+                  Limpar
+                </button>
+              ) : (
+                <button
+                  onClick={selectAll}
+                  className="text-zinc-400 hover:text-indigo-300 transition-colors cursor-pointer text-[11px]"
+                >
+                  Selecionar Todas
+                </button>
+              )}
+            </div>
+
+            {/* Right: Actions */}
+            <div className="flex items-center gap-2">
+              {/* Power Tools Popover */}
+              <div className="relative" ref={powerMenuRef}>
+                <button
+                  onClick={() => setShowPowerMenu(!showPowerMenu)}
+                  className={`p-2 rounded-xl border transition-all cursor-pointer ${
+                    showPowerMenu
+                      ? 'bg-zinc-800 border-indigo-500/50 text-white'
+                      : 'bg-zinc-900/90 hover:bg-zinc-800 border-white/10 text-zinc-400 hover:text-zinc-200'
+                  }`}
+                  title="Ferramentas Avançadas (pHash, Auto-Miner, Sniper, Exportações)"
+                >
+                  <Sliders className="w-3.5 h-3.5" />
+                </button>
+
+                {showPowerMenu && (
+                  <>
+                    <div className="fixed inset-0 z-40" onClick={() => setShowPowerMenu(false)} />
+                    <div className={`absolute bottom-full mb-2 w-56 max-w-[calc(100vw-32px)] max-h-[min(460px,70vh)] overflow-y-auto bg-zinc-900/98 backdrop-blur-xl border border-white/10 rounded-2xl shadow-2xl p-2 z-50 flex flex-col gap-1 text-[11px] animate-in fade-in slide-in-from-bottom-2 ${
+                      powerMenuAlign === 'left' ? 'left-0' : 'right-0'
+                    }`}>
+                      <div className="px-2 py-1 text-[10px] font-bold uppercase tracking-wider text-zinc-400">
+                        Ferramentas Avançadas
+                      </div>
+                      <button
+                        onClick={() => { handleDeduplicatePHash(); setShowPowerMenu(false); }}
+                        className="w-full px-2.5 py-1.5 rounded-xl hover:bg-zinc-800 text-left text-zinc-200 flex items-center gap-2 transition-colors cursor-pointer"
+                      >
+                        <Sparkles className="w-3.5 h-3.5 text-purple-400" />
+                        <span>pHash Deduplicação</span>
+                      </button>
+                      <button
+                        onClick={() => { onToggleMining(); setShowPowerMenu(false); }}
+                        className="w-full px-2.5 py-1.5 rounded-xl hover:bg-zinc-800 text-left text-zinc-200 flex items-center gap-2 transition-colors cursor-pointer"
+                      >
+                        <Bot className="w-3.5 h-3.5 text-blue-400" />
+                        <span>{isMining ? 'Parar Auto-Miner' : 'Iniciar Auto-Miner'}</span>
+                      </button>
+                      <button
+                        onClick={() => { onToggleSniperMode(); setShowPowerMenu(false); }}
+                        className="w-full px-2.5 py-1.5 rounded-xl hover:bg-zinc-800 text-left text-zinc-200 flex items-center gap-2 transition-colors cursor-pointer"
+                      >
+                        <Target className="w-3.5 h-3.5 text-cyan-400" />
+                        <span>{isSniperMode ? 'Sair do Sniper' : 'Modo Sniper (Hover)'}</span>
+                      </button>
+                      <button
+                        onClick={() => { onScanNow(); setShowPowerMenu(false); }}
+                        className="w-full px-2.5 py-1.5 rounded-xl hover:bg-zinc-800 text-left text-zinc-200 flex items-center gap-2 transition-colors cursor-pointer"
+                      >
+                        <Scan className="w-3.5 h-3.5 text-emerald-400" />
+                        <span>Escanear Página Agora</span>
+                      </button>
+                      <div className="my-1 border-t border-white/10" />
+                      <button
+                        onClick={() => { handleExportCSV(); setShowPowerMenu(false); }}
+                        className="w-full px-2.5 py-1.5 rounded-xl hover:bg-zinc-800 text-left text-zinc-200 flex items-center gap-2 transition-colors cursor-pointer"
+                      >
+                        <FileText className="w-3.5 h-3.5 text-indigo-400" />
+                        <span>Exportar Planilha (CSV)</span>
+                      </button>
+                      <button
+                        onClick={() => { handleExportJSON(); setShowPowerMenu(false); }}
+                        className="w-full px-2.5 py-1.5 rounded-xl hover:bg-zinc-800 text-left text-zinc-200 flex items-center gap-2 transition-colors cursor-pointer"
+                      >
+                        <Code className="w-3.5 h-3.5 text-amber-400" />
+                        <span>Exportar JSON</span>
+                      </button>
+                    </div>
+                  </>
+                )}
+              </div>
+
+              {/* Primary Action Button: Baixar ZIP */}
+              <button
+                onClick={handleBatchDownload}
+                disabled={isZipping || filteredList.length === 0}
+                className="px-4 py-2 rounded-xl bg-gradient-to-r from-indigo-600 via-indigo-500 to-purple-600 hover:from-indigo-500 hover:to-purple-500 text-white font-semibold shadow-lg shadow-indigo-600/30 flex items-center gap-2 transition-all duration-200 cursor-pointer disabled:opacity-50 disabled:pointer-events-none active:scale-95"
+              >
+                {isZipping ? (
+                  <>
+                    <RefreshCw className="w-3.5 h-3.5 animate-spin" />
+                    <span>Compactando...</span>
+                  </>
+                ) : zipSuccess ? (
+                  <>
+                    <Check className="w-3.5 h-3.5 text-emerald-300" />
+                    <span>Pronto!</span>
+                  </>
+                ) : (
+                  <>
+                    <Download className="w-3.5 h-3.5" />
+                    <span>Baixar {selectedIds.size > 0 ? `(${selectedIds.size})` : 'ZIP'}</span>
+                  </>
+                )}
+              </button>
+            </div>
+          </div>
+        </div>
 
         {/* 4. Settings Slide-over Drawer */}
         {showSettings && (
@@ -2497,19 +2583,12 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
           />
         )}
 
-        {/* 11. Cognitive Knowledge & Philosophical Quotes Modal */}
-        {showKnowledgeModal && (
-          <KnowledgeQuotesModal
+        {/* 11. Asset Treatments Pro & Quality Studio Modal */}
+        {activeAssetTreatmentsMedia && (
+          <AssetTreatmentsModal
+            item={activeAssetTreatmentsMedia}
             isOpen={true}
-            onClose={() => setShowKnowledgeModal(false)}
-            initialText={selectedQuoteText}
-            associatedMedia={activeKnowledgeMedia}
-            onLinkQuoteToMedia={(quote, mediaId) => {
-              const target = mediaList.find(m => m.id === mediaId);
-              if (target) {
-                target.alt = `${target.alt || ''} [Citação: "${quote.text}" — ${quote.author}]`;
-              }
-            }}
+            onClose={() => setActiveAssetTreatmentsMedia(null)}
           />
         )}
 
@@ -2536,6 +2615,30 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
           onFilterType={(type) => handleFilterChange(type)}
           onDeduplicatePHash={handleDeduplicatePHash}
         />
+
+        {/* Visual Resize Grips for Non-Embedded (Desktop / Web Simulator) */}
+        {!isEmbedded && (
+          <>
+            {/* Bottom-right grip */}
+            <div
+              onMouseDown={(e) => handleResizeStart('se', e)}
+              className="absolute bottom-0 right-0 w-4 h-4 cursor-se-resize z-50 group/grip flex items-end justify-end p-0.5 select-none"
+              title="Arraste para redimensionar livremente"
+            >
+              <div className="w-2.5 h-2.5 border-r-2 border-b-2 border-cyan-400/70 group-hover/grip:border-cyan-300 rounded-br-sm" />
+            </div>
+            {/* Bottom border grip */}
+            <div
+              onMouseDown={(e) => handleResizeStart('s', e)}
+              className="absolute bottom-0 left-4 right-4 h-1.5 cursor-s-resize z-40 hover:bg-cyan-500/40 transition-colors select-none"
+            />
+            {/* Right border grip */}
+            <div
+              onMouseDown={(e) => handleResizeStart('e', e)}
+              className="absolute top-10 bottom-4 right-0 w-1.5 cursor-e-resize z-40 hover:bg-cyan-500/40 transition-colors select-none"
+            />
+          </>
+        )}
       </div>
     </div>
   );

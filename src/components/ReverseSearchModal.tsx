@@ -20,6 +20,7 @@ export const ReverseSearchModal: React.FC<ReverseSearchModalProps> = ({
 }) => {
   const [sha256, setSha256] = useState<string>('Calculando hash...');
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
+  const [activeCategory, setActiveCategory] = useState<'all' | 'facial' | 'web'>('all');
 
   // Compute SHA-256
   useEffect(() => {
@@ -52,26 +53,58 @@ export const ReverseSearchModal: React.FC<ReverseSearchModalProps> = ({
   const encodedUrl = encodeURIComponent(item.src);
 
   const engines = [
+    // Motores de IA Facial & Biometria OSINT
+    {
+      id: 'lenso',
+      name: 'Lenso.ai (Reconhecimento Facial)',
+      category: 'facial',
+      desc: 'Busca facial, pessoas, lugares e duplicatas na web com IA avançada',
+      url: `https://lenso.ai/pt/results?source=${encodedUrl}`,
+      badge: 'IA Facial & Locais',
+      color: 'from-cyan-500 to-blue-500',
+    },
+    {
+      id: 'facecheck',
+      name: 'FaceCheck.ID (Verificação OSINT)',
+      category: 'facial',
+      desc: 'Busca biométrica em perfis públicos, redes sociais e registros abertos',
+      url: `https://facecheck.id/`,
+      badge: 'OSINT Facial',
+      color: 'from-emerald-500 to-teal-500',
+    },
+    {
+      id: 'pimeyes',
+      name: 'PimEyes (Motor Global de Rostos)',
+      category: 'facial',
+      desc: 'Indexação facial de alta precisão em sites, notícias e blogs globais',
+      url: `https://pimeyes.com/en`,
+      badge: 'Biometria Global',
+      color: 'from-purple-500 to-indigo-500',
+    },
+    // Motores Multimodais & Web
     {
       id: 'google',
-      name: 'Google Lens',
-      desc: 'Melhor para objetos, texto, traduções e produtos na web',
+      name: 'Google Lens (Cenários & Objetos)',
+      category: 'web',
+      desc: 'Excelente para reconhecer locações, móveis, produtos, textos e tradução',
       url: `https://lens.google.com/uploadbyurl?url=${encodedUrl}`,
       badge: 'Multimodal',
       color: 'from-blue-500 to-cyan-500',
     },
     {
       id: 'tineye',
-      name: 'TinEye Reverse Search',
-      desc: 'Especialista em histórico de publicações, modificações e datas antigas',
+      name: 'TinEye (Primeira Aparição na Web)',
+      category: 'web',
+      desc: 'Encontra a data e link do primeiro upload da história e modificações',
       url: `https://tineye.com/search?url=${encodedUrl}`,
       badge: 'Histórico & Data',
       color: 'from-amber-500 to-yellow-500',
     },
     {
       id: 'yandex',
-      name: 'Yandex Visual Search',
-      desc: 'Extremamente preciso para rostos, paisagens e bases internacionais',
+      name: 'Yandex Biometrics (IA Facial Gratuita)',
+      category: 'web',
+      desc: 'Motor líder mundial de identificação de rostos, paisagens e redes',
       url: `https://yandex.com/images/search?rpt=imageview&url=${encodedUrl}`,
       badge: 'Alta Precisão',
       color: 'from-red-500 to-rose-500',
@@ -79,15 +112,21 @@ export const ReverseSearchModal: React.FC<ReverseSearchModalProps> = ({
     {
       id: 'bing',
       name: 'Bing Visual Search',
-      desc: 'Identificação detalhada de pontos de referência e cenários urbanos',
+      category: 'web',
+      desc: 'Identificação detalhada de pontos de referência, arquitetura e e-commerce',
       url: `https://www.bing.com/images/search?view=detailv2&iss=sbi&form=SBIVSP&sbisrc=UrlPaste&q=imgurl:${encodedUrl}`,
-      badge: 'Cenários',
+      badge: 'Cenários & Web',
       color: 'from-cyan-500 to-blue-600',
     },
   ];
 
+  const filteredEngines = engines.filter(e => {
+    if (activeCategory === 'all') return true;
+    return e.category === activeCategory;
+  });
+
   const handleOpenAllEngines = () => {
-    engines.forEach((engine) => {
+    filteredEngines.forEach((engine) => {
       window.open(engine.url, '_blank');
     });
   };
@@ -122,12 +161,12 @@ export const ReverseSearchModal: React.FC<ReverseSearchModalProps> = ({
             </div>
             <div>
               <h3 className="text-sm font-bold text-white flex items-center gap-2">
-                <span>Metabusca Reversa & Integridade OSINT</span>
+                <span>Metabusca Reversa & Biometria Facial OSINT</span>
                 <span className="text-[10px] font-mono px-1.5 py-0.2 rounded bg-neutral-800 text-blue-400">
-                  Pesquisa & Inteligência
+                  7 Motores Integrados
                 </span>
               </h3>
-              <p className="text-[11px] text-neutral-400">Busca em 4 motores simultâneos, reconhecimento e relatório forense com SHA-256</p>
+              <p className="text-[11px] text-neutral-400">Pesquisa multimodal, reconhecimento facial e histórico de publicações com SHA-256</p>
             </div>
           </div>
           <button
@@ -147,9 +186,9 @@ export const ReverseSearchModal: React.FC<ReverseSearchModalProps> = ({
                 <Globe className="w-5 h-5" />
               </div>
               <div>
-                <h4 className="font-bold text-white text-xs">Metabusca Quádrupla em 1 Clique</h4>
+                <h4 className="font-bold text-white text-xs">Metabusca & Biometria Facial em 1 Clique</h4>
                 <p className="text-[11px] text-neutral-300">
-                  Dispara buscas paralelas em abas separadas no Google Lens, TinEye, Yandex e Bing.
+                  Dispara buscas paralelas em abas separadas no Google Lens, Lenso, FaceCheck, PimEyes, TinEye, Yandex e Bing.
                 </p>
               </div>
             </div>
@@ -158,13 +197,47 @@ export const ReverseSearchModal: React.FC<ReverseSearchModalProps> = ({
               className="px-4 py-2 rounded-xl bg-gradient-to-r from-blue-500 to-cyan-500 hover:from-blue-400 hover:to-cyan-400 text-neutral-950 font-bold text-xs flex items-center gap-1.5 shadow-md transition-all active:scale-95 whitespace-nowrap cursor-pointer"
             >
               <ExternalLink className="w-3.5 h-3.5" />
-              <span>Abrir Todos os Motores</span>
+              <span>Abrir ({filteredEngines.length}) Motores</span>
+            </button>
+          </div>
+
+          {/* Category Filter Tabs */}
+          <div className="flex flex-wrap items-center gap-2">
+            <button
+              onClick={() => setActiveCategory('all')}
+              className={`px-3 py-1.5 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
+                activeCategory === 'all'
+                  ? 'bg-blue-600 text-white shadow-md shadow-blue-600/30'
+                  : 'bg-neutral-950 border border-neutral-800 text-neutral-400 hover:text-white'
+              }`}
+            >
+              Todos os Motores ({engines.length})
+            </button>
+            <button
+              onClick={() => setActiveCategory('facial')}
+              className={`px-3 py-1.5 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
+                activeCategory === 'facial'
+                  ? 'bg-purple-600 text-white shadow-md shadow-purple-600/30'
+                  : 'bg-neutral-950 border border-neutral-800 text-neutral-400 hover:text-white'
+              }`}
+            >
+              👤 IA Facial & Biometria (3)
+            </button>
+            <button
+              onClick={() => setActiveCategory('web')}
+              className={`px-3 py-1.5 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
+                activeCategory === 'web'
+                  ? 'bg-cyan-600 text-white shadow-md shadow-cyan-600/30'
+                  : 'bg-neutral-950 border border-neutral-800 text-neutral-400 hover:text-white'
+              }`}
+            >
+              🌐 Motores Web & Objetos (4)
             </button>
           </div>
 
           {/* Engine Grid Cards */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            {engines.map((engine) => (
+            {filteredEngines.map((engine) => (
               <a
                 key={engine.id}
                 href={engine.url}

@@ -141,3 +141,20 @@ Construir a **Estação de Trabalho Local-First Definitiva de Mineração de Mí
   * **Unified Inspector Sheet:** Um único painel lateral retrátil que se adapta dinamicamente ao perfil ativo (Dev, Artista, Busca, Usuário), eliminando múltiplos overlays e modais z-index conflitantes.
   * **Command Palette (⌘K / Ctrl+K):** Acesso universal e sem mouse a todas as operações (ex: `⌘K -> Copiar SVG`, `⌘K -> Gerar Prompt Flux`, `⌘K -> ZIP Selecionados`).
   * **Unified Lightbox com Toolbar Contextual:** O Lightbox torna-se o visualizador único de alta definição, consumindo as mesmas ações do Inspector sem renderizar instâncias duplicadas de modais.
+
+### 7.2 Fluidez de Interação & Arraste/Resize Zero-Latency
+* **Supressão de Transições Concorrentes:** Supressão dinâmica de classes de transição (`transition-none select-none`) durante operações ativas de arraste e redimensionamento, eliminando a latência de 200ms e os travamentos de renderização (rubber-banding).
+* **Redimensionamento Livre Multi-Direcional:** Grips ergonômicos na borda inferior (`s-resize`), lateral direita (`e-resize`) e canto inferior direito (`se-resize`), com limites mínimos de segurança (320x400) e cálculo sem inversão de eixos.
+* **Comunicação Segura Host-Iframe:** Encaminhamento de eventos de ponteiro para a página hospedeira para prevenir perda de foco ou travamento do ponteiro sobre iframes.
+
+### 7.3 Inicialização Sob Demanda (Não Intrusiva) & Menu Popup Redesenhado
+* **Dormência por Padrão:** A extensão inicia com `isDockOpen = false` e contêiner oculto (`display: none !important;`) em todas as páginas e abas, respeitando a navegação do usuário.
+* **Ativação Explícita Multi-Canal:** Disparada unicamente sob intenção do usuário via atalho global `Alt + X` (`Option + X`), clique no ícone da extensão ou seleção nos modos do menu popup.
+* **Menu Popup Moderno & Dark Theme:** Layout inspirado em interfaces de ponta com seletor de perfil, toggle PRO visual, seletores estilizados de mídia e deduplicação, CTA primário fúcsia com micro-animações, grid 2x2 de ações rápidas (Sniper, Deep Miner, Video Reactor, Foco) e rodapé utilitário.
+
+### 7.4 Tecnologia Multimídia: Video Reactor HUD (Benchmark Language Reactor)
+* **Navegação Quadro a Quadro (-1f / +1f):** Micro-passos de 1 frame (1/30s) para inspeção cirúrgica de cenas e frames de vídeo.
+* **Amplificador Web Audio API (Até 300% Boost):** Conexão via `AudioContext` e `GainNode` para superar o limite de 100% de volume do navegador sem distorção em redes sociais.
+* **Captura Limpa de Frame (Screenshot em Alta Resolução):** Snapshot nativo via Canvas direto da fonte de vídeo em PNG limpo sem marcas d'água ou overlays da interface.
+* **HUD Flutuante Injetado Diretamente nos Vídeos da Web:** Monitoramento do DOM em sites como YouTube, Facebook, Reddit e plataformas de vídeo, anexando controles no hover com acesso rápido a -1f/+1f, velocidade cíclica, áudio boost 300% e PiP.
+

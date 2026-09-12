@@ -1,10 +1,11 @@
 {
   "manifest_version": 3,
   "name": "Nexus Extractor Pro — Extrator de Mídias & Feed",
-  "version": "7.0.0",
+  "version": "7.5.1",
   "description": "Extraia imagens, vídeos e HLS Streams com visualização em Galeria, Feed, Deep Miner, Modo Sniper e exportação CSV.",
   "permissions": [
     "activeTab",
+    "tabs",
     "scripting",
     "downloads",
     "storage",

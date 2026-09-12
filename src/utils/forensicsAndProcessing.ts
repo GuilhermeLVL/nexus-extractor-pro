@@ -219,66 +219,401 @@ export async function convertWebPToFormat(
   });
 }
 
-// 6. EXTRAÇÃO CROMÁTICA HEX & HSL
+// 6. EXTRAÇÃO CROMÁTICA PRECISA (HEX & HSL)
+/**
+ * Extrai cores dominantes de um buffer de pixels RGBA com:
+ * 1. Descarte de pixels transparentes (alpha < 40)
+ * 2. Quantização cromática precisa (passo 24)
+ * 3. Deduplicação por distância Euclidiana de cor (garante diversidade visual)
+ */
+export function extractColorsFromImageData(
+  data: Uint8ClampedArray | number[],
+  maxColors: number = 5
+): { hex: string; hsl: string }[] {
+  const colorMap = new Map<string, { count: number; r: number; g: number; b: number }>();
+
+  for (let i = 0; i < data.length; i += 4) {
+    const a = data[i + 3];
+    if (a < 40) continue; // Descarta pixels transparentes ou translúcidos (fundo transparente)
+
+    const r = data[i];
+    const g = data[i + 1];
+    const b = data[i + 2];
+
+    // Quantização por agrupamento de 24
+    const qr = Math.min(255, Math.round(r / 24) * 24);
+    const qg = Math.min(255, Math.round(g / 24) * 24);
+    const qb = Math.min(255, Math.round(b / 24) * 24);
+    const key = `${qr},${qg},${qb}`;
+
+    const existing = colorMap.get(key);
+    if (existing) {
+      existing.count++;
+    } else {
+      colorMap.set(key, { count: 1, r: qr, g: qg, b: qb });
+    }
+  }
+
+  // Se não houver pixels opacos (ou imagem 100% transparente)
+  if (colorMap.size === 0) {
+    return [];
+  }
+
+  // Ordena por frequência decrescente
+  const sorted = Array.from(colorMap.values()).sort((a, b) => b.count - a.count);
+
+  // Seleciona cores visualmente distintas (distância RGB >= 36)
+  const selected: { r: number; g: number; b: number }[] = [];
+  for (const c of sorted) {
+    const isTooClose = selected.some(s => {
+      const dist = Math.sqrt((s.r - c.r) ** 2 + (s.g - c.g) ** 2 + (s.b - c.b) ** 2);
+      return dist < 36;
+    });
+
+    if (!isTooClose) {
+      selected.push(c);
+      if (selected.length >= maxColors) break;
+    }
+  }
+
+  // Se a regra de distância filtrou demais, completa com as próximas mais frequentes
+  if (selected.length < Math.min(maxColors, sorted.length)) {
+    for (const c of sorted) {
+      if (!selected.includes(c)) {
+        selected.push(c);
+        if (selected.length >= maxColors) break;
+      }
+    }
+  }
+
+  return selected.map(({ r, g, b }) => {
+    const hex = '#' + [r, g, b].map(x => Math.min(255, Math.max(0, x)).toString(16).padStart(2, '0')).join('');
+    
+    // Converte para HSL
+    const rn = r / 255, gn = g / 255, bn = b / 255;
+    const max = Math.max(rn, gn, bn), min = Math.min(rn, gn, bn);
+    let h = 0, s = 0;
+    const l = (max + min) / 2;
+
+    if (max !== min) {
+      const d = max - min;
+      s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+      switch (max) {
+        case rn: h = (gn - bn) / d + (gn < bn ? 6 : 0); break;
+        case gn: h = (bn - rn) / d + 2; break;
+        case bn: h = (rn - gn) / d + 4; break;
+      }
+      h /= 6;
+    }
+
+    const hsl = `hsl(${Math.round(h * 360)}, ${Math.round(s * 100)}%, ${Math.round(l * 100)}%)`;
+    return { hex, hsl };
+  });
+}
+
 export function extractPaletteColors(img: HTMLImageElement): { hex: string; hsl: string }[] {
   try {
     const canvas = document.createElement('canvas');
-    canvas.width = 30;
-    canvas.height = 30;
-    const ctx = canvas.getContext('2d');
-    if (!ctx) return defaultPalette();
+    canvas.width = 32;
+    canvas.height = 32;
+    const ctx = canvas.getContext('2d', { willReadFrequently: true });
+    if (!ctx) return [];
 
-    ctx.drawImage(img, 0, 0, 30, 30);
-    const data = ctx.getImageData(0, 0, 30, 30).data;
-    const colorMap: Record<string, number> = {};
-
-    for (let i = 0; i < data.length; i += 16) {
-      const r = Math.round(data[i] / 32) * 32;
-      const g = Math.round(data[i + 1] / 32) * 32;
-      const b = Math.round(data[i + 2] / 32) * 32;
-      const key = `${r},${g},${b}`;
-      colorMap[key] = (colorMap[key] || 0) + 1;
-    }
-
-    const sorted = Object.entries(colorMap)
-      .sort((a, b) => b[1] - a[1])
-      .slice(0, 5);
-
-    return sorted.map(([rgbStr]) => {
-      const [r, g, b] = rgbStr.split(',').map(Number);
-      const hex = '#' + [r, g, b].map(x => Math.min(255, x).toString(16).padStart(2, '0')).join('');
-      
-      // Converte para HSL
-      const rn = r / 255, gn = g / 255, bn = b / 255;
-      const max = Math.max(rn, gn, bn), min = Math.min(rn, gn, bn);
-      let h = 0, s = 0;
-      const l = (max + min) / 2;
-
-      if (max !== min) {
-        const d = max - min;
-        s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
-        switch (max) {
-          case rn: h = (gn - bn) / d + (gn < bn ? 6 : 0); break;
-          case gn: h = (bn - rn) / d + 2; break;
-          case bn: h = (rn - gn) / d + 4; break;
-        }
-        h /= 6;
-      }
-
-      const hsl = `hsl(${Math.round(h * 360)}, ${Math.round(s * 100)}%, ${Math.round(l * 100)}%)`;
-      return { hex, hsl };
-    });
+    ctx.drawImage(img, 0, 0, 32, 32);
+    const data = ctx.getImageData(0, 0, 32, 32).data;
+    return extractColorsFromImageData(data, 5);
   } catch {
-    return defaultPalette();
+    return [];
   }
 }
 
-function defaultPalette() {
-  return [
-    { hex: '#0ea5e9', hsl: 'hsl(199, 89%, 48%)' },
-    { hex: '#1e293b', hsl: 'hsl(217, 33%, 17%)' },
-    { hex: '#64748b', hsl: 'hsl(215, 16%, 47%)' },
-    { hex: '#f8fafc', hsl: 'hsl(210, 40%, 98%)' },
-    { hex: '#0284c7', hsl: 'hsl(200, 98%, 39%)' },
+/**
+ * Extrai a paleta de cores dominante real de qualquer URL ou base64 de imagem
+ * Trata CORS, tainted canvas e SVG de forma assíncrona e resiliente
+ */
+export async function extractDominantColorsFromSrc(src: string): Promise<string[]> {
+  if (!src) return [];
+
+  // 1. Caso seja SVG em texto ou data URL SVG
+  if (src.startsWith('data:image/svg+xml') || src.includes('<svg')) {
+    try {
+      const svgText = src.startsWith('data:image/svg+xml') 
+        ? decodeURIComponent(src.split(',')[1] || '')
+        : src;
+      const hexMatches = svgText.match(/#[0-9a-fA-F]{3,6}\b/g);
+      if (hexMatches && hexMatches.length > 0) {
+        const unique = Array.from(new Set(hexMatches.map(h => h.toLowerCase()))).slice(0, 5);
+        if (unique.length > 0) return unique;
+      }
+    } catch {}
+  }
+
+  // Função auxiliar para desenhar no canvas e extrair
+  const loadViaImage = (url: string): Promise<string[]> => {
+    return new Promise((resolve) => {
+      const img = new Image();
+      img.crossOrigin = 'anonymous';
+      img.onload = () => {
+        try {
+          const colors = extractPaletteColors(img);
+          resolve(colors.map(c => c.hex));
+        } catch {
+          resolve([]);
+        }
+      };
+      img.onerror = () => resolve([]);
+      img.src = url;
+    });
+  };
+
+  // 2. Tenta carregar com crossOrigin anonymous
+  const initialColors = await loadViaImage(src);
+  if (initialColors.length > 0) {
+    return initialColors;
+  }
+
+  // 3. Fallback contra CORS Tainted Canvas: busca como Blob e cria Object URL local
+  try {
+    const response = await fetch(src, { mode: 'cors' });
+    if (response.ok) {
+      const blob = await response.blob();
+      const objectUrl = URL.createObjectURL(blob);
+      try {
+        const blobColors = await loadViaImage(objectUrl);
+        if (blobColors.length > 0) return blobColors;
+      } finally {
+        URL.revokeObjectURL(objectUrl);
+      }
+    }
+  } catch {}
+
+  return [];
+}
+
+// ----------------------------------------------------
+// 5. TRATATIVAS PROFISSIONAIS DE IMAGEM & CLASSIFICAÇÃO
+// ----------------------------------------------------
+
+/**
+ * Classifica a resolução de uma mídia em faixas de mercado (4K, Full HD, HD, Standard, Ícone)
+ */
+export function detectResolutionTier(width?: number, height?: number): '4k' | 'fhd' | 'hd' | 'standard' | 'icon' {
+  if (!width || !height) return 'standard';
+  if (width <= 128 && height <= 128) return 'icon';
+  const pixels = width * height;
+  if (width >= 3840 || height >= 2160 || pixels >= 8000000) return '4k';
+  if (width >= 1920 || height >= 1080 || pixels >= 2000000) return 'fhd';
+  if (width >= 1280 || height >= 720 || pixels >= 900000) return 'hd';
+  return 'standard';
+}
+
+/**
+ * Classifica a orientação/proporção geométrica de uma mídia (Paisagem, Retrato, Quadrado)
+ */
+export function detectAspectCategory(width?: number, height?: number): 'landscape' | 'portrait' | 'square' {
+  if (!width || !height || height === 0) return 'landscape';
+  const ratio = width / height;
+  if (ratio > 1.15) return 'landscape';
+  if (ratio < 0.85) return 'portrait';
+  return 'square';
+}
+
+/**
+ * Mapeia uma cor HEX para a família cromática principal (para busca e filtros cromáticos)
+ */
+export function detectColorHue(hex: string): 'red' | 'orange' | 'yellow' | 'green' | 'blue' | 'purple' | 'light' | 'dark' {
+  if (!hex) return 'dark';
+  let clean = hex.replace('#', '');
+  if (clean.length === 3) {
+    clean = clean.split('').map(c => c + c).join('');
+  }
+  const num = parseInt(clean, 16);
+  if (isNaN(num)) return 'dark';
+
+  const r = (num >> 16) & 255;
+  const g = (num >> 8) & 255;
+  const b = num & 255;
+
+  const max = Math.max(r, g, b);
+  const min = Math.min(r, g, b);
+  const delta = max - min;
+  const lightness = (max + min) / 2 / 255;
+
+  if (lightness < 0.15) return 'dark';
+  if (lightness > 0.88 && delta < 25) return 'light';
+  if (delta < 20) return lightness > 0.5 ? 'light' : 'dark';
+
+  let hue = 0;
+  if (max === r) {
+    hue = ((g - b) / delta) % 6;
+  } else if (max === g) {
+    hue = (b - r) / delta + 2;
+  } else {
+    hue = (r - g) / delta + 4;
+  }
+  hue = Math.round(hue * 60);
+  if (hue < 0) hue += 360;
+
+  if (hue >= 345 || hue < 15) return 'red';
+  if (hue >= 15 && hue < 45) return 'orange';
+  if (hue >= 45 && hue < 70) return 'yellow';
+  if (hue >= 70 && hue < 165) return 'green';
+  if (hue >= 165 && hue < 260) return 'blue';
+  return 'purple';
+}
+
+/**
+ * Carrega com segurança uma imagem HTML tratando CORS
+ */
+function loadImageElement(src: string): Promise<HTMLImageElement> {
+  return new Promise((resolve, reject) => {
+    const img = new Image();
+    img.crossOrigin = 'anonymous';
+    img.onload = () => resolve(img);
+    img.onerror = () => {
+      // Tenta fallback via Blob caso o crossOrigin simples falhe
+      fetch(src, { mode: 'cors' })
+        .then(res => res.blob())
+        .then(blob => {
+          const blobImg = new Image();
+          const objUrl = URL.createObjectURL(blob);
+          blobImg.onload = () => {
+            URL.revokeObjectURL(objUrl);
+            resolve(blobImg);
+          };
+          blobImg.onerror = (e) => {
+            URL.revokeObjectURL(objUrl);
+            reject(e);
+          };
+          blobImg.src = objUrl;
+        })
+        .catch(reject);
+    };
+    img.src = src;
+  });
+}
+
+/**
+ * Remove o fundo sólido de uma imagem (ex: fundo branco) transformando-o em PNG transparente
+ * Utiliza distância de cor euclidiana com suavização de borda (antialiasing)
+ */
+export async function removeSolidBackground(
+  src: string,
+  targetColor: { r: number; g: number; b: number } = { r: 255, g: 255, b: 255 },
+  tolerance: number = 42
+): Promise<string> {
+  const img = await loadImageElement(src);
+  const canvas = document.createElement('canvas');
+  canvas.width = img.naturalWidth || img.width;
+  canvas.height = img.naturalHeight || img.height;
+  const ctx = canvas.getContext('2d');
+  if (!ctx) throw new Error('Não foi possível obter contexto 2D');
+
+  ctx.drawImage(img, 0, 0);
+  const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+  const d = imageData.data;
+
+  const targetR = targetColor.r;
+  const targetG = targetColor.g;
+  const targetB = targetColor.b;
+  const tolSq = tolerance * tolerance;
+  const smoothBand = 18;
+  const smoothBandSq = (tolerance + smoothBand) * (tolerance + smoothBand);
+
+  for (let i = 0; i < d.length; i += 4) {
+    const r = d[i];
+    const g = d[i + 1];
+    const b = d[i + 2];
+    const a = d[i + 3];
+    if (a === 0) continue;
+
+    const dr = r - targetR;
+    const dg = g - targetG;
+    const db = b - targetB;
+    const distSq = dr * dr + dg * dg + db * db;
+
+    if (distSq <= tolSq) {
+      d[i + 3] = 0; // Transparente total
+    } else if (distSq < smoothBandSq) {
+      // Transição suave nas bordas
+      const factor = (Math.sqrt(distSq) - tolerance) / smoothBand;
+      d[i + 3] = Math.round(a * Math.max(0, Math.min(1, factor)));
+    }
+  }
+
+  ctx.putImageData(imageData, 0, 0);
+  return canvas.toDataURL('image/png');
+}
+
+/**
+ * Inverte um logotipo ou ícone escuro para silhueta branca pura com canal alfa preservado
+ * Ideal para designers adaptando marcas para interfaces dark mode
+ */
+export async function invertLogoToWhite(src: string): Promise<string> {
+  const img = await loadImageElement(src);
+  const canvas = document.createElement('canvas');
+  canvas.width = img.naturalWidth || img.width;
+  canvas.height = img.naturalHeight || img.height;
+  const ctx = canvas.getContext('2d');
+  if (!ctx) throw new Error('Não foi possível obter contexto 2D');
+
+  ctx.drawImage(img, 0, 0);
+  const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+  const d = imageData.data;
+
+  for (let i = 0; i < d.length; i += 4) {
+    const r = d[i];
+    const g = d[i + 1];
+    const b = d[i + 2];
+    const a = d[i + 3];
+    if (a === 0) continue;
+
+    // Calcula a escuridão (0 = branco, 1 = preto)
+    const luminance = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
+    const opacity = (1 - luminance) * (a / 255);
+
+    d[i] = 255;     // Red branco puro
+    d[i + 1] = 255; // Green branco puro
+    d[i + 2] = 255; // Blue branco puro
+    d[i + 3] = Math.round(opacity * 255);
+  }
+
+  ctx.putImageData(imageData, 0, 0);
+  return canvas.toDataURL('image/png');
+}
+
+/**
+ * Gera um pacote completo de Favicons & App Icons para web e PWA
+ * (16x16, 32x32, 180x180 Apple Touch, 192x192 Android, 512x512 PWA)
+ */
+export async function generateFaviconPack(src: string): Promise<{ name: string; size: number; dataUrl: string }[]> {
+  const img = await loadImageElement(src);
+  const sizes = [
+    { name: 'favicon-16x16.png', size: 16 },
+    { name: 'favicon-32x32.png', size: 32 },
+    { name: 'apple-touch-icon-180x180.png', size: 180 },
+    { name: 'android-chrome-192x192.png', size: 192 },
+    { name: 'android-chrome-512x512.png', size: 512 },
   ];
+
+  const results: { name: string; size: number; dataUrl: string }[] = [];
+
+  for (const item of sizes) {
+    const canvas = document.createElement('canvas');
+    canvas.width = item.size;
+    canvas.height = item.size;
+    const ctx = canvas.getContext('2d');
+    if (ctx) {
+      ctx.imageSmoothingEnabled = true;
+      ctx.imageSmoothingQuality = 'high';
+      ctx.drawImage(img, 0, 0, item.size, item.size);
+      results.push({
+        name: item.name,
+        size: item.size,
+        dataUrl: canvas.toDataURL('image/png')
+      });
+    }
+  }
+
+  return results;
 }
