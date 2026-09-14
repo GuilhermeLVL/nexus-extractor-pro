@@ -44,7 +44,7 @@ Limites: headless + perfil limpo; `LanguageModel`/`Summarizer` dependem do Gemin
 | jszip | dentro do dock.js | `chunk-jszip.min.js` 97,68 kB, so no download em lote |
 | Modais (Lightbox, Dossie, Inspector, ArtStudio, DevTools...) | dentro do dock.js | chunks sob demanda |
 
-E2E completo apos a divisao: sem falhas; ZIP da web app com 39 arquivos e nenhum arquivo exigido pelo manifest ausente.
+E2E completo apos a divisao e apos a inclusao de SVGO/HLS (commit `2b79fe0`, Chromium 1234 headless, deslogado, sem chave de IA): Wikipedia, Reddit, YouTube e X sem erros; Pinterest falhou por `ERR_CONNECTION_TIMED_OUT` e passou na repeticao isolada (`E2E_SITES=pinterest`, `audit/evidence/e2e/results-pinterest-retry.json`); ZIP da web app com 42 arquivos e nenhum arquivo exigido pelo manifest ausente; busca por upload em headless: Baidu recebeu a imagem, TinEye e Lenso bloqueados pela verificacao Cloudflare (com janela os tres receberam, secao 1).
 
 ## 4. Criterios de aceitacao do SPEC
 
@@ -54,7 +54,7 @@ E2E completo apos a divisao: sem falhas; ZIP da web app com 39 arquivos e nenhum
 | CA-02 HLS → MP4 | .mp4 com audio e video sincronizados, desfasagem 0 ms | **ATINGIDO nos 2 streams TS testados** (secao 8): desfasagem introduzida 0 ms; audio em playlist separada, AES/DRM e ao vivo recusados com erro explicito |
 | CA-03 SVGO | >= 25% de reducao, XML/viewBox validos, integridade vetorial | **ATINGIDO por mediana** com SVGO real (secao 6): 33,7% de reducao mediana, 0 saidas invalidas, 217/221 visualmente intactos (98,2%); 64,1% dos arquivos passam em todos os criterios individualmente |
 | CA-04 prompt reverso p95 | < 2 s | **Nao mensuravel nesta maquina**: exige GEMINI_API_KEY (ausente em .env, variaveis de usuario e de maquina) |
-| CA-05 precisao do pHash | >= 98% | PENDENTE — benchmark em execucao (`tests/e2e/phash-benchmark.mjs`, 1000 imagens do Wikimedia Commons) |
+| CA-05 precisao do pHash | precisao >= 98%, falsos positivos < 1% | **ATINGIDO** (secao 9): precisao 100%, falsos positivos 0/4.360 pares (limite superior 95%: 0,07%); variantes de dimensao agrupadas em 99,89% |
 | CA-06 SUS | >= 85 | **Nao mensuravel por automacao**: SUS e questionario aplicado a usuarios reais |
 
 ## 6. Otimizador SVG (RF-DEV-01 / CA-03)
@@ -109,6 +109,25 @@ Medicao em `audit/evidence/bench/` (`npm run bench:zip`): 300 imagens distintas 
 Bugs encontrados e corrigidos durante a medicao: (1) a menor banda do bipbop era uma variante so de audio e gerava MP4 quase vazio sem erro; (2) o remux padrao do mux.js rebaseava cada trilha separadamente e **introduzia 185,76 ms de desfasagem** — corrigido com `keepOriginalTimestamps` + `rebaseFragmentedMp4` (teste unitario com caixas MP4 sinteticas).
 
 Limites: 2 streams TS publicos, 6 segmentos cada; videos longos, consumo de memoria (limite padrao 600 MB), fMP4 com audio multiplexado e streams de redes sociais reais nao foram medidos; audio separado, DRM e ao vivo seguem nao suportados.
+
+## 9. Deduplicacao por pHash (CA-05)
+
+Medicao (`npm run bench:phash`, `audit/evidence/phash/`): 872 imagens aleatorias do Wikimedia Commons (JPEG/PNG >= 256 px, miniatura 512 px; 128 falhas de download, 0 de decodificacao), pHash DCT de `src/utils/imageFingerprint.ts` calculado no Chromium; 4.360 pares positivos (5 transformacoes) e 4.360 negativos (imagens diferentes).
+
+| Limiar Hamming <= 5 | Resultado |
+|---|---|
+| Precisao | **100%** (meta >= 98%) |
+| Falsos positivos | **0 de 4.360 pares** (meta < 1%; limite superior de 95% pela regra de tres: 0,07%) |
+| Reducao 50% (variacao de dimensao, caso do SPEC) | 99,89% agrupadas |
+| JPEG qualidade 40 | 99,66% |
+| Marca d'agua | 93,69% |
+| Brilho +20% | 92,43% |
+| **Recorte de 5% das bordas** | **5,05%** — o pHash nao tolera recorte |
+| Espelhamento / rotacao 90° | 0% — fora do escopo do pHash |
+
+A primeira execucao perdeu o contexto da pagina porque o Vite recarregou apos edicoes em `src/` (HMR); o benchmark passou a desativar o cliente HMR e a reprocessar o lote em caso de perda (0 recuperacoes na execucao valida).
+
+Limites: imagens do Commons (nao feeds sociais, memes ou prints); transformacoes sinteticas; pares negativos amostrados; recorte, espelhamento e rotacao exigiriam outro descritor (ex.: embeddings), nao implementado.
 
 ## 5. O que so o usuario pode fazer
 

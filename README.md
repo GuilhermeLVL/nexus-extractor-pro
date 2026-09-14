@@ -28,4 +28,19 @@ IA local do navegador (Chrome/Edge Built-in AI: `LanguageModel`, `Summarizer`, `
 ## Testes
 
 - `npm run lint` — TypeScript
-- `npm test` — testes unitarios e de integracao
+- `npm test` — 7 suites unitarias e de integracao (sem rede)
+- `npm run test:e2e` — extensao real no Chromium do Playwright em sites publicos (requer `npm run build:extension` e `npm run dev`)
+  - `E2E_SITES=pinterest,x` repete sites especificos; `E2E_ONLY=upload HEADED=1` testa so a busca reversa por upload com janela
+
+## Benchmarks (criterios de aceitacao do SPEC)
+
+Requerem `npm run dev` rodando (exceto `bench:zip`). Resultados em `audit/evidence/`.
+
+| Comando | Criterio | O que mede |
+|---|---|---|
+| `npm run bench:zip` | CA-01 | ZIP de 300 imagens reais (STORE x DEFLATE, Node e Chromium) |
+| `npm run bench:hls` | CA-02 | HLS → MP4: duracao, reproducao, seek, audio e desfasagem A/V |
+| `npm run bench:svg` / `npm run bench:svg-integrity` | CA-03 | SVGs reais: validade XML, viewBox, reducao e integridade visual (raster) |
+| `npm run bench:phash` | CA-05 | pHash DCT em ~1000 imagens reais com transformacoes |
+
+Relatorios de auditoria: `audit/reports/13` a `15`.

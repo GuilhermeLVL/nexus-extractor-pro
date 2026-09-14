@@ -1,0 +1,114 @@
+{
+  "runAt": "2026-09-14T13:14:07.379Z",
+  "server": {
+    "status": "ok",
+    "version": "8.3.0",
+    "timestamp": "2026-09-14T13:12:38.062Z",
+    "aiEnabled": false,
+    "model": "gemini-2.5-flash"
+  },
+  "results": [
+    {
+      "site": "pinterest",
+      "url": "https://br.pinterest.com/ideas/",
+      "steps": {
+        "httpStatus": 200,
+        "finalUrl": "https://br.pinterest.com/ideas/",
+        "pageTitle": "Explore o melhor do Pinterest",
+        "tabId": 928226562,
+        "dockInjected": true,
+        "badgeMediaCount": "18",
+        "captureToast": "Conteudo capturado com sucesso (1 paragrafos).",
+        "captureOk": true,
+        "capturePreview": "Explore o melhor do Pinterest...",
+        "captureIsPanelText": false,
+        "summaryToast": "Falha ao resumir: Nenhuma IA disponivel para \"summarize\". Local: unavailable. Servidor: sem GEMINI_API_KEY.",
+        "summaryCounter": "RESUMOS PRODUZIDOS (0)",
+        "summaryHonest": true,
+        "imageUnderTest": "https://i.pinimg.com/474x/f4/3f/d3/f43fd3ec3c541c4a8f8fba8aa7f7aebd.jpg",
+        "imageDossier": {
+          "opened": true,
+          "outcome": "dossier",
+          "entity": "Explore o melhor do Pinterest",
+          "aiLabel": "Somente evidencias (sem IA)",
+          "fabricationMarkerFound": false,
+          "imageHasOwnText": false,
+          "pageTitleWarning": true,
+          "pHash": "8f93b2c96862f19c",
+          "pHashValid": true
+        },
+        "lens": {
+          "activated": true,
+          "actionsVisible": true,
+          "panelText": "Nenhum modelo de IA foi usado nesta resposta.\nENTIDADE\nExplore o melhor do Pinterest\nNenhum contexto verificavel alem do titulo informado.\nLinha do Tempo\nPagina de origem: Encontrada em br.pinterest.com — URL: https://br.pinterest.com/ideas/\nPresença em Plataformas\nGoogle — Link de busca; resultados",
+          "finished": true,
+          "fabricationMarkerFound": false
+        }
+      },
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "uploadSearch": {
+    "imageUrl": "https://i.pinimg.com/474x/f4/3f/d3/f43fd3ec3c541c4a8f8fba8aa7f7aebd.jpg",
+    "engines": {
+      "tineye": {
+        "finalUrl": "https://tineye.com/",
+        "stored": {
+          "at": 1789391592733,
+          "status": "blocked-by-challenge",
+          "url": "https://tineye.com/"
+        },
+        "waiting": "challenge",
+        "error": null,
+        "title": "Um momento…"
+      },
+      "baidu": {
+        "finalUrl": "https://graph.baidu.com/s?card_key=&entrance=GENERAL&extUiData%5BisLogoShow%5D=1&f=all&isLogoShow=1&session_id=17362860787058846332&sign=12671c6cb86c65d95682c01789391466&tpl_from=pc",
+        "stored": {
+          "at": 1789391586987,
+          "fileBytes": 84908,
+          "fileName": "nexus_busca_reversa.jpg",
+          "status": "injected",
+          "url": "https://graph.baidu.com/pcpage/index?tpl_from=pc"
+        },
+        "waiting": null,
+        "error": null,
+        "title": "百度识图搜索结果"
+      },
+      "lenso": {
+        "finalUrl": "https://lenso.ai/",
+        "stored": {
+          "at": 1789391592733,
+          "status": "blocked-by-challenge",
+          "url": "https://lenso.ai/"
+        },
+        "waiting": "challenge",
+        "error": null,
+        "title": "Um momento…"
+      }
+    },
+    "errors": [],
+    "warnings": [
+      "tineye: imagem nao inserida (blocked-by-challenge; titulo \"Um momento…\")",
+      "lenso: imagem nao inserida (blocked-by-challenge; titulo \"Um momento…\")"
+    ],
+    "start": {
+      "success": true,
+      "engines": [
+        "tineye",
+        "baidu",
+        "lenso"
+      ],
+      "bytes": 84908,
+      "mime": "image/jpeg"
+    },
+    "openedTabs": 3,
+    "injectedCount": 1
+  },
+  "webZip": {
+    "errors": [],
+    "fileCount": 42,
+    "missing": []
+  }
+}

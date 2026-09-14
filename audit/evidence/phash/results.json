@@ -1,0 +1,437 @@
+{
+  "runAt": "2026-09-14T13:21:31.560Z",
+  "population": {
+    "source": "Wikimedia Commons, generator=random, namespace File, JPEG/PNG >= 256 px, miniatura 512 px",
+    "requested": 1000,
+    "listed": 1000,
+    "downloadFailures": 128,
+    "decodeFailures": 0,
+    "contextRecoveries": 0,
+    "hashed": 872,
+    "positivePairsRobust": 4360,
+    "negativePairs": 4360
+  },
+  "environment": {
+    "node": "v24.18.0",
+    "cpu": "AMD Ryzen 5 5600 6-Core Processor              ",
+    "chromium": "C:\\Users\\Guilh\\AppData\\Local\\ms-playwright\\chromium-1234\\chrome-win64\\chrome.exe"
+  },
+  "timing": {
+    "totalMs": 1035254,
+    "msPerImageAll8Hashes": 1187
+  },
+  "specTarget": "CA-05: precisao do pHash >= 98%",
+  "atThreshold5": {
+    "threshold": 5,
+    "recallRobust": 0.7814220183486239,
+    "falsePositiveRate": 0,
+    "falsePositives": 0,
+    "balancedPrecision": 1,
+    "rawPrecision": 1,
+    "perTransform": {
+      "resize50": {
+        "recall": 0.9988532110091743,
+        "medianHamming": 0,
+        "p95Hamming": 2
+      },
+      "jpeg40": {
+        "recall": 0.9965596330275229,
+        "medianHamming": 0,
+        "p95Hamming": 2
+      },
+      "brightness120": {
+        "recall": 0.9243119266055045,
+        "medianHamming": 2,
+        "p95Hamming": 6
+      },
+      "crop5": {
+        "recall": 0.05045871559633028,
+        "medianHamming": 12,
+        "p95Hamming": 20
+      },
+      "watermark": {
+        "recall": 0.9369266055045872,
+        "medianHamming": 2,
+        "p95Hamming": 6
+      },
+      "flipH": {
+        "recall": 0,
+        "medianHamming": 32,
+        "note": "transformacao fora do escopo do pHash (esperado baixo)"
+      },
+      "rotate90": {
+        "recall": 0,
+        "medianHamming": 30,
+        "note": "transformacao fora do escopo do pHash (esperado baixo)"
+      }
+    }
+  },
+  "negativeHammingPercentiles": {
+    "p1": 22,
+    "p5": 24,
+    "p50": 32
+  },
+  "zeroDistanceNegativePairs": [],
+  "thresholdSweep": [
+    {
+      "threshold": 0,
+      "recallRobust": 0.4782110091743119,
+      "falsePositiveRate": 0,
+      "falsePositives": 0,
+      "balancedPrecision": 1,
+      "rawPrecision": 1,
+      "perTransform": {
+        "resize50": {
+          "recall": 0.8360091743119266,
+          "medianHamming": 0,
+          "p95Hamming": 2
+        },
+        "jpeg40": {
+          "recall": 0.8463302752293578,
+          "medianHamming": 0,
+          "p95Hamming": 2
+        },
+        "brightness120": {
+          "recall": 0.37155963302752293,
+          "medianHamming": 2,
+          "p95Hamming": 6
+        },
+        "crop5": {
+          "recall": 0,
+          "medianHamming": 12,
+          "p95Hamming": 20
+        },
+        "watermark": {
+          "recall": 0.33715596330275227,
+          "medianHamming": 2,
+          "p95Hamming": 6
+        },
+        "flipH": {
+          "recall": 0,
+          "medianHamming": 32,
+          "note": "transformacao fora do escopo do pHash (esperado baixo)"
+        },
+        "rotate90": {
+          "recall": 0,
+          "medianHamming": 30,
+          "note": "transformacao fora do escopo do pHash (esperado baixo)"
+        }
+      }
+    },
+    {
+      "threshold": 2,
+      "recallRobust": 0.7112385321100917,
+      "falsePositiveRate": 0,
+      "falsePositives": 0,
+      "balancedPrecision": 1,
+      "rawPrecision": 1,
+      "perTransform": {
+        "resize50": {
+          "recall": 0.9954128440366973,
+          "medianHamming": 0,
+          "p95Hamming": 2
+        },
+        "jpeg40": {
+          "recall": 0.9919724770642202,
+          "medianHamming": 0,
+          "p95Hamming": 2
+        },
+        "brightness120": {
+          "recall": 0.7717889908256881,
+          "medianHamming": 2,
+          "p95Hamming": 6
+        },
+        "crop5": {
+          "recall": 0.006880733944954129,
+          "medianHamming": 12,
+          "p95Hamming": 20
+        },
+        "watermark": {
+          "recall": 0.7901376146788991,
+          "medianHamming": 2,
+          "p95Hamming": 6
+        },
+        "flipH": {
+          "recall": 0,
+          "medianHamming": 32,
+          "note": "transformacao fora do escopo do pHash (esperado baixo)"
+        },
+        "rotate90": {
+          "recall": 0,
+          "medianHamming": 30,
+          "note": "transformacao fora do escopo do pHash (esperado baixo)"
+        }
+      }
+    },
+    {
+      "threshold": 4,
+      "recallRobust": 0.7814220183486239,
+      "falsePositiveRate": 0,
+      "falsePositives": 0,
+      "balancedPrecision": 1,
+      "rawPrecision": 1,
+      "perTransform": {
+        "resize50": {
+          "recall": 0.9988532110091743,
+          "medianHamming": 0,
+          "p95Hamming": 2
+        },
+        "jpeg40": {
+          "recall": 0.9965596330275229,
+          "medianHamming": 0,
+          "p95Hamming": 2
+        },
+        "brightness120": {
+          "recall": 0.9243119266055045,
+          "medianHamming": 2,
+          "p95Hamming": 6
+        },
+        "crop5": {
+          "recall": 0.05045871559633028,
+          "medianHamming": 12,
+          "p95Hamming": 20
+        },
+        "watermark": {
+          "recall": 0.9369266055045872,
+          "medianHamming": 2,
+          "p95Hamming": 6
+        },
+        "flipH": {
+          "recall": 0,
+          "medianHamming": 32,
+          "note": "transformacao fora do escopo do pHash (esperado baixo)"
+        },
+        "rotate90": {
+          "recall": 0,
+          "medianHamming": 30,
+          "note": "transformacao fora do escopo do pHash (esperado baixo)"
+        }
+      }
+    },
+    {
+      "threshold": 5,
+      "recallRobust": 0.7814220183486239,
+      "falsePositiveRate": 0,
+      "falsePositives": 0,
+      "balancedPrecision": 1,
+      "rawPrecision": 1,
+      "perTransform": {
+        "resize50": {
+          "recall": 0.9988532110091743,
+          "medianHamming": 0,
+          "p95Hamming": 2
+        },
+        "jpeg40": {
+          "recall": 0.9965596330275229,
+          "medianHamming": 0,
+          "p95Hamming": 2
+        },
+        "brightness120": {
+          "recall": 0.9243119266055045,
+          "medianHamming": 2,
+          "p95Hamming": 6
+        },
+        "crop5": {
+          "recall": 0.05045871559633028,
+          "medianHamming": 12,
+          "p95Hamming": 20
+        },
+        "watermark": {
+          "recall": 0.9369266055045872,
+          "medianHamming": 2,
+          "p95Hamming": 6
+        },
+        "flipH": {
+          "recall": 0,
+          "medianHamming": 32,
+          "note": "transformacao fora do escopo do pHash (esperado baixo)"
+        },
+        "rotate90": {
+          "recall": 0,
+          "medianHamming": 30,
+          "note": "transformacao fora do escopo do pHash (esperado baixo)"
+        }
+      }
+    },
+    {
+      "threshold": 6,
+      "recallRobust": 0.8176605504587156,
+      "falsePositiveRate": 0,
+      "falsePositives": 0,
+      "balancedPrecision": 1,
+      "rawPrecision": 1,
+      "perTransform": {
+        "resize50": {
+          "recall": 1,
+          "medianHamming": 0,
+          "p95Hamming": 2
+        },
+        "jpeg40": {
+          "recall": 0.9977064220183486,
+          "medianHamming": 0,
+          "p95Hamming": 2
+        },
+        "brightness120": {
+          "recall": 0.966743119266055,
+          "medianHamming": 2,
+          "p95Hamming": 6
+        },
+        "crop5": {
+          "recall": 0.14908256880733944,
+          "medianHamming": 12,
+          "p95Hamming": 20
+        },
+        "watermark": {
+          "recall": 0.9747706422018348,
+          "medianHamming": 2,
+          "p95Hamming": 6
+        },
+        "flipH": {
+          "recall": 0,
+          "medianHamming": 32,
+          "note": "transformacao fora do escopo do pHash (esperado baixo)"
+        },
+        "rotate90": {
+          "recall": 0,
+          "medianHamming": 30,
+          "note": "transformacao fora do escopo do pHash (esperado baixo)"
+        }
+      }
+    },
+    {
+      "threshold": 8,
+      "recallRobust": 0.8557339449541285,
+      "falsePositiveRate": 0,
+      "falsePositives": 0,
+      "balancedPrecision": 1,
+      "rawPrecision": 1,
+      "perTransform": {
+        "resize50": {
+          "recall": 1,
+          "medianHamming": 0,
+          "p95Hamming": 2
+        },
+        "jpeg40": {
+          "recall": 0.9977064220183486,
+          "medianHamming": 0,
+          "p95Hamming": 2
+        },
+        "brightness120": {
+          "recall": 0.9850917431192661,
+          "medianHamming": 2,
+          "p95Hamming": 6
+        },
+        "crop5": {
+          "recall": 0.3130733944954128,
+          "medianHamming": 12,
+          "p95Hamming": 20
+        },
+        "watermark": {
+          "recall": 0.9827981651376146,
+          "medianHamming": 2,
+          "p95Hamming": 6
+        },
+        "flipH": {
+          "recall": 0,
+          "medianHamming": 32,
+          "note": "transformacao fora do escopo do pHash (esperado baixo)"
+        },
+        "rotate90": {
+          "recall": 0,
+          "medianHamming": 30,
+          "note": "transformacao fora do escopo do pHash (esperado baixo)"
+        }
+      }
+    },
+    {
+      "threshold": 10,
+      "recallRobust": 0.8940366972477064,
+      "falsePositiveRate": 0,
+      "falsePositives": 0,
+      "balancedPrecision": 1,
+      "rawPrecision": 1,
+      "perTransform": {
+        "resize50": {
+          "recall": 1,
+          "medianHamming": 0,
+          "p95Hamming": 2
+        },
+        "jpeg40": {
+          "recall": 0.9988532110091743,
+          "medianHamming": 0,
+          "p95Hamming": 2
+        },
+        "brightness120": {
+          "recall": 0.9908256880733946,
+          "medianHamming": 2,
+          "p95Hamming": 6
+        },
+        "crop5": {
+          "recall": 0.49311926605504586,
+          "medianHamming": 12,
+          "p95Hamming": 20
+        },
+        "watermark": {
+          "recall": 0.9873853211009175,
+          "medianHamming": 2,
+          "p95Hamming": 6
+        },
+        "flipH": {
+          "recall": 0,
+          "medianHamming": 32,
+          "note": "transformacao fora do escopo do pHash (esperado baixo)"
+        },
+        "rotate90": {
+          "recall": 0,
+          "medianHamming": 30,
+          "note": "transformacao fora do escopo do pHash (esperado baixo)"
+        }
+      }
+    },
+    {
+      "threshold": 12,
+      "recallRobust": 0.9302752293577982,
+      "falsePositiveRate": 0,
+      "falsePositives": 0,
+      "balancedPrecision": 1,
+      "rawPrecision": 1,
+      "perTransform": {
+        "resize50": {
+          "recall": 1,
+          "medianHamming": 0,
+          "p95Hamming": 2
+        },
+        "jpeg40": {
+          "recall": 0.9988532110091743,
+          "medianHamming": 0,
+          "p95Hamming": 2
+        },
+        "brightness120": {
+          "recall": 0.9931192660550459,
+          "medianHamming": 2,
+          "p95Hamming": 6
+        },
+        "crop5": {
+          "recall": 0.6685779816513762,
+          "medianHamming": 12,
+          "p95Hamming": 20
+        },
+        "watermark": {
+          "recall": 0.9908256880733946,
+          "medianHamming": 2,
+          "p95Hamming": 6
+        },
+        "flipH": {
+          "recall": 0,
+          "medianHamming": 32,
+          "note": "transformacao fora do escopo do pHash (esperado baixo)"
+        },
+        "rotate90": {
+          "recall": 0,
+          "medianHamming": 30,
+          "note": "transformacao fora do escopo do pHash (esperado baixo)"
+        }
+      }
+    }
+  ]
+}
