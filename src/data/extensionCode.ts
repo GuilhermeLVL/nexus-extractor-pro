@@ -8,7 +8,7 @@ export interface ExtensionFileItem {
 export const EXTENSION_MANIFEST: string = JSON.stringify({
   "manifest_version": 3,
   "name": "Nexus Extractor Pro — Extrator de Mídias & Feed",
-  "version": "7.5.1",
+  "version": "8.2.0",
   "description": "Extraia imagens, vídeos e HLS Streams com visualização em Galeria, Feed, Deep Miner, Modo Sniper e exportação CSV.",
   "permissions": [
     "activeTab",
@@ -330,11 +330,11 @@ export const EXTENSION_POPUP_HTML: string = `<!DOCTYPE html>
     }
 
     body {
-      width: 320px;
+      width: 324px;
       padding: 14px;
-      background: #090d16;
-      color: #f1f5f9;
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #09090b;
+      color: #f4f4f5;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Inter", sans-serif;
       font-size: 12px;
       line-height: 1.45;
       user-select: none;
@@ -347,6 +347,8 @@ export const EXTENSION_POPUP_HTML: string = `<!DOCTYPE html>
       align-items: center;
       justify-content: space-between;
       margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
     }
     .brand {
       display: flex;
@@ -354,23 +356,22 @@ export const EXTENSION_POPUP_HTML: string = `<!DOCTYPE html>
       gap: 8px;
     }
     .logo-box {
-      width: 26px;
-      height: 26px;
-      border-radius: 8px;
-      background: linear-gradient(135deg, #0ea5e9, #6366f1);
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      background: #ffffff;
+      color: #000000;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 13px;
-      font-weight: 800;
-      color: #ffffff;
-      box-shadow: 0 0 14px rgba(14, 165, 233, 0.45);
+      flex-shrink: 0;
     }
     .brand-title {
-      font-size: 13px;
-      font-weight: 700;
-      color: #f8fafc;
-      letter-spacing: -0.01em;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: #ffffff;
       display: flex;
       align-items: center;
       gap: 6px;
@@ -378,19 +379,20 @@ export const EXTENSION_POPUP_HTML: string = `<!DOCTYPE html>
     .brand-tag {
       font-size: 9px;
       font-weight: 700;
-      background: rgba(14, 165, 233, 0.15);
-      color: #38bdf8;
-      border: 1px solid rgba(14, 165, 233, 0.3);
+      font-family: monospace;
+      background: rgba(255, 255, 255, 0.08);
+      color: #a1a1aa;
+      border: 1px solid rgba(255, 255, 255, 0.14);
       padding: 1px 5px;
-      border-radius: 6px;
+      border-radius: 4px;
     }
 
-    /* Master Toggle Card (Enable/Disable completely) */
+    /* Master Toggle Card */
     .master-card {
-      background: rgba(255, 255, 255, 0.03);
+      background: #121215;
       border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 12px;
-      padding: 10px 12px;
+      border-radius: 10px;
+      padding: 9px 12px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -398,11 +400,11 @@ export const EXTENSION_POPUP_HTML: string = `<!DOCTYPE html>
       transition: border-color 0.2s, background 0.2s;
     }
     .master-card:hover {
-      border-color: rgba(255, 255, 255, 0.14);
+      border-color: rgba(255, 255, 255, 0.16);
     }
     .master-card.disabled {
-      background: rgba(239, 68, 68, 0.04);
-      border-color: rgba(239, 68, 68, 0.2);
+      background: rgba(24, 24, 27, 0.6);
+      border-color: rgba(255, 255, 255, 0.05);
     }
     .status-meta {
       display: flex;
@@ -415,33 +417,34 @@ export const EXTENSION_POPUP_HTML: string = `<!DOCTYPE html>
       gap: 6px;
     }
     .status-dot {
-      width: 7px;
-      height: 7px;
+      width: 6px;
+      height: 6px;
       border-radius: 50%;
-      background: #10b981;
-      box-shadow: 0 0 8px #10b981;
+      background: #ffffff;
+      box-shadow: 0 0 8px rgba(255, 255, 255, 0.7);
       transition: all 0.2s;
     }
     .status-dot.paused {
-      background: #ef4444;
-      box-shadow: 0 0 8px #ef4444;
+      background: #52525b;
+      box-shadow: none;
     }
     .status-title {
-      font-size: 12px;
+      font-size: 11px;
       font-weight: 700;
-      color: #f8fafc;
+      letter-spacing: -0.01em;
+      color: #ffffff;
     }
     .status-desc {
       font-size: 10px;
-      color: #94a3b8;
+      color: #71717a;
     }
 
-    /* Modern Switch */
+    /* Minimalist Switch */
     .switch {
       position: relative;
       display: inline-block;
-      width: 38px;
-      height: 22px;
+      width: 34px;
+      height: 20px;
       flex-shrink: 0;
     }
     .switch input {
@@ -453,54 +456,88 @@ export const EXTENSION_POPUP_HTML: string = `<!DOCTYPE html>
       position: absolute;
       cursor: pointer;
       inset: 0;
-      background-color: #334155;
-      border-radius: 22px;
-      transition: 0.25s ease;
+      background-color: #27272a;
+      border-radius: 20px;
+      transition: 0.2s ease;
       border: 1px solid rgba(255, 255, 255, 0.1);
     }
     .slider:before {
       position: absolute;
       content: "";
-      height: 16px;
-      width: 16px;
+      height: 14px;
+      width: 14px;
       left: 2px;
       bottom: 2px;
-      background-color: #ffffff;
+      background-color: #71717a;
       border-radius: 50%;
-      transition: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
-      box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+      transition: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
     }
     input:checked + .slider {
-      background: linear-gradient(135deg, #0ea5e9, #3b82f6);
-      border-color: rgba(56, 189, 248, 0.4);
-      box-shadow: 0 0 10px rgba(14, 165, 233, 0.4);
+      background: #ffffff;
+      border-color: #ffffff;
     }
     input:checked + .slider:before {
-      transform: translateX(16px);
+      background-color: #000000;
+      transform: translateX(14px);
     }
 
-    /* Main CTA Button */
+    /* Live Media Detection Bar */
+    .live-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 7px 10px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 8px;
+      margin-bottom: 10px;
+      font-size: 10.5px;
+    }
+    .live-indicator {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: #a1a1aa;
+    }
+    .live-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: #ffffff;
+      opacity: 0.8;
+      animation: livePulse 2s infinite ease-in-out;
+    }
+    @keyframes livePulse {
+      0%, 100% { opacity: 0.3; transform: scale(0.9); }
+      50% { opacity: 1; transform: scale(1.1); }
+    }
+    .live-count {
+      font-family: monospace;
+      font-weight: 600;
+      color: #ffffff;
+    }
+
+    /* Main High-Contrast Action Button */
     .btn-main {
       width: 100%;
-      background: linear-gradient(135deg, #0284c7 0%, #2563eb 50%, #4f46e5 100%);
-      color: #ffffff;
+      background: #ffffff;
+      color: #000000;
       font-weight: 700;
       font-size: 12px;
-      border: 1px solid rgba(255, 255, 255, 0.2);
+      border: 1px solid #ffffff;
       padding: 10px 14px;
-      border-radius: 10px;
+      border-radius: 8px;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: space-between;
       margin-bottom: 12px;
-      box-shadow: 0 6px 18px -4px rgba(14, 165, 233, 0.5);
-      transition: all 0.2s ease;
+      transition: all 0.15s ease;
     }
     .btn-main:hover {
+      background: #e4e4e7;
       transform: translateY(-1px);
-      box-shadow: 0 8px 22px -3px rgba(14, 165, 233, 0.65);
-      filter: brightness(1.08);
+      box-shadow: 0 4px 14px rgba(255, 255, 255, 0.15);
     }
     .btn-main:active {
       transform: translateY(1px);
@@ -511,13 +548,13 @@ export const EXTENSION_POPUP_HTML: string = `<!DOCTYPE html>
       gap: 7px;
     }
     .kbd-pill {
-      background: rgba(0, 0, 0, 0.35);
+      background: #000000;
+      color: #ffffff;
       padding: 2px 6px;
-      border-radius: 5px;
+      border-radius: 4px;
       font-size: 10px;
       font-family: monospace;
       font-weight: 700;
-      color: #e0f2fe;
       border: 1px solid rgba(255, 255, 255, 0.15);
     }
 
@@ -529,24 +566,23 @@ export const EXTENSION_POPUP_HTML: string = `<!DOCTYPE html>
       margin-bottom: 12px;
     }
     .grid-btn {
-      background: rgba(255, 255, 255, 0.03);
+      background: #121215;
       border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 10px;
-      padding: 9px 10px;
-      color: #f1f5f9;
+      border-radius: 8px;
+      padding: 8px 10px;
+      color: #f4f4f5;
       font-size: 11px;
-      font-weight: 600;
       display: flex;
       flex-direction: column;
       align-items: flex-start;
       gap: 3px;
       cursor: pointer;
-      transition: all 0.18s ease;
+      transition: all 0.15s ease;
       text-align: left;
     }
     .grid-btn:hover {
-      background: rgba(255, 255, 255, 0.07);
-      border-color: rgba(56, 189, 248, 0.35);
+      background: #18181b;
+      border-color: rgba(255, 255, 255, 0.25);
       transform: translateY(-1px);
     }
     .grid-btn:active {
@@ -558,38 +594,66 @@ export const EXTENSION_POPUP_HTML: string = `<!DOCTYPE html>
       gap: 6px;
       font-weight: 700;
       color: #ffffff;
+      font-size: 11px;
     }
     .grid-btn-sub {
-      font-size: 10px;
-      color: #94a3b8;
+      font-size: 9.5px;
+      color: #71717a;
       font-weight: 400;
+      line-height: 1.3;
     }
 
-    /* Auto-Load Setting Row */
-    .setting-row {
+    /* Mode Settings Section */
+    .section-card {
+      background: #121215;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 8px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+    }
+    .section-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 8px 10px;
-      background: rgba(255, 255, 255, 0.02);
-      border: 1px solid rgba(255, 255, 255, 0.06);
-      border-radius: 8px;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #a1a1aa;
     }
-    .setting-label {
-      font-size: 11px;
-      color: #cbd5e1;
+    .mode-row {
       display: flex;
       align-items: center;
-      gap: 5px;
+      justify-content: space-between;
+      padding: 6px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+    .mode-row:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+    .mode-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .mode-title {
+      font-size: 11px;
+      font-weight: 600;
+      color: #f4f4f5;
+    }
+    .mode-desc {
+      font-size: 9px;
+      color: #71717a;
     }
 
-    /* Mini Switch for Settings */
+    /* Mini Switch */
     .mini-switch {
       position: relative;
       display: inline-block;
-      width: 30px;
-      height: 17px;
+      width: 28px;
+      height: 16px;
       flex-shrink: 0;
     }
     .mini-switch input {
@@ -601,26 +665,27 @@ export const EXTENSION_POPUP_HTML: string = `<!DOCTYPE html>
       position: absolute;
       cursor: pointer;
       inset: 0;
-      background-color: #334155;
-      border-radius: 17px;
+      background-color: #27272a;
+      border-radius: 16px;
       transition: 0.2s;
     }
     .mini-slider:before {
       position: absolute;
       content: "";
-      height: 13px;
-      width: 13px;
+      height: 12px;
+      width: 12px;
       left: 2px;
       bottom: 2px;
-      background-color: white;
+      background-color: #71717a;
       border-radius: 50%;
       transition: 0.2s;
     }
     .mini-switch input:checked + .mini-slider {
-      background: #0ea5e9;
+      background: #ffffff;
     }
     .mini-switch input:checked + .mini-slider:before {
-      transform: translateX(13px);
+      background: #000000;
+      transform: translateX(12px);
     }
 
     /* Footer */
@@ -628,124 +693,44 @@ export const EXTENSION_POPUP_HTML: string = `<!DOCTYPE html>
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding-top: 8px;
-      border-top: 1px solid rgba(255, 255, 255, 0.07);
+      padding-top: 10px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
       font-size: 10px;
-      color: #64748b;
-    }
-    .footer-tip {
-      color: #94a3b8;
+      color: #71717a;
     }
     .footer-tip b {
-      color: #38bdf8;
+      color: #ffffff;
+      font-weight: 700;
     }
 
-    /* Global Disabled Mask (when extension is turned off) */
+    /* Disabled State */
     .controls-group {
       transition: opacity 0.2s, filter 0.2s;
     }
     .controls-group.is-disabled {
-      opacity: 0.45;
+      opacity: 0.35;
       pointer-events: none;
-      filter: grayscale(0.6);
-    }
-
-    /* Rich Glass Tooltips */
-    [data-tooltip] {
-      position: relative;
-    }
-    [data-tooltip]:hover::before {
-      content: attr(data-tooltip);
-      position: absolute;
-      bottom: calc(100% + 7px);
-      left: 50%;
-      transform: translateX(-50%);
-      background: #0f172a;
-      color: #e2e8f0;
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      border-radius: 7px;
-      padding: 6px 9px;
-      font-size: 10.5px;
-      font-weight: 500;
-      line-height: 1.35;
-      width: max-content;
-      max-width: 210px;
-      text-align: center;
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.75);
-      pointer-events: none;
-      z-index: 100;
-      white-space: normal;
-      animation: tooltipIn 0.15s ease-out;
-    }
-    [data-tooltip]:hover::after {
-      content: '';
-      position: absolute;
-      bottom: calc(100% + 1px);
-      left: 50%;
-      transform: translateX(-50%);
-      border-width: 6px 6px 0 6px;
-      border-style: solid;
-      border-color: #0f172a transparent transparent transparent;
-      pointer-events: none;
-      z-index: 100;
-      animation: tooltipIn 0.15s ease-out;
-    }
-
-    [data-tooltip-pos="bottom"]:hover::before {
-      bottom: auto;
-      top: calc(100% + 7px);
-    }
-    [data-tooltip-pos="bottom"]:hover::after {
-      bottom: auto;
-      top: calc(100% + 1px);
-      border-width: 0 6px 6px 6px;
-      border-color: transparent transparent #0f172a transparent;
-    }
-
-    [data-tooltip-align="right"]:hover::before {
-      left: auto;
-      right: 0;
-      transform: none;
-    }
-    [data-tooltip-align="right"]:hover::after {
-      left: auto;
-      right: 18px;
-      transform: none;
-    }
-    [data-tooltip-align="left"]:hover::before {
-      left: 0;
-      transform: none;
-    }
-    [data-tooltip-align="left"]:hover::after {
-      left: 18px;
-      transform: none;
-    }
-
-    @keyframes tooltipIn {
-      from { opacity: 0; transform: translateY(3px) translateX(-50%); }
-      to { opacity: 1; transform: translateY(0) translateX(-50%); }
-    }
-    [data-tooltip-align="right"]::before, [data-tooltip-align="left"]::before {
-      animation: tooltipInSide 0.15s ease-out !important;
-    }
-    @keyframes tooltipInSide {
-      from { opacity: 0; transform: translateY(3px); }
-      to { opacity: 1; transform: translateY(0); }
+      filter: grayscale(1);
     }
   </style>
 </head>
 <body>
   <div class="header">
     <div class="brand">
-      <div class="logo-box"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15 9 22 12 15 15 12 22 9 15 2 12 9 9 12 2"/></svg></div>
+      <div class="logo-box">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor">
+          <polygon points="12 2 15 9 22 12 15 15 12 22 9 15 2 12 9 9 12 2"/>
+        </svg>
+      </div>
       <div class="brand-title">
         Nexus Extractor Pro
-        <span class="brand-tag">v7.5</span>
+        <span class="brand-tag">v8.2</span>
       </div>
     </div>
+    <span style="font-size: 10px; color: #71717a; font-family: monospace;">STANDBY</span>
   </div>
 
-  <div id="masterCard" class="master-card" data-tooltip="Ative ou pause a extensão por completo. Quando pausada, nenhum script opera nas abas." data-tooltip-pos="bottom">
+  <div id="masterCard" class="master-card">
     <div class="status-meta">
       <div class="status-title-row">
         <span id="statusDot" class="status-dot"></span>
@@ -753,128 +738,133 @@ export const EXTENSION_POPUP_HTML: string = `<!DOCTYPE html>
       </div>
       <span id="statusDesc" class="status-desc">Pronta sob demanda na página</span>
     </div>
-    <label class="switch">
+    <label class="switch" title="Ativar ou pausar extensão">
       <input type="checkbox" id="masterToggle" checked>
       <span class="slider"></span>
     </label>
   </div>
 
   <div id="controlsGroup" class="controls-group">
-    <!-- Modalidades de Interface / Exibição -->
-    <div class="modes-card" style="margin-bottom: 12px; background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 12px; padding: 10px 12px;">
-      <div style="font-size: 10px; font-weight: 700; text-transform: uppercase; color: #38bdf8; letter-spacing: 0.05em; margin-bottom: 8px; display: flex; align-items: center; justify-content: space-between;">
+    <!-- Live Media Detection Bar -->
+    <div class="live-bar">
+      <div class="live-indicator">
+        <span class="live-dot"></span>
+        <span>Aba ativa:</span>
+      </div>
+      <div id="liveMediaCounts" class="live-count">Detectando mídias...</div>
+    </div>
+
+    <!-- Main Action Button -->
+    <button id="btnOpenDock" class="btn-main" title="Abrir painel lateral completo com galeria e filtros">
+      <div class="btn-main-label">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+        </svg>
+        <span>Extrair Mídias da Página</span>
+      </div>
+      <kbd class="kbd-pill">Alt + X</kbd>
+    </button>
+
+    <!-- 2x2 Quick Action Grid -->
+    <div class="action-grid">
+      <button id="btnSniper" class="grid-btn" title="Passe o cursor sobre qualquer foto ou vídeo segurando Alt para inspecionar">
+        <div class="grid-btn-head">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"/>
+            <circle cx="12" cy="12" r="6"/>
+            <circle cx="12" cy="12" r="2"/>
+          </svg>
+          <span>Modo Sniper</span>
+        </div>
+        <span class="grid-btn-sub">Mira com [Alt] ao passar mouse</span>
+      </button>
+
+      <button id="btnDeepMiner" class="grid-btn" title="Rola automaticamente a página para capturar feeds infinitos">
+        <div class="grid-btn-head">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polygon points="12 2 2 7 12 12 22 7 12 2"/>
+            <polyline points="2 17 12 22 22 17"/>
+            <polyline points="2 12 12 17 22 12"/>
+          </svg>
+          <span>Deep Miner</span>
+        </div>
+        <span class="grid-btn-sub">Auto-scroll para feeds</span>
+      </button>
+
+      <button id="btnQuickLens" class="grid-btn" title="Ativar ferramenta de recorte de tela e dossiê visual (Alt+S)">
+        <div class="grid-btn-head">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M6 2v14a2 2 0 0 0 2 2h14"/>
+            <path d="M18 22V8a2 2 0 0 0-2-2H2"/>
+          </svg>
+          <span>Nexus Lens</span>
+        </div>
+        <span class="grid-btn-sub">Recorte visual [Alt + S]</span>
+      </button>
+
+      <button id="btnQuickScan" class="grid-btn" title="Varre o DOM imediatamente para encontrar novos elementos">
+        <div class="grid-btn-head">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"/>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+          </svg>
+          <span>Scan Rápido</span>
+        </div>
+        <span class="grid-btn-sub">Varredura no DOM</span>
+      </button>
+    </div>
+
+    <!-- Mode Settings Section -->
+    <div class="section-card">
+      <div class="section-head">
         <span>Modalidades de Exibição</span>
-        <span style="background: rgba(14, 165, 233, 0.15); color: #38bdf8; padding: 1px 6px; border-radius: 4px; font-size: 9px;">Configurável</span>
+        <span>Ajustes</span>
       </div>
 
-      <!-- Mode 1: Dock Flutuante -->
-      <div style="display: flex; align-items: center; justify-content: space-between; padding: 5px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.06);">
-        <div style="display: flex; align-items: center; gap: 8px;">
-          <div style="width: 22px; height: 22px; border-radius: 6px; background: rgba(14, 165, 233, 0.15); color: #38bdf8; display: flex; align-items: center; justify-content: center;">
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
-          </div>
+      <div class="mode-row">
+        <div class="mode-meta">
           <div>
-            <div style="font-size: 11px; font-weight: 700; color: #f8fafc;">Dock Flutuante</div>
-            <div style="font-size: 9px; color: #94a3b8;">Painel lateral com galeria agregada</div>
+            <div class="mode-title">Dock Flutuante</div>
+            <div class="mode-desc">Painel lateral com galeria agregada</div>
           </div>
         </div>
-        <label class="mini-switch" data-tooltip="Ativa ou desativa a exibição da Dock lateral">
+        <label class="mini-switch" title="Ativar ou desativar a Dock lateral">
           <input type="checkbox" id="modeDockToggle" checked>
           <span class="mini-slider"></span>
         </label>
       </div>
 
-      <!-- Mode 2: Botões Inline no Feed (Acordeão) -->
-      <div style="display: flex; align-items: center; justify-content: space-between; padding: 5px 0 2px 0;">
-        <div style="display: flex; align-items: center; gap: 8px;">
-          <div style="width: 22px; height: 22px; border-radius: 6px; background: rgba(168, 85, 247, 0.18); color: #c084fc; display: flex; align-items: center; justify-content: center;">
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15 9 22 12 15 15 12 22 9 15 2 12 9 9 12 2"/></svg>
-          </div>
+      <div class="mode-row">
+        <div class="mode-meta">
           <div>
-            <div style="font-size: 11px; font-weight: 700; color: #f8fafc;">Botões Inline (Acordeão)</div>
-            <div style="font-size: 9px; color: #94a3b8;">Injeta botões sobre mídias nas páginas</div>
+            <div class="mode-title">Botões Inline</div>
+            <div class="mode-desc">Injeta botões sobre mídias nas páginas</div>
           </div>
         </div>
-        <label class="mini-switch" data-tooltip="Injeta botões minimalistas nas imagens e vídeos do Twitter, Facebook, Reddit e web">
+        <label class="mini-switch" title="Injeta botões sobre imagens e vídeos">
           <input type="checkbox" id="modeInlineToggle" checked>
           <span class="mini-slider"></span>
         </label>
       </div>
 
-      <!-- Mode 3: Nexus Lens (Recorte & Dossiê) -->
-      <div style="display: flex; align-items: center; justify-content: space-between; padding: 5px 0 2px 0; border-top: 1px solid rgba(255, 255, 255, 0.06); margin-top: 4px;">
-        <div style="display: flex; align-items: center; gap: 8px;">
-          <div style="width: 22px; height: 22px; border-radius: 6px; background: rgba(6, 182, 212, 0.18); color: #22d3ee; display: flex; align-items: center; justify-content: center;">
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2v14a2 2 0 0 0 2 2h14"/><path d="M18 22V8a2 2 0 0 0-2-2H2"/></svg>
-          </div>
+      <div class="mode-row">
+        <div class="mode-meta">
           <div>
-            <div style="font-size: 11px; font-weight: 700; color: #f8fafc;">Nexus Lens (Recorte)</div>
-            <div style="font-size: 9px; color: #94a3b8;">Seleção em tela & dossiê OSINT</div>
+            <div class="mode-title">Auto-analisar ao abrir</div>
+            <div class="mode-desc">Varredura automática ao carregar</div>
           </div>
         </div>
-        <button id="btnQuickLens" style="background: rgba(6, 182, 212, 0.15); border: 1px solid rgba(6, 182, 212, 0.4); color: #22d3ee; padding: 3px 8px; border-radius: 6px; font-size: 10px; font-weight: 700; cursor: pointer; display: flex; align-items: center; gap: 4px;" data-tooltip="Ativa a ferramenta de recorte na aba ativa (Atalho: Alt+S)">
-          <span>Ativar</span>
-          <kbd style="font-size: 8px; background: rgba(0,0,0,0.3); padding: 1px 3px; border-radius: 3px; font-family: monospace;">Alt+S</kbd>
-        </button>
+        <label class="mini-switch" title="Auto-analisar páginas novas">
+          <input type="checkbox" id="autoLoadToggle">
+          <span class="mini-slider"></span>
+        </label>
       </div>
-    </div>
-
-    <button id="btnOpenDock" class="btn-main" data-tooltip="Abre o painel completo da dock para visualizar, filtrar, converter e baixar imagens e vídeos desta página." data-tooltip-pos="bottom">
-      <div class="btn-main-label">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
-        <span>Extrair Mídias da Página</span>
-      </div>
-      <kbd class="kbd-pill">Alt+X</kbd>
-    </button>
-
-    <div class="action-grid">
-      <button id="btnSniper" class="grid-btn" data-tooltip="Passe o cursor sobre qualquer foto ou vídeo segurando Alt para inspecionar e baixar na resolução máxima instantaneamente." data-tooltip-align="left">
-        <div class="grid-btn-head">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
-          <span>Modo Sniper</span>
-        </div>
-        <span class="grid-btn-sub">Mira rápida ao passar mouse</span>
-      </button>
-
-      <button id="btnDeepMiner" class="grid-btn" data-tooltip="Rola a página de forma contínua para minerar carrosséis, mídias e metadados dinâmicos em feeds infinitos." data-tooltip-align="right">
-        <div class="grid-btn-head">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
-          <span>Deep Miner</span>
-        </div>
-        <span class="grid-btn-sub">Auto-scroll de feed</span>
-      </button>
-
-      <button id="btnFocusMode" class="grid-btn" data-tooltip="Aplica uma cortina escura de alto contraste ao redor dos elementos para visualização focada sem distrações." data-tooltip-align="left">
-        <div class="grid-btn-head">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-          <span>Modo Foco</span>
-        </div>
-        <span class="grid-btn-sub">Dimmer cinematográfico</span>
-      </button>
-
-      <button id="btnQuickScan" class="grid-btn" data-tooltip="Analisa o DOM da aba ativa imediatamente para encontrar novas mídias sem precisar abrir a dock inteira." data-tooltip-align="right">
-        <div class="grid-btn-head">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/></svg>
-          <span>Scan Rápido</span>
-        </div>
-        <span class="grid-btn-sub">Varredura do DOM</span>
-      </button>
-    </div>
-
-    <div class="setting-row" data-tooltip="Por padrão desativado para garantir que a extensão não interfira na sua navegação. Ative apenas se quiser escanear tudo automaticamente." data-tooltip-pos="top">
-      <span class="setting-label">
-        <span>Auto-analisar ao abrir páginas</span>
-      </span>
-      <label class="mini-switch">
-        <input type="checkbox" id="autoLoadToggle">
-        <span class="mini-slider"></span>
-      </label>
     </div>
   </div>
 
   <div class="footer">
     <span class="footer-tip">Atalho universal: <b>Alt + X</b></span>
-    <span style="color:#64748b;">Modo Seguro & Privado</span>
+    <span>100% Local & Privado</span>
   </div>
 
   <script src="popup.js"></script>
@@ -882,8 +872,8 @@ export const EXTENSION_POPUP_HTML: string = `<!DOCTYPE html>
 </html>
 `;
 
-export const EXTENSION_POPUP_JS: string = `// Nexus Extractor Pro — Popup Script v7.5
-// Manages Master Enable/Disable, On-Demand Activation, and Action Dispatching
+export const EXTENSION_POPUP_JS: string = `// Nexus Extractor Pro — Popup Script v8.2
+// Minimalist, high-performance controller for Chrome Manifest V3
 
 function broadcastMessage(message, callback) {
   if (typeof chrome === 'undefined' || !chrome.tabs) return;
@@ -893,7 +883,7 @@ function broadcastMessage(message, callback) {
         if (tab.id && tab.id >= 0) {
           chrome.tabs.sendMessage(tab.id, message, () => {
             if (chrome.runtime.lastError) {
-              // Silently ignore inactive/internal tabs
+              // Silently ignore inactive/system tabs
             }
           });
         }
@@ -909,7 +899,7 @@ function sendTabMessage(message, callback) {
     if (tabs && tabs[0]?.id) {
       chrome.tabs.sendMessage(tabs[0].id, message, (response) => {
         if (chrome.runtime.lastError) {
-          // Ignored
+          // Handled silently
         }
         if (callback) callback(response);
       });
@@ -927,6 +917,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const autoLoadToggle = document.getElementById('autoLoadToggle');
   const modeDockToggle = document.getElementById('modeDockToggle');
   const modeInlineToggle = document.getElementById('modeInlineToggle');
+  const liveMediaCounts = document.getElementById('liveMediaCounts');
 
   function updateStatusUI(isEnabled) {
     if (isEnabled) {
@@ -944,7 +935,20 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
-  // Load saved preferences from chrome.storage
+  // Query active tab for instant live media detection
+  sendTabMessage({ action: 'GET_QUICK_MEDIA_STATS' }, (res) => {
+    if (res && res.success) {
+      const parts = [];
+      if (res.imgs > 0) parts.push(\`\${res.imgs} img\`);
+      if (res.vids > 0) parts.push(\`\${res.vids} vid\`);
+      if (res.svgs > 0) parts.push(\`\${res.svgs} svg\`);
+      liveMediaCounts.textContent = parts.length > 0 ? parts.join(' • ') : 'Nenhuma mídia na aba';
+    } else {
+      liveMediaCounts.textContent = 'Pronto para extrair';
+    }
+  });
+
+  // Load preferences from chrome.storage
   if (typeof chrome !== 'undefined' && chrome.storage?.local) {
     chrome.storage.local.get(['nexus_disabled', 'nexus_auto_load', 'nexus_mode_dock', 'nexus_mode_inline'], (res) => {
       const isDisabled = Boolean(res.nexus_disabled);
@@ -959,7 +963,6 @@ document.addEventListener('DOMContentLoaded', () => {
       if (modeDockToggle) modeDockToggle.checked = modeDock;
       if (modeInlineToggle) modeInlineToggle.checked = modeInline;
 
-      // If disabled, immediately ensure the active tab and all tabs purge and close the dock
       if (isDisabled) {
         sendTabMessage({ action: 'SET_GLOBAL_DISABLED', disabled: true });
         broadcastMessage({ action: 'SET_GLOBAL_DISABLED', disabled: true });
@@ -967,7 +970,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // Master Toggle change listener
+  // Master Toggle listener
   masterToggle.addEventListener('change', () => {
     const isEnabled = masterToggle.checked;
     const isDisabled = !isEnabled;
@@ -982,7 +985,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
-  // Display Modes Listeners
+  // Mode toggles
   if (modeDockToggle) {
     modeDockToggle.addEventListener('change', () => {
       const isChecked = modeDockToggle.checked;
@@ -1007,7 +1010,6 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // Auto-Load preference toggle
   autoLoadToggle.addEventListener('change', () => {
     const autoLoad = autoLoadToggle.checked;
     if (typeof chrome !== 'undefined' && chrome.storage?.local) {
@@ -1026,7 +1028,6 @@ document.addEventListener('DOMContentLoaded', () => {
   document.getElementById('btnOpenDock').addEventListener('click', () => triggerAction('openDock'));
   document.getElementById('btnSniper').addEventListener('click', () => triggerAction('toggleSniper'));
   document.getElementById('btnDeepMiner').addEventListener('click', () => triggerAction('toggleMining'));
-  document.getElementById('btnFocusMode').addEventListener('click', () => triggerAction('toggleFocus'));
   document.getElementById('btnQuickScan').addEventListener('click', () => triggerAction('scanNow'));
 
   const btnQuickLens = document.getElementById('btnQuickLens');
@@ -1692,7 +1693,7 @@ export const EXTENSION_CONTENT_JS: string = `/**
 })();
 `;
 
-export const EXTENSION_STYLES_CSS: string = "/* Nexus Extractor Pro v7.5 — CSS Blindado Anti-Vazamento */\n:root {\n  --nexus-primary: #00d2ff;\n  --nexus-secondary: #3b82f6;\n  --nexus-cyan: #00d2ff;\n  --nexus-emerald: #10b981;\n  --nexus-amber: #f59e0b;\n  --nexus-bg: rgba(13, 17, 23, 0.98);\n  --nexus-card: rgba(22, 27, 34, 0.85);\n  --nexus-border: rgba(255, 255, 255, 0.12);\n  --nexus-text: #f0f6fc;\n  --nexus-subtext: #8b949e;\n  --nexus-sel: #00ff88;\n}\n\n#gal-pro-focus {\n  position: fixed !important;\n  inset: 0 !important;\n  background: #000000 !important;\n  z-index: 999998 !important;\n  display: none;\n  opacity: 0.88;\n  pointer-events: none;\n}\n\n#gal-pro-panel {\n  position: fixed !important;\n  top: 20px !important;\n  right: 20px !important;\n  width: 580px !important;\n  height: 82vh !important;\n  min-height: 600px !important;\n  max-height: 94vh !important;\n  max-width: 95vw !important;\n  background: var(--nexus-bg) !important;\n  backdrop-filter: blur(24px) !important;\n  -webkit-backdrop-filter: blur(24px) !important;\n  border: 1px solid var(--nexus-border) !important;\n  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.95), 0 0 0 1px rgba(255, 255, 255, 0.05) !important;\n  z-index: 999999 !important;\n  display: flex !important;\n  flex-direction: column !important;\n  resize: both !important;\n  overflow: hidden !important;\n  border-radius: 16px !important;\n  font-family: -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, sans-serif !important;\n  color: var(--nexus-text) !important;\n  box-sizing: border-box !important;\n  transition: box-shadow 0.2s ease !important;\n}\n\n/* Custom Scrollbars */\n#gal-pro-panel *::-webkit-scrollbar {\n  width: 6px !important;\n  height: 6px !important;\n}\n#gal-pro-panel *::-webkit-scrollbar-track {\n  background: rgba(0, 0, 0, 0.2) !important;\n}\n#gal-pro-panel *::-webkit-scrollbar-thumb {\n  background: rgba(255, 255, 255, 0.2) !important;\n  border-radius: 4px !important;\n}\n#gal-pro-panel *::-webkit-scrollbar-thumb:hover {\n  background: rgba(255, 255, 255, 0.35) !important;\n}\n\n/* Header */\n.gal-header {\n  padding: 12px 16px !important;\n  cursor: move !important;\n  display: flex !important;\n  justify-content: space-between !important;\n  align-items: center !important;\n  background: rgba(0, 0, 0, 0.5) !important;\n  border-bottom: 1px solid var(--nexus-border) !important;\n  user-select: none !important;\n}\n\n.gal-title {\n  font-weight: 700 !important;\n  font-size: 13px !important;\n  display: flex !important;\n  align-items: center !important;\n  gap: 8px !important;\n  color: var(--nexus-primary) !important;\n}\n\n.gal-title span.badge {\n  font-size: 10px !important;\n  font-weight: 700 !important;\n  padding: 2px 6px !important;\n  border-radius: 6px !important;\n  background: rgba(0, 210, 255, 0.15) !important;\n  color: var(--nexus-primary) !important;\n  border: 1px solid rgba(0, 210, 255, 0.3) !important;\n}\n\n/* Workspaces Bar */\n.nexus-workspaces-bar {\n  display: flex !important;\n  background: rgba(0, 0, 0, 0.6) !important;\n  border-bottom: 1px solid var(--nexus-border) !important;\n  padding: 6px 12px !important;\n  gap: 4px !important;\n  overflow-x: auto !important;\n}\n\n.nexus-ws-tab {\n  display: flex !important;\n  align-items: center !important;\n  gap: 6px !important;\n  padding: 5px 10px !important;\n  border-radius: 8px !important;\n  font-size: 11px !important;\n  font-weight: 600 !important;\n  cursor: pointer !important;\n  border: 1px solid transparent !important;\n  background: transparent !important;\n  color: var(--nexus-subtext) !important;\n  transition: all 0.2s !important;\n  white-space: nowrap !important;\n}\n\n.nexus-ws-tab:hover {\n  background: rgba(255, 255, 255, 0.06) !important;\n  color: #fff !important;\n}\n\n.nexus-ws-tab.active {\n  background: rgba(255, 255, 255, 0.12) !important;\n  color: #fff !important;\n  border-color: rgba(255, 255, 255, 0.2) !important;\n}\n\n.nexus-ws-tab.active.artist {\n  background: rgba(0, 210, 255, 0.18) !important;\n  border-color: rgba(0, 210, 255, 0.4) !important;\n  color: #a5f3fc !important;\n}\n\n.nexus-ws-tab.active.dev {\n  background: rgba(16, 185, 129, 0.18) !important;\n  border-color: rgba(16, 185, 129, 0.4) !important;\n  color: #6ee7b7 !important;\n}\n\n.nexus-ws-tab.active.researcher {\n  background: rgba(245, 158, 11, 0.18) !important;\n  border-color: rgba(245, 158, 11, 0.4) !important;\n  color: #fde68a !important;\n}\n\n/* Toolbar */\n.gal-toolbar {\n  padding: 10px 14px !important;\n  background: rgba(0, 0, 0, 0.35) !important;\n  display: flex !important;\n  flex-direction: column !important;\n  gap: 8px !important;\n  border-bottom: 1px solid var(--nexus-border) !important;\n}\n\n.gal-tools-row {\n  display: flex !important;\n  justify-content: space-between !important;\n  align-items: center !important;\n  flex-wrap: wrap !important;\n  gap: 6px !important;\n}\n\n.gal-btn {\n  background: rgba(255, 255, 255, 0.08) !important;\n  color: #fff !important;\n  border: 1px solid rgba(255, 255, 255, 0.12) !important;\n  padding: 5px 10px !important;\n  border-radius: 6px !important;\n  cursor: pointer !important;\n  font-size: 11px !important;\n  font-weight: 500 !important;\n  display: flex !important;\n  align-items: center !important;\n  gap: 5px !important;\n  transition: all 0.2s !important;\n  user-select: none !important;\n}\n\n.gal-btn:hover {\n  background: rgba(255, 255, 255, 0.18) !important;\n  border-color: rgba(255, 255, 255, 0.3) !important;\n}\n\n.gal-btn.active {\n  background: rgba(0, 210, 255, 0.2) !important;\n  border-color: var(--nexus-primary) !important;\n  color: var(--nexus-primary) !important;\n}\n\n.gal-btn.cyan {\n  background: rgba(0, 210, 255, 0.15) !important;\n  border-color: rgba(0, 210, 255, 0.3) !important;\n  color: #67e8f9 !important;\n}\n.gal-btn.cyan:hover {\n  background: rgba(0, 210, 255, 0.28) !important;\n}\n\n.gal-btn.emerald {\n  background: rgba(16, 185, 129, 0.15) !important;\n  border-color: rgba(16, 185, 129, 0.3) !important;\n  color: #34d399 !important;\n}\n.gal-btn.emerald:hover {\n  background: rgba(16, 185, 129, 0.28) !important;\n}\n\n.gal-btn.amber {\n  background: rgba(245, 158, 11, 0.15) !important;\n  border-color: rgba(245, 158, 11, 0.3) !important;\n  color: #fbbf24 !important;\n}\n.gal-btn.amber:hover {\n  background: rgba(245, 158, 11, 0.28) !important;\n}\n\n/* Search Input */\n.nexus-search-input {\n  width: 100% !important;\n  background: rgba(0, 0, 0, 0.4) !important;\n  border: 1px solid var(--nexus-border) !important;\n  border-radius: 8px !important;\n  padding: 6px 12px !important;\n  color: #fff !important;\n  font-size: 11px !important;\n  outline: none !important;\n  box-sizing: border-box !important;\n  transition: border-color 0.2s !important;\n}\n.nexus-search-input:focus {\n  border-color: var(--nexus-primary) !important;\n}\n\n/* Filter Chips Bar */\n.nexus-filter-chips {\n  display: flex !important;\n  gap: 4px !important;\n  overflow-x: auto !important;\n  padding-bottom: 2px !important;\n}\n\n.nexus-chip {\n  padding: 3px 8px !important;\n  border-radius: 6px !important;\n  font-size: 10px !important;\n  cursor: pointer !important;\n  border: 1px solid rgba(255, 255, 255, 0.1) !important;\n  background: rgba(255, 255, 255, 0.05) !important;\n  color: var(--nexus-subtext) !important;\n  white-space: nowrap !important;\n}\n.nexus-chip:hover, .nexus-chip.active {\n  background: rgba(255, 255, 255, 0.15) !important;\n  color: #fff !important;\n  border-color: rgba(255, 255, 255, 0.3) !important;\n}\n\n/* Batch Action Bar */\n.gal-batch-bar {\n  display: flex !important;\n  justify-content: space-between !important;\n  align-items: center !important;\n  background: rgba(0, 0, 0, 0.4) !important;\n  padding: 6px 10px !important;\n  border-radius: 8px !important;\n  border: 1px solid rgba(255, 255, 255, 0.08) !important;\n}\n\n.gal-btn-batch {\n  background: linear-gradient(135deg, #00d2ff, #0077ff) !important;\n  color: #000 !important;\n  font-weight: 700 !important;\n  border: none !important;\n  padding: 6px 14px !important;\n  border-radius: 6px !important;\n  cursor: pointer !important;\n  font-size: 11px !important;\n  display: flex !important;\n  align-items: center !important;\n  gap: 6px !important;\n  transition: transform 0.1s, opacity 0.2s !important;\n}\n.gal-btn-batch:hover {\n  opacity: 0.9 !important;\n  transform: translateY(-1px) !important;\n}\n\n/* Grid Container */\n.gal-grid-wrapper {\n  flex: 1 !important;\n  overflow-y: auto !important;\n  padding: 12px !important;\n  box-sizing: border-box !important;\n}\n\n.gal-grid {\n  display: grid !important;\n  grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)) !important;\n  gap: 10px !important;\n}\n\n/* Media Cards */\n.gal-card {\n  position: relative !important;\n  border-radius: 10px !important;\n  overflow: hidden !important;\n  border: 1px solid rgba(255, 255, 255, 0.1) !important;\n  background: var(--nexus-card) !important;\n  aspect-ratio: 1 / 1 !important;\n  cursor: pointer !important;\n  transition: transform 0.15s ease, border-color 0.15s ease !important;\n  display: flex !important;\n  align-items: center !important;\n  justify-content: center !important;\n}\n.gal-card:hover {\n  transform: translateY(-2px) !important;\n  border-color: rgba(255, 255, 255, 0.35) !important;\n}\n.gal-card.selected {\n  border-color: var(--nexus-sel) !important;\n  box-shadow: 0 0 0 2px var(--nexus-sel) !important;\n}\n\n.gal-card img, .gal-card video {\n  width: 100% !important;\n  height: 100% !important;\n  object-fit: cover !important;\n  display: block !important;\n}\n\n.gal-card .checkbox {\n  position: absolute !important;\n  top: 6px !important;\n  left: 6px !important;\n  width: 18px !important;\n  height: 18px !important;\n  border-radius: 4px !important;\n  background: rgba(0, 0, 0, 0.6) !important;\n  border: 1px solid rgba(255, 255, 255, 0.5) !important;\n  display: flex !important;\n  align-items: center !important;\n  justify-content: center !important;\n  font-size: 11px !important;\n  color: #fff !important;\n  z-index: 2 !important;\n}\n.gal-card.selected .checkbox {\n  background: var(--nexus-sel) !important;\n  color: #000 !important;\n  border-color: var(--nexus-sel) !important;\n}\n\n.gal-card .res-tag {\n  position: absolute !important;\n  bottom: 6px !important;\n  left: 6px !important;\n  background: rgba(0, 0, 0, 0.75) !important;\n  padding: 2px 5px !important;\n  border-radius: 4px !important;\n  font-size: 9px !important;\n  font-family: monospace !important;\n  color: #cbd5e1 !important;\n  z-index: 2 !important;\n}\n\n/* Card Hover Action Bar */\n.gal-card-actions {\n  position: absolute !important;\n  inset: 0 !important;\n  background: rgba(0, 0, 0, 0.65) !important;\n  opacity: 0 !important;\n  display: flex !important;\n  flex-direction: column !important;\n  justify-content: center !important;\n  align-items: center !important;\n  gap: 6px !important;\n  transition: opacity 0.2s !important;\n  z-index: 3 !important;\n  padding: 8px !important;\n}\n.gal-card:hover .gal-card-actions {\n  opacity: 1 !important;\n}\n\n.gal-card-btn {\n  width: 100% !important;\n  background: rgba(255, 255, 255, 0.15) !important;\n  border: 1px solid rgba(255, 255, 255, 0.3) !important;\n  color: #fff !important;\n  padding: 4px 6px !important;\n  border-radius: 6px !important;\n  font-size: 10px !important;\n  font-weight: 600 !important;\n  cursor: pointer !important;\n  display: flex !important;\n  align-items: center !important;\n  justify-content: center !important;\n  gap: 4px !important;\n  transition: background 0.15s !important;\n}\n.gal-card-btn:hover {\n  background: rgba(255, 255, 255, 0.3) !important;\n}\n\n/* Modais Internos (IA e Art Studio) */\n.nexus-modal-overlay {\n  position: absolute !important;\n  inset: 0 !important;\n  background: rgba(10, 14, 20, 0.98) !important;\n  backdrop-filter: blur(16px) !important;\n  z-index: 10 !important;\n  display: flex !important;\n  flex-direction: column !important;\n  padding: 16px !important;\n  box-sizing: border-box !important;\n  overflow-y: auto !important;\n}\n\n.nexus-modal-header {\n  display: flex !important;\n  justify-content: space-between !important;\n  align-items: center !important;\n  padding-bottom: 10px !important;\n  border-bottom: 1px solid var(--nexus-border) !important;\n  margin-bottom: 12px !important;\n}\n\n.nexus-modal-title {\n  font-size: 13px !important;\n  font-weight: 700 !important;\n  color: #fff !important;\n  display: flex !important;\n  align-items: center !important;\n  gap: 6px !important;\n}\n\n/* Palette Swatches */\n.nexus-swatch-grid {\n  display: grid !important;\n  grid-template-columns: repeat(5, 1fr) !important;\n  gap: 8px !important;\n  margin: 10px 0 !important;\n}\n\n.nexus-swatch-btn {\n  display: flex !important;\n  flex-direction: column !important;\n  align-items: center !important;\n  gap: 4px !important;\n  background: rgba(255, 255, 255, 0.05) !important;\n  border: 1px solid rgba(255, 255, 255, 0.1) !important;\n  padding: 6px !important;\n  border-radius: 8px !important;\n  cursor: pointer !important;\n  transition: all 0.15s !important;\n}\n.nexus-swatch-btn:hover {\n  border-color: rgba(255, 255, 255, 0.4) !important;\n  transform: translateY(-2px) !important;\n}\n\n.nexus-swatch-color {\n  width: 100% !important;\n  height: 28px !important;\n  border-radius: 4px !important;\n  border: 1px solid rgba(0, 0, 0, 0.3) !important;\n}\n\n.nexus-swatch-code {\n  font-family: monospace !important;\n  font-size: 9px !important;\n  color: var(--nexus-subtext) !important;\n}\n\n/* Prompt Box */\n.nexus-prompt-box {\n  background: #090d13 !important;\n  border: 1px solid rgba(255, 255, 255, 0.15) !important;\n  border-radius: 8px !important;\n  padding: 10px !important;\n  font-family: monospace !important;\n  font-size: 11px !important;\n  color: #e2e8f0 !important;\n  line-height: 1.5 !important;\n  position: relative !important;\n  max-height: 120px !important;\n  overflow-y: auto !important;\n  margin-top: 8px !important;\n}\n\n/* Sniper Mode Badge on Hover */\n.nexus-sniper-badge {\n  position: absolute !important;\n  z-index: 999990 !important;\n  background: rgba(13, 17, 23, 0.95) !important;\n  border: 1px solid var(--nexus-primary) !important;\n  border-radius: 8px !important;\n  padding: 4px 8px !important;\n  display: flex !important;\n  align-items: center !important;\n  gap: 6px !important;\n  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.8) !important;\n  pointer-events: auto !important;\n  transition: opacity 0.15s ease !important;\n  font-family: -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, sans-serif !important;\n}\n\n.nexus-sniper-btn {\n  background: rgba(255, 255, 255, 0.15) !important;\n  border: none !important;\n  color: #fff !important;\n  padding: 4px 8px !important;\n  border-radius: 4px !important;\n  font-size: 10px !important;\n  font-weight: 700 !important;\n  cursor: pointer !important;\n  display: flex !important;\n  align-items: center !important;\n  gap: 4px !important;\n}\n.nexus-sniper-btn:hover {\n  background: var(--nexus-primary) !important;\n  color: #000 !important;\n}\n\n/* Espiar Halo Ring */\n.nexus-halo-highlight {\n  outline: 4px solid var(--nexus-primary) !important;\n  outline-offset: 4px !important;\n  box-shadow: 0 0 35px var(--nexus-primary) !important;\n  transition: all 0.3s ease !important;\n  animation: nexus-pulse 2s infinite !important;\n}\n\n@keyframes nexus-pulse {\n  0% { box-shadow: 0 0 20px rgba(0, 210, 255, 0.5); }\n  50% { box-shadow: 0 0 45px rgba(0, 210, 255, 0.9); }\n  100% { box-shadow: 0 0 20px rgba(0, 210, 255, 0.5); }\n}\n\n/* In-DOM Inline Media Badges & Accordion */\n.nexus-inline-badge-container {\n  position: absolute !important;\n  top: 8px !important;\n  right: 8px !important;\n  z-index: 2147483640 !important;\n  display: flex !important;\n  align-items: center !important;\n  justify-content: flex-end !important;\n  font-family: -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, sans-serif !important;\n  user-select: none !important;\n  pointer-events: auto !important;\n  transition: opacity 0.2s ease !important;\n}\n.nexus-inline-trigger-btn {\n  width: 32px !important;\n  height: 32px !important;\n  border-radius: 50% !important;\n  background: rgba(10, 14, 23, 0.72) !important;\n  border: 1.5px solid rgba(0, 210, 255, 0.45) !important;\n  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.5) !important;\n  cursor: pointer !important;\n  display: flex !important;\n  align-items: center !important;\n  justify-content: center !important;\n  opacity: 0.65 !important;\n  backdrop-filter: blur(8px) !important;\n  -webkit-backdrop-filter: blur(8px) !important;\n  transition: opacity 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease !important;\n}\n.nexus-inline-trigger-btn:hover {\n  opacity: 1 !important;\n  transform: scale(1.08) !important;\n  border-color: #00d2ff !important;\n  box-shadow: 0 0 16px rgba(0, 210, 255, 0.6), 0 4px 20px rgba(0, 0, 0, 0.7) !important;\n}\n.nexus-inline-trigger-btn svg {\n  width: 15px !important;\n  height: 15px !important;\n  color: #00d2ff !important;\n  transition: transform 0.25s ease !important;\n}\n.nexus-inline-trigger-btn:hover svg {\n  transform: rotate(20deg) scale(1.1) !important;\n}\n.nexus-inline-accordion-bar {\n  display: none;\n  align-items: center !important;\n  gap: 3px !important;\n  background: rgba(8, 11, 18, 0.95) !important;\n  border: 1px solid rgba(0, 210, 255, 0.45) !important;\n  border-radius: 24px !important;\n  padding: 3px 6px !important;\n  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8), 0 0 15px rgba(0, 210, 255, 0.2) !important;\n  backdrop-filter: blur(16px) !important;\n  -webkit-backdrop-filter: blur(16px) !important;\n  animation: nexusAccordionSlide 0.22s cubic-bezier(0.16, 1, 0.3, 1) !important;\n  max-width: 90vw !important;\n  overflow-x: auto !important;\n}\n@keyframes nexusAccordionSlide {\n  from { opacity: 0; transform: scale(0.92) translateY(-4px); }\n  to { opacity: 1; transform: scale(1) translateY(0); }\n}\n.nexus-inline-accordion-bar.is-open {\n  display: flex !important;\n}\n.nexus-inline-act-btn {\n  display: flex !important;\n  align-items: center !important;\n  gap: 5px !important;\n  background: transparent !important;\n  border: none !important;\n  color: #e2e8f0 !important;\n  padding: 5px 9px !important;\n  border-radius: 18px !important;\n  font-size: 11px !important;\n  font-weight: 500 !important;\n  cursor: pointer !important;\n  transition: all 0.15s ease !important;\n  white-space: nowrap !important;\n}\n.nexus-inline-act-btn:hover {\n  background: rgba(0, 210, 255, 0.15) !important;\n  color: #38bdf8 !important;\n}\n.nexus-inline-act-btn.primary {\n  color: #00d2ff !important;\n  font-weight: 600 !important;\n}\n.nexus-inline-act-btn.primary:hover {\n  background: rgba(0, 210, 255, 0.25) !important;\n}\n.nexus-inline-act-btn svg {\n  width: 13px !important;\n  height: 13px !important;\n  flex-shrink: 0 !important;\n}\n.nexus-inline-close-btn {\n  width: 22px !important;\n  height: 22px !important;\n  border-radius: 50% !important;\n  background: transparent !important;\n  border: none !important;\n  color: #94a3b8 !important;\n  cursor: pointer !important;\n  display: flex !important;\n  align-items: center !important;\n  justify-content: center !important;\n  transition: all 0.15s ease !important;\n}\n.nexus-inline-close-btn:hover {\n  background: rgba(255, 255, 255, 0.1) !important;\n  color: #fff !important;\n}\n.nexus-inline-toast {\n  position: absolute !important;\n  top: -36px !important;\n  right: 0 !important;\n  background: linear-gradient(135deg, #0284c7, #0369a1) !important;\n  color: #ffffff !important;\n  font-size: 11px !important;\n  font-weight: 700 !important;\n  padding: 5px 10px !important;\n  border-radius: 6px !important;\n  box-shadow: 0 4px 12px rgba(0,0,0,0.5) !important;\n  pointer-events: none !important;\n  white-space: nowrap !important;\n  z-index: 2147483645 !important;\n}\n";
+export const EXTENSION_STYLES_CSS: string = "/* Nexus Extractor Pro v8.2 — CSS Blindado Anti-Vazamento */\n:root {\n  --nexus-primary: #ffffff;\n  --nexus-secondary: #a1a1aa;\n  --nexus-cyan: #ffffff;\n  --nexus-emerald: #ffffff;\n  --nexus-amber: #f4f4f5;\n  --nexus-bg: rgba(9, 9, 11, 0.96);\n  --nexus-card: rgba(18, 18, 20, 0.9);\n  --nexus-border: rgba(255, 255, 255, 0.12);\n  --nexus-text: #f4f4f5;\n  --nexus-subtext: #a1a1aa;\n  --nexus-sel: #ffffff;\n}\n\n#gal-pro-focus {\n  position: fixed !important;\n  inset: 0 !important;\n  background: #000000 !important;\n  z-index: 999998 !important;\n  display: none;\n  opacity: 0.88;\n  pointer-events: none;\n}\n\n#gal-pro-panel {\n  position: fixed !important;\n  top: 20px !important;\n  right: 20px !important;\n  width: 580px !important;\n  height: 82vh !important;\n  min-height: 600px !important;\n  max-height: 94vh !important;\n  max-width: 95vw !important;\n  background: var(--nexus-bg) !important;\n  backdrop-filter: blur(24px) !important;\n  -webkit-backdrop-filter: blur(24px) !important;\n  border: 1px solid var(--nexus-border) !important;\n  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.95), 0 0 0 1px rgba(255, 255, 255, 0.08) !important;\n  z-index: 999999 !important;\n  display: flex !important;\n  flex-direction: column !important;\n  resize: both !important;\n  overflow: hidden !important;\n  border-radius: 16px !important;\n  font-family: -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, sans-serif !important;\n  color: var(--nexus-text) !important;\n  box-sizing: border-box !important;\n  transition: box-shadow 0.2s ease !important;\n}\n\n/* Custom Scrollbars */\n#gal-pro-panel *::-webkit-scrollbar {\n  width: 6px !important;\n  height: 6px !important;\n}\n#gal-pro-panel *::-webkit-scrollbar-track {\n  background: rgba(0, 0, 0, 0.2) !important;\n}\n#gal-pro-panel *::-webkit-scrollbar-thumb {\n  background: rgba(255, 255, 255, 0.2) !important;\n  border-radius: 4px !important;\n}\n#gal-pro-panel *::-webkit-scrollbar-thumb:hover {\n  background: rgba(255, 255, 255, 0.35) !important;\n}\n\n/* Header */\n.gal-header {\n  padding: 12px 16px !important;\n  cursor: move !important;\n  display: flex !important;\n  justify-content: space-between !important;\n  align-items: center !important;\n  background: rgba(0, 0, 0, 0.5) !important;\n  border-bottom: 1px solid var(--nexus-border) !important;\n  user-select: none !important;\n}\n\n.gal-title {\n  font-weight: 700 !important;\n  font-size: 13px !important;\n  display: flex !important;\n  align-items: center !important;\n  gap: 8px !important;\n  color: var(--nexus-primary) !important;\n}\n\n.gal-title span.badge {\n  font-size: 10px !important;\n  font-weight: 700 !important;\n  padding: 2px 6px !important;\n  border-radius: 6px !important;\n  background: rgba(255, 255, 255, 0.08) !important;\n  color: var(--nexus-primary) !important;\n  border: 1px solid rgba(255, 255, 255, 0.2) !important;\n}\n\n/* Workspaces Bar */\n.nexus-workspaces-bar {\n  display: flex !important;\n  background: rgba(0, 0, 0, 0.6) !important;\n  border-bottom: 1px solid var(--nexus-border) !important;\n  padding: 6px 12px !important;\n  gap: 4px !important;\n  overflow-x: auto !important;\n}\n\n.nexus-ws-tab {\n  display: flex !important;\n  align-items: center !important;\n  gap: 6px !important;\n  padding: 5px 10px !important;\n  border-radius: 8px !important;\n  font-size: 11px !important;\n  font-weight: 600 !important;\n  cursor: pointer !important;\n  border: 1px solid transparent !important;\n  background: transparent !important;\n  color: var(--nexus-subtext) !important;\n  transition: all 0.2s !important;\n  white-space: nowrap !important;\n}\n\n.nexus-ws-tab:hover {\n  background: rgba(255, 255, 255, 0.06) !important;\n  color: #fff !important;\n}\n\n.nexus-ws-tab.active {\n  background: rgba(255, 255, 255, 0.12) !important;\n  color: #fff !important;\n  border-color: rgba(255, 255, 255, 0.2) !important;\n}\n\n/* Toolbar */\n.gal-toolbar {\n  padding: 10px 14px !important;\n  background: rgba(0, 0, 0, 0.35) !important;\n  display: flex !important;\n  flex-direction: column !important;\n  gap: 8px !important;\n  border-bottom: 1px solid var(--nexus-border) !important;\n}\n\n.gal-tools-row {\n  display: flex !important;\n  justify-content: space-between !important;\n  align-items: center !important;\n  flex-wrap: wrap !important;\n  gap: 6px !important;\n}\n\n.gal-btn {\n  background: rgba(255, 255, 255, 0.08) !important;\n  color: #fff !important;\n  border: 1px solid rgba(255, 255, 255, 0.12) !important;\n  padding: 5px 10px !important;\n  border-radius: 6px !important;\n  cursor: pointer !important;\n  font-size: 11px !important;\n  font-weight: 500 !important;\n  display: flex !important;\n  align-items: center !important;\n  gap: 5px !important;\n  transition: all 0.2s !important;\n  user-select: none !important;\n}\n\n.gal-btn:hover {\n  background: rgba(255, 255, 255, 0.18) !important;\n  border-color: rgba(255, 255, 255, 0.3) !important;\n}\n\n.gal-btn.active {\n  background: rgba(255, 255, 255, 0.2) !important;\n  border-color: var(--nexus-primary) !important;\n  color: var(--nexus-primary) !important;\n}\n\n/* Search Input */\n.nexus-search-input {\n  width: 100% !important;\n  background: rgba(0, 0, 0, 0.4) !important;\n  border: 1px solid var(--nexus-border) !important;\n  border-radius: 8px !important;\n  padding: 6px 12px !important;\n  color: #fff !important;\n  font-size: 11px !important;\n  outline: none !important;\n  box-sizing: border-box !important;\n  transition: border-color 0.2s !important;\n}\n.nexus-search-input:focus {\n  border-color: var(--nexus-primary) !important;\n}\n\n/* Filter Chips Bar */\n.nexus-filter-chips {\n  display: flex !important;\n  gap: 4px !important;\n  overflow-x: auto !important;\n  padding-bottom: 2px !important;\n}\n\n.nexus-chip {\n  padding: 3px 8px !important;\n  border-radius: 6px !important;\n  font-size: 10px !important;\n  cursor: pointer !important;\n  border: 1px solid rgba(255, 255, 255, 0.1) !important;\n  background: rgba(255, 255, 255, 0.05) !important;\n  color: var(--nexus-subtext) !important;\n  white-space: nowrap !important;\n}\n.nexus-chip:hover, .nexus-chip.active {\n  background: rgba(255, 255, 255, 0.15) !important;\n  color: #fff !important;\n  border-color: rgba(255, 255, 255, 0.3) !important;\n}\n\n/* Batch Action Bar */\n.gal-batch-bar {\n  display: flex !important;\n  justify-content: space-between !important;\n  align-items: center !important;\n  background: rgba(0, 0, 0, 0.4) !important;\n  padding: 6px 10px !important;\n  border-radius: 8px !important;\n  border: 1px solid rgba(255, 255, 255, 0.08) !important;\n}\n\n.gal-btn-batch {\n  background: #ffffff !important;\n  color: #000000 !important;\n  font-weight: 700 !important;\n  border: none !important;\n  padding: 6px 14px !important;\n  border-radius: 6px !important;\n  cursor: pointer !important;\n  font-size: 11px !important;\n  display: flex !important;\n  align-items: center !important;\n  gap: 6px !important;\n  transition: transform 0.1s, opacity 0.2s, background 0.2s !important;\n}\n.gal-btn-batch:hover {\n  background: #e4e4e7 !important;\n  opacity: 1 !important;\n  transform: translateY(-1px) !important;\n}\n\n/* Grid Container */\n.gal-grid-wrapper {\n  flex: 1 !important;\n  overflow-y: auto !important;\n  padding: 12px !important;\n  box-sizing: border-box !important;\n}\n\n.gal-grid {\n  display: grid !important;\n  grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)) !important;\n  gap: 10px !important;\n}\n\n/* Media Cards */\n.gal-card {\n  position: relative !important;\n  border-radius: 10px !important;\n  overflow: hidden !important;\n  border: 1px solid rgba(255, 255, 255, 0.1) !important;\n  background: var(--nexus-card) !important;\n  aspect-ratio: 1 / 1 !important;\n  cursor: pointer !important;\n  transition: transform 0.15s ease, border-color 0.15s ease !important;\n  display: flex !important;\n  align-items: center !important;\n  justify-content: center !important;\n}\n.gal-card:hover {\n  transform: translateY(-2px) !important;\n  border-color: rgba(255, 255, 255, 0.35) !important;\n}\n.gal-card.selected {\n  border-color: var(--nexus-sel) !important;\n  box-shadow: 0 0 0 2px var(--nexus-sel) !important;\n}\n\n.gal-card img, .gal-card video {\n  width: 100% !important;\n  height: 100% !important;\n  object-fit: cover !important;\n  display: block !important;\n}\n\n.gal-card .checkbox {\n  position: absolute !important;\n  top: 6px !important;\n  left: 6px !important;\n  width: 18px !important;\n  height: 18px !important;\n  border-radius: 4px !important;\n  background: rgba(0, 0, 0, 0.6) !important;\n  border: 1px solid rgba(255, 255, 255, 0.5) !important;\n  display: flex !important;\n  align-items: center !important;\n  justify-content: center !important;\n  font-size: 11px !important;\n  color: #fff !important;\n  z-index: 2 !important;\n}\n.gal-card.selected .checkbox {\n  background: var(--nexus-sel) !important;\n  color: #000 !important;\n  border-color: var(--nexus-sel) !important;\n}\n\n.gal-card .res-tag {\n  position: absolute !important;\n  bottom: 6px !important;\n  left: 6px !important;\n  background: rgba(0, 0, 0, 0.75) !important;\n  padding: 2px 5px !important;\n  border-radius: 4px !important;\n  font-size: 9px !important;\n  font-family: monospace !important;\n  color: #cbd5e1 !important;\n  z-index: 2 !important;\n}\n\n/* Card Hover Action Bar */\n.gal-card-actions {\n  position: absolute !important;\n  inset: 0 !important;\n  background: rgba(0, 0, 0, 0.75) !important;\n  opacity: 0 !important;\n  display: flex !important;\n  flex-direction: column !important;\n  justify-content: center !important;\n  align-items: center !important;\n  gap: 6px !important;\n  transition: opacity 0.2s !important;\n  z-index: 3 !important;\n  padding: 8px !important;\n}\n.gal-card:hover .gal-card-actions {\n  opacity: 1 !important;\n}\n\n.gal-card-btn {\n  width: 100% !important;\n  background: rgba(255, 255, 255, 0.15) !important;\n  border: 1px solid rgba(255, 255, 255, 0.3) !important;\n  color: #fff !important;\n  padding: 4px 6px !important;\n  border-radius: 6px !important;\n  font-size: 10px !important;\n  font-weight: 600 !important;\n  cursor: pointer !important;\n  display: flex !important;\n  align-items: center !important;\n  justify-content: center !important;\n  gap: 4px !important;\n  transition: background 0.15s !important;\n}\n.gal-card-btn:hover {\n  background: rgba(255, 255, 255, 0.3) !important;\n}\n\n/* Sniper Mode Badge on Hover */\n.nexus-sniper-badge {\n  position: absolute !important;\n  z-index: 999990 !important;\n  background: rgba(13, 17, 23, 0.95) !important;\n  border: 1px solid var(--nexus-primary) !important;\n  border-radius: 8px !important;\n  padding: 4px 8px !important;\n  display: flex !important;\n  align-items: center !important;\n  gap: 6px !important;\n  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.8) !important;\n  pointer-events: auto !important;\n  transition: opacity 0.15s ease !important;\n  font-family: -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, sans-serif !important;\n}\n\n.nexus-sniper-btn {\n  background: rgba(255, 255, 255, 0.15) !important;\n  border: none !important;\n  color: #fff !important;\n  padding: 4px 8px !important;\n  border-radius: 4px !important;\n  font-size: 10px !important;\n  font-weight: 700 !important;\n  cursor: pointer !important;\n  display: flex !important;\n  align-items: center !important;\n  gap: 4px !important;\n}\n.nexus-sniper-btn:hover {\n  background: var(--nexus-primary) !important;\n  color: #000 !important;\n}\n\n/* Espiar Halo Ring */\n.nexus-halo-highlight {\n  outline: 3px solid #ffffff !important;\n  outline-offset: 3px !important;\n  box-shadow: 0 0 35px rgba(255, 255, 255, 0.7) !important;\n  transition: all 0.3s ease !important;\n  animation: nexus-pulse 2s infinite !important;\n}\n\n@keyframes nexus-pulse {\n  0% { box-shadow: 0 0 15px rgba(255, 255, 255, 0.4); }\n  50% { box-shadow: 0 0 35px rgba(255, 255, 255, 0.8); }\n  100% { box-shadow: 0 0 15px rgba(255, 255, 255, 0.4); }\n}\n\n/* In-DOM Inline Media Badges & Accordion */\n.nexus-inline-badge-container {\n  position: absolute !important;\n  top: 8px !important;\n  right: 8px !important;\n  z-index: 2147483640 !important;\n  display: flex !important;\n  align-items: center !important;\n  justify-content: flex-end !important;\n  font-family: -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, sans-serif !important;\n  user-select: none !important;\n  pointer-events: auto !important;\n  transition: opacity 0.2s ease !important;\n}\n.nexus-inline-trigger-btn {\n  width: 30px !important;\n  height: 30px !important;\n  border-radius: 50% !important;\n  background: rgba(9, 9, 11, 0.85) !important;\n  border: 1.5px solid rgba(255, 255, 255, 0.3) !important;\n  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.7) !important;\n  cursor: pointer !important;\n  display: flex !important;\n  align-items: center !important;\n  justify-content: center !important;\n  opacity: 0.75 !important;\n  backdrop-filter: blur(8px) !important;\n  -webkit-backdrop-filter: blur(8px) !important;\n  transition: opacity 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease !important;\n}\n.nexus-inline-trigger-btn:hover {\n  opacity: 1 !important;\n  transform: scale(1.08) !important;\n  border-color: #ffffff !important;\n  box-shadow: 0 0 16px rgba(255, 255, 255, 0.4), 0 4px 20px rgba(0, 0, 0, 0.8) !important;\n}\n.nexus-inline-trigger-btn svg {\n  width: 14px !important;\n  height: 14px !important;\n  color: #ffffff !important;\n  transition: transform 0.25s ease !important;\n}\n.nexus-inline-trigger-btn:hover svg {\n  transform: rotate(20deg) scale(1.1) !important;\n}\n.nexus-inline-accordion-bar {\n  display: none;\n  align-items: center !important;\n  gap: 3px !important;\n  background: rgba(9, 9, 11, 0.96) !important;\n  border: 1px solid rgba(255, 255, 255, 0.2) !important;\n  border-radius: 24px !important;\n  padding: 3px 6px !important;\n  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8) !important;\n  backdrop-filter: blur(16px) !important;\n  -webkit-backdrop-filter: blur(16px) !important;\n  animation: nexusAccordionSlide 0.22s cubic-bezier(0.16, 1, 0.3, 1) !important;\n  max-width: 90vw !important;\n  overflow-x: auto !important;\n}\n@keyframes nexusAccordionSlide {\n  from { opacity: 0; transform: scale(0.92) translateY(-4px); }\n  to { opacity: 1; transform: scale(1) translateY(0); }\n}\n.nexus-inline-accordion-bar.is-open {\n  display: flex !important;\n}\n.nexus-inline-act-btn {\n  display: flex !important;\n  align-items: center !important;\n  gap: 5px !important;\n  background: transparent !important;\n  border: none !important;\n  color: #f4f4f5 !important;\n  padding: 5px 9px !important;\n  border-radius: 18px !important;\n  font-size: 11px !important;\n  font-weight: 500 !important;\n  cursor: pointer !important;\n  transition: all 0.15s ease !important;\n  white-space: nowrap !important;\n}\n.nexus-inline-act-btn:hover {\n  background: rgba(255, 255, 255, 0.15) !important;\n  color: #ffffff !important;\n}\n.nexus-inline-act-btn.primary {\n  color: #ffffff !important;\n  font-weight: 600 !important;\n}\n.nexus-inline-act-btn.primary:hover {\n  background: rgba(255, 255, 255, 0.2) !important;\n}\n.nexus-inline-act-btn svg {\n  width: 13px !important;\n  height: 13px !important;\n  flex-shrink: 0 !important;\n}\n.nexus-inline-close-btn {\n  width: 22px !important;\n  height: 22px !important;\n  border-radius: 50% !important;\n  background: transparent !important;\n  border: none !important;\n  color: #a1a1aa !important;\n  cursor: pointer !important;\n  display: flex !important;\n  align-items: center !important;\n  justify-content: center !important;\n  transition: all 0.15s ease !important;\n}\n.nexus-inline-close-btn:hover {\n  background: rgba(255, 255, 255, 0.1) !important;\n  color: #fff !important;\n}\n.nexus-inline-toast {\n  position: absolute !important;\n  top: -36px !important;\n  right: 0 !important;\n  background: #000000 !important;\n  color: #ffffff !important;\n  font-size: 11px !important;\n  font-weight: 700 !important;\n  padding: 5px 10px !important;\n  border-radius: 6px !important;\n  border: 1px solid rgba(255, 255, 255, 0.2) !important;\n  box-shadow: 0 4px 12px rgba(0,0,0,0.7) !important;\n  pointer-events: none !important;\n  white-space: nowrap !important;\n  z-index: 2147483645 !important;\n}\n";
 
 export const BOOKMARKLET_CODE: string = `javascript:(function(){const s=document.createElement('script');s.src='https://ais-dev-xzm7xracqrz4p6gaiq6zse-218714894675.us-west1.run.app/nexus-extractor-injector.js';s.id='nexus-pro-loader';document.body.appendChild(s);})();`;
 

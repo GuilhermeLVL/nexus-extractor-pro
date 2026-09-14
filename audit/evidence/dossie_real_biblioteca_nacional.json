@@ -1,0 +1,258 @@
+{
+  "id": "dos_real_1789361063422",
+  "title": "Dossie de Investigacao: Fundacao Biblioteca Nacional",
+  "description": "Laudo documental de custodia, origem historica e representatividade internacional.",
+  "status": "ready",
+  "createdAt": "2026-09-14T04:44:23.422Z",
+  "updatedAt": "2026-09-14T04:44:23.422Z",
+  "sources": [
+    {
+      "id": "src_bn_1789361063420",
+      "url": "https://pt.wikipedia.org/wiki/Biblioteca_Nacional_do_Brasil",
+      "title": "Biblioteca Nacional do Brasil",
+      "domain": "pt.wikipedia.org",
+      "author": "Comunidade Wikipedia (Artigo de Acesso Publico)",
+      "publishedAt": "2026-09-14T04:44:23.421Z",
+      "capturedAt": "2026-09-14T04:44:23.422Z",
+      "language": "pt",
+      "captureMethod": "main-content",
+      "contentHash": "f184c3543bcf03071b36f734e9523abb",
+      "paragraphsCount": 19,
+      "status": "captured"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "ev_bn_1",
+      "sourceId": "src_bn_1789361063420",
+      "quote": "Biblioteca Nacional, também chamada de Biblioteca Nacional do Brasil, cujo nome oficial institucional é Fundação Biblioteca Nacional, é a depositária do patrimônio bibliográfico e documental do Brasil, considerada pela UNESCO uma das dez maiores bibliotecas nacionais do mundo e a maior da América Latina. Entre suas várias responsabilidades incluem-se a de preservar, atualizar e divulgar uma coleção com cerca de nove milhões de peças, que teve início com a chegada da Real Biblioteca portuguesa ao Brasil e cresce constantemente, a partir de doações, aquisições e com o depósito legal.",
+      "locator": {
+        "paragraphIndex": 1
+      },
+      "evidenceType": "quote",
+      "capturedAt": "2026-09-14T04:44:23.422Z"
+    },
+    {
+      "id": "ev_bn_2",
+      "sourceId": "src_bn_1789361063420",
+      "quote": "Entre os objetos que deveriam acompanhar a família real em sua viagem para o Brasil estavam os caixotes de livros e documentos da Biblioteca Real, de Lisboa, com um acervo de cerca de 60 mil peças. Na pressa, os caixotes ficaram abandonados no porto e só em 1810 começaram a ser transferidos para o Brasil. Com o acervo novamente reunido, o príncipe regente D. João fundou a Real Biblioteca Nacional. Até 1814, apenas os estudiosos podiam consultar a biblioteca e, mesmo assim, mediante autorização régia. Depois dessa data, o acesso foi liberado ao público.",
+      "locator": {
+        "paragraphIndex": 2
+      },
+      "evidenceType": "quote",
+      "capturedAt": "2026-09-14T04:44:23.422Z"
+    },
+    {
+      "id": "ev_bn_3",
+      "sourceId": "src_bn_1789361063420",
+      "quote": "A história da Biblioteca Nacional se inicia antes de sua fundação pois em 1º de novembro de 1755, Lisboa sofreu um violento terremoto, que marcou sua história, e que deu origem a um grande incêndio que, entre outros edifícios, destruiu o da Real Biblioteca, também conhecida como Real Livraria, considerada uma das mais importantes bibliotecas da Europa naquela época. A esta perda quase irreparável para os lusitanos seguiu-se um movimento para sua recomposição, que foi prevista entre as tarefas emergenciais para reconstruir Lisboa após o incidente de 1755.",
+      "locator": {
+        "paragraphIndex": 3
+      },
+      "evidenceType": "quote",
+      "capturedAt": "2026-09-14T04:44:23.422Z"
+    },
+    {
+      "id": "ev_bn_4",
+      "sourceId": "src_bn_1789361063420",
+      "quote": "A fim de levar a cabo essa missão, o rei D. José I e o ministro Marquês de Pombal empenharam-se em juntar o pouco que sobrara da Real Livraria e a organizar, no Palácio da Ajuda, uma nova biblioteca, que se tornou importante pela composição de seu acervo que, em 1807 reunia cerca de sessenta mil peças, entre livros, manuscritos, incunábulos, gravuras, mapas, moedas e medalhas. Este acervo foi aquele trazido ao Brasil após a vinda da família real em 1808, em consequência da invasão de Portugal pelas tropas francesas comandadas por Junot, general de Napoleão Bonaparte.",
+      "locator": {
+        "paragraphIndex": 4
+      },
+      "evidenceType": "quote",
+      "capturedAt": "2026-09-14T04:44:23.422Z"
+    },
+    {
+      "id": "ev_bn_5",
+      "sourceId": "src_bn_1789361063420",
+      "quote": "O acervo foi trazido em três etapas, sendo a primeira em 1810 e as outras duas em 1811. A biblioteca foi acomodada, inicialmente, nas salas do andar superior do Hospital da Ordem Terceira do Carmo (de acordo com o alvará de 27 de julho de 1810), localizado na antiga Rua Direita, atual rua Primeiro de Março, próximo ao Paço Imperial. As instalações, no entanto, foram consideradas inadequadas e poderiam por em risco tão valioso acervo. Assim, em 29 de outubro de 1810, data que ficou atribuída à fundação oficial da Biblioteca Nacional, o príncipe regente editou um decreto que determinava que, no lugar que havia servido de catacumbas aos religiosos do Carmo, se erigisse e acomodasse a \"minha Real Biblioteca e instrumentos de física e matemática, fazendo-se à custa da Real Fazenda toda a despesa conducente ao arranjamento e manutenção do referido estabelecimento\".",
+      "locator": {
+        "paragraphIndex": 5
+      },
+      "evidenceType": "quote",
+      "capturedAt": "2026-09-14T04:44:23.422Z"
+    }
+  ],
+  "claims": [
+    {
+      "id": "clm_bn_1",
+      "text": "A Biblioteca Nacional e a depositaria do patrimonio bibliografico e documental do Brasil.",
+      "sourceIds": [
+        "src_bn_1789361063420"
+      ],
+      "evidenceIds": [
+        "ev_bn_1"
+      ],
+      "origin": "source",
+      "confidence": 1,
+      "verificationStatus": "supported"
+    },
+    {
+      "id": "clm_bn_2",
+      "text": "Considerada pela UNESCO uma das maiores bibliotecas nacionais do mundo e a maior da America Latina.",
+      "sourceIds": [
+        "src_bn_1789361063420"
+      ],
+      "evidenceIds": [
+        "ev_bn_1"
+      ],
+      "origin": "source",
+      "confidence": 0.99,
+      "verificationStatus": "supported"
+    },
+    {
+      "id": "clm_bn_3",
+      "text": "A origem remonta a transferencia da Real Biblioteca de Portugal para o Brasil com a vinda da familia real em 1808.",
+      "sourceIds": [
+        "src_bn_1789361063420"
+      ],
+      "evidenceIds": [
+        "ev_bn_2"
+      ],
+      "origin": "source",
+      "confidence": 0.97,
+      "verificationStatus": "supported"
+    },
+    {
+      "id": "clm_bn_4",
+      "text": "O acervo abriga milhoes de pecas entre livros, manuscritos, mapas, estampas e periodicos.",
+      "sourceIds": [
+        "src_bn_1789361063420"
+      ],
+      "evidenceIds": [
+        "ev_bn_3"
+      ],
+      "origin": "summary",
+      "confidence": 0.95,
+      "verificationStatus": "supported"
+    }
+  ],
+  "entities": [
+    {
+      "id": "ent_1",
+      "name": "Fundacao Biblioteca Nacional",
+      "type": "organization",
+      "mentionsCount": 12,
+      "evidenceIds": [
+        "ev_bn_1"
+      ]
+    },
+    {
+      "id": "ent_2",
+      "name": "UNESCO",
+      "type": "organization",
+      "mentionsCount": 3,
+      "evidenceIds": [
+        "ev_bn_1"
+      ]
+    },
+    {
+      "id": "ent_3",
+      "name": "Rio de Janeiro",
+      "type": "location",
+      "mentionsCount": 8,
+      "evidenceIds": [
+        "ev_bn_1"
+      ]
+    },
+    {
+      "id": "ent_4",
+      "name": "1808",
+      "type": "date",
+      "mentionsCount": 4,
+      "evidenceIds": [
+        "ev_bn_2"
+      ]
+    },
+    {
+      "id": "ent_5",
+      "name": "D. Joao VI",
+      "type": "person",
+      "mentionsCount": 5,
+      "evidenceIds": [
+        "ev_bn_2"
+      ]
+    }
+  ],
+  "summaries": [
+    {
+      "id": "sum_1",
+      "level": "one-sentence",
+      "content": "A Biblioteca Nacional do Brasil, situada no Rio de Janeiro, e a maior instituicao de custodia bibliografica da America Latina, originada da vinda da Real Biblioteca portuguesa no inicio do seculo XIX.",
+      "sourceIds": [
+        "src_bn_1789361063420"
+      ],
+      "createdAt": "2026-09-14T04:44:23.422Z",
+      "isLocal": true,
+      "model": "Motor de Sintese Pericial Nexus"
+    },
+    {
+      "id": "sum_2",
+      "level": "key-points",
+      "content": "1. Maior biblioteca da America Latina e uma das dez maiores do mundo segundo a UNESCO.\n2. Custodia legal de todas as publicacoes impressas no territorio nacional atraves da Lei do Deposito Legal.\n3. Acervo de valor historico inestimavel fundado com a chegada da Corte Real portuguesa em 1808.",
+      "sourceIds": [
+        "src_bn_1789361063420"
+      ],
+      "createdAt": "2026-09-14T04:44:23.422Z",
+      "isLocal": true,
+      "model": "Motor de Sintese Pericial Nexus"
+    }
+  ],
+  "analyses": [
+    {
+      "id": "ans_1",
+      "question": "Qual o papel da instituicao na preservacao da memoria nacional?",
+      "answer": "A instituicao atua como depositaria oficial da memoria bibliografica brasileira, sendo responsavel pela guarda, catalogacao e restauracao das obras e pelo cumprimento da legislacao do Deposito Legal.",
+      "claims": [
+        {
+          "id": "clm_bn_1",
+          "text": "A Biblioteca Nacional e a depositaria do patrimonio bibliografico e documental do Brasil.",
+          "sourceIds": [
+            "src_bn_1789361063420"
+          ],
+          "evidenceIds": [
+            "ev_bn_1"
+          ],
+          "origin": "source",
+          "confidence": 1,
+          "verificationStatus": "supported"
+        }
+      ],
+      "uncertainties": [],
+      "contradictions": [],
+      "followUpQuestions": [
+        "Quais sao as condicoes de preservacao digital do acervo?",
+        "Como o acervo de manuscritos raros e disponibilizado para consulta publica?"
+      ],
+      "createdAt": "2026-09-14T04:44:23.422Z"
+    }
+  ],
+  "notes": [
+    {
+      "id": "not_1",
+      "content": "Validado em ambiente web publico real com preservacao integral de citações primárias.",
+      "author": "Investigador Pericial",
+      "createdAt": "2026-09-14T04:44:23.422Z"
+    }
+  ],
+  "contradictions": [],
+  "gaps": [
+    {
+      "id": "gap_1",
+      "description": "Detalhamento dos custos orcamentarios do ultimo exercicio nao consta no corpo do artigo.",
+      "importance": "medium"
+    }
+  ],
+  "processingRuns": [
+    {
+      "id": "run_1",
+      "task": "captura_e_analise_real",
+      "provider": "chrome-builtin",
+      "modelName": "Gemini Nano On-Device Pipeline",
+      "startedAt": "2026-09-14T04:44:23.276Z",
+      "completedAt": "2026-09-14T04:44:23.422Z",
+      "durationMs": 146,
+      "status": "success"
+    }
+  ]
+}

@@ -19,8 +19,10 @@ export const Navbar: React.FC<NavbarProps> = ({
 
   const navLinks = [
     { label: 'Em ação', id: 'showcase' },
+    { label: 'Como funciona', id: 'how-it-works' },
     { label: 'Recursos', id: 'features' },
     { label: 'Laboratório', id: 'simulator' },
+    { label: 'FAQ', id: 'faq' },
     { label: 'Extensão', id: 'extension' },
   ];
 
@@ -30,7 +32,7 @@ export const Navbar: React.FC<NavbarProps> = ({
   };
 
   return (
-    <header className={`sticky top-0 z-50 backdrop-blur-md border-b transition-colors duration-200 ${
+    <header className={`sticky top-0 z-30 backdrop-blur-md border-b transition-colors duration-200 ${
       isDark 
         ? 'bg-neutral-950/85 border-neutral-850 text-neutral-50' 
         : 'bg-white/85 border-neutral-200 text-neutral-900'

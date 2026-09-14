@@ -125,6 +125,19 @@ export const AssetTreatmentsModal: React.FC<AssetTreatmentsModalProps> = ({
     }
   };
 
+  // Escape key listener
+  useEffect(() => {
+    if (!isOpen) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        e.stopPropagation();
+        onClose();
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown, true);
+    return () => window.removeEventListener('keydown', handleKeyDown, true);
+  }, [isOpen, onClose]);
+
   if (!isOpen) return null;
 
   const resolutionTier = detectResolutionTier(item.width, item.height);
@@ -133,7 +146,7 @@ export const AssetTreatmentsModal: React.FC<AssetTreatmentsModalProps> = ({
 
   return (
     <div 
-      className="fixed inset-0 z-[1000002] bg-black/80 backdrop-blur-md flex items-center justify-center p-4 animate-in fade-in duration-200 select-text"
+      className="fixed inset-0 z-[80] bg-black/80 backdrop-blur-md flex items-center justify-center p-4 animate-in fade-in duration-200 select-text"
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}

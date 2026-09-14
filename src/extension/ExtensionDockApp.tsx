@@ -3,8 +3,10 @@ import { MediaItem } from '../types';
 import { NexusExtractorDock } from '../components/NexusExtractorDock';
 import { LightboxModal } from '../components/LightboxModal';
 import { ArtStudioModal } from '../components/ArtStudioModal';
+import { DossierSidePanel } from '../components/dossier/DossierSidePanel';
 
 export const ExtensionDockApp: React.FC = () => {
+  const [activeView, setActiveView] = useState<'extractor' | 'dossier'>('extractor');
   const [mediaList, setMediaList] = useState<MediaItem[]>([]);
   const [isOpen, setIsOpen] = useState<boolean>(true);
   const [isMining, setIsMining] = useState<boolean>(false);
@@ -152,9 +154,20 @@ function deduplicateMediaList(items: MediaItem[]): MediaItem[] {
           setIsOpen((prev) => (data.isOpen !== undefined ? data.isOpen : !prev));
           break;
 
+        case 'NEXUS_OPEN_DOSSIER_DIRECT':
+          setActiveView('dossier');
+          setIsOpen(true);
+          break;
+
+        case 'NEXUS_OPEN_SIDEPANEL_DOSSIER':
+          setActiveView('dossier');
+          setIsOpen(true);
+          break;
+
         case 'NEXUS_SELECTED_TEXT':
           if (data.text) {
-            console.log('[Nexus Extractor Pro] Texto/Citação detectada na página:', data.text);
+            setActiveView('dossier');
+            setIsOpen(true);
           }
           break;
       }
@@ -277,37 +290,77 @@ function deduplicateMediaList(items: MediaItem[]): MediaItem[] {
   const currentList = isGlobalHub ? (globalMediaList.length > 0 ? globalMediaList : mediaList) : mediaList;
 
   return (
-    <div className="w-full h-full bg-transparent overflow-hidden select-none font-sans">
-      {/* React Floating Dock */}
-      <NexusExtractorDock
-        mediaList={currentList}
-        isOpen={isOpen}
-        onClose={handleClose}
-        onPeek={handlePeek}
-        onTriggerPiP={handleTriggerPiP}
-        onSyncPlay={handleSyncPlay}
-        onScanNow={handleScanNow}
-        isMining={isMining}
-        onToggleMining={handleToggleMining}
-        onOpenLightbox={openLightbox}
-        onFocusModeToggle={handleFocusModeToggle}
-        isFocusMode={isFocusMode}
-        isSniperMode={isSniperMode}
-        onToggleSniperMode={handleToggleSniper}
-        workspace={workspace}
-        onWorkspaceChange={setWorkspace}
-        onOpenArtStudio={setActiveArtMedia}
-        isEmbedded={true}
-        onToggleMaximize={handleToggleMaximize}
-        isMaximized={isMaximized}
-        onPresetSize={handlePresetSize}
-        isGlobalHub={isGlobalHub}
-        onToggleGlobalHub={handleToggleGlobalHub}
-        globalCount={globalMediaList.length}
-        onClearGlobalFeed={handleClearGlobalFeed}
-        isExtensionPaused={isExtensionPaused}
-        onTogglePause={handleTogglePause}
-      />
+    <div className="w-full h-full bg-[#0a0c10] overflow-hidden select-none font-sans flex flex-col">
+      {/* Seletor Superior de Modo da Extensao */}
+      <div className="h-8 bg-[#07090e] border-b border-[#1e293b] px-3 flex items-center justify-between text-[11px] shrink-0">
+        <div className="flex space-x-1">
+          <button
+            onClick={() => setActiveView('extractor')}
+            className={`px-2.5 py-1 rounded transition text-[10px] font-medium ${
+              activeView === 'extractor'
+                ? 'bg-[#1e293b] text-white font-semibold'
+                : 'text-[#94a3b8] hover:text-white'
+            }`}
+          >
+            Extrator de Midias
+          </button>
+          <button
+            onClick={() => setActiveView('dossier')}
+            className={`px-2.5 py-1 rounded transition text-[10px] font-medium ${
+              activeView === 'dossier'
+                ? 'bg-[#1e293b] text-[#38bdf8] font-semibold border border-[#38bdf8]/40'
+                : 'text-[#94a3b8] hover:text-white'
+            }`}
+          >
+            Dossie de Investigacao
+          </button>
+        </div>
+
+        <button
+          onClick={handleClose}
+          className="text-[#94a3b8] hover:text-white text-xs px-1"
+          title="Fechar painel"
+        >
+          ×
+        </button>
+      </div>
+
+      {/* Conteudo Conforme Visualizacao Selecionada */}
+      <div className="flex-1 overflow-hidden relative">
+        {activeView === 'dossier' ? (
+          <DossierSidePanel onClose={handleClose} isStandalone={true} />
+        ) : (
+          <NexusExtractorDock
+            mediaList={currentList}
+            isOpen={isOpen}
+            onClose={handleClose}
+            onPeek={handlePeek}
+            onTriggerPiP={handleTriggerPiP}
+            onSyncPlay={handleSyncPlay}
+            onScanNow={handleScanNow}
+            isMining={isMining}
+            onToggleMining={handleToggleMining}
+            onOpenLightbox={openLightbox}
+            onFocusModeToggle={handleFocusModeToggle}
+            isFocusMode={isFocusMode}
+            isSniperMode={isSniperMode}
+            onToggleSniperMode={handleToggleSniper}
+            workspace={workspace}
+            onWorkspaceChange={setWorkspace}
+            onOpenArtStudio={setActiveArtMedia}
+            isEmbedded={true}
+            onToggleMaximize={handleToggleMaximize}
+            isMaximized={isMaximized}
+            onPresetSize={handlePresetSize}
+            isGlobalHub={isGlobalHub}
+            onToggleGlobalHub={handleToggleGlobalHub}
+            globalCount={globalMediaList.length}
+            onClearGlobalFeed={handleClearGlobalFeed}
+            isExtensionPaused={isExtensionPaused}
+            onTogglePause={handleTogglePause}
+          />
+        )}
+      </div>
 
       {/* Lightbox Cinema Modal */}
       <LightboxModal

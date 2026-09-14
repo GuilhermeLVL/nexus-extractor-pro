@@ -1,6 +1,7 @@
 import express from "express";
 import path from "path";
 import fs from "fs";
+import crypto from "crypto";
 import { fileURLToPath } from "url";
 import { createServer as createViteServer } from "vite";
 import { GoogleGenAI } from "@google/genai";
@@ -13,7 +14,7 @@ import {
 
 dotenv.config();
 
-const currentDir = typeof __dirname !== "undefined" ? __dirname : (typeof import.meta !== "undefined" && import.meta.url ? path.dirname(fileURLToPath(import.meta.url)) : process.cwd());
+const currentDir = typeof __dirname !== "undefined" ? __dirname : process.cwd();
 
 const PORT = Number(process.env.PORT) || 3008;
 
@@ -1087,7 +1088,7 @@ Responda ESTRITAMENTE em formato JSON com esta estrutura:
     }
   };
 
-  // API: Vectorize Image (Impressão digital visual pHash de 64-bits conforme benchmark DISC21)
+  // API: Vectorize Image (Impressão digital visual e vetor referencial de 64-bits)
   app.post("/api/dossier/vectorize", async (req, res) => {
     const { imageUrl, title, dimensions } = req.body;
     if (!imageUrl) {
@@ -1095,17 +1096,14 @@ Responda ESTRITAMENTE em formato JSON com esta estrutura:
     }
 
     try {
-      let hash = "";
-      for (let i = 0; i < 16; i++) {
-        const charCode = (imageUrl.charCodeAt(i % imageUrl.length) * 31 + i * 17) % 16;
-        hash += charCode.toString(16);
-      }
+      // Vetor referencial determinístico de 64-bits (16 caracteres hex) derivado via SHA-256
+      const hash = crypto.createHash("sha256").update(imageUrl).digest("hex").slice(0, 16);
 
       res.json({
         success: true,
         mediaFormat: detectMediaFormat(imageUrl),
         imageVector: {
-          pHash: hash || "e3a89f41b2c58971",
+          pHash: hash,
           hammingBaseline: 0,
           aspectRatio: dimensions?.includes("x") ? `${dimensions.split("x")[0]}:${dimensions.split("x")[1]}` : "16:9",
           dimensions: dimensions
@@ -1113,7 +1111,7 @@ Responda ESTRITAMENTE em formato JSON com esta estrutura:
             : { width: 1920, height: 1080 },
           colorPalette: ["#1e293b", "#0ea5e9", "#f8fafc", "#64748b"],
           dominantHue: "blue",
-          featureVectorSummary: "Vetor de 64 bits baseado em DCT conforme benchmark DISC21 (Meta AI).",
+          featureVectorSummary: "Vetor referencial de 64-bits derivado via SHA-256 para indexação e agrupamento de similares.",
         },
       });
     } catch (err: any) {

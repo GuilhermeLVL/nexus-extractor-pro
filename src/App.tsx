@@ -6,6 +6,8 @@ import { ImpactStatementsSection } from './components/ImpactStatementsSection';
 import { FeatureCardsCompact } from './components/FeatureCardsCompact';
 import { LiveSimulator } from './components/LiveSimulator';
 import { FinalCTASection } from './components/FinalCTASection';
+import { HowItWorksSection } from './components/HowItWorksSection';
+import { FAQSection } from './components/FAQSection';
 import { ExtensionDownloadCenter } from './components/ExtensionDownloadCenter';
 import { BookmarkletSection } from './components/BookmarkletSection';
 import { Footer } from './components/Footer';
@@ -68,6 +70,14 @@ export default function App() {
           onExploreSimulator={() => scrollTo('simulator')}
         />
 
+        {/* Como Funciona: Visão Passo a Passo da Arquitetura e Engenharia */}
+        <HowItWorksSection
+          id="how-it-works"
+          onOpenExtensionModal={handleOpenExtension}
+          onScrollToSimulator={() => scrollTo('simulator')}
+          onStartOnboarding={handleStartOnboarding}
+        />
+
         {/* Momento 3: Benefícios em Frases Curtas com Alto Contraste */}
         <ImpactStatementsSection
           id="impact"
@@ -82,6 +92,9 @@ export default function App() {
 
         {/* Momento 5: Laboratório Vivo - A Estação de Trabalho Navegável */}
         <LiveSimulator />
+
+        {/* Perguntas Frequentes (FAQ): Esclarecimentos Técnicos e Funcionais */}
+        <FAQSection id="faq" />
 
         {/* Momento 6: Chamada para Ação Final & Condução Limpa */}
         <FinalCTASection

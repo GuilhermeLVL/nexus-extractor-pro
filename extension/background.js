@@ -46,13 +46,101 @@ function clearLegacyNetRules() {
 
 clearLegacyNetRules();
 
+// 2a. Menus de Contexto Nativos (Chromium ContextMenus API)
+function setupContextMenus() {
+  if (!chrome.contextMenus) return;
+  try {
+    chrome.contextMenus.removeAll(() => {
+      chrome.contextMenus.create({
+        id: "nexus-inspect-image",
+        title: "Nexus: Inspecionar Dossiê & Metabusca",
+        contexts: ["image"],
+      });
+      chrome.contextMenus.create({
+        id: "nexus-inspect-video",
+        title: "Nexus: Destacar Vídeo em Janela PiP",
+        contexts: ["video"],
+      });
+      chrome.contextMenus.create({
+        id: "nexus-quote-search",
+        title: "Nexus: Identificar Citação & Autor",
+        contexts: ["selection"],
+      });
+      chrome.contextMenus.create({
+        id: "nexus-scan-page",
+        title: "Nexus: Minerar Todas as Mídias desta Página",
+        contexts: ["page"],
+      });
+      chrome.contextMenus.create({
+        id: "nexus-open-sidepanel",
+        title: "Nexus: Abrir na Barra Lateral (Side Panel)",
+        contexts: ["action", "page"],
+      });
+    });
+  } catch (err) {
+    console.warn("[Nexus Extractor] Falha ao registrar menus de contexto:", err);
+  }
+}
+
+// Ouvinte de cliques nos menus de contexto nativos
+if (chrome.contextMenus?.onClicked) {
+  chrome.contextMenus.onClicked.addListener((info, tab) => {
+    if (!tab?.id || tab.id < 0) return;
+
+    if (info.menuItemId === "nexus-open-sidepanel") {
+      if (chrome.sidePanel?.open) {
+        chrome.sidePanel.open({ tabId: tab.id }).catch((err) => {
+          console.warn("[Nexus SidePanel] Falha ao abrir:", err);
+        });
+      }
+      return;
+    }
+
+    if (info.menuItemId === "nexus-inspect-image") {
+      chrome.tabs.sendMessage(tab.id, {
+        action: "NEXUS_CONTEXT_INSPECT_IMAGE",
+        src: info.srcUrl,
+      }).catch(() => {});
+      return;
+    }
+
+    if (info.menuItemId === "nexus-inspect-video") {
+      chrome.tabs.sendMessage(tab.id, {
+        action: "NEXUS_CONTEXT_INSPECT_VIDEO",
+        src: info.srcUrl,
+      }).catch(() => {});
+      return;
+    }
+
+    if (info.menuItemId === "nexus-quote-search") {
+      chrome.tabs.sendMessage(tab.id, {
+        action: "NEXUS_SELECTED_TEXT",
+        text: info.selectionText,
+      }).catch(() => {});
+      return;
+    }
+
+    if (info.menuItemId === "nexus-scan-page") {
+      chrome.tabs.sendMessage(tab.id, {
+        action: "NEXUS_SCAN_REQUEST",
+      }).catch(() => {});
+      return;
+    }
+  });
+}
+
 chrome.runtime.onInstalled.addListener(() => {
   console.log("Nexus Extractor Pro inicializado.");
   clearLegacyNetRules();
+  setupContextMenus();
+  if (chrome.sidePanel?.setPanelBehavior) {
+    chrome.sidePanel.setPanelBehavior({ openPanelOnActionClick: false }).catch(() => {});
+  }
 });
 
 chrome.runtime.onStartup.addListener(() => {
   clearLegacyNetRules();
+  setupContextMenus();
 });
 
 // 2b. Global Pause State (Zero CPU/Network Overhead when paused)
@@ -335,7 +423,7 @@ function generateBackgroundHeuristic(url, contextTitle, dims) {
   const encodedUrl = encodeURIComponent(url || "");
   const encodedQuery = encodeURIComponent(entityName);
 
-  const markdown = `### 🧭 Dossiê de Investigação Visual Nexus (OSINT)
+  const markdown = `### Dossiê de Investigação Visual Nexus (OSINT)
 - **Entidade Principal**: ${entityName}
 - **Categoria**: ${category}
 - **Contexto**: ${contextSummary}

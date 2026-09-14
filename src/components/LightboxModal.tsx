@@ -5,13 +5,11 @@ import {
   X, ChevronLeft, ChevronRight, ChevronDown, Download, ExternalLink, Sparkles, 
   Target, Code, Palette, Check, Copy, Shield, Terminal, FileText, 
   Layers, AlertTriangle, Play, Scan, Camera, MonitorPlay, Gauge, Maximize2,
-  Crop, Search, Volume2, VolumeX, Wand2, Music, FileArchive, ScanFace,
-  Quote
+  Crop, Search, Volume2, VolumeX, Wand2, Music, FileArchive, Compass
 } from 'lucide-react';
-import { DevToolsPanel } from './DevToolsPanel';
-import { ArtConverterModal } from './ArtConverterModal';
+import { UnifiedInspectorSheet } from './UnifiedInspectorSheet';
 import { NexusUnifiedDossierModal } from './NexusUnifiedDossierModal';
-import { AssetTreatmentsModal } from './AssetTreatmentsModal';
+import { ArtStudioModal } from './ArtStudioModal';
 import { UniversalVideoController } from './UniversalVideoController';
 import { extractDominantColorsFromSrc } from '../utils/forensicsAndProcessing';
 
@@ -59,20 +57,16 @@ export const LightboxModal: React.FC<LightboxModalProps> = ({
   const [imgError, setImgError] = useState<boolean>(false);
   const [playbackSpeed, setPlaybackSpeed] = useState<number>(1);
   const [capturedFrameSuccess, setCapturedFrameSuccess] = useState<boolean>(false);
-  const [showConverter, setShowConverter] = useState<boolean>(false);
-  const [showDevTools, setShowDevTools] = useState<boolean>(false);
+  const [inspectorWorkspace, setInspectorWorkspace] = useState<'user' | 'artist' | 'dev' | 'researcher' | null>(null);
+  const [showArtStudio, setShowArtStudio] = useState<boolean>(false);
   const [showReverseSearch, setShowReverseSearch] = useState<boolean>(false);
-  const [reverseSearchInitialTab, setReverseSearchInitialTab] = useState<'reverse-search' | 'dossier' | 'community' | 'quotes'>('reverse-search');
+  const [reverseSearchInitialTab, setReverseSearchInitialTab] = useState<'reverse-search' | 'dossier' | 'community'>('reverse-search');
   const [reverseSearchCategory, setReverseSearchCategory] = useState<'all' | 'web' | 'video' | 'facial' | 'art' | 'community' | 'archive' | 'forensic'>('all');
-  const [showAssetTreatmentsModal, setShowAssetTreatmentsModal] = useState<boolean>(false);
   const [showToolsMenu, setShowToolsMenu] = useState<boolean>(false);
   const [toolsMenuAlign, setToolsMenuAlign] = useState<'left' | 'right'>('right');
   const toolsButtonRef = useRef<HTMLDivElement | null>(null);
   const [livePalette, setLivePalette] = useState<string[]>([]);
-  const [showPromptModal, setShowPromptModal] = useState<boolean>(false);
-  const [promptEngine, setPromptEngine] = useState<'midjourney' | 'flux'>('midjourney');
   const [toastMessage, setToastMessage] = useState<string | null>(null);
-  const [editablePrompt, setEditablePrompt] = useState<string>('');
 
   // Lente Magnifier & Ferramentas Forenses de Imagem (Padrão InVID/WeVerify OSINT)
   const [isLoupeActive, setIsLoupeActive] = useState<boolean>(false);
@@ -331,7 +325,25 @@ export const LightboxModal: React.FC<LightboxModalProps> = ({
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'ArrowRight') onNavigate(1);
       if (e.key === 'ArrowLeft') onNavigate(-1);
-      if (e.key === 'Escape') onClose();
+      if (e.key === 'Escape') {
+        if (showArtStudio) {
+          setShowArtStudio(false);
+          return;
+        }
+        if (inspectorWorkspace) {
+          setInspectorWorkspace(null);
+          return;
+        }
+        if (showReverseSearch) {
+          setShowReverseSearch(false);
+          return;
+        }
+        if (showToolsMenu) {
+          setShowToolsMenu(false);
+          return;
+        }
+        onClose();
+      }
     };
 
     window.addEventListener('keydown', handleKeyDown);
@@ -431,24 +443,9 @@ export const LightboxModal: React.FC<LightboxModalProps> = ({
     ? item.aiAnalysis.tags.join(', ') 
     : 'high aesthetic, 8k resolution, cinematic lighting, photorealistic textures';
 
-  const midjourneyPrompt = item?.aiAnalysis?.imageToPrompt?.midjourney || 
-    `/imagine prompt: ${subjectDescription}, ${tagsDescription}, award-winning photography, studio lighting, highly detailed, photorealistic render --ar ${computedAspectRatio} --v 6.0 --style raw`;
-
-  const fluxPrompt = item?.aiAnalysis?.imageToPrompt?.flux || 
-    `${subjectDescription}, ${tagsDescription}, ultra-high quality photograph, 8k, master composition, sharp focus, natural volumetric light, Hasselblad capture`;
-
-  const handleOpenPromptModal = (engine: 'midjourney' | 'flux') => {
-    setPromptEngine(engine);
-    const textToCopy = engine === 'midjourney' ? midjourneyPrompt : fluxPrompt;
-    setEditablePrompt(textToCopy);
-    copyToClipboard(textToCopy, engine);
-    setShowPromptModal(true);
-    setShowToolsMenu(false);
-  };
-
   return (
     <div 
-      className="fixed inset-0 z-[1000000] bg-black/95 backdrop-blur-2xl flex flex-col items-center justify-between select-none animate-in fade-in duration-200"
+      className="fixed inset-0 z-[70] bg-black/95 backdrop-blur-2xl flex flex-col items-center justify-between select-none animate-in fade-in duration-200"
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
@@ -875,15 +872,15 @@ export const LightboxModal: React.FC<LightboxModalProps> = ({
                       backgroundRepeat: 'no-repeat',
                       filter: `${isNegative ? 'invert(1)' : ''} ${isEdgeSharpen ? 'contrast(180%) saturate(140%) brightness(110%)' : ''} ${isGrayscale ? 'grayscale(1)' : ''}`
                     }}
-                    className="absolute pointer-events-none rounded-full border-2 border-cyan-400 shadow-[0_0_30px_rgba(0,210,255,0.7)] z-50 bg-black/90 overflow-hidden"
+                    className="absolute pointer-events-none rounded-full border-2 border-white/80 shadow-[0_0_25px_rgba(255,255,255,0.25)] z-50 bg-black/90 overflow-hidden"
                   >
                     {/* Retículo Central da Lupa */}
                     <div className="absolute inset-0 flex items-center justify-center pointer-events-none opacity-40">
-                      <div className="w-full h-px bg-cyan-400" />
-                      <div className="h-full w-px bg-cyan-400 absolute" />
+                      <div className="w-full h-px bg-white" />
+                      <div className="h-full w-px bg-white absolute" />
                     </div>
                     {/* Badge de Zoom */}
-                    <span className="absolute bottom-1.5 left-1/2 -translate-x-1/2 text-[9px] font-mono font-bold px-1.5 py-0.5 rounded bg-black/80 text-cyan-300 border border-cyan-400/40">
+                    <span className="absolute bottom-1.5 left-1/2 -translate-x-1/2 text-[9px] font-mono font-bold px-1.5 py-0.5 rounded bg-black/80 text-white border border-white/20">
                       {loupeZoom}x
                     </span>
                   </div>
@@ -912,7 +909,7 @@ export const LightboxModal: React.FC<LightboxModalProps> = ({
                     title={`Copiar ${color}`}
                   >
                     {copiedState === `hex-${i}` && (
-                      <span className="absolute -top-7 left-1/2 -translate-x-1/2 bg-black text-emerald-400 text-[9px] px-1.5 py-0.5 rounded border border-emerald-500 font-mono z-30">
+                      <span className="absolute -top-7 left-1/2 -translate-x-1/2 bg-black text-white text-[9px] px-1.5 py-0.5 rounded border border-white/20 font-mono z-30">
                         OK
                       </span>
                     )}
@@ -935,11 +932,11 @@ export const LightboxModal: React.FC<LightboxModalProps> = ({
             {/* Direct Quick Action: Tratativas Pro (Image) / Extrair Áudio (Video) */}
             {item.type === 'img' && (
               <button
-                onClick={() => setShowAssetTreatmentsModal(true)}
-                className="px-3 py-2 rounded-xl bg-neutral-900 hover:bg-neutral-800 border border-cyan-500/30 text-cyan-400 font-semibold text-xs flex items-center gap-1.5 transition-all hover:scale-105 active:scale-95 cursor-pointer shadow-sm shadow-cyan-950"
+                onClick={() => setInspectorWorkspace('artist')}
+                className="px-3 py-2 rounded-xl bg-neutral-900 hover:bg-neutral-800 border border-white/15 text-zinc-200 hover:text-white font-semibold text-xs flex items-center gap-1.5 transition-all hover:scale-105 active:scale-95 cursor-pointer shadow-sm"
                 title="Remover fundo transparente (Magic Cutout), gerar kit de favicons e dark mode"
               >
-                <Wand2 className="w-3.5 h-3.5" />
+                <Wand2 className="w-3.5 h-3.5 text-zinc-300" />
                 <span className="hidden sm:inline">Tratativas Pro</span>
               </button>
             )}
@@ -947,10 +944,10 @@ export const LightboxModal: React.FC<LightboxModalProps> = ({
             {item.type === 'video' && (
               <button
                 onClick={handleDownloadAudio}
-                className="px-3 py-2 rounded-xl bg-neutral-900 hover:bg-neutral-800 border border-cyan-500/30 text-cyan-400 font-semibold text-xs flex items-center gap-1.5 transition-all hover:scale-105 active:scale-95 cursor-pointer shadow-sm shadow-cyan-950"
+                className="px-3 py-2 rounded-xl bg-neutral-900 hover:bg-neutral-800 border border-white/15 text-zinc-200 hover:text-white font-semibold text-xs flex items-center gap-1.5 transition-all hover:scale-105 active:scale-95 cursor-pointer shadow-sm"
                 title="Extrair e baixar a faixa de áudio nativa do vídeo"
               >
-                <Music className="w-3.5 h-3.5" />
+                <Music className="w-3.5 h-3.5 text-zinc-300" />
                 <span className="hidden sm:inline">Extrair Áudio</span>
               </button>
             )}
@@ -961,12 +958,12 @@ export const LightboxModal: React.FC<LightboxModalProps> = ({
                 onClick={() => setShowToolsMenu(!showToolsMenu)}
                 className={`px-3 py-2 rounded-xl border text-xs font-semibold flex items-center gap-1.5 transition-all cursor-pointer ${
                   showToolsMenu
-                    ? 'bg-indigo-600 text-white border-indigo-500 shadow-md shadow-indigo-600/30'
+                    ? 'bg-white text-black border-white shadow-sm'
                     : 'bg-neutral-900 hover:bg-neutral-800 text-neutral-200 border-white/10'
                 }`}
                 title="Abrir recursos avançados (Edição, IA, DevTools, Pesquisa Reversa)"
               >
-                <Sparkles className="w-3.5 h-3.5 text-indigo-400" />
+                <Sparkles className={`w-3.5 h-3.5 ${showToolsMenu ? 'text-black' : 'text-zinc-300'}`} />
                 <span>Mais Ações</span>
                 <ChevronDown className={`w-3.5 h-3.5 transition-transform duration-200 ${showToolsMenu ? 'rotate-180' : ''}`} />
               </button>
@@ -991,12 +988,12 @@ export const LightboxModal: React.FC<LightboxModalProps> = ({
                     {item.type === 'img' && (
                       <button
                         onClick={() => {
-                          setShowConverter(true);
+                          setInspectorWorkspace('artist');
                           setShowToolsMenu(false);
                         }}
                         className="w-full px-2.5 py-2 rounded-xl text-left text-xs font-medium text-neutral-200 hover:bg-neutral-800 hover:text-white flex items-center gap-2.5 transition-colors cursor-pointer"
                       >
-                        <Crop className="w-4 h-4 text-cyan-400" />
+                        <Crop className="w-4 h-4 text-zinc-300" />
                         <div>
                           <div className="font-semibold">Otimizar & Recortar (Crop)</div>
                           <div className="text-[10px] text-neutral-400">Converter para WebP/PNG/JPEG</div>
@@ -1004,16 +1001,15 @@ export const LightboxModal: React.FC<LightboxModalProps> = ({
                       </button>
                     )}
 
-                    {item.type === 'img' && onOpenArtStudio && (
+                    {item.type === 'img' && (
                       <button
                         onClick={() => {
-                          onOpenArtStudio(item);
-                          onClose();
+                          setShowArtStudio(true);
                           setShowToolsMenu(false);
                         }}
                         className="w-full px-2.5 py-2 rounded-xl text-left text-xs font-medium text-neutral-200 hover:bg-neutral-800 hover:text-white flex items-center gap-2.5 transition-colors cursor-pointer"
                       >
-                        <Palette className="w-4 h-4 text-pink-400" />
+                        <Palette className="w-4 h-4 text-zinc-300" />
                         <div>
                           <div className="font-semibold">Estúdio Canvas & Filtros</div>
                           <div className="text-[10px] text-neutral-400">Desenhar, adicionar texto e exportar</div>
@@ -1021,26 +1017,6 @@ export const LightboxModal: React.FC<LightboxModalProps> = ({
                       </button>
                     )}
 
-                    {item.type === 'img' && (
-                      <div className="grid grid-cols-2 gap-1.5 my-1.5 px-1">
-                        <button
-                          onClick={() => handleOpenPromptModal('midjourney')}
-                          className="px-2.5 py-2 rounded-xl bg-neutral-800/90 hover:bg-neutral-700 text-neutral-200 hover:text-white border border-cyan-500/30 text-[11px] font-semibold flex items-center justify-center gap-1.5 cursor-pointer transition-all shadow-sm active:scale-95"
-                          title="Abrir estúdio e copiar prompt Midjourney v6"
-                        >
-                          <Terminal className="w-3.5 h-3.5 text-cyan-400 shrink-0" />
-                          <span>Prompt MJ v6</span>
-                        </button>
-                        <button
-                          onClick={() => handleOpenPromptModal('flux')}
-                          className="px-2.5 py-2 rounded-xl bg-neutral-800/90 hover:bg-neutral-700 text-neutral-200 hover:text-white border border-cyan-500/30 text-[11px] font-semibold flex items-center justify-center gap-1.5 cursor-pointer transition-all shadow-sm active:scale-95"
-                          title="Abrir estúdio e copiar prompt Flux.1"
-                        >
-                          <Sparkles className="w-3.5 h-3.5 text-cyan-400 shrink-0" />
-                          <span>Prompt Flux</span>
-                        </button>
-                      </div>
-                    )}
 
                     <div className="h-px bg-white/10 my-1" />
 
@@ -1051,61 +1027,32 @@ export const LightboxModal: React.FC<LightboxModalProps> = ({
                     <button
                       onClick={() => {
                         setReverseSearchCategory('all');
+                        setReverseSearchInitialTab('reverse-search');
                         setShowReverseSearch(true);
                         setShowToolsMenu(false);
                       }}
                       className="w-full px-2.5 py-2 rounded-xl text-left text-xs font-medium text-neutral-200 hover:bg-neutral-800 hover:text-white flex items-center gap-2.5 transition-colors cursor-pointer"
                     >
-                      <Search className="w-4 h-4 text-cyan-400" />
+                      <Compass className="w-4 h-4 text-zinc-300 shrink-0" />
                       <div>
                         <div className="font-semibold">
-                          {item.type === 'video' ? 'Busca Reversa por Frames (OSINT)' : 'Metabusca Reversa & Forense'}
+                          {item.type === 'video' ? 'Busca Reversa por Frames (OSINT)' : 'Dossiê Pericial & Metabusca Reversa'}
                         </div>
                         <div className="text-[10px] text-neutral-400">
-                          {item.type === 'video' ? 'Extrair keyframes, pausar frame e buscar no Lens/Yandex/TinEye' : 'Pesquisar em 16+ motores de busca visual'}
+                          {item.type === 'video' ? 'Extrair keyframes, pausar frame e buscar no Lens/Yandex/TinEye' : 'Laudo de proveniência, SHA-256, biometria facial e OSINT multirrede'}
                         </div>
-                      </div>
-                    </button>
-
-                    <button
-                      onClick={() => {
-                        setReverseSearchCategory('facial');
-                        setShowReverseSearch(true);
-                        setShowToolsMenu(false);
-                      }}
-                      className="w-full px-2.5 py-2 rounded-xl text-left text-xs font-medium text-neutral-200 hover:bg-neutral-800 hover:text-white flex items-center gap-2.5 transition-colors cursor-pointer"
-                    >
-                      <ScanFace className="w-4 h-4 text-cyan-400" />
-                      <div>
-                        <div className="font-semibold">Biometria Facial & Identidade (I-XRAY)</div>
-                        <div className="text-[10px] text-neutral-400">Deteccao IA de rostos, recorte 1:1, PimEyes, FaceCheck & Dorks</div>
-                      </div>
-                    </button>
-
-                    <button
-                      onClick={() => {
-                        setReverseSearchInitialTab('quotes');
-                        setShowReverseSearch(true);
-                        setShowToolsMenu(false);
-                      }}
-                      className="w-full px-2.5 py-2 rounded-xl text-left text-xs font-medium text-neutral-200 hover:bg-neutral-800 hover:text-white flex items-center gap-2.5 transition-colors cursor-pointer"
-                    >
-                      <Quote className="w-4 h-4 text-amber-400" />
-                      <div>
-                        <div className="font-semibold">Harvester de Citações & Ontologia</div>
-                        <div className="text-[10px] text-neutral-400">ABNT NBR 6023, BibTeX, Wikidata e paralelos</div>
                       </div>
                     </button>
 
                     {item.type === 'img' && (
                       <button
                         onClick={() => {
-                          setShowAssetTreatmentsModal(true);
+                          setInspectorWorkspace('artist');
                           setShowToolsMenu(false);
                         }}
                         className="w-full px-2.5 py-2 rounded-xl text-left text-xs font-medium text-neutral-200 hover:bg-neutral-800 hover:text-white flex items-center gap-2.5 transition-colors cursor-pointer"
                       >
-                        <Wand2 className="w-4 h-4 text-cyan-400" />
+                        <Wand2 className="w-4 h-4 text-zinc-300" />
                         <div>
                           <div className="font-semibold">Tratativas de Ativos Pro</div>
                           <div className="text-[10px] text-neutral-400">Remover fundo (cutout), Favicons, Dark mode</div>
@@ -1121,7 +1068,7 @@ export const LightboxModal: React.FC<LightboxModalProps> = ({
                         }}
                         className="w-full px-2.5 py-2 rounded-xl text-left text-xs font-medium text-neutral-200 hover:bg-neutral-800 hover:text-white flex items-center gap-2.5 transition-colors cursor-pointer"
                       >
-                        <Music className="w-4 h-4 text-cyan-400" />
+                        <Music className="w-4 h-4 text-zinc-300" />
                         <div>
                           <div className="font-semibold">Extrair Audio do Video</div>
                           <div className="text-[10px] text-neutral-400">Salvar trilha sonora em arquivo</div>
@@ -1137,12 +1084,12 @@ export const LightboxModal: React.FC<LightboxModalProps> = ({
                     </div>
                     <button
                       onClick={() => {
-                        setShowDevTools(true);
+                        setInspectorWorkspace('dev');
                         setShowToolsMenu(false);
                       }}
                       className="w-full px-2.5 py-2 rounded-xl text-left text-xs font-medium text-neutral-200 hover:bg-neutral-800 hover:text-white flex items-center gap-2.5 transition-colors cursor-pointer"
                     >
-                      <Code className="w-4 h-4 text-blue-400" />
+                      <Code className="w-4 h-4 text-zinc-300" />
                       <div>
                         <div className="font-semibold">Painel DevTools Completo</div>
                         <div className="text-[10px] text-neutral-400">Picture tag, CSS, Base64, fetch code</div>
@@ -1160,7 +1107,7 @@ export const LightboxModal: React.FC<LightboxModalProps> = ({
                         }}
                         className="px-2 py-1.5 rounded-lg bg-neutral-800/80 hover:bg-neutral-700 text-neutral-300 text-[11px] font-medium flex items-center gap-1.5 cursor-pointer"
                       >
-                        <Code className="w-3 h-3 text-yellow-400" />
+                        <Code className="w-3 h-3 text-zinc-300" />
                         <span>Tag HTML</span>
                       </button>
                       <button
@@ -1171,7 +1118,7 @@ export const LightboxModal: React.FC<LightboxModalProps> = ({
                         className="px-2 py-1.5 rounded-lg bg-neutral-800/80 hover:bg-neutral-700 text-neutral-300 text-[11px] font-medium flex items-center gap-1.5 cursor-pointer"
                         title="Copiar Hash SHA-256"
                       >
-                        <Shield className="w-3 h-3 text-emerald-400" />
+                        <Shield className="w-3 h-3 text-zinc-300" />
                         <span>Hash SHA-256</span>
                       </button>
                     </div>
@@ -1184,12 +1131,12 @@ export const LightboxModal: React.FC<LightboxModalProps> = ({
                             onAnalyzeAI(item);
                             setShowToolsMenu(false);
                           }}
-                          className="w-full px-2.5 py-2 rounded-xl text-left text-xs font-bold text-white bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 flex items-center gap-2.5 shadow-md transition-all cursor-pointer"
+                          className="w-full px-2.5 py-2 rounded-xl text-left text-xs font-bold text-black bg-white hover:bg-zinc-200 flex items-center gap-2.5 shadow-sm transition-all cursor-pointer"
                         >
-                          <Sparkles className="w-4 h-4 text-cyan-200" />
+                          <Sparkles className="w-4 h-4 text-black" />
                           <div>
                             <div>Analisar com IA Multimodal</div>
-                            <div className="text-[10px] text-blue-100 font-normal">Extrair texto, OCR e contexto</div>
+                            <div className="text-[10px] text-zinc-700 font-normal">Extrair texto, OCR e contexto</div>
                           </div>
                         </button>
                       </>
@@ -1231,23 +1178,18 @@ export const LightboxModal: React.FC<LightboxModalProps> = ({
 
         </div>
       </div>
-
-      {/* Internal Modals for Lightbox */}
-      {showConverter && (
-        <ArtConverterModal
-          item={item}
-          isOpen={true}
-          onClose={() => setShowConverter(false)}
-        />
-      )}
-
-      {showDevTools && (
-        <DevToolsPanel
-          item={item}
-          isOpen={true}
-          onClose={() => setShowDevTools(false)}
-        />
-      )}
+      {/* Unified Inspector Sheet */}
+      <UnifiedInspectorSheet
+        item={item}
+        isOpen={Boolean(inspectorWorkspace)}
+        onClose={() => setInspectorWorkspace(null)}
+        workspace={inspectorWorkspace || 'user'}
+        onWorkspaceChange={(ws) => {
+          setInspectorWorkspace(ws);
+          if (onWorkspaceChange) onWorkspaceChange(ws);
+        }}
+        onDownload={onDownload}
+      />
 
       {showReverseSearch && (
         <NexusUnifiedDossierModal
@@ -1258,158 +1200,15 @@ export const LightboxModal: React.FC<LightboxModalProps> = ({
         />
       )}
 
-      {showAssetTreatmentsModal && item && (
-        <AssetTreatmentsModal
+      {/* Art Studio Canvas Modal */}
+      {showArtStudio && item && item.type === 'img' && (
+        <ArtStudioModal
           item={item}
           isOpen={true}
-          onClose={() => setShowAssetTreatmentsModal(false)}
+          onClose={() => setShowArtStudio(false)}
         />
       )}
 
-      {/* Modal: Engenharia Reversa de Prompt (Image-to-Prompt Studio) */}
-      {showPromptModal && (
-        <div 
-          className="fixed inset-0 z-[1000001] bg-black/80 backdrop-blur-md flex items-center justify-center p-4 animate-in fade-in duration-200 select-text"
-          onClick={(e) => {
-            if (e.target === e.currentTarget) setShowPromptModal(false);
-          }}
-        >
-          <div className="w-full max-w-xl bg-neutral-900 border border-neutral-800 rounded-2xl shadow-2xl overflow-hidden flex flex-col animate-in zoom-in-95 duration-200">
-            {/* Header */}
-            <div className="px-5 py-4 bg-neutral-950 border-b border-neutral-800 flex items-center justify-between">
-              <div className="flex items-center gap-2.5">
-                <div className="w-8 h-8 rounded-xl bg-cyan-500/15 border border-cyan-500/30 flex items-center justify-center text-cyan-400">
-                  <Sparkles className="w-4 h-4" />
-                </div>
-                <div>
-                  <h3 className="text-sm font-bold text-white flex items-center gap-2">
-                    <span>Engenharia Reversa de Prompt</span>
-                    <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-cyan-950/80 text-cyan-300 border border-cyan-500/30 font-bold">
-                      IA Generativa
-                    </span>
-                  </h3>
-                  <p className="text-[11px] text-neutral-400">Prompt gerado a partir da estética, iluminação e enquadramento da mídia</p>
-                </div>
-              </div>
-              <button
-                onClick={() => setShowPromptModal(false)}
-                className="p-1.5 rounded-xl text-neutral-400 hover:text-white hover:bg-neutral-800 transition-colors cursor-pointer"
-              >
-                <X className="w-4 h-4" />
-              </button>
-            </div>
-
-            {/* Engine Tabs */}
-            <div className="px-5 pt-4 pb-2 flex items-center justify-between gap-3">
-              <div className="flex items-center gap-1.5 bg-neutral-950 p-1 rounded-xl border border-neutral-800">
-                <button
-                  onClick={() => {
-                    setPromptEngine('midjourney');
-                    setEditablePrompt(midjourneyPrompt);
-                    copyToClipboard(midjourneyPrompt, 'midjourney');
-                  }}
-                  className={`px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-all cursor-pointer ${
-                    promptEngine === 'midjourney'
-                      ? 'bg-cyan-500 text-neutral-950 font-bold shadow-md shadow-cyan-500/20'
-                      : 'text-neutral-400 hover:text-neutral-200'
-                  }`}
-                >
-                  <Terminal className="w-3.5 h-3.5" />
-                  <span>Midjourney v6</span>
-                </button>
-                <button
-                  onClick={() => {
-                    setPromptEngine('flux');
-                    setEditablePrompt(fluxPrompt);
-                    copyToClipboard(fluxPrompt, 'flux');
-                  }}
-                  className={`px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-all cursor-pointer ${
-                    promptEngine === 'flux'
-                      ? 'bg-cyan-600 text-white shadow-md shadow-cyan-600/30'
-                      : 'text-neutral-400 hover:text-neutral-200'
-                  }`}
-                >
-                  <Sparkles className="w-3.5 h-3.5" />
-                  <span>Flux.1 / SDXL</span>
-                </button>
-              </div>
-
-              <span className="text-[11px] font-mono text-neutral-400">
-                Proporção: <strong className="text-white font-bold">{computedAspectRatio}</strong>
-              </span>
-            </div>
-
-            {/* Prompt Content Area */}
-            <div className="p-5 space-y-3">
-              <div className="relative">
-                <textarea
-                  value={editablePrompt}
-                  onChange={(e) => setEditablePrompt(e.target.value)}
-                  rows={4}
-                  className="w-full p-3.5 rounded-xl bg-neutral-950 border border-neutral-800 text-xs font-mono text-neutral-200 leading-relaxed focus:border-cyan-500 focus:outline-none resize-none selection:bg-cyan-500/30"
-                  placeholder="Prompt gerado pela IA..."
-                />
-              </div>
-
-              {/* Parameter tags */}
-              <div className="flex flex-wrap items-center gap-1.5">
-                <span className="text-[10px] font-mono px-2 py-0.5 rounded-md bg-neutral-800 text-neutral-300 border border-neutral-700">
-                  --ar {computedAspectRatio}
-                </span>
-                <span className="text-[10px] font-mono px-2 py-0.5 rounded-md bg-neutral-800 text-neutral-300 border border-neutral-700">
-                  --v 6.0
-                </span>
-                <span className="text-[10px] font-mono px-2 py-0.5 rounded-md bg-neutral-800 text-neutral-300 border border-neutral-700">
-                  --style raw
-                </span>
-                <span className="text-[10px] font-mono px-2 py-0.5 rounded-md bg-neutral-800 text-neutral-300 border border-neutral-700">
-                  8k photorealistic
-                </span>
-              </div>
-            </div>
-
-            {/* Footer Actions */}
-            <div className="px-5 py-3.5 bg-neutral-950 border-t border-neutral-800 flex items-center justify-between gap-3">
-              <div className="text-[11px] text-neutral-400 flex items-center gap-1">
-                {copiedState === promptEngine ? (
-                  <span className="text-emerald-400 font-semibold flex items-center gap-1">
-                    <Check className="w-3.5 h-3.5" />
-                    Copiado para a área de transferência!
-                  </span>
-                ) : (
-                  <span>Clique em copiar ou edite livremente</span>
-                )}
-              </div>
-
-              <div className="flex items-center gap-2">
-                <button
-                  onClick={() => setShowPromptModal(false)}
-                  className="px-3 py-1.5 rounded-xl text-neutral-400 hover:text-white hover:bg-neutral-800 text-xs font-medium transition-colors cursor-pointer"
-                >
-                  Fechar
-                </button>
-
-                <button
-                  onClick={() => copyToClipboard(editablePrompt, promptEngine)}
-                  className="px-4 py-2 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-neutral-950 text-xs font-bold flex items-center gap-1.5 shadow-md shadow-cyan-950/40 transition-all cursor-pointer active:scale-95"
-                >
-                  {copiedState === promptEngine ? (
-                    <>
-                      <Check className="w-3.5 h-3.5 text-white" />
-                      <span>Copiado!</span>
-                    </>
-                  ) : (
-                    <>
-                      <Copy className="w-3.5 h-3.5" />
-                      <span>Copiar Prompt</span>
-                    </>
-                  )}
-                </button>
-              </div>
-            </div>
-          </div>
-        </div>
-      )}
     </div>
   );
 };

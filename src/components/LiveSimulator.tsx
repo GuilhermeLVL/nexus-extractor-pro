@@ -3,8 +3,6 @@ import { SIMULATED_WEBSITES } from '../data/simulatedSites';
 import { MediaItem, SimulatedWebsite } from '../types';
 import { NexusExtractorDock } from './NexusExtractorDock';
 import { LightboxModal } from './LightboxModal';
-import { ArtStudioModal } from './ArtStudioModal';
-import { AiAnalysisModal } from './AiAnalysisModal';
 import { InlineMediaAccordion } from './InlineMediaAccordion';
 import { NexusLensOverlay } from './NexusLensOverlay';
 import { NexusUnifiedDossierModal } from './NexusUnifiedDossierModal';
@@ -34,8 +32,6 @@ export const LiveSimulator: React.FC = () => {
   
   // Workspace State
   const [workspace, setWorkspace] = useState<'user' | 'artist' | 'dev' | 'researcher'>('user');
-  const [activeArtMedia, setActiveArtMedia] = useState<MediaItem | null>(null);
-  const [activeAiMedia, setActiveAiMedia] = useState<MediaItem | null>(null);
 
   // Sniper Tooltip State
   const [sniperTarget, setSniperTarget] = useState<{ src: string, type: 'img' | 'video', x: number, y: number, id: string } | null>(null);
@@ -208,12 +204,17 @@ export const LiveSimulator: React.FC = () => {
     scanSimulatedPage();
   }, [activeSiteIndex]);
 
+  // Rescan whenever comments expand/collapse
+  useEffect(() => {
+    scanSimulatedPage();
+  }, [expandedComments]);
+
   // Handle Deep Miner: Auto-expanding comments
   const handleToggleComments = (postId: string) => {
-    setExpandedComments((prev) => {
-      const next = { ...prev, [postId]: !prev[postId] };
-      return next;
-    });
+    setExpandedComments((prev) => ({
+      ...prev,
+      [postId]: !prev[postId],
+    }));
   };
 
   // Auto-Miner Loop
@@ -845,8 +846,11 @@ export const LiveSimulator: React.FC = () => {
                               }}
                               onDownload={handleDownloadSingle}
                               onReverseSearch={handleOpenItemDossier}
-                              onAnalyzeAI={(item) => setActiveAiMedia(item)}
-                              onOpenArtStudio={(item) => setActiveArtMedia(item)}
+                              onAnalyzeAI={(item) => handleOpenItemDossier(item)}
+                              onOpenArtStudio={(item) => {
+                                setWorkspace('artist');
+                                openLightbox(item);
+                              }}
                               onOpenLightbox={(item) => openLightbox(item)}
                               isDark={isDark}
                             />
@@ -945,7 +949,7 @@ export const LiveSimulator: React.FC = () => {
               onToggleSniperMode={() => setIsSniperMode(!isSniperMode)}
               workspace={workspace}
               onWorkspaceChange={setWorkspace}
-              onOpenArtStudio={setActiveArtMedia}
+              onOpenArtStudio={() => setWorkspace('artist')}
               onTriggerPiP={handleTriggerPiP}
               onSyncPlay={handleSyncPlay}
             />
@@ -971,28 +975,10 @@ export const LiveSimulator: React.FC = () => {
           onDownload={handleDownloadSingle}
           workspace={workspace}
           onWorkspaceChange={setWorkspace}
-          onOpenArtStudio={setActiveArtMedia}
+          onOpenArtStudio={() => setWorkspace('artist')}
           onTriggerPiP={handleTriggerPiP}
           onSyncPlay={handleSyncPlay}
         />
-
-        {/* Art Studio Modal */}
-        {activeArtMedia && (
-          <ArtStudioModal
-            item={activeArtMedia}
-            isOpen={true}
-            onClose={() => setActiveArtMedia(null)}
-          />
-        )}
-
-        {/* AI Vision Multimodal Analysis Modal */}
-        {activeAiMedia && (
-          <AiAnalysisModal
-            item={activeAiMedia}
-            isOpen={true}
-            onClose={() => setActiveAiMedia(null)}
-          />
-        )}
 
         {/* Nexus Unified Dossier & Reverse Search Modal */}
         <NexusUnifiedDossierModal

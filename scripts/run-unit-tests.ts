@@ -12,6 +12,10 @@ import {
 } from '../src/utils/forensicsAndProcessing';
 import fs from 'fs';
 import path from 'path';
+import React from 'react';
+import { renderToString } from 'react-dom/server';
+import { UnifiedInspectorSheet } from '../src/components/UnifiedInspectorSheet';
+import { NexusUnifiedDossierModal } from '../src/components/NexusUnifiedDossierModal';
 
 async function runAllTests() {
   console.log('========================================================');
@@ -130,40 +134,76 @@ async function runAllTests() {
   assert(detectColorHue('#050505') === 'dark', '#050505 mapeado como Escuro/Preto');
   assert(detectColorHue('#ffffff') === 'light', '#ffffff mapeado como Claro/Branco');
 
-  // TEST 9: Motor Semântico TF-IDF & Paralelos Conceituais (Spec: conceptual-parallel-engine)
-  console.log('\n[9/10] Testando Motor Semântico TF-IDF e Paralelos Conceituais...');
-  const { extractKeywords, findConceptParallels, generateCitations } = await import('../src/utils/semanticSimilarity');
-  const samplePhrase = "A brevidade e o fluxo do tempo determinam a sabedoria da vida e a urgência da virtude moral";
-  const keywords = extractKeywords(samplePhrase);
-  assert(Array.isArray(keywords) && keywords.length > 0, `Palavras-chave extraídas com sucesso: [${keywords.join(', ')}]`);
-  assert(!keywords.includes('e') && !keywords.includes('do') && !keywords.includes('da'), 'Stopwords filtradas rigorosamente pelo TF-IDF');
-
-  const senecaQuote = {
-    id: 'test-q1',
-    text: 'A sorte é o que acontece quando a preparação encontra a oportunidade.',
-    author: 'Sêneca',
-    work: 'Epístolas Morais a Lucílio',
-    year: 'c. 65 d.C.',
-    context: 'Estoicismo Romano',
-    wikiquoteUrl: 'https://pt.wikiquote.org/wiki/S%C3%AAneca'
+  // TEST 9: Gerador de Dorks Forenses OSINT (Google, Twitter, Reddit)
+  console.log('\n[9/10] Testando Gerador de Dorks de Investigação OSINT...');
+  const { generateOSINTDorks } = await import('../src/utils/forensicsAndProcessing');
+  const mockMediaItem = {
+    id: 1,
+    src: 'https://images.unsplash.com/photo-test-forensic.jpg',
+    type: 'img' as const,
+    title: 'Fotografia Conceitual Minimalista',
+    alt: 'Retrato de arquitetura contemporânea',
+    sourceDomain: 'unsplash.com',
+    contextualData: {
+      author: {
+        name: 'Elena Rostova',
+        handle: '@erostova',
+      },
+      caption: 'Estruturas de concreto aparente e sombras alongadas na cidade',
+    },
   };
-  const parallels = findConceptParallels(senecaQuote);
-  assert(Array.isArray(parallels) && parallels.length > 0, `Paralelos encontrados: ${parallels.length}`);
-  assert(parallels[0].similarityScore >= 70, `Score de similaridade válido (${parallels[0].similarityScore}%)`);
-  assert(parallels[0].authors.length > 0, `Autores correlatos mapeados: ${parallels[0].authors.join(', ')}`);
+  const dorks = generateOSINTDorks(mockMediaItem);
+  assert(Array.isArray(dorks) && dorks.length >= 3, `Gerou ${dorks.length} dorks de investigação OSINT`);
+  assert(dorks.some(d => d.engine === 'google'), 'Contém dorks específicos para o Google');
+  assert(dorks.some(d => d.engine === 'twitter'), 'Contém dorks específicos para o Twitter / X');
+  assert(dorks.some(d => d.query.includes('Elena Rostova')), 'Dorks indexam nome do autor');
 
-  // TEST 10: Formatador Acadêmico ABNT, APA, Chicago, BibTeX e Markdown (Spec: academic-citation-export)
-  console.log('\n[10/10] Testando Gerador de Citações Acadêmicas (ABNT NBR 6023 / APA / BibTeX / Markdown)...');
-  const citations = generateCitations(senecaQuote, 'https://pt.wikiquote.org/wiki/S%C3%AAneca', 'Epístolas Morais a Lucílio');
-  assert(citations.abnt.includes('SÊNECA') && citations.abnt.includes('Epístolas Morais a Lucílio') && citations.abnt.includes('Acesso em:'), 'ABNT NBR 6023 sintaticamente válida com autor em caixa alta e data de acesso');
-  assert(citations.apa.includes('Sênega') || citations.apa.includes('SÊNECA') || citations.apa.includes('Retirado de'), 'APA 7th edition contém menção à fonte e ano');
-  assert(citations.chicago.includes('Sêneca') && citations.chicago.includes('acessado em'), 'Chicago Manual of Style formatado com aspas e título');
-  assert(citations.bibtex.startsWith('@misc{') && citations.bibtex.includes('author') && citations.bibtex.includes('title'), 'BibTeX formatado como entry válida para LaTeX');
-  assert(citations.markdown.includes('> "') && citations.markdown.includes('[[Sêneca]]'), 'Nota Markdown contém citação indentada e WikiLink [[Autor]] para Obsidian/Notion');
+  // TEST 10: Extração Cromática Avançada & Resiliência SVG
+  console.log('\n[10/11] Testando Otimização e Conversão de SVG para Componente React JSX...');
+  const advancedSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/></svg>`;
+  const optResult = sanitizeAndOptimizeSvg(advancedSvg);
+  assert(optResult.reactComponent.includes('strokeWidth='), 'Converteu stroke-width para strokeWidth');
+  assert(optResult.reactComponent.includes('strokeLinecap='), 'Converteu stroke-linecap para strokeLinecap');
+  assert(optResult.reactComponent.includes('strokeLinejoin='), 'Converteu stroke-linejoin para strokeLinejoin');
+  assert(optResult.cleanSvg.includes('viewBox="0 0 24 24"'), 'Preservou viewBox correta');
 
-  const { getPhilosopherProfile } = await import('../src/services/wikidataService');
-  const profile = await getPhilosopherProfile('Sêneca');
-  assert(profile !== null && profile.wikidataId === 'Q2054', 'Perfil ontológico de Sêneca resolvido via Wikidata (Q2054)');
+  // TEST 11: Renderização Sem Crash dos Componentes React Unificados
+  console.log('\n[11/11] Testando Renderização dos Componentes React Unificados (Smoke Test)...');
+  const mockMedia = {
+    id: 'test-smoke-1',
+    type: 'img' as const,
+    src: 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe',
+    width: 1920,
+    height: 1080,
+    title: 'Asset Teste de Estabilidade',
+    alt: 'Cyberpunk Asset',
+    sourceDomain: 'unsplash.com'
+  };
+
+  const wsList: Array<'user' | 'artist' | 'dev' | 'researcher'> = ['user', 'artist', 'dev', 'researcher'];
+  for (const ws of wsList) {
+    const htmlSheet = renderToString(
+      React.createElement(UnifiedInspectorSheet, {
+        item: mockMedia,
+        isOpen: true,
+        onClose: () => {},
+        workspace: ws,
+        onWorkspaceChange: () => {},
+        onDownload: () => {}
+      })
+    );
+    assert(htmlSheet.length > 500, `UnifiedInspectorSheet renderizou no modo '${ws}' (${htmlSheet.length} bytes)`);
+  }
+
+  const htmlDossier = renderToString(
+    React.createElement(NexusUnifiedDossierModal, {
+      isOpen: true,
+      onClose: () => {},
+      item: mockMedia,
+      initialTab: 'dossier'
+    })
+  );
+  assert(htmlDossier.length > 1000, `NexusUnifiedDossierModal renderizou o laudo com sucesso (${htmlDossier.length} bytes)`);
 
   console.log('\n========================================================');
   console.log(`📊 RESULTADO FINAL: ${passed} PASSOU | ${failed} FALHOU`);

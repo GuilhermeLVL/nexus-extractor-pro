@@ -3,18 +3,14 @@ import {
   Compass, X, RefreshCw, Calendar, Globe, Shield, 
   ExternalLink, Copy, Check, Layers, Search, 
   Hash, Palette, ArrowUpRight, MessageSquare, 
-  Users, BarChart3, Plus, Link2, Quote, Download,
-  Sparkles, CheckCircle2, AlertCircle, Key, BookOpen,
-  ThumbsUp, ThumbsDown, Activity, Cpu, BookmarkCheck, FileText
+  Users, BarChart3, Plus, Link2, Download,
+  Sparkles, CheckCircle2, AlertCircle, Key, Quote,
+  ThumbsUp, ThumbsDown, Activity, Cpu, FileText
 } from 'lucide-react';
 import { 
-  MediaItem, NexusOriginDossier, QuoteItem, PhilosopherProfile, 
-  ConceptParallel, CitationExport 
+  MediaItem, NexusOriginDossier 
 } from '../types';
 import { extractCleanSearchKeywords } from '../services/liveOsintHarvester';
-import { searchQuotes, resolveQuoteFromText, CANON_DATABASE } from '../services/quoteKnowledgeService';
-import { getPhilosopherProfile } from '../services/wikidataService';
-import { findConceptParallels, generateCitations } from '../utils/semanticSimilarity';
 import { telemetry } from '../services/telemetryService';
 
 export interface NexusUnifiedDossierModalProps {
@@ -24,7 +20,7 @@ export interface NexusUnifiedDossierModalProps {
   croppedImageUrl?: string | null;
   dimensions?: string;
   contextTitle?: string;
-  initialTab?: 'reverse-search' | 'dossier' | 'community' | 'quotes' | 'reverse';
+  initialTab?: 'reverse-search' | 'dossier' | 'community' | 'reverse';
   mediaList?: any[];
   item?: MediaItem | null;
 }
@@ -45,7 +41,9 @@ export const NexusUnifiedDossierModal: React.FC<NexusUnifiedDossierModalProps> =
   const effectiveDims = dimensions || (item?.width && item?.height ? `${item.width}x${item.height}px` : '480x480px');
   const effectiveTitle = contextTitle || item?.alt || item?.title || 'Mídia Web Selecionada';
 
-  const [activeTab, setActiveTab] = useState<'reverse-search' | 'dossier' | 'community' | 'quotes' | 'reverse'>(initialTab as any);
+  const [activeTab, setActiveTab] = useState<'reverse-search' | 'dossier' | 'community' | 'reverse'>(
+    initialTab === ('quotes' as any) ? 'dossier' : (initialTab as any)
+  );
   const [loading, setLoading] = useState<boolean>(true);
   const [dossier, setDossier] = useState<NexusOriginDossier | null>(null);
   const [copiedMarkdown, setCopiedMarkdown] = useState<boolean>(false);
@@ -53,14 +51,6 @@ export const NexusUnifiedDossierModal: React.FC<NexusUnifiedDossierModalProps> =
   const [newSourceUrl, setNewSourceUrl] = useState<string>('');
   const [scrapingSource, setScrapingSource] = useState<boolean>(false);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
-
-  // Módulo de Citações & Ontologia
-  const [quotesList, setQuotesList] = useState<QuoteItem[]>(CANON_DATABASE);
-  const [selectedQuote, setSelectedQuote] = useState<QuoteItem>(CANON_DATABASE[0]);
-  const [quoteSearchQuery, setQuoteSearchQuery] = useState<string>('');
-  const [authorProfile, setAuthorProfile] = useState<PhilosopherProfile | null>(null);
-  const [copiedCitationFormat, setCopiedCitationFormat] = useState<string | null>(null);
-  const [searchingQuotes, setSearchingQuotes] = useState<boolean>(false);
 
   // Telemetria LLMOps & Feedback
   const [currentTelemetryId, setCurrentTelemetryId] = useState<string | null>(null);
@@ -128,6 +118,20 @@ export const NexusUnifiedDossierModal: React.FC<NexusUnifiedDossierModalProps> =
       setActiveTab(initialTab);
     }
   }, [initialTab, isOpen]);
+
+  // Fechamento confiável por tecla Escape com captura prioritária
+  useEffect(() => {
+    if (!isOpen) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        e.stopPropagation();
+        onClose();
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown, true);
+    return () => window.removeEventListener('keydown', handleKeyDown, true);
+  }, [isOpen, onClose]);
 
   useEffect(() => {
     if (!isOpen || !targetUrl) return;
@@ -340,46 +344,6 @@ export const NexusUnifiedDossierModal: React.FC<NexusUnifiedDossierModalProps> =
     };
   }, [isOpen, targetUrl, effectiveTitle, effectiveDims]);
 
-  // Citações geradas em múltiplos padrões acadêmicos
-  const citations = useMemo(() => {
-    return generateCitations(selectedQuote, targetUrl, effectiveTitle);
-  }, [selectedQuote, targetUrl, effectiveTitle]);
-
-  const conceptParallels = useMemo(() => {
-    return findConceptParallels(selectedQuote);
-  }, [selectedQuote]);
-
-  useEffect(() => {
-    if (selectedQuote?.author) {
-      getPhilosopherProfile(selectedQuote.author).then(setAuthorProfile);
-    }
-  }, [selectedQuote]);
-
-  const handleSearchQuotes = async (q: string) => {
-    setQuoteSearchQuery(q);
-    if (!q.trim()) {
-      setQuotesList(CANON_DATABASE);
-      return;
-    }
-    setSearchingQuotes(true);
-    try {
-      const results = await searchQuotes(q);
-      setQuotesList(results);
-      if (results.length > 0) {
-        setSelectedQuote(results[0]);
-      }
-    } finally {
-      setSearchingQuotes(false);
-    }
-  };
-
-  const handleCopyCitation = (text: string, format: string) => {
-    navigator.clipboard.writeText(text);
-    setCopiedCitationFormat(format);
-    showToast(`Citação ${format.toUpperCase()} copiada!`);
-    setTimeout(() => setCopiedCitationFormat(null), 2000);
-  };
-
   const handleFeedback = (type: 'positive' | 'negative') => {
     setFeedbackState(type);
     if (currentTelemetryId) {
@@ -466,12 +430,15 @@ export const NexusUnifiedDossierModal: React.FC<NexusUnifiedDossierModalProps> =
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-[60] flex items-center justify-center p-4 sm:p-6 bg-black/60 backdrop-blur-sm animate-in fade-in duration-200">
+    <div 
+      onClick={onClose}
+      className="fixed inset-0 z-[80] flex items-center justify-center p-4 sm:p-6 bg-black/80 backdrop-blur-md animate-in fade-in duration-200"
+    >
       
       {/* Toast flutuante */}
       {toastMessage && (
-        <div className="absolute top-6 left-1/2 -translate-x-1/2 z-50 flex items-center gap-2 px-4 py-2 rounded-lg bg-cyan-500 text-slate-950 font-bold text-xs shadow-2xl backdrop-blur-md animate-in fade-in slide-in-from-top-2">
-          <CheckCircle2 className="w-4 h-4 text-slate-950" />
+        <div className="absolute top-6 left-1/2 -translate-x-1/2 z-50 flex items-center gap-2 px-4 py-2 rounded-lg bg-white text-black font-bold text-xs shadow-2xl backdrop-blur-md animate-in fade-in slide-in-from-top-2">
+          <CheckCircle2 className="w-4 h-4 text-black" />
           <span>{toastMessage}</span>
         </div>
       )}
@@ -479,25 +446,25 @@ export const NexusUnifiedDossierModal: React.FC<NexusUnifiedDossierModalProps> =
       {/* Modal Container Unificado */}
       <div 
         onClick={(e) => e.stopPropagation()}
-        className="relative w-full max-w-4xl max-h-[90vh] bg-slate-900 border border-slate-700/80 rounded-2xl shadow-2xl flex flex-col overflow-hidden text-slate-200 animate-in zoom-in-95 duration-200"
+        className="relative w-full max-w-4xl max-h-[90vh] bg-zinc-950 border border-white/15 rounded-2xl shadow-2xl flex flex-col overflow-hidden text-zinc-200 animate-in zoom-in-95 duration-200"
       >
         
         {/* Modal Header */}
-        <div className="p-4 border-b border-slate-800 flex items-center justify-between bg-slate-950/70">
+        <div className="p-4 border-b border-white/10 flex items-center justify-between bg-zinc-950">
           <div className="flex items-center gap-3">
-            <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-cyan-500 to-indigo-600 flex items-center justify-center text-white shadow-lg shadow-cyan-500/25">
-              <Compass className="w-5 h-5" />
+            <div className="w-9 h-9 rounded-xl bg-white text-black flex items-center justify-center font-bold shadow-sm">
+              <Compass className="w-5 h-5 stroke-[2.5]" />
             </div>
             <div>
               <div className="flex items-center gap-2">
                 <h2 className="text-base font-bold text-white tracking-tight">
                   Nexus Intelligence Suite
                 </h2>
-                <span className="text-[10px] px-2 py-0.5 rounded-full bg-cyan-500/20 text-cyan-300 font-semibold border border-cyan-500/30">
+                <span className="text-[10px] px-2 py-0.5 rounded-full bg-white/10 text-white font-mono font-semibold border border-white/20">
                   OSINT v2.0
                 </span>
               </div>
-              <p className="text-xs text-slate-400">Metabusca reversa unificada, extração de proveniência & análise de comunidades</p>
+              <p className="text-xs text-zinc-400">Metabusca reversa unificada, extração de proveniência & análise de comunidades</p>
             </div>
           </div>
 
@@ -507,20 +474,16 @@ export const NexusUnifiedDossierModal: React.FC<NexusUnifiedDossierModalProps> =
                 setTempApiKey(apiKey);
                 setShowKeyModal(true);
               }}
-              className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold border transition-all ${
-                apiKey
-                  ? 'bg-emerald-950/60 border-emerald-500/40 text-emerald-300 hover:bg-emerald-900/60'
-                  : 'bg-slate-800/80 border-slate-700 text-slate-300 hover:bg-slate-700 hover:text-white'
-              }`}
+              className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold border border-white/15 bg-zinc-900 hover:bg-zinc-800 text-zinc-200 hover:text-white transition-all cursor-pointer"
               title="Configurar Chave Google Gemini API para IA Multimodal"
             >
-              <Key className="w-3.5 h-3.5 text-cyan-400" />
+              <Key className="w-3.5 h-3.5 text-zinc-300" />
               <span className="hidden sm:inline">{apiKey ? 'IA Gemini Ativa' : 'Motor OSINT (Add IA)'}</span>
             </button>
 
             <button 
               onClick={onClose}
-              className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition-colors"
+              className="p-1.5 rounded-lg text-zinc-400 hover:text-white hover:bg-zinc-800 transition-colors cursor-pointer"
               title="Fechar (Esc)"
             >
               <X className="w-5 h-5" />
@@ -530,50 +493,50 @@ export const NexusUnifiedDossierModal: React.FC<NexusUnifiedDossierModalProps> =
 
         {/* Modal de Configuração de Chave Gemini */}
         {showKeyModal && (
-          <div className="absolute inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4 animate-in fade-in duration-150">
-            <div className="bg-slate-900 border border-slate-700 rounded-xl p-5 max-w-md w-full shadow-2xl space-y-4">
-              <div className="flex items-center justify-between border-b border-slate-800 pb-3">
+          <div className="absolute inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 animate-in fade-in duration-150">
+            <div className="bg-zinc-900 border border-white/15 rounded-xl p-5 max-w-md w-full shadow-2xl space-y-4">
+              <div className="flex items-center justify-between border-b border-white/10 pb-3">
                 <div className="flex items-center gap-2">
-                  <Key className="w-4 h-4 text-cyan-400" />
+                  <Key className="w-4 h-4 text-white" />
                   <h3 className="text-sm font-bold text-white">Chave de API Gemini (Opcional)</h3>
                 </div>
                 <button
                   onClick={() => setShowKeyModal(false)}
-                  className="text-slate-400 hover:text-white"
+                  className="text-zinc-400 hover:text-white cursor-pointer"
                 >
                   <X className="w-4 h-4" />
                 </button>
               </div>
-              <p className="text-xs text-slate-300 leading-relaxed">
+              <p className="text-xs text-zinc-300 leading-relaxed">
                 Insira sua chave da API do Google Gemini para habilitar a visão multimodal Gemini 2.5 Flash Vision. Se nenhuma chave for configurada, o Nexus operará no modo <strong>OSINT em Tempo Real</strong> (raspagem aberta e Wikipedia REST sem limites).
               </p>
               <div className="space-y-2">
-                <label className="text-[11px] font-semibold text-slate-400">Gemini API Key</label>
+                <label className="text-[11px] font-semibold text-zinc-400">Gemini API Key</label>
                 <input
                   type="password"
                   value={tempApiKey}
                   onChange={(e) => setTempApiKey(e.target.value)}
                   placeholder="AIzaSy..."
-                  className="w-full px-3 py-2 bg-slate-950 border border-slate-700 rounded-lg text-xs text-white placeholder-slate-600 focus:outline-none focus:border-cyan-400 font-mono"
+                  className="w-full px-3 py-2 bg-black border border-white/20 rounded-lg text-xs text-white placeholder-zinc-600 focus:outline-none focus:border-white font-mono"
                 />
               </div>
               <div className="flex items-center justify-between pt-2">
                 <button
                   onClick={() => handleSaveApiKey('')}
-                  className="text-xs text-rose-400 hover:underline"
+                  className="text-xs text-zinc-400 hover:text-white hover:underline cursor-pointer"
                 >
                   Remover Chave
                 </button>
                 <div className="flex gap-2">
                   <button
                     onClick={() => setShowKeyModal(false)}
-                    className="px-3 py-1.5 rounded-lg bg-slate-800 text-slate-300 hover:bg-slate-700 text-xs font-semibold"
+                    className="px-3 py-1.5 rounded-lg bg-zinc-800 text-zinc-300 hover:bg-zinc-700 text-xs font-semibold cursor-pointer"
                   >
                     Cancelar
                   </button>
                   <button
                     onClick={() => handleSaveApiKey(tempApiKey)}
-                    className="px-4 py-1.5 rounded-lg bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold text-xs shadow-lg transition-all"
+                    className="px-4 py-1.5 rounded-lg bg-white hover:bg-zinc-200 text-black font-semibold text-xs shadow-md transition-all cursor-pointer"
                   >
                     Salvar Chave
                   </button>
@@ -584,7 +547,7 @@ export const NexusUnifiedDossierModal: React.FC<NexusUnifiedDossierModalProps> =
         )}
 
         {/* Sub-Header: Preview do Ativo + Navegação em Abas */}
-        <div className="p-4 bg-slate-950/40 border-b border-slate-800/80 flex flex-col sm:flex-row gap-4 items-center justify-between">
+        <div className="p-4 bg-zinc-950/80 border-b border-white/10 flex flex-col sm:flex-row gap-4 items-center justify-between">
           
           {/* Card Resumido da Imagem */}
           <div className="flex items-center gap-3 w-full sm:w-auto">
@@ -592,34 +555,34 @@ export const NexusUnifiedDossierModal: React.FC<NexusUnifiedDossierModalProps> =
               <img 
                 src={targetUrl} 
                 alt="Asset investigado"
-                className="w-12 h-12 rounded-lg object-cover border border-slate-700 shrink-0 shadow-inner"
+                className="w-12 h-12 rounded-lg object-cover border border-white/15 shrink-0 shadow-inner"
               />
             ) : (
-              <div className="w-12 h-12 rounded-lg bg-slate-800 flex items-center justify-center text-slate-500 shrink-0">
+              <div className="w-12 h-12 rounded-lg bg-zinc-900 border border-white/10 flex items-center justify-center text-zinc-500 shrink-0">
                 <Layers className="w-5 h-5" />
               </div>
             )}
             <div className="min-w-0 flex-1 sm:max-w-xs">
               <p className="text-xs font-semibold text-white truncate">{effectiveTitle}</p>
               <div className="flex items-center gap-2 mt-0.5">
-                <span className="text-[10px] font-mono px-1.5 py-0.2 rounded bg-slate-800 text-cyan-400 border border-slate-700">
+                <span className="text-[10px] font-mono px-1.5 py-0.2 rounded bg-zinc-900 text-zinc-300 border border-white/10">
                   {effectiveDims}
                 </span>
-                <span className="text-[10px] text-emerald-400 flex items-center gap-0.5">
-                  <Shield className="w-2.5 h-2.5" /> Verificado
+                <span className="text-[10px] text-zinc-300 flex items-center gap-0.5 font-medium">
+                  <Shield className="w-2.5 h-2.5 text-white" /> Verificado
                 </span>
               </div>
             </div>
           </div>
 
           {/* Abas Unificadas */}
-          <div className="flex p-1 rounded-xl bg-slate-900 border border-slate-800 gap-1 text-xs w-full sm:w-auto">
+          <div className="flex p-1 rounded-xl bg-zinc-900/90 border border-white/10 gap-1 text-xs w-full sm:w-auto">
             <button
               onClick={() => setActiveTab('reverse-search')}
-              className={`flex-1 sm:flex-initial py-1.5 px-3 rounded-lg font-semibold flex items-center justify-center gap-1.5 transition-all ${
+              className={`flex-1 sm:flex-initial py-1.5 px-3 rounded-lg font-semibold flex items-center justify-center gap-1.5 transition-all cursor-pointer ${
                 activeTab === 'reverse-search'
-                  ? 'bg-cyan-500/20 text-cyan-300 border border-cyan-500/30 shadow-sm'
-                  : 'text-slate-400 hover:text-slate-200'
+                  ? 'bg-white text-black shadow-xs'
+                  : 'text-zinc-400 hover:text-white'
               }`}
             >
               <Search className="w-3.5 h-3.5" />
@@ -628,10 +591,10 @@ export const NexusUnifiedDossierModal: React.FC<NexusUnifiedDossierModalProps> =
 
             <button
               onClick={() => setActiveTab('dossier')}
-              className={`flex-1 sm:flex-initial py-1.5 px-3 rounded-lg font-semibold flex items-center justify-center gap-1.5 transition-all ${
+              className={`flex-1 sm:flex-initial py-1.5 px-3 rounded-lg font-semibold flex items-center justify-center gap-1.5 transition-all cursor-pointer ${
                 activeTab === 'dossier'
-                  ? 'bg-cyan-500/20 text-cyan-300 border border-cyan-500/30 shadow-sm'
-                  : 'text-slate-400 hover:text-slate-200'
+                  ? 'bg-white text-black shadow-xs'
+                  : 'text-zinc-400 hover:text-white'
               }`}
             >
               <Compass className="w-3.5 h-3.5" />
@@ -640,34 +603,21 @@ export const NexusUnifiedDossierModal: React.FC<NexusUnifiedDossierModalProps> =
 
             <button
               onClick={() => setActiveTab('community')}
-              className={`flex-1 sm:flex-initial py-1.5 px-3 rounded-lg font-semibold flex items-center justify-center gap-1.5 transition-all ${
+              className={`flex-1 sm:flex-initial py-1.5 px-3 rounded-lg font-semibold flex items-center justify-center gap-1.5 transition-all cursor-pointer ${
                 activeTab === 'community'
-                  ? 'bg-cyan-500/20 text-cyan-300 border border-cyan-500/30 shadow-sm'
-                  : 'text-slate-400 hover:text-slate-200'
+                  ? 'bg-white text-black shadow-xs'
+                  : 'text-zinc-400 hover:text-white'
               }`}
             >
               <MessageSquare className="w-3.5 h-3.5" />
               <span>Voz da Comunidade</span>
               {(dossier?.curatedComments?.length || 0) > 0 && (
-                <span className="text-[9px] px-1.5 py-0.2 rounded-full bg-cyan-400/20 text-cyan-300 font-bold">
+                <span className={`text-[9px] px-1.5 py-0.2 rounded-full font-bold font-mono ${
+                  activeTab === 'community' ? 'bg-black text-white' : 'bg-zinc-800 text-zinc-300'
+                }`}>
                   {dossier?.curatedComments?.length}
                 </span>
               )}
-            </button>
-
-            <button
-              onClick={() => setActiveTab('quotes')}
-              className={`flex-1 sm:flex-initial py-1.5 px-3 rounded-lg font-semibold flex items-center justify-center gap-1.5 transition-all ${
-                activeTab === 'quotes'
-                  ? 'bg-amber-500/20 text-amber-300 border border-amber-500/30 shadow-sm'
-                  : 'text-slate-400 hover:text-slate-200'
-              }`}
-            >
-              <BookOpen className="w-3.5 h-3.5" />
-              <span>Citações & Ontologia</span>
-              <span className="text-[9px] px-1.5 py-0.2 rounded-full bg-amber-400/20 text-amber-300 font-bold">
-                ABNT
-              </span>
             </button>
           </div>
         </div>
@@ -679,12 +629,12 @@ export const NexusUnifiedDossierModal: React.FC<NexusUnifiedDossierModalProps> =
           {loading && (
             <div className="py-16 flex flex-col items-center justify-center text-center space-y-3">
               <div className="relative">
-                <div className="w-12 h-12 rounded-full border-2 border-cyan-500/20 border-t-cyan-400 animate-spin" />
-                <Sparkles className="w-5 h-5 text-cyan-400 absolute inset-0 m-auto animate-pulse" />
+                <div className="w-12 h-12 rounded-full border-2 border-white/20 border-t-white animate-spin" />
+                <Sparkles className="w-5 h-5 text-white absolute inset-0 m-auto animate-pulse" />
               </div>
               <div>
-                <p className="text-sm font-semibold text-slate-200">Minerando inteligência e proveniência...</p>
-                <p className="text-xs text-slate-400 mt-1">Consultando assinatura perceptual, motores reversos e debates públicos</p>
+                <p className="text-sm font-semibold text-zinc-200">Minerando inteligência e proveniência...</p>
+                <p className="text-xs text-zinc-400 mt-1">Consultando assinatura perceptual, motores reversos e debates públicos</p>
               </div>
             </div>
           )}
@@ -695,13 +645,13 @@ export const NexusUnifiedDossierModal: React.FC<NexusUnifiedDossierModalProps> =
               {activeTab === 'reverse-search' && (
                 <div className="space-y-4">
                   {/* Grade de Motores Especializados */}
-                  <div className="p-4 rounded-xl bg-slate-950/60 border border-slate-800 space-y-3">
+                  <div className="p-4 rounded-xl bg-zinc-900/60 border border-white/10 space-y-3">
                     <div className="flex items-center justify-between">
                       <span className="text-xs font-bold text-white flex items-center gap-1.5">
-                        <Search className="w-4 h-4 text-cyan-400" />
+                        <Search className="w-4 h-4 text-white" />
                         Consultas Diretas nos Motores de Busca Visual
                       </span>
-                      <span className="text-[10px] text-slate-400">Abertura em 1-clique</span>
+                      <span className="text-[10px] text-zinc-400">Abertura em 1-clique</span>
                     </div>
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-2.5">
@@ -709,64 +659,64 @@ export const NexusUnifiedDossierModal: React.FC<NexusUnifiedDossierModalProps> =
                         href={dossier.directSearchLinks?.googleLens || `https://lens.google.com/uploadbyurl?url=${encodeURIComponent(targetUrl)}`}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="flex items-center justify-between p-3 rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-slate-800 hover:border-cyan-500/50 transition-all group"
+                        className="flex items-center justify-between p-3 rounded-xl bg-zinc-900/90 hover:bg-zinc-800 border border-white/10 hover:border-white/30 transition-all group cursor-pointer"
                       >
                         <div className="space-y-0.5">
-                          <span className="text-xs font-semibold text-slate-200 group-hover:text-cyan-300 block">Google Lens</span>
-                          <span className="text-[10px] text-slate-400">Reconhecimento global</span>
+                          <span className="text-xs font-semibold text-zinc-200 group-hover:text-white block">Google Lens</span>
+                          <span className="text-[10px] text-zinc-400">Reconhecimento global</span>
                         </div>
-                        <ArrowUpRight className="w-4 h-4 text-slate-500 group-hover:text-cyan-400 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                        <ArrowUpRight className="w-4 h-4 text-zinc-500 group-hover:text-white transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                       </a>
 
                       <a
                         href={dossier.directSearchLinks?.tineye || `https://tineye.com/search?url=${encodeURIComponent(targetUrl)}&sort=crawl_date&order=asc`}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="flex items-center justify-between p-3 rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-slate-800 hover:border-cyan-500/50 transition-all group"
+                        className="flex items-center justify-between p-3 rounded-xl bg-zinc-900/90 hover:bg-zinc-800 border border-white/10 hover:border-white/30 transition-all group cursor-pointer"
                       >
                         <div className="space-y-0.5">
-                          <span className="text-xs font-semibold text-slate-200 group-hover:text-cyan-300 block">TinEye Engine</span>
-                          <span className="text-[10px] text-amber-400 font-medium">Primeira data na web</span>
+                          <span className="text-xs font-semibold text-zinc-200 group-hover:text-white block">TinEye Engine</span>
+                          <span className="text-[10px] text-zinc-300 font-mono">Primeira data na web</span>
                         </div>
-                        <ArrowUpRight className="w-4 h-4 text-slate-500 group-hover:text-cyan-400 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                        <ArrowUpRight className="w-4 h-4 text-zinc-500 group-hover:text-white transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                       </a>
 
                       <a
                         href={dossier.directSearchLinks?.yandex || `https://yandex.com/images/search?rpt=imageview&url=${encodeURIComponent(targetUrl)}`}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="flex items-center justify-between p-3 rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-slate-800 hover:border-cyan-500/50 transition-all group"
+                        className="flex items-center justify-between p-3 rounded-xl bg-zinc-900/90 hover:bg-zinc-800 border border-white/10 hover:border-white/30 transition-all group cursor-pointer"
                       >
                         <div className="space-y-0.5">
-                          <span className="text-xs font-semibold text-slate-200 group-hover:text-cyan-300 block">Yandex Visual</span>
-                          <span className="text-[10px] text-slate-400">Rastreio facial & mods</span>
+                          <span className="text-xs font-semibold text-zinc-200 group-hover:text-white block">Yandex Visual</span>
+                          <span className="text-[10px] text-zinc-400">Rastreio facial & mods</span>
                         </div>
-                        <ArrowUpRight className="w-4 h-4 text-slate-500 group-hover:text-cyan-400 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                        <ArrowUpRight className="w-4 h-4 text-zinc-500 group-hover:text-white transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                       </a>
 
                       <a
                         href={dossier.directSearchLinks?.bingVisual || `https://www.bing.com/images/searchbyimage?cbir=sbi&imgurl=${encodeURIComponent(targetUrl)}`}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="flex items-center justify-between p-3 rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-slate-800 hover:border-cyan-500/50 transition-all group"
+                        className="flex items-center justify-between p-3 rounded-xl bg-zinc-900/90 hover:bg-zinc-800 border border-white/10 hover:border-white/30 transition-all group cursor-pointer"
                       >
                         <div className="space-y-0.5">
-                          <span className="text-xs font-semibold text-slate-200 group-hover:text-cyan-300 block">Bing Visual</span>
-                          <span className="text-[10px] text-slate-400">Produtos & e-commerce</span>
+                          <span className="text-xs font-semibold text-zinc-200 group-hover:text-white block">Bing Visual</span>
+                          <span className="text-[10px] text-zinc-400">Produtos & e-commerce</span>
                         </div>
-                        <ArrowUpRight className="w-4 h-4 text-slate-500 group-hover:text-cyan-400 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                        <ArrowUpRight className="w-4 h-4 text-zinc-500 group-hover:text-white transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                       </a>
                     </div>
                   </div>
 
                   {/* Investigação de Entidades & Base de Conhecimento Enciclopédico (Wikipedia / OSINT) */}
-                  <div className="p-4 rounded-xl bg-slate-950/60 border border-slate-800 space-y-3">
+                  <div className="p-4 rounded-xl bg-zinc-900/60 border border-white/10 space-y-3">
                     <div className="flex items-center justify-between">
                       <span className="text-xs font-bold text-white flex items-center gap-1.5">
-                        <Globe className="w-4 h-4 text-cyan-400" />
+                        <Globe className="w-4 h-4 text-white" />
                         Identificação Canônica & Base de Conhecimento (Wikipedia REST / OpenSearch)
                       </span>
-                      <span className="text-[10px] text-cyan-400 font-mono">Dados Reais em Tempo Real</span>
+                      <span className="text-[10px] text-zinc-300 font-mono">Dados Reais em Tempo Real</span>
                     </div>
 
                     <div className="flex gap-2">
@@ -775,13 +725,13 @@ export const NexusUnifiedDossierModal: React.FC<NexusUnifiedDossierModalProps> =
                         value={wikiSearchQuery}
                         onChange={(e) => setWikiSearchQuery(e.target.value)}
                         placeholder="Nome de entidade, software, jogo, personalidade ou produto para validar..."
-                        className="flex-1 px-3 py-2 bg-slate-900 border border-slate-700 rounded-lg text-xs text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400"
+                        className="flex-1 px-3 py-2 bg-zinc-950 border border-white/15 rounded-lg text-xs text-white placeholder-zinc-500 focus:outline-none focus:border-white"
                         onKeyDown={(e) => e.key === 'Enter' && handleSearchKnowledge()}
                       />
                       <button
                         onClick={() => handleSearchKnowledge()}
                         disabled={searchingWiki || !wikiSearchQuery.trim()}
-                        className="px-4 py-2 rounded-lg bg-cyan-500/20 text-cyan-300 hover:bg-cyan-500/30 border border-cyan-500/40 text-xs font-bold transition-all disabled:opacity-50 flex items-center gap-1.5 cursor-pointer"
+                        className="px-4 py-2 rounded-lg bg-white hover:bg-zinc-200 text-black text-xs font-semibold transition-all disabled:opacity-50 flex items-center gap-1.5 cursor-pointer"
                       >
                         {searchingWiki ? <RefreshCw className="w-3.5 h-3.5 animate-spin" /> : <Search className="w-3.5 h-3.5" />}
                         <span>Validar</span>
@@ -789,14 +739,14 @@ export const NexusUnifiedDossierModal: React.FC<NexusUnifiedDossierModalProps> =
                     </div>
 
                     {wikiSearchResult && (
-                      <div className="p-3.5 rounded-lg bg-slate-900/90 border border-cyan-500/30 space-y-2 animate-in fade-in">
+                      <div className="p-3.5 rounded-lg bg-zinc-900 border border-white/15 space-y-2 animate-in fade-in">
                         <div className="flex items-center justify-between">
                           <div className="flex items-center gap-2">
-                            <h4 className="text-xs font-bold text-white text-cyan-300">
+                            <h4 className="text-xs font-bold text-white">
                               {wikiSearchResult.entityName}
                             </h4>
                             {wikiSearchResult.earliestYear && (
-                              <span className="text-[10px] px-1.5 py-0.2 rounded bg-cyan-950 text-cyan-300 border border-cyan-800 font-mono">
+                              <span className="text-[10px] px-1.5 py-0.2 rounded bg-zinc-800 text-zinc-300 border border-white/10 font-mono">
                                 Lançamento/Criação: {wikiSearchResult.earliestYear}
                               </span>
                             )}
@@ -806,14 +756,14 @@ export const NexusUnifiedDossierModal: React.FC<NexusUnifiedDossierModalProps> =
                               href={wikiSearchResult.url}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="text-[11px] text-cyan-400 hover:underline flex items-center gap-1"
+                              className="text-[11px] text-zinc-300 hover:text-white hover:underline flex items-center gap-1"
                             >
                               <span>Artigo Canônico</span>
                               <ArrowUpRight className="w-3 h-3" />
                             </a>
                           )}
                         </div>
-                        <p className="text-xs text-slate-300 leading-relaxed">
+                        <p className="text-xs text-zinc-300 leading-relaxed">
                           {wikiSearchResult.extract || wikiSearchResult.description}
                         </p>
                       </div>
@@ -821,30 +771,30 @@ export const NexusUnifiedDossierModal: React.FC<NexusUnifiedDossierModalProps> =
                   </div>
 
                   {/* Metadados Forenses & Vetor de Características DISC21 */}
-                  <div className="p-4 rounded-xl bg-slate-950/60 border border-slate-800 space-y-3">
+                  <div className="p-4 rounded-xl bg-zinc-900/60 border border-white/10 space-y-3">
                     <span className="text-xs font-bold text-white flex items-center gap-1.5">
-                      <Hash className="w-4 h-4 text-indigo-400" />
+                      <Hash className="w-4 h-4 text-white" />
                       Assinatura Perceptual & Metadados Forenses (DISC21 Meta AI)
                     </span>
 
                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs">
-                      <div className="p-3 rounded-xl bg-slate-900/80 border border-slate-800 space-y-1">
-                        <span className="text-slate-400 text-[10px] uppercase font-bold block">Assinatura pHash (64-bit)</span>
-                        <span className="text-cyan-300 font-mono text-xs block truncate font-bold">
+                      <div className="p-3 rounded-xl bg-zinc-900/80 border border-white/10 space-y-1">
+                        <span className="text-zinc-400 text-[10px] uppercase font-bold block">Assinatura pHash (64-bit)</span>
+                        <span className="text-white font-mono text-xs block truncate font-bold">
                           {dossier.imageVector?.pHash || dossier.forensicMetadata?.pHashEstimate || 'e3a89f41b2c58971'}
                         </span>
                       </div>
 
-                      <div className="p-3 rounded-xl bg-slate-900/80 border border-slate-800 space-y-1">
-                        <span className="text-slate-400 text-[10px] uppercase font-bold block">Proporção & Aspect Ratio</span>
-                        <span className="text-slate-200 font-mono text-xs block font-bold">
+                      <div className="p-3 rounded-xl bg-zinc-900/80 border border-white/10 space-y-1">
+                        <span className="text-zinc-400 text-[10px] uppercase font-bold block">Proporção & Aspect Ratio</span>
+                        <span className="text-zinc-200 font-mono text-xs block font-bold">
                           {dossier.imageVector?.aspectRatio || dossier.forensicMetadata?.aspectRatio || '1:1'}
                         </span>
                       </div>
 
-                      <div className="p-3 rounded-xl bg-slate-900/80 border border-slate-800 space-y-1">
-                        <span className="text-slate-400 text-[10px] uppercase font-bold block">Veredito Forense</span>
-                        <span className="text-emerald-400 text-xs block font-semibold truncate">
+                      <div className="p-3 rounded-xl bg-zinc-900/80 border border-white/10 space-y-1">
+                        <span className="text-zinc-400 text-[10px] uppercase font-bold block">Veredito Forense</span>
+                        <span className="text-zinc-200 text-xs block font-semibold truncate">
                           {dossier.forensicMetadata?.verdict || 'Autêntico / Render Limpo'}
                         </span>
                       </div>
@@ -852,10 +802,10 @@ export const NexusUnifiedDossierModal: React.FC<NexusUnifiedDossierModalProps> =
 
                     {/* Paleta Cromática Extraída */}
                     {dossier.forensicMetadata?.colorPalette && (
-                      <div className="pt-2 border-t border-slate-800/80 space-y-1.5">
-                        <div className="flex items-center justify-between text-[11px] text-slate-400">
+                      <div className="pt-2 border-t border-white/10 space-y-1.5">
+                        <div className="flex items-center justify-between text-[11px] text-zinc-400">
                           <span className="flex items-center gap-1">
-                            <Palette className="w-3.5 h-3.5 text-indigo-400" /> Paleta Cromática Dominante
+                            <Palette className="w-3.5 h-3.5 text-zinc-400" /> Paleta Cromática Dominante
                           </span>
                           <span className="text-[10px] font-mono">{copiedHex ? `Copiado: ${copiedHex}` : 'Clique para copiar HEX'}</span>
                         </div>
@@ -864,7 +814,7 @@ export const NexusUnifiedDossierModal: React.FC<NexusUnifiedDossierModalProps> =
                             <button
                               key={idx}
                               onClick={() => handleCopyHex(hex)}
-                              className="flex-1 h-7 rounded-lg border border-white/10 relative group transition-transform hover:scale-105 active:scale-95"
+                              className="flex-1 h-7 rounded-lg border border-white/10 relative group transition-transform hover:scale-105 active:scale-95 cursor-pointer"
                               style={{ backgroundColor: hex }}
                               title={`Copiar ${hex}`}
                             >
@@ -879,12 +829,12 @@ export const NexusUnifiedDossierModal: React.FC<NexusUnifiedDossierModalProps> =
                   </div>
 
                   {/* Ingestão de Fontes e Scraping Manual */}
-                  <div className="p-4 rounded-xl bg-slate-950/60 border border-cyan-500/30 space-y-2.5">
+                  <div className="p-4 rounded-xl bg-zinc-900/60 border border-white/10 space-y-2.5">
                     <span className="text-xs font-bold text-white flex items-center gap-1.5">
-                      <Link2 className="w-4 h-4 text-cyan-400" />
+                      <Link2 className="w-4 h-4 text-white" />
                       Ingerir Nova Fonte Web / Discussão para Raspagem
                     </span>
-                    <p className="text-xs text-slate-400">
+                    <p className="text-xs text-zinc-400">
                       Cole a URL de um post (Reddit, X, blog ou fórum) onde a imagem foi encontrada para extrair comentários e enriquecer o dossiê:
                     </p>
                     <div className="flex gap-2">
@@ -893,13 +843,13 @@ export const NexusUnifiedDossierModal: React.FC<NexusUnifiedDossierModalProps> =
                         value={newSourceUrl}
                         onChange={(e) => setNewSourceUrl(e.target.value)}
                         placeholder="https://reddit.com/r/... ou link do artigo"
-                        className="flex-1 px-3 py-2 bg-slate-900 border border-slate-700 rounded-lg text-xs text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400"
+                        className="flex-1 px-3 py-2 bg-zinc-950 border border-white/15 rounded-lg text-xs text-white placeholder-zinc-500 focus:outline-none focus:border-white"
                         onKeyDown={(e) => e.key === 'Enter' && handleAddSourceUrl()}
                       />
                       <button
                         onClick={handleAddSourceUrl}
                         disabled={scrapingSource || !newSourceUrl.trim()}
-                        className="px-4 py-2 rounded-lg bg-cyan-500 hover:bg-cyan-400 active:scale-95 text-slate-950 font-bold text-xs flex items-center gap-1.5 transition-all disabled:opacity-50 shrink-0"
+                        className="px-4 py-2 rounded-lg bg-white hover:bg-zinc-200 active:scale-95 text-black font-semibold text-xs flex items-center gap-1.5 transition-all disabled:opacity-50 shrink-0 cursor-pointer"
                       >
                         {scrapingSource ? <RefreshCw className="w-3.5 h-3.5 animate-spin" /> : <Plus className="w-3.5 h-3.5" />}
                         <span>{scrapingSource ? 'Raspando...' : 'Adicionar & Raspar'}</span>
@@ -913,12 +863,12 @@ export const NexusUnifiedDossierModal: React.FC<NexusUnifiedDossierModalProps> =
               {activeTab === 'dossier' && (
                 <div className="space-y-4">
                   {/* Cartão de Entidade Reconhecida */}
-                  <div className="p-4 rounded-xl bg-gradient-to-br from-slate-900 via-slate-900 to-indigo-950/40 border border-cyan-500/40 shadow-lg space-y-2.5">
+                  <div className="p-4 rounded-xl bg-zinc-900/80 border border-white/20 shadow-lg space-y-2.5">
                     <div className="flex items-center justify-between">
-                      <span className="text-[10px] font-bold uppercase tracking-wider text-cyan-400 flex items-center gap-1">
-                        <Sparkles className="w-3.5 h-3.5 text-cyan-400" /> Entidade Canônica Identificada
+                      <span className="text-[10px] font-bold uppercase tracking-wider text-white flex items-center gap-1">
+                        <Sparkles className="w-3.5 h-3.5 text-white" /> Entidade Canônica Identificada
                       </span>
-                      <span className="text-[10px] px-2 py-0.5 rounded-full bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 font-medium">
+                      <span className="text-[10px] px-2 py-0.5 rounded-full bg-zinc-800 text-zinc-300 border border-zinc-700 font-medium">
                         {dossier.category}
                       </span>
                     </div>
@@ -927,50 +877,50 @@ export const NexusUnifiedDossierModal: React.FC<NexusUnifiedDossierModalProps> =
                       {dossier.entityName}
                     </h3>
 
-                    <p className="text-xs text-slate-300 leading-relaxed">
+                    <p className="text-xs text-zinc-300 leading-relaxed">
                       {dossier.contextSummary}
                     </p>
 
                     {dossier.primarySourceEstimate && (
-                      <div className="pt-2 border-t border-slate-800 flex items-center justify-between text-xs">
-                        <span className="text-slate-400">Origem / Autor Canônico:</span>
-                        <span className="text-cyan-300 font-semibold">{dossier.primarySourceEstimate}</span>
+                      <div className="pt-2 border-t border-zinc-800 flex items-center justify-between text-xs">
+                        <span className="text-zinc-400">Origem / Autor Canônico:</span>
+                        <span className="text-white font-semibold">{dossier.primarySourceEstimate}</span>
                       </div>
                     )}
                   </div>
 
                   {/* Linha do Tempo de Proveniência (NIST MFC-Prov) */}
-                  <div className="p-4 rounded-xl bg-slate-950/70 border border-slate-800 space-y-3.5">
+                  <div className="p-4 rounded-xl bg-zinc-950/70 border border-zinc-800 space-y-3.5">
                     <div className="flex items-center justify-between">
                       <span className="text-xs font-bold text-white flex items-center gap-1.5">
-                        <Calendar className="w-4 h-4 text-amber-400" />
+                        <Calendar className="w-4 h-4 text-zinc-300" />
                         Linha do Tempo de Proveniência Histórica
                       </span>
                       {dossier.earliestDateEstimate && (
-                        <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/30 font-mono">
+                        <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-zinc-800 text-zinc-300 border border-zinc-700 font-mono">
                           {dossier.earliestDateEstimate}
                         </span>
                       )}
                     </div>
 
-                    <div className="relative pl-5 space-y-4 before:absolute before:left-2 before:top-1 before:bottom-1 before:w-[1.5px] before:bg-slate-700">
+                    <div className="relative pl-5 space-y-4 before:absolute before:left-2 before:top-1 before:bottom-1 before:w-[1.5px] before:bg-zinc-800">
                       {dossier.provenanceTimeline.map((step, idx) => (
                         <div key={idx} className="relative group">
-                          <div className={`absolute -left-5 top-1 w-2.5 h-2.5 rounded-full ring-4 ring-slate-900 ${
-                            step.sourceType === 'original' ? 'bg-amber-400' :
-                            step.sourceType === 'remaster' ? 'bg-cyan-400' :
-                            step.sourceType === 'viral' ? 'bg-indigo-400' : 'bg-emerald-400'
+                          <div className={`absolute -left-5 top-1 w-2.5 h-2.5 rounded-full ring-4 ring-zinc-950 ${
+                            step.sourceType === 'original' ? 'bg-white ring-zinc-800' :
+                            step.sourceType === 'remaster' ? 'bg-zinc-300' :
+                            step.sourceType === 'viral' ? 'bg-zinc-500' : 'bg-zinc-400'
                           }`} />
                           
                           <div className="flex items-center gap-2">
-                            <span className="text-[10px] font-bold text-slate-400 tracking-wider font-mono">
+                            <span className="text-[10px] font-bold text-zinc-400 tracking-wider font-mono">
                               {step.period}
                             </span>
-                            <span className="text-xs font-semibold text-slate-200">
+                            <span className="text-xs font-semibold text-zinc-200">
                               {step.event}
                             </span>
                           </div>
-                          <p className="text-[11px] text-slate-400 mt-0.5 leading-normal">
+                          <p className="text-[11px] text-zinc-400 mt-0.5 leading-normal">
                             {step.description}
                           </p>
                         </div>
@@ -979,13 +929,13 @@ export const NexusUnifiedDossierModal: React.FC<NexusUnifiedDossierModalProps> =
                   </div>
 
                   {/* Rastro em Plataformas & Redes */}
-                  <div className="p-4 rounded-xl bg-slate-950/70 border border-slate-800 space-y-3">
+                  <div className="p-4 rounded-xl bg-zinc-950/70 border border-zinc-800 space-y-3">
                     <div className="flex items-center justify-between">
                       <span className="text-xs font-bold text-white flex items-center gap-1.5">
-                        <Globe className="w-4 h-4 text-cyan-400" />
+                        <Globe className="w-4 h-4 text-zinc-300" />
                         Rastro de Circulação em Redes & Fóruns
                       </span>
-                      <span className="text-[10px] text-slate-400">OSINT Footprint</span>
+                      <span className="text-[10px] text-zinc-400 font-mono">OSINT Footprint</span>
                     </div>
 
                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
@@ -995,22 +945,20 @@ export const NexusUnifiedDossierModal: React.FC<NexusUnifiedDossierModalProps> =
                           href={fp.queryUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="p-3 rounded-xl bg-slate-900/70 hover:bg-slate-800 border border-slate-800 hover:border-cyan-500/40 transition-all group flex flex-col justify-between"
+                          className="p-3 rounded-xl bg-zinc-900/70 hover:bg-zinc-800 border border-zinc-800 hover:border-white/30 transition-all group flex flex-col justify-between"
                         >
                           <div className="space-y-1">
                             <div className="flex items-center justify-between">
-                              <span className="font-semibold text-xs text-slate-200 group-hover:text-cyan-300">
+                              <span className="font-semibold text-xs text-zinc-200 group-hover:text-white">
                                 {fp.platform}
                               </span>
-                              <span className={`text-[9px] px-1.5 py-0.2 rounded font-semibold ${
-                                fp.relevance === 'high' ? 'bg-rose-500/20 text-rose-300' : 'bg-slate-700 text-slate-300'
-                              }`}>
+                              <span className="text-[9px] px-1.5 py-0.2 rounded font-semibold bg-zinc-800 text-zinc-300 border border-zinc-700">
                                 {fp.relevance === 'high' ? 'Alta' : 'Média'}
                               </span>
                             </div>
-                            <p className="text-[11px] text-slate-400 line-clamp-2">{fp.notes}</p>
+                            <p className="text-[11px] text-zinc-400 line-clamp-2">{fp.notes}</p>
                           </div>
-                          <div className="flex items-center gap-1 text-[10px] text-cyan-400 pt-2 mt-2 border-t border-slate-800">
+                          <div className="flex items-center gap-1 text-[10px] text-zinc-400 group-hover:text-white pt-2 mt-2 border-t border-zinc-800">
                             <span>Ver discussões</span>
                             <ArrowUpRight className="w-3 h-3" />
                           </div>
@@ -1026,45 +974,45 @@ export const NexusUnifiedDossierModal: React.FC<NexusUnifiedDossierModalProps> =
                 <div className="space-y-4">
                   {/* Síntese de Opinião Pública */}
                   {dossier.publicSentimentSummary && (
-                    <div className="p-4 rounded-xl bg-gradient-to-br from-slate-900 to-slate-950 border border-cyan-500/30 space-y-3">
+                    <div className="p-4 rounded-xl bg-zinc-900/80 border border-zinc-800 space-y-3">
                       <div className="flex items-center justify-between">
                         <span className="text-xs font-bold text-white flex items-center gap-1.5">
-                          <BarChart3 className="w-4 h-4 text-cyan-400" />
+                          <BarChart3 className="w-4 h-4 text-zinc-300" />
                           Síntese da Opinião Pública & Tópicos de Debate
                         </span>
-                        <span className="text-[10px] px-2 py-0.5 rounded-full bg-cyan-500/20 text-cyan-300 font-semibold border border-cyan-500/30">
+                        <span className="text-[10px] px-2 py-0.5 rounded-full bg-white/10 text-white font-semibold border border-white/20">
                           {dossier.publicSentimentSummary.dominantSentiment}
                         </span>
                       </div>
 
-                      <p className="text-xs text-slate-300 leading-relaxed">
+                      <p className="text-xs text-zinc-300 leading-relaxed">
                         {dossier.publicSentimentSummary.summaryText}
                       </p>
 
-                      <div className="p-2.5 rounded-lg bg-slate-900/70 border border-slate-800 text-xs text-slate-400 flex items-start gap-2">
-                        <Quote className="w-3.5 h-3.5 text-cyan-400 shrink-0 mt-0.5" />
+                      <div className="p-2.5 rounded-lg bg-zinc-950/70 border border-zinc-800 text-xs text-zinc-400 flex items-start gap-2">
+                        <Quote className="w-3.5 h-3.5 text-zinc-300 shrink-0 mt-0.5" />
                         <span><strong>Tom Predominante:</strong> {dossier.publicSentimentSummary.overallTone}</span>
                       </div>
 
                       {/* Clusters de Tópicos com Barras de Porcentagem */}
                       {dossier.publicSentimentSummary.topicClusters && dossier.publicSentimentSummary.topicClusters.length > 0 && (
-                        <div className="pt-2 border-t border-slate-800 space-y-2.5">
-                          <span className="text-xs font-bold text-slate-300 block">
+                        <div className="pt-2 border-t border-zinc-800 space-y-2.5">
+                          <span className="text-xs font-bold text-zinc-300 block">
                             Assuntos Mais Frequentes nas Discussões
                           </span>
                           {dossier.publicSentimentSummary.topicClusters.map((tc, idx) => (
                             <div key={idx} className="space-y-1">
                               <div className="flex items-center justify-between text-xs">
-                                <span className="font-semibold text-slate-200">{tc.topicName}</span>
-                                <span className="text-cyan-400 font-mono text-[11px]">{tc.percentage}%</span>
+                                <span className="font-semibold text-zinc-200">{tc.topicName}</span>
+                                <span className="text-white font-mono text-[11px]">{tc.percentage}%</span>
                               </div>
-                              <div className="w-full h-1.5 rounded-full bg-slate-800 overflow-hidden">
+                              <div className="w-full h-1.5 rounded-full bg-zinc-800 overflow-hidden">
                                 <div 
-                                  className="h-full rounded-full bg-gradient-to-r from-cyan-500 to-indigo-500" 
+                                  className="h-full rounded-full bg-white" 
                                   style={{ width: `${tc.percentage}%` }}
                                 />
                               </div>
-                              <p className="text-[11px] text-slate-400">{tc.description}</p>
+                              <p className="text-[11px] text-zinc-400">{tc.description}</p>
                             </div>
                           ))}
                         </div>
@@ -1074,39 +1022,34 @@ export const NexusUnifiedDossierModal: React.FC<NexusUnifiedDossierModalProps> =
 
                   {/* Comentários Mais Relevantes Minerados */}
                   {dossier.curatedComments && dossier.curatedComments.length > 0 && (
-                    <div className="p-4 rounded-xl bg-slate-950/70 border border-slate-800 space-y-3">
+                    <div className="p-4 rounded-xl bg-zinc-950/70 border border-zinc-800 space-y-3">
                       <div className="flex items-center justify-between">
                         <span className="text-xs font-bold text-white flex items-center gap-1.5">
-                          <MessageSquare className="w-4 h-4 text-indigo-400" />
+                          <MessageSquare className="w-4 h-4 text-zinc-300" />
                           Comentários Relevantes Minerados (M-MSR Ranking)
                         </span>
-                        <span className="text-[10px] text-slate-400">Filtragem de ruído ≥ 90%</span>
+                        <span className="text-[10px] text-zinc-400">Filtragem de ruído ≥ 90%</span>
                       </div>
 
                       <div className="space-y-2.5">
                         {dossier.curatedComments.map((cmt) => (
-                          <div key={cmt.id} className="p-3 rounded-lg bg-slate-900/80 border border-slate-800 space-y-1.5">
+                          <div key={cmt.id} className="p-3 rounded-lg bg-zinc-900/80 border border-zinc-800 space-y-1.5">
                             <div className="flex items-center justify-between text-xs">
                               <div className="flex items-center gap-2">
-                                <span className="font-bold text-slate-200">{cmt.author}</span>
-                                <span className="text-slate-500">•</span>
-                                <span className="text-slate-400 font-mono text-[11px]">{cmt.platform}</span>
+                                <span className="font-bold text-zinc-200">{cmt.author}</span>
+                                <span className="text-zinc-500">•</span>
+                                <span className="text-zinc-400 font-mono text-[11px]">{cmt.platform}</span>
                               </div>
-                              <span className={`px-2 py-0.5 rounded text-[10px] font-semibold ${
-                                cmt.sentiment === 'positive' ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/30' :
-                                cmt.sentiment === 'technical' ? 'bg-cyan-500/20 text-cyan-300 border border-cyan-500/30' :
-                                cmt.sentiment === 'critical' || cmt.sentiment === 'negative' ? 'bg-rose-500/20 text-rose-300 border border-rose-500/30' :
-                                'bg-slate-700 text-slate-300'
-                              }`}>
+                              <span className="px-2 py-0.5 rounded text-[10px] font-semibold bg-zinc-800 text-zinc-300 border border-zinc-700">
                                 Relevância {cmt.relevanceScore}%
                               </span>
                             </div>
-                            <p className="text-xs text-slate-200 italic leading-relaxed">
+                            <p className="text-xs text-zinc-200 italic leading-relaxed">
                               "{cmt.text}"
                             </p>
                             {cmt.highlightReason && (
-                              <p className="text-[10px] text-slate-400 flex items-center gap-1 pt-0.5">
-                                <Sparkles className="w-3 h-3 text-amber-400" />
+                              <p className="text-[10px] text-zinc-400 flex items-center gap-1 pt-0.5">
+                                <Sparkles className="w-3 h-3 text-zinc-400" />
                                 {cmt.highlightReason}
                               </p>
                             )}
@@ -1118,27 +1061,27 @@ export const NexusUnifiedDossierModal: React.FC<NexusUnifiedDossierModalProps> =
 
                   {/* Perfis de Público & Comunidades Envolvidas */}
                   {dossier.audienceProfiles && dossier.audienceProfiles.length > 0 && (
-                    <div className="p-4 rounded-xl bg-slate-950/70 border border-slate-800 space-y-3">
+                    <div className="p-4 rounded-xl bg-zinc-950/70 border border-zinc-800 space-y-3">
                       <div className="flex items-center justify-between">
                         <span className="text-xs font-bold text-white flex items-center gap-1.5">
-                          <Users className="w-4 h-4 text-amber-400" />
+                          <Users className="w-4 h-4 text-zinc-300" />
                           Perfis de Público & Comunidades Envolvidas
                         </span>
-                        <span className="text-[10px] text-slate-400">Segmentação OSINT</span>
+                        <span className="text-[10px] text-zinc-400 font-mono">Segmentação OSINT</span>
                       </div>
 
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                         {dossier.audienceProfiles.map((aud, idx) => (
-                          <div key={idx} className="p-3 rounded-lg bg-slate-900/70 border border-slate-800 space-y-1.5 text-xs">
+                          <div key={idx} className="p-3 rounded-lg bg-zinc-900/70 border border-zinc-800 space-y-1.5 text-xs">
                             <div className="flex items-center justify-between">
-                              <span className="font-bold text-slate-200">{aud.name}</span>
-                              <span className="text-amber-400 font-mono text-[11px]">~{aud.percentage}%</span>
+                              <span className="font-bold text-zinc-200">{aud.name}</span>
+                              <span className="text-white font-mono text-[11px]">~{aud.percentage}%</span>
                             </div>
-                            <p className="text-[11px] text-slate-400">{aud.demographicContext}</p>
-                            <p className="text-[11px] text-slate-300"><strong>Engajamento:</strong> {aud.engagementType}</p>
+                            <p className="text-[11px] text-zinc-400">{aud.demographicContext}</p>
+                            <p className="text-[11px] text-zinc-300"><strong>Engajamento:</strong> {aud.engagementType}</p>
                             <div className="flex flex-wrap gap-1 pt-1">
                               {aud.keyInterests.map((interest, iIdx) => (
-                                <span key={iIdx} className="text-[10px] px-1.5 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700">
+                                <span key={iIdx} className="text-[10px] px-1.5 py-0.5 rounded bg-zinc-800 text-zinc-300 border border-zinc-700">
                                   {interest}
                                 </span>
                               ))}
@@ -1150,271 +1093,37 @@ export const NexusUnifiedDossierModal: React.FC<NexusUnifiedDossierModalProps> =
                   )}
                 </div>
               )}
-
-              {/* ABA 4: CITAÇÕES & ONTOLOGIA (Wikiquote, Wikidata, ABNT, BibTeX) */}
-              {activeTab === 'quotes' && (
-                <div className="space-y-4">
-                  {/* Barra de Busca de Citações */}
-                  <div className="flex items-center gap-2 p-2 rounded-xl bg-slate-950/70 border border-slate-800">
-                    <Search className="w-4 h-4 text-amber-400 ml-2" />
-                    <input
-                      type="text"
-                      value={quoteSearchQuery}
-                      onChange={(e) => handleSearchQuotes(e.target.value)}
-                      placeholder="Pesquisar citação por pensador, obra ou conceito (ex: Sêneca, Nietzsche, tempo, liberdade)..."
-                      className="flex-1 bg-transparent text-xs text-white placeholder-slate-500 outline-none"
-                    />
-                    {searchingQuotes && (
-                      <div className="w-3.5 h-3.5 border-2 border-amber-400/30 border-t-amber-400 rounded-full animate-spin mr-2" />
-                    )}
-                  </div>
-
-                  <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
-                    {/* Lista de Citações no Acervo */}
-                    <div className="lg:col-span-5 space-y-2 max-h-[460px] overflow-y-auto custom-scrollbar pr-1">
-                      <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400 flex items-center gap-1.5">
-                        <Quote className="w-3.5 h-3.5 text-amber-400" />
-                        Aforismos & Citações Verificadas ({quotesList.length})
-                      </span>
-
-                      <div className="space-y-2">
-                        {quotesList.map((q) => {
-                          const isSelected = selectedQuote.id === q.id;
-                          return (
-                            <div
-                              key={q.id}
-                              onClick={() => setSelectedQuote(q)}
-                              className={`p-3 rounded-xl border transition-all cursor-pointer space-y-1.5 ${
-                                isSelected
-                                  ? 'bg-amber-950/30 border-amber-500/50 shadow-lg shadow-amber-500/10'
-                                  : 'bg-slate-950/50 border-slate-800/80 hover:border-slate-700 hover:bg-slate-900/50'
-                              }`}
-                            >
-                              <p className="text-xs text-slate-200 italic leading-relaxed line-clamp-3">
-                                "{q.text}"
-                              </p>
-                              <div className="flex items-center justify-between text-[11px] pt-1">
-                                <span className={`font-semibold ${isSelected ? 'text-amber-300' : 'text-slate-300'}`}>
-                                  {q.author}
-                                </span>
-                                <span className="text-[10px] text-slate-500 font-mono">
-                                  {q.year || q.context}
-                                </span>
-                              </div>
-                            </div>
-                          );
-                        })}
-                      </div>
-                    </div>
-
-                    {/* Detalhes da Citação Selecionada, Perfil Ontológico & Gerador ABNT */}
-                    <div className="lg:col-span-7 space-y-4">
-                      {/* Perfil Ontológico do Autor (Wikidata) */}
-                      {authorProfile && (
-                        <div className="p-3.5 rounded-xl bg-slate-950/80 border border-slate-800 space-y-2.5">
-                          <div className="flex items-start gap-3">
-                            {authorProfile.image && (
-                              <img
-                                src={authorProfile.image}
-                                alt={authorProfile.name}
-                                className="w-12 h-14 object-cover rounded-lg border border-slate-700 shadow-md flex-shrink-0"
-                              />
-                            )}
-                            <div className="space-y-1 flex-1">
-                              <div className="flex items-center justify-between">
-                                <h4 className="text-xs font-bold text-white flex items-center gap-1.5">
-                                  {authorProfile.name}
-                                  {authorProfile.wikidataId && (
-                                    <span className="text-[9px] px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/30 font-mono">
-                                      {authorProfile.wikidataId}
-                                    </span>
-                                  )}
-                                </h4>
-                                <span className="text-[10px] text-slate-400 font-mono">{authorProfile.era}</span>
-                              </div>
-                              <p className="text-[11px] text-slate-300 leading-relaxed">
-                                {authorProfile.description}
-                              </p>
-                            </div>
-                          </div>
-
-                          {authorProfile.canonicalWorks && authorProfile.canonicalWorks.length > 0 && (
-                            <div className="pt-1.5 border-t border-slate-800/80 flex flex-wrap items-center gap-1.5">
-                              <span className="text-[10px] text-slate-400 font-semibold">Obras Magnas:</span>
-                              {authorProfile.canonicalWorks.map((work, wIdx) => (
-                                <span key={wIdx} className="text-[10px] px-1.5 py-0.5 rounded bg-slate-900 text-slate-300 border border-slate-700/80">
-                                  {work}
-                                </span>
-                              ))}
-                            </div>
-                          )}
-                        </div>
-                      )}
-
-                      {/* Gerador de Citações Acadêmicas (1-Clique) */}
-                      <div className="p-4 rounded-xl bg-slate-950/80 border border-slate-800 space-y-3">
-                        <div className="flex items-center justify-between">
-                          <span className="text-xs font-bold text-white flex items-center gap-1.5">
-                            <BookmarkCheck className="w-4 h-4 text-amber-400" />
-                            Gerador de Referência Acadêmica (1-Clique)
-                          </span>
-                          <span className="text-[10px] text-slate-400 font-mono">ABNT NBR 6023 / APA / BibTeX</span>
-                        </div>
-
-                        <div className="space-y-2">
-                          {/* ABNT */}
-                          <div className="p-2.5 rounded-lg bg-slate-900/80 border border-slate-800 flex items-center justify-between gap-2">
-                            <div className="space-y-0.5 flex-1 min-w-0">
-                              <span className="text-[10px] font-bold text-amber-400 uppercase tracking-wider">Padrão ABNT</span>
-                              <p className="text-[11px] text-slate-200 font-mono truncate select-all">{citations.abnt}</p>
-                            </div>
-                            <button
-                              onClick={() => handleCopyCitation(citations.abnt, 'abnt')}
-                              className="px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-slate-200 text-[11px] font-semibold flex items-center gap-1 flex-shrink-0 transition-colors"
-                            >
-                              {copiedCitationFormat === 'abnt' ? <Check className="w-3 h-3 text-emerald-400" /> : <Copy className="w-3 h-3 text-amber-400" />}
-                              <span>{copiedCitationFormat === 'abnt' ? 'Copiado' : 'Copiar'}</span>
-                            </button>
-                          </div>
-
-                          {/* APA */}
-                          <div className="p-2.5 rounded-lg bg-slate-900/80 border border-slate-800 flex items-center justify-between gap-2">
-                            <div className="space-y-0.5 flex-1 min-w-0">
-                              <span className="text-[10px] font-bold text-amber-400 uppercase tracking-wider">Padrão APA 7th</span>
-                              <p className="text-[11px] text-slate-200 font-mono truncate select-all">{citations.apa}</p>
-                            </div>
-                            <button
-                              onClick={() => handleCopyCitation(citations.apa, 'apa')}
-                              className="px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-slate-200 text-[11px] font-semibold flex items-center gap-1 flex-shrink-0 transition-colors"
-                            >
-                              {copiedCitationFormat === 'apa' ? <Check className="w-3 h-3 text-emerald-400" /> : <Copy className="w-3 h-3 text-amber-400" />}
-                              <span>{copiedCitationFormat === 'apa' ? 'Copiado' : 'Copiar'}</span>
-                            </button>
-                          </div>
-
-                          {/* BibTeX */}
-                          <div className="p-2.5 rounded-lg bg-slate-900/80 border border-slate-800 flex items-center justify-between gap-2">
-                            <div className="space-y-0.5 flex-1 min-w-0">
-                              <span className="text-[10px] font-bold text-amber-400 uppercase tracking-wider">BibTeX (LaTeX)</span>
-                              <p className="text-[11px] text-slate-200 font-mono truncate select-all">@misc{"{"}{selectedQuote.id}, author={"{"}{selectedQuote.author}{"}"}, ...{"}"}</p>
-                            </div>
-                            <button
-                              onClick={() => handleCopyCitation(citations.bibtex, 'bibtex')}
-                              className="px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-slate-200 text-[11px] font-semibold flex items-center gap-1 flex-shrink-0 transition-colors"
-                            >
-                              {copiedCitationFormat === 'bibtex' ? <Check className="w-3 h-3 text-emerald-400" /> : <Copy className="w-3 h-3 text-amber-400" />}
-                              <span>{copiedCitationFormat === 'bibtex' ? 'Copiado' : 'Copiar'}</span>
-                            </button>
-                          </div>
-
-                          {/* Chicago */}
-                          <div className="p-2.5 rounded-lg bg-slate-900/80 border border-slate-800 flex items-center justify-between gap-2">
-                            <div className="space-y-0.5 flex-1 min-w-0">
-                              <span className="text-[10px] font-bold text-amber-400 uppercase tracking-wider">Padrão Chicago</span>
-                              <p className="text-[11px] text-slate-200 font-mono truncate select-all">{citations.chicago}</p>
-                            </div>
-                            <button
-                              onClick={() => handleCopyCitation(citations.chicago, 'chicago')}
-                              className="px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-slate-200 text-[11px] font-semibold flex items-center gap-1 flex-shrink-0 transition-colors"
-                            >
-                              {copiedCitationFormat === 'chicago' ? <Check className="w-3 h-3 text-emerald-400" /> : <Copy className="w-3 h-3 text-amber-400" />}
-                              <span>{copiedCitationFormat === 'chicago' ? 'Copiado' : 'Copiar'}</span>
-                            </button>
-                          </div>
-
-                          {/* CSL-JSON (Zotero / Mendeley) */}
-                          {citations.cslJson && (
-                            <div className="p-2.5 rounded-lg bg-slate-900/80 border border-slate-800 flex items-center justify-between gap-2">
-                              <div className="space-y-0.5 flex-1 min-w-0">
-                                <span className="text-[10px] font-bold text-cyan-400 uppercase tracking-wider">CSL-JSON (Zotero)</span>
-                                <p className="text-[11px] text-slate-200 font-mono truncate select-all">JSON estruturado para gerenciadores bibliográficos</p>
-                              </div>
-                              <button
-                                onClick={() => handleCopyCitation(citations.cslJson || '', 'csl-json')}
-                                className="px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-slate-200 text-[11px] font-semibold flex items-center gap-1 flex-shrink-0 transition-colors"
-                              >
-                                {copiedCitationFormat === 'csl-json' ? <Check className="w-3 h-3 text-emerald-400" /> : <Copy className="w-3 h-3 text-cyan-400" />}
-                                <span>{copiedCitationFormat === 'csl-json' ? 'Copiado' : 'Copiar CSL'}</span>
-                              </button>
-                            </div>
-                          )}
-
-                          {/* Markdown Note (Obsidian / Notion) */}
-                          <div className="p-2.5 rounded-lg bg-gradient-to-r from-amber-950/30 to-slate-900 border border-amber-500/30 flex items-center justify-between gap-2">
-                            <div className="space-y-0.5 flex-1 min-w-0">
-                              <span className="text-[10px] font-bold text-amber-300 uppercase tracking-wider">Nota Markdown ([[WikiLinks]])</span>
-                              <p className="text-[11px] text-slate-300 font-mono truncate">Pronta para Obsidian, Notion e Logseq</p>
-                            </div>
-                            <button
-                              onClick={() => handleCopyCitation(citations.markdown, 'markdown')}
-                              className="px-2.5 py-1 rounded bg-amber-500/20 hover:bg-amber-500/30 text-amber-200 text-[11px] font-semibold flex items-center gap-1 flex-shrink-0 border border-amber-500/40 transition-colors"
-                            >
-                              {copiedCitationFormat === 'markdown' ? <Check className="w-3 h-3 text-emerald-400" /> : <FileText className="w-3 h-3 text-amber-400" />}
-                              <span>{copiedCitationFormat === 'markdown' ? 'Copiado' : 'Copiar Nota MD'}</span>
-                            </button>
-                          </div>
-                        </div>
-                      </div>
-
-                      {/* Paralelos Conceituais */}
-                      {conceptParallels.length > 0 && (
-                        <div className="p-3.5 rounded-xl bg-slate-950/80 border border-slate-800 space-y-2">
-                          <span className="text-xs font-bold text-white flex items-center gap-1.5">
-                            <Layers className="w-3.5 h-3.5 text-cyan-400" />
-                            Paralelos Filosóficos & Conexões Conceituais
-                          </span>
-                          <div className="space-y-2">
-                            {conceptParallels.map((parallel, pIdx) => (
-                              <div key={pIdx} className="p-2.5 rounded-lg bg-slate-900/60 border border-slate-800 space-y-1">
-                                <div className="flex items-center justify-between">
-                                  <span className="text-xs font-semibold text-cyan-300">{parallel.concept}</span>
-                                  <span className="text-[10px] text-amber-400 font-mono font-bold">{parallel.similarityScore}% afinidade</span>
-                                </div>
-                                <p className="text-[11px] text-slate-300">{parallel.summary}</p>
-                                <div className="flex items-center gap-1 text-[10px] text-slate-400 pt-0.5">
-                                  <span>Autores correlatos:</span>
-                                  <span className="text-slate-200 font-semibold">{parallel.authors.join(', ')}</span>
-                                </div>
-                              </div>
-                            ))}
-                          </div>
-                        </div>
-                      )}
-                    </div>
-                  </div>
-                </div>
-              )}
             </>
           )}
         </div>
 
         {/* Modal Footer com Telemetria LLMOps Integrada (RNF-05) */}
-        <div className="p-3 border-t border-slate-800 bg-slate-950/90 flex flex-col sm:flex-row items-center justify-between gap-3">
+        <div className="p-3 border-t border-zinc-800 bg-zinc-950/90 flex flex-col sm:flex-row items-center justify-between gap-3">
           {/* Indicadores de Telemetria & Avaliação de Qualidade */}
-          <div className="flex items-center gap-3 text-xs text-slate-400">
-            <div className="flex items-center gap-1.5 bg-slate-900 px-2 py-1 rounded-lg border border-slate-800 font-mono text-[11px]" title="Latência real do pipeline">
-              <Activity className="w-3 h-3 text-cyan-400" />
+          <div className="flex items-center gap-3 text-xs text-zinc-400">
+            <div className="flex items-center gap-1.5 bg-zinc-900 px-2 py-1 rounded-lg border border-zinc-800 font-mono text-[11px]" title="Latência real do pipeline">
+              <Activity className="w-3 h-3 text-zinc-400" />
               <span>{lastLatency}ms</span>
             </div>
 
-            <div className="hidden md:flex items-center gap-1.5 bg-slate-900 px-2 py-1 rounded-lg border border-slate-800 font-mono text-[11px]" title="Tokens estimados consumidos">
-              <Cpu className="w-3 h-3 text-indigo-400" />
+            <div className="hidden md:flex items-center gap-1.5 bg-zinc-900 px-2 py-1 rounded-lg border border-zinc-800 font-mono text-[11px]" title="Tokens estimados consumidos">
+              <Cpu className="w-3 h-3 text-zinc-400" />
               <span>~850 tok</span>
             </div>
 
             {/* Avaliação de Qualidade (Positivo / Negativo) */}
-            <div className="flex items-center gap-1 bg-slate-900 px-1.5 py-0.5 rounded-lg border border-slate-800">
-              <span className="text-[10px] text-slate-400 pr-1">Qualidade:</span>
+            <div className="flex items-center gap-1 bg-zinc-900 px-1.5 py-0.5 rounded-lg border border-zinc-800">
+              <span className="text-[10px] text-zinc-400 pr-1">Qualidade:</span>
               <button
                 onClick={() => handleFeedback('positive')}
-                className={`p-1 rounded hover:bg-slate-800 transition-colors ${feedbackState === 'positive' ? 'text-emerald-400 bg-emerald-500/20' : 'text-slate-400 hover:text-white'}`}
+                className={`p-1 rounded hover:bg-zinc-800 transition-colors ${feedbackState === 'positive' ? 'text-white bg-white/20' : 'text-zinc-400 hover:text-white'}`}
                 title="Avaliação Positiva (Útil e precisa)"
               >
                 <ThumbsUp className="w-3 h-3" />
               </button>
               <button
                 onClick={() => handleFeedback('negative')}
-                className={`p-1 rounded hover:bg-slate-800 transition-colors ${feedbackState === 'negative' ? 'text-rose-400 bg-rose-500/20' : 'text-slate-400 hover:text-white'}`}
+                className={`p-1 rounded hover:bg-zinc-800 transition-colors ${feedbackState === 'negative' ? 'text-white bg-white/20' : 'text-zinc-400 hover:text-white'}`}
                 title="Avaliação Negativa (Ruído ou imprecisão)"
               >
                 <ThumbsDown className="w-3 h-3" />
@@ -1427,7 +1136,7 @@ export const NexusUnifiedDossierModal: React.FC<NexusUnifiedDossierModalProps> =
             <button
               onClick={handleCopyMarkdown}
               disabled={loading || !dossier}
-              className="flex-1 sm:flex-initial flex items-center justify-center gap-1.5 py-1.5 px-3 rounded-lg bg-cyan-500 hover:bg-cyan-400 text-xs font-bold text-slate-950 transition-all shadow-md shadow-cyan-500/20 disabled:opacity-50"
+              className="flex-1 sm:flex-initial flex items-center justify-center gap-1.5 py-1.5 px-3.5 rounded-lg bg-white hover:bg-zinc-200 text-xs font-bold text-black transition-all shadow-sm disabled:opacity-50 cursor-pointer"
             >
               {copiedMarkdown ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
               <span>{copiedMarkdown ? 'Copiado!' : 'Copiar Dossiê'}</span>
@@ -1436,16 +1145,16 @@ export const NexusUnifiedDossierModal: React.FC<NexusUnifiedDossierModalProps> =
             <button
               onClick={handleDownloadMarkdown}
               disabled={loading || !dossier}
-              className="py-1.5 px-2.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-slate-200 transition-colors flex items-center gap-1 disabled:opacity-50"
+              className="py-1.5 px-2.5 rounded-lg bg-zinc-900 hover:bg-zinc-800 text-xs font-semibold text-zinc-200 border border-zinc-800 transition-colors flex items-center gap-1 disabled:opacity-50 cursor-pointer"
               title="Baixar arquivo .MD"
             >
-              <Download className="w-3.5 h-3.5 text-amber-400" />
+              <Download className="w-3.5 h-3.5 text-zinc-300" />
               <span>.MD</span>
             </button>
 
             <button
               onClick={onClose}
-              className="py-1.5 px-3 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-medium text-slate-300 transition-colors"
+              className="py-1.5 px-3 rounded-lg bg-zinc-900 hover:bg-zinc-800 text-xs font-medium text-zinc-300 hover:text-white border border-zinc-800 transition-colors cursor-pointer"
             >
               Fechar
             </button>

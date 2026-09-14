@@ -66,6 +66,19 @@ export const DevToolsPanel: React.FC<DevToolsPanelProps> = ({ item, isOpen, onCl
     }
   }, [isOpen, item]);
 
+  // Escape key listener
+  useEffect(() => {
+    if (!isOpen) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        e.stopPropagation();
+        onClose();
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown, true);
+    return () => window.removeEventListener('keydown', handleKeyDown, true);
+  }, [isOpen, onClose]);
+
   if (!isOpen) return null;
 
   const copyToClipboard = (text: string, key: string) => {
@@ -126,7 +139,12 @@ with open("asset_${item.id}.${item.type === 'video' ? 'mp4' : 'jpg'}", "wb") as 
   const curlSnippet = `curl -L -s -o "asset_${item.id}.${item.type === 'video' ? 'mp4' : 'jpg'}" "${item.src}"`;
 
   return (
-    <div className="fixed inset-0 z-[1000000] bg-black/80 backdrop-blur-md flex items-center justify-center p-4 select-none animate-in fade-in duration-200">
+    <div 
+      className="fixed inset-0 z-[80] bg-black/80 backdrop-blur-md flex items-center justify-center p-4 select-none animate-in fade-in duration-200"
+      onClick={(e) => {
+        if (e.target === e.currentTarget) onClose();
+      }}
+    >
       <div className="w-full max-w-2xl bg-neutral-900 border border-neutral-800 rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
         {/* Header */}
         <div className="px-5 py-3.5 bg-neutral-950 border-b border-neutral-800 flex items-center justify-between">

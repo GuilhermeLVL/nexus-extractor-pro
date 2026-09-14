@@ -256,6 +256,8 @@
 
     // Helper to resolve the highest resolution source
     function resolveBestImageSrc(el) {
+      let resolved = '';
+
       // 1. High-res attributes
       const highResAttr = 
         el.getAttribute('data-original') ||
@@ -267,36 +269,67 @@
         el.getAttribute('data-echo') ||
         el.getAttribute('data-url') ||
         el.getAttribute('data-orig') ||
+        el.getAttribute('data-thumb_url') ||
         el.getAttribute('data-zoom-src');
 
-      if (highResAttr) return toAbsolute(highResAttr);
+      if (highResAttr) {
+        resolved = toAbsolute(highResAttr);
+      }
 
       // 2. Srcset
-      const srcset = el.getAttribute('srcset') || el.srcset;
-      if (srcset) {
-        const parts = srcset.split(',').map((s) => s.trim().split(' '));
-        if (parts.length > 0) {
-          const candidate = parts[parts.length - 1][0];
-          if (candidate) return toAbsolute(candidate);
+      if (!resolved) {
+        const srcset = el.getAttribute('srcset') || el.srcset;
+        if (srcset) {
+          const parts = srcset.split(',').map((s) => s.trim().split(' '));
+          if (parts.length > 0) {
+            const candidate = parts[parts.length - 1][0];
+            if (candidate) resolved = toAbsolute(candidate);
+          }
         }
       }
 
       // 3. Parent <a> tag with direct image link
-      const parentLink = el.closest('a');
-      if (parentLink && parentLink.href) {
-        const href = parentLink.href.toLowerCase();
-        if (href.match(/\.(jpg|jpeg|png|webp|gif|avif)(\?.*)?$/)) {
-          return toAbsolute(parentLink.href);
+      if (!resolved) {
+        const parentLink = el.closest('a');
+        if (parentLink && parentLink.href) {
+          const href = parentLink.href.toLowerCase();
+          if (href.match(/\.(jpg|jpeg|png|webp|gif|avif)(\?.*)?$/)) {
+            resolved = toAbsolute(parentLink.href);
+          }
         }
       }
 
       // 4. Standard src / currentSrc
-      const current = el.currentSrc || el.src;
-      if (current && !current.startsWith('data:image/gif;base64,R0lGODlhAQABA') && !current.includes('spacer.gif') && !current.includes('blank.gif')) {
-        return toAbsolute(current);
+      if (!resolved) {
+        const current = el.currentSrc || el.src;
+        if (current && !current.startsWith('data:image/gif;base64,R0lGODlhAQABA') && !current.includes('spacer.gif') && !current.includes('blank.gif')) {
+          resolved = toAbsolute(current);
+        }
       }
 
-      return '';
+      if (!resolved) return '';
+
+      // 5. Upgrades especializados para redes sociais reais
+      // Twitter / X: Upgrade para versao original
+      if (resolved.includes('pbs.twimg.com/media/')) {
+        if (resolved.includes('?')) {
+          resolved = resolved.replace(/name=[a-zA-Z0-9]+/, 'name=orig');
+        } else {
+          resolved = `${resolved}?name=orig`;
+        }
+      }
+
+      // Reddit: Upgrade de preview comprimida para i.redd.it original
+      if (resolved.includes('preview.redd.it/')) {
+        resolved = resolved.replace('preview.redd.it', 'i.redd.it').split('?')[0];
+      }
+
+      // Pinterest: Upgrade de miniatura 236x/474x para originals
+      if (resolved.includes('pinimg.com/')) {
+        resolved = resolved.replace(/\/(?:236x|474x|736x)\//, '/originals/');
+      }
+
+      return resolved;
     }
 
     // Helper to extract rich contextual metadata surrounding any media element in the DOM
@@ -1008,8 +1041,8 @@
     const beacon = document.createElement('div');
     beacon.id = 'nexus-peek-beacon';
     beacon.innerHTML = `
-      <div style="position:absolute; top:-36px; left:50%; transform:translateX(-50%); background:linear-gradient(135deg,#00d2ff,#0077ff); color:#000; font-weight:800; font-size:11px; font-family:sans-serif; padding:5px 12px; border-radius:8px; box-shadow:0 4px 20px rgba(0,210,255,0.7); white-space:nowrap; display:flex; align-items:center; gap:6px; letter-spacing:0.5px;">
-        <span style="font-size:13px;">📍</span>
+      <div style="position:absolute; top:-36px; left:50%; transform:translateX(-50%); background:#000000; color:#ffffff; font-weight:700; font-size:10.5px; font-family:sans-serif; padding:4px 10px; border-radius:6px; border:1px solid rgba(255,255,255,0.25); box-shadow:0 4px 20px rgba(0,0,0,0.8); white-space:nowrap; display:flex; align-items:center; gap:6px; letter-spacing:0.5px;">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
         <span>MÍDIA LOCALIZADA</span>
       </div>
     `;
@@ -1017,9 +1050,9 @@
       position: fixed !important;
       z-index: 2147483646 !important;
       pointer-events: none !important;
-      border: 3px solid #00d2ff !important;
-      border-radius: 14px !important;
-      box-shadow: 0 0 45px #00d2ff, inset 0 0 30px rgba(0, 210, 255, 0.4) !important;
+      border: 2px solid #ffffff !important;
+      border-radius: 12px !important;
+      box-shadow: 0 0 35px rgba(255, 255, 255, 0.6), inset 0 0 20px rgba(255, 255, 255, 0.2) !important;
       transition: none !important;
     `;
     document.body.appendChild(beacon);
@@ -1246,14 +1279,14 @@
     `;
 
     hud.innerHTML = `
-      <span style="font-weight:800; color:#00d2ff; font-size:10px; margin-right:2px; font-family:monospace;">✦ VIDEO</span>
-      <button id="nx-step-back" style="background:#1e2330; color:#cbd5e1; border:1px solid #334155; border-radius:6px; padding:2px 6px; cursor:pointer; font-size:10px; font-weight:700;" title="Recuar 1 Frame Exato">◀ 1f</button>
-      <button id="nx-step-fwd" style="background:#1e2330; color:#cbd5e1; border:1px solid #334155; border-radius:6px; padding:2px 6px; cursor:pointer; font-size:10px; font-weight:700;" title="Avançar 1 Frame Exato">1f ▶</button>
-      <button id="nx-speed" style="background:#1e2330; color:#38bdf8; border:1px solid #334155; border-radius:6px; padding:2px 6px; cursor:pointer; font-size:10px; font-weight:700;" title="Alternar Velocidade">${vid.playbackRate || 1}x</button>
-      <button id="nx-boost" style="background:#1e2330; color:#fbbf24; border:1px solid #334155; border-radius:6px; padding:2px 6px; cursor:pointer; font-size:10px; font-weight:700;" title="Audio Booster via Web Audio API (Até 300%)">🔊 100%</button>
-      <button id="nx-snap" style="background:#1e2330; color:#facc15; border:1px solid #334155; border-radius:6px; padding:2px 6px; cursor:pointer; font-size:10px; font-weight:700;" title="Capturar Frame 4K sem UI">📸 Frame</button>
-      <button id="nx-pip" style="background:#1e2330; color:#34d399; border:1px solid #334155; border-radius:6px; padding:2px 6px; cursor:pointer; font-size:10px; font-weight:700;" title="Janela PiP Flutuante">⛶ PiP</button>
-      <button id="nx-close" style="background:transparent; color:#94a3b8; border:none; padding:2px 4px; cursor:pointer; font-size:11px;" title="Ocultar">✕</button>
+      <span style="font-weight:700; color:#ffffff; font-size:10px; margin-right:4px; font-family:monospace; letter-spacing:0.04em;">VIDEO</span>
+      <button id="nx-step-back" style="background:#18181b; color:#f4f4f5; border:1px solid rgba(255,255,255,0.15); border-radius:4px; padding:2px 6px; cursor:pointer; font-size:10px; font-weight:600;" title="Recuar 1 Frame Exato">&lt; 1f</button>
+      <button id="nx-step-fwd" style="background:#18181b; color:#f4f4f5; border:1px solid rgba(255,255,255,0.15); border-radius:4px; padding:2px 6px; cursor:pointer; font-size:10px; font-weight:600;" title="Avançar 1 Frame Exato">1f &gt;</button>
+      <button id="nx-speed" style="background:#18181b; color:#f4f4f5; border:1px solid rgba(255,255,255,0.15); border-radius:4px; padding:2px 6px; cursor:pointer; font-size:10px; font-weight:600;" title="Alternar Velocidade">${vid.playbackRate || 1}x</button>
+      <button id="nx-boost" style="background:#18181b; color:#f4f4f5; border:1px solid rgba(255,255,255,0.15); border-radius:4px; padding:2px 6px; cursor:pointer; font-size:10px; font-weight:600;" title="Audio Booster via Web Audio API (Até 300%)">VOL 100%</button>
+      <button id="nx-snap" style="background:#ffffff; color:#000000; border:none; border-radius:4px; padding:2px 8px; cursor:pointer; font-size:10px; font-weight:700;" title="Capturar Frame 4K sem UI">Frame</button>
+      <button id="nx-pip" style="background:#18181b; color:#f4f4f5; border:1px solid rgba(255,255,255,0.15); border-radius:4px; padding:2px 6px; cursor:pointer; font-size:10px; font-weight:600;" title="Janela PiP Flutuante">PiP</button>
+      <button id="nx-close" style="background:transparent; color:#a1a1aa; border:none; padding:2px 5px; cursor:pointer; font-size:11px;" title="Ocultar">×</button>
     `;
 
     document.body.appendChild(hud);
@@ -1299,8 +1332,8 @@
         else if (currBoost === 2.0) currBoost = 3.0;
         else currBoost = 1.0;
         nodeData.gain.gain.value = currBoost;
-        boostBtn.innerText = `🔊 ${Math.round(currBoost * 100)}%`;
-        boostBtn.style.color = currBoost > 1.0 ? '#f43f5e' : '#fbbf24';
+        boostBtn.innerText = `VOL ${Math.round(currBoost * 100)}%`;
+        boostBtn.style.color = currBoost > 1.0 ? '#ffffff' : '#a1a1aa';
       } catch (err) {
         console.warn('Audio booster aviso:', err);
       }
@@ -1521,6 +1554,203 @@
     postToDock('NEXUS_TOGGLE_DOCK', { isOpen: isDockOpen });
   }
 
+  // 12b. Extrator de Alta Precisao para Dossie Investigativo no Contexto da Pagina Host
+  function extractHostPageForDossier(method = 'main-content', customSelectionText = '') {
+    try {
+      const currentUrl = window.location.href;
+      const hostname = window.location.hostname.toLowerCase();
+      let title = document.title || 'Pagina sem titulo';
+      let author = '';
+      let publishedAt = '';
+      let cleanParagraphs = [];
+      let headings = [];
+      let mediaUrls = [];
+      let links = [];
+
+      // 1. Metodo de selecao direta de texto
+      if (method === 'selection') {
+        const selText = (customSelectionText || window.getSelection()?.toString() || '').trim();
+        if (selText) {
+          cleanParagraphs = selText.split('\n\n').map(p => p.trim()).filter(p => p.length > 10);
+        }
+      } else {
+        // 2. Extracao especializada por plataforma real
+        if (hostname.includes('twitter.com') || hostname.includes('x.com')) {
+          const tweets = Array.from(document.querySelectorAll('article[data-testid="tweet"]'));
+          tweets.forEach((tweet, idx) => {
+            const userEl = tweet.querySelector('[data-testid="User-Name"]');
+            const userText = (userEl?.innerText || '').replace(/\s+/g, ' ').trim();
+            const textEl = tweet.querySelector('[data-testid="tweetText"]');
+            const tweetText = textEl?.innerText?.trim() || '';
+            const timeEl = tweet.querySelector('time[datetime]');
+            const timeStr = timeEl?.getAttribute('datetime') || timeEl?.innerText?.trim() || '';
+
+            if (idx === 0) {
+              author = userText;
+              publishedAt = timeStr;
+              if (tweetText) title = `Publicacao no X: "${tweetText.slice(0, 80)}..."`;
+            }
+
+            if (tweetText) {
+              cleanParagraphs.push(`[Post de ${userText || 'Usuario'}]: ${tweetText}`);
+            }
+
+            tweet.querySelectorAll('img[src*="pbs.twimg.com/media"]').forEach(img => {
+              let src = img.src || img.getAttribute('src') || '';
+              if (src) {
+                src = src.includes('?') ? src.replace(/name=[a-zA-Z0-9]+/, 'name=orig') : `${src}?name=orig`;
+                mediaUrls.push({ src, alt: img.alt || 'Foto do Twitter' });
+              }
+            });
+          });
+          headings = ['Publicacao Principal', 'Respostas e Threads'];
+        } else if (hostname.includes('youtube.com') || hostname.includes('youtu.be')) {
+          const titleEl = document.querySelector('h1.ytd-watch-metadata yt-formatted-string, #title h1, h1.title');
+          if (titleEl) title = titleEl.innerText?.trim() || title;
+          const channelEl = document.querySelector('#channel-name a, #owner #text a, ytd-channel-name a');
+          author = channelEl?.innerText?.trim() || '';
+          const descEl = document.querySelector('#description-inline-expander, #description');
+          const descText = descEl?.innerText?.trim() || '';
+          const infoEl = document.querySelector('#info-strings yt-formatted-string, #metadata-line');
+          publishedAt = infoEl?.innerText?.trim() || '';
+
+          cleanParagraphs.push(`Titulo do Video: ${title}`);
+          if (author) cleanParagraphs.push(`Canal: ${author}`);
+          if (publishedAt) cleanParagraphs.push(`Transmissao / Data: ${publishedAt}`);
+          if (descText) {
+            const descLines = descText.split('\n').map(l => l.trim()).filter(l => l.length > 20);
+            cleanParagraphs.push(...descLines);
+          }
+
+          let vId = '';
+          try {
+            const u = new URL(currentUrl);
+            vId = u.searchParams.get('v') || '';
+            if (!vId && currentUrl.includes('/shorts/')) {
+              vId = currentUrl.split('/shorts/')[1]?.split('/')[0]?.split('?')[0];
+            }
+          } catch {}
+          if (vId) {
+            mediaUrls.push({ src: `https://i.ytimg.com/vi/${vId}/maxresdefault.jpg`, alt: `Miniatura do Video ${title}` });
+          }
+          headings = [title, 'Descricao do Video'];
+        } else if (hostname.includes('reddit.com')) {
+          const postTitleEl = document.querySelector('h1[slot="title"], h1, [data-testid="post-title"]');
+          if (postTitleEl) title = postTitleEl.innerText?.trim() || title;
+          const authorEl = document.querySelector('a[href*="/user/"], [author]');
+          author = authorEl?.innerText?.trim() || '';
+          const postBodyEl = document.querySelector('div[slot="text-body"], .post-body');
+          const bodyText = postBodyEl?.innerText?.trim() || '';
+
+          cleanParagraphs.push(`Titulo do Topico: ${title}`);
+          if (bodyText) cleanParagraphs.push(`Conteudo do Post: ${bodyText}`);
+
+          document.querySelectorAll('shreddit-comment, div[data-testid="comment"]').forEach((c, idx) => {
+            if (idx < 6) {
+              const cAuthor = c.querySelector('a[href*="/user/"]')?.innerText?.trim() || `Usuario ${idx + 1}`;
+              const cText = c.querySelector('p, div[slot="comment"]')?.innerText?.trim();
+              if (cText && cText.length > 15) {
+                cleanParagraphs.push(`[Comentario de ${cAuthor}]: ${cText}`);
+              }
+            }
+          });
+          headings = [title, 'Debate no Reddit'];
+        } else if (hostname.includes('facebook.com') || hostname.includes('fb.watch')) {
+          const posts = Array.from(document.querySelectorAll('[role="feed"] [role="article"], div[role="article"]')).slice(0, 8);
+          posts.forEach((post, idx) => {
+            const authorEl = post.querySelector('h2 strong, h3 strong, h4 strong, a[role="link"] strong');
+            const authorText = authorEl?.innerText?.trim() || '';
+            if (idx === 0 && authorText) author = authorText;
+
+            const postTexts = [];
+            post.querySelectorAll('div[dir="auto"]').forEach(el => {
+              const t = el.innerText?.trim() || '';
+              if (t.length > 20 && !postTexts.includes(t)) postTexts.push(t);
+            });
+            if (postTexts.length > 0) {
+              cleanParagraphs.push(`[Post Facebook de ${authorText || 'Usuario'}]: ${postTexts.join('\n')}`);
+            }
+          });
+          headings = ['Publicacoes do Facebook'];
+        } else if (hostname.includes('instagram.com')) {
+          const captionEl = document.querySelector('h1, span._aacl, [role="dialog"] ul li span');
+          const caption = captionEl?.innerText?.trim() || '';
+          const authorEl = document.querySelector('header h2, header a, a[class*="username"]');
+          author = authorEl?.innerText?.trim() || '';
+          title = `Publicacao Instagram por ${author || 'Criador'}`;
+          cleanParagraphs.push(`Autor: ${author}`);
+          if (caption) cleanParagraphs.push(`Legenda: ${caption}`);
+          headings = [title];
+        } else if (hostname.includes('pornhub.com')) {
+          const titleEl = document.querySelector('h1.inlineFree, h1.title, .title-container h1');
+          if (titleEl) title = titleEl.innerText?.trim() || title;
+          const authorEl = document.querySelector('.usernameWrap a, a.bolded, .userInfo a');
+          author = authorEl?.innerText?.trim() || '';
+          const viewsEl = document.querySelector('.views .count');
+          const views = viewsEl?.innerText?.trim() || '';
+          cleanParagraphs.push(`Titulo: ${title}`);
+          if (author) cleanParagraphs.push(`Criador: ${author}`);
+          if (views) cleanParagraphs.push(`Visualizacoes: ${views}`);
+          const cats = Array.from(document.querySelectorAll('.categoriesWrapper a, .tagsWrapper a'))
+            .map(a => a.innerText?.trim()).filter(Boolean);
+          if (cats.length > 0) cleanParagraphs.push(`Categorias: ${cats.join(', ')}`);
+          headings = [title, 'Tags e Categorias'];
+        }
+
+        // Se nao identificou via adaptadores ou tiver poucos paragrafos, usar o minerador do DOM
+        if (cleanParagraphs.length === 0) {
+          const mainEl = document.querySelector('article, [role="main"], main, #content, .post-content') || document.body;
+          mainEl.querySelectorAll('p, li, blockquote').forEach(el => {
+            const t = (el.innerText || '').replace(/\s+/g, ' ').trim();
+            if (t.length >= 35 && !cleanParagraphs.includes(t)) {
+              cleanParagraphs.push(t);
+            }
+          });
+        }
+      }
+
+      // Headings
+      if (headings.length === 0) {
+        document.querySelectorAll('h1, h2, h3').forEach(h => {
+          const t = (h.innerText || '').trim();
+          if (t && t.length > 3 && !headings.includes(t)) headings.push(t);
+        });
+      }
+
+      // Coletar midias recentes do cache ou da pagina
+      if (mediaUrls.length === 0 && mediaCache.size > 0) {
+        const topMedia = Array.from(mediaCache.values()).slice(0, 10);
+        topMedia.forEach(m => {
+          mediaUrls.push({ src: m.src, alt: m.title || m.alt });
+        });
+      }
+
+      const content = cleanParagraphs.join('\n\n') || document.title || '';
+      const sourceQuality = cleanParagraphs.length >= 5 ? 'high' : cleanParagraphs.length >= 2 ? 'medium' : 'low';
+
+      return {
+        title: title || document.title || 'Pagina sem titulo',
+        author: author || undefined,
+        publishedAt: publishedAt || undefined,
+        domain: hostname,
+        url: currentUrl,
+        language: document.documentElement.lang || 'pt',
+        content,
+        cleanParagraphs,
+        headings: headings.slice(0, 15),
+        links: links.slice(0, 20),
+        tables: [],
+        images: mediaUrls.slice(0, 15),
+        sourceQuality,
+        captureMethod: method,
+        capturedAt: new Date().toISOString(),
+      };
+    } catch (err) {
+      console.warn('[Nexus Content] Erro ao extrair pagina host:', err);
+      return null;
+    }
+  }
+
   // 13. Listen to postMessage from React Iframe
   window.addEventListener('message', (event) => {
     const data = event.data;
@@ -1528,6 +1758,16 @@
     if (isExtensionDisabled && data.type !== 'NEXUS_TOGGLE_EXTENSION_PAUSE') return;
 
     switch (data.type) {
+      case 'NEXUS_REQUEST_PAGE_CAPTURE': {
+        const payload = extractHostPageForDossier(data.method || 'main-content', data.customSelectionText);
+        postToDock('NEXUS_PAGE_CAPTURED_DATA', {
+          payload,
+          requestId: data.requestId,
+          success: Boolean(payload && payload.content && payload.content.length > 10),
+        });
+        break;
+      }
+
       case 'NEXUS_TOGGLE_LENS':
         toggleNexusLens();
         break;
@@ -2190,7 +2430,7 @@
       <span class="nexus-lens-hint-dot"></span>
       <span>Nexus Lens: Arraste para recortar imagem ou vídeo</span>
       <span style="font-size: 11px; opacity: 0.8; margin-left: 6px; color: #94a3b8;">(<kbd style="background:rgba(255,255,255,0.2);padding:1px 5px;border-radius:4px;color:#fff;">Esc</kbd> ou <strong>Botão Direito</strong> para sair)</span>
-      <button id="nexus-lens-exit-btn" style="background: rgba(255,255,255,0.1); border: none; color: #fff; cursor: pointer; font-size: 12px; margin-left: 8px; padding: 3px 8px; border-radius: 6px;" title="Sair do Nexus Lens">✕</button>
+      <button id="nexus-lens-exit-btn" style="background: rgba(255,255,255,0.1); border: none; color: #fff; cursor: pointer; font-size: 11px; margin-left: 8px; padding: 3px 8px; border-radius: 6px; font-family: monospace;" title="Sair do Nexus Lens">ESC</button>
     `;
     overlay.appendChild(hint);
 
@@ -2867,6 +3107,21 @@
 
   // 15. Listen to Chrome runtime messages (from Popup, Background, Multitab Feed, Video/HLS sniffer)
   chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
+    if (msg.action === 'NEXUS_REQUEST_PAGE_CAPTURE') {
+      const payload = extractHostPageForDossier(msg.method || 'main-content', msg.customSelectionText);
+      sendResponse({
+        success: Boolean(payload && payload.content && payload.content.length > 10),
+        payload,
+      });
+      return true;
+    }
+    if (msg.action === 'GET_QUICK_MEDIA_STATS') {
+      const imgs = document.querySelectorAll('img').length;
+      const vids = document.querySelectorAll('video').length;
+      const svgs = document.querySelectorAll('svg').length;
+      sendResponse({ success: true, imgs, vids, svgs, total: imgs + vids + svgs });
+      return;
+    }
     if (msg.action === 'SET_GLOBAL_DISABLED') {
       isExtensionDisabled = Boolean(msg.disabled);
       setExtensionPauseState(isExtensionDisabled);
@@ -2959,10 +3214,46 @@
       sendResponse({ success: true });
       return;
     }
-    if (msg.action === 'quickScan' || msg.action === 'scanNow') {
+    if (msg.action === 'quickScan' || msg.action === 'scanNow' || msg.action === 'NEXUS_SCAN_REQUEST') {
       ensureInitialized();
       fullScanAndSync();
       sendResponse({ success: true, count: mediaCache.size });
+      return;
+    }
+    if (msg.action === 'NEXUS_CONTEXT_INSPECT_IMAGE' && msg.src) {
+      ensureInitialized();
+      fullScanAndSync();
+      toggleDock(true);
+      const targetItem = mediaCache.get(msg.src) || {
+        id: 'ctx_' + Date.now(),
+        src: msg.src,
+        type: 'img',
+        title: document.title || 'Imagem Capturada',
+        sourceUrl: window.location.href,
+        sourceDomain: window.location.hostname
+      };
+      postToDock('NEXUS_OPEN_DOSSIER_DIRECT', { item: targetItem });
+      sendResponse({ success: true });
+      return;
+    }
+    if (msg.action === 'NEXUS_CONTEXT_INSPECT_VIDEO' && msg.src) {
+      ensureInitialized();
+      const vids = Array.from(document.querySelectorAll('video'));
+      const targetVid = vids.find(v => v.src === msg.src || v.currentSrc === msg.src) || vids[0];
+      if (targetVid) {
+        showVideoHUD(targetVid);
+        triggerNativePiP(targetVid);
+      } else {
+        toggleDock(true);
+      }
+      sendResponse({ success: true });
+      return;
+    }
+    if (msg.action === 'NEXUS_SELECTED_TEXT' && msg.text) {
+      ensureInitialized();
+      toggleDock(true);
+      postToDock('NEXUS_SELECTED_TEXT', { text: msg.text });
+      sendResponse({ success: true });
       return;
     }
     if (msg.action === 'GLOBAL_FEED_UPDATED' && Array.isArray(msg.globalList)) {
@@ -3144,7 +3435,10 @@
             gap: 6px !important;
             transition: transform 0.15s ease, background 0.15s ease !important;
           `;
-          quoteBtn.innerHTML = '<span>📜</span><span>Citar com Nexus</span>';
+          quoteBtn.innerHTML = `
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            <span>Citar com Nexus</span>
+          `;
 
           quoteBtn.addEventListener('mouseenter', () => {
             quoteBtn.style.transform = 'scale(1.05)';
@@ -3229,28 +3523,31 @@
         input.files = dt.files;
         input.dispatchEvent(new Event('change', { bubbles: true }));
 
-        // Show friendly on-page floating feedback banner
+        // Show friendly on-page floating feedback banner (monochrome, zero emojis)
         const banner = document.createElement('div');
         banner.style.cssText = `
           position: fixed !important;
           top: 24px !important;
           left: 50% !important;
           transform: translateX(-50%) !important;
-          background: linear-gradient(135deg, #0284c7, #0369a1) !important;
+          background: #09090b !important;
           color: #ffffff !important;
-          padding: 12px 24px !important;
-          border-radius: 12px !important;
+          padding: 10px 20px !important;
+          border-radius: 8px !important;
           font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
-          font-weight: 700 !important;
-          font-size: 13px !important;
+          font-weight: 600 !important;
+          font-size: 12px !important;
           z-index: 2147483647 !important;
-          box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45) !important;
-          border: 1.5px solid #38bdf8 !important;
+          box-shadow: 0 12px 32px rgba(0, 0, 0, 0.7) !important;
+          border: 1px solid rgba(255, 255, 255, 0.2) !important;
           display: flex !important;
           align-items: center !important;
           gap: 8px !important;
         `;
-        banner.innerHTML = '<span>⚡</span><span>Nexus Extractor Pro: Imagem inserida com sucesso para busca reversa!</span>';
+        banner.innerHTML = `
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"/></svg>
+          <span>Nexus Extractor Pro: Imagem inserida com sucesso para busca reversa</span>
+        `;
         document.body.appendChild(banner);
         setTimeout(() => {
           banner.style.opacity = '0';

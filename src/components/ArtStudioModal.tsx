@@ -45,69 +45,78 @@ export const ArtStudioModal: React.FC<ArtStudioModalProps> = ({ item, isOpen, on
     }
   }, [isOpen, item]);
 
+  // Escape key listener
+  useEffect(() => {
+    if (!isOpen) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        e.stopPropagation();
+        onClose();
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown, true);
+    return () => window.removeEventListener('keydown', handleKeyDown, true);
+  }, [isOpen, onClose]);
+
   if (!isOpen || item.type !== 'img') return null;
 
   const startDrawing = (e: React.MouseEvent<HTMLCanvasElement>) => {
     setIsDrawing(true);
-    draw(e);
-  };
-
-  const stopDrawing = () => {
-    setIsDrawing(false);
     const canvas = canvasRef.current;
-    if (canvas) {
-      const ctx = canvas.getContext('2d');
-      ctx?.beginPath(); // Reset path so next draw doesn't connect
-    }
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+    
+    const rect = canvas.getBoundingClientRect();
+    const x = (e.clientX - rect.left) * (canvas.width / rect.width);
+    const y = (e.clientY - rect.top) * (canvas.height / rect.height);
+    
+    ctx.beginPath();
+    ctx.moveTo(x, y);
+    ctx.strokeStyle = color;
+    ctx.lineWidth = brushSize;
+    ctx.lineCap = 'round';
   };
 
   const draw = (e: React.MouseEvent<HTMLCanvasElement>) => {
     if (!isDrawing) return;
-    
     const canvas = canvasRef.current;
     if (!canvas) return;
-    
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
     const rect = canvas.getBoundingClientRect();
-    const scaleX = canvas.width / rect.width;
-    const scaleY = canvas.height / rect.height;
-    
-    const x = (e.clientX - rect.left) * scaleX;
-    const y = (e.clientY - rect.top) * scaleY;
-
-    ctx.lineWidth = brushSize;
-    ctx.lineCap = 'round';
-    ctx.strokeStyle = color;
+    const x = (e.clientX - rect.left) * (canvas.width / rect.width);
+    const y = (e.clientY - rect.top) * (canvas.height / rect.height);
 
     ctx.lineTo(x, y);
     ctx.stroke();
-    ctx.beginPath();
-    ctx.moveTo(x, y);
   };
 
-  const applyFilters = () => {
+  const stopDrawing = () => {
+    setIsDrawing(false);
+  };
+
+  const applyFilters = (newFilters: typeof filters = filters) => {
+    if (newFilters !== filters) {
+      setFilters(newFilters);
+    }
     const canvas = canvasRef.current;
     const img = imageRef.current;
     if (!canvas || !img) return;
-
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
-    // Reset canvas to original image before applying filters
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
-    
     ctx.filter = `
-      brightness(${filters.brightness}%) 
-      contrast(${filters.contrast}%) 
-      saturate(${filters.saturation}%) 
-      sepia(${filters.sepia}%) 
-      grayscale(${filters.grayscale}%)
-      blur(${filters.blur}px)
+      brightness(${newFilters.brightness}%) 
+      contrast(${newFilters.contrast}%) 
+      saturate(${newFilters.saturation}%) 
+      sepia(${newFilters.sepia}%) 
+      grayscale(${newFilters.grayscale}%) 
+      blur(${newFilters.blur}px)
     `;
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
     ctx.drawImage(img, 0, 0);
-    ctx.filter = 'none'; // reset so drawing isn't filtered
   };
 
   // When filters change, re-apply them (Note: this erases current drawings in this simple implementation)
@@ -115,7 +124,7 @@ export const ArtStudioModal: React.FC<ArtStudioModalProps> = ({ item, isOpen, on
     applyFilters();
   }, [filters]);
 
-  const handleExport = (format: 'png' | 'webp' | 'jpeg') => {
+  const handleExport = (format: 'png' | 'jpeg' | 'webp') => {
     const canvas = canvasRef.current;
     if (!canvas) return;
 
@@ -127,7 +136,12 @@ export const ArtStudioModal: React.FC<ArtStudioModalProps> = ({ item, isOpen, on
   };
 
   const modalContent = (
-    <div className="fixed inset-0 z-[1000000] bg-neutral-950/90 backdrop-blur-sm flex items-center justify-center p-4">
+    <div 
+      className="fixed inset-0 z-[80] bg-neutral-950/90 backdrop-blur-sm flex items-center justify-center p-4 select-none animate-in fade-in duration-200"
+      onClick={(e) => {
+        if (e.target === e.currentTarget) onClose();
+      }}
+    >
       <div className="bg-neutral-900 border border-neutral-800 rounded-2xl w-[95vw] h-[95vh] flex flex-col shadow-2xl overflow-hidden">
         
         {/* Header */}
