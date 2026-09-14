@@ -87,6 +87,8 @@ export const NexusUnifiedDossierModal: React.FC<NexusUnifiedDossierModalProps> =
   // Impressao digital calculada no navegador sobre os pixels/bytes reais
   const [fingerprint, setFingerprint] = useState<ImageFingerprint | null>(null);
   const [fingerprintError, setFingerprintError] = useState<string | null>(null);
+  // Busca reversa por upload (somente dentro da extensao, via background)
+  const [uploadSearchState, setUploadSearchState] = useState<{ busy: boolean; message?: string; isError?: boolean }>({ busy: false });
 
   const [apiKey, setApiKey] = useState<string>(readStoredKey);
   const [showKeyModal, setShowKeyModal] = useState<boolean>(false);
@@ -238,6 +240,23 @@ export const NexusUnifiedDossierModal: React.FC<NexusUnifiedDossierModalProps> =
       active = false;
     };
   }, [isOpen, targetUrl]);
+
+  const extensionRuntime = (globalThis as any).chrome?.runtime;
+  const canUploadSearch = Boolean(extensionRuntime?.id && extensionRuntime?.sendMessage);
+
+  const handleUploadSearch = () => {
+    if (!canUploadSearch || !targetUrl) return;
+    setUploadSearchState({ busy: true, message: 'Preparando upload...' });
+    const payload = targetUrl.startsWith('data:') ? { dataUrl: targetUrl } : { imageUrl: targetUrl };
+    extensionRuntime.sendMessage({ action: 'START_UPLOAD_REVERSE_SEARCH', ...payload }, (res: any) => {
+      const err = extensionRuntime.lastError?.message || (!res?.success ? res?.error || 'falha desconhecida' : '');
+      setUploadSearchState(
+        err
+          ? { busy: false, isError: true, message: `Falha: ${err}` }
+          : { busy: false, message: `Abertas ${res.engines.length} abas (${res.engines.join(', ')}). A imagem sera inserida no campo de upload de cada site; confira cada aba. Alguns sites (ex.: Lenso) exigem que voce aceite os termos antes de buscar — a extensao nao aceita por voce.` }
+      );
+    });
+  };
 
   const handleAddSourceUrl = async () => {
     if (!newSourceUrl.trim() || !targetUrl) return;
@@ -556,9 +575,25 @@ export const NexusUnifiedDossierModal: React.FC<NexusUnifiedDossierModalProps> =
                       </div>
                     ) : (
                       <p className="text-xs text-zinc-400">
-                        A imagem nao tem URL publica http(s) (recorte ou data:). Salve o arquivo e envie manualmente aos motores de busca.
+                        A imagem nao tem URL publica http(s) (recorte ou data:). Use o envio por upload abaixo.
                       </p>
                     )}
+                    <div className="pt-2 border-t border-white/10 space-y-2">
+                      <button
+                        onClick={handleUploadSearch}
+                        disabled={!canUploadSearch || uploadSearchState.busy}
+                        className="w-full px-3 py-2 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-zinc-100 text-xs font-semibold disabled:opacity-50 cursor-pointer"
+                        title={canUploadSearch ? 'Abre TinEye, Baidu e Lenso e insere o arquivo no campo de upload' : 'Disponivel apenas na extensao'}
+                      >
+                        {uploadSearchState.busy ? 'Preparando upload...' : 'Enviar arquivo para TinEye, Baidu e Lenso'}
+                      </button>
+                      {!canUploadSearch && (
+                        <p className="text-[10px] text-zinc-500">Envio automatico por upload disponivel apenas na extensao instalada.</p>
+                      )}
+                      {uploadSearchState.message && !uploadSearchState.busy && (
+                        <p className={`text-[11px] ${uploadSearchState.isError ? 'text-red-300' : 'text-zinc-300'}`}>{uploadSearchState.message}</p>
+                      )}
+                    </div>
                   </div>
 
                   <div className="p-4 rounded-xl bg-zinc-900/60 border border-white/10 space-y-3">

@@ -9,12 +9,34 @@ import {
   ChevronLeft, ChevronRight, ChevronsLeft, ChevronsRight, ChevronDown,
   Globe, Play, Pause, Crop, Wrench, Search, Shield, Wand2, Music, ArrowUpDown, Filter, ScanFace
 } from 'lucide-react';
-import JSZip from 'jszip';
-import Hls from 'hls.js';
-import { NexusUnifiedDossierModal } from './NexusUnifiedDossierModal';
+import type Hls from 'hls.js';
 import { fingerprintImage, hammingDistanceHex } from '../utils/imageFingerprint';
-import { UnifiedInspectorSheet } from './UnifiedInspectorSheet';
-import { CommandPaletteModal } from './CommandPaletteModal';
+
+// Code-splitting: bibliotecas pesadas e modais so sao baixados quando usados.
+// hls.js (~1,4 MB nao minificado) so carrega ao reproduzir um stream .m3u8;
+// jszip so carrega no download em lote com ZIP.
+const loadHls = (): Promise<typeof Hls> => import('hls.js').then((m) => m.default);
+const loadJSZip = () => import('jszip').then((m) => m.default);
+
+const NexusUnifiedDossierModal = React.lazy(() =>
+  import('./NexusUnifiedDossierModal').then((m) => ({ default: m.NexusUnifiedDossierModal }))
+);
+const UnifiedInspectorSheet = React.lazy(() =>
+  import('./UnifiedInspectorSheet').then((m) => ({ default: m.UnifiedInspectorSheet }))
+);
+const CommandPaletteModal = React.lazy(() =>
+  import('./CommandPaletteModal').then((m) => ({ default: m.CommandPaletteModal }))
+);
+
+const DockLazyLoading: React.FC = () => (
+  <div
+    className="fixed bottom-4 left-1/2 -translate-x-1/2 z-[9999] px-3 py-1.5 rounded-md bg-neutral-900/90 border border-neutral-800 text-[11px] text-neutral-400 pointer-events-none"
+    role="status"
+    aria-live="polite"
+  >
+    Carregando...
+  </div>
+);
 import { apiUrl, readApiError } from '../services/apiBase';
 import { 
   detectResolutionTier, 
@@ -86,38 +108,13 @@ const FeedVideoPlayer: React.FC<FeedVideoPlayerProps> = ({
     setShowUnmutePrompt(false);
 
     let hlsInstance: Hls | null = null;
+    let cancelled = false;
     const v = videoRef.current;
     if (v) {
       v.volume = volume;
       v.muted = isMuted;
 
-      const isHls = item.src.includes('.m3u8');
-      if (isHls && Hls.isSupported()) {
-        hlsInstance = new Hls({ enableWorker: true, lowLatencyMode: true });
-        hlsInstance.loadSource(item.src);
-        hlsInstance.attachMedia(v);
-        hlsInstance.on(Hls.Events.MANIFEST_PARSED, () => {
-          v.volume = volume;
-          v.muted = isMuted;
-          if (isFirst) {
-            const playPromise = v.play();
-            if (playPromise !== undefined) {
-              playPromise.catch(() => {
-                v.muted = true;
-                v.play().catch(() => {});
-                setIsMuted(true);
-                setShowUnmutePrompt(true);
-              });
-            }
-          }
-        });
-        hlsInstance.on(Hls.Events.AUDIO_TRACK_LOADED, () => {
-          v.volume = volume;
-        });
-        hlsInstance.on(Hls.Events.ERROR, () => {
-          setHasError(true);
-        });
-      } else {
+      const playNative = () => {
         if (isFirst) {
           const playPromise = v.play();
           if (playPromise !== undefined) {
@@ -129,10 +126,55 @@ const FeedVideoPlayer: React.FC<FeedVideoPlayerProps> = ({
             });
           }
         }
+      };
+
+      const isHls = item.src.includes('.m3u8');
+      if (isHls) {
+        loadHls()
+          .then((HlsCtor) => {
+            if (cancelled) return;
+            if (!HlsCtor.isSupported()) {
+              playNative();
+              return;
+            }
+            const instance = new HlsCtor({ enableWorker: true, lowLatencyMode: true });
+            hlsInstance = instance;
+            instance.loadSource(item.src);
+            instance.attachMedia(v);
+            instance.on(HlsCtor.Events.MANIFEST_PARSED, () => {
+              v.volume = volume;
+              v.muted = isMuted;
+              if (isFirst) {
+                const playPromise = v.play();
+                if (playPromise !== undefined) {
+                  playPromise.catch(() => {
+                    v.muted = true;
+                    v.play().catch(() => {});
+                    setIsMuted(true);
+                    setShowUnmutePrompt(true);
+                  });
+                }
+              }
+            });
+            instance.on(HlsCtor.Events.AUDIO_TRACK_LOADED, () => {
+              v.volume = volume;
+            });
+            instance.on(HlsCtor.Events.ERROR, () => {
+              setHasError(true);
+            });
+          })
+          .catch((err) => {
+            // Falha ao baixar o chunk do hls.js: mostra o estado de erro do player.
+            console.error('Falha ao carregar o modulo hls.js:', err);
+            if (!cancelled) setHasError(true);
+          });
+      } else {
+        playNative();
       }
     }
 
     return () => {
+      cancelled = true;
       if (hlsInstance) {
         hlsInstance.destroy();
       }
@@ -413,6 +455,11 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
   // Unified Inspector & Command Palette State (Linear / Raycast Pattern)
   const [activeInspectorItem, setActiveInspectorItem] = useState<MediaItem | null>(null);
   const [isCommandPaletteOpen, setIsCommandPaletteOpen] = useState<boolean>(false);
+  // Sheets/modais lazy: montados a partir da primeira abertura e mantidos montados depois.
+  const inspectorEverOpenedRef = useRef<boolean>(false);
+  if (activeInspectorItem) inspectorEverOpenedRef.current = true;
+  const commandPaletteEverOpenedRef = useRef<boolean>(false);
+  if (isCommandPaletteOpen) commandPaletteEverOpenedRef.current = true;
   const [dedupNotification, setDedupNotification] = useState<string | null>(null);
 
   useEffect(() => {
@@ -832,6 +879,14 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
     if (config.zipExport) {
       setIsZipping(true);
       try {
+        let JSZip: Awaited<ReturnType<typeof loadJSZip>>;
+        try {
+          JSZip = await loadJSZip();
+        } catch (loadErr) {
+          console.error('Falha ao carregar o modulo jszip:', loadErr);
+          alert('Não foi possível carregar o módulo de compactação ZIP. Recarregue a extensão e tente novamente.');
+          return;
+        }
         const zip = new JSZip();
         const imgFolder = zip.folder('imagens') || zip;
         const videoFolder = zip.folder('videos') || zip;
@@ -2683,44 +2738,55 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
 
         {/* 6. Multi-Engine Reverse Search & Forensic Dossier Modal */}
         {activeReverseSearchMedia && (
-          <NexusUnifiedDossierModal
-            item={activeReverseSearchMedia}
-            isOpen={true}
-            onClose={() => setActiveReverseSearchMedia(null)}
-            initialTab="reverse-search"
-          />
+          <React.Suspense fallback={<DockLazyLoading />}>
+            <NexusUnifiedDossierModal
+              item={activeReverseSearchMedia}
+              isOpen={true}
+              onClose={() => setActiveReverseSearchMedia(null)}
+              initialTab="reverse-search"
+            />
+          </React.Suspense>
         )}
 
         {/* 7. Unified Inspector Sheet (Raycast / Linear Sheet) */}
-        <UnifiedInspectorSheet
-          item={activeInspectorItem}
-          isOpen={Boolean(activeInspectorItem)}
-          onClose={() => setActiveInspectorItem(null)}
-          workspace={workspace}
-          onWorkspaceChange={onWorkspaceChange}
-          onDownload={handleDirectDownload}
-          onAnalyzeAI={handleAnalyzeAI}
-          onTriggerPiP={onTriggerPiP}
-          onOpenKnowledgeModal={() => {
-            onWorkspaceChange('researcher');
-          }}
-        />
+        {/* Montado apenas a partir da primeira abertura (chunk sob demanda); depois permanece montado. */}
+        {inspectorEverOpenedRef.current && (
+          <React.Suspense fallback={activeInspectorItem ? <DockLazyLoading /> : null}>
+            <UnifiedInspectorSheet
+              item={activeInspectorItem}
+              isOpen={Boolean(activeInspectorItem)}
+              onClose={() => setActiveInspectorItem(null)}
+              workspace={workspace}
+              onWorkspaceChange={onWorkspaceChange}
+              onDownload={handleDirectDownload}
+              onAnalyzeAI={handleAnalyzeAI}
+              onTriggerPiP={onTriggerPiP}
+              onOpenKnowledgeModal={() => {
+                onWorkspaceChange('researcher');
+              }}
+            />
+          </React.Suspense>
+        )}
 
         {/* 8. Command Palette Modal (⌘K / Ctrl+K) */}
-        <CommandPaletteModal
-          isOpen={isCommandPaletteOpen}
-          onClose={() => setIsCommandPaletteOpen(false)}
-          onSelectWorkspace={onWorkspaceChange}
-          onBatchZipDownload={handleBatchDownload}
-          onToggleMining={onToggleMining}
-          isMining={isMining}
-          onFilterType={(type) => handleFilterChange(type)}
-          onDeduplicatePHash={handleDeduplicatePHash}
-          onOpenKnowledgeModal={() => {
-            onWorkspaceChange('researcher');
-            if (mediaList && mediaList.length > 0) setActiveInspectorItem(mediaList[0]);
-          }}
-        />
+        {commandPaletteEverOpenedRef.current && (
+          <React.Suspense fallback={isCommandPaletteOpen ? <DockLazyLoading /> : null}>
+            <CommandPaletteModal
+              isOpen={isCommandPaletteOpen}
+              onClose={() => setIsCommandPaletteOpen(false)}
+              onSelectWorkspace={onWorkspaceChange}
+              onBatchZipDownload={handleBatchDownload}
+              onToggleMining={onToggleMining}
+              isMining={isMining}
+              onFilterType={(type) => handleFilterChange(type)}
+              onDeduplicatePHash={handleDeduplicatePHash}
+              onOpenKnowledgeModal={() => {
+                onWorkspaceChange('researcher');
+                if (mediaList && mediaList.length > 0) setActiveInspectorItem(mediaList[0]);
+              }}
+            />
+          </React.Suspense>
+        )}
 
         {/* Visual Resize Grips for Non-Embedded (Desktop / Web Simulator) */}
         {!isEmbedded && (

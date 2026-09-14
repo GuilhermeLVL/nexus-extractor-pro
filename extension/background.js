@@ -364,6 +364,15 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
     return false;
   }
 
+  // E1. Busca reversa por UPLOAD (TinEye, Baidu, Lenso): baixa a imagem aqui (sem CORS da pagina),
+  // grava como data URL e abre os buscadores; o content script insere o arquivo no campo de upload.
+  if (message.action === "START_UPLOAD_REVERSE_SEARCH") {
+    startUploadReverseSearch(message)
+      .then(sendResponse)
+      .catch((err) => sendResponse({ success: false, error: err?.message || String(err) }));
+    return true; // async
+  }
+
   // E2. Capture Visible Tab for Screen Crop (immune to CORS)
   if (message.action === "CAPTURE_VISIBLE_TAB") {
     const windowId = sender.tab?.windowId || null;
@@ -449,6 +458,62 @@ if (chrome.commands && chrome.commands.onCommand) {
 }
 
 // 6. Offscreen Document Manager para compactação assíncrona JSZip (RNF-01 / RF-USR-02)
+// Buscadores de imagem gerais que exigem upload de arquivo.
+// PimEyes e FaceCheck (reconhecimento facial de pessoas) NAO sao automatizados de proposito.
+const UPLOAD_SEARCH_ENGINES = {
+  tineye: { label: "TinEye", url: "https://tineye.com/" },
+  baidu: { label: "Baidu", url: "https://graph.baidu.com/pcpage/index?tpl_from=pc" },
+  lenso: { label: "Lenso", url: "https://lenso.ai/" },
+};
+const MAX_UPLOAD_SEARCH_BYTES = 5 * 1024 * 1024;
+
+function bytesToBase64(buffer) {
+  const bytes = new Uint8Array(buffer);
+  let binary = "";
+  for (let i = 0; i < bytes.length; i += 0x8000) {
+    binary += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
+  }
+  return btoa(binary);
+}
+
+async function startUploadReverseSearch({ imageUrl, dataUrl, engines } = {}) {
+  const keys = (Array.isArray(engines) && engines.length ? engines : Object.keys(UPLOAD_SEARCH_ENGINES))
+    .filter((k) => UPLOAD_SEARCH_ENGINES[k]);
+  if (keys.length === 0) throw new Error("Nenhum buscador valido informado");
+
+  let image;
+  if (typeof dataUrl === "string" && dataUrl.startsWith("data:image/")) {
+    const bytes = Math.round((dataUrl.length - dataUrl.indexOf(",") - 1) * 0.75);
+    image = { dataUrl, bytes, mime: dataUrl.slice(5, dataUrl.indexOf(";")) };
+  } else if (typeof imageUrl === "string" && /^https?:\/\//i.test(imageUrl)) {
+    const res = await fetch(imageUrl);
+    if (!res.ok) throw new Error(`Download da imagem falhou: HTTP ${res.status}`);
+    const mime = (res.headers.get("content-type") || "").split(";")[0];
+    if (!mime.startsWith("image/")) throw new Error(`O endereco nao retornou uma imagem (${mime || "sem tipo"})`);
+    const buffer = await res.arrayBuffer();
+    image = { dataUrl: `data:${mime};base64,${bytesToBase64(buffer)}`, bytes: buffer.byteLength, mime };
+  } else {
+    throw new Error("Imagem sem URL http(s) nem dados locais");
+  }
+  if (image.bytes > MAX_UPLOAD_SEARCH_BYTES) {
+    throw new Error(`Imagem grande demais para upload automatico (${Math.round(image.bytes / 1024)} KB, limite 5 MB)`);
+  }
+
+  const timestamp = Date.now();
+  await chrome.storage.local.set({
+    nexus_pending_search: { dataUrl: image.dataUrl, mime: image.mime, timestamp, engines: keys },
+  });
+
+  const tabs = [];
+  for (const key of keys) {
+    const tab = await chrome.tabs.create({ url: UPLOAD_SEARCH_ENGINES[key].url, active: false });
+    tabs.push({ engine: key, tabId: tab.id });
+  }
+  return { success: true, engines: keys, bytes: image.bytes, mime: image.mime, timestamp, tabs };
+}
+// Exposto para testes E2E (service worker)
+self.startUploadReverseSearch = startUploadReverseSearch;
+
 async function ensureOffscreenDocument() {
   if (!chrome.offscreen) return false;
   try {

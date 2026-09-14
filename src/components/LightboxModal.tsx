@@ -1,5 +1,5 @@
-import React, { useState, useEffect, useCallback, useRef } from 'react';
-import Hls from 'hls.js';
+import React, { useState, useEffect, useCallback, useRef, lazy, Suspense } from 'react';
+import type Hls from 'hls.js';
 import { MediaItem } from '../types';
 import { 
   X, ChevronLeft, ChevronRight, ChevronDown, Download, ExternalLink, Sparkles, 
@@ -7,13 +7,34 @@ import {
   Layers, AlertTriangle, Play, Scan, Camera, MonitorPlay, Gauge, Maximize2,
   Crop, Search, Volume2, VolumeX, Wand2, Music, FileArchive, Compass
 } from 'lucide-react';
-import { UnifiedInspectorSheet } from './UnifiedInspectorSheet';
-import { NexusUnifiedDossierModal } from './NexusUnifiedDossierModal';
-import { ArtStudioModal } from './ArtStudioModal';
-import { ArtConverterModal } from './ArtConverterModal';
-import { DevToolsPanel } from './DevToolsPanel';
-import { AssetTreatmentsModal } from './AssetTreatmentsModal';
 import { UniversalVideoController } from './UniversalVideoController';
+
+// Code-splitting: sub-modais do Lightbox e hls.js viram chunks sob demanda.
+const loadHls = (): Promise<typeof Hls> => import('hls.js').then((m) => m.default);
+const UnifiedInspectorSheet = lazy(() =>
+  import('./UnifiedInspectorSheet').then((m) => ({ default: m.UnifiedInspectorSheet }))
+);
+const NexusUnifiedDossierModal = lazy(() =>
+  import('./NexusUnifiedDossierModal').then((m) => ({ default: m.NexusUnifiedDossierModal }))
+);
+const ArtStudioModal = lazy(() => import('./ArtStudioModal').then((m) => ({ default: m.ArtStudioModal })));
+const ArtConverterModal = lazy(() =>
+  import('./ArtConverterModal').then((m) => ({ default: m.ArtConverterModal }))
+);
+const DevToolsPanel = lazy(() => import('./DevToolsPanel').then((m) => ({ default: m.DevToolsPanel })));
+const AssetTreatmentsModal = lazy(() =>
+  import('./AssetTreatmentsModal').then((m) => ({ default: m.AssetTreatmentsModal }))
+);
+
+const LightboxLazyLoading: React.FC = () => (
+  <div
+    className="fixed bottom-4 left-1/2 -translate-x-1/2 z-[10000] px-3 py-1.5 rounded-md bg-neutral-900/90 border border-neutral-800 text-[11px] text-neutral-400 pointer-events-none"
+    role="status"
+    aria-live="polite"
+  >
+    Carregando...
+  </div>
+);
 import { extractDominantColorsFromSrc } from '../utils/forensicsAndProcessing';
 
 interface LightboxModalProps {
@@ -201,40 +222,13 @@ export const LightboxModal: React.FC<LightboxModalProps> = ({
 
     // HLS.js streaming support for .m3u8 playlists
     let hlsInstance: Hls | null = null;
+    let cancelled = false;
     if (item.type === 'video' && videoRef.current) {
       const v = videoRef.current;
       v.volume = volume;
       v.muted = isMuted;
 
-      const isHls = item.src.includes('.m3u8');
-      if (isHls && Hls.isSupported()) {
-        hlsInstance = new Hls({
-          enableWorker: true,
-          lowLatencyMode: true,
-        });
-        hlsInstance.loadSource(item.src);
-        hlsInstance.attachMedia(v);
-        hlsInstance.on(Hls.Events.MANIFEST_PARSED, () => {
-          v.volume = volume;
-          v.muted = isMuted;
-          const playPromise = v.play();
-          if (playPromise !== undefined) {
-            playPromise.catch(() => {
-              // Navegador bloqueou reprodução com áudio automático -> toca mudo e exibe banner
-              v.muted = true;
-              v.play().catch(() => {});
-              setIsMuted(true);
-              setShowUnmutePrompt(true);
-            });
-          }
-        });
-        hlsInstance.on(Hls.Events.AUDIO_TRACK_LOADED, () => {
-          v.volume = volume;
-        });
-        hlsInstance.on(Hls.Events.ERROR, () => {
-          setVideoError(true);
-        });
-      } else {
+      const playNative = () => {
         const playPromise = v.play();
         if (playPromise !== undefined) {
           playPromise.catch(() => {
@@ -244,10 +238,57 @@ export const LightboxModal: React.FC<LightboxModalProps> = ({
             setShowUnmutePrompt(true);
           });
         }
+      };
+
+      const isHls = item.src.includes('.m3u8');
+      if (isHls) {
+        loadHls()
+          .then((HlsCtor) => {
+            if (cancelled) return;
+            if (!HlsCtor.isSupported()) {
+              playNative();
+              return;
+            }
+            const instance = new HlsCtor({
+              enableWorker: true,
+              lowLatencyMode: true,
+            });
+            hlsInstance = instance;
+            instance.loadSource(item.src);
+            instance.attachMedia(v);
+            instance.on(HlsCtor.Events.MANIFEST_PARSED, () => {
+              v.volume = volume;
+              v.muted = isMuted;
+              const playPromise = v.play();
+              if (playPromise !== undefined) {
+                playPromise.catch(() => {
+                  // Navegador bloqueou reprodução com áudio automático -> toca mudo e exibe banner
+                  v.muted = true;
+                  v.play().catch(() => {});
+                  setIsMuted(true);
+                  setShowUnmutePrompt(true);
+                });
+              }
+            });
+            instance.on(HlsCtor.Events.AUDIO_TRACK_LOADED, () => {
+              v.volume = volume;
+            });
+            instance.on(HlsCtor.Events.ERROR, () => {
+              setVideoError(true);
+            });
+          })
+          .catch((err) => {
+            // Falha ao baixar o chunk do hls.js: exibe o estado de erro do player.
+            console.error('Falha ao carregar o modulo hls.js:', err);
+            if (!cancelled) setVideoError(true);
+          });
+      } else {
+        playNative();
       }
     }
 
     return () => {
+      cancelled = true;
       if (hlsInstance) {
         hlsInstance.destroy();
       }
@@ -1213,58 +1254,70 @@ export const LightboxModal: React.FC<LightboxModalProps> = ({
         </div>
       </div>
       {/* Unified Inspector Sheet */}
-      <UnifiedInspectorSheet
-        item={item}
-        isOpen={Boolean(inspectorWorkspace)}
-        onClose={() => setInspectorWorkspace(null)}
-        workspace={inspectorWorkspace || 'user'}
-        onWorkspaceChange={(ws) => {
-          setInspectorWorkspace(ws);
-          if (onWorkspaceChange) onWorkspaceChange(ws);
-        }}
-        onDownload={onDownload}
-      />
+      <Suspense fallback={inspectorWorkspace ? <LightboxLazyLoading /> : null}>
+        <UnifiedInspectorSheet
+          item={item}
+          isOpen={Boolean(inspectorWorkspace)}
+          onClose={() => setInspectorWorkspace(null)}
+          workspace={inspectorWorkspace || 'user'}
+          onWorkspaceChange={(ws) => {
+            setInspectorWorkspace(ws);
+            if (onWorkspaceChange) onWorkspaceChange(ws);
+          }}
+          onDownload={onDownload}
+        />
+      </Suspense>
 
       {showReverseSearch && (
-        <NexusUnifiedDossierModal
-          item={item}
-          isOpen={true}
-          onClose={() => setShowReverseSearch(false)}
-          initialTab={reverseSearchInitialTab}
-        />
+        <Suspense fallback={<LightboxLazyLoading />}>
+          <NexusUnifiedDossierModal
+            item={item}
+            isOpen={true}
+            onClose={() => setShowReverseSearch(false)}
+            initialTab={reverseSearchInitialTab}
+          />
+        </Suspense>
       )}
 
       {showConverter && (
-        <ArtConverterModal
-          item={item}
-          isOpen={true}
-          onClose={() => setShowConverter(false)}
-        />
+        <Suspense fallback={<LightboxLazyLoading />}>
+          <ArtConverterModal
+            item={item}
+            isOpen={true}
+            onClose={() => setShowConverter(false)}
+          />
+        </Suspense>
       )}
 
       {showDevTools && (
-        <DevToolsPanel
-          item={item}
-          isOpen={true}
-          onClose={() => setShowDevTools(false)}
-        />
+        <Suspense fallback={<LightboxLazyLoading />}>
+          <DevToolsPanel
+            item={item}
+            isOpen={true}
+            onClose={() => setShowDevTools(false)}
+          />
+        </Suspense>
       )}
 
       {showAssetTreatmentsModal && (
-        <AssetTreatmentsModal
-          item={item}
-          isOpen={true}
-          onClose={() => setShowAssetTreatmentsModal(false)}
-        />
+        <Suspense fallback={<LightboxLazyLoading />}>
+          <AssetTreatmentsModal
+            item={item}
+            isOpen={true}
+            onClose={() => setShowAssetTreatmentsModal(false)}
+          />
+        </Suspense>
       )}
 
       {/* Art Studio Canvas Modal */}
       {showArtStudio && item && item.type === 'img' && (
-        <ArtStudioModal
-          item={item}
-          isOpen={true}
-          onClose={() => setShowArtStudio(false)}
-        />
+        <Suspense fallback={<LightboxLazyLoading />}>
+          <ArtStudioModal
+            item={item}
+            isOpen={true}
+            onClose={() => setShowArtStudio(false)}
+          />
+        </Suspense>
       )}
 
     </div>

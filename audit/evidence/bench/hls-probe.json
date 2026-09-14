@@ -1,0 +1,34 @@
+{
+  "criterion": "CA-02: manifesto HLS interceptado, chunks baixados em memoria e .mp4 com audio e video sincronizados (SPEC.md:117)",
+  "status": "nao implementado",
+  "environment": {
+    "date": "2026-09-14T12:37:30.134Z",
+    "node": "v24.18.0",
+    "v8": "13.6.233.17-node.50",
+    "platform": "win32 10.0.26100 x64",
+    "cpuModel": "AMD Ryzen 5 5600 6-Core Processor              ",
+    "logicalCores": 12,
+    "totalMemGB": 15.9
+  },
+  "probe": {
+    "stream": "https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8",
+    "httpStatus": 200,
+    "contentType": "audio/mpegurl",
+    "bytes": 752,
+    "startsWithEXTM3U": true,
+    "isMp4_ftypBoxAtOffset4": false,
+    "variantPlaylists": 5,
+    "firstVariant": {
+      "url": "https://test-streams.mux.dev/x36xhzz/url_0/193039199_mp4_h264_aac_hd_7.m3u8",
+      "status": 200,
+      "segments": 64,
+      "segmentExtensions": [
+        ".ts"
+      ],
+      "totalDurationS": 634.6
+    },
+    "interpretation": "Os bytes que o ZIP do dock gravaria como <dominio>_video_<id>_<n>.mp4 sao o texto da playlist m3u8, nao um MP4. Nenhum segmento e baixado."
+  },
+  "measured": false,
+  "notMeasuredReason": "Nao existe codigo de concatenacao/remux de segmentos nem geracao de MP4 para medir."
+}

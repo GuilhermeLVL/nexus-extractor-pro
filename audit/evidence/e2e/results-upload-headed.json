@@ -1,0 +1,70 @@
+{
+  "runAt": "2026-09-14T12:43:24.507Z",
+  "server": {
+    "status": "ok",
+    "version": "8.3.0",
+    "timestamp": "2026-09-14T12:43:00.398Z",
+    "aiEnabled": false,
+    "model": "gemini-2.5-flash"
+  },
+  "results": [],
+  "uploadSearch": {
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f9/Biblioteca_nacional_rio_janeiro.jpg/330px-Biblioteca_nacional_rio_janeiro.jpg",
+    "engines": {
+      "tineye": {
+        "finalUrl": "https://tineye.com/search/5e52774b96573116c29b688dbe619c74d1401e7f?sort=score&order=desc&page=1",
+        "stored": {
+          "at": 1789389783111,
+          "fileBytes": 44419,
+          "fileName": "nexus_busca_reversa.jpg",
+          "status": "injected",
+          "url": "https://tineye.com/"
+        },
+        "waiting": null,
+        "error": null,
+        "title": "TinEye - Search"
+      },
+      "baidu": {
+        "finalUrl": "https://graph.baidu.com/s?card_key=&entrance=GENERAL&extUiData%5BisLogoShow%5D=1&f=all&isLogoShow=1&session_id=15669084445763503463&sign=1262c3b2e79c098fc570a01789389672&tpl_from=pc",
+        "stored": {
+          "at": 1789389792958,
+          "fileBytes": 44419,
+          "fileName": "nexus_busca_reversa.jpg",
+          "status": "injected",
+          "url": "https://graph.baidu.com/pcpage/index?tpl_from=pc"
+        },
+        "waiting": null,
+        "error": null,
+        "title": "百度识图搜索结果"
+      },
+      "lenso": {
+        "finalUrl": "https://lenso.ai/en",
+        "stored": {
+          "at": 1789389784600,
+          "fileBytes": 44419,
+          "fileName": "nexus_busca_reversa.jpg",
+          "status": "injected",
+          "url": "https://lenso.ai/en"
+        },
+        "waiting": null,
+        "error": null,
+        "title": "Lenso.ai - AI Reverse Image Search with Facial Recognition"
+      }
+    },
+    "errors": [],
+    "warnings": [],
+    "start": {
+      "success": true,
+      "engines": [
+        "tineye",
+        "baidu",
+        "lenso"
+      ],
+      "bytes": 44419,
+      "mime": "image/jpeg"
+    },
+    "openedTabs": 3,
+    "injectedCount": 3
+  },
+  "webZip": null
+}

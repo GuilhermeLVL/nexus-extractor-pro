@@ -3051,6 +3051,25 @@
     panel.querySelector('#nexus-panel-close').onclick = () => panel.remove();
     panel.querySelector('#nexus-done-btn').onclick = () => panel.remove();
 
+    // Busca reversa por upload a partir do recorte (data:) ou da URL da imagem
+    panel.addEventListener('click', (e) => {
+      const btn = e.target && e.target.closest ? e.target.closest('[data-nexus-upload-search]') : null;
+      if (!btn) return;
+      btn.disabled = true;
+      btn.textContent = 'Preparando upload...';
+      const isData = typeof dataUrl === 'string' && dataUrl.startsWith('data:');
+      chrome.runtime.sendMessage(
+        { action: 'START_UPLOAD_REVERSE_SEARCH', ...(isData ? { dataUrl } : { imageUrl: dataUrl }) },
+        (res) => {
+          const err = chrome.runtime.lastError?.message || (!res?.success ? res?.error || 'falha desconhecida' : '');
+          btn.textContent = err
+            ? `Falha: ${err}`
+            : `Abertas ${res.engines.length} abas de busca. A imagem sera inserida no campo de upload de cada site; alguns (ex.: Lenso) exigem aceitar os termos antes de buscar.`;
+          btn.disabled = false;
+        }
+      );
+    });
+
     wrapper.appendChild(panel);
 
     // Request investigation via background worker (avoids page CSP & Mixed Content)
@@ -3279,11 +3298,18 @@
     ];
   }
 
+  // Envio do arquivo (funciona tambem para recortes data:, que nao tem URL publica)
+  const UPLOAD_SEARCH_BUTTON = `
+      <button data-nexus-upload-search style="margin-top: 8px; width: 100%; padding: 8px 10px; border-radius: 8px; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.18); color: #f1f5f9; font-size: 10.5px; font-weight: 600; cursor: pointer;">
+        Enviar arquivo para TinEye, Baidu e Lenso (upload automático)
+      </button>`;
+
   function renderReverseSearchSection(links) {
     if (!Array.isArray(links) || links.length === 0) {
       return `
       <div style="padding: 12px 14px; border-radius: 12px; background: rgba(15, 23, 42, 0.6); border: 1px solid rgba(255,255,255,0.07); font-size: 10.5px; color: #94a3b8; line-height: 1.4;">
-        Busca reversa por URL indisponível: o recorte é uma imagem local (data:), sem endereço público.
+        Busca reversa por URL indisponível: o recorte é uma imagem local (data:), sem endereço público. Use o envio por upload.
+        ${UPLOAD_SEARCH_BUTTON}
       </div>`;
     }
     return `
@@ -3293,6 +3319,7 @@
           ${links.map((l) => `
           <a href="${escapeHtml(l.url)}" target="_blank" rel="noopener noreferrer" style="padding: 7px 10px; border-radius: 7px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); color: #e2e8f0; font-size: 10.5px; font-weight: 600; text-decoration: none;">${escapeHtml(l.label)}</a>`).join('')}
         </div>
+        ${UPLOAD_SEARCH_BUTTON}
       </div>`;
   }
 
@@ -3695,56 +3722,84 @@
     });
   })();
 
-  // Automated OSINT Search Input Injector for services requiring direct file upload (PimEyes, FaceCheck, TinEye, Lenso, Baidu)
+  // Busca reversa por upload (TinEye, Baidu, Lenso).
+  // Antes: lia "nexus_pending_search" que nenhum codigo gravava e baixava a imagem com CORS da pagina,
+  // entao nenhum buscador recebia a imagem. Agora o background (START_UPLOAD_REVERSE_SEARCH) grava a
+  // imagem como data URL. PimEyes/FaceCheck (reconhecimento facial) nao sao automatizados de proposito.
   (function setupAutoSearchInjector() {
     const hostname = window.location.hostname;
-    const isSearchTarget = [
-      'facecheck.id',
-      'pimeyes.com',
-      'lenso.ai',
-      'tineye.com',
-      'baidu.com'
-    ].some((domain) => matchesHost(hostname, domain));
+    const UPLOAD_TARGETS = { 'tineye.com': 'tineye', 'baidu.com': 'baidu', 'lenso.ai': 'lenso' };
+    const targetDomain = Object.keys(UPLOAD_TARGETS).find((domain) => matchesHost(hostname, domain));
 
-    if (!isSearchTarget || typeof chrome === 'undefined' || !chrome.storage?.local) {
+    if (!targetDomain || typeof chrome === 'undefined' || !chrome.storage?.local) {
       return;
     }
+    const engine = UPLOAD_TARGETS[targetDomain];
+
+    const showFailure = (reason) => {
+      document.documentElement.setAttribute('data-nexus-upload-error', reason);
+      const box = document.createElement('div');
+      box.style.cssText = 'position:fixed!important;top:24px!important;left:50%!important;transform:translateX(-50%)!important;background:#450a0a!important;color:#fff!important;padding:10px 16px!important;border-radius:8px!important;font:600 12px -apple-system,Segoe UI,sans-serif!important;z-index:2147483647!important;border:1px solid rgba(248,113,113,.6)!important;max-width:90vw!important;';
+      box.textContent = `Nexus: ${reason}`;
+      document.body.appendChild(box);
+    };
 
     chrome.storage.local.get('nexus_pending_search', async (data) => {
       const pending = data?.nexus_pending_search;
-      if (!pending || !pending.imageUrl) return;
+      if (!pending || !pending.dataUrl) return;
 
-      // Only process if within the last 70 seconds
-      if (Date.now() - pending.timestamp > 70000) {
+      // Pedido valido por 2 minutos
+      if (Date.now() - pending.timestamp > 120000) {
         chrome.storage.local.remove('nexus_pending_search');
         return;
       }
+      if (Array.isArray(pending.engines) && !pending.engines.includes(engine)) return;
+
+      // Resultado por buscador fica no storage (sobrevive a navegacao do site apos o upload).
+      // So e gravado em caso de SUCESSO: se a pagina for uma verificacao anti-robo, o script roda de
+      // novo quando o site recarregar apos a verificacao.
+      const resultKey = `nexus_upload_result_${engine}_${pending.timestamp}`;
+      const already = await new Promise((resolve) => chrome.storage.local.get(resultKey, (d) => resolve(d?.[resultKey])));
+      if (already?.status === 'injected') return;
+      const recordResult = (value) =>
+        new Promise((resolve) => chrome.storage.local.set({ [resultKey]: { ...value, url: location.href, at: Date.now() } }, resolve));
+
+      const isChallengePage = () =>
+        /just a moment|um momento|checking your browser|verificando|attention required/i.test(document.title) ||
+        Boolean(document.querySelector('#challenge-form, #cf-challenge-running, [name="cf-turnstile-response"], iframe[src*="challenges.cloudflare.com"]'));
 
       try {
-        let selector = 'input[type=file]';
-        if (matchesHost(hostname, 'facecheck.id')) selector = '#fileElem, input[type=file]';
-        else if (matchesHost(hostname, 'pimeyes.com')) selector = '#file-input, input[type=file]';
-        else if (matchesHost(hostname, 'tineye.com')) selector = 'input#upload-box, input[type=file]';
-        else if (matchesHost(hostname, 'lenso.ai')) selector = 'input[type=file]';
-        else if (matchesHost(hostname, 'baidu.com')) selector = 'input[type=file]';
-
         let input = null;
-        for (let attempt = 0; attempt < 20; attempt++) {
-          input = document.querySelector(selector);
+        let sawChallenge = false;
+        for (let attempt = 0; attempt < 40; attempt++) {
+          input = document.querySelector('input[type=file]');
           if (input) break;
-          await new Promise((r) => setTimeout(r, 350));
+          if (isChallengePage()) sawChallenge = true;
+          await new Promise((r) => setTimeout(r, 400));
         }
 
-        if (!input) return;
+        if (!input) {
+          if (sawChallenge || isChallengePage()) {
+            // Aguarda: apos a verificacao o site recarrega e este script tenta de novo
+            document.documentElement.setAttribute('data-nexus-upload-waiting', 'challenge');
+            await recordResult({ status: 'blocked-by-challenge' });
+            return;
+          }
+          await recordResult({ status: 'input-not-found' });
+          showFailure(`campo de upload nao encontrado em ${targetDomain} (o site pode ter mudado ou exigir verificacao). Envie a imagem manualmente.`);
+          return;
+        }
 
-        // Fetch image blob via cross-origin fetch
-        const res = await fetch(pending.imageUrl);
-        const blob = await res.blob();
-        const file = new File([blob], 'nexus_osint_target.png', { type: blob.type || 'image/png' });
+        const blob = await (await fetch(pending.dataUrl)).blob();
+        const ext = ((blob.type || 'image/png').split('/')[1] || 'png').replace('jpeg', 'jpg');
+        const file = new File([blob], `nexus_busca_reversa.${ext}`, { type: blob.type || 'image/png' });
         const dt = new DataTransfer();
         dt.items.add(file);
         input.files = dt.files;
+        input.dispatchEvent(new Event('input', { bubbles: true }));
         input.dispatchEvent(new Event('change', { bubbles: true }));
+        document.documentElement.setAttribute('data-nexus-upload-injected', engine);
+        await recordResult({ status: 'injected', fileName: file.name, fileBytes: file.size });
 
         // Show friendly on-page floating feedback banner (monochrome, zero emojis)
         const banner = document.createElement('div');
@@ -3769,7 +3824,7 @@
         `;
         banner.innerHTML = `
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"/></svg>
-          <span>Nexus Extractor Pro: Imagem inserida com sucesso para busca reversa</span>
+          <span>Nexus: imagem inserida no campo de upload. Confirme o resultado nesta pagina.</span>
         `;
         document.body.appendChild(banner);
         setTimeout(() => {
@@ -3778,7 +3833,8 @@
           setTimeout(() => banner.remove(), 500);
         }, 4500);
       } catch (err) {
-        console.warn('[Nexus Extractor] Auto-search injection error:', err);
+        await recordResult({ status: 'error', error: String(err?.message || err) });
+        showFailure(`falha ao inserir a imagem (${err?.message || err}).`);
       }
     });
   })();

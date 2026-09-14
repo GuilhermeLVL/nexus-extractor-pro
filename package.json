@@ -18,7 +18,9 @@
     "benchmark:sota": "npx tsx scripts/eval-sota-stress-benchmark.ts",
     "benchmark:massive": "npx tsx scripts/eval-massive-stress-benchmark.ts",
     "build:extension": "vite build --config vite.extension.config.ts && npx tsx scripts/sync-extension.ts",
-    "extension:sync": "npx tsx scripts/sync-extension.ts"
+    "extension:sync": "npx tsx scripts/sync-extension.ts",
+    "bench:zip": "npx tsx scripts/bench/zip-300.ts",
+    "bench:svg": "npx tsx scripts/bench/svg-optimize.ts"
   },
   "dependencies": {
     "@google/genai": "^2.4.0",

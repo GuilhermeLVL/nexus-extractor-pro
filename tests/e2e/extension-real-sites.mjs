@@ -196,6 +196,59 @@ async function runLens(page, sw, tabId, src, result, siteName) {
   await page.screenshot({ path: path.join(outDir, `${siteName}-lens.png`) });
 }
 
+/** Busca reversa por upload: imagem deve chegar ao campo de arquivo de TinEye, Baidu e Lenso. */
+async function runUploadSearch(context, sw, imageUrl) {
+  const out = { imageUrl, engines: {}, errors: [], warnings: [] };
+  const before = new Set(context.pages());
+  const res = await sw
+    .evaluate((url) => self.startUploadReverseSearch({ imageUrl: url }), imageUrl)
+    .catch((e) => ({ success: false, error: String(e?.message || e) }));
+  out.start = { success: res?.success, engines: res?.engines, bytes: res?.bytes, mime: res?.mime, error: res?.error };
+  if (!res?.success) {
+    out.errors.push(`Inicio da busca por upload falhou: ${res?.error}`);
+    return out;
+  }
+  // Resultado gravado pelo content script no storage (sobrevive a navegacao apos o upload)
+  const readResults = () =>
+    sw.evaluate(async ({ engines, ts }) => {
+      const keys = engines.map((e) => `nexus_upload_result_${e}_${ts}`);
+      const data = await chrome.storage.local.get(keys);
+      return Object.fromEntries(engines.map((e, i) => [e, data[keys[i]] || null]));
+    }, { engines: res.engines, ts: res.timestamp });
+  let stored = {};
+  const deadline = Date.now() + 60000;
+  while (Date.now() < deadline) {
+    stored = await readResults().catch(() => ({}));
+    if (res.engines.every((e) => stored[e]?.status === 'injected')) break;
+    await sleep(3000);
+  }
+  await sleep(5000); // tempo para o site processar o arquivo apos o change
+  const pages = context.pages().filter((p) => !before.has(p));
+  for (const p of pages) {
+    const url = p.url();
+    const engine = /tineye/.test(url) ? 'tineye' : /baidu/.test(url) ? 'baidu' : /lenso/.test(url) ? 'lenso' : url;
+    const state = await p
+      .evaluate(() => ({
+        waiting: document.documentElement.getAttribute('data-nexus-upload-waiting'),
+        error: document.documentElement.getAttribute('data-nexus-upload-error'),
+        title: document.title,
+      }))
+      .catch((e) => ({ evalError: String(e?.message || e) }));
+    const record = stored[engine] || null;
+    out.engines[engine] = { finalUrl: url, stored: record, ...state };
+    if (record?.status !== 'injected') {
+      out.warnings.push(`${engine}: imagem nao inserida (${record?.status || state.error || state.evalError || 'sem registro'}; titulo "${state.title || ''}")`);
+    }
+    await p.screenshot({ path: path.join(outDir, `upload-${String(engine).replace(/[^a-z0-9]/gi, '_')}.png`) }).catch(() => {});
+    await p.close().catch(() => {});
+  }
+  out.openedTabs = pages.length;
+  out.injectedCount = res.engines.filter((e) => stored[e]?.status === 'injected').length;
+  if (pages.length === 0) out.errors.push('Nenhuma aba de buscador foi aberta');
+  if (pages.length > 0 && out.injectedCount === 0) out.errors.push('Nenhum buscador recebeu a imagem');
+  return out;
+}
+
 /** Botao "Baixar Extensao Completa" da web app: ZIP deve conter a extensao real e carregavel. */
 async function runWebZip(context) {
   const out = { errors: [] };
@@ -373,24 +426,38 @@ async function main() {
   console.log('[e2e] service worker:', sw.url());
 
   const results = [];
-  for (const site of SITES) {
+  // E2E_ONLY=upload testa somente a busca reversa por upload (use com HEADED=1 para sites com verificacao anti-robo)
+  const onlyUpload = process.env.E2E_ONLY === 'upload';
+  for (const site of onlyUpload ? [] : SITES) {
     console.log(`[e2e] ${site.name} -> ${site.url}`);
     const r = await runSite(context, sw, site);
     console.log(JSON.stringify(r, null, 2));
     results.push(r);
   }
 
+  const uploadImage =
+    process.env.UPLOAD_IMAGE ||
+    results.map((r) => r.steps.imageUnderTest).find(Boolean) ||
+    (onlyUpload ? 'https://upload.wikimedia.org/wikipedia/commons/thumb/f/f9/Biblioteca_nacional_rio_janeiro.jpg/330px-Biblioteca_nacional_rio_janeiro.jpg' : null);
+  let uploadSearch = null;
+  if (uploadImage) {
+    console.log('[e2e] busca reversa por upload ->', uploadImage);
+    uploadSearch = await runUploadSearch(context, sw, uploadImage);
+    console.log(JSON.stringify(uploadSearch, null, 2));
+  }
+
   let webZip = null;
-  if (health) {
+  if (health && !onlyUpload) {
     console.log('[e2e] web app -> download do ZIP da extensao');
     webZip = await runWebZip(context);
     console.log(JSON.stringify(webZip, null, 2));
   }
   await context.close();
 
-  const report = { runAt: new Date().toISOString(), server: health, results, webZip };
-  fs.writeFileSync(path.join(outDir, 'results.json'), JSON.stringify(report, null, 2));
+  const report = { runAt: new Date().toISOString(), server: health, results, uploadSearch, webZip };
+  fs.writeFileSync(path.join(outDir, onlyUpload ? `results-upload${process.env.HEADED ? '-headed' : ''}.json` : 'results.json'), JSON.stringify(report, null, 2));
   const failedSites = results.filter((r) => r.errors.length > 0).map((r) => r.site);
+  if (uploadSearch?.errors.length) failedSites.push('upload-search');
   if (webZip?.errors.length) failedSites.push('web-zip');
   console.log(`[e2e] concluido. Falhas: ${failedSites.length ? failedSites.join(', ') : 'nenhuma'}`);
   process.exit(failedSites.length ? 1 : 0);

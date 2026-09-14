@@ -1,10 +1,37 @@
-import React, { useState, useEffect, useCallback } from 'react';
+import React, { useState, useEffect, useCallback, useRef, lazy, Suspense } from 'react';
 import { MediaItem } from '../types';
 import { NexusExtractorDock } from '../components/NexusExtractorDock';
-import { LightboxModal } from '../components/LightboxModal';
-import { ArtStudioModal } from '../components/ArtStudioModal';
-import { DossierSidePanel } from '../components/dossier/DossierSidePanel';
-import { NexusUnifiedDossierModal } from '../components/NexusUnifiedDossierModal';
+
+// Code-splitting: modais e paineis que nao aparecem no primeiro render viram chunks
+// separados, carregados sob demanda na primeira abertura.
+const LightboxModal = lazy(() =>
+  import('../components/LightboxModal').then((m) => ({ default: m.LightboxModal }))
+);
+const ArtStudioModal = lazy(() =>
+  import('../components/ArtStudioModal').then((m) => ({ default: m.ArtStudioModal }))
+);
+const DossierSidePanel = lazy(() =>
+  import('../components/dossier/DossierSidePanel').then((m) => ({ default: m.DossierSidePanel }))
+);
+const NexusUnifiedDossierModal = lazy(() =>
+  import('../components/NexusUnifiedDossierModal').then((m) => ({ default: m.NexusUnifiedDossierModal }))
+);
+
+const PanelLoading: React.FC = () => (
+  <div className="p-6 text-xs text-[#94a3b8]" role="status" aria-live="polite">
+    Carregando...
+  </div>
+);
+
+const OverlayLoading: React.FC = () => (
+  <div
+    className="fixed bottom-4 left-1/2 -translate-x-1/2 z-[9999] px-3 py-1.5 rounded-md bg-[#0f172a]/90 border border-[#1e293b] text-[11px] text-[#94a3b8] pointer-events-none"
+    role="status"
+    aria-live="polite"
+  >
+    Carregando...
+  </div>
+);
 
 // No Side Panel do Chrome o dock nao esta dentro de um iframe da pagina,
 // entao nao ha content.js para sincronizar midias: abrimos direto no Dossie.
@@ -33,6 +60,10 @@ export const ExtensionDockApp: React.FC = () => {
   const [lightboxOpen, setLightboxOpen] = useState<boolean>(false);
   const [activeLightboxItem, setActiveLightboxItem] = useState<MediaItem | null>(null);
   const [lightboxIndex, setLightboxIndex] = useState<number>(0);
+  // O Lightbox so e montado (e seu chunk baixado) a partir da primeira abertura; depois
+  // permanece montado, preservando o estado interno entre aberturas como antes.
+  const lightboxEverOpenedRef = useRef<boolean>(false);
+  if (lightboxOpen) lightboxEverOpenedRef.current = true;
 
   // Art Studio State
   const [activeArtMedia, setActiveArtMedia] = useState<MediaItem | null>(null);
@@ -342,12 +373,14 @@ function deduplicateMediaList(items: MediaItem[]): MediaItem[] {
       {/* Conteudo Conforme Visualizacao Selecionada */}
       <div className="flex-1 overflow-hidden relative">
         {activeView === 'dossier' ? (
-          <DossierSidePanel
-            onClose={handleClose}
-            isStandalone={true}
-            initialText={selectedText?.text}
-            initialTextNonce={selectedText?.nonce}
-          />
+          <Suspense fallback={<PanelLoading />}>
+            <DossierSidePanel
+              onClose={handleClose}
+              isStandalone={true}
+              initialText={selectedText?.text}
+              initialTextNonce={selectedText?.nonce}
+            />
+          </Suspense>
         ) : isStandaloneSidePanel ? (
           <div className="p-6 text-xs text-[#94a3b8] leading-relaxed">
             No painel lateral do Chrome a extracao de midias nao tem acesso a pagina. Use o dock na propria pagina
@@ -387,39 +420,47 @@ function deduplicateMediaList(items: MediaItem[]): MediaItem[] {
       </div>
 
       {/* Lightbox Cinema Modal */}
-      <LightboxModal
-        item={activeLightboxItem}
-        items={currentList}
-        currentIndex={lightboxIndex}
-        isOpen={lightboxOpen}
-        onClose={() => setLightboxOpen(false)}
-        onNavigate={handleNavigateLightbox}
-        onDownload={handleDownloadSingle}
-        workspace={workspace}
-        onWorkspaceChange={setWorkspace}
-        onOpenArtStudio={setActiveArtMedia}
-        onPeek={handlePeek}
-        onTriggerPiP={handleTriggerPiP}
-        onSyncPlay={handleSyncPlay}
-      />
+      {lightboxEverOpenedRef.current && (
+        <Suspense fallback={lightboxOpen ? <OverlayLoading /> : null}>
+          <LightboxModal
+            item={activeLightboxItem}
+            items={currentList}
+            currentIndex={lightboxIndex}
+            isOpen={lightboxOpen}
+            onClose={() => setLightboxOpen(false)}
+            onNavigate={handleNavigateLightbox}
+            onDownload={handleDownloadSingle}
+            workspace={workspace}
+            onWorkspaceChange={setWorkspace}
+            onOpenArtStudio={setActiveArtMedia}
+            onPeek={handlePeek}
+            onTriggerPiP={handleTriggerPiP}
+            onSyncPlay={handleSyncPlay}
+          />
+        </Suspense>
+      )}
 
       {/* Dossie de imagem aberto pelo menu de contexto */}
       {dossierItem && (
-        <NexusUnifiedDossierModal
-          isOpen={true}
-          item={dossierItem}
-          initialTab="dossier"
-          onClose={() => setDossierItem(null)}
-        />
+        <Suspense fallback={<OverlayLoading />}>
+          <NexusUnifiedDossierModal
+            isOpen={true}
+            item={dossierItem}
+            initialTab="dossier"
+            onClose={() => setDossierItem(null)}
+          />
+        </Suspense>
       )}
 
       {/* Art Studio Modal */}
       {activeArtMedia && (
-        <ArtStudioModal
-          item={activeArtMedia}
-          isOpen={true}
-          onClose={() => setActiveArtMedia(null)}
-        />
+        <Suspense fallback={<OverlayLoading />}>
+          <ArtStudioModal
+            item={activeArtMedia}
+            isOpen={true}
+            onClose={() => setActiveArtMedia(null)}
+          />
+        </Suspense>
       )}
 
     </div>

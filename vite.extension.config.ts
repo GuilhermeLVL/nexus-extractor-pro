@@ -15,9 +15,20 @@ export default defineConfig({
         dock: path.resolve(__dirname, 'src/extension/dock.html'),
       },
       output: {
+        // Entrada fixa (dock.html referencia assets/dock.js).
         entryFileNames: 'assets/[name].js',
-        chunkFileNames: 'assets/[name].js',
+        // Chunks de code-splitting (modais, hls.js, jszip...). Prefixo "chunk-" garante
+        // que nenhum arquivo comece com "_" (Chrome recusa carregar a extensao nesse caso).
+        // Sem [hash]: extension/assets e versionado no git e o build nao limpa a pasta
+        // (emptyOutDir: false), entao nomes estaveis evitam acumular arquivos orfaos.
+        chunkFileNames: 'assets/chunk-[name].js',
         assetFileNames: 'assets/[name].[ext]',
+        // Remove caracteres que o Chrome/sistema de arquivos rejeitam e "_"/"." iniciais.
+        sanitizeFileName: (name: string) =>
+          name
+            .replace(/\0/g, '')
+            .replace(/[^A-Za-z0-9._-]/g, '-')
+            .replace(/^[_.]+/, ''),
       },
     },
   },
