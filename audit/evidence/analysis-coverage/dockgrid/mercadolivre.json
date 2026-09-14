@@ -5,11 +5,11 @@
  "errors": [],
  "title": "Mercado Livre Brasil - Frete Grátis no mesmo dia",
  "simulated": {
-  "captured": 201,
-  "afterDedup": 201,
+  "captured": 217,
+  "afterDedup": 217,
   "dedupDropped": 0,
   "minSizeHidden": 5,
-  "expectedGrid": 196,
+  "expectedGrid": 212,
   "minSizeSamples": [
    "132x48 https://http2.mlstatic.com/resources/frontend/statics/loyal/partners/meliplus/vdp/meliplus-magenta.p",
    "66x46 https://http2.mlstatic.com/storage/homes-korriban/assets/images/ecosystem/payment.svg",
@@ -19,27 +19,28 @@
   ]
  },
  "byOriginTag": {
-  "img": 163,
+  "img": 179,
   "background": 2,
-  "network_video": 36
+  "network_video": 35,
+  "social_protected_video": 1
  },
  "grid": {
   "counterDeN": null,
-  "tiles": 196,
+  "tiles": 212,
   "imgState": {
-   "total": 160,
-   "loaded": 160,
+   "total": 177,
+   "loaded": 177,
    "hiddenAfterError": 0,
    "pending": 0
   },
   "fallbackTiles": 0,
   "fallbackTexts": [],
-  "videoTiles": 36,
+  "videoTiles": 35,
   "streamTextTiles": 0,
   "failedHosts": {},
   "retryAttrs": {
-   "0": 160
+   "0": 177
   }
  },
- "badge": "193"
+ "badge": "211"
 }

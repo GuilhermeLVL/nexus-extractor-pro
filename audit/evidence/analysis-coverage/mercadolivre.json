@@ -2,36 +2,36 @@
  "site": "mercadolivre",
  "url": "https://www.mercadolivre.com.br/",
  "headed": false,
- "startedAt": "2026-09-14T21:55:35.765Z",
+ "startedAt": "2026-09-14T22:20:50.014Z",
  "errors": [],
  "timing": {
   "t0": {
-   "msAfterOpen": 2596,
+   "msAfterOpen": 2199,
    "forcedOk": true,
-   "syncCount": 114,
-   "badge": "114"
+   "syncCount": 122,
+   "badge": "122"
   },
   "t15idle": {
-   "passiveUnion": 114,
+   "passiveUnion": 122,
    "appends": 0,
    "appendItems": 0,
-   "badge": "114"
+   "badge": "122"
   },
   "afterScroll3": {
    "scrollY": 2700,
-   "passiveUnion": 116,
+   "passiveUnion": 124,
    "appends": 2,
    "appendItems": 2,
-   "badge": "114"
+   "badge": "122"
   },
   "final": {
-   "msAfterOpen": 44113,
-   "forcedUnion": 122,
+   "msAfterOpen": 44131,
+   "forcedUnion": 130,
    "syncs": 5,
    "appends": 8,
    "appendItems": 8,
-   "badge": "122",
-   "dockImgEls": 73
+   "badge": "130",
+   "dockImgEls": 81
   }
  },
  "positions": [
@@ -47,8 +47,8 @@
     "inlineSvgVisible": 0
    },
    "frames": [],
-   "capturedForced": 116,
-   "capturedPassive": 116,
+   "capturedForced": 124,
+   "capturedPassive": 124,
    "forcedOk": true,
    "items": [
     {
@@ -66,7 +66,7 @@
       "elW": 1440,
       "elH": 400
      },
-     "nexusId": "nexus-media-38",
+     "nexusId": "nexus-media-40",
      "naturalWidth": 1920,
      "inPicture": false,
      "matchedForced": "elementId",
@@ -94,7 +94,7 @@
       "elW": 105,
       "elH": 105
      },
-     "nexusId": "nexus-media-44",
+     "nexusId": "nexus-media-52",
      "naturalWidth": 100,
      "inPicture": false,
      "matchedForced": "elementId",
@@ -122,7 +122,7 @@
       "elW": 105,
       "elH": 105
      },
-     "nexusId": "nexus-media-45",
+     "nexusId": "nexus-media-54",
      "naturalWidth": 150,
      "inPicture": false,
      "matchedForced": "elementId",
@@ -150,7 +150,7 @@
       "elW": 105,
       "elH": 105
      },
-     "nexusId": "nexus-media-46",
+     "nexusId": "nexus-media-56",
      "naturalWidth": 150,
      "inPicture": false,
      "matchedForced": "elementId",
@@ -168,7 +168,7 @@
      "kind": "img",
      "frame": "main",
      "shadowDepth": 0,
-     "url": "https://http2.mlstatic.com/D_NQ_NP_757230-MLA115197862683_072026-B.webp",
+     "url": "https://http2.mlstatic.com/D_NQ_NP_858355-MLA109555701719_032026-B.webp",
      "path": "div.andes-carousel-snapped > div.andes-carousel-snapped__ > div.andes-carousel-snapped__ > div > div#_R_aaigpa_.andes-card > div.dynamic-access-card-post > img",
      "box": {
       "x": 728,
@@ -178,13 +178,13 @@
       "elW": 183,
       "elH": 285
      },
-     "nexusId": "nexus-media-47",
+     "nexusId": "nexus-media-58",
      "naturalWidth": 533,
      "inPicture": false,
      "matchedForced": "elementId",
      "matchedPassive": "elementId",
      "capturedItem": {
-      "src": "https://http2.mlstatic.com/D_NQ_NP_757230-MLA115197862683_072026-B.webp",
+      "src": "https://http2.mlstatic.com/D_NQ_NP_858355-MLA109555701719_032026-B.webp",
       "originTag": "img",
       "w": 533,
       "h": 800
@@ -206,7 +206,7 @@
       "elW": 105,
       "elH": 105
      },
-     "nexusId": "nexus-media-48",
+     "nexusId": "nexus-media-60",
      "naturalWidth": 150,
      "inPicture": false,
      "matchedForced": "elementId",
@@ -234,7 +234,7 @@
       "elW": 105,
       "elH": 105
      },
-     "nexusId": "nexus-media-49",
+     "nexusId": "nexus-media-62",
      "naturalWidth": 150,
      "inPicture": false,
      "matchedForced": "elementId",
@@ -252,7 +252,7 @@
      "kind": "img",
      "frame": "main",
      "shadowDepth": 0,
-     "url": "https://http2.mlstatic.com/D_NQ_786229-MLA117651835073_092026-OO.webp",
+     "url": "https://http2.mlstatic.com/D_NQ_676326-MLA115640316714_092026-OO.webp",
      "path": "section.adn > div.thb-double-wrapper > a.thb-double-content-targe > div.thb-double-container > div.thb-double-right-side > div.thb-double-image-contain > img.thb-double-picture",
      "box": {
       "x": 464,
@@ -262,13 +262,13 @@
       "elW": 248,
       "elH": 130
      },
-     "nexusId": "nexus-media-54",
+     "nexusId": "nexus-media-72",
      "naturalWidth": 1008,
      "inPicture": false,
      "matchedForced": "elementId",
      "matchedPassive": "elementId",
      "capturedItem": {
-      "src": "https://http2.mlstatic.com/D_NQ_786229-MLA117651835073_092026-OO.webp",
+      "src": "https://http2.mlstatic.com/D_NQ_676326-MLA115640316714_092026-OO.webp",
       "originTag": "img",
       "w": 1008,
       "h": 528
@@ -280,7 +280,7 @@
      "kind": "img",
      "frame": "main",
      "shadowDepth": 0,
-     "url": "https://http2.mlstatic.com/D_NQ_676326-MLA115640316714_092026-OO.webp",
+     "url": "https://http2.mlstatic.com/D_NQ_961670-MLA117473104283_092026-OO.webp",
      "path": "section.adn > div.thb-double-wrapper > a.thb-double-content-targe > div.thb-double-container > div.thb-double-right-side > div.thb-double-image-contain > img.thb-double-picture",
      "box": {
       "x": 1062,
@@ -290,13 +290,13 @@
       "elW": 248,
       "elH": 130
      },
-     "nexusId": "nexus-media-55",
+     "nexusId": "nexus-media-74",
      "naturalWidth": 1008,
      "inPicture": false,
      "matchedForced": "elementId",
      "matchedPassive": "elementId",
      "capturedItem": {
-      "src": "https://http2.mlstatic.com/D_NQ_676326-MLA115640316714_092026-OO.webp",
+      "src": "https://http2.mlstatic.com/D_NQ_961670-MLA117473104283_092026-OO.webp",
       "originTag": "img",
       "w": 1008,
       "h": 528
@@ -317,8 +317,8 @@
     "inlineSvgVisible": 0
    },
    "frames": [],
-   "capturedForced": 122,
-   "capturedPassive": 122,
+   "capturedForced": 130,
+   "capturedPassive": 130,
    "forcedOk": true,
    "items": [
     {
@@ -336,7 +336,7 @@
       "elW": 225,
       "elH": 130
      },
-     "nexusId": "nexus-media-57",
+     "nexusId": "nexus-media-78",
      "naturalWidth": 498,
      "inPicture": false,
      "matchedForced": "elementId",
@@ -364,7 +364,7 @@
       "elW": 225,
       "elH": 130
      },
-     "nexusId": "nexus-media-58",
+     "nexusId": "nexus-media-80",
      "naturalWidth": 332,
      "inPicture": false,
      "matchedForced": "elementId",
@@ -392,7 +392,7 @@
       "elW": 225,
       "elH": 130
      },
-     "nexusId": "nexus-media-59",
+     "nexusId": "nexus-media-82",
      "naturalWidth": 332,
      "inPicture": false,
      "matchedForced": "elementId",
@@ -420,7 +420,7 @@
       "elW": 225,
       "elH": 130
      },
-     "nexusId": "nexus-media-60",
+     "nexusId": "nexus-media-84",
      "naturalWidth": 332,
      "inPicture": false,
      "matchedForced": "elementId",
@@ -448,35 +448,25 @@
       "elW": 1180,
       "elH": 355
      },
-     "nexusId": null,
+     "nexusId": "nexus-media-188",
      "naturalWidth": 1920,
      "inPicture": false,
-     "matchedForced": null,
-     "matchedPassive": null,
-     "capturedItem": null,
-     "dockHidden": null,
-     "missCategory": "in-shadow-dom",
-     "raw": {
-      "currentSrc": "https://http2.mlstatic.com/D_NQ_2X_829617-MLU74642844308_022024-OO.webp",
-      "srcset": [],
-      "dataAttrs": {},
-      "urls": [],
-      "complete": true,
-      "loading": "auto"
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://http2.mlstatic.com/D_NQ_2X_829617-MLU74642844308_022024-OO.webp",
+      "originTag": "img",
+      "w": 1920,
+      "h": 573
      },
-     "late": {
-      "matched": null,
-      "connected": true,
-      "nexusIdNow": null,
-      "naturalWidthNow": 1920
-     }
+     "dockHidden": null
     },
     {
      "nxcovId": "main-115",
      "kind": "video",
      "frame": "main",
      "shadowDepth": 1,
-     "url": "blob:https://www.mercadolivre.com.br/97862bef-4a70-4ed7-b8ca-34525cb50cab",
+     "url": "blob:https://www.mercadolivre.com.br/f19fbee2-9115-47bb-af5f-7d17669bdff8",
      "path": "div.banner-row > div.col > div.video-wrapper-trailer > div.video-player-wrapper > div.video-link > div#adn-video-player.video-player-skin > video#adn-video-player_html5_a.vjs-tech",
      "box": {
       "x": 730,
@@ -486,27 +476,16 @@
       "elW": 560,
       "elH": 315
      },
-     "nexusId": null,
-     "matchedForced": null,
-     "matchedPassive": null,
-     "capturedItem": null,
-     "dockHidden": null,
-     "missCategory": "in-shadow-dom",
-     "raw": {
-      "currentSrc": "blob:https://www.mercadolivre.com.br/97862bef-4a70-4ed7-b8ca-34525cb50cab",
-      "srcset": [],
-      "poster": "",
-      "isBlob": true,
-      "readyState": 4,
-      "urls": [],
-      "className": "vjs-tech"
+     "nexusId": "nexus-video-202",
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://trailer-mpkg-mms-01-vod.play.mlstatic.com/out/v1/6c4d69af78304e26865cf130fdf7937c/d0f7e8045591451894141afd367969ff/2613ee0fe95f45c2a74581aff4c0d92b/beb7",
+      "originTag": "social_protected_video",
+      "w": 640,
+      "h": 360
      },
-     "late": {
-      "matched": null,
-      "connected": true,
-      "nexusIdNow": null,
-      "naturalWidthNow": null
-     }
+     "dockHidden": null
     },
     {
      "nxcovId": "main-129",
@@ -523,7 +502,7 @@
       "elW": 367,
       "elH": 250
      },
-     "nexusId": "nexus-media-61",
+     "nexusId": "nexus-media-86",
      "naturalWidth": 732,
      "inPicture": false,
      "matchedForced": "elementId",
@@ -551,7 +530,7 @@
       "elW": 367,
       "elH": 250
      },
-     "nexusId": "nexus-media-63",
+     "nexusId": "nexus-media-90",
      "naturalWidth": 730,
      "inPicture": false,
      "matchedForced": "elementId",
@@ -579,7 +558,7 @@
       "elW": 367,
       "elH": 250
      },
-     "nexusId": "nexus-media-65",
+     "nexusId": "nexus-media-94",
      "naturalWidth": 768,
      "inPicture": false,
      "matchedForced": "elementId",
@@ -606,8 +585,8 @@
     "inlineSvgVisible": 0
    },
    "frames": [],
-   "capturedForced": 122,
-   "capturedPassive": 122,
+   "capturedForced": 130,
+   "capturedPassive": 130,
    "forcedOk": true,
    "items": [
     {
@@ -625,7 +604,7 @@
       "elW": 367,
       "elH": 250
      },
-     "nexusId": "nexus-media-61",
+     "nexusId": "nexus-media-86",
      "naturalWidth": 732,
      "inPicture": false,
      "matchedForced": "elementId",
@@ -653,7 +632,7 @@
       "elW": 80,
       "elH": 80
      },
-     "nexusId": "nexus-media-62",
+     "nexusId": "nexus-media-88",
      "naturalWidth": 80,
      "inPicture": false,
      "matchedForced": "elementId",
@@ -681,7 +660,7 @@
       "elW": 367,
       "elH": 250
      },
-     "nexusId": "nexus-media-63",
+     "nexusId": "nexus-media-90",
      "naturalWidth": 730,
      "inPicture": false,
      "matchedForced": "elementId",
@@ -709,7 +688,7 @@
       "elW": 80,
       "elH": 80
      },
-     "nexusId": "nexus-media-64",
+     "nexusId": "nexus-media-92",
      "naturalWidth": 160,
      "inPicture": false,
      "matchedForced": "elementId",
@@ -737,7 +716,7 @@
       "elW": 367,
       "elH": 250
      },
-     "nexusId": "nexus-media-65",
+     "nexusId": "nexus-media-94",
      "naturalWidth": 768,
      "inPicture": false,
      "matchedForced": "elementId",
@@ -765,7 +744,7 @@
       "elW": 80,
       "elH": 80
      },
-     "nexusId": "nexus-media-66",
+     "nexusId": "nexus-media-96",
      "naturalWidth": 160,
      "inPicture": false,
      "matchedForced": "elementId",
@@ -783,7 +762,7 @@
      "kind": "img",
      "frame": "main",
      "shadowDepth": 1,
-     "url": "https://http2.mlstatic.com/D_NQ_2X_738862-MLA117545073911_092026-OO.webp",
+     "url": "https://http2.mlstatic.com/D_NQ_2X_922851-MLA78553832860_082024-OO.webp",
      "path": "div > horizontal-medium-banner-double > >>shadow>> div.hmb-double-wrapper > a.hmb-double-content-targe > div.hmb-double-container > div.hmb-double-left-side > img.hmb-double-picture",
      "box": {
       "x": 130,
@@ -793,35 +772,25 @@
       "elW": 250,
       "elH": 250
      },
-     "nexusId": null,
+     "nexusId": "nexus-media-194",
      "naturalWidth": 528,
      "inPicture": false,
-     "matchedForced": null,
-     "matchedPassive": null,
-     "capturedItem": null,
-     "dockHidden": null,
-     "missCategory": "in-shadow-dom",
-     "raw": {
-      "currentSrc": "https://http2.mlstatic.com/D_NQ_2X_738862-MLA117545073911_092026-OO.webp",
-      "srcset": [],
-      "dataAttrs": {},
-      "urls": [],
-      "complete": true,
-      "loading": "auto"
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://http2.mlstatic.com/D_NQ_2X_922851-MLA78553832860_082024-OO.webp",
+      "originTag": "img",
+      "w": 528,
+      "h": 528
      },
-     "late": {
-      "matched": null,
-      "connected": true,
-      "nexusIdNow": null,
-      "naturalWidthNow": 528
-     }
+     "dockHidden": null
     },
     {
      "nxcovId": "main-161",
      "kind": "img",
      "frame": "main",
      "shadowDepth": 1,
-     "url": "https://http2.mlstatic.com/D_NQ_2X_643120-MLA117544731205_092026-OO.webp",
+     "url": "https://http2.mlstatic.com/D_NQ_2X_777367-MLA78554754926_082024-OO.webp",
      "path": ">>shadow>> div.hmb-double-wrapper > a.hmb-double-content-targe > div.hmb-double-container > div.hmb-double-right-side > div.hmb-double-container-log > div.hmb-double-position-logo > img.hmb-double-logo",
      "box": {
       "x": 412,
@@ -831,35 +800,25 @@
       "elW": 92,
       "elH": 73
      },
-     "nexusId": null,
+     "nexusId": "nexus-media-196",
      "naturalWidth": 258,
      "inPicture": false,
-     "matchedForced": null,
-     "matchedPassive": null,
-     "capturedItem": null,
-     "dockHidden": null,
-     "missCategory": "in-shadow-dom",
-     "raw": {
-      "currentSrc": "https://http2.mlstatic.com/D_NQ_2X_643120-MLA117544731205_092026-OO.webp",
-      "srcset": [],
-      "dataAttrs": {},
-      "urls": [],
-      "complete": true,
-      "loading": "auto"
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://http2.mlstatic.com/D_NQ_2X_777367-MLA78554754926_082024-OO.webp",
+      "originTag": "img",
+      "w": 258,
+      "h": 192
      },
-     "late": {
-      "matched": null,
-      "connected": true,
-      "nexusIdNow": null,
-      "naturalWidthNow": 258
-     }
+     "dockHidden": null
     },
     {
      "nxcovId": "main-166",
      "kind": "img",
      "frame": "main",
      "shadowDepth": 1,
-     "url": "https://http2.mlstatic.com/D_NQ_2X_686727-MLA114065051392_072026-OO.webp",
+     "url": "https://http2.mlstatic.com/D_NQ_2X_738862-MLA117545073911_092026-OO.webp",
      "path": "div > horizontal-medium-banner-double > >>shadow>> div.hmb-double-wrapper > a.hmb-double-content-targe > div.hmb-double-container > div.hmb-double-left-side > img.hmb-double-picture",
      "box": {
       "x": 728,
@@ -869,35 +828,25 @@
       "elW": 250,
       "elH": 250
      },
-     "nexusId": null,
+     "nexusId": "nexus-media-198",
      "naturalWidth": 528,
      "inPicture": false,
-     "matchedForced": null,
-     "matchedPassive": null,
-     "capturedItem": null,
-     "dockHidden": null,
-     "missCategory": "in-shadow-dom",
-     "raw": {
-      "currentSrc": "https://http2.mlstatic.com/D_NQ_2X_686727-MLA114065051392_072026-OO.webp",
-      "srcset": [],
-      "dataAttrs": {},
-      "urls": [],
-      "complete": true,
-      "loading": "auto"
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://http2.mlstatic.com/D_NQ_2X_738862-MLA117545073911_092026-OO.webp",
+      "originTag": "img",
+      "w": 528,
+      "h": 528
      },
-     "late": {
-      "matched": null,
-      "connected": true,
-      "nexusIdNow": null,
-      "naturalWidthNow": 528
-     }
+     "dockHidden": null
     },
     {
      "nxcovId": "main-170",
      "kind": "img",
      "frame": "main",
      "shadowDepth": 1,
-     "url": "https://http2.mlstatic.com/D_NQ_2X_679578-MLA114064564506_072026-OO.webp",
+     "url": "https://http2.mlstatic.com/D_NQ_2X_643120-MLA117544731205_092026-OO.webp",
      "path": ">>shadow>> div.hmb-double-wrapper > a.hmb-double-content-targe > div.hmb-double-container > div.hmb-double-right-side > div.hmb-double-container-log > div.hmb-double-position-logo > img.hmb-double-logo",
      "box": {
       "x": 1010,
@@ -907,28 +856,18 @@
       "elW": 92,
       "elH": 73
      },
-     "nexusId": null,
+     "nexusId": "nexus-media-200",
      "naturalWidth": 258,
      "inPicture": false,
-     "matchedForced": null,
-     "matchedPassive": null,
-     "capturedItem": null,
-     "dockHidden": null,
-     "missCategory": "in-shadow-dom",
-     "raw": {
-      "currentSrc": "https://http2.mlstatic.com/D_NQ_2X_679578-MLA114064564506_072026-OO.webp",
-      "srcset": [],
-      "dataAttrs": {},
-      "urls": [],
-      "complete": true,
-      "loading": "auto"
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://http2.mlstatic.com/D_NQ_2X_643120-MLA117544731205_092026-OO.webp",
+      "originTag": "img",
+      "w": 258,
+      "h": 192
      },
-     "late": {
-      "matched": null,
-      "connected": true,
-      "nexusIdNow": null,
-      "naturalWidthNow": 258
-     }
+     "dockHidden": null
     },
     {
      "nxcovId": "main-181",
@@ -945,7 +884,7 @@
       "elW": 250,
       "elH": 250
      },
-     "nexusId": "nexus-media-73",
+     "nexusId": "nexus-media-110",
      "naturalWidth": 528,
      "inPicture": false,
      "matchedForced": "elementId",
@@ -963,7 +902,7 @@
      "kind": "img",
      "frame": "main",
      "shadowDepth": 0,
-     "url": "https://http2.mlstatic.com/D_NQ_643324-MLA117656269839_092026-OO.webp",
+     "url": "https://http2.mlstatic.com/D_NQ_648048-MLA117473222325_092026-OO.webp",
      "path": "section.discovery > div.container > div.discovery > div.discovery__body > a.advertising-square > div.advertising-square__imag > img",
      "box": {
       "x": 1060,
@@ -973,35 +912,7 @@
       "elW": 250,
       "elH": 250
      },
-     "nexusId": "nexus-media-74",
-     "naturalWidth": 528,
-     "inPicture": false,
-     "matchedForced": "elementId",
-     "matchedPassive": "elementId",
-     "capturedItem": {
-      "src": "https://http2.mlstatic.com/D_NQ_643324-MLA117656269839_092026-OO.webp",
-      "originTag": "img",
-      "w": 528,
-      "h": 528
-     },
-     "dockHidden": null
-    },
-    {
-     "nxcovId": "main-193",
-     "kind": "img",
-     "frame": "main",
-     "shadowDepth": 0,
-     "url": "https://http2.mlstatic.com/D_NQ_648048-MLA117473222325_092026-OO.webp",
-     "path": "section.discovery > div.container > div.discovery > div.discovery__body > a.advertising-square > div.advertising-square__imag > img",
-     "box": {
-      "x": 463,
-      "y": 825,
-      "w": 250,
-      "h": 75,
-      "elW": 250,
-      "elH": 250
-     },
-     "nexusId": "nexus-media-75",
+     "nexusId": "nexus-media-112",
      "naturalWidth": 528,
      "inPicture": false,
      "matchedForced": "elementId",
@@ -1015,11 +926,39 @@
      "dockHidden": null
     },
     {
+     "nxcovId": "main-193",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://http2.mlstatic.com/D_NQ_642420-MLA117651602557_092026-OO.webp",
+     "path": "section.discovery > div.container > div.discovery > div.discovery__body > a.advertising-square > div.advertising-square__imag > img",
+     "box": {
+      "x": 463,
+      "y": 825,
+      "w": 250,
+      "h": 75,
+      "elW": 250,
+      "elH": 250
+     },
+     "nexusId": "nexus-media-114",
+     "naturalWidth": 528,
+     "inPicture": false,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://http2.mlstatic.com/D_NQ_642420-MLA117651602557_092026-OO.webp",
+      "originTag": "img",
+      "w": 528,
+      "h": 528
+     },
+     "dockHidden": null
+    },
+    {
      "nxcovId": "main-196",
      "kind": "img",
      "frame": "main",
      "shadowDepth": 0,
-     "url": "https://http2.mlstatic.com/D_NQ_920781-MLA111358588006_052026-OO.webp",
+     "url": "https://http2.mlstatic.com/D_NQ_643324-MLA117656269839_092026-OO.webp",
      "path": "section.discovery > div.container > div.discovery > div.discovery__body > a.advertising-square > div.advertising-square__imag > img",
      "box": {
       "x": 1060,
@@ -1029,13 +968,13 @@
       "elW": 250,
       "elH": 250
      },
-     "nexusId": "nexus-media-76",
+     "nexusId": "nexus-media-116",
      "naturalWidth": 528,
      "inPicture": false,
      "matchedForced": "elementId",
      "matchedPassive": "elementId",
      "capturedItem": {
-      "src": "https://http2.mlstatic.com/D_NQ_920781-MLA111358588006_052026-OO.webp",
+      "src": "https://http2.mlstatic.com/D_NQ_643324-MLA117656269839_092026-OO.webp",
       "originTag": "img",
       "w": 528,
       "h": 528
@@ -1050,7 +989,7 @@
  "title": "Mercado Livre Brasil - Frete Grátis no mesmo dia",
  "blockSignal": null,
  "bodyTextLen": 1500,
- "tabId": 152628622,
+ "tabId": 1819349701,
  "closedShadow": {
   "closedRoots": 0,
   "openRoots": 4,
@@ -1063,70 +1002,71 @@
  },
  "capturedByOriginTag": {
   "network_video": 44,
-  "img": 76,
+  "img": 83,
+  "social_protected_video": 1,
   "background": 2
  },
  "capturedSample": [
   {
-   "src": "https://trailer-mpkg-mms-01-vod.play.mlstatic.com/out/v1/b2e25346c46742ea8dd71783fefaf166/d0f7e8045591451894141afd367969ff/c2c96f9281254eca8",
+   "src": "https://trailer-mpkg-mms-01-vod.play.mlstatic.com/out/v1/6c4d69af78304e26865cf130fdf7937c/d0f7e8045591451894141afd367969ff/2613ee0fe95f45c2a",
    "originTag": "network_video"
   },
   {
-   "src": "https://trailer-mpkg-mms-01-vod.play.mlstatic.com/out/v1/b2e25346c46742ea8dd71783fefaf166/d0f7e8045591451894141afd367969ff/c2c96f9281254eca8",
+   "src": "https://trailer-mpkg-mms-01-vod.play.mlstatic.com/out/v1/6c4d69af78304e26865cf130fdf7937c/d0f7e8045591451894141afd367969ff/2613ee0fe95f45c2a",
    "originTag": "network_video"
   },
   {
-   "src": "https://trailer-mpkg-mms-01-vod.play.mlstatic.com/out/v1/b2e25346c46742ea8dd71783fefaf166/d0f7e8045591451894141afd367969ff/c2c96f9281254eca8",
+   "src": "https://trailer-mpkg-mms-01-vod.play.mlstatic.com/out/v1/6c4d69af78304e26865cf130fdf7937c/d0f7e8045591451894141afd367969ff/2613ee0fe95f45c2a",
    "originTag": "network_video"
   },
   {
-   "src": "https://trailer-mpkg-mms-01-vod.play.mlstatic.com/out/v1/b2e25346c46742ea8dd71783fefaf166/d0f7e8045591451894141afd367969ff/c2c96f9281254eca8",
+   "src": "https://trailer-mpkg-mms-01-vod.play.mlstatic.com/out/v1/6c4d69af78304e26865cf130fdf7937c/d0f7e8045591451894141afd367969ff/2613ee0fe95f45c2a",
    "originTag": "network_video"
   },
   {
-   "src": "https://trailer-mpkg-mms-01-vod.play.mlstatic.com/out/v1/b2e25346c46742ea8dd71783fefaf166/d0f7e8045591451894141afd367969ff/c2c96f9281254eca8",
+   "src": "https://trailer-mpkg-mms-01-vod.play.mlstatic.com/out/v1/6c4d69af78304e26865cf130fdf7937c/d0f7e8045591451894141afd367969ff/2613ee0fe95f45c2a",
    "originTag": "network_video"
   },
   {
-   "src": "https://trailer-mpkg-mms-01-vod.play.mlstatic.com/out/v1/b2e25346c46742ea8dd71783fefaf166/d0f7e8045591451894141afd367969ff/c2c96f9281254eca8",
+   "src": "https://trailer-mpkg-mms-01-vod.play.mlstatic.com/out/v1/6c4d69af78304e26865cf130fdf7937c/d0f7e8045591451894141afd367969ff/2613ee0fe95f45c2a",
    "originTag": "network_video"
   },
   {
-   "src": "https://trailer-mpkg-mms-01-vod.play.mlstatic.com/out/v1/b2e25346c46742ea8dd71783fefaf166/d0f7e8045591451894141afd367969ff/c2c96f9281254eca8",
+   "src": "https://trailer-mpkg-mms-01-vod.play.mlstatic.com/out/v1/6c4d69af78304e26865cf130fdf7937c/d0f7e8045591451894141afd367969ff/2613ee0fe95f45c2a",
    "originTag": "network_video"
   },
   {
-   "src": "https://trailer-mpkg-mms-01-vod.play.mlstatic.com/out/v1/b2e25346c46742ea8dd71783fefaf166/d0f7e8045591451894141afd367969ff/c2c96f9281254eca8",
+   "src": "https://trailer-mpkg-mms-01-vod.play.mlstatic.com/out/v1/6c4d69af78304e26865cf130fdf7937c/d0f7e8045591451894141afd367969ff/2613ee0fe95f45c2a",
    "originTag": "network_video"
   },
   {
-   "src": "https://trailer-mpkg-mms-01-vod.play.mlstatic.com/out/v1/b2e25346c46742ea8dd71783fefaf166/d0f7e8045591451894141afd367969ff/c2c96f9281254eca8",
+   "src": "https://trailer-mpkg-mms-01-vod.play.mlstatic.com/out/v1/6c4d69af78304e26865cf130fdf7937c/d0f7e8045591451894141afd367969ff/2613ee0fe95f45c2a",
    "originTag": "network_video"
   },
   {
-   "src": "https://trailer-mpkg-mms-01-vod.play.mlstatic.com/out/v1/b2e25346c46742ea8dd71783fefaf166/d0f7e8045591451894141afd367969ff/c2c96f9281254eca8",
+   "src": "https://trailer-mpkg-mms-01-vod.play.mlstatic.com/out/v1/6c4d69af78304e26865cf130fdf7937c/d0f7e8045591451894141afd367969ff/2613ee0fe95f45c2a",
    "originTag": "network_video"
   },
   {
-   "src": "https://trailer-mpkg-mms-01-vod.play.mlstatic.com/out/v1/b2e25346c46742ea8dd71783fefaf166/d0f7e8045591451894141afd367969ff/c2c96f9281254eca8",
+   "src": "https://trailer-mpkg-mms-01-vod.play.mlstatic.com/out/v1/6c4d69af78304e26865cf130fdf7937c/d0f7e8045591451894141afd367969ff/2613ee0fe95f45c2a",
    "originTag": "network_video"
   },
   {
-   "src": "https://trailer-mpkg-mms-01-vod.play.mlstatic.com/out/v1/b2e25346c46742ea8dd71783fefaf166/d0f7e8045591451894141afd367969ff/c2c96f9281254eca8",
+   "src": "https://trailer-mpkg-mms-01-vod.play.mlstatic.com/out/v1/6c4d69af78304e26865cf130fdf7937c/d0f7e8045591451894141afd367969ff/2613ee0fe95f45c2a",
    "originTag": "network_video"
   },
   {
-   "src": "https://trailer-mpkg-mms-01-vod.play.mlstatic.com/out/v1/b2e25346c46742ea8dd71783fefaf166/d0f7e8045591451894141afd367969ff/c2c96f9281254eca8",
+   "src": "https://trailer-mpkg-mms-01-vod.play.mlstatic.com/out/v1/6c4d69af78304e26865cf130fdf7937c/d0f7e8045591451894141afd367969ff/2613ee0fe95f45c2a",
    "originTag": "network_video"
   },
   {
-   "src": "https://trailer-mpkg-mms-01-vod.play.mlstatic.com/out/v1/b2e25346c46742ea8dd71783fefaf166/d0f7e8045591451894141afd367969ff/c2c96f9281254eca8",
+   "src": "https://trailer-mpkg-mms-01-vod.play.mlstatic.com/out/v1/6c4d69af78304e26865cf130fdf7937c/d0f7e8045591451894141afd367969ff/2613ee0fe95f45c2a",
    "originTag": "network_video"
   },
   {
-   "src": "https://trailer-mpkg-mms-01-vod.play.mlstatic.com/out/v1/b2e25346c46742ea8dd71783fefaf166/d0f7e8045591451894141afd367969ff/c2c96f9281254eca8",
+   "src": "https://trailer-mpkg-mms-01-vod.play.mlstatic.com/out/v1/6c4d69af78304e26865cf130fdf7937c/d0f7e8045591451894141afd367969ff/2613ee0fe95f45c2a",
    "originTag": "network_video"
   }
  ],
- "finishedAt": "2026-09-14T21:56:35.820Z"
+ "finishedAt": "2026-09-14T22:21:50.341Z"
 }

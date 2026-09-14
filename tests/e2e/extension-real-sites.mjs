@@ -149,7 +149,18 @@ async function runImageDossier(frame, page, sw, tabId, src, result, siteName) {
   }
   if (step.outcome === 'timeout') result.errors.push('Dossie de imagem: nem resultado nem erro em 60 s');
 
-  await dockFrame.getByRole('tab', { name: /Busca Reversa/ }).click().catch(() => {});
+  // A aba mostra "Busca" abaixo de lg (dock de 640 px) e "Busca Reversa" em telas largas.
+  // Antes o clique falhava em silencio e o pHash nunca era lido (audit/reports/16).
+  const reverseTabClicked = await dockFrame
+    .getByRole('tab', { name: /^Busca( Reversa)?/ })
+    .first()
+    .click({ timeout: 5000 })
+    .then(() => true)
+    .catch((err) => {
+      result.errors.push(`Aba de busca reversa nao encontrada: ${String(err?.message || err).slice(0, 120)}`);
+      return false;
+    });
+  step.reverseTabClicked = reverseTabClicked;
   const phashLocator = dockFrame.locator('[data-testid="dossier-phash"]');
   const deadline = Date.now() + 20000;
   let phash = '';

@@ -2,11 +2,11 @@
  "site": "instagram-nasa",
  "url": "https://www.instagram.com/nasa/",
  "headed": false,
- "startedAt": "2026-09-14T21:52:36.981Z",
+ "startedAt": "2026-09-14T22:26:11.961Z",
  "errors": [],
  "timing": {
   "t0": {
-   "msAfterOpen": 2073,
+   "msAfterOpen": 2069,
    "forcedOk": true,
    "syncCount": 31,
    "badge": "31"
@@ -25,7 +25,7 @@
    "badge": "31"
   },
   "final": {
-   "msAfterOpen": 43404,
+   "msAfterOpen": 43534,
    "forcedUnion": 31,
    "syncs": 5,
    "appends": 0,
@@ -66,7 +66,7 @@
       "elW": 165,
       "elH": 165
      },
-     "nexusId": "nexus-media-29",
+     "nexusId": "nexus-media-58",
      "matchedForced": "elementId",
      "matchedPassive": "elementId",
      "capturedItem": {
@@ -120,7 +120,7 @@
       "elW": 92,
       "elH": 92
      },
-     "nexusId": "nexus-media-30",
+     "nexusId": "nexus-media-60",
      "matchedForced": "elementId",
      "matchedPassive": "elementId",
      "capturedItem": {
@@ -146,7 +146,7 @@
       "elW": 77,
       "elH": 77
      },
-     "nexusId": "nexus-media-1",
+     "nexusId": "nexus-media-2",
      "naturalWidth": 150,
      "inPicture": false,
      "matchedForced": "elementId",
@@ -209,7 +209,7 @@
       "elW": 77,
       "elH": 77
      },
-     "nexusId": "nexus-media-2",
+     "nexusId": "nexus-media-4",
      "naturalWidth": 150,
      "inPicture": false,
      "matchedForced": "elementId",
@@ -272,7 +272,7 @@
       "elW": 77,
       "elH": 77
      },
-     "nexusId": "nexus-media-3",
+     "nexusId": "nexus-media-6",
      "naturalWidth": 150,
      "inPicture": false,
      "matchedForced": "elementId",
@@ -335,7 +335,7 @@
       "elW": 77,
       "elH": 77
      },
-     "nexusId": "nexus-media-4",
+     "nexusId": "nexus-media-8",
      "naturalWidth": 150,
      "inPicture": false,
      "matchedForced": "elementId",
@@ -398,7 +398,7 @@
       "elW": 77,
       "elH": 77
      },
-     "nexusId": "nexus-media-5",
+     "nexusId": "nexus-media-10",
      "naturalWidth": 150,
      "inPicture": false,
      "matchedForced": "elementId",
@@ -426,7 +426,7 @@
       "elW": 311,
       "elH": 414
      },
-     "nexusId": "nexus-media-6",
+     "nexusId": "nexus-media-12",
      "naturalWidth": 640,
      "inPicture": false,
      "matchedForced": "elementId",
@@ -454,7 +454,7 @@
       "elW": 311,
       "elH": 414
      },
-     "nexusId": "nexus-media-7",
+     "nexusId": "nexus-media-14",
      "naturalWidth": 360,
      "inPicture": false,
      "matchedForced": "elementId",
@@ -482,7 +482,7 @@
       "elW": 311,
       "elH": 414
      },
-     "nexusId": "nexus-media-8",
+     "nexusId": "nexus-media-16",
      "naturalWidth": 640,
      "inPicture": false,
      "matchedForced": "elementId",
@@ -556,7 +556,7 @@
       "elW": 165,
       "elH": 165
      },
-     "nexusId": "nexus-media-29",
+     "nexusId": "nexus-media-58",
      "matchedForced": "elementId",
      "matchedPassive": "elementId",
      "capturedItem": {
@@ -610,7 +610,7 @@
       "elW": 92,
       "elH": 92
      },
-     "nexusId": "nexus-media-30",
+     "nexusId": "nexus-media-60",
      "matchedForced": "elementId",
      "matchedPassive": "elementId",
      "capturedItem": {
@@ -636,7 +636,7 @@
       "elW": 77,
       "elH": 77
      },
-     "nexusId": "nexus-media-1",
+     "nexusId": "nexus-media-2",
      "naturalWidth": 150,
      "inPicture": false,
      "matchedForced": "elementId",
@@ -699,7 +699,7 @@
       "elW": 77,
       "elH": 77
      },
-     "nexusId": "nexus-media-2",
+     "nexusId": "nexus-media-4",
      "naturalWidth": 150,
      "inPicture": false,
      "matchedForced": "elementId",
@@ -762,7 +762,7 @@
       "elW": 77,
       "elH": 77
      },
-     "nexusId": "nexus-media-3",
+     "nexusId": "nexus-media-6",
      "naturalWidth": 150,
      "inPicture": false,
      "matchedForced": "elementId",
@@ -825,7 +825,7 @@
       "elW": 77,
       "elH": 77
      },
-     "nexusId": "nexus-media-4",
+     "nexusId": "nexus-media-8",
      "naturalWidth": 150,
      "inPicture": false,
      "matchedForced": "elementId",
@@ -888,7 +888,7 @@
       "elW": 77,
       "elH": 77
      },
-     "nexusId": "nexus-media-5",
+     "nexusId": "nexus-media-10",
      "naturalWidth": 150,
      "inPicture": false,
      "matchedForced": "elementId",
@@ -916,7 +916,7 @@
       "elW": 311,
       "elH": 414
      },
-     "nexusId": "nexus-media-6",
+     "nexusId": "nexus-media-12",
      "naturalWidth": 640,
      "inPicture": false,
      "matchedForced": "elementId",
@@ -944,7 +944,7 @@
       "elW": 311,
       "elH": 414
      },
-     "nexusId": "nexus-media-7",
+     "nexusId": "nexus-media-14",
      "naturalWidth": 360,
      "inPicture": false,
      "matchedForced": "elementId",
@@ -972,7 +972,7 @@
       "elW": 311,
       "elH": 414
      },
-     "nexusId": "nexus-media-8",
+     "nexusId": "nexus-media-16",
      "naturalWidth": 640,
      "inPicture": false,
      "matchedForced": "elementId",
@@ -1046,7 +1046,7 @@
       "elW": 165,
       "elH": 165
      },
-     "nexusId": "nexus-media-29",
+     "nexusId": "nexus-media-58",
      "matchedForced": "elementId",
      "matchedPassive": "elementId",
      "capturedItem": {
@@ -1100,7 +1100,7 @@
       "elW": 92,
       "elH": 92
      },
-     "nexusId": "nexus-media-30",
+     "nexusId": "nexus-media-60",
      "matchedForced": "elementId",
      "matchedPassive": "elementId",
      "capturedItem": {
@@ -1126,7 +1126,7 @@
       "elW": 77,
       "elH": 77
      },
-     "nexusId": "nexus-media-1",
+     "nexusId": "nexus-media-2",
      "naturalWidth": 150,
      "inPicture": false,
      "matchedForced": "elementId",
@@ -1189,7 +1189,7 @@
       "elW": 77,
       "elH": 77
      },
-     "nexusId": "nexus-media-2",
+     "nexusId": "nexus-media-4",
      "naturalWidth": 150,
      "inPicture": false,
      "matchedForced": "elementId",
@@ -1252,7 +1252,7 @@
       "elW": 77,
       "elH": 77
      },
-     "nexusId": "nexus-media-3",
+     "nexusId": "nexus-media-6",
      "naturalWidth": 150,
      "inPicture": false,
      "matchedForced": "elementId",
@@ -1315,7 +1315,7 @@
       "elW": 77,
       "elH": 77
      },
-     "nexusId": "nexus-media-4",
+     "nexusId": "nexus-media-8",
      "naturalWidth": 150,
      "inPicture": false,
      "matchedForced": "elementId",
@@ -1378,7 +1378,7 @@
       "elW": 77,
       "elH": 77
      },
-     "nexusId": "nexus-media-5",
+     "nexusId": "nexus-media-10",
      "naturalWidth": 150,
      "inPicture": false,
      "matchedForced": "elementId",
@@ -1406,7 +1406,7 @@
       "elW": 311,
       "elH": 414
      },
-     "nexusId": "nexus-media-6",
+     "nexusId": "nexus-media-12",
      "naturalWidth": 640,
      "inPicture": false,
      "matchedForced": "elementId",
@@ -1434,7 +1434,7 @@
       "elW": 311,
       "elH": 414
      },
-     "nexusId": "nexus-media-7",
+     "nexusId": "nexus-media-14",
      "naturalWidth": 360,
      "inPicture": false,
      "matchedForced": "elementId",
@@ -1462,7 +1462,7 @@
       "elW": 311,
       "elH": 414
      },
-     "nexusId": "nexus-media-8",
+     "nexusId": "nexus-media-16",
      "naturalWidth": 640,
      "inPicture": false,
      "matchedForced": "elementId",
@@ -1511,7 +1511,7 @@
  "title": "NASA (@nasa) • Fotos e vídeos do Instagram",
  "blockSignal": null,
  "bodyTextLen": 1500,
- "tabId": 152628616,
+ "tabId": 1819349711,
  "closedShadow": {
   "closedRoots": 0,
   "openRoots": 0,
@@ -1618,5 +1618,5 @@
    "h": 640
   }
  ],
- "finishedAt": "2026-09-14T21:53:36.172Z"
+ "finishedAt": "2026-09-14T22:27:11.364Z"
 }

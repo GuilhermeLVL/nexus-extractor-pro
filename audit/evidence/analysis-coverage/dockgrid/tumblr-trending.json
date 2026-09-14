@@ -5,42 +5,44 @@
  "errors": [],
  "title": "Tumblr",
  "simulated": {
-  "captured": 72,
-  "afterDedup": 72,
+  "captured": 56,
+  "afterDedup": 56,
   "dedupDropped": 0,
   "minSizeHidden": 32,
-  "expectedGrid": 40,
+  "expectedGrid": 24,
   "minSizeSamples": [
    "75x75 https://64.media.tumblr.com/e6ac3441198bf228bc40ad7074a2c7a7/b334411968977475-9a/s75x75_c1/2a1b7bab3",
-   "75x75 https://64.media.tumblr.com/69dc424decd61f7be767e9ec39bec505/ea883bd7235ceeb2-f6/s75x75_c1/7bf96ebe4",
    "75x75 https://64.media.tumblr.com/b3d1e26455f5e08111bcfe82151b430b/0f5bec456a567357-ef/s75x75_c1/5766f34f1",
-   "75x75 https://64.media.tumblr.com/e0af6a316a02ac88a30a2f7abd68b836/51b37581aa88b21f-1f/s75x75_c1/3ed3b6b5b",
+   "75x75 https://64.media.tumblr.com/27fd77211cad99cc843d98722b903845/523eaa3b6af2c3ef-ec/s75x75_c1/2ed5d7cd3",
    "75x75 https://64.media.tumblr.com/94cdd3f6a4b387282538286bde8ee513/50b798df031bf2a4-57/s75x75_c1/c70ed95fb",
-   "75x75 https://64.media.tumblr.com/900a9d80b621f5728bb3f835467256a4/5f9b43a1ebb4d306-69/s75x75_c1/63e870c9c",
-   "75x75 https://64.media.tumblr.com/af3f96f7e324b26cb2833b82a3f6ec4a/6932e426085b94f3-75/s75x75_c1/044ff7c86",
-   "75x75 https://64.media.tumblr.com/da4733fecf0fa36ddb9425d5fb691a96/31b9f0df9b324222-7a/s75x75_c1/ed9b34c52"
+   "75x75 https://64.media.tumblr.com/a420bfe5b2b076dad3b888a66b8b0152/f49a4ef5ef889648-54/s75x75_c1/94ec02d85",
+   "75x75 https://64.media.tumblr.com/d8ea5b6324bc0e28d322362ec5d5711d/1dbf1f293fdaee84-e2/s75x75_c1/a2279acdb",
+   "75x75 https://64.media.tumblr.com/c0c8cc715cbb675c501b88728ea7b8a1/f877f1a8d23506ff-43/s75x75_c1/0344bc01e",
+   "75x75 https://64.media.tumblr.com/69dc424decd61f7be767e9ec39bec505/ea883bd7235ceeb2-f6/s75x75_c1/7bf96ebe4"
   ]
  },
  "byOriginTag": {
-  "img": 72
+  "network_video": 1,
+  "img": 54,
+  "video": 1
  },
  "grid": {
   "counterDeN": null,
-  "tiles": 40,
+  "tiles": 24,
   "imgState": {
-   "total": 40,
-   "loaded": 40,
+   "total": 23,
+   "loaded": 23,
    "hiddenAfterError": 0,
    "pending": 0
   },
   "fallbackTiles": 0,
   "fallbackTexts": [],
-  "videoTiles": 0,
+  "videoTiles": 1,
   "streamTextTiles": 0,
   "failedHosts": {},
   "retryAttrs": {
-   "0": 40
+   "0": 23
   }
  },
- "badge": "72"
+ "badge": "56"
 }

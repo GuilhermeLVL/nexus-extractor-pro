@@ -10,6 +10,35 @@ Status:
 - **M**: ausente;
 - **FE**: fora de escopo (decisão de 2026-09-14, change `rebaseline-product-scope`).
 
+## Atualização pós-correção (2026-09-14, commits ac27fc4 e b73ca2c)
+
+Status alterados em relação às tabelas abaixo, que preservam o estado auditado. Evidências:
+- `audit/metrics/after-capture-search-2026-09-14.json`
+- `audit/metrics/final-2026-09-14.json`
+- `audit/reports/18-resultado-correcoes-2026-09-14.md`
+
+| Requisito | Antes | Agora | Evidência |
+|---|---|---|---|
+| C1 imagens do Reddit exibidas | P | V | exibição 100% em 11 sites (`dockgrid.mjs`); `tests/media-url-rules.test.ts` |
+| C2 filtro oculta sem aviso | P | V | contador "N mídias ocultas pelos filtros" (`data-testid="hidden-by-filters"`) |
+| C3 shadow DOM | M | V | Mercado Livre 79,3% → 100% |
+| C4 iframes | M | P | mesma origem varrida; iframes de anúncio de outra origem seguem como limitação declarada (g1, 9gag) |
+| C5 vídeo como `<img>` | P | V | `.mp4` sem miniatura renderizado como `<video>` |
+| `<image>` em SVG | M | V | X 87,5% → 100% |
+| Busca textual (B2, B3) | P | V | `tests/media-search.test.ts` 16/16 |
+| Filtros SVG/GIF (B4) | P | V | fixture 16/16 |
+| Busca de citações (B1) | P | U | modal renderizado pela paleta e pelo Inspector; sem E2E |
+| Autor da Wikiquote (B10) | P | V | autor "não identificado" + página citada |
+| "Consultar" Wikipedia (B5, B6, B9) | P | V | aviso de título divergente, modo offline, 429 explícito (`tests/ai-honesty.test.ts`) |
+| Controles a 640 px (B7) | P | V | paleta, grade, feed e tabela visíveis; Ctrl+K a partir da página |
+| Filtro de cor sem IA (B8) | P | V | filtro oculto com aviso "requer análise de IA" |
+| Rastreamento de aparições (v2) | F | V | cenário 6 + teste ao vivo com URL pública |
+| RF-ART-02 prompts sem IA | F | V | "Indisponível: rode a análise de IA" |
+| RF-DEV-03 legenda LoRA | F | P | legenda só com dados reais; sem pareamento em lote |
+| Sistema visual único | M | P | 1 paleta (`DESIGN.md`), 43 `aria-label`; tokens `@theme` e inspector único ainda não |
+| RNF-02 proxy aberto / bind 0.0.0.0 | real, alta | V | sondas ao vivo 400/415 e LAN recusada |
+| Acessibilidade da landing | 93 | 98 | `audit/evidence/lighthouse-after/` |
+
 ## Captura e extração
 
 | Requisito | Fonte | Status | Evidência |

@@ -2,35 +2,35 @@
  "site": "x-nasa",
  "url": "https://x.com/NASA",
  "headed": false,
- "startedAt": "2026-09-14T21:43:12.784Z",
+ "startedAt": "2026-09-14T22:23:03.061Z",
  "errors": [],
  "timing": {
   "t0": {
-   "msAfterOpen": 2027,
+   "msAfterOpen": 2030,
    "forcedOk": true,
-   "syncCount": 9,
-   "badge": "9"
+   "syncCount": 10,
+   "badge": "10"
   },
   "t15idle": {
-   "passiveUnion": 9,
+   "passiveUnion": 10,
    "appends": 0,
    "appendItems": 0,
-   "badge": "9"
+   "badge": "10"
   },
   "afterScroll3": {
    "scrollY": 2631,
-   "passiveUnion": 9,
+   "passiveUnion": 10,
    "appends": 0,
    "appendItems": 0,
-   "badge": "9"
+   "badge": "10"
   },
   "final": {
-   "msAfterOpen": 43467,
-   "forcedUnion": 9,
+   "msAfterOpen": 43462,
+   "forcedUnion": 10,
    "syncs": 5,
    "appends": 0,
    "appendItems": 0,
-   "badge": "9",
+   "badge": "10",
    "dockImgEls": 9
   }
  },
@@ -47,8 +47,8 @@
     "inlineSvgVisible": 1
    },
    "frames": [],
-   "capturedForced": 9,
-   "capturedPassive": 9,
+   "capturedForced": 10,
+   "capturedPassive": 10,
    "forcedOk": true,
    "items": [
     {
@@ -94,7 +94,7 @@
       "elW": 128,
       "elH": 128
      },
-     "nexusId": "nexus-media-1",
+     "nexusId": "nexus-media-2",
      "naturalWidth": 400,
      "inPicture": false,
      "matchedForced": "elementId",
@@ -122,7 +122,7 @@
       "elW": 516,
       "elH": 459
      },
-     "nexusId": "nexus-media-2",
+     "nexusId": "nexus-media-4",
      "naturalWidth": 600,
      "inPicture": false,
      "matchedForced": "elementId",
@@ -171,23 +171,16 @@
       "elW": 79,
       "elH": 79
      },
-     "nexusId": null,
-     "matchedForced": null,
-     "matchedPassive": null,
-     "capturedItem": null,
-     "dockHidden": null,
-     "missCategory": "svg-image-element",
-     "raw": {
-      "currentSrc": "",
-      "srcset": [],
-      "urls": []
+     "nexusId": "nexus-media-18",
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://abs.twimg.com/x-web/x-web/assets/tap-hand-BVP7TnyA.png",
+      "originTag": "svg-image",
+      "w": 79,
+      "h": 79
      },
-     "late": {
-      "matched": null,
-      "connected": true,
-      "nexusIdNow": null,
-      "naturalWidthNow": null
-     }
+     "dockHidden": "dock-minSize-80"
     },
     {
      "nxcovId": "main-56",
@@ -204,7 +197,7 @@
       "elW": 144,
       "elH": 144
      },
-     "nexusId": "nexus-media-8",
+     "nexusId": "nexus-media-16",
      "naturalWidth": 150,
      "inPicture": false,
      "matchedForced": "elementId",
@@ -231,8 +224,8 @@
     "inlineSvgVisible": 1
    },
    "frames": [],
-   "capturedForced": 9,
-   "capturedPassive": 9,
+   "capturedForced": 10,
+   "capturedPassive": 10,
    "forcedOk": true,
    "items": [
     {
@@ -250,7 +243,7 @@
       "elW": 516,
       "elH": 459
      },
-     "nexusId": "nexus-media-2",
+     "nexusId": "nexus-media-4",
      "naturalWidth": 600,
      "inPicture": false,
      "matchedForced": "elementId",
@@ -278,7 +271,7 @@
       "elW": 516,
       "elH": 344
      },
-     "nexusId": "nexus-media-3",
+     "nexusId": "nexus-media-6",
      "naturalWidth": 600,
      "inPicture": false,
      "matchedForced": "elementId",
@@ -327,23 +320,16 @@
       "elW": 79,
       "elH": 79
      },
-     "nexusId": null,
-     "matchedForced": null,
-     "matchedPassive": null,
-     "capturedItem": null,
-     "dockHidden": null,
-     "missCategory": "svg-image-element",
-     "raw": {
-      "currentSrc": "",
-      "srcset": [],
-      "urls": []
+     "nexusId": "nexus-media-18",
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://abs.twimg.com/x-web/x-web/assets/tap-hand-BVP7TnyA.png",
+      "originTag": "svg-image",
+      "w": 79,
+      "h": 79
      },
-     "late": {
-      "matched": null,
-      "connected": true,
-      "nexusIdNow": null,
-      "naturalWidthNow": null
-     }
+     "dockHidden": "dock-minSize-80"
     },
     {
      "nxcovId": "main-56",
@@ -360,7 +346,7 @@
       "elW": 144,
       "elH": 144
      },
-     "nexusId": "nexus-media-8",
+     "nexusId": "nexus-media-16",
      "naturalWidth": 150,
      "inPicture": false,
      "matchedForced": "elementId",
@@ -387,8 +373,8 @@
     "inlineSvgVisible": 1
    },
    "frames": [],
-   "capturedForced": 9,
-   "capturedPassive": 9,
+   "capturedForced": 10,
+   "capturedPassive": 10,
    "forcedOk": true,
    "items": [
     {
@@ -406,7 +392,7 @@
       "elW": 516,
       "elH": 344
      },
-     "nexusId": "nexus-media-4",
+     "nexusId": "nexus-media-8",
      "naturalWidth": 600,
      "inPicture": false,
      "matchedForced": "elementId",
@@ -434,7 +420,7 @@
       "elW": 516,
       "elH": 344
      },
-     "nexusId": "nexus-media-5",
+     "nexusId": "nexus-media-10",
      "naturalWidth": 600,
      "inPicture": false,
      "matchedForced": "elementId",
@@ -483,7 +469,7 @@
       "elW": 144,
       "elH": 144
      },
-     "nexusId": "nexus-media-8",
+     "nexusId": "nexus-media-16",
      "naturalWidth": 150,
      "inPicture": false,
      "matchedForced": "elementId",
@@ -504,7 +490,7 @@
  "title": "NASA (@NASA) / X",
  "blockSignal": null,
  "bodyTextLen": 1500,
- "tabId": 152628598,
+ "tabId": 1819349705,
  "closedShadow": {
   "closedRoots": 0,
   "openRoots": 0,
@@ -516,7 +502,8 @@
   "closedHosts": {}
  },
  "capturedByOriginTag": {
-  "img": 9
+  "img": 9,
+  "svg-image": 1
  },
  "capturedSample": [
   {
@@ -572,7 +559,13 @@
    "originTag": "img",
    "w": 150,
    "h": 150
+  },
+  {
+   "src": "https://abs.twimg.com/x-web/x-web/assets/tap-hand-BVP7TnyA.png",
+   "originTag": "svg-image",
+   "w": 79,
+   "h": 79
   }
  ],
- "finishedAt": "2026-09-14T21:44:12.823Z"
+ "finishedAt": "2026-09-14T22:24:03.269Z"
 }

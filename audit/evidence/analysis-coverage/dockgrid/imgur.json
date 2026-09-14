@@ -5,44 +5,36 @@
  "errors": [],
  "title": "Imgur: The magic of the Internet",
  "simulated": {
-  "captured": 57,
-  "afterDedup": 57,
+  "captured": 60,
+  "afterDedup": 60,
   "dedupDropped": 0,
   "minSizeHidden": 0,
-  "expectedGrid": 57,
+  "expectedGrid": 60,
   "minSizeSamples": []
  },
  "byOriginTag": {
-  "network_video": 13,
-  "img": 22,
-  "video": 14,
+  "network_video": 16,
+  "img": 20,
+  "video": 16,
   "background": 8
  },
  "grid": {
   "counterDeN": null,
-  "tiles": 57,
+  "tiles": 60,
   "imgState": {
-   "total": 44,
-   "loaded": 30,
-   "hiddenAfterError": 14,
+   "total": 28,
+   "loaded": 28,
+   "hiddenAfterError": 0,
    "pending": 0
   },
-  "fallbackTiles": 14,
-  "fallbackTexts": [
-   "VÍDEOUpdate-NYC-Sheriff-Indictment-HA",
-   "VÍDEOBella-Says-Hello",
-   "VÍDEORHM",
-   "VÍDEOAll-Cops-You-Say",
-   "VÍDEOface-hugger-swimming"
-  ],
-  "videoTiles": 13,
+  "fallbackTiles": 0,
+  "fallbackTexts": [],
+  "videoTiles": 32,
   "streamTextTiles": 0,
-  "failedHosts": {
-   "i.imgur.com": 14
-  },
+  "failedHosts": {},
   "retryAttrs": {
-   "0": 44
+   "0": 28
   }
  },
- "badge": "57"
+ "badge": "60"
 }

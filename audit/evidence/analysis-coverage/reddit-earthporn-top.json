@@ -2,36 +2,36 @@
  "site": "reddit-earthporn-top",
  "url": "https://www.reddit.com/r/EarthPorn/top/?t=week",
  "headed": false,
- "startedAt": "2026-09-14T21:41:13.887Z",
+ "startedAt": "2026-09-14T22:19:50.913Z",
  "errors": [],
  "timing": {
   "t0": {
-   "msAfterOpen": 2097,
+   "msAfterOpen": 2160,
    "forcedOk": true,
-   "syncCount": 75,
-   "badge": "75"
+   "syncCount": 81,
+   "badge": "81"
   },
   "t15idle": {
-   "passiveUnion": 75,
+   "passiveUnion": 81,
    "appends": 0,
    "appendItems": 0,
-   "badge": "75"
+   "badge": "81"
   },
   "afterScroll3": {
    "scrollY": 2700,
-   "passiveUnion": 75,
+   "passiveUnion": 81,
    "appends": 0,
    "appendItems": 0,
-   "badge": "75"
+   "badge": "81"
   },
   "final": {
-   "msAfterOpen": 43741,
-   "forcedUnion": 75,
+   "msAfterOpen": 43807,
+   "forcedUnion": 81,
    "syncs": 5,
    "appends": 0,
    "appendItems": 0,
-   "badge": "75",
-   "dockImgEls": 68
+   "badge": "81",
+   "dockImgEls": 65
   }
  },
  "positions": [
@@ -39,16 +39,16 @@
    "index": 0,
    "scrollY": 0,
    "scrollingTop": 0,
-   "docH": 20404,
+   "docH": 20644,
    "counters": {
-    "elementsWalked": 13040,
-    "shadowRootsOpen": 1116,
+    "elementsWalked": 13274,
+    "shadowRootsOpen": 1145,
     "pseudoUnknownSize": 0,
     "inlineSvgVisible": 0
    },
    "frames": [],
-   "capturedForced": 75,
-   "capturedPassive": 75,
+   "capturedForced": 81,
+   "capturedPassive": 81,
    "forcedOk": true,
    "items": [
     {
@@ -66,7 +66,7 @@
       "elW": 1072,
       "elH": 128
      },
-     "nexusId": "nexus-media-74",
+     "nexusId": "nexus-media-157",
      "tag": "DIV",
      "bgValue": "url(\"https://styles.redditmedia.com/t5_2sbq3/styles/bannerBackgroundImage_4attpv40bjk11.png?width=2176&frame=1&auto=webp&s=58cbb9583185c8819132f519bc96f4491bbed",
      "matchedForced": "elementId",
@@ -112,7 +112,7 @@
      "kind": "img",
      "frame": "main",
      "shadowDepth": 0,
-     "url": "https://preview.redd.it/appalachian-trail-border-of-tn-and-nc-oc-3888x5184-v0-jwvlt5ypuhoh1.jpeg?width=1080&crop=smart&auto=webp&s=868a2dcb4a7efdf23f0f317945faf",
+     "url": "https://cf.preview.redd.it/appalachian-trail-border-of-tn-and-nc-oc-3888x5184-v0-jwvlt5ypuhoh1.jpeg?width=1080&crop=smart&auto=webp&s=868a2dcb4a7efdf23f0f317945",
      "path": "shreddit-post#t3_1wbl5ga.block > div.relative > div#t3_1wbl5ga-aspect-ratio.relative > div.absolute > shreddit-media-lightbox-listener.nd:visible > div.media-lightbox-img > img.absolute",
      "box": {
       "x": 358,
@@ -122,13 +122,13 @@
       "elW": 840,
       "elH": 648
      },
-     "nexusId": "nexus-media-2",
+     "nexusId": "nexus-media-7",
      "naturalWidth": 750,
      "inPicture": false,
      "matchedForced": "elementId",
      "matchedPassive": "elementId",
      "capturedItem": {
-      "src": "https://i.redd.it/appalachian-trail-border-of-tn-and-nc-oc-3888x5184-v0-jwvlt5ypuhoh1.jpeg",
+      "src": "https://cf.preview.redd.it/appalachian-trail-border-of-tn-and-nc-oc-3888x5184-v0-jwvlt5ypuhoh1.jpeg?width=1080&crop=smart&auto=webp&s=868a2dcb4a7efdf23f0f317945",
       "originTag": "img",
       "w": 750,
       "h": 999
@@ -140,7 +140,7 @@
      "kind": "img",
      "frame": "main",
      "shadowDepth": 0,
-     "url": "https://preview.redd.it/appalachian-trail-border-of-tn-and-nc-oc-3888x5184-v0-jwvlt5ypuhoh1.jpeg?width=1080&crop=smart&auto=webp&s=868a2dcb4a7efdf23f0f317945faf",
+     "url": "https://cf.preview.redd.it/appalachian-trail-border-of-tn-and-nc-oc-3888x5184-v0-jwvlt5ypuhoh1.jpeg?width=1080&crop=smart&auto=webp&s=868a2dcb4a7efdf23f0f317945",
      "path": "shreddit-post#t3_1wbl5ga.block > div.relative > div#t3_1wbl5ga-aspect-ratio.relative > div.absolute > shreddit-media-lightbox-listener.nd:visible > div.media-lightbox-img > img#post-image.i18n-post-media-img",
      "box": {
       "x": 358,
@@ -156,7 +156,7 @@
      "matchedForced": "exact",
      "matchedPassive": "exact",
      "capturedItem": {
-      "src": "https://i.redd.it/appalachian-trail-border-of-tn-and-nc-oc-3888x5184-v0-jwvlt5ypuhoh1.jpeg",
+      "src": "https://cf.preview.redd.it/appalachian-trail-border-of-tn-and-nc-oc-3888x5184-v0-jwvlt5ypuhoh1.jpeg?width=1080&crop=smart&auto=webp&s=868a2dcb4a7efdf23f0f317945",
       "originTag": "img",
       "w": 750,
       "h": 999
@@ -164,7 +164,7 @@
      "dockHidden": null
     },
     {
-     "nxcovId": "main-49",
+     "nxcovId": "main-50",
      "kind": "img",
      "frame": "main",
      "shadowDepth": 0,
@@ -178,7 +178,7 @@
       "elW": 283,
       "elH": 812
      },
-     "nexusId": "nexus-media-73",
+     "nexusId": "nexus-media-147",
      "naturalWidth": 768,
      "inPicture": false,
      "matchedForced": "elementId",
@@ -197,58 +197,114 @@
    "index": 1,
    "scrollY": 900,
    "scrollingTop": 900,
-   "docH": 20404,
+   "docH": 20644,
    "counters": {
-    "elementsWalked": 13040,
-    "shadowRootsOpen": 1116,
+    "elementsWalked": 13274,
+    "shadowRootsOpen": 1145,
     "pseudoUnknownSize": 0,
     "inlineSvgVisible": 0
    },
    "frames": [],
-   "capturedForced": 75,
-   "capturedPassive": 75,
+   "capturedForced": 81,
+   "capturedPassive": 81,
    "forcedOk": true,
    "items": [
-    {
-     "nxcovId": "main-63",
-     "kind": "img",
-     "frame": "main",
-     "shadowDepth": 0,
-     "url": "https://external-preview.redd.it/FkngwguPqFmLni-bGEo10v-AZIacd2hHFno_IIffxEU.jpg?width=1080&crop=smart&auto=webp&s=2e1b57a9d2e497a9d6a10cd14a8820528db016e3",
-     "path": "shreddit-ad-post#t3_1mwc9p9.promotedlink > div.relative > div#t3_1mwc9p9-aspect-ratio.relative > div.absolute > delegated-link.no-underline > div.media-lightbox-img > img.absolute",
-     "box": {
-      "x": 358,
-      "y": 162,
-      "w": 700,
-      "h": 540,
-      "elW": 840,
-      "elH": 648
-     },
-     "nexusId": "nexus-media-5",
-     "naturalWidth": 750,
-     "inPicture": false,
-     "matchedForced": "elementId",
-     "matchedPassive": "elementId",
-     "capturedItem": {
-      "src": "https://external-preview.redd.it/FkngwguPqFmLni-bGEo10v-AZIacd2hHFno_IIffxEU.jpg?width=1080&crop=smart&auto=webp&s=2e1b57a9d2e497a9d6a10cd14a8820528db016e3",
-      "originTag": "img",
-      "w": 750,
-      "h": 750
-     },
-     "dockHidden": null
-    },
     {
      "nxcovId": "main-64",
      "kind": "img",
      "frame": "main",
      "shadowDepth": 0,
-     "url": "https://external-preview.redd.it/FkngwguPqFmLni-bGEo10v-AZIacd2hHFno_IIffxEU.jpg?width=1080&crop=smart&auto=webp&s=2e1b57a9d2e497a9d6a10cd14a8820528db016e3",
-     "path": "shreddit-ad-post#t3_1mwc9p9.promotedlink > div.relative > div#t3_1mwc9p9-aspect-ratio.relative > div.absolute > delegated-link.no-underline > div.media-lightbox-img > img.i18n-post-media-img",
+     "url": "https://cf.preview.redd.it/mweww4m4shph1.jpeg?width=1080&crop=smart&auto=webp&s=d2b3ad766a458a8b4fab6a51097a80e320a0db82",
+     "path": "shreddit-ad-post#t3_1wg47xa.promotedlink > div.relative > div#t3_1wg47xa-aspect-ratio.relative > div.absolute > delegated-link.no-underline > div.media-lightbox-img > img.absolute",
      "box": {
       "x": 358,
-      "y": 162,
+      "y": 138,
       "w": 700,
-      "h": 540,
+      "h": 523,
+      "elW": 840,
+      "elH": 627
+     },
+     "nexusId": "nexus-media-13",
+     "naturalWidth": 750,
+     "inPicture": false,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://cf.preview.redd.it/mweww4m4shph1.jpeg?width=1080&crop=smart&auto=webp&s=d2b3ad766a458a8b4fab6a51097a80e320a0db82",
+      "originTag": "img",
+      "w": 750,
+      "h": 560
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-65",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://cf.preview.redd.it/mweww4m4shph1.jpeg?width=1080&crop=smart&auto=webp&s=d2b3ad766a458a8b4fab6a51097a80e320a0db82",
+     "path": "shreddit-ad-post#t3_1wg47xa.promotedlink > div.relative > div#t3_1wg47xa-aspect-ratio.relative > div.absolute > delegated-link.no-underline > div.media-lightbox-img > img.i18n-post-media-img",
+     "box": {
+      "x": 358,
+      "y": 138,
+      "w": 700,
+      "h": 523,
+      "elW": 700,
+      "elH": 523
+     },
+     "nexusId": null,
+     "naturalWidth": 750,
+     "inPicture": false,
+     "matchedForced": "exact",
+     "matchedPassive": "exact",
+     "capturedItem": {
+      "src": "https://cf.preview.redd.it/mweww4m4shph1.jpeg?width=1080&crop=smart&auto=webp&s=d2b3ad766a458a8b4fab6a51097a80e320a0db82",
+      "originTag": "img",
+      "w": 750,
+      "h": 560
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-74",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://cf.preview.redd.it/fall-in-mt-baker-wilderness-wa-usa-1370x2048-v0-avnc8jpbayoh1.jpeg?width=1080&crop=smart&auto=webp&s=927a777e42fc4f7f997f5ad36a5928ac",
+     "path": "shreddit-post#t3_1wdrptf.block > div.relative > div#t3_1wdrptf-aspect-ratio.relative > div.absolute > shreddit-media-lightbox-listener.nd:visible > div.media-lightbox-img > img.absolute",
+     "box": {
+      "x": 358,
+      "y": 831,
+      "w": 700,
+      "h": 69,
+      "elW": 840,
+      "elH": 648
+     },
+     "nexusId": "nexus-media-15",
+     "naturalWidth": 750,
+     "inPicture": false,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://cf.preview.redd.it/fall-in-mt-baker-wilderness-wa-usa-1370x2048-v0-avnc8jpbayoh1.jpeg?width=1080&crop=smart&auto=webp&s=927a777e42fc4f7f997f5ad36a5928ac",
+      "originTag": "img",
+      "w": 750,
+      "h": 1120
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-75",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://cf.preview.redd.it/fall-in-mt-baker-wilderness-wa-usa-1370x2048-v0-avnc8jpbayoh1.jpeg?width=1080&crop=smart&auto=webp&s=927a777e42fc4f7f997f5ad36a5928ac",
+     "path": "shreddit-post#t3_1wdrptf.block > div.relative > div#t3_1wdrptf-aspect-ratio.relative > div.absolute > shreddit-media-lightbox-listener.nd:visible > div.media-lightbox-img > img.i18n-post-media-img",
+     "box": {
+      "x": 358,
+      "y": 831,
+      "w": 700,
+      "h": 69,
       "elW": 700,
       "elH": 540
      },
@@ -258,15 +314,15 @@
      "matchedForced": "exact",
      "matchedPassive": "exact",
      "capturedItem": {
-      "src": "https://external-preview.redd.it/FkngwguPqFmLni-bGEo10v-AZIacd2hHFno_IIffxEU.jpg?width=1080&crop=smart&auto=webp&s=2e1b57a9d2e497a9d6a10cd14a8820528db016e3",
+      "src": "https://cf.preview.redd.it/fall-in-mt-baker-wilderness-wa-usa-1370x2048-v0-avnc8jpbayoh1.jpeg?width=1080&crop=smart&auto=webp&s=927a777e42fc4f7f997f5ad36a5928ac",
       "originTag": "img",
       "w": 750,
-      "h": 750
+      "h": 1120
      },
      "dockHidden": null
     },
     {
-     "nxcovId": "main-49",
+     "nxcovId": "main-50",
      "kind": "img",
      "frame": "main",
      "shadowDepth": 0,
@@ -280,7 +336,7 @@
       "elW": 283,
       "elH": 812
      },
-     "nexusId": "nexus-media-73",
+     "nexusId": "nexus-media-147",
      "naturalWidth": 768,
      "inPicture": false,
      "matchedForced": "elementId",
@@ -299,40 +355,40 @@
    "index": 2,
    "scrollY": 1800,
    "scrollingTop": 1800,
-   "docH": 20404,
+   "docH": 20644,
    "counters": {
-    "elementsWalked": 13040,
-    "shadowRootsOpen": 1116,
+    "elementsWalked": 13274,
+    "shadowRootsOpen": 1145,
     "pseudoUnknownSize": 0,
     "inlineSvgVisible": 0
    },
    "frames": [],
-   "capturedForced": 75,
-   "capturedPassive": 75,
+   "capturedForced": 81,
+   "capturedPassive": 81,
    "forcedOk": true,
    "items": [
     {
-     "nxcovId": "main-84",
+     "nxcovId": "main-74",
      "kind": "img",
      "frame": "main",
      "shadowDepth": 0,
-     "url": "https://preview.redd.it/fall-in-mt-baker-wilderness-wa-usa-1370x2048-v0-avnc8jpbayoh1.jpeg?width=1080&crop=smart&auto=webp&s=927a777e42fc4f7f997f5ad36a5928ac552",
+     "url": "https://cf.preview.redd.it/fall-in-mt-baker-wilderness-wa-usa-1370x2048-v0-avnc8jpbayoh1.jpeg?width=1080&crop=smart&auto=webp&s=927a777e42fc4f7f997f5ad36a5928ac",
      "path": "shreddit-post#t3_1wdrptf.block > div.relative > div#t3_1wdrptf-aspect-ratio.relative > div.absolute > shreddit-media-lightbox-listener.nd:visible > div.media-lightbox-img > img.absolute",
      "box": {
       "x": 358,
       "y": 0,
       "w": 700,
-      "h": 512,
+      "h": 471,
       "elW": 840,
       "elH": 648
      },
-     "nexusId": "nexus-media-6",
+     "nexusId": "nexus-media-15",
      "naturalWidth": 750,
      "inPicture": false,
      "matchedForced": "elementId",
      "matchedPassive": "elementId",
      "capturedItem": {
-      "src": "https://i.redd.it/fall-in-mt-baker-wilderness-wa-usa-1370x2048-v0-avnc8jpbayoh1.jpeg",
+      "src": "https://cf.preview.redd.it/fall-in-mt-baker-wilderness-wa-usa-1370x2048-v0-avnc8jpbayoh1.jpeg?width=1080&crop=smart&auto=webp&s=927a777e42fc4f7f997f5ad36a5928ac",
       "originTag": "img",
       "w": 750,
       "h": 1120
@@ -340,17 +396,17 @@
      "dockHidden": null
     },
     {
-     "nxcovId": "main-85",
+     "nxcovId": "main-75",
      "kind": "img",
      "frame": "main",
      "shadowDepth": 0,
-     "url": "https://preview.redd.it/fall-in-mt-baker-wilderness-wa-usa-1370x2048-v0-avnc8jpbayoh1.jpeg?width=1080&crop=smart&auto=webp&s=927a777e42fc4f7f997f5ad36a5928ac552",
+     "url": "https://cf.preview.redd.it/fall-in-mt-baker-wilderness-wa-usa-1370x2048-v0-avnc8jpbayoh1.jpeg?width=1080&crop=smart&auto=webp&s=927a777e42fc4f7f997f5ad36a5928ac",
      "path": "shreddit-post#t3_1wdrptf.block > div.relative > div#t3_1wdrptf-aspect-ratio.relative > div.absolute > shreddit-media-lightbox-listener.nd:visible > div.media-lightbox-img > img.i18n-post-media-img",
      "box": {
       "x": 358,
       "y": 0,
       "w": 700,
-      "h": 512,
+      "h": 471,
       "elW": 700,
       "elH": 540
      },
@@ -360,7 +416,7 @@
      "matchedForced": "exact",
      "matchedPassive": "exact",
      "capturedItem": {
-      "src": "https://i.redd.it/fall-in-mt-baker-wilderness-wa-usa-1370x2048-v0-avnc8jpbayoh1.jpeg",
+      "src": "https://cf.preview.redd.it/fall-in-mt-baker-wilderness-wa-usa-1370x2048-v0-avnc8jpbayoh1.jpeg?width=1080&crop=smart&auto=webp&s=927a777e42fc4f7f997f5ad36a5928ac",
       "originTag": "img",
       "w": 750,
       "h": 1120
@@ -368,27 +424,27 @@
      "dockHidden": null
     },
     {
-     "nxcovId": "main-94",
+     "nxcovId": "main-96",
      "kind": "img",
      "frame": "main",
      "shadowDepth": 0,
-     "url": "https://preview.redd.it/sunset-at-rainier-3024x4032-v0-3fzstjspepoh1.jpeg?width=1080&crop=smart&auto=webp&s=6b3241e681e2dea53c96e0a501c63d89d0b73aed",
+     "url": "https://cf.preview.redd.it/sunset-at-rainier-3024x4032-v0-3fzstjspepoh1.jpeg?width=1080&crop=smart&auto=webp&s=6b3241e681e2dea53c96e0a501c63d89d0b73aed",
      "path": "shreddit-post#t3_1wckyh5.block > div.relative > div#t3_1wckyh5-aspect-ratio.relative > div.absolute > shreddit-media-lightbox-listener.nd:visible > div.media-lightbox-img > img.absolute",
      "box": {
       "x": 358,
-      "y": 633,
+      "y": 592,
       "w": 700,
-      "h": 267,
+      "h": 308,
       "elW": 840,
       "elH": 648
      },
-     "nexusId": "nexus-media-8",
+     "nexusId": "nexus-media-19",
      "naturalWidth": 750,
      "inPicture": false,
      "matchedForced": "elementId",
      "matchedPassive": "elementId",
      "capturedItem": {
-      "src": "https://i.redd.it/sunset-at-rainier-3024x4032-v0-3fzstjspepoh1.jpeg",
+      "src": "https://cf.preview.redd.it/sunset-at-rainier-3024x4032-v0-3fzstjspepoh1.jpeg?width=1080&crop=smart&auto=webp&s=6b3241e681e2dea53c96e0a501c63d89d0b73aed",
       "originTag": "img",
       "w": 750,
       "h": 999
@@ -396,17 +452,17 @@
      "dockHidden": null
     },
     {
-     "nxcovId": "main-95",
+     "nxcovId": "main-97",
      "kind": "img",
      "frame": "main",
      "shadowDepth": 0,
-     "url": "https://preview.redd.it/sunset-at-rainier-3024x4032-v0-3fzstjspepoh1.jpeg?width=1080&crop=smart&auto=webp&s=6b3241e681e2dea53c96e0a501c63d89d0b73aed",
+     "url": "https://cf.preview.redd.it/sunset-at-rainier-3024x4032-v0-3fzstjspepoh1.jpeg?width=1080&crop=smart&auto=webp&s=6b3241e681e2dea53c96e0a501c63d89d0b73aed",
      "path": "shreddit-post#t3_1wckyh5.block > div.relative > div#t3_1wckyh5-aspect-ratio.relative > div.absolute > shreddit-media-lightbox-listener.nd:visible > div.media-lightbox-img > img.i18n-post-media-img",
      "box": {
       "x": 358,
-      "y": 633,
+      "y": 592,
       "w": 700,
-      "h": 267,
+      "h": 308,
       "elW": 700,
       "elH": 540
      },
@@ -416,7 +472,7 @@
      "matchedForced": "exact",
      "matchedPassive": "exact",
      "capturedItem": {
-      "src": "https://i.redd.it/sunset-at-rainier-3024x4032-v0-3fzstjspepoh1.jpeg",
+      "src": "https://cf.preview.redd.it/sunset-at-rainier-3024x4032-v0-3fzstjspepoh1.jpeg?width=1080&crop=smart&auto=webp&s=6b3241e681e2dea53c96e0a501c63d89d0b73aed",
       "originTag": "img",
       "w": 750,
       "h": 999
@@ -424,7 +480,7 @@
      "dockHidden": null
     },
     {
-     "nxcovId": "main-49",
+     "nxcovId": "main-50",
      "kind": "img",
      "frame": "main",
      "shadowDepth": 0,
@@ -438,7 +494,7 @@
       "elW": 283,
       "elH": 812
      },
-     "nexusId": "nexus-media-73",
+     "nexusId": "nexus-media-147",
      "naturalWidth": 768,
      "inPicture": false,
      "matchedForced": "elementId",
@@ -455,14 +511,14 @@
   }
  ],
  "httpStatus": 200,
- "finalUrl": "https://www.reddit.com/r/EarthPorn/top/?t=week",
- "title": "EarthPorn: Imagens incríveis de luz e paisagem",
+ "finalUrl": "https://www.reddit.com/r/EarthPorn/top/?solution=7838e4491a1692a17838e4491a1692a1&js_challenge=1&jsc_token=7afd7253fec22262ff1c52b1703fe9ece379cdd4e00fb7e093b1758d51e7b1d0&jsc_orig_r=&t=week",
+ "title": "EarthPorn: Amazing images of light and landscape",
  "blockSignal": null,
  "bodyTextLen": 1500,
- "tabId": 152628594,
+ "tabId": 1819349699,
  "closedShadow": {
   "closedRoots": 0,
-  "openRoots": 1116,
+  "openRoots": 1145,
   "mediaInClosed": {
    "IMG": 0,
    "VIDEO": 0,
@@ -471,10 +527,25 @@
   "closedHosts": {}
  },
  "capturedByOriginTag": {
-  "img": 74,
+  "hls_stream": 1,
+  "network_video": 2,
+  "img": 76,
+  "social_protected_video": 1,
   "background": 1
  },
  "capturedSample": [
+  {
+   "src": "https://v.redd.it/rabxyuv530ih1/HLSPlaylist.m3u8?f=hd%2ChlsTrimLow%2ChlsSpecOrder2&v=1&a=1792016276%2CNTYzNjgwYzE5MzVlNzg0MDMwMTU5NzJhMzBiMD",
+   "originTag": "hls_stream"
+  },
+  {
+   "src": "https://v.redd.it/rabxyuv530ih1/CMAF_480.mp4",
+   "originTag": "network_video"
+  },
+  {
+   "src": "https://v.redd.it/rabxyuv530ih1/CMAF_AUDIO_128.mp4",
+   "originTag": "network_video"
+  },
   {
    "src": "https://styles.redditmedia.com/t5_2sbq3/styles/communityIcon_pf6xg83rv3981.png?width=128&frame=1&auto=webp&s=8bbee66b82c1c7cd87e90b0a90938d1",
    "originTag": "img",
@@ -488,55 +559,13 @@
    "h": 256
   },
   {
-   "src": "https://i.redd.it/appalachian-trail-border-of-tn-and-nc-oc-3888x5184-v0-jwvlt5ypuhoh1.jpeg",
+   "src": "https://cf.preview.redd.it/appalachian-trail-border-of-tn-and-nc-oc-3888x5184-v0-jwvlt5ypuhoh1.jpeg?width=1080&crop=smart&auto=webp&s=868a2d",
    "originTag": "img",
    "w": 750,
    "h": 999
   },
   {
-   "src": "https://i.redd.it/jwvlt5ypuhoh1.jpeg",
-   "originTag": "img"
-  },
-  {
-   "src": "https://www.redditstatic.com/avatars/defaults/v2/avatar_default_6.png",
-   "originTag": "img",
-   "w": 256,
-   "h": 256
-  },
-  {
-   "src": "https://external-preview.redd.it/FkngwguPqFmLni-bGEo10v-AZIacd2hHFno_IIffxEU.jpg?width=1080&crop=smart&auto=webp&s=2e1b57a9d2e497a9d6a10cd14",
-   "originTag": "img",
-   "w": 750,
-   "h": 750
-  },
-  {
-   "src": "https://i.redd.it/fall-in-mt-baker-wilderness-wa-usa-1370x2048-v0-avnc8jpbayoh1.jpeg",
-   "originTag": "img",
-   "w": 750,
-   "h": 1120
-  },
-  {
-   "src": "https://i.redd.it/avnc8jpbayoh1.jpeg",
-   "originTag": "img"
-  },
-  {
-   "src": "https://i.redd.it/sunset-at-rainier-3024x4032-v0-3fzstjspepoh1.jpeg",
-   "originTag": "img",
-   "w": 750,
-   "h": 999
-  },
-  {
-   "src": "https://i.redd.it/3fzstjspepoh1.jpeg",
-   "originTag": "img"
-  },
-  {
-   "src": "https://i.redd.it/glacier-national-park-montana-usa-5400x3600-v0-nx2zl4x0gdoh1.jpeg",
-   "originTag": "img",
-   "w": 750,
-   "h": 499
-  },
-  {
-   "src": "https://i.redd.it/nx2zl4x0gdoh1.jpeg",
+   "src": "https://cf.preview.redd.it/appalachian-trail-border-of-tn-and-nc-oc-3888x5184-v0-jwvlt5ypuhoh1.jpeg?auto=webp&s=06259a54f453619e0ffa8fdaae06",
    "originTag": "img"
   },
   {
@@ -546,15 +575,41 @@
    "h": 256
   },
   {
-   "src": "https://i.redd.it/kamnik-savinja-alps-slovenia-1067x1600-v0-ky97x5uig2ph1.jpeg",
+   "src": "https://cf.preview.redd.it/mweww4m4shph1.jpeg?width=1080&crop=smart&auto=webp&s=d2b3ad766a458a8b4fab6a51097a80e320a0db82",
    "originTag": "img",
    "w": 750,
-   "h": 1124
+   "h": 560
   },
   {
-   "src": "https://i.redd.it/ky97x5uig2ph1.jpeg",
+   "src": "https://cf.preview.redd.it/fall-in-mt-baker-wilderness-wa-usa-1370x2048-v0-avnc8jpbayoh1.jpeg?width=1080&crop=smart&auto=webp&s=927a777e42fc",
+   "originTag": "img",
+   "w": 750,
+   "h": 1120
+  },
+  {
+   "src": "https://cf.preview.redd.it/fall-in-mt-baker-wilderness-wa-usa-1370x2048-v0-avnc8jpbayoh1.jpeg?auto=webp&s=f2a39bb6db7295759c39a8a5234fdd7349",
+   "originTag": "img"
+  },
+  {
+   "src": "https://cf.preview.redd.it/sunset-at-rainier-3024x4032-v0-3fzstjspepoh1.jpeg?width=1080&crop=smart&auto=webp&s=6b3241e681e2dea53c96e0a501c63",
+   "originTag": "img",
+   "w": 750,
+   "h": 999
+  },
+  {
+   "src": "https://cf.preview.redd.it/sunset-at-rainier-3024x4032-v0-3fzstjspepoh1.jpeg?auto=webp&s=9b6f08d973b7f4d19e9d5ed027baf66399341f67",
+   "originTag": "img"
+  },
+  {
+   "src": "https://cf.preview.redd.it/glacier-national-park-montana-usa-5400x3600-v0-nx2zl4x0gdoh1.jpeg?width=1080&crop=smart&auto=webp&s=4b262bbb48068",
+   "originTag": "img",
+   "w": 750,
+   "h": 499
+  },
+  {
+   "src": "https://i.redd.it/nx2zl4x0gdoh1.jpeg",
    "originTag": "img"
   }
  ],
- "finishedAt": "2026-09-14T21:42:13.519Z"
+ "finishedAt": "2026-09-14T22:20:50.013Z"
 }

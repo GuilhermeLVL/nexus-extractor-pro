@@ -5,40 +5,36 @@
  "errors": [],
  "title": "NASA (@NASA) / X",
  "simulated": {
-  "captured": 9,
-  "afterDedup": 9,
+  "captured": 10,
+  "afterDedup": 10,
   "dedupDropped": 0,
-  "minSizeHidden": 0,
+  "minSizeHidden": 1,
   "expectedGrid": 9,
-  "minSizeSamples": []
+  "minSizeSamples": [
+   "79x79 https://abs.twimg.com/x-web/x-web/assets/tap-hand-BVP7TnyA.png"
+  ]
  },
  "byOriginTag": {
-  "img": 9
+  "img": 9,
+  "svg-image": 1
  },
  "grid": {
   "counterDeN": null,
   "tiles": 9,
   "imgState": {
    "total": 9,
-   "loaded": 6,
-   "hiddenAfterError": 3,
+   "loaded": 9,
+   "hiddenAfterError": 0,
    "pending": 0
   },
-  "fallbackTiles": 3,
-  "fallbackTexts": [
-   "Nao carregoubloqueada: HTTP 404",
-   "Nao carregoubloqueada: HTTP 404",
-   "Nao carregoubloqueada: HTTP 404"
-  ],
+  "fallbackTiles": 0,
+  "fallbackTexts": [],
   "videoTiles": 0,
   "streamTextTiles": 0,
-  "failedHosts": {
-   "pbs.twimg.com": 3
-  },
+  "failedHosts": {},
   "retryAttrs": {
-   "0": 6,
-   "2": 3
+   "0": 9
   }
  },
- "badge": "9"
+ "badge": "10"
 }

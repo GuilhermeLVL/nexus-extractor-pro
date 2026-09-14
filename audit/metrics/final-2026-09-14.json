@@ -1,0 +1,55 @@
+{
+  "measuredAt": "2026-09-14",
+  "commits": ["ac27fc4 captura/busca/dossie/SSRF", "b73ca2c interface"],
+  "baseline": "audit/metrics/baseline-2026-09-14.json",
+  "captureAndDisplay": "audit/metrics/after-capture-search-2026-09-14.json",
+  "static": {
+    "tscErrors": { "before": 0, "after": 0 },
+    "unitTests": { "before": { "passed": 257, "failed": 0 }, "after": { "passed": 305, "failed": 0 } },
+    "newSuites": ["tests/media-url-rules.test.ts (11)", "tests/media-search.test.ts (16)", "tests/url-guard.test.ts (22)", "dossier-v2 cenario 6", "ai-honesty +2 (B5, B9)"]
+  },
+  "security": {
+    "semgrepFindings": { "before": 14, "after": 1, "remaining": "cors-misconfiguration server.ts:123 (falso positivo: origem refletida apenas apos allowlist)" },
+    "liveProbes": {
+      "proxyCloudMetadata": "400 Destino em rede privada ou local bloqueado (169.254.169.254)",
+      "proxyLocalhost": "400 Destino local bloqueado (localhost)",
+      "proxyHtmlPage": "415 Tipo de conteudo nao e midia (text/html)",
+      "proxyRealImage": "200 image/jpeg 9022 bytes",
+      "trackInternalUrls": "imagem interna nao baixada (sem sha256); 192.168.0.1 nao requisitado (http 0, failed); 0 aparicoes externas",
+      "lanAccess": "conexao recusada no IP da rede local (bind 127.0.0.1)"
+    },
+    "npmAudit": { "before": "2 moderadas (express, qs)", "after": "nao alterado: atualizacao de dependencias fora deste ciclo" }
+  },
+  "dossierV2Labels": {
+    "unitScenario": "tests/dossier-v2-intelligence.test.ts cenario 6",
+    "livePublicProbe": {
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a9/Example.jpg",
+      "sourcePage": "matchType=source_page, data 2010-03-14 declared_metadata",
+      "externalAppearances": 0,
+      "originConfidence": "indeterminate",
+      "auditStatus": "partial_unverified (sem SERPAPI_KEY/GOOGLE_VISION_API_KEY)"
+    },
+    "mislabeledClaims": { "before": 7, "after": 0 }
+  },
+  "ui": {
+    "lighthouseLandingDesktop": {
+      "before": { "accessibility": 93, "bestPractices": null, "seo": 91 },
+      "after": { "accessibility": 98, "bestPractices": 100, "seo": 92 },
+      "report": "audit/evidence/lighthouse-after/report.html"
+    },
+    "impeccableDetector": { "before": 32, "after": 22, "remaining": "8 gray-on-color (varios sao classes condicionais ou texto escuro sobre amber), 5 border-accent-on-rounded, 3 broken-image (comentarios e src dinamico), 2 overused-font, 2 bounce-easing ja trocados apos a medicao, 1 flat-type-hierarchy, 1 side-tab" },
+    "colorSystems": { "before": 3, "after": 1 },
+    "decorativeHueClassesReplaced": 217,
+    "slateCyanHexReplaced": 270,
+    "iconButtonsWithAriaLabelAdded": 43,
+    "dockPrimaryControlsAt640px": { "before": "paleta e seletor de visualizacao ocultos; tabela sem botao", "after": "paleta, grade, feed e tabela visiveis" },
+    "orphanLinesRemoved": 1083,
+    "deadCssLinesRemoved": 404,
+    "dockBundleKb": { "before": 346.8, "after": 352.2 }
+  },
+  "notMeasured": {
+    "CA-04": "sem GEMINI_API_KEY",
+    "CA-06": "SUS requer usuarios",
+    "screenReaderManualCheck": "nao executado"
+  }
+}
