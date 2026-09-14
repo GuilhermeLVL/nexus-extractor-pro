@@ -18,56 +18,13 @@ export async function calculateSHA256(input: string | ArrayBuffer): Promise<stri
     const hashBuffer = await crypto.subtle.digest('SHA-256', buffer);
     const hashArray = Array.from(new Uint8Array(hashBuffer));
     return hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
-  } catch {
-    // Fallback determinístico caso o SubtleCrypto não esteja disponível
-    let hash = 0;
-    const str = typeof input === 'string' ? input : new Uint8Array(input).join('');
-    for (let i = 0; i < str.length; i++) {
-      hash = ((hash << 5) - hash) + str.charCodeAt(i);
-      hash |= 0;
-    }
-    return Math.abs(hash).toString(16).padStart(64, '0');
+  } catch (err: any) {
+    // Sem SubtleCrypto nao ha SHA-256: falhar em vez de devolver um hash de 32 bits disfarcado.
+    throw new Error(`SHA-256 indisponivel: ${err?.message || 'SubtleCrypto nao suportado'}`);
   }
 }
 
-// 2. DEDUPLICAÇÃO POR HASH PERCEPTUAL (pHash de 64-bits)
-export function computePHashFromCanvas(img: HTMLImageElement): string {
-  try {
-    const canvas = document.createElement('canvas');
-    canvas.width = 8;
-    canvas.height = 8;
-    const ctx = canvas.getContext('2d');
-    if (!ctx) return '0'.repeat(16);
-
-    ctx.drawImage(img, 0, 0, 8, 8);
-    const imgData = ctx.getImageData(0, 0, 8, 8).data;
-
-    // Converte para escala de cinza e calcula a média
-    const gray: number[] = [];
-    let sum = 0;
-    for (let i = 0; i < imgData.length; i += 4) {
-      const g = Math.floor(imgData[i] * 0.299 + imgData[i + 1] * 0.587 + imgData[i + 2] * 0.114);
-      gray.push(g);
-      sum += g;
-    }
-    const avg = sum / 64;
-
-    // Gera 64 bits (1 se >= média, 0 se < média)
-    let binary = '';
-    for (const val of gray) {
-      binary += val >= avg ? '1' : '0';
-    }
-
-    // Converte binário para hex de 16 caracteres
-    let hex = '';
-    for (let i = 0; i < 64; i += 4) {
-      hex += parseInt(binary.substring(i, i + 4), 2).toString(16);
-    }
-    return hex;
-  } catch {
-    return '0'.repeat(16);
-  }
-}
+// 2. Hash perceptual real (DCT) e aHash: ver src/utils/imageFingerprint.ts
 
 export function calculateHammingDistance(hashA: string, hashB: string): number {
   if (!hashA || !hashB || hashA.length !== hashB.length) return 999;

@@ -29,6 +29,8 @@ export interface LiveHarvesterContext {
   imageMimeType?: string;
   imageByteLength?: number;
   imageFetchError?: string;
+  /** true quando o titulo e o da pagina (a imagem nao tinha legenda/alt/title proprio). */
+  titleIsPageTitle?: boolean;
 }
 
 export interface WikipediaKnowledge {
@@ -58,6 +60,13 @@ export interface UnavailableField {
 export function extractCleanSearchKeywords(title?: string, imageUrl?: string, domain?: string): string {
   let raw = (title || '').trim();
 
+  // Remove sufixo com nome do site ("Titulo – Wikipédia, a enciclopédia livre", "Video - YouTube", "Pin | Pinterest").
+  // Sem isso a busca enciclopedica encontra o proprio site em vez do assunto.
+  const SITE_SUFFIX = /\s+[-–—|·•:]\s+(?:wikip[eé]dia\b[^-–—|]*|youtube|pinterest\b[^-–—|]*|reddit\b[^-–—|]*|instagram\b[^-–—|]*|facebook|twitter|x|tiktok|onlyfans|flickr|imgur|google\b[^-–—|]*)\s*$/i;
+  for (let i = 0; i < 3 && SITE_SUFFIX.test(raw); i++) {
+    raw = raw.replace(SITE_SUFFIX, '').trim();
+  }
+
   const noisePhrases = [
     /clickable image which will reveal the video player[.\s]*/gi,
     /click to play video[.\s]*/gi,
@@ -78,9 +87,12 @@ export function extractCleanSearchKeywords(title?: string, imageUrl?: string, do
       const urlObj = new URL(imageUrl || '');
       const pathSegments = urlObj.pathname.split('/').filter(Boolean);
       const last = pathSegments[pathSegments.length - 1] || '';
-      raw = decodeURIComponent(last)
-        .replace(/[-_]/g, ' ')
-        .replace(/\.[a-zA-Z0-9]+$/, '');
+      const stem = decodeURIComponent(last)
+        .replace(/\.[a-zA-Z0-9]+$/, '')
+        .replace(/^\d{2,4}px-/i, ''); // miniaturas da Wikimedia ("330px-Nome.jpg")
+      // Nomes de arquivo que sao hashes/IDs nao descrevem o assunto
+      const isHashLike = /^[0-9a-f]{12,}$/i.test(stem) || /^[A-Za-z0-9_-]{20,}$/.test(stem) && !/[_\s-][A-Za-z]{3,}/.test(stem);
+      raw = isHashLike ? '' : stem.replace(/[-_]/g, ' ');
     } catch {
       // URL invalida ou data:
     }
@@ -98,9 +110,36 @@ export function extractCleanSearchKeywords(title?: string, imageUrl?: string, do
  * mas nao houve correspondencia; lanca KnowledgeLookupError quando nenhuma
  * instancia respondeu.
  */
+const MATCH_STOPWORDS = new Set([
+  'the', 'and', 'for', 'with', 'from', 'uma', 'para', 'com', 'dos', 'das', 'por', 'sem', 'que',
+  'list', 'lista', 'category', 'categoria', 'disambiguation', 'desambiguacao',
+]);
+
+const significantTokens = (text: string): string[] =>
+  text
+    .replace(/\([^)]*\)/g, ' ')
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[̀-ͯ]/g, '')
+    .split(/[^a-z0-9]+/)
+    .filter((w) => w.length >= 3 && !MATCH_STOPWORDS.has(w));
+
+/**
+ * O titulo do artigo corresponde aos termos buscados? Evita aceitar o "primeiro resultado"
+ * da busca textual quando ele nao tem relacao (ex.: foto de paisagem -> "Lista de nao teistas").
+ */
+export function titleMatchesKeywords(articleTitle: string, keywords: string): boolean {
+  const titleTokens = significantTokens(articleTitle);
+  const keywordTokens = new Set(significantTokens(keywords));
+  if (titleTokens.length === 0 || keywordTokens.size === 0) return false;
+  const hits = titleTokens.filter((t) => keywordTokens.has(t)).length;
+  return hits / titleTokens.length >= 0.5;
+}
+
 export async function queryWikipediaKnowledge(
   keywords: string,
-  fetchImpl: typeof fetch = fetch
+  fetchImpl: typeof fetch = fetch,
+  options: { requireTitleMatch?: boolean } = {}
 ): Promise<WikipediaKnowledge | null> {
   const query = keywords.trim();
   if (!query) return null;
@@ -111,7 +150,7 @@ export async function queryWikipediaKnowledge(
 
   for (const lang of ['pt', 'en'] as const) {
     try {
-      const searchUrl = `https://${lang}.wikipedia.org/w/api.php?action=query&list=search&srsearch=${encodeURIComponent(query)}&utf8=&format=json&srlimit=1`;
+      const searchUrl = `https://${lang}.wikipedia.org/w/api.php?action=query&list=search&srsearch=${encodeURIComponent(query)}&utf8=&format=json&srlimit=3`;
       const searchResp = await fetchImpl(searchUrl, { headers, signal: AbortSignal.timeout(5000) });
       if (!searchResp.ok) {
         errors.push(`${lang}: HTTP ${searchResp.status}`);
@@ -120,7 +159,10 @@ export async function queryWikipediaKnowledge(
       anyResponded = true;
 
       const searchData: any = await searchResp.json();
-      const topMatch = searchData?.query?.search?.[0];
+      const results: any[] = Array.isArray(searchData?.query?.search) ? searchData.query.search : [];
+      const topMatch = options.requireTitleMatch
+        ? results.find((r) => r?.title && titleMatchesKeywords(r.title, query))
+        : results[0];
       if (!topMatch?.title) continue;
 
       const summaryUrl = `https://${lang}.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(topMatch.title)}`;
@@ -220,11 +262,14 @@ export function buildEvidenceDossier(
 
   // Entidade: correspondencia da Wikipedia (rotulada como tal) ou os proprios termos do titulo.
   const entityName = wiki?.entityName || keywords || title || 'Midia sem titulo';
-  const entityBasis = wiki
-    ? `Primeiro resultado da busca na Wikipedia (${wiki.language}) por "${keywords}" — nao confirmado visualmente`
+  const baseBasis = wiki
+    ? `Artigo da Wikipedia (${wiki.language}) cujo titulo corresponde aos termos "${keywords}" — nao confirmado visualmente`
     : keywords
-      ? 'Termos extraidos do titulo/URL da midia (sem correspondencia enciclopedica)'
+      ? `Termos extraidos do titulo/URL da midia: "${keywords}" (sem artigo correspondente)`
       : 'Sem titulo utilizavel';
+  const entityBasis = ctx.titleIsPageTitle
+    ? `${baseBasis}. Os termos vieram do titulo da PAGINA (a imagem nao tinha legenda/alt): ela pode nao ser o assunto principal`
+    : baseBasis;
 
   const contextParts: string[] = [];
   if (caption) contextParts.push(`Legenda na pagina: "${caption.slice(0, 280)}"`);

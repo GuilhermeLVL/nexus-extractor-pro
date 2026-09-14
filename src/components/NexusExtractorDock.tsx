@@ -12,6 +12,7 @@ import {
 import JSZip from 'jszip';
 import Hls from 'hls.js';
 import { NexusUnifiedDossierModal } from './NexusUnifiedDossierModal';
+import { fingerprintImage, hammingDistanceHex } from '../utils/imageFingerprint';
 import { UnifiedInspectorSheet } from './UnifiedInspectorSheet';
 import { CommandPaletteModal } from './CommandPaletteModal';
 import { apiUrl, readApiError } from '../services/apiBase';
@@ -448,24 +449,50 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
   }, [mediaList, onWorkspaceChange]);
 
   // Deduplicação Inteligente por pHash (Padrão Visual)
-  const handleDeduplicatePHash = () => {
-    const seenSrcs = new Set<string>();
-    let duplicates = 0;
-    mediaList.forEach(m => {
-      const cleanUrl = m.src.split('?')[0];
-      if (seenSrcs.has(cleanUrl)) {
-        duplicates++;
-      } else {
-        seenSrcs.add(cleanUrl);
-      }
-    });
-
-    if (duplicates > 0) {
-      setDedupNotification(`pHash: ${duplicates} mídias redundantes identificadas e agrupadas!`);
-    } else {
-      setDedupNotification('pHash: Todos os ativos são visualmente distintos!');
+  // Antes: comparava apenas URLs e anunciava "visualmente distintos". Agora: pHash DCT dos pixels reais.
+  const [isDeduplicating, setIsDeduplicating] = useState<boolean>(false);
+  const handleDeduplicatePHash = async () => {
+    if (isDeduplicating) return;
+    const candidates = mediaList.filter((m) => m.type !== 'video' && m.src).slice(0, 150);
+    if (candidates.length < 2) {
+      setDedupNotification('Deduplicação: são necessárias ao menos 2 imagens.');
+      setTimeout(() => setDedupNotification(null), 3500);
+      return;
     }
-    setTimeout(() => setDedupNotification(null), 3500);
+    setIsDeduplicating(true);
+    setDedupNotification(`Calculando pHash (DCT) de ${candidates.length} imagens...`);
+
+    const hashed: { id: MediaItem['id']; pHash: string }[] = [];
+    let unreadable = 0;
+    let cursor = 0;
+    const worker = async () => {
+      while (cursor < candidates.length) {
+        const m = candidates[cursor++];
+        try {
+          const fp = await fingerprintImage(m.src, 256);
+          hashed.push({ id: m.id, pHash: fp.pHash });
+        } catch {
+          unreadable++;
+        }
+      }
+    };
+    await Promise.all(Array.from({ length: 4 }, worker));
+
+    const representatives: string[] = [];
+    for (const h of hashed) {
+      if (!representatives.some((rep) => hammingDistanceHex(rep, h.pHash) <= 5)) {
+        representatives.push(h.pHash);
+      }
+    }
+    const duplicates = hashed.length - representatives.length;
+    const unreadableNote = unreadable > 0 ? ` ${unreadable} não puderam ser lidas (CORS/rede).` : '';
+    setDedupNotification(
+      hashed.length === 0
+        ? `pHash: nenhuma imagem pôde ser lida (CORS/rede).${candidates.length > 0 ? ' Rode o servidor Nexus para usar o proxy.' : ''}`
+        : `pHash (DCT, Hamming ≤ 5): ${duplicates} duplicata(s) visual(is) entre ${hashed.length} imagens analisadas.${unreadableNote}`
+    );
+    setIsDeduplicating(false);
+    setTimeout(() => setDedupNotification(null), 7000);
   };
 
   const handleDirectDownload = (mediaItem: MediaItem) => {

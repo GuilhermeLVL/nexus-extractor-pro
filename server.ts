@@ -490,6 +490,7 @@ ${text.slice(0, MAX_TEXT)}
       sourceDomain,
       sourceTitle,
       contextualData,
+      titleIsPageTitle,
     } = req.body || {};
 
     if (!imageUrl) {
@@ -516,7 +517,8 @@ ${text.slice(0, MAX_TEXT)}
     let wiki = null;
     let wikiError: string | undefined;
     try {
-      wiki = await queryWikipediaKnowledge(keywords);
+      // Dossie automatico: so aceita artigo cujo titulo corresponde aos termos (evita "primeiro resultado" aleatorio)
+      wiki = await queryWikipediaKnowledge(keywords, fetch, { requireTitleMatch: true });
     } catch (err: any) {
       wikiError = err instanceof KnowledgeLookupError ? err.message : `Falha na consulta a Wikipedia: ${err?.message || err}`;
     }
@@ -531,6 +533,7 @@ ${text.slice(0, MAX_TEXT)}
         sourceDomain,
         contextualData,
         customNotes,
+        titleIsPageTitle: titleIsPageTitle === true,
         scrapedSources: scrapedData,
         imageSha256,
         imageMimeType: "error" in image ? undefined : image.mimeType,

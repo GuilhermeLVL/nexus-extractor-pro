@@ -99,6 +99,150 @@ async function pollToast(frame, pattern, timeoutMs) {
   return last;
 }
 
+const FABRICATION_MARKERS = /e3a89f41b2c58971|d4b1a8c9e2f50713|Rebecca Chambers|Comunidade Visual|Curador de Midia|Galo Doido/;
+
+async function pickPageImage(page) {
+  return page
+    .evaluate(() => {
+      const imgs = Array.from(document.images)
+        .filter((i) => /^https?:\/\//.test(i.currentSrc || i.src) && i.naturalWidth >= 100 && i.naturalHeight >= 100)
+        .sort((a, b) => b.naturalWidth * b.naturalHeight - a.naturalWidth * a.naturalHeight);
+      return imgs[0] ? imgs[0].currentSrc || imgs[0].src : null;
+    })
+    .catch(() => null);
+}
+
+/** Mesmo caminho do menu de contexto "Nexus: Inspecionar Dossie" (background -> content -> dock). */
+async function runImageDossier(frame, page, sw, tabId, src, result, siteName) {
+  const step = {};
+  result.steps.imageDossier = step;
+  await sw.evaluate(async ({ id, src }) => chrome.tabs.sendMessage(id, { action: 'NEXUS_CONTEXT_INSPECT_IMAGE', src }), { id: tabId, src });
+  // O dock pode ter sido recarregado: re-obter o frame
+  const handle = await page.waitForSelector('#nexus-dock-iframe', { state: 'attached', timeout: 10000 }).catch(() => null);
+  const dockFrame = handle ? await handle.contentFrame() : frame;
+  step.opened = await dockFrame.getByText('Nexus Intelligence Suite').first().waitFor({ timeout: 15000 }).then(() => true).catch(() => false);
+  if (!step.opened) {
+    result.errors.push('Menu de contexto: dossie de imagem nao abriu');
+    return;
+  }
+  const outcome = await Promise.race([
+    dockFrame.getByText('Base da identificacao', { exact: false }).first().waitFor({ timeout: 60000 }).then(() => 'dossier').catch(() => null),
+    dockFrame.getByText('Dossie nao gerado').first().waitFor({ timeout: 60000 }).then(() => 'error').catch(() => null),
+    dockFrame.locator('h3.text-lg').first().waitFor({ timeout: 60000 }).then(() => 'dossier').catch(() => null),
+  ]);
+  step.outcome = outcome || 'timeout';
+  const bodyText = await dockFrame.locator('body').innerText().catch(() => '');
+  step.entity = await dockFrame.locator('h3.text-lg').first().innerText().catch(() => undefined);
+  step.aiLabel = (bodyText.match(/Somente evidencias \(sem IA\)|Evidencias \+ [^\n]+/) || [])[0];
+  step.fabricationMarkerFound = FABRICATION_MARKERS.test(bodyText);
+  if (step.fabricationMarkerFound) result.errors.push('Dossie de imagem contem marcador de dado fabricado');
+  // Imagem sem alt/legenda: o dossie precisa avisar que o termo veio do titulo da pagina
+  step.imageHasOwnText = await page
+    .evaluate((s) => {
+      const img = Array.from(document.images).find((i) => (i.currentSrc || i.src) === s);
+      return Boolean(img && (img.alt || img.title));
+    }, src)
+    .catch(() => null);
+  step.pageTitleWarning = /titulo da PAGINA/.test(bodyText);
+  if (step.imageHasOwnText === false && !step.pageTitleWarning) {
+    result.errors.push('Imagem sem alt/legenda: dossie nao avisou que a entidade veio do titulo da pagina');
+  }
+  if (step.outcome === 'timeout') result.errors.push('Dossie de imagem: nem resultado nem erro em 60 s');
+
+  await dockFrame.getByRole('tab', { name: /Busca Reversa/ }).click().catch(() => {});
+  const phashLocator = dockFrame.locator('[data-testid="dossier-phash"]');
+  const deadline = Date.now() + 20000;
+  let phash = '';
+  while (Date.now() < deadline) {
+    phash = (await phashLocator.innerText().catch(() => '')).trim();
+    if (phash && phash !== 'Calculando...') break;
+    await sleep(500);
+  }
+  step.pHash = phash;
+  step.pHashValid = /^[0-9a-f]{16}$/.test(phash);
+  if (!step.pHashValid) result.warnings.push(`pHash no navegador nao calculado: "${phash}"`);
+  await page.screenshot({ path: path.join(outDir, `${siteName}-dossie-imagem.png`) });
+  await dockFrame.locator('body').press('Escape').catch(() => {});
+}
+
+/** Lens aplicado sobre a imagem (mesmo caminho do menu "Inspecionar com Nexus Lens"). */
+async function runLens(page, sw, tabId, src, result, siteName) {
+  const step = {};
+  result.steps.lens = step;
+  step.activated = await sw
+    .evaluate(async ({ id, src }) => chrome.tabs.sendMessage(id, { action: 'ACTIVATE_NEXUS_LENS', mediaUrl: src }), { id: tabId, src })
+    .then((r) => Boolean(r?.success))
+    .catch(() => false);
+  const dossierBtn = page.locator('#nexus-lens-host .nexus-btn-primary');
+  step.actionsVisible = await dossierBtn.first().waitFor({ timeout: 10000 }).then(() => true).catch(() => false);
+  if (!step.actionsVisible) {
+    result.warnings.push('Lens: botoes de acao nao apareceram (elemento pode nao corresponder a currentSrc)');
+    return;
+  }
+  await dossierBtn.first().click();
+  const body = page.locator('#nexus-lens-host #nexus-dossier-body');
+  const deadline = Date.now() + 60000;
+  let text = '';
+  while (Date.now() < deadline) {
+    text = (await body.innerText().catch(() => '')).trim();
+    if (text && !/Investigando proveni/.test(text)) break;
+    await sleep(500);
+  }
+  step.panelText = text.slice(0, 300);
+  step.finished = Boolean(text) && !/Investigando proveni/.test(text);
+  step.fabricationMarkerFound = FABRICATION_MARKERS.test(text);
+  if (!step.finished) result.errors.push('Lens: painel nao saiu do carregamento em 60 s');
+  if (step.fabricationMarkerFound) result.errors.push('Lens exibiu marcador de dado fabricado');
+  await page.screenshot({ path: path.join(outDir, `${siteName}-lens.png`) });
+}
+
+/** Botao "Baixar Extensao Completa" da web app: ZIP deve conter a extensao real e carregavel. */
+async function runWebZip(context) {
+  const out = { errors: [] };
+  const page = await context.newPage();
+  try {
+    await page.goto('http://localhost:3008/#extension', { waitUntil: 'networkidle', timeout: 60000 });
+    // Hero e CTA final tambem tem "Baixar Extensao (.ZIP)" (rolam ate a secao); o ZIP e gerado por este botao
+    const button = page.getByRole('button', { name: 'Baixar Extensão Completa', exact: true });
+    await button.scrollIntoViewIfNeeded();
+    const [download] = await Promise.all([page.waitForEvent('download', { timeout: 60000 }), button.click()]);
+    const zipPath = path.join(outDir, 'extensao-baixada.zip');
+    await download.saveAs(zipPath);
+    const JSZip = require(path.join(root, 'node_modules', 'jszip'));
+    const zip = await JSZip.loadAsync(fs.readFileSync(zipPath));
+    const names = Object.keys(zip.files);
+    out.fileCount = names.filter((n) => !zip.files[n].dir).length;
+    const manifestFile = zip.file('manifest.json');
+    if (!manifestFile) {
+      out.errors.push('ZIP sem manifest.json');
+    } else {
+      const manifest = JSON.parse(await manifestFile.async('string'));
+      const required = new Set([
+        manifest.background?.service_worker,
+        ...(manifest.content_scripts || []).flatMap((c) => [...(c.js || []), ...(c.css || [])]),
+        ...Object.values(manifest.icons || {}),
+        ...Object.values(manifest.action?.default_icon || {}),
+        manifest.action?.default_popup,
+        'dock.html',
+        'assets/dock.js',
+      ].filter(Boolean));
+      out.missing = [...required].filter((f) => !zip.file(f));
+      if (out.missing.length) out.errors.push(`ZIP sem arquivos exigidos: ${out.missing.join(', ')}`);
+      const icon = zip.file(manifest.icons?.['128']);
+      if (icon) {
+        const bytes = await icon.async('uint8array');
+        out.icon128Bytes = bytes.length;
+        if (bytes.length < 100) out.errors.push('Icone 128 no ZIP e placeholder');
+      }
+    }
+  } catch (err) {
+    out.errors.push(`Excecao: ${err?.message || err}`);
+  } finally {
+    await page.close().catch(() => {});
+  }
+  return out;
+}
+
 async function checkServer() {
   try {
     const res = await fetch('http://localhost:3008/api/health');
@@ -109,7 +253,7 @@ async function checkServer() {
 }
 
 async function runSite(context, sw, site) {
-  const result = { site: site.name, url: site.url, steps: {}, errors: [] };
+  const result = { site: site.name, url: site.url, steps: {}, errors: [], warnings: [] };
   const page = await context.newPage();
   try {
     const resp = await page.goto(site.url, { waitUntil: 'domcontentloaded', timeout: 45000 });
@@ -149,7 +293,7 @@ async function runSite(context, sw, site) {
       await dossierTab.first().click();
       await frame.getByRole('button', { name: /Capturar Pagina/ }).click();
       // O toast dura 3 s e a aba muda para "Entender" apos a captura: observar o toast.
-      const captureToast = await pollToast(frame, /capturado com sucesso|Falha na captura|Nao foi possivel capturar|Nenhum texto util/i, 12000);
+      const captureToast = await pollToast(frame, /capturado com sucesso|Falha na captura|Nao foi possivel capturar|Nenhum texto util|Captura vazia/i, 12000);
       result.steps.captureToast = captureToast;
       const captured = /capturado com sucesso/i.test(captureToast);
       result.steps.captureOk = captured;
@@ -160,6 +304,9 @@ async function runSite(context, sw, site) {
         result.steps.captureIsPanelText = PANEL_OWN_TEXT.test(preview);
         if (result.steps.captureIsPanelText) result.errors.push('Captura trouxe o texto do proprio painel');
         if (preview.trim().length < 30) result.errors.push('Captura com texto vazio ou muito curto');
+      } else if (/Captura vazia: .{10,}/.test(captureToast)) {
+        // Site sem texto (anti-robo/login): aceitavel desde que o motivo seja exibido
+        result.warnings.push(`Captura vazia com motivo explicito: ${captureToast}`);
       } else {
         result.errors.push(`Captura falhou: ${captureToast || 'sem mensagem em 12 s'}`);
       }
@@ -182,6 +329,15 @@ async function runSite(context, sw, site) {
     }
 
     await page.screenshot({ path: path.join(outDir, `${site.name}.png`) });
+
+    const imageSrc = await pickPageImage(page);
+    result.steps.imageUnderTest = imageSrc;
+    if (imageSrc) {
+      await runImageDossier(frame, page, sw, tabId, imageSrc, result, site.name);
+      await runLens(page, sw, tabId, imageSrc, result, site.name);
+    } else {
+      result.warnings.push('Nenhuma imagem http(s) >= 100px encontrada para testar dossie de imagem e Lens');
+    }
   } catch (err) {
     result.errors.push(`Excecao: ${err?.message || err}`);
     await page.screenshot({ path: path.join(outDir, `${site.name}-erro.png`) }).catch(() => {});
@@ -206,6 +362,8 @@ async function main() {
     ...(executablePath ? { executablePath } : { channel: 'chromium' }),
     headless: process.env.HEADED ? false : true,
     viewport: { width: 1440, height: 900 },
+    // UA padrao do headless contem "HeadlessChrome" e e recusado por alguns sites (ex.: X)
+    userAgent: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36',
     locale: 'pt-BR',
     args: [`--disable-extensions-except=${extensionPath}`, `--load-extension=${extensionPath}`],
   });
@@ -221,12 +379,20 @@ async function main() {
     console.log(JSON.stringify(r, null, 2));
     results.push(r);
   }
+
+  let webZip = null;
+  if (health) {
+    console.log('[e2e] web app -> download do ZIP da extensao');
+    webZip = await runWebZip(context);
+    console.log(JSON.stringify(webZip, null, 2));
+  }
   await context.close();
 
-  const report = { runAt: new Date().toISOString(), server: health, results };
+  const report = { runAt: new Date().toISOString(), server: health, results, webZip };
   fs.writeFileSync(path.join(outDir, 'results.json'), JSON.stringify(report, null, 2));
   const failedSites = results.filter((r) => r.errors.length > 0).map((r) => r.site);
-  console.log(`[e2e] concluido. Sites com falha: ${failedSites.length ? failedSites.join(', ') : 'nenhum'}`);
+  if (webZip?.errors.length) failedSites.push('web-zip');
+  console.log(`[e2e] concluido. Falhas: ${failedSites.length ? failedSites.join(', ') : 'nenhuma'}`);
   process.exit(failedSites.length ? 1 : 0);
 }
 

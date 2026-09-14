@@ -13,9 +13,9 @@ import {
   saveMediaBatchToLocalDirectory,
   NativeCapabilities
 } from '../services/nativeBrowserApis';
-import { 
-  calculateSHA256, 
-  sanitizeAndOptimizeSvg, 
+import { loadImageBlob, sha256Hex } from '../utils/imageFingerprint';
+import {
+  sanitizeAndOptimizeSvg,
   convertComputedCssToTailwind, 
   convertWebPToFormat, 
   extractPaletteColors,
@@ -106,8 +106,17 @@ export const UnifiedInspectorSheet: React.FC<UnifiedInspectorSheetProps> = ({
   useEffect(() => {
     if (!item) return;
 
-    // 1. Calcula SHA-256
-    calculateSHA256(item.src).then(setSha256);
+    // 1. SHA-256 dos BYTES da midia (antes: hash da string da URL rotulado como custodia)
+    if (item.type === 'video') {
+      setSha256('Nao calculado para video (arquivo potencialmente grande)');
+    } else {
+      setSha256('Calculando...');
+      loadImageBlob(item.src)
+        .then(({ blob }) => blob.arrayBuffer())
+        .then(sha256Hex)
+        .then(setSha256)
+        .catch((err) => setSha256(`Indisponivel: ${err?.message || 'falha ao ler os bytes da midia'}`));
+    }
 
     // 2. Se for SVG, otimiza
     if (item.type === 'svg') {

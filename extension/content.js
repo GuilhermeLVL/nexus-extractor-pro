@@ -524,6 +524,8 @@
         src,
         type: isGif ? 'gif' : 'img',
         title: context?.caption || img.alt || img.title || document.title || 'Imagem da Página',
+        // Sem legenda/alt/title a imagem herda o titulo da pagina: o dossie precisa saber disso
+        titleFromPage: !(context?.caption || img.alt || img.title),
         alt: img.alt || '',
         width: w,
         height: h,
@@ -1251,6 +1253,7 @@
         src,
         type: sniperHoverEl.tagName.toLowerCase() === 'video' ? 'video' : 'img',
         title: sniperHoverEl.alt || document.title || 'Sniper Captura',
+        titleFromPage: !sniperHoverEl.alt,
         alt: sniperHoverEl.alt || '',
         width: sniperHoverEl.naturalWidth || sniperHoverEl.clientWidth || 400,
         height: sniperHoverEl.naturalHeight || sniperHoverEl.clientHeight || 300,
@@ -1706,14 +1709,16 @@
           }
           headings = [title, 'Descricao do Video'];
         } else if (matchesHost(hostname, 'reddit.com')) {
-          const postTitleEl = document.querySelector('h1[slot="title"], h1, [data-testid="post-title"]');
-          if (postTitleEl) title = postTitleEl.innerText?.trim() || title;
+          const postTitleEl = document.querySelector('h1[slot="title"], shreddit-post h1, [data-testid="post-title"], h1');
+          const postTitle = postTitleEl?.innerText?.trim() || '';
+          if (postTitle) title = postTitle;
           const authorEl = document.querySelector('a[href*="/user/"], [author]');
           author = authorEl?.innerText?.trim() || '';
           const postBodyEl = document.querySelector('div[slot="text-body"], .post-body');
           const bodyText = postBodyEl?.innerText?.trim() || '';
 
-          cleanParagraphs.push(`Titulo do Topico: ${title}`);
+          // Sem titulo real nao ha paragrafo placeholder (pagina de verificacao/login cai no minerador generico).
+          if (postTitle) cleanParagraphs.push(`Titulo do Topico: ${postTitle}`);
           if (bodyText) cleanParagraphs.push(`Conteudo do Post: ${bodyText}`);
 
           document.querySelectorAll('shreddit-comment, div[data-testid="comment"]').forEach((c, idx) => {
@@ -1864,11 +1869,25 @@
         });
       }
 
-      const content = cleanParagraphs.join('\n\n') || document.title || '';
+      const content = cleanParagraphs.join('\n\n');
       const sourceQuality = cleanParagraphs.length >= 5 ? 'high' : cleanParagraphs.length >= 2 ? 'medium' : 'low';
 
+      // Motivo explicito quando nao ha texto (em vez de usar o titulo como "conteudo")
+      let emptyReason;
+      if (content.length <= 10) {
+        const bodyTextLength = (document.body?.innerText || '').trim().length;
+        const looksBlocked =
+          /captcha|challenge|cf_chl|verify|login|signin|entrar/i.test(`${currentUrl} ${document.title}`) || bodyTextLength < 120;
+        emptyReason = method === 'selection'
+          ? 'Nenhum texto selecionado na pagina'
+          : looksBlocked
+            ? 'A pagina parece ser uma verificacao anti-robo ou exige login: nenhum texto legivel foi encontrado'
+            : 'Nenhum paragrafo legivel encontrado na pagina';
+      }
+
       return {
-        title: title || document.title || 'Pagina sem titulo',
+        emptyReason,
+        title: title || document.title || '',
         author: author || undefined,
         publishedAt: publishedAt || undefined,
         domain: hostname,
@@ -1904,6 +1923,7 @@
         postToDock('NEXUS_PAGE_CAPTURED_DATA', {
           payload,
           requestId: data.requestId,
+          reason: payload?.emptyReason,
           success: Boolean(payload && payload.content && payload.content.length > 10),
         });
         break;
@@ -3042,6 +3062,8 @@
             action: 'INVESTIGATE_LENS',
             imageUrl: dataUrl,
             title: document.title,
+            // Recorte do Lens nao tem legenda propria: o termo de busca e o titulo da pagina
+            titleIsPageTitle: true,
             dimensions: dims,
             sourceUrl: window.location.href,
           }, (res) => {
@@ -3310,6 +3332,7 @@
       const payload = extractHostPageForDossier(msg.method || 'main-content', msg.customSelectionText);
       sendResponse({
         success: Boolean(payload && payload.content && payload.content.length > 10),
+        reason: payload?.emptyReason,
         payload,
       });
       return true;
@@ -3428,6 +3451,7 @@
         src: msg.src,
         type: 'img',
         title: document.title || 'Imagem Capturada',
+        titleFromPage: true,
         sourceUrl: window.location.href,
         sourceDomain: window.location.hostname
       };

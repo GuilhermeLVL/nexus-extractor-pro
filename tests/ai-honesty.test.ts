@@ -27,6 +27,8 @@ import {
   parseDimensions,
   aspectRatioOf,
   buildReverseSearchLinks,
+  extractCleanSearchKeywords,
+  titleMatchesKeywords,
 } from '../src/services/liveOsintHarvester';
 import { findEvidenceIds } from '../src/components/dossier/DossierSidePanel';
 
@@ -252,6 +254,51 @@ async function run() {
   assert(findEvidenceIds('fundada em 1810 no Rio', evidence).join() === 'ev1', 'trecho existente -> evidencia ligada');
   assert(findEvidenceIds('fundada em 1900 em Sao Paulo', evidence).length === 0, 'trecho inexistente -> nenhuma evidencia (fica unverified)');
   assert(findEvidenceIds('curto', evidence).length === 0, 'trecho curto demais nao casa por acaso');
+
+  console.log('\n[13] Termos de busca sem nome do site (regressao E2E: imagem da Wikipedia virava entidade "Wikipedia")');
+  assert(
+    extractCleanSearchKeywords('Biblioteca Nacional do Brasil – Wikipédia, a enciclopédia livre') === 'Biblioteca Nacional do Brasil',
+    'remove "– Wikipédia, a enciclopédia livre"'
+  );
+  assert(extractCleanSearchKeywords('Me at the zoo - YouTube') === 'Me at the zoo', 'remove "- YouTube"');
+  assert(extractCleanSearchKeywords('Receita de bolo | Pinterest') === 'Receita de bolo', 'remove "| Pinterest"');
+  assert(
+    extractCleanSearchKeywords('', 'https://upload.wikimedia.org/x/330px-Biblioteca_nacional_rio_janeiro.jpg') === 'Biblioteca nacional rio janeiro',
+    'nome de arquivo da Wikimedia sem prefixo "330px-"'
+  );
+  {
+    const kw = extractCleanSearchKeywords('', 'https://i.pinimg.com/474x/f4/3f/d3/f43fd3ec3c541c4a8f8fba8aa7f7aebd.jpg', 'pinterest.com');
+    assert(!kw.includes('f43fd3') && kw === 'pinterest com', `nome de arquivo hash nao vira termo de busca (obtido: "${kw}")`);
+  }
+  assert(extractCleanSearchKeywords('Explore o melhor do Pinterest') === 'Explore o melhor do Pinterest', 'nome do site no meio do titulo e mantido');
+
+  console.log('\n[14] Artigo da Wikipedia precisa corresponder aos termos (regressao E2E: paisagem -> "Lista de nao teistas")');
+  assert(!titleMatchesKeywords('Lista de não teístas', 'EarthPorn'), 'artigo sem relacao e rejeitado');
+  assert(titleMatchesKeywords('Biblioteca Nacional do Brasil', 'Biblioteca Nacional do Brasil'), 'titulo identico aceito');
+  assert(titleMatchesKeywords('Me at the zoo', 'Me at the zoo'), 'titulo curto aceito');
+  assert(titleMatchesKeywords('NASA', 'NASA'), 'sigla aceita');
+  assert(titleMatchesKeywords('Equilibrium (álbum)', 'Anitta Equilibrium capa'), 'parenteses ignorados na comparacao');
+  {
+    let summaryCalls = 0;
+    const unrelatedFetch = (async (url: string) => {
+      if (String(url).includes('/w/api.php')) {
+        return jsonResponse(200, { query: { search: [{ title: 'Lista de não teístas' }, { title: 'Ateísmo' }] } });
+      }
+      summaryCalls++;
+      return jsonResponse(200, { title: 'Lista de não teístas', extract: 'x', description: 'y' });
+    }) as unknown as typeof fetch;
+    const strict = await queryWikipediaKnowledge('EarthPorn paisagem montanha', unrelatedFetch, { requireTitleMatch: true });
+    assert(strict === null && summaryCalls === 0, 'dossie automatico: nenhum artigo correspondente -> null');
+    const loose = await queryWikipediaKnowledge('EarthPorn paisagem montanha', unrelatedFetch);
+    assert(loose?.entityName === 'Lista de não teístas', 'consulta manual continua devolvendo o primeiro resultado');
+  }
+  {
+    const d = buildEvidenceDossier(
+      { imageUrl: 'https://i.ytimg.com/vi/abc/hqdefault.jpg', title: 'Me at the zoo - YouTube', titleIsPageTitle: true },
+      { wiki: null, keywords: 'Me at the zoo' }
+    );
+    assert(/titulo da PAGINA/.test(d.entityBasis), 'imagem sem alt: dossie avisa que o termo veio do titulo da pagina');
+  }
 
   console.log(`\nRESULTADO: ${passed} passaram, ${failed} falharam`);
   if (failed > 0) process.exit(1);

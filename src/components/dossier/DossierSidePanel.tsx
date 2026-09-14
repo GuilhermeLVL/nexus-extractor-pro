@@ -170,6 +170,8 @@ export const DossierSidePanel: React.FC<DossierSidePanelProps> = ({ onClose, isS
     setProcessingStatus(method === 'selection' ? 'Capturando texto selecionado...' : 'Extraindo conteudo principal e metadados...');
     try {
       let payload: CapturedPagePayload | null = null;
+      // Motivo informado pelo content script quando a pagina nao tem texto capturavel
+      let captureFailureReason: string | undefined;
 
       // 1. Tentar capturar da pagina hospedeira via postMessage se estiver dentro de iframe
       if (typeof window !== 'undefined' && window.parent && window.parent !== window) {
@@ -188,6 +190,7 @@ export const DossierSidePanel: React.FC<DossierSidePanelProps> = ({ onClose, isS
                 if (event.data.success && event.data.payload) {
                   resolve(event.data.payload);
                 } else {
+                  captureFailureReason = event.data.reason || event.data.payload?.emptyReason;
                   resolve(null);
                 }
               }
@@ -223,6 +226,8 @@ export const DossierSidePanel: React.FC<DossierSidePanelProps> = ({ onClose, isS
             });
             if (response?.success && response?.payload) {
               payload = response.payload;
+            } else if (response?.reason) {
+              captureFailureReason = response.reason;
             }
           }
         } catch {}
@@ -232,6 +237,10 @@ export const DossierSidePanel: React.FC<DossierSidePanelProps> = ({ onClose, isS
       //    Dentro da extensao isso capturaria o texto do painel, nao da pagina.
       const inExtension = typeof window !== 'undefined' && window.location.protocol === 'chrome-extension:';
       if (!payload) {
+        if (captureFailureReason) {
+          showToast(`Captura vazia: ${captureFailureReason}.`);
+          return;
+        }
         if (inExtension) {
           showToast('Nao foi possivel capturar a aba ativa. Recarregue a pagina (o script da extensao pode nao estar carregado) e tente de novo.');
           return;

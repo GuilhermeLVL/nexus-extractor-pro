@@ -3,6 +3,8 @@ export type ViewMode = 'gallery' | 'feed' | 'table';
 export type WorkspaceProfile = 'user' | 'artist' | 'dev' | 'developer' | 'researcher';
 
 export interface MediaItem {
+  /** true quando `title` foi herdado do titulo da pagina (imagem sem legenda/alt/title). */
+  titleFromPage?: boolean;
   id: number;
   src: string;
   type: MediaType;

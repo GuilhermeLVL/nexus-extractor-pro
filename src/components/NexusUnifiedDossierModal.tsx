@@ -9,6 +9,7 @@ import {
 } from 'lucide-react';
 import { MediaItem, NexusOriginDossier } from '../types';
 import { apiUrl, readApiError } from '../services/apiBase';
+import { fingerprintImage, ImageFingerprint } from '../utils/imageFingerprint';
 
 type DossierTab = 'reverse-search' | 'dossier' | 'community';
 
@@ -83,6 +84,9 @@ export const NexusUnifiedDossierModal: React.FC<NexusUnifiedDossierModalProps> =
   const [scrapingSource, setScrapingSource] = useState<boolean>(false);
   const [toast, setToast] = useState<{ text: string; isError?: boolean } | null>(null);
   const [clientLatencyMs, setClientLatencyMs] = useState<number | null>(null);
+  // Impressao digital calculada no navegador sobre os pixels/bytes reais
+  const [fingerprint, setFingerprint] = useState<ImageFingerprint | null>(null);
+  const [fingerprintError, setFingerprintError] = useState<string | null>(null);
 
   const [apiKey, setApiKey] = useState<string>(readStoredKey);
   const [showKeyModal, setShowKeyModal] = useState<boolean>(false);
@@ -166,6 +170,7 @@ export const NexusUnifiedDossierModal: React.FC<NexusUnifiedDossierModalProps> =
     sourceDomain: item?.sourceDomain,
     sourceTitle: item?.sourceTitle,
     contextualData: item?.contextualData,
+    titleIsPageTitle: !contextTitle && item?.titleFromPage === true,
     ...extra,
   });
 
@@ -221,6 +226,19 @@ export const NexusUnifiedDossierModal: React.FC<NexusUnifiedDossierModalProps> =
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isOpen, targetUrl, effectiveTitle, effectiveDims, reloadNonce]);
 
+  useEffect(() => {
+    if (!isOpen || !targetUrl) return;
+    let active = true;
+    setFingerprint(null);
+    setFingerprintError(null);
+    fingerprintImage(targetUrl)
+      .then((fp) => active && setFingerprint(fp))
+      .catch((err) => active && setFingerprintError(err?.message || 'Falha ao ler a imagem'));
+    return () => {
+      active = false;
+    };
+  }, [isOpen, targetUrl]);
+
   const handleAddSourceUrl = async () => {
     if (!newSourceUrl.trim() || !targetUrl) return;
     setScrapingSource(true);
@@ -253,9 +271,24 @@ export const NexusUnifiedDossierModal: React.FC<NexusUnifiedDossierModalProps> =
     }
   };
 
+  const fullMarkdown = (): string => {
+    if (!dossier) return '';
+    if (!fingerprint) return dossier.markdownDossier;
+    return [
+      dossier.markdownDossier,
+      '',
+      '#### Impressao digital (calculada no navegador)',
+      `- SHA-256: ${fingerprint.sha256}`,
+      `- pHash DCT 64 bits: ${fingerprint.pHash}`,
+      `- aHash 8x8: ${fingerprint.aHash}`,
+      `- Dimensoes reais: ${fingerprint.width}x${fingerprint.height} (${fingerprint.mimeType}, ${fingerprint.byteLength} bytes)`,
+      fingerprint.palette.length ? `- Paleta dos pixels: ${fingerprint.palette.join(' ')}` : '',
+    ].filter(Boolean).join('\n');
+  };
+
   const handleCopyMarkdown = () => {
     if (!dossier) return;
-    navigator.clipboard.writeText(dossier.markdownDossier);
+    navigator.clipboard.writeText(fullMarkdown());
     setCopiedMarkdown(true);
     showToast('Dossie copiado em Markdown.');
     setTimeout(() => setCopiedMarkdown(false), 2000);
@@ -263,7 +296,7 @@ export const NexusUnifiedDossierModal: React.FC<NexusUnifiedDossierModalProps> =
 
   const handleDownloadMarkdown = () => {
     if (!dossier) return;
-    const blob = new Blob([dossier.markdownDossier], { type: 'text/markdown;charset=utf-8' });
+    const blob = new Blob([fullMarkdown()], { type: 'text/markdown;charset=utf-8' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
@@ -283,9 +316,15 @@ export const NexusUnifiedDossierModal: React.FC<NexusUnifiedDossierModalProps> =
   if (!isOpen) return null;
 
   const forensic = dossier?.forensicMetadata;
-  const palette = forensic?.colorPalette || [];
+  const palette = fingerprint?.palette.length ? fingerprint.palette : forensic?.colorPalette || [];
+  const paletteLabel = fingerprint?.palette.length
+    ? '(calculada dos pixels)'
+    : forensic?.paletteOrigin === 'ai-vision' ? '(estimada pela IA)' : '';
   const comments = dossier?.curatedComments || [];
-  const unavailable = dossier?.unavailable || [];
+  // Itens que o navegador conseguiu calcular deixam de constar como indisponiveis
+  const unavailable = (dossier?.unavailable || []).filter(
+    (u) => !(fingerprint && ['phash', 'palette', 'sha256'].includes(u.field))
+  );
   const tokenCount = (dossier as any)?.tokenUsage?.totalTokenCount as number | undefined;
   const latency = dossier?.latencyMs ?? clientLatencyMs;
 
@@ -564,7 +603,9 @@ export const NexusUnifiedDossierModal: React.FC<NexusUnifiedDossierModalProps> =
                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs">
                       <div className="p-3 rounded-xl bg-zinc-900/80 border border-white/10 space-y-1 sm:col-span-2">
                         <span className="text-zinc-400 text-[10px] uppercase font-bold block">SHA-256 dos bytes</span>
-                        <span className="text-white font-mono text-[11px] block break-all">{forensic?.sha256 || 'Indisponivel'}</span>
+                        <span className="text-white font-mono text-[11px] block break-all">
+                          {forensic?.sha256 || fingerprint?.sha256 || (fingerprintError ? `Indisponivel: ${fingerprintError}` : 'Calculando...')}
+                        </span>
                       </div>
                       <div className="p-3 rounded-xl bg-zinc-900/80 border border-white/10 space-y-1">
                         <span className="text-zinc-400 text-[10px] uppercase font-bold block">Dimensoes</span>
@@ -579,11 +620,34 @@ export const NexusUnifiedDossierModal: React.FC<NexusUnifiedDossierModalProps> =
                       </div>
                     </div>
 
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+                      <div className="p-3 rounded-xl bg-zinc-900/80 border border-white/10 space-y-1">
+                        <span className="text-zinc-400 text-[10px] uppercase font-bold block">pHash DCT 64 bits (navegador)</span>
+                        <span className="text-white font-mono text-xs block" data-testid="dossier-phash">
+                          {fingerprint?.pHash || (fingerprintError ? 'Indisponivel' : 'Calculando...')}
+                        </span>
+                      </div>
+                      <div className="p-3 rounded-xl bg-zinc-900/80 border border-white/10 space-y-1">
+                        <span className="text-zinc-400 text-[10px] uppercase font-bold block">aHash 8x8</span>
+                        <span className="text-zinc-200 font-mono text-xs block">
+                          {fingerprint?.aHash || (fingerprintError ? 'Indisponivel' : 'Calculando...')}
+                        </span>
+                      </div>
+                    </div>
+                    {fingerprint && (
+                      <p className="text-[10px] text-zinc-500">
+                        Calculado sobre {fingerprint.width}x{fingerprint.height} px reais ({fingerprint.mimeType},{' '}
+                        {(fingerprint.byteLength / 1024).toFixed(0)} KB, via {fingerprint.fetchedVia === 'proxy' ? 'proxy do servidor' : fingerprint.fetchedVia === 'inline' ? 'dados locais' : 'download direto'}).
+                        Compare duas imagens pela distancia de Hamming: ate 5 bits indica a mesma imagem.
+                      </p>
+                    )}
+                    {fingerprintError && <p className="text-[10px] text-amber-300/90">Impressao digital no navegador: {fingerprintError}</p>}
+
                     {palette.length > 0 && (
                       <div className="pt-2 border-t border-white/10 space-y-1.5">
                         <div className="flex items-center justify-between text-[11px] text-zinc-400">
                           <span className="flex items-center gap-1">
-                            <Palette className="w-3.5 h-3.5" /> Paleta {forensic?.paletteOrigin === 'ai-vision' ? '(estimada pela IA)' : ''}
+                            <Palette className="w-3.5 h-3.5" /> Paleta {paletteLabel}
                           </span>
                           <span className="text-[10px] font-mono">{copiedHex ? `Copiado: ${copiedHex}` : 'Clique para copiar'}</span>
                         </div>
