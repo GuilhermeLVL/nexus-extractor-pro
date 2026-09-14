@@ -1,0 +1,109 @@
+{
+ "site": "oldreddit-pics",
+ "url": "https://old.reddit.com/r/pics/",
+ "headed": false,
+ "startedAt": "2026-09-14T16:29:22.302Z",
+ "errors": [],
+ "timing": {
+  "t0": {
+   "msAfterOpen": 2008,
+   "forcedOk": true,
+   "syncCount": 0,
+   "badge": ""
+  },
+  "t15idle": {
+   "passiveUnion": 0,
+   "appends": 0,
+   "appendItems": 0,
+   "badge": ""
+  },
+  "afterScroll3": {
+   "scrollY": 0,
+   "passiveUnion": 0,
+   "appends": 0,
+   "appendItems": 0,
+   "badge": ""
+  },
+  "final": {
+   "msAfterOpen": 43408,
+   "forcedUnion": 0,
+   "syncs": 7,
+   "appends": 0,
+   "appendItems": 0,
+   "badge": "",
+   "dockImgEls": 0
+  }
+ },
+ "positions": [
+  {
+   "index": 0,
+   "scrollY": 0,
+   "scrollingTop": 0,
+   "docH": 900,
+   "counters": {
+    "elementsWalked": 534,
+    "shadowRootsOpen": 62,
+    "pseudoUnknownSize": 0,
+    "inlineSvgVisible": 0
+   },
+   "frames": [],
+   "capturedForced": 0,
+   "capturedPassive": 0,
+   "forcedOk": true,
+   "items": []
+  },
+  {
+   "index": 1,
+   "scrollY": 0,
+   "scrollingTop": 0,
+   "docH": 900,
+   "counters": {
+    "elementsWalked": 534,
+    "shadowRootsOpen": 62,
+    "pseudoUnknownSize": 0,
+    "inlineSvgVisible": 0
+   },
+   "frames": [],
+   "capturedForced": 0,
+   "capturedPassive": 0,
+   "forcedOk": true,
+   "items": []
+  },
+  {
+   "index": 2,
+   "scrollY": 0,
+   "scrollingTop": 0,
+   "docH": 900,
+   "counters": {
+    "elementsWalked": 534,
+    "shadowRootsOpen": 62,
+    "pseudoUnknownSize": 0,
+    "inlineSvgVisible": 0
+   },
+   "frames": [],
+   "capturedForced": 0,
+   "capturedPassive": 0,
+   "forcedOk": true,
+   "items": []
+  }
+ ],
+ "httpStatus": 200,
+ "finalUrl": "https://old.reddit.com/login/?reason=lor2&dest=https%3A%2F%2Fold.reddit.com%2Fr%2Fpics%2F",
+ "title": "Boas-vindas ao Reddit",
+ "blockSignal": null,
+ "bodyTextLen": 502,
+ "tabId": 1278157613,
+ "closedShadow": {
+  "closedRoots": 0,
+  "openRoots": 62,
+  "mediaInClosed": {
+   "IMG": 0,
+   "VIDEO": 0,
+   "CANVAS": 0
+  },
+  "closedHosts": {}
+ },
+ "capturedByOriginTag": {},
+ "capturedSample": [],
+ "finishedAt": "2026-09-14T16:30:21.670Z"
+}

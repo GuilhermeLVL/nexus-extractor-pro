@@ -1,0 +1,988 @@
+{
+  "runAt": "2026-09-14T16:22:40.877Z",
+  "sites": [
+    {
+      "site": "wikipedia-brasil",
+      "url": "https://pt.wikipedia.org/wiki/Brasil",
+      "search": [
+        {
+          "query": "brasil",
+          "kind": "palavra do alt (rara)",
+          "uiCards": 57,
+          "uiEmptyState": false,
+          "expectedByCode": 57,
+          "expectedByIntent": 12,
+          "uiMatchesCode": true
+        },
+        {
+          "query": "bandeira",
+          "kind": "palavra do alt (frequente)",
+          "uiCards": 4,
+          "uiEmptyState": false,
+          "expectedByCode": 4,
+          "expectedByIntent": 4,
+          "uiMatchesCode": true
+        },
+        {
+          "query": "brasil",
+          "kind": "palavra do titulo da PAGINA",
+          "uiCards": 57,
+          "uiEmptyState": false,
+          "expectedByCode": 57,
+          "expectedByIntent": 12,
+          "uiMatchesCode": true
+        },
+        {
+          "query": "video",
+          "kind": "tipo",
+          "uiCards": 0,
+          "uiEmptyState": true,
+          "expectedByCode": 0,
+          "expectedByIntent": null,
+          "uiMatchesCode": true
+        },
+        {
+          "query": "img",
+          "kind": "tipo",
+          "uiCards": 78,
+          "uiEmptyState": false,
+          "expectedByCode": 78,
+          "expectedByIntent": null,
+          "uiMatchesCode": true
+        },
+        {
+          "query": "imagem",
+          "kind": "tipo em PT",
+          "uiCards": 0,
+          "uiEmptyState": true,
+          "expectedByCode": 0,
+          "expectedByIntent": 78,
+          "uiMatchesCode": true
+        },
+        {
+          "query": "4k",
+          "kind": "faixa",
+          "uiCards": 0,
+          "uiEmptyState": true,
+          "expectedByCode": 0,
+          "expectedByIntent": null,
+          "uiMatchesCode": true
+        },
+        {
+          "query": "fhd",
+          "kind": "faixa",
+          "uiCards": 0,
+          "uiEmptyState": true,
+          "expectedByCode": 0,
+          "expectedByIntent": null,
+          "uiMatchesCode": true
+        },
+        {
+          "query": "1080p",
+          "kind": "rotulo do filtro",
+          "uiCards": 0,
+          "uiEmptyState": true,
+          "expectedByCode": 0,
+          "expectedByIntent": 0,
+          "uiMatchesCode": true
+        },
+        {
+          "query": "png",
+          "kind": "formato",
+          "uiCards": 21,
+          "uiEmptyState": false,
+          "expectedByCode": 21,
+          "expectedByIntent": 21,
+          "uiMatchesCode": true
+        },
+        {
+          "query": "jpg",
+          "kind": "formato",
+          "uiCards": 55,
+          "uiEmptyState": false,
+          "expectedByCode": 55,
+          "expectedByIntent": 55,
+          "uiMatchesCode": true
+        },
+        {
+          "query": "svg",
+          "kind": "formato",
+          "uiCards": 2,
+          "uiEmptyState": false,
+          "expectedByCode": 2,
+          "expectedByIntent": 2,
+          "uiMatchesCode": true
+        },
+        {
+          "query": "webp",
+          "kind": "formato",
+          "uiCards": 0,
+          "uiEmptyState": true,
+          "expectedByCode": 0,
+          "expectedByIntent": 0,
+          "uiMatchesCode": true
+        },
+        {
+          "query": "100x100",
+          "kind": "WxH",
+          "uiCards": 2,
+          "uiEmptyState": false,
+          "expectedByCode": 2,
+          "expectedByIntent": null,
+          "uiMatchesCode": true
+        },
+        {
+          "query": "100 x 100",
+          "kind": "W x H com espacos",
+          "uiCards": 2,
+          "uiEmptyState": false,
+          "expectedByCode": 2,
+          "expectedByIntent": null,
+          "uiMatchesCode": true
+        },
+        {
+          "query": "100×100",
+          "kind": "W×H (sinal de multiplicacao)",
+          "uiCards": 2,
+          "uiEmptyState": false,
+          "expectedByCode": 2,
+          "expectedByIntent": null,
+          "uiMatchesCode": true
+        },
+        {
+          "query": "xyzzy-inexistente",
+          "kind": "sem correspondencia",
+          "uiCards": 0,
+          "uiEmptyState": true,
+          "expectedByCode": 0,
+          "expectedByIntent": null,
+          "uiMatchesCode": true
+        }
+      ],
+      "filters": [
+        {
+          "filter": "tipo=video (Vídeos)",
+          "uiCards": 0,
+          "expectedByCode": 0
+        },
+        {
+          "filter": "tipo=img (Imagens)",
+          "uiCards": 78,
+          "expectedByCode": 78
+        },
+        {
+          "filter": "tipo=gif (SVGs (rotulo))",
+          "uiCards": 0,
+          "expectedByCode": 0,
+          "svgItemsBySrc": 2
+        },
+        {
+          "filter": "tipo=all (Todas)",
+          "uiCards": 78,
+          "expectedByCode": 78
+        },
+        {
+          "filter": "resolucao=4K UHD",
+          "uiCards": 0,
+          "expectedByCode": 0
+        },
+        {
+          "filter": "resolucao=1080p",
+          "uiCards": 0,
+          "expectedByCode": 0
+        },
+        {
+          "filter": "resolucao=Todas",
+          "uiCards": 78,
+          "expectedByCode": 78
+        },
+        {
+          "filter": "cor=Azuis",
+          "uiCards": 0,
+          "expectedByCode": 0,
+          "itemsWithPalette": 0
+        },
+        {
+          "filter": "transparente",
+          "uiCards": 21,
+          "expectedByCode": 21,
+          "expectedByIntent_pngWebpSvg": 23
+        }
+      ],
+      "palette": {
+        "buttonVisible": false,
+        "opensWithCtrlK": true,
+        "resultsFor_videos": [
+          "Filtrar apenas Vídeos e Streams (MP4, HLS)"
+        ],
+        "afterVideoFilter": {
+          "selectValue": "video",
+          "uiCards": 0,
+          "expected": 0
+        },
+        "afterSvgFilter": {
+          "selectValue": "all",
+          "uiCards": 0,
+          "itemsWithSvgSrc": 2,
+          "itemsTypeSvg": 0
+        },
+        "afterQuotesAction": {
+          "knowledgeQuotesModalVisible": false,
+          "inspectorResearcherVisible": true,
+          "bodyExcerpt": "Extrator de Midias Dossie de Investigacao × Nexus 95 Todas (95) Vídeos (0) Imagens (94) SVGs (1) RESOLUÇÃO: Todas 4K UHD 1080p 720p Ícones PROPORÇÃO: Todas 16:9 Paisagem 9:16 Retrato 1:1 Quadrado Sem Fundo (Transparente) COR DOMINANTE: Ordem Padrão Maior Resolução Menor Resolução Nome (A-Z) Nenhuma "
+        }
+      },
+      "notes": [],
+      "pageTitle": "Brasil – Wikipédia, a enciclopédia livre",
+      "snapshotCount": 95,
+      "headerCount": 95,
+      "baseAfterMinSize": 78,
+      "initialCards": {
+        "cards": 78,
+        "emptyState": false
+      },
+      "fieldStats": {
+        "withAlt": 6,
+        "titleFromPage": 45,
+        "withMimeType": 0,
+        "withAiTags": 0,
+        "withPalette": 0,
+        "withDims": 78,
+        "types": {
+          "img": 78
+        },
+        "pathExtParseable": 78,
+        "intentFormats": {
+          "png": 21,
+          "jpg": 55,
+          "svg": 2
+        },
+        "svgBySrc": 2,
+        "gifType": 0
+      },
+      "sampleItems": [
+        {
+          "type": "img",
+          "alt": "",
+          "title": "Brasil – Wikipédia, a enciclopédia livre",
+          "titleFromPage": true,
+          "w": 100,
+          "h": 100,
+          "srcHost": "pt.wikipedia.org",
+          "intentFormat": "png"
+        },
+        {
+          "type": "img",
+          "alt": "",
+          "title": "Brasil – Wikipédia, a enciclopédia livre",
+          "titleFromPage": true,
+          "w": 120,
+          "h": 120,
+          "srcHost": "upload.wikimedia.org",
+          "intentFormat": "png"
+        },
+        {
+          "type": "img",
+          "alt": "Bandeira do Brasil",
+          "title": "Bandeira do Brasil",
+          "titleFromPage": false,
+          "w": 250,
+          "h": 175,
+          "srcHost": "thumb.wikimedia.org",
+          "intentFormat": "png"
+        },
+        {
+          "type": "img",
+          "alt": "Armas Nacionais",
+          "title": "Armas Nacionais",
+          "titleFromPage": false,
+          "w": 120,
+          "h": 121,
+          "srcHost": "thumb.wikimedia.org",
+          "intentFormat": "png"
+        },
+        {
+          "type": "img",
+          "alt": "",
+          "title": "Brasil – Wikipédia, a enciclopédia livre",
+          "titleFromPage": true,
+          "w": 120,
+          "h": 120,
+          "srcHost": "thumb.wikimedia.org",
+          "intentFormat": "png"
+        }
+      ],
+      "iframeWidth": 640,
+      "pillsVisible": false,
+      "console": [
+        "[warning] This page is using the deprecated ResourceLoader module \"mediawiki.ui.button\".\n[1.41] Please use Codex. See migration guidelines: https://www.mediawiki.org/wiki/Codex/Migrating_from_MediaWiki_UI"
+      ],
+      "network": []
+    },
+    {
+      "site": "unsplash",
+      "url": "https://unsplash.com/",
+      "search": [
+        {
+          "query": "style",
+          "kind": "palavra do alt (rara)",
+          "uiCards": 1,
+          "uiEmptyState": false,
+          "expectedByCode": 1,
+          "expectedByIntent": 1,
+          "uiMatchesCode": true
+        },
+        {
+          "query": "pessoa",
+          "kind": "palavra do alt (frequente)",
+          "uiCards": 8,
+          "uiEmptyState": false,
+          "expectedByCode": 8,
+          "expectedByIntent": 8,
+          "uiMatchesCode": true
+        },
+        {
+          "query": "lindas",
+          "kind": "palavra do titulo da PAGINA",
+          "uiCards": 0,
+          "uiEmptyState": true,
+          "expectedByCode": 0,
+          "expectedByIntent": 0,
+          "uiMatchesCode": true
+        },
+        {
+          "query": "video",
+          "kind": "tipo",
+          "uiCards": 0,
+          "uiEmptyState": true,
+          "expectedByCode": 0,
+          "expectedByIntent": null,
+          "uiMatchesCode": true
+        },
+        {
+          "query": "img",
+          "kind": "tipo",
+          "uiCards": 26,
+          "uiEmptyState": false,
+          "expectedByCode": 26,
+          "expectedByIntent": null,
+          "uiMatchesCode": true
+        },
+        {
+          "query": "imagem",
+          "kind": "tipo em PT",
+          "uiCards": 0,
+          "uiEmptyState": true,
+          "expectedByCode": 0,
+          "expectedByIntent": 26,
+          "uiMatchesCode": true
+        },
+        {
+          "query": "4k",
+          "kind": "faixa",
+          "uiCards": 0,
+          "uiEmptyState": true,
+          "expectedByCode": 0,
+          "expectedByIntent": null,
+          "uiMatchesCode": true
+        },
+        {
+          "query": "fhd",
+          "kind": "faixa",
+          "uiCards": 0,
+          "uiEmptyState": true,
+          "expectedByCode": 0,
+          "expectedByIntent": null,
+          "uiMatchesCode": true
+        },
+        {
+          "query": "1080p",
+          "kind": "rotulo do filtro",
+          "uiCards": 0,
+          "uiEmptyState": true,
+          "expectedByCode": 0,
+          "expectedByIntent": 0,
+          "uiMatchesCode": true
+        },
+        {
+          "query": "png",
+          "kind": "formato",
+          "uiCards": 0,
+          "uiEmptyState": true,
+          "expectedByCode": 0,
+          "expectedByIntent": 0,
+          "uiMatchesCode": true
+        },
+        {
+          "query": "jpg",
+          "kind": "formato",
+          "uiCards": 0,
+          "uiEmptyState": true,
+          "expectedByCode": 0,
+          "expectedByIntent": 0,
+          "uiMatchesCode": true
+        },
+        {
+          "query": "svg",
+          "kind": "formato",
+          "uiCards": 2,
+          "uiEmptyState": false,
+          "expectedByCode": 2,
+          "expectedByIntent": 2,
+          "uiMatchesCode": true
+        },
+        {
+          "query": "webp",
+          "kind": "formato",
+          "uiCards": 0,
+          "uiEmptyState": true,
+          "expectedByCode": 0,
+          "expectedByIntent": 0,
+          "uiMatchesCode": true
+        },
+        {
+          "query": "335x335",
+          "kind": "WxH",
+          "uiCards": 1,
+          "uiEmptyState": false,
+          "expectedByCode": 1,
+          "expectedByIntent": null,
+          "uiMatchesCode": true
+        },
+        {
+          "query": "335 x 335",
+          "kind": "W x H com espacos",
+          "uiCards": 1,
+          "uiEmptyState": false,
+          "expectedByCode": 1,
+          "expectedByIntent": null,
+          "uiMatchesCode": true
+        },
+        {
+          "query": "335×335",
+          "kind": "W×H (sinal de multiplicacao)",
+          "uiCards": 1,
+          "uiEmptyState": false,
+          "expectedByCode": 1,
+          "expectedByIntent": null,
+          "uiMatchesCode": true
+        },
+        {
+          "query": "xyzzy-inexistente",
+          "kind": "sem correspondencia",
+          "uiCards": 0,
+          "uiEmptyState": true,
+          "expectedByCode": 0,
+          "expectedByIntent": null,
+          "uiMatchesCode": true
+        }
+      ],
+      "filters": [
+        {
+          "filter": "tipo=video (Vídeos)",
+          "uiCards": 0,
+          "expectedByCode": 0
+        },
+        {
+          "filter": "tipo=img (Imagens)",
+          "uiCards": 26,
+          "expectedByCode": 26
+        },
+        {
+          "filter": "tipo=gif (SVGs (rotulo))",
+          "uiCards": 0,
+          "expectedByCode": 0,
+          "svgItemsBySrc": 2
+        },
+        {
+          "filter": "tipo=all (Todas)",
+          "uiCards": 26,
+          "expectedByCode": 26
+        },
+        {
+          "filter": "resolucao=4K UHD",
+          "uiCards": 0,
+          "expectedByCode": 0
+        },
+        {
+          "filter": "resolucao=1080p",
+          "uiCards": 0,
+          "expectedByCode": 0
+        },
+        {
+          "filter": "resolucao=Todas",
+          "uiCards": 26,
+          "expectedByCode": 26
+        },
+        {
+          "filter": "cor=Azuis",
+          "uiCards": 0,
+          "expectedByCode": 0,
+          "itemsWithPalette": 0
+        },
+        {
+          "filter": "transparente",
+          "uiCards": 0,
+          "expectedByCode": 0,
+          "expectedByIntent_pngWebpSvg": 2
+        }
+      ],
+      "palette": {
+        "buttonVisible": false,
+        "opensWithCtrlK": true,
+        "resultsFor_videos": [
+          "Filtrar apenas Vídeos e Streams (MP4, HLS)"
+        ],
+        "afterVideoFilter": {
+          "selectValue": "video",
+          "uiCards": 0,
+          "expected": 0
+        },
+        "afterSvgFilter": {
+          "selectValue": "all",
+          "uiCards": 0,
+          "itemsWithSvgSrc": 2,
+          "itemsTypeSvg": 0
+        },
+        "afterQuotesAction": {
+          "knowledgeQuotesModalVisible": false,
+          "inspectorResearcherVisible": true,
+          "bodyExcerpt": "Extrator de Midias Dossie de Investigacao × Nexus 52 Todas (52) Vídeos (0) Imagens (52) SVGs (0) RESOLUÇÃO: Todas 4K UHD 1080p 720p Ícones PROPORÇÃO: Todas 16:9 Paisagem 9:16 Retrato 1:1 Quadrado Sem Fundo (Transparente) COR DOMINANTE: Ordem Padrão Maior Resolução Menor Resolução Nome (A-Z) Nenhuma "
+        }
+      },
+      "notes": [],
+      "pageTitle": "Lindas imagens e fotos gratuitas | Unsplash",
+      "snapshotCount": 52,
+      "headerCount": 52,
+      "baseAfterMinSize": 26,
+      "initialCards": {
+        "cards": 26,
+        "emptyState": false
+      },
+      "fieldStats": {
+        "withAlt": 26,
+        "titleFromPage": 0,
+        "withMimeType": 0,
+        "withAiTags": 0,
+        "withPalette": 0,
+        "withDims": 26,
+        "types": {
+          "img": 26
+        },
+        "pathExtParseable": 2,
+        "intentFormats": {
+          "svg": 2,
+          "(desconhecido)": 24
+        },
+        "svgBySrc": 2,
+        "gifType": 0
+      },
+      "sampleItems": [
+        {
+          "type": "img",
+          "alt": "macOS ZIP file icon",
+          "title": "macOS ZIP file icon",
+          "titleFromPage": false,
+          "w": 335,
+          "h": 335,
+          "srcHost": "unsplash-assets.imgix.net",
+          "intentFormat": "svg"
+        },
+        {
+          "type": "img",
+          "alt": "macOS style mouse pointer",
+          "title": "macOS style mouse pointer",
+          "titleFromPage": false,
+          "w": 157,
+          "h": 157,
+          "srcHost": "unsplash-assets.imgix.net",
+          "intentFormat": "svg"
+        },
+        {
+          "type": "img",
+          "alt": "Homem trabalhando na mesa com laptop e celular",
+          "title": "Homem trabalhando na mesa com laptop e celular",
+          "titleFromPage": false,
+          "w": 415,
+          "h": 623,
+          "srcHost": "images.unsplash.com",
+          "intentFormat": ""
+        },
+        {
+          "type": "img",
+          "alt": "A cúpula da Catedral de Dubrovnik se ergue acima de edifício",
+          "title": "A cúpula da Catedral de Dubrovnik se ergue acima de edifício",
+          "titleFromPage": false,
+          "w": 415,
+          "h": 564,
+          "srcHost": "images.unsplash.com",
+          "intentFormat": ""
+        },
+        {
+          "type": "img",
+          "alt": "Pessoa em van de trailer aproveitando paisagem montanhosa",
+          "title": "Pessoa em van de trailer aproveitando paisagem montanhosa",
+          "titleFromPage": false,
+          "w": 415,
+          "h": 277,
+          "srcHost": "plus.unsplash.com",
+          "intentFormat": ""
+        }
+      ],
+      "iframeWidth": 640,
+      "pillsVisible": false,
+      "console": [],
+      "network": []
+    },
+    {
+      "site": "reddit-pics",
+      "url": "https://www.reddit.com/r/pics/",
+      "search": [
+        {
+          "query": "upvote",
+          "kind": "palavra do alt (rara)",
+          "uiCards": 1,
+          "uiEmptyState": false,
+          "expectedByCode": 1,
+          "expectedByIntent": 1,
+          "uiMatchesCode": true
+        },
+        {
+          "query": "avatar",
+          "kind": "palavra do alt (frequente)",
+          "uiCards": 5,
+          "uiEmptyState": false,
+          "expectedByCode": 5,
+          "expectedByIntent": 5,
+          "uiMatchesCode": true
+        },
+        {
+          "query": "reddit",
+          "kind": "palavra do titulo da PAGINA",
+          "uiCards": 4,
+          "uiEmptyState": false,
+          "expectedByCode": 4,
+          "expectedByIntent": 0,
+          "uiMatchesCode": true
+        },
+        {
+          "query": "video",
+          "kind": "tipo",
+          "uiCards": 0,
+          "uiEmptyState": true,
+          "expectedByCode": 0,
+          "expectedByIntent": null,
+          "uiMatchesCode": true
+        },
+        {
+          "query": "img",
+          "kind": "tipo",
+          "uiCards": 102,
+          "uiEmptyState": false,
+          "expectedByCode": 102,
+          "expectedByIntent": null,
+          "uiMatchesCode": true
+        },
+        {
+          "query": "imagem",
+          "kind": "tipo em PT",
+          "uiCards": 0,
+          "uiEmptyState": true,
+          "expectedByCode": 0,
+          "expectedByIntent": 102,
+          "uiMatchesCode": true
+        },
+        {
+          "query": "4k",
+          "kind": "faixa",
+          "uiCards": 1,
+          "uiEmptyState": false,
+          "expectedByCode": 1,
+          "expectedByIntent": null,
+          "uiMatchesCode": true
+        },
+        {
+          "query": "fhd",
+          "kind": "faixa",
+          "uiCards": 4,
+          "uiEmptyState": false,
+          "expectedByCode": 4,
+          "expectedByIntent": null,
+          "uiMatchesCode": true
+        },
+        {
+          "query": "1080p",
+          "kind": "rotulo do filtro",
+          "uiCards": 0,
+          "uiEmptyState": true,
+          "expectedByCode": 0,
+          "expectedByIntent": 4,
+          "uiMatchesCode": true
+        },
+        {
+          "query": "png",
+          "kind": "formato",
+          "uiCards": 10,
+          "uiEmptyState": false,
+          "expectedByCode": 10,
+          "expectedByIntent": 10,
+          "uiMatchesCode": true
+        },
+        {
+          "query": "jpg",
+          "kind": "formato",
+          "uiCards": 56,
+          "uiEmptyState": false,
+          "expectedByCode": 56,
+          "expectedByIntent": 91,
+          "uiMatchesCode": true
+        },
+        {
+          "query": "svg",
+          "kind": "formato",
+          "uiCards": 0,
+          "uiEmptyState": true,
+          "expectedByCode": 0,
+          "expectedByIntent": 0,
+          "uiMatchesCode": true
+        },
+        {
+          "query": "webp",
+          "kind": "formato",
+          "uiCards": 0,
+          "uiEmptyState": true,
+          "expectedByCode": 0,
+          "expectedByIntent": 0,
+          "uiMatchesCode": true
+        },
+        {
+          "query": "256x256",
+          "kind": "WxH",
+          "uiCards": 6,
+          "uiEmptyState": false,
+          "expectedByCode": 6,
+          "expectedByIntent": null,
+          "uiMatchesCode": true
+        },
+        {
+          "query": "256 x 256",
+          "kind": "W x H com espacos",
+          "uiCards": 6,
+          "uiEmptyState": false,
+          "expectedByCode": 6,
+          "expectedByIntent": null,
+          "uiMatchesCode": true
+        },
+        {
+          "query": "256×256",
+          "kind": "W×H (sinal de multiplicacao)",
+          "uiCards": 6,
+          "uiEmptyState": false,
+          "expectedByCode": 6,
+          "expectedByIntent": null,
+          "uiMatchesCode": true
+        },
+        {
+          "query": "xyzzy-inexistente",
+          "kind": "sem correspondencia",
+          "uiCards": 0,
+          "uiEmptyState": true,
+          "expectedByCode": 0,
+          "expectedByIntent": null,
+          "uiMatchesCode": true
+        }
+      ],
+      "filters": [
+        {
+          "filter": "tipo=video (Vídeos)",
+          "uiCards": 0,
+          "expectedByCode": 0
+        },
+        {
+          "filter": "tipo=img (Imagens)",
+          "uiCards": 102,
+          "expectedByCode": 102
+        },
+        {
+          "filter": "tipo=gif (SVGs (rotulo))",
+          "uiCards": 0,
+          "expectedByCode": 0,
+          "svgItemsBySrc": 0
+        },
+        {
+          "filter": "tipo=all (Todas)",
+          "uiCards": 102,
+          "expectedByCode": 102
+        },
+        {
+          "filter": "resolucao=4K UHD",
+          "uiCards": 1,
+          "expectedByCode": 1
+        },
+        {
+          "filter": "resolucao=1080p",
+          "uiCards": 4,
+          "expectedByCode": 4
+        },
+        {
+          "filter": "resolucao=Todas",
+          "uiCards": 102,
+          "expectedByCode": 102
+        },
+        {
+          "filter": "cor=Azuis",
+          "uiCards": 0,
+          "expectedByCode": 0,
+          "itemsWithPalette": 0
+        },
+        {
+          "filter": "transparente",
+          "uiCards": 10,
+          "expectedByCode": 10,
+          "expectedByIntent_pngWebpSvg": 10
+        }
+      ],
+      "palette": {
+        "buttonVisible": false,
+        "opensWithCtrlK": true,
+        "resultsFor_videos": [
+          "Filtrar apenas Vídeos e Streams (MP4, HLS)"
+        ],
+        "afterVideoFilter": {
+          "selectValue": "video",
+          "uiCards": 0,
+          "expected": 0
+        },
+        "afterSvgFilter": {
+          "selectValue": "all",
+          "uiCards": 0,
+          "itemsWithSvgSrc": 0,
+          "itemsTypeSvg": 0
+        },
+        "afterQuotesAction": {
+          "knowledgeQuotesModalVisible": false,
+          "inspectorResearcherVisible": true,
+          "bodyExcerpt": "Extrator de Midias Dossie de Investigacao × Nexus 109 Todas (109) Vídeos (0) Imagens (109) SVGs (0) RESOLUÇÃO: Todas 4K UHD 1080p 720p Ícones PROPORÇÃO: Todas 16:9 Paisagem 9:16 Retrato 1:1 Quadrado Sem Fundo (Transparente) COR DOMINANTE: Ordem Padrão Maior Resolução Menor Resolução Nome (A-Z) Nenhu"
+        }
+      },
+      "notes": [],
+      "pageTitle": "Reddit Pics",
+      "snapshotCount": 109,
+      "headerCount": 109,
+      "baseAfterMinSize": 102,
+      "initialCards": {
+        "cards": 102,
+        "emptyState": false
+      },
+      "fieldStats": {
+        "withAlt": 24,
+        "titleFromPage": 4,
+        "withMimeType": 0,
+        "withAiTags": 0,
+        "withPalette": 0,
+        "withDims": 86,
+        "types": {
+          "img": 102
+        },
+        "pathExtParseable": 101,
+        "intentFormats": {
+          "png": 10,
+          "(desconhecido)": 1,
+          "jpg": 91
+        },
+        "svgBySrc": 0,
+        "gifType": 0
+      },
+      "sampleItems": [
+        {
+          "type": "img",
+          "alt": "",
+          "title": "Reddit Pics",
+          "titleFromPage": true,
+          "w": 256,
+          "h": 256,
+          "srcHost": "b.thumbs.redditmedia.com",
+          "intentFormat": "png"
+        },
+        {
+          "type": "img",
+          "alt": "upvote",
+          "title": "upvote",
+          "titleFromPage": false,
+          "w": 128,
+          "h": 128,
+          "srcHost": "emoji.redditmedia.com",
+          "intentFormat": ""
+        },
+        {
+          "type": "img",
+          "alt": "Avatar de u/erikjohnsonphoto",
+          "title": "u/erikjohnsonphoto",
+          "titleFromPage": false,
+          "w": 256,
+          "h": 256,
+          "srcHost": "www.redditstatic.com",
+          "intentFormat": "png"
+        },
+        {
+          "type": "img",
+          "alt": "",
+          "title": "u/erikjohnsonphoto",
+          "titleFromPage": false,
+          "w": 750,
+          "h": 499,
+          "srcHost": "i.redd.it",
+          "intentFormat": "jpg"
+        },
+        {
+          "type": "img",
+          "alt": "Avatar de u/TapGreen95",
+          "title": "Avatar de u/TapGreen95",
+          "titleFromPage": false,
+          "w": 256,
+          "h": 256,
+          "srcHost": "www.redditstatic.com",
+          "intentFormat": "png"
+        }
+      ],
+      "iframeWidth": 640,
+      "pillsVisible": false,
+      "console": [
+        "[error] Failed to load resource: the server responded with a status of 451 ()",
+        "[error] Connecting to 'https://www.google.com/rmkt/collect/788729857/?random=1789403041837&cv=11&fst=1789403041837&fmt=8&bg=ffffff&guid=ON&async=1&en=gtag.config&gtm=45be69a0v9217137991za200zd9217137991xec&gcd=13l3l3l3l1l1&dma=0&tag_exp=115616985~115938466~115938469~118897920~118897930~120213116~120385423~1",
+        "[error] Fetch API cannot load https://www.google.com/rmkt/collect/788729857/?random=1789403041837&cv=11&fst=1789403041837&fmt=8&bg=ffffff&guid=ON&async=1&en=gtag.config&gtm=45be69a0v9217137991za200zd9217137991xec&gcd=13l3l3l3l1l1&dma=0&tag_exp=115616985~115938466~115938469~118897920~118897930~120213116~1203",
+        "[error] Connecting to 'https://ad.doubleclick.net/ccm/s/collect?auid=134805289.1789403042&gtm=45be69a0v9217137991za200zd9217137991xec&fmt=8' violates the following Content Security Policy directive: \"connect-src 'self' *.redditmedia.com *.redd.it *.reddit.com www.redditstatic.com cf.redditstatic.com vimeo.c",
+        "[error] Fetch API cannot load https://ad.doubleclick.net/ccm/s/collect?auid=134805289.1789403042&gtm=45be69a0v9217137991za200zd9217137991xec&fmt=8. Refused to connect because it violates the document's Content Security Policy.",
+        "[warning] [GSI_LOGGER]: Your client application uses one of the Google One Tap prompt UI status methods that may stop functioning when FedCM becomes mandatory. Refer to the migration guide to update your code accordingly and opt-in to FedCM to test your changes. Learn more: https://developers.google.com/ident",
+        "[error] Not signed in with the identity provider.",
+        "[warning] A preload for 'https://www.reddit.com/svc/events/preload-head?renderId=ade3fe67-45cb-4dd9-9296-9df1d95fae4d&pageType=community' is found, but is not used because the request credentials mode does not match. Consider taking a look at crossorigin attribute.",
+        "[warning] <meta name=\"apple-mobile-web-app-capable\" content=\"yes\"> is deprecated. Please include <meta name=\"mobile-web-app-capable\" content=\"yes\">",
+        "[error] [GSI_LOGGER]: FedCM get() rejects with NetworkError: Error retrieving a token.",
+        "[error] Failed to load resource: the server responded with a status of 403 ()",
+        "[error] Failed to load resource: the server responded with a status of 403 ()",
+        "[error] Failed to load resource: the server responded with a status of 403 ()",
+        "[error] Failed to load resource: the server responded with a status of 403 ()",
+        "[error] Failed to load resource: the server responded with a status of 403 ()",
+        "[error] Failed to load resource: the server responded with a status of 403 ()",
+        "[error] Failed to load resource: the server responded with a status of 403 ()",
+        "[warning] The resource https://www.reddit.com/svc/events/preload-head?renderId=ade3fe67-45cb-4dd9-9296-9df1d95fae4d&pageType=community was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentio",
+        "[error] Failed to load resource: the server responded with a status of 403 ()",
+        "[error] Failed to load resource: the server responded with a status of 403 ()",
+        "[error] Failed to load resource: the server responded with a status of 403 ()",
+        "[error] Failed to load resource: the server responded with a status of 403 ()",
+        "[error] Failed to load resource: the server responded with a status of 403 ()",
+        "[error] Failed to load resource: the server responded with a status of 403 ()",
+        "[error] Failed to load resource: the server responded with a status of 403 ()"
+      ],
+      "network": [
+        "FAILED https://gc.kis.v2.scr.kaspersky-labs.com/7C09EF3D-3D20-4EBD-AC0D-03EF8ABC6C62/80E147AD-5A23-403B-9F42-6C0429A4543B/shutdown/pagehide?tm=2026-09-14T16%3A24%3A01.055Z net::ERR_ABORTED",
+        "FAILED https://gc.kis.v2.scr.kaspersky-labs.com/7C09EF3D-3D20-4EBD-AC0D-03EF8ABC6C62/80E147AD-5A23-403B-9F42-6C0429A4543B/longpooling?get&nocache=1090e&tm=2026-09-14T16%3A24%3A00.356Z net::ERR_ABORTED",
+        "FAILED https://w3-reporting.reddit.com/policy net::ERR_ABORTED",
+        "FAILED https://www.google.com/ccm/collect?rcb=9&frm=0&apvc=1&auid=134805289.1789403042&dt=Reddit%20Pics&tid=AW-788729857&en=page_view&dl=https%3A%2F%2Fwww.reddit.com%2Fr%2Fpics%2F%3Fsolution%3D11e34f1340c2f9 net::ERR_ABORTED",
+        "FAILED https://www.google.com/recaptcha/enterprise/clr?k=6LfirrMoAAAAAHZOipvza4kpp_VtTwLNuXVwURNQ net::ERR_ABORTED",
+        "FAILED https://pi.reddit.com/v4/p net::ERR_ABORTED",
+        "FAILED https://w3-reporting.reddit.com/reports net::ERR_ABORTED"
+      ]
+    }
+  ]
+}

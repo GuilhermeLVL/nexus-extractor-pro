@@ -1,0 +1,636 @@
+{
+ "site": "youtube-home",
+ "url": "https://www.youtube.com/",
+ "headed": true,
+ "startedAt": "2026-09-14T16:49:46.863Z",
+ "errors": [],
+ "timing": {
+  "t0": {
+   "msAfterOpen": 2222,
+   "forcedOk": true,
+   "syncCount": 0,
+   "badge": ""
+  },
+  "t15idle": {
+   "passiveUnion": 13,
+   "appends": 0,
+   "appendItems": 0,
+   "badge": "13"
+  },
+  "afterScroll3": {
+   "scrollY": 2700,
+   "passiveUnion": 46,
+   "appends": 4,
+   "appendItems": 33,
+   "badge": "46"
+  },
+  "final": {
+   "msAfterOpen": 43659,
+   "forcedUnion": 47,
+   "syncs": 9,
+   "appends": 5,
+   "appendItems": 34,
+   "badge": "47",
+   "dockImgEls": 36
+  }
+ },
+ "positions": [
+  {
+   "index": 0,
+   "scrollY": 0,
+   "scrollingTop": 0,
+   "docH": 8458,
+   "counters": {
+    "elementsWalked": 7764,
+    "shadowRootsOpen": 0,
+    "pseudoUnknownSize": 0,
+    "inlineSvgVisible": 0
+   },
+   "frames": [],
+   "capturedForced": 47,
+   "capturedPassive": 47,
+   "forcedOk": true,
+   "items": [
+    {
+     "nxcovId": "main-40",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://tpc.googlesyndication.com/simgad/5333434331443725152",
+     "path": "video-display-compact-button-group-layout-view-model.videoDisplayCompactButto > yt-lockup-view-model.ytLockupViewModelWrapper > div.ytLockupViewModelHost > a.ytLockupViewModelContent > yt-thumbnail-view-model.ytThumbnail",
+     "box": {
+      "x": 264,
+      "y": 128,
+      "w": 500,
+      "h": 281,
+      "elW": 500,
+      "elH": 281
+     },
+     "nexusId": null,
+     "naturalWidth": 1600,
+     "inPicture": false,
+     "matchedForced": null,
+     "matchedPassive": null,
+     "capturedItem": null,
+     "dockHidden": null,
+     "missCategory": "filtered-as-tracking",
+     "raw": {
+      "currentSrc": "https://tpc.googlesyndication.com/simgad/5333434331443725152",
+      "srcset": [],
+      "dataAttrs": {},
+      "urls": [],
+      "complete": true,
+      "loading": "auto"
+     },
+     "late": {
+      "matched": null,
+      "connected": true,
+      "nexusIdNow": null,
+      "naturalWidthNow": 1600
+     }
+    },
+    {
+     "nxcovId": "main-49",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://i.ytimg.com/vi/HDKpZ-D3HNw/hq720.jpg?sqp=-oaymwEnCNAFEJQDSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLC9fyfsxFkluJ2G9pEh7SXE0xH8LA",
+     "path": "div#contents.style-scope > ytd-video-renderer.style-scope > div#dismissible.style-scope > ytd-thumbnail.style-scope > a#thumbnail.yt-simple-endpoint > yt-image.style-scope > img.ytCoreImageHost",
+     "box": {
+      "x": 264,
+      "y": 428,
+      "w": 500,
+      "h": 281,
+      "elW": 500,
+      "elH": 281
+     },
+     "nexusId": "nexus-media-1",
+     "naturalWidth": 720,
+     "inPicture": false,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://i.ytimg.com/vi/HDKpZ-D3HNw/hq720.jpg?sqp=-oaymwEnCNAFEJQDSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLC9fyfsxFkluJ2G9pEh7SXE0xH8LA",
+      "originTag": "img",
+      "w": 720,
+      "h": 404
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-51",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://i.ytimg.com/an_webp/HDKpZ-D3HNw/mqdefault_6s.webp?du=3000&sqp=CNiwoNUG&rs=AOn4CLDUZczm7vkFgi2u8efv9ySzWnhgsA",
+     "path": "ytd-video-renderer.style-scope > div#dismissible.style-scope > ytd-thumbnail.style-scope > a#thumbnail.yt-simple-endpoint > div#mouseover-overlay.style-scope > ytd-moving-thumbnail-renderer.style-scope > img#thumbnail.st",
+     "box": {
+      "x": 264,
+      "y": 428,
+      "w": 500,
+      "h": 281,
+      "elW": 500,
+      "elH": 281
+     },
+     "nexusId": "nexus-media-46",
+     "naturalWidth": 320,
+     "inPicture": false,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://i.ytimg.com/an_webp/HDKpZ-D3HNw/mqdefault_6s.webp?du=3000&sqp=CNiwoNUG&rs=AOn4CLDUZczm7vkFgi2u8efv9ySzWnhgsA",
+      "originTag": "img",
+      "w": 320,
+      "h": 180
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-58",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://i.ytimg.com/vi/gzJPwB29XR0/hq720.jpg?sqp=-oaymwEnCNAFEJQDSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLB71d_0tmV9slqeSlb-eucnx3t1Kg",
+     "path": "div#contents.style-scope > ytd-video-renderer.style-scope > div#dismissible.style-scope > ytd-thumbnail.style-scope > a#thumbnail.yt-simple-endpoint > yt-image.style-scope > img.ytCoreImageHost",
+     "box": {
+      "x": 264,
+      "y": 725,
+      "w": 500,
+      "h": 175,
+      "elW": 500,
+      "elH": 281
+     },
+     "nexusId": "nexus-media-3",
+     "naturalWidth": 720,
+     "inPicture": false,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://i.ytimg.com/vi/gzJPwB29XR0/hq720.jpg?sqp=-oaymwEnCNAFEJQDSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLB71d_0tmV9slqeSlb-eucnx3t1Kg",
+      "originTag": "img",
+      "w": 720,
+      "h": 404
+     },
+     "dockHidden": null
+    }
+   ]
+  },
+  {
+   "index": 1,
+   "scrollY": 900,
+   "scrollingTop": 900,
+   "docH": 8458,
+   "counters": {
+    "elementsWalked": 7695,
+    "shadowRootsOpen": 0,
+    "pseudoUnknownSize": 0,
+    "inlineSvgVisible": 0
+   },
+   "frames": [],
+   "capturedForced": 47,
+   "capturedPassive": 47,
+   "forcedOk": true,
+   "items": [
+    {
+     "nxcovId": "main-58",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://i.ytimg.com/vi/gzJPwB29XR0/hq720.jpg?sqp=-oaymwEnCNAFEJQDSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLB71d_0tmV9slqeSlb-eucnx3t1Kg",
+     "path": "div#contents.style-scope > ytd-video-renderer.style-scope > div#dismissible.style-scope > ytd-thumbnail.style-scope > a#thumbnail.yt-simple-endpoint > yt-image.style-scope > img.ytCoreImageHost",
+     "box": {
+      "x": 264,
+      "y": 0,
+      "w": 500,
+      "h": 105,
+      "elW": 500,
+      "elH": 281
+     },
+     "nexusId": "nexus-media-3",
+     "naturalWidth": 720,
+     "inPicture": false,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://i.ytimg.com/vi/gzJPwB29XR0/hq720.jpg?sqp=-oaymwEnCNAFEJQDSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLB71d_0tmV9slqeSlb-eucnx3t1Kg",
+      "originTag": "img",
+      "w": 720,
+      "h": 404
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-74",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://tpc.googlesyndication.com/simgad/6827392876493601636",
+     "path": "video-display-compact-button-group-layout-view-model.videoDisplayCompactButto > yt-lockup-view-model.ytLockupViewModelWrapper > div.ytLockupViewModelHost > a.ytLockupViewModelContent > yt-thumbnail-view-model.ytThumbnail",
+     "box": {
+      "x": 264,
+      "y": 121,
+      "w": 500,
+      "h": 281,
+      "elW": 500,
+      "elH": 281
+     },
+     "nexusId": null,
+     "naturalWidth": 1600,
+     "inPicture": false,
+     "matchedForced": null,
+     "matchedPassive": null,
+     "capturedItem": null,
+     "dockHidden": null,
+     "missCategory": "filtered-as-tracking",
+     "raw": {
+      "currentSrc": "https://tpc.googlesyndication.com/simgad/6827392876493601636",
+      "srcset": [],
+      "dataAttrs": {},
+      "urls": [],
+      "complete": true,
+      "loading": "auto"
+     },
+     "late": {
+      "matched": null,
+      "connected": true,
+      "nexusIdNow": null,
+      "naturalWidthNow": 1600
+     }
+    },
+    {
+     "nxcovId": "main-83",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://i.ytimg.com/vi/fCtWj7X31jE/hq720.jpg?sqp=-oaymwEnCNAFEJQDSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLBVIrDBrRVyY369szl7p4rGriusHQ",
+     "path": "div#contents.style-scope > ytd-video-renderer.style-scope > div#dismissible.style-scope > ytd-thumbnail.style-scope > a#thumbnail.yt-simple-endpoint > yt-image.style-scope > img.ytCoreImageHost",
+     "box": {
+      "x": 264,
+      "y": 422,
+      "w": 500,
+      "h": 281,
+      "elW": 500,
+      "elH": 281
+     },
+     "nexusId": "nexus-media-14",
+     "naturalWidth": 720,
+     "inPicture": false,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://i.ytimg.com/vi/fCtWj7X31jE/hq720.jpg?sqp=-oaymwEnCNAFEJQDSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLBVIrDBrRVyY369szl7p4rGriusHQ",
+      "originTag": "img",
+      "w": 720,
+      "h": 404
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-90",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://i.ytimg.com/vi/0mpKTXTwFJY/hqdefault.jpg?sqp=-oaymwEnCOADEI4CSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLBmYA0Wj5FCLsrsDi_pksQf-3TsRA",
+     "path": "div#contents.style-scope > ytd-video-renderer.style-scope > div#dismissible.style-scope > ytd-thumbnail.style-scope > a#thumbnail.yt-simple-endpoint > yt-image.style-scope > img.ytCoreImageHost",
+     "box": {
+      "x": 264,
+      "y": 718,
+      "w": 500,
+      "h": 182,
+      "elW": 500,
+      "elH": 281
+     },
+     "nexusId": "nexus-media-31",
+     "naturalWidth": 480,
+     "inPicture": false,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://i.ytimg.com/vi/0mpKTXTwFJY/hqdefault.jpg?sqp=-oaymwEnCOADEI4CSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLBmYA0Wj5FCLsrsDi_pksQf-3TsRA",
+      "originTag": "img",
+      "w": 480,
+      "h": 270
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-102",
+     "kind": "video",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "blob:https://www.youtube.com/2005579f-fe69-441d-ad4e-9adc5dcf4d0d",
+     "path": "div#player-container-wrapper.style-scope > div#player-container.style-scope > ytd-player#inline-player.style-scope > div#container.style-scope > div#inline-preview-player.html5-video-player > div.html5-video-container > ",
+     "box": {
+      "x": 264,
+      "y": 422,
+      "w": 500,
+      "h": 281,
+      "elW": 504,
+      "elH": 283
+     },
+     "nexusId": null,
+     "matchedForced": null,
+     "matchedPassive": null,
+     "capturedItem": null,
+     "dockHidden": null,
+     "missCategory": "youtube-video-element-not-scanned",
+     "raw": {
+      "currentSrc": "blob:https://www.youtube.com/2005579f-fe69-441d-ad4e-9adc5dcf4d0d",
+      "srcset": [],
+      "poster": "",
+      "isBlob": true,
+      "readyState": 4,
+      "urls": [],
+      "className": "video-stream html5-main-video"
+     },
+     "late": {
+      "matched": null,
+      "connected": true,
+      "nexusIdNow": null,
+      "naturalWidthNow": null
+     }
+    }
+   ]
+  },
+  {
+   "index": 2,
+   "scrollY": 1800,
+   "scrollingTop": 1800,
+   "docH": 8458,
+   "counters": {
+    "elementsWalked": 7727,
+    "shadowRootsOpen": 0,
+    "pseudoUnknownSize": 0,
+    "inlineSvgVisible": 0
+   },
+   "frames": [],
+   "capturedForced": 47,
+   "capturedPassive": 47,
+   "forcedOk": true,
+   "items": [
+    {
+     "nxcovId": "main-90",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://i.ytimg.com/vi/0mpKTXTwFJY/hqdefault.jpg?sqp=-oaymwEnCOADEI4CSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLBmYA0Wj5FCLsrsDi_pksQf-3TsRA",
+     "path": "div#contents.style-scope > ytd-video-renderer.style-scope > div#dismissible.style-scope > ytd-thumbnail.style-scope > a#thumbnail.yt-simple-endpoint > yt-image.style-scope > img.ytCoreImageHost",
+     "box": {
+      "x": 264,
+      "y": 0,
+      "w": 500,
+      "h": 99,
+      "elW": 500,
+      "elH": 281
+     },
+     "nexusId": "nexus-media-31",
+     "naturalWidth": 480,
+     "inPicture": false,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://i.ytimg.com/vi/0mpKTXTwFJY/hqdefault.jpg?sqp=-oaymwEnCOADEI4CSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLBmYA0Wj5FCLsrsDi_pksQf-3TsRA",
+      "originTag": "img",
+      "w": 480,
+      "h": 270
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-119",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://i.ytimg.com/vi/cNBV2e9BX3Y/hq720.jpg?sqp=-oaymwFBCNAFEJQDSFryq4qpAzMIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB8AEB-AH-CYAC0AWKAgwIABABGGUgSShAMA8=&rs=AOn4CLCumgK",
+     "path": "video-display-compact-button-group-layout-view-model.videoDisplayCompactButto > yt-lockup-view-model.ytLockupViewModelWrapper > div.ytLockupViewModelHost > a.ytLockupViewModelContent > yt-thumbnail-view-model.ytThumbnail",
+     "box": {
+      "x": 264,
+      "y": 115,
+      "w": 500,
+      "h": 281,
+      "elW": 500,
+      "elH": 281
+     },
+     "nexusId": "nexus-media-34",
+     "naturalWidth": 720,
+     "inPicture": false,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://i.ytimg.com/vi/cNBV2e9BX3Y/hq720.jpg?sqp=-oaymwFBCNAFEJQDSFryq4qpAzMIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB8AEB-AH-CYAC0AWKAgwIABABGGUgSShAMA8=&rs=AOn4CLCumgK",
+      "originTag": "img",
+      "w": 720,
+      "h": 404
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-128",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://i.ytimg.com/vi/YVMcKRRoRm0/hq720_2.jpg?sqp=-oaymwFBCNAFEJQDSFryq4qpAzMIARUAAIhCGADYAQHiAQoIGBACGAY4AUAB8AEB-AHOBYACgAqKAgwIABABGFwgZShIMA8=&rs=AOn4CLD3Q",
+     "path": "div#contents.style-scope > ytd-video-renderer.style-scope > div#dismissible.style-scope > ytd-thumbnail.style-scope > a#thumbnail.yt-simple-endpoint > yt-image.style-scope > img.ytCoreImageHost",
+     "box": {
+      "x": 264,
+      "y": 415,
+      "w": 500,
+      "h": 281,
+      "elW": 500,
+      "elH": 281
+     },
+     "nexusId": "nexus-media-36",
+     "naturalWidth": 720,
+     "inPicture": false,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://i.ytimg.com/vi/YVMcKRRoRm0/hq720_2.jpg?sqp=-oaymwFBCNAFEJQDSFryq4qpAzMIARUAAIhCGADYAQHiAQoIGBACGAY4AUAB8AEB-AHOBYACgAqKAgwIABABGFwgZShIMA8=&rs=AOn4CLD3Q",
+      "originTag": "img",
+      "w": 720,
+      "h": 404
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-135",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://i.ytimg.com/vi/xxfvx-waudA/hq720.jpg?sqp=-oaymwFBCNAFEJQDSFryq4qpAzMIARUAAIhCGADYAQHiAQoIGBACGAY4AUAB8AEB-AG2CIACgA-KAgwIABABGGcgZyhnMA8=&rs=AOn4CLAPnma",
+     "path": "div#contents.style-scope > ytd-video-renderer.style-scope > div#dismissible.style-scope > ytd-thumbnail.style-scope > a#thumbnail.yt-simple-endpoint > yt-image.style-scope > img.ytCoreImageHost",
+     "box": {
+      "x": 264,
+      "y": 711,
+      "w": 500,
+      "h": 189,
+      "elW": 500,
+      "elH": 281
+     },
+     "nexusId": "nexus-media-38",
+     "naturalWidth": 720,
+     "inPicture": false,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://i.ytimg.com/vi/xxfvx-waudA/hq720.jpg?sqp=-oaymwFBCNAFEJQDSFryq4qpAzMIARUAAIhCGADYAQHiAQoIGBACGAY4AUAB8AEB-AG2CIACgA-KAgwIABABGGcgZyhnMA8=&rs=AOn4CLAPnma",
+      "originTag": "img",
+      "w": 720,
+      "h": 404
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-102",
+     "kind": "video",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "blob:https://www.youtube.com/074193e7-8267-4f74-9def-f84994f92e89",
+     "path": "div#player-container-wrapper.style-scope > div#player-container.style-scope > ytd-player#inline-player.style-scope > div#container.style-scope > div#inline-preview-player.html5-video-player > div.html5-video-container > ",
+     "box": {
+      "x": 434,
+      "y": 415,
+      "w": 159,
+      "h": 281,
+      "elW": 159,
+      "elH": 283
+     },
+     "nexusId": null,
+     "matchedForced": null,
+     "matchedPassive": null,
+     "capturedItem": null,
+     "dockHidden": null,
+     "missCategory": "youtube-video-element-not-scanned",
+     "raw": {
+      "currentSrc": "blob:https://www.youtube.com/074193e7-8267-4f74-9def-f84994f92e89",
+      "srcset": [],
+      "poster": "",
+      "isBlob": true,
+      "readyState": 4,
+      "urls": [],
+      "className": "video-stream html5-main-video"
+     },
+     "late": {
+      "matched": null,
+      "connected": true,
+      "nexusIdNow": null,
+      "naturalWidthNow": null
+     }
+    }
+   ]
+  }
+ ],
+ "httpStatus": 200,
+ "finalUrl": "https://www.youtube.com/",
+ "title": "YouTube",
+ "blockSignal": null,
+ "bodyTextLen": 578,
+ "tabId": 2126771393,
+ "closedShadow": {
+  "closedRoots": 0,
+  "openRoots": 0,
+  "mediaInClosed": {
+   "IMG": 0,
+   "VIDEO": 0,
+   "CANVAS": 0
+  },
+  "closedHosts": {}
+ },
+ "capturedByOriginTag": {
+  "img": 24,
+  "youtube_video": 23
+ },
+ "capturedSample": [
+  {
+   "src": "https://yt3.ggpht.com/proxy/_QicY8TP1fpf0ABElADHy8ewZlwFh0dny9xo2SHrpzHE4pVly5YxqebdEFU8bR2mkzx9qHdksTIboM9sTerQRl27akTkMpt-xohGBfaI-Y5jGfAG",
+   "originTag": "img",
+   "w": 68,
+   "h": 68
+  },
+  {
+   "src": "https://i.ytimg.com/vi/HDKpZ-D3HNw/hq720.jpg?sqp=-oaymwEnCNAFEJQDSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLC9fyfsxFkluJ2G9pEh7SX",
+   "originTag": "img",
+   "w": 720,
+   "h": 404
+  },
+  {
+   "src": "https://yt3.ggpht.com/eX53sMcVDD0Zhhb5xXKPfakyGo2Dmvr42K5wXxhjb62cG82fo4nHAGiHAxq_tcSGWqaQLY9aWg=s68-c-k-c0x00ffffff-no-rj",
+   "originTag": "img",
+   "w": 68,
+   "h": 68
+  },
+  {
+   "src": "https://i.ytimg.com/vi/gzJPwB29XR0/hq720.jpg?sqp=-oaymwEnCNAFEJQDSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLB71d_0tmV9slqeSlb-euc",
+   "originTag": "img",
+   "w": 720,
+   "h": 404
+  },
+  {
+   "src": "https://yt3.ggpht.com/3kNfmQQ1jKTAdMAHWb6v59BhHVn9AC6TSK6tS4UCU1qlaqUjiocfFM-z5yyBsn1Yje9JAGhH=s68-c-k-c0x00ffffff-no-rj",
+   "originTag": "img",
+   "w": 68,
+   "h": 68
+  },
+  {
+   "src": "https://i.ytimg.com/vi/HDKpZ-D3HNw/hqdefault.jpg",
+   "originTag": "youtube_video",
+   "w": 480,
+   "h": 360
+  },
+  {
+   "src": "https://i.ytimg.com/vi/gzJPwB29XR0/hqdefault.jpg",
+   "originTag": "youtube_video",
+   "w": 480,
+   "h": 360
+  },
+  {
+   "src": "https://i.ytimg.com/vi/fCtWj7X31jE/hqdefault.jpg",
+   "originTag": "youtube_video",
+   "w": 480,
+   "h": 360
+  },
+  {
+   "src": "https://i.ytimg.com/vi/0mpKTXTwFJY/hqdefault.jpg",
+   "originTag": "youtube_video",
+   "w": 480,
+   "h": 360
+  },
+  {
+   "src": "https://i.ytimg.com/vi/YVMcKRRoRm0/hqdefault.jpg",
+   "originTag": "youtube_video",
+   "w": 480,
+   "h": 360
+  },
+  {
+   "src": "https://i.ytimg.com/vi/xxfvx-waudA/hqdefault.jpg",
+   "originTag": "youtube_video",
+   "w": 480,
+   "h": 360
+  },
+  {
+   "src": "https://i.ytimg.com/vi/R6cyx-zS8IY/hqdefault.jpg",
+   "originTag": "youtube_video",
+   "w": 480,
+   "h": 360
+  },
+  {
+   "src": "https://i.ytimg.com/vi/5A_k5gxW2Kg/hqdefault.jpg",
+   "originTag": "youtube_video",
+   "w": 480,
+   "h": 360
+  },
+  {
+   "src": "https://yt3.ggpht.com/proxy/VxxCfpR3ziGOOlGvxhmFEaDqHYZkl3zc5zWLxUJLGUn5UK0LFMZX_0ua0n4u9kaigrK6pTBWrpnCbI76LxPV8hw3DcT3O8S3H-WDapKKx4IPT02P",
+   "originTag": "img",
+   "w": 68,
+   "h": 68
+  },
+  {
+   "src": "https://i.ytimg.com/vi/fCtWj7X31jE/hq720.jpg?sqp=-oaymwEnCNAFEJQDSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLBVIrDBrRVyY369szl7p4r",
+   "originTag": "img",
+   "w": 720,
+   "h": 404
+  }
+ ],
+ "finishedAt": "2026-09-14T16:50:46.871Z"
+}

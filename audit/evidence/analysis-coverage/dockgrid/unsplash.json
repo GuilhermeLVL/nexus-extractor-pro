@@ -1,0 +1,46 @@
+{
+ "site": "unsplash",
+ "url": "https://unsplash.com/",
+ "headed": false,
+ "errors": [],
+ "title": "Lindas imagens e fotos gratuitas | Unsplash",
+ "simulated": {
+  "captured": 92,
+  "afterDedup": 92,
+  "dedupDropped": 0,
+  "minSizeHidden": 43,
+  "expectedGrid": 49,
+  "minSizeSamples": [
+   "68x90 https://unsplash-assets.imgix.net/modules/download-all/photo-1.jpg?w=68&dpr=2&h=90&auto=format&fit=c",
+   "68x90 https://unsplash-assets.imgix.net/modules/download-all/photo-2.jpg?w=68&dpr=2&h=90&auto=format&fit=c",
+   "68x90 https://unsplash-assets.imgix.net/modules/download-all/photo-3.jpg?w=68&dpr=2&h=90&auto=format&fit=c",
+   "68x90 https://unsplash-assets.imgix.net/modules/download-all/photo-4.jpg?w=68&dpr=2&h=90&auto=format&fit=c",
+   "68x90 https://unsplash-assets.imgix.net/modules/download-all/photo-5.jpg?w=68&dpr=2&h=90&auto=format&fit=c",
+   "68x90 https://unsplash-assets.imgix.net/modules/download-all/photo-6.jpg?w=68&dpr=2&h=90&auto=format&fit=c",
+   "32x32 https://images.unsplash.com/profile-1773680726147-06990da7c26fimage?w=32&dpr=2&crop=faces&bg=%23fff&",
+   "32x32 https://images.unsplash.com/profile-1704870120375-651c8651252eimage?w=32&dpr=2&crop=faces&bg=%23fff&"
+  ]
+ },
+ "byOriginTag": {
+  "img": 92
+ },
+ "grid": {
+  "counterDeN": null,
+  "tiles": 49,
+  "imgState": {
+   "total": 49,
+   "loaded": 49,
+   "hiddenAfterError": 0,
+   "pending": 0
+  },
+  "fallbackTiles": 0,
+  "fallbackTexts": [],
+  "videoTiles": 0,
+  "streamTextTiles": 0,
+  "failedHosts": {},
+  "retryAttrs": {
+   "0": 49
+  }
+ },
+ "badge": "92"
+}

@@ -1,0 +1,3268 @@
+{
+ "site": "artstation",
+ "url": "https://www.artstation.com/",
+ "headed": false,
+ "startedAt": "2026-09-14T16:34:50.521Z",
+ "errors": [],
+ "timing": {
+  "t0": {
+   "msAfterOpen": 2420,
+   "forcedOk": true,
+   "syncCount": 394,
+   "badge": "394"
+  },
+  "t15idle": {
+   "passiveUnion": 394,
+   "appends": 0,
+   "appendItems": 0,
+   "badge": "394"
+  },
+  "afterScroll3": {
+   "scrollY": 2700,
+   "passiveUnion": 394,
+   "appends": 0,
+   "appendItems": 0,
+   "badge": "394"
+  },
+  "final": {
+   "msAfterOpen": 88987,
+   "forcedUnion": 394,
+   "syncs": 5,
+   "appends": 0,
+   "appendItems": 0,
+   "badge": "394",
+   "dockImgEls": 253
+  }
+ },
+ "positions": [
+  {
+   "index": 0,
+   "scrollY": 0,
+   "scrollingTop": 0,
+   "docH": 8009,
+   "counters": {
+    "elementsWalked": 20742,
+    "shadowRootsOpen": 75,
+    "pseudoUnknownSize": 0,
+    "inlineSvgVisible": 0
+   },
+   "frames": [],
+   "capturedForced": 394,
+   "capturedPassive": 394,
+   "forcedOk": true,
+   "items": [
+    {
+     "nxcovId": "main-16",
+     "kind": "bg",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://www.artstation.com/frontend_assets/assets/images/magazine/placeholder.png",
+     "path": "top-row-items > slider.top-row-items > div.slider > swiper-container.slider-container > swiper-slide.slider-slide > div.top-row-items-item > a.top-row-items-link",
+     "box": {
+      "x": 18,
+      "y": 80,
+      "w": 325,
+      "h": 183,
+      "elW": 325,
+      "elH": 183
+     },
+     "nexusId": "nexus-media-392",
+     "tag": "A",
+     "bgValue": "url(\"https://www.artstation.com/frontend_assets/assets/images/magazine/placeholder.png\")",
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://www.artstation.com/frontend_assets/assets/images/magazine/placeholder.png",
+      "originTag": "background",
+      "w": 325,
+      "h": 183
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-18",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://cdna.artstation.com/p/top_row_items/images/000/002/818/20260902160131/original/artstation-blog-header.webp?1788382891",
+     "path": "slider.top-row-items > div.slider > swiper-container.slider-container > swiper-slide.slider-slide > div.top-row-items-item > a.top-row-items-link > img.img",
+     "box": {
+      "x": 18,
+      "y": 80,
+      "w": 325,
+      "h": 183,
+      "elW": 325,
+      "elH": 183
+     },
+     "nexusId": "nexus-media-2",
+     "naturalWidth": 890,
+     "inPicture": false,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://cdna.artstation.com/p/top_row_items/images/000/002/818/20260902160131/original/artstation-blog-header.webp?1788382891",
+      "originTag": "img",
+      "w": 890,
+      "h": 500
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-22",
+     "kind": "bg",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://www.artstation.com/frontend_assets/assets/images/magazine/placeholder.png",
+     "path": "top-row-items > slider.top-row-items > div.slider > swiper-container.slider-container > swiper-slide.slider-slide > div.top-row-items-item > a.top-row-items-link",
+     "box": {
+      "x": 355,
+      "y": 80,
+      "w": 325,
+      "h": 183,
+      "elW": 325,
+      "elH": 183
+     },
+     "nexusId": null,
+     "tag": "A",
+     "bgValue": "url(\"https://www.artstation.com/frontend_assets/assets/images/magazine/placeholder.png\")",
+     "matchedForced": "exact",
+     "matchedPassive": "exact",
+     "capturedItem": {
+      "src": "https://www.artstation.com/frontend_assets/assets/images/magazine/placeholder.png",
+      "originTag": "background",
+      "w": 325,
+      "h": 183
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-24",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://cdnb.artstation.com/p/top_row_items/images/000/002/817/20260831100609/original/top-row-x-final2-1.png?1788188769",
+     "path": "slider.top-row-items > div.slider > swiper-container.slider-container > swiper-slide.slider-slide > div.top-row-items-item > a.top-row-items-link > img.img",
+     "box": {
+      "x": 355,
+      "y": 80,
+      "w": 325,
+      "h": 183,
+      "elW": 325,
+      "elH": 183
+     },
+     "nexusId": "nexus-media-3",
+     "naturalWidth": 890,
+     "inPicture": false,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://cdnb.artstation.com/p/top_row_items/images/000/002/817/20260831100609/original/top-row-x-final2-1.png?1788188769",
+      "originTag": "img",
+      "w": 890,
+      "h": 500
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-28",
+     "kind": "bg",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://www.artstation.com/frontend_assets/assets/images/magazine/placeholder.png",
+     "path": "top-row-items > slider.top-row-items > div.slider > swiper-container.slider-container > swiper-slide.slider-slide > div.top-row-items-item > a.top-row-items-link",
+     "box": {
+      "x": 692,
+      "y": 80,
+      "w": 325,
+      "h": 183,
+      "elW": 325,
+      "elH": 183
+     },
+     "nexusId": null,
+     "tag": "A",
+     "bgValue": "url(\"https://www.artstation.com/frontend_assets/assets/images/magazine/placeholder.png\")",
+     "matchedForced": "exact",
+     "matchedPassive": "exact",
+     "capturedItem": {
+      "src": "https://www.artstation.com/frontend_assets/assets/images/magazine/placeholder.png",
+      "originTag": "background",
+      "w": 325,
+      "h": 183
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-30",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://cdna.artstation.com/p/top_row_items/images/000/002/814/20260810134550/original/artstation-newsletter-570x200.png?1786387550",
+     "path": "slider.top-row-items > div.slider > swiper-container.slider-container > swiper-slide.slider-slide > div.top-row-items-item > a.top-row-items-link > img.img",
+     "box": {
+      "x": 692,
+      "y": 80,
+      "w": 325,
+      "h": 183,
+      "elW": 325,
+      "elH": 183
+     },
+     "nexusId": "nexus-media-4",
+     "naturalWidth": 890,
+     "inPicture": false,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://cdna.artstation.com/p/top_row_items/images/000/002/814/20260810134550/original/artstation-newsletter-570x200.png?1786387550",
+      "originTag": "img",
+      "w": 890,
+      "h": 500
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-34",
+     "kind": "bg",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://www.artstation.com/frontend_assets/assets/images/magazine/placeholder.png",
+     "path": "top-row-items > slider.top-row-items > div.slider > swiper-container.slider-container > swiper-slide.slider-slide > div.top-row-items-item > a.top-row-items-link",
+     "box": {
+      "x": 1029,
+      "y": 80,
+      "w": 325,
+      "h": 183,
+      "elW": 325,
+      "elH": 183
+     },
+     "nexusId": null,
+     "tag": "A",
+     "bgValue": "url(\"https://www.artstation.com/frontend_assets/assets/images/magazine/placeholder.png\")",
+     "matchedForced": "exact",
+     "matchedPassive": "exact",
+     "capturedItem": {
+      "src": "https://www.artstation.com/frontend_assets/assets/images/magazine/placeholder.png",
+      "originTag": "background",
+      "w": 325,
+      "h": 183
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-36",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://cdnb.artstation.com/p/top_row_items/images/000/002/811/20260731122940/original/acbfr-artstation-toprowlinktoarticle-890x500-new.jpg?1785518980",
+     "path": "slider.top-row-items > div.slider > swiper-container.slider-container > swiper-slide.slider-slide > div.top-row-items-item > a.top-row-items-link > img.img",
+     "box": {
+      "x": 1029,
+      "y": 80,
+      "w": 325,
+      "h": 183,
+      "elW": 325,
+      "elH": 183
+     },
+     "nexusId": "nexus-media-5",
+     "naturalWidth": 890,
+     "inPicture": false,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://cdnb.artstation.com/p/top_row_items/images/000/002/811/20260731122940/original/acbfr-artstation-toprowlinktoarticle-890x500-new.jpg?1785518980",
+      "originTag": "img",
+      "w": 890,
+      "h": 500
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-40",
+     "kind": "bg",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://www.artstation.com/frontend_assets/assets/images/magazine/placeholder.png",
+     "path": "top-row-items > slider.top-row-items > div.slider > swiper-container.slider-container > swiper-slide.slider-slide > div.top-row-items-item > a.top-row-items-link",
+     "box": {
+      "x": 1366,
+      "y": 80,
+      "w": 74,
+      "h": 183,
+      "elW": 325,
+      "elH": 183
+     },
+     "nexusId": null,
+     "tag": "A",
+     "bgValue": "url(\"https://www.artstation.com/frontend_assets/assets/images/magazine/placeholder.png\")",
+     "matchedForced": "exact",
+     "matchedPassive": "exact",
+     "capturedItem": {
+      "src": "https://www.artstation.com/frontend_assets/assets/images/magazine/placeholder.png",
+      "originTag": "background",
+      "w": 325,
+      "h": 183
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-42",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://cdnb.artstation.com/p/top_row_items/images/000/002/809/20260727195412/original/giovani-magana-blog.png?1785200052",
+     "path": "slider.top-row-items > div.slider > swiper-container.slider-container > swiper-slide.slider-slide > div.top-row-items-item > a.top-row-items-link > img.img",
+     "box": {
+      "x": 1366,
+      "y": 80,
+      "w": 74,
+      "h": 183,
+      "elW": 325,
+      "elH": 183
+     },
+     "nexusId": "nexus-media-6",
+     "naturalWidth": 890,
+     "inPicture": false,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://cdnb.artstation.com/p/top_row_items/images/000/002/809/20260727195412/original/giovani-magana-blog.png?1785200052",
+      "originTag": "img",
+      "w": 890,
+      "h": 500
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-82",
+     "kind": "bg",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://www.artstation.com/frontend_assets/assets/images/placeholders/asset/small_square.png",
+     "path": "channel-project-list.ng-star-inserted > div.ng-star-inserted > projects-list.projects-list > div.gallery-grid > div.ng-tns-c57026603-1 > projects-list-item.gallery-grid-item > a.gallery-grid-link",
+     "box": {
+      "x": 24,
+      "y": 417,
+      "w": 232,
+      "h": 232,
+      "elW": 232,
+      "elH": 232
+     },
+     "nexusId": "nexus-media-393",
+     "tag": "A",
+     "bgValue": "url(\"https://www.artstation.com/frontend_assets/assets/images/placeholders/asset/small_square.png\")",
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://www.artstation.com/frontend_assets/assets/images/placeholders/asset/small_square.png",
+      "originTag": "background",
+      "w": 232,
+      "h": 232
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-83",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://cdna.artstation.com/p/assets/images/images/102/397/206/20260913212906/small_square/-25c1bc1ee96dade714d1e96421cf57db.jpg?1789352946",
+     "path": "div.ng-star-inserted > projects-list.projects-list > div.gallery-grid > div.ng-tns-c57026603-1 > projects-list-item.gallery-grid-item > a.gallery-grid-link > img.d-block",
+     "box": {
+      "x": 26,
+      "y": 419,
+      "w": 228,
+      "h": 228,
+      "elW": 228,
+      "elH": 228
+     },
+     "nexusId": "nexus-media-76",
+     "naturalWidth": 800,
+     "inPicture": false,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://cdna.artstation.com/p/assets/images/images/102/397/206/20260913212906/small_square/-25c1bc1ee96dade714d1e96421cf57db.jpg?1789352946",
+      "originTag": "img",
+      "w": 800,
+      "h": 800
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-85",
+     "kind": "bg",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://www.artstation.com/frontend_assets/assets/images/placeholders/asset/small_square.png",
+     "path": "channel-project-list.ng-star-inserted > div.ng-star-inserted > projects-list.projects-list > div.gallery-grid > div.ng-tns-c57026603-1 > projects-list-item.gallery-grid-item > a.gallery-grid-link",
+     "box": {
+      "x": 256,
+      "y": 417,
+      "w": 232,
+      "h": 232,
+      "elW": 232,
+      "elH": 232
+     },
+     "nexusId": null,
+     "tag": "A",
+     "bgValue": "url(\"https://www.artstation.com/frontend_assets/assets/images/placeholders/asset/small_square.png\")",
+     "matchedForced": "exact",
+     "matchedPassive": "exact",
+     "capturedItem": {
+      "src": "https://www.artstation.com/frontend_assets/assets/images/placeholders/asset/small_square.png",
+      "originTag": "background",
+      "w": 232,
+      "h": 232
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-88",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://cdna.artstation.com/p/assets/covers/images/102/398/684/20260913233409/small_square/larry-hoover-larry-hoover-3.jpg?1789360922",
+     "path": "div.ng-star-inserted > projects-list.projects-list > div.gallery-grid > div.ng-tns-c57026603-1 > projects-list-item.gallery-grid-item > a.gallery-grid-link > img.d-block",
+     "box": {
+      "x": 258,
+      "y": 419,
+      "w": 228,
+      "h": 228,
+      "elW": 228,
+      "elH": 228
+     },
+     "nexusId": "nexus-media-78",
+     "naturalWidth": 800,
+     "inPicture": false,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://cdna.artstation.com/p/assets/covers/images/102/398/684/20260913233409/small_square/larry-hoover-larry-hoover-3.jpg?1789360922",
+      "originTag": "img",
+      "w": 800,
+      "h": 800
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-90",
+     "kind": "bg",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://www.artstation.com/frontend_assets/assets/images/placeholders/asset/small_square.png",
+     "path": "channel-project-list.ng-star-inserted > div.ng-star-inserted > projects-list.projects-list > div.gallery-grid > div.ng-tns-c57026603-1 > projects-list-item.gallery-grid-item > a.gallery-grid-link",
+     "box": {
+      "x": 488,
+      "y": 417,
+      "w": 232,
+      "h": 232,
+      "elW": 232,
+      "elH": 232
+     },
+     "nexusId": null,
+     "tag": "A",
+     "bgValue": "url(\"https://www.artstation.com/frontend_assets/assets/images/placeholders/asset/small_square.png\")",
+     "matchedForced": "exact",
+     "matchedPassive": "exact",
+     "capturedItem": {
+      "src": "https://www.artstation.com/frontend_assets/assets/images/placeholders/asset/small_square.png",
+      "originTag": "background",
+      "w": 232,
+      "h": 232
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-91",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://cdnb.artstation.com/p/assets/covers/images/102/399/725/small_square/constantine-mountain-constantine-mountain-treeroot-mat-20260914thumbnail.jpg?1789366",
+     "path": "div.ng-star-inserted > projects-list.projects-list > div.gallery-grid > div.ng-tns-c57026603-1 > projects-list-item.gallery-grid-item > a.gallery-grid-link > img.d-block",
+     "box": {
+      "x": 490,
+      "y": 419,
+      "w": 228,
+      "h": 228,
+      "elW": 228,
+      "elH": 228
+     },
+     "nexusId": "nexus-media-80",
+     "naturalWidth": 800,
+     "inPicture": false,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://cdnb.artstation.com/p/assets/covers/images/102/399/725/small_square/constantine-mountain-constantine-mountain-treeroot-mat-20260914thumbnail.jpg?1789366",
+      "originTag": "img",
+      "w": 800,
+      "h": 800
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-93",
+     "kind": "bg",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://www.artstation.com/frontend_assets/assets/images/placeholders/asset/small_square.png",
+     "path": "channel-project-list.ng-star-inserted > div.ng-star-inserted > projects-list.projects-list > div.gallery-grid > div.ng-tns-c57026603-1 > projects-list-item.gallery-grid-item > a.gallery-grid-link",
+     "box": {
+      "x": 720,
+      "y": 417,
+      "w": 232,
+      "h": 232,
+      "elW": 232,
+      "elH": 232
+     },
+     "nexusId": null,
+     "tag": "A",
+     "bgValue": "url(\"https://www.artstation.com/frontend_assets/assets/images/placeholders/asset/small_square.png\")",
+     "matchedForced": "exact",
+     "matchedPassive": "exact",
+     "capturedItem": {
+      "src": "https://www.artstation.com/frontend_assets/assets/images/placeholders/asset/small_square.png",
+      "originTag": "background",
+      "w": 232,
+      "h": 232
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-94",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://cdnb.artstation.com/p/assets/images/images/102/410/225/20260914100455/small_square/pema-horeau-img-0109.jpg?1789398295",
+     "path": "div.ng-star-inserted > projects-list.projects-list > div.gallery-grid > div.ng-tns-c57026603-1 > projects-list-item.gallery-grid-item > a.gallery-grid-link > img.d-block",
+     "box": {
+      "x": 722,
+      "y": 419,
+      "w": 228,
+      "h": 228,
+      "elW": 228,
+      "elH": 228
+     },
+     "nexusId": "nexus-media-82",
+     "naturalWidth": 800,
+     "inPicture": false,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://cdnb.artstation.com/p/assets/images/images/102/410/225/20260914100455/small_square/pema-horeau-img-0109.jpg?1789398295",
+      "originTag": "img",
+      "w": 800,
+      "h": 800
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-96",
+     "kind": "bg",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://www.artstation.com/frontend_assets/assets/images/placeholders/asset/small_square.png",
+     "path": "channel-project-list.ng-star-inserted > div.ng-star-inserted > projects-list.projects-list > div.gallery-grid > div.ng-tns-c57026603-1 > projects-list-item.gallery-grid-item > a.gallery-grid-link",
+     "box": {
+      "x": 952,
+      "y": 417,
+      "w": 232,
+      "h": 232,
+      "elW": 232,
+      "elH": 232
+     },
+     "nexusId": null,
+     "tag": "A",
+     "bgValue": "url(\"https://www.artstation.com/frontend_assets/assets/images/placeholders/asset/small_square.png\")",
+     "matchedForced": "exact",
+     "matchedPassive": "exact",
+     "capturedItem": {
+      "src": "https://www.artstation.com/frontend_assets/assets/images/placeholders/asset/small_square.png",
+      "originTag": "background",
+      "w": 232,
+      "h": 232
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-97",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://cdna.artstation.com/p/assets/covers/images/102/398/368/small_square/gengye-wu-gengye-wu.jpg?1789358661",
+     "path": "div.ng-star-inserted > projects-list.projects-list > div.gallery-grid > div.ng-tns-c57026603-1 > projects-list-item.gallery-grid-item > a.gallery-grid-link > img.d-block",
+     "box": {
+      "x": 954,
+      "y": 419,
+      "w": 228,
+      "h": 228,
+      "elW": 228,
+      "elH": 228
+     },
+     "nexusId": "nexus-media-84",
+     "naturalWidth": 800,
+     "inPicture": false,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://cdna.artstation.com/p/assets/covers/images/102/398/368/small_square/gengye-wu-gengye-wu.jpg?1789358661",
+      "originTag": "img",
+      "w": 800,
+      "h": 800
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-99",
+     "kind": "bg",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://www.artstation.com/frontend_assets/assets/images/placeholders/asset/small_square.png",
+     "path": "channel-project-list.ng-star-inserted > div.ng-star-inserted > projects-list.projects-list > div.gallery-grid > div.ng-tns-c57026603-1 > projects-list-item.gallery-grid-item > a.gallery-grid-link",
+     "box": {
+      "x": 1184,
+      "y": 417,
+      "w": 232,
+      "h": 232,
+      "elW": 232,
+      "elH": 232
+     },
+     "nexusId": null,
+     "tag": "A",
+     "bgValue": "url(\"https://www.artstation.com/frontend_assets/assets/images/placeholders/asset/small_square.png\")",
+     "matchedForced": "exact",
+     "matchedPassive": "exact",
+     "capturedItem": {
+      "src": "https://www.artstation.com/frontend_assets/assets/images/placeholders/asset/small_square.png",
+      "originTag": "background",
+      "w": 232,
+      "h": 232
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-100",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://cdna.artstation.com/p/assets/images/images/102/391/180/20260913145809/small_square/-3.jpg?1789329490",
+     "path": "div.ng-star-inserted > projects-list.projects-list > div.gallery-grid > div.ng-tns-c57026603-1 > projects-list-item.gallery-grid-item > a.gallery-grid-link > img.d-block",
+     "box": {
+      "x": 1186,
+      "y": 419,
+      "w": 228,
+      "h": 228,
+      "elW": 228,
+      "elH": 228
+     },
+     "nexusId": "nexus-media-86",
+     "naturalWidth": 800,
+     "inPicture": false,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://cdna.artstation.com/p/assets/images/images/102/391/180/20260913145809/small_square/-3.jpg?1789329490",
+      "originTag": "img",
+      "w": 800,
+      "h": 800
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-102",
+     "kind": "bg",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://www.artstation.com/frontend_assets/assets/images/placeholders/asset/small_square.png",
+     "path": "channel-project-list.ng-star-inserted > div.ng-star-inserted > projects-list.projects-list > div.gallery-grid > div.ng-tns-c57026603-1 > projects-list-item.gallery-grid-item > a.gallery-grid-link",
+     "box": {
+      "x": 24,
+      "y": 649,
+      "w": 232,
+      "h": 232,
+      "elW": 232,
+      "elH": 232
+     },
+     "nexusId": null,
+     "tag": "A",
+     "bgValue": "url(\"https://www.artstation.com/frontend_assets/assets/images/placeholders/asset/small_square.png\")",
+     "matchedForced": "exact",
+     "matchedPassive": "exact",
+     "capturedItem": {
+      "src": "https://www.artstation.com/frontend_assets/assets/images/placeholders/asset/small_square.png",
+      "originTag": "background",
+      "w": 232,
+      "h": 232
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-103",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://cdna.artstation.com/p/assets/covers/images/102/387/758/small_square/haoyuan-li-haoyuan-li-tx-9.jpg?1789319374",
+     "path": "div.ng-star-inserted > projects-list.projects-list > div.gallery-grid > div.ng-tns-c57026603-1 > projects-list-item.gallery-grid-item > a.gallery-grid-link > img.d-block",
+     "box": {
+      "x": 26,
+      "y": 651,
+      "w": 228,
+      "h": 228,
+      "elW": 228,
+      "elH": 228
+     },
+     "nexusId": "nexus-media-88",
+     "naturalWidth": 800,
+     "inPicture": false,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://cdna.artstation.com/p/assets/covers/images/102/387/758/small_square/haoyuan-li-haoyuan-li-tx-9.jpg?1789319374",
+      "originTag": "img",
+      "w": 800,
+      "h": 800
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-105",
+     "kind": "bg",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://www.artstation.com/frontend_assets/assets/images/placeholders/asset/small_square.png",
+     "path": "channel-project-list.ng-star-inserted > div.ng-star-inserted > projects-list.projects-list > div.gallery-grid > div.ng-tns-c57026603-1 > projects-list-item.gallery-grid-item > a.gallery-grid-link",
+     "box": {
+      "x": 256,
+      "y": 649,
+      "w": 232,
+      "h": 232,
+      "elW": 232,
+      "elH": 232
+     },
+     "nexusId": null,
+     "tag": "A",
+     "bgValue": "url(\"https://www.artstation.com/frontend_assets/assets/images/placeholders/asset/small_square.png\")",
+     "matchedForced": "exact",
+     "matchedPassive": "exact",
+     "capturedItem": {
+      "src": "https://www.artstation.com/frontend_assets/assets/images/placeholders/asset/small_square.png",
+      "originTag": "background",
+      "w": 232,
+      "h": 232
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-106",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://cdnb.artstation.com/p/assets/covers/images/102/261/811/small_square/kostiantyn-surkov-kostiantyn-surkov-hussar-1x1.jpg?1788898757",
+     "path": "div.ng-star-inserted > projects-list.projects-list > div.gallery-grid > div.ng-tns-c57026603-1 > projects-list-item.gallery-grid-item > a.gallery-grid-link > img.d-block",
+     "box": {
+      "x": 258,
+      "y": 651,
+      "w": 228,
+      "h": 228,
+      "elW": 228,
+      "elH": 228
+     },
+     "nexusId": null,
+     "naturalWidth": 800,
+     "inPicture": false,
+     "matchedForced": null,
+     "matchedPassive": null,
+     "capturedItem": null,
+     "dockHidden": null,
+     "missCategory": "unknown",
+     "raw": {
+      "currentSrc": "https://cdnb.artstation.com/p/assets/covers/images/102/261/811/small_square/kostiantyn-surkov-kostiantyn-surkov-hussar-1x1.jpg?1788898757",
+      "srcset": [],
+      "dataAttrs": {},
+      "urls": [],
+      "complete": true,
+      "loading": "auto"
+     },
+     "late": {
+      "matched": null,
+      "connected": true,
+      "nexusIdNow": null,
+      "naturalWidthNow": 800
+     }
+    },
+    {
+     "nxcovId": "main-108",
+     "kind": "bg",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://www.artstation.com/frontend_assets/assets/images/placeholders/asset/small_square.png",
+     "path": "channel-project-list.ng-star-inserted > div.ng-star-inserted > projects-list.projects-list > div.gallery-grid > div.ng-tns-c57026603-1 > projects-list-item.gallery-grid-item > a.gallery-grid-link",
+     "box": {
+      "x": 488,
+      "y": 649,
+      "w": 232,
+      "h": 232,
+      "elW": 232,
+      "elH": 232
+     },
+     "nexusId": null,
+     "tag": "A",
+     "bgValue": "url(\"https://www.artstation.com/frontend_assets/assets/images/placeholders/asset/small_square.png\")",
+     "matchedForced": "exact",
+     "matchedPassive": "exact",
+     "capturedItem": {
+      "src": "https://www.artstation.com/frontend_assets/assets/images/placeholders/asset/small_square.png",
+      "originTag": "background",
+      "w": 232,
+      "h": 232
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-109",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://cdnb.artstation.com/p/assets/covers/images/102/239/501/20260908000932/small_square/lydia-zanotti-lydia-zanotti-lz-scotspine11.jpg?1788844197",
+     "path": "div.ng-star-inserted > projects-list.projects-list > div.gallery-grid > div.ng-tns-c57026603-1 > projects-list-item.gallery-grid-item > a.gallery-grid-link > img.d-block",
+     "box": {
+      "x": 490,
+      "y": 651,
+      "w": 228,
+      "h": 228,
+      "elW": 228,
+      "elH": 228
+     },
+     "nexusId": "nexus-media-91",
+     "naturalWidth": 800,
+     "inPicture": false,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://cdnb.artstation.com/p/assets/covers/images/102/239/501/20260908000932/small_square/lydia-zanotti-lydia-zanotti-lz-scotspine11.jpg?1788844197",
+      "originTag": "img",
+      "w": 800,
+      "h": 800
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-111",
+     "kind": "bg",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://www.artstation.com/frontend_assets/assets/images/placeholders/asset/small_square.png",
+     "path": "channel-project-list.ng-star-inserted > div.ng-star-inserted > projects-list.projects-list > div.gallery-grid > div.ng-tns-c57026603-1 > projects-list-item.gallery-grid-item > a.gallery-grid-link",
+     "box": {
+      "x": 720,
+      "y": 649,
+      "w": 232,
+      "h": 232,
+      "elW": 232,
+      "elH": 232
+     },
+     "nexusId": null,
+     "tag": "A",
+     "bgValue": "url(\"https://www.artstation.com/frontend_assets/assets/images/placeholders/asset/small_square.png\")",
+     "matchedForced": "exact",
+     "matchedPassive": "exact",
+     "capturedItem": {
+      "src": "https://www.artstation.com/frontend_assets/assets/images/placeholders/asset/small_square.png",
+      "originTag": "background",
+      "w": 232,
+      "h": 232
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-112",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://cdnb.artstation.com/p/assets/images/images/102/396/595/20260913203221/small_square/pablo-munoz-gomez-6a019a8deac28e0e8bc58487-dragon-horns.jpg?178934954",
+     "path": "div.ng-star-inserted > projects-list.projects-list > div.gallery-grid > div.ng-tns-c57026603-1 > projects-list-item.gallery-grid-item > a.gallery-grid-link > img.d-block",
+     "box": {
+      "x": 722,
+      "y": 651,
+      "w": 228,
+      "h": 228,
+      "elW": 228,
+      "elH": 228
+     },
+     "nexusId": "nexus-media-93",
+     "naturalWidth": 800,
+     "inPicture": false,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://cdnb.artstation.com/p/assets/images/images/102/396/595/20260913203221/small_square/pablo-munoz-gomez-6a019a8deac28e0e8bc58487-dragon-horns.jpg?178934954",
+      "originTag": "img",
+      "w": 800,
+      "h": 800
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-114",
+     "kind": "bg",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://www.artstation.com/frontend_assets/assets/images/placeholders/asset/small_square.png",
+     "path": "channel-project-list.ng-star-inserted > div.ng-star-inserted > projects-list.projects-list > div.gallery-grid > div.ng-tns-c57026603-1 > projects-list-item.gallery-grid-item > a.gallery-grid-link",
+     "box": {
+      "x": 952,
+      "y": 649,
+      "w": 232,
+      "h": 232,
+      "elW": 232,
+      "elH": 232
+     },
+     "nexusId": null,
+     "tag": "A",
+     "bgValue": "url(\"https://www.artstation.com/frontend_assets/assets/images/placeholders/asset/small_square.png\")",
+     "matchedForced": "exact",
+     "matchedPassive": "exact",
+     "capturedItem": {
+      "src": "https://www.artstation.com/frontend_assets/assets/images/placeholders/asset/small_square.png",
+      "originTag": "background",
+      "w": 232,
+      "h": 232
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-115",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://cdnb.artstation.com/p/assets/covers/images/102/402/957/small_square/wenmo-zhang-wenmo-zhang-015x.jpg?1789377553",
+     "path": "div.ng-star-inserted > projects-list.projects-list > div.gallery-grid > div.ng-tns-c57026603-1 > projects-list-item.gallery-grid-item > a.gallery-grid-link > img.d-block",
+     "box": {
+      "x": 954,
+      "y": 651,
+      "w": 228,
+      "h": 228,
+      "elW": 228,
+      "elH": 228
+     },
+     "nexusId": "nexus-media-95",
+     "naturalWidth": 800,
+     "inPicture": false,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://cdnb.artstation.com/p/assets/covers/images/102/402/957/small_square/wenmo-zhang-wenmo-zhang-015x.jpg?1789377553",
+      "originTag": "img",
+      "w": 800,
+      "h": 800
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-117",
+     "kind": "bg",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://www.artstation.com/frontend_assets/assets/images/placeholders/asset/small_square.png",
+     "path": "channel-project-list.ng-star-inserted > div.ng-star-inserted > projects-list.projects-list > div.gallery-grid > div.ng-tns-c57026603-1 > projects-list-item.gallery-grid-item > a.gallery-grid-link",
+     "box": {
+      "x": 1184,
+      "y": 649,
+      "w": 232,
+      "h": 232,
+      "elW": 232,
+      "elH": 232
+     },
+     "nexusId": null,
+     "tag": "A",
+     "bgValue": "url(\"https://www.artstation.com/frontend_assets/assets/images/placeholders/asset/small_square.png\")",
+     "matchedForced": "exact",
+     "matchedPassive": "exact",
+     "capturedItem": {
+      "src": "https://www.artstation.com/frontend_assets/assets/images/placeholders/asset/small_square.png",
+      "originTag": "background",
+      "w": 232,
+      "h": 232
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-118",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://cdna.artstation.com/p/assets/covers/images/100/233/032/small_square/ho-yeon-han-ho-yeon-han-westerlandhouse.webp?1782261333",
+     "path": "div.ng-star-inserted > projects-list.projects-list > div.gallery-grid > div.ng-tns-c57026603-1 > projects-list-item.gallery-grid-item > a.gallery-grid-link > img.d-block",
+     "box": {
+      "x": 1186,
+      "y": 651,
+      "w": 228,
+      "h": 228,
+      "elW": 228,
+      "elH": 228
+     },
+     "nexusId": "nexus-media-97",
+     "naturalWidth": 800,
+     "inPicture": false,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://cdna.artstation.com/p/assets/covers/images/100/233/032/small_square/ho-yeon-han-ho-yeon-han-westerlandhouse.webp?1782261333",
+      "originTag": "img",
+      "w": 800,
+      "h": 800
+     },
+     "dockHidden": null
+    }
+   ]
+  },
+  {
+   "index": 1,
+   "scrollY": 900,
+   "scrollingTop": 900,
+   "docH": 8009,
+   "counters": {
+    "elementsWalked": 20742,
+    "shadowRootsOpen": 75,
+    "pseudoUnknownSize": 0,
+    "inlineSvgVisible": 0
+   },
+   "frames": [],
+   "capturedForced": 394,
+   "capturedPassive": 394,
+   "forcedOk": true,
+   "items": [
+    {
+     "nxcovId": "main-120",
+     "kind": "bg",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://www.artstation.com/frontend_assets/assets/images/placeholders/asset/small_square.png",
+     "path": "channel-project-list.ng-star-inserted > div.ng-star-inserted > projects-list.projects-list > div.gallery-grid > div.ng-tns-c57026603-1 > projects-list-item.gallery-grid-item > a.gallery-grid-link",
+     "box": {
+      "x": 24,
+      "y": 0,
+      "w": 232,
+      "h": 213,
+      "elW": 232,
+      "elH": 232
+     },
+     "nexusId": null,
+     "tag": "A",
+     "bgValue": "url(\"https://www.artstation.com/frontend_assets/assets/images/placeholders/asset/small_square.png\")",
+     "matchedForced": "exact",
+     "matchedPassive": "exact",
+     "capturedItem": {
+      "src": "https://www.artstation.com/frontend_assets/assets/images/placeholders/asset/small_square.png",
+      "originTag": "background",
+      "w": 232,
+      "h": 232
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-121",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://cdnb.artstation.com/p/assets/images/images/102/387/507/20260913115958/small_square/yin-zhen-chu-vip-01-2-4-2.jpg?1789318798",
+     "path": "div.ng-star-inserted > projects-list.projects-list > div.gallery-grid > div.ng-tns-c57026603-1 > projects-list-item.gallery-grid-item > a.gallery-grid-link > img.d-block",
+     "box": {
+      "x": 26,
+      "y": 0,
+      "w": 228,
+      "h": 211,
+      "elW": 228,
+      "elH": 228
+     },
+     "nexusId": "nexus-media-99",
+     "naturalWidth": 800,
+     "inPicture": false,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://cdnb.artstation.com/p/assets/images/images/102/387/507/20260913115958/small_square/yin-zhen-chu-vip-01-2-4-2.jpg?1789318798",
+      "originTag": "img",
+      "w": 800,
+      "h": 800
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-123",
+     "kind": "bg",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://www.artstation.com/frontend_assets/assets/images/placeholders/asset/small_square.png",
+     "path": "channel-project-list.ng-star-inserted > div.ng-star-inserted > projects-list.projects-list > div.gallery-grid > div.ng-tns-c57026603-1 > projects-list-item.gallery-grid-item > a.gallery-grid-link",
+     "box": {
+      "x": 256,
+      "y": 0,
+      "w": 232,
+      "h": 213,
+      "elW": 232,
+      "elH": 232
+     },
+     "nexusId": null,
+     "tag": "A",
+     "bgValue": "url(\"https://www.artstation.com/frontend_assets/assets/images/placeholders/asset/small_square.png\")",
+     "matchedForced": "exact",
+     "matchedPassive": "exact",
+     "capturedItem": {
+      "src": "https://www.artstation.com/frontend_assets/assets/images/placeholders/asset/small_square.png",
+      "originTag": "background",
+      "w": 232,
+      "h": 232
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-124",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://cdnb.artstation.com/p/assets/covers/images/102/401/097/small_square/kelvin-kelvin-0910.jpg?1789371528",
+     "path": "div.ng-star-inserted > projects-list.projects-list > div.gallery-grid > div.ng-tns-c57026603-1 > projects-list-item.gallery-grid-item > a.gallery-grid-link > img.d-block",
+     "box": {
+      "x": 258,
+      "y": 0,
+      "w": 228,
+      "h": 211,
+      "elW": 228,
+      "elH": 228
+     },
+     "nexusId": "nexus-media-101",
+     "naturalWidth": 800,
+     "inPicture": false,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://cdnb.artstation.com/p/assets/covers/images/102/401/097/small_square/kelvin-kelvin-0910.jpg?1789371528",
+      "originTag": "img",
+      "w": 800,
+      "h": 800
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-126",
+     "kind": "bg",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://www.artstation.com/frontend_assets/assets/images/placeholders/asset/small_square.png",
+     "path": "channel-project-list.ng-star-inserted > div.ng-star-inserted > projects-list.projects-list > div.gallery-grid > div.ng-tns-c57026603-1 > projects-list-item.gallery-grid-item > a.gallery-grid-link",
+     "box": {
+      "x": 488,
+      "y": 0,
+      "w": 232,
+      "h": 213,
+      "elW": 232,
+      "elH": 232
+     },
+     "nexusId": null,
+     "tag": "A",
+     "bgValue": "url(\"https://www.artstation.com/frontend_assets/assets/images/placeholders/asset/small_square.png\")",
+     "matchedForced": "exact",
+     "matchedPassive": "exact",
+     "capturedItem": {
+      "src": "https://www.artstation.com/frontend_assets/assets/images/placeholders/asset/small_square.png",
+      "originTag": "background",
+      "w": 232,
+      "h": 232
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-127",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://cdnb.artstation.com/p/assets/covers/images/102/401/089/small_square/kelvin-kelvin-260910.jpg?1789371496",
+     "path": "div.ng-star-inserted > projects-list.projects-list > div.gallery-grid > div.ng-tns-c57026603-1 > projects-list-item.gallery-grid-item > a.gallery-grid-link > img.d-block",
+     "box": {
+      "x": 490,
+      "y": 0,
+      "w": 228,
+      "h": 211,
+      "elW": 228,
+      "elH": 228
+     },
+     "nexusId": "nexus-media-102",
+     "naturalWidth": 800,
+     "inPicture": false,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://cdnb.artstation.com/p/assets/covers/images/102/401/089/small_square/kelvin-kelvin-260910.jpg?1789371496",
+      "originTag": "img",
+      "w": 800,
+      "h": 800
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-129",
+     "kind": "bg",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://www.artstation.com/frontend_assets/assets/images/placeholders/asset/small_square.png",
+     "path": "channel-project-list.ng-star-inserted > div.ng-star-inserted > projects-list.projects-list > div.gallery-grid > div.ng-tns-c57026603-1 > projects-list-item.gallery-grid-item > a.gallery-grid-link",
+     "box": {
+      "x": 720,
+      "y": 0,
+      "w": 232,
+      "h": 213,
+      "elW": 232,
+      "elH": 232
+     },
+     "nexusId": null,
+     "tag": "A",
+     "bgValue": "url(\"https://www.artstation.com/frontend_assets/assets/images/placeholders/asset/small_square.png\")",
+     "matchedForced": "exact",
+     "matchedPassive": "exact",
+     "capturedItem": {
+      "src": "https://www.artstation.com/frontend_assets/assets/images/placeholders/asset/small_square.png",
+      "originTag": "background",
+      "w": 232,
+      "h": 232
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-130",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://cdna.artstation.com/p/assets/images/images/102/400/764/small_square/yin-zhen-chu-ep10-sh2-all.jpg?1789370193",
+     "path": "div.ng-star-inserted > projects-list.projects-list > div.gallery-grid > div.ng-tns-c57026603-1 > projects-list-item.gallery-grid-item > a.gallery-grid-link > img.d-block",
+     "box": {
+      "x": 722,
+      "y": 0,
+      "w": 228,
+      "h": 211,
+      "elW": 228,
+      "elH": 228
+     },
+     "nexusId": "nexus-media-103",
+     "naturalWidth": 800,
+     "inPicture": false,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://cdna.artstation.com/p/assets/images/images/102/400/764/small_square/yin-zhen-chu-ep10-sh2-all.jpg?1789370193",
+      "originTag": "img",
+      "w": 800,
+      "h": 800
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-132",
+     "kind": "bg",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://www.artstation.com/frontend_assets/assets/images/placeholders/asset/small_square.png",
+     "path": "channel-project-list.ng-star-inserted > div.ng-star-inserted > projects-list.projects-list > div.gallery-grid > div.ng-tns-c57026603-1 > projects-list-item.gallery-grid-item > a.gallery-grid-link",
+     "box": {
+      "x": 952,
+      "y": 0,
+      "w": 232,
+      "h": 213,
+      "elW": 232,
+      "elH": 232
+     },
+     "nexusId": null,
+     "tag": "A",
+     "bgValue": "url(\"https://www.artstation.com/frontend_assets/assets/images/placeholders/asset/small_square.png\")",
+     "matchedForced": "exact",
+     "matchedPassive": "exact",
+     "capturedItem": {
+      "src": "https://www.artstation.com/frontend_assets/assets/images/placeholders/asset/small_square.png",
+      "originTag": "background",
+      "w": 232,
+      "h": 232
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-133",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://cdnb.artstation.com/p/assets/images/images/102/400/267/small_square/maojin-lee-maojinlee-20260914ss.jpg?1789368314",
+     "path": "div.ng-star-inserted > projects-list.projects-list > div.gallery-grid > div.ng-tns-c57026603-1 > projects-list-item.gallery-grid-item > a.gallery-grid-link > img.d-block",
+     "box": {
+      "x": 954,
+      "y": 0,
+      "w": 228,
+      "h": 211,
+      "elW": 228,
+      "elH": 228
+     },
+     "nexusId": "nexus-media-105",
+     "naturalWidth": 800,
+     "inPicture": false,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://cdnb.artstation.com/p/assets/images/images/102/400/267/small_square/maojin-lee-maojinlee-20260914ss.jpg?1789368314",
+      "originTag": "img",
+      "w": 800,
+      "h": 800
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-135",
+     "kind": "bg",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://www.artstation.com/frontend_assets/assets/images/placeholders/asset/small_square.png",
+     "path": "channel-project-list.ng-star-inserted > div.ng-star-inserted > projects-list.projects-list > div.gallery-grid > div.ng-tns-c57026603-1 > projects-list-item.gallery-grid-item > a.gallery-grid-link",
+     "box": {
+      "x": 1184,
+      "y": 0,
+      "w": 232,
+      "h": 213,
+      "elW": 232,
+      "elH": 232
+     },
+     "nexusId": null,
+     "tag": "A",
+     "bgValue": "url(\"https://www.artstation.com/frontend_assets/assets/images/placeholders/asset/small_square.png\")",
+     "matchedForced": "exact",
+     "matchedPassive": "exact",
+     "capturedItem": {
+      "src": "https://www.artstation.com/frontend_assets/assets/images/placeholders/asset/small_square.png",
+      "originTag": "background",
+      "w": 232,
+      "h": 232
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-136",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://cdnb.artstation.com/p/assets/images/images/102/400/565/small_square/elena-kunina-2-55-main-event-art.jpg?1789369285",
+     "path": "div.ng-star-inserted > projects-list.projects-list > div.gallery-grid > div.ng-tns-c57026603-1 > projects-list-item.gallery-grid-item > a.gallery-grid-link > img.d-block",
+     "box": {
+      "x": 1186,
+      "y": 0,
+      "w": 228,
+      "h": 211,
+      "elW": 228,
+      "elH": 228
+     },
+     "nexusId": "nexus-media-107",
+     "naturalWidth": 800,
+     "inPicture": false,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://cdnb.artstation.com/p/assets/images/images/102/400/565/small_square/elena-kunina-2-55-main-event-art.jpg?1789369285",
+      "originTag": "img",
+      "w": 800,
+      "h": 800
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-144",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://cdnb.artstation.com/p/assets/images/images/102/140/149/20260903183359/smaller_square/evan-mckenzie-01-sulfur-sewer-keyframe.jpg?1788478439",
+     "path": "div#drugi.ng-tns-c57026603-1 > pro-artists-promo-banner.pro-artists-promo-banner > div.promo-banner-wrapper > section.promo-banner > div.promo-banner-cards > a.promo-card > img",
+     "box": {
+      "x": 599,
+      "y": 266,
+      "w": 230,
+      "h": 230,
+      "elW": 230,
+      "elH": 230
+     },
+     "nexusId": "nexus-media-108",
+     "naturalWidth": 400,
+     "inPicture": false,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://cdnb.artstation.com/p/assets/images/images/102/140/149/20260903183359/smaller_square/evan-mckenzie-01-sulfur-sewer-keyframe.jpg?1788478439",
+      "originTag": "img",
+      "w": 400,
+      "h": 400
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-146",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://cdna.artstation.com/p/assets/images/images/102/160/366/20260904123501/smaller_square/wilf-buckett-froghouse2.jpg?1788543301",
+     "path": "div#drugi.ng-tns-c57026603-1 > pro-artists-promo-banner.pro-artists-promo-banner > div.promo-banner-wrapper > section.promo-banner > div.promo-banner-cards > a.promo-card > img",
+     "box": {
+      "x": 869,
+      "y": 266,
+      "w": 230,
+      "h": 230,
+      "elW": 230,
+      "elH": 230
+     },
+     "nexusId": "nexus-media-110",
+     "naturalWidth": 400,
+     "inPicture": false,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://cdna.artstation.com/p/assets/images/images/102/160/366/20260904123501/smaller_square/wilf-buckett-froghouse2.jpg?1788543301",
+      "originTag": "img",
+      "w": 400,
+      "h": 400
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-148",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://cdnb.artstation.com/p/assets/images/images/102/325/647/smaller_square/imelle-sedurante-2024-march-6.jpg?1789090299",
+     "path": "div#drugi.ng-tns-c57026603-1 > pro-artists-promo-banner.pro-artists-promo-banner > div.promo-banner-wrapper > section.promo-banner > div.promo-banner-cards > a.promo-card > img",
+     "box": {
+      "x": 1139,
+      "y": 266,
+      "w": 230,
+      "h": 230,
+      "elW": 230,
+      "elH": 230
+     },
+     "nexusId": "nexus-media-112",
+     "naturalWidth": 400,
+     "inPicture": false,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://cdnb.artstation.com/p/assets/images/images/102/325/647/smaller_square/imelle-sedurante-2024-march-6.jpg?1789090299",
+      "originTag": "img",
+      "w": 400,
+      "h": 400
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-150",
+     "kind": "bg",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://www.artstation.com/frontend_assets/assets/images/placeholders/asset/small_square.png",
+     "path": "channel-project-list.ng-star-inserted > div.ng-star-inserted > projects-list.projects-list > div.gallery-grid > div.ng-tns-c57026603-1 > projects-list-item.gallery-grid-item > a.gallery-grid-link",
+     "box": {
+      "x": 24,
+      "y": 613,
+      "w": 232,
+      "h": 232,
+      "elW": 232,
+      "elH": 232
+     },
+     "nexusId": null,
+     "tag": "A",
+     "bgValue": "url(\"https://www.artstation.com/frontend_assets/assets/images/placeholders/asset/small_square.png\")",
+     "matchedForced": "exact",
+     "matchedPassive": "exact",
+     "capturedItem": {
+      "src": "https://www.artstation.com/frontend_assets/assets/images/placeholders/asset/small_square.png",
+      "originTag": "background",
+      "w": 232,
+      "h": 232
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-151",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://cdnb.artstation.com/p/assets/covers/images/102/366/801/small_square/pavel-zayats-pavel-zayats-thumb61.jpg?1789230134",
+     "path": "div.ng-star-inserted > projects-list.projects-list > div.gallery-grid > div.ng-tns-c57026603-1 > projects-list-item.gallery-grid-item > a.gallery-grid-link > img.d-block",
+     "box": {
+      "x": 26,
+      "y": 615,
+      "w": 228,
+      "h": 228,
+      "elW": 228,
+      "elH": 228
+     },
+     "nexusId": "nexus-media-115",
+     "naturalWidth": 800,
+     "inPicture": false,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://cdnb.artstation.com/p/assets/covers/images/102/366/801/small_square/pavel-zayats-pavel-zayats-thumb61.jpg?1789230134",
+      "originTag": "img",
+      "w": 800,
+      "h": 800
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-153",
+     "kind": "bg",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://www.artstation.com/frontend_assets/assets/images/placeholders/asset/small_square.png",
+     "path": "channel-project-list.ng-star-inserted > div.ng-star-inserted > projects-list.projects-list > div.gallery-grid > div.ng-tns-c57026603-1 > projects-list-item.gallery-grid-item > a.gallery-grid-link",
+     "box": {
+      "x": 256,
+      "y": 613,
+      "w": 232,
+      "h": 232,
+      "elW": 232,
+      "elH": 232
+     },
+     "nexusId": null,
+     "tag": "A",
+     "bgValue": "url(\"https://www.artstation.com/frontend_assets/assets/images/placeholders/asset/small_square.png\")",
+     "matchedForced": "exact",
+     "matchedPassive": "exact",
+     "capturedItem": {
+      "src": "https://www.artstation.com/frontend_assets/assets/images/placeholders/asset/small_square.png",
+      "originTag": "background",
+      "w": 232,
+      "h": 232
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-154",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://cdna.artstation.com/p/assets/covers/images/102/383/716/20260913091152/small_square/viorel-dia-viorel-dia-bridge-logo-02.jpg?1789308719",
+     "path": "div.ng-star-inserted > projects-list.projects-list > div.gallery-grid > div.ng-tns-c57026603-1 > projects-list-item.gallery-grid-item > a.gallery-grid-link > img.d-block",
+     "box": {
+      "x": 258,
+      "y": 615,
+      "w": 228,
+      "h": 228,
+      "elW": 228,
+      "elH": 228
+     },
+     "nexusId": "nexus-media-117",
+     "naturalWidth": 800,
+     "inPicture": false,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://cdna.artstation.com/p/assets/covers/images/102/383/716/20260913091152/small_square/viorel-dia-viorel-dia-bridge-logo-02.jpg?1789308719",
+      "originTag": "img",
+      "w": 800,
+      "h": 800
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-156",
+     "kind": "bg",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://www.artstation.com/frontend_assets/assets/images/placeholders/asset/small_square.png",
+     "path": "channel-project-list.ng-star-inserted > div.ng-star-inserted > projects-list.projects-list > div.gallery-grid > div.ng-tns-c57026603-1 > projects-list-item.gallery-grid-item > a.gallery-grid-link",
+     "box": {
+      "x": 488,
+      "y": 613,
+      "w": 232,
+      "h": 232,
+      "elW": 232,
+      "elH": 232
+     },
+     "nexusId": null,
+     "tag": "A",
+     "bgValue": "url(\"https://www.artstation.com/frontend_assets/assets/images/placeholders/asset/small_square.png\")",
+     "matchedForced": "exact",
+     "matchedPassive": "exact",
+     "capturedItem": {
+      "src": "https://www.artstation.com/frontend_assets/assets/images/placeholders/asset/small_square.png",
+      "originTag": "background",
+      "w": 232,
+      "h": 232
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-157",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://cdna.artstation.com/p/assets/covers/images/102/388/502/small_square/alice-koshmar-alice-koshmar-tsireyalogo.jpg?1789321763",
+     "path": "div.ng-star-inserted > projects-list.projects-list > div.gallery-grid > div.ng-tns-c57026603-1 > projects-list-item.gallery-grid-item > a.gallery-grid-link > img.d-block",
+     "box": {
+      "x": 490,
+      "y": 615,
+      "w": 228,
+      "h": 228,
+      "elW": 228,
+      "elH": 228
+     },
+     "nexusId": "nexus-media-119",
+     "naturalWidth": 800,
+     "inPicture": false,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://cdna.artstation.com/p/assets/covers/images/102/388/502/small_square/alice-koshmar-alice-koshmar-tsireyalogo.jpg?1789321763",
+      "originTag": "img",
+      "w": 800,
+      "h": 800
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-159",
+     "kind": "bg",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://www.artstation.com/frontend_assets/assets/images/placeholders/asset/small_square.png",
+     "path": "channel-project-list.ng-star-inserted > div.ng-star-inserted > projects-list.projects-list > div.gallery-grid > div.ng-tns-c57026603-1 > projects-list-item.gallery-grid-item > a.gallery-grid-link",
+     "box": {
+      "x": 720,
+      "y": 613,
+      "w": 232,
+      "h": 232,
+      "elW": 232,
+      "elH": 232
+     },
+     "nexusId": null,
+     "tag": "A",
+     "bgValue": "url(\"https://www.artstation.com/frontend_assets/assets/images/placeholders/asset/small_square.png\")",
+     "matchedForced": "exact",
+     "matchedPassive": "exact",
+     "capturedItem": {
+      "src": "https://www.artstation.com/frontend_assets/assets/images/placeholders/asset/small_square.png",
+      "originTag": "background",
+      "w": 232,
+      "h": 232
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-160",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://cdna.artstation.com/p/assets/covers/images/102/326/130/small_square/artem-demura-artem-demura-tavern.jpg?1789093014",
+     "path": "div.ng-star-inserted > projects-list.projects-list > div.gallery-grid > div.ng-tns-c57026603-1 > projects-list-item.gallery-grid-item > a.gallery-grid-link > img.d-block",
+     "box": {
+      "x": 722,
+      "y": 615,
+      "w": 228,
+      "h": 228,
+      "elW": 228,
+      "elH": 228
+     },
+     "nexusId": "nexus-media-121",
+     "naturalWidth": 800,
+     "inPicture": false,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://cdna.artstation.com/p/assets/covers/images/102/326/130/small_square/artem-demura-artem-demura-tavern.jpg?1789093014",
+      "originTag": "img",
+      "w": 800,
+      "h": 800
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-162",
+     "kind": "bg",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://www.artstation.com/frontend_assets/assets/images/placeholders/asset/small_square.png",
+     "path": "channel-project-list.ng-star-inserted > div.ng-star-inserted > projects-list.projects-list > div.gallery-grid > div.ng-tns-c57026603-1 > projects-list-item.gallery-grid-item > a.gallery-grid-link",
+     "box": {
+      "x": 952,
+      "y": 613,
+      "w": 232,
+      "h": 232,
+      "elW": 232,
+      "elH": 232
+     },
+     "nexusId": null,
+     "tag": "A",
+     "bgValue": "url(\"https://www.artstation.com/frontend_assets/assets/images/placeholders/asset/small_square.png\")",
+     "matchedForced": "exact",
+     "matchedPassive": "exact",
+     "capturedItem": {
+      "src": "https://www.artstation.com/frontend_assets/assets/images/placeholders/asset/small_square.png",
+      "originTag": "background",
+      "w": 232,
+      "h": 232
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-163",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://cdna.artstation.com/p/assets/covers/images/102/395/948/20260913194130/small_square/kyle-enochs-kyle-enochs-dl-madsthekeeper-copy-fanart-thumbnail.jpg?17",
+     "path": "div.ng-star-inserted > projects-list.projects-list > div.gallery-grid > div.ng-tns-c57026603-1 > projects-list-item.gallery-grid-item > a.gallery-grid-link > img.d-block",
+     "box": {
+      "x": 954,
+      "y": 615,
+      "w": 228,
+      "h": 228,
+      "elW": 228,
+      "elH": 228
+     },
+     "nexusId": "nexus-media-123",
+     "naturalWidth": 800,
+     "inPicture": false,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://cdna.artstation.com/p/assets/covers/images/102/395/948/20260913194130/small_square/kyle-enochs-kyle-enochs-dl-madsthekeeper-copy-fanart-thumbnail.jpg?17",
+      "originTag": "img",
+      "w": 800,
+      "h": 800
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-165",
+     "kind": "bg",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://www.artstation.com/frontend_assets/assets/images/placeholders/asset/small_square.png",
+     "path": "channel-project-list.ng-star-inserted > div.ng-star-inserted > projects-list.projects-list > div.gallery-grid > div.ng-tns-c57026603-1 > projects-list-item.gallery-grid-item > a.gallery-grid-link",
+     "box": {
+      "x": 1184,
+      "y": 613,
+      "w": 232,
+      "h": 232,
+      "elW": 232,
+      "elH": 232
+     },
+     "nexusId": null,
+     "tag": "A",
+     "bgValue": "url(\"https://www.artstation.com/frontend_assets/assets/images/placeholders/asset/small_square.png\")",
+     "matchedForced": "exact",
+     "matchedPassive": "exact",
+     "capturedItem": {
+      "src": "https://www.artstation.com/frontend_assets/assets/images/placeholders/asset/small_square.png",
+      "originTag": "background",
+      "w": 232,
+      "h": 232
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-166",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://cdna.artstation.com/p/assets/covers/images/102/324/276/small_square/gabriel-yeganyan-gabriel-yeganyan-wall-drawing-cover.jpg?1789084183",
+     "path": "div.ng-star-inserted > projects-list.projects-list > div.gallery-grid > div.ng-tns-c57026603-1 > projects-list-item.gallery-grid-item > a.gallery-grid-link > img.d-block",
+     "box": {
+      "x": 1186,
+      "y": 615,
+      "w": 228,
+      "h": 228,
+      "elW": 228,
+      "elH": 228
+     },
+     "nexusId": "nexus-media-125",
+     "naturalWidth": 800,
+     "inPicture": false,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://cdna.artstation.com/p/assets/covers/images/102/324/276/small_square/gabriel-yeganyan-gabriel-yeganyan-wall-drawing-cover.jpg?1789084183",
+      "originTag": "img",
+      "w": 800,
+      "h": 800
+     },
+     "dockHidden": null
+    }
+   ]
+  },
+  {
+   "index": 2,
+   "scrollY": 1800,
+   "scrollingTop": 1800,
+   "docH": 8009,
+   "counters": {
+    "elementsWalked": 20742,
+    "shadowRootsOpen": 75,
+    "pseudoUnknownSize": 0,
+    "inlineSvgVisible": 0
+   },
+   "frames": [],
+   "capturedForced": 394,
+   "capturedPassive": 394,
+   "forcedOk": true,
+   "items": [
+    {
+     "nxcovId": "main-168",
+     "kind": "bg",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://www.artstation.com/frontend_assets/assets/images/placeholders/asset/small_square.png",
+     "path": "channel-project-list.ng-star-inserted > div.ng-star-inserted > projects-list.projects-list > div.gallery-grid > div.ng-tns-c57026603-1 > projects-list-item.gallery-grid-item > a.gallery-grid-link",
+     "box": {
+      "x": 24,
+      "y": 0,
+      "w": 232,
+      "h": 177,
+      "elW": 232,
+      "elH": 232
+     },
+     "nexusId": null,
+     "tag": "A",
+     "bgValue": "url(\"https://www.artstation.com/frontend_assets/assets/images/placeholders/asset/small_square.png\")",
+     "matchedForced": "exact",
+     "matchedPassive": "exact",
+     "capturedItem": {
+      "src": "https://www.artstation.com/frontend_assets/assets/images/placeholders/asset/small_square.png",
+      "originTag": "background",
+      "w": 232,
+      "h": 232
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-169",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://cdna.artstation.com/p/assets/covers/images/102/379/568/small_square/cycle-circle-cycle-circle.jpg?1789293965",
+     "path": "div.ng-star-inserted > projects-list.projects-list > div.gallery-grid > div.ng-tns-c57026603-1 > projects-list-item.gallery-grid-item > a.gallery-grid-link > img.d-block",
+     "box": {
+      "x": 26,
+      "y": 0,
+      "w": 228,
+      "h": 175,
+      "elW": 228,
+      "elH": 228
+     },
+     "nexusId": "nexus-media-127",
+     "naturalWidth": 800,
+     "inPicture": false,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://cdna.artstation.com/p/assets/covers/images/102/379/568/small_square/cycle-circle-cycle-circle.jpg?1789293965",
+      "originTag": "img",
+      "w": 800,
+      "h": 800
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-171",
+     "kind": "bg",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://www.artstation.com/frontend_assets/assets/images/placeholders/asset/small_square.png",
+     "path": "channel-project-list.ng-star-inserted > div.ng-star-inserted > projects-list.projects-list > div.gallery-grid > div.ng-tns-c57026603-1 > projects-list-item.gallery-grid-item > a.gallery-grid-link",
+     "box": {
+      "x": 256,
+      "y": 0,
+      "w": 232,
+      "h": 177,
+      "elW": 232,
+      "elH": 232
+     },
+     "nexusId": null,
+     "tag": "A",
+     "bgValue": "url(\"https://www.artstation.com/frontend_assets/assets/images/placeholders/asset/small_square.png\")",
+     "matchedForced": "exact",
+     "matchedPassive": "exact",
+     "capturedItem": {
+      "src": "https://www.artstation.com/frontend_assets/assets/images/placeholders/asset/small_square.png",
+      "originTag": "background",
+      "w": 232,
+      "h": 232
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-172",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://cdna.artstation.com/p/assets/covers/images/102/396/472/small_square/zhipei-fu-zhipei-fu-cover02.jpg?1789349098",
+     "path": "div.ng-star-inserted > projects-list.projects-list > div.gallery-grid > div.ng-tns-c57026603-1 > projects-list-item.gallery-grid-item > a.gallery-grid-link > img.d-block",
+     "box": {
+      "x": 258,
+      "y": 0,
+      "w": 228,
+      "h": 175,
+      "elW": 228,
+      "elH": 228
+     },
+     "nexusId": "nexus-media-129",
+     "naturalWidth": 800,
+     "inPicture": false,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://cdna.artstation.com/p/assets/covers/images/102/396/472/small_square/zhipei-fu-zhipei-fu-cover02.jpg?1789349098",
+      "originTag": "img",
+      "w": 800,
+      "h": 800
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-174",
+     "kind": "bg",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://www.artstation.com/frontend_assets/assets/images/placeholders/asset/small_square.png",
+     "path": "channel-project-list.ng-star-inserted > div.ng-star-inserted > projects-list.projects-list > div.gallery-grid > div.ng-tns-c57026603-1 > projects-list-item.gallery-grid-item > a.gallery-grid-link",
+     "box": {
+      "x": 488,
+      "y": 0,
+      "w": 232,
+      "h": 177,
+      "elW": 232,
+      "elH": 232
+     },
+     "nexusId": null,
+     "tag": "A",
+     "bgValue": "url(\"https://www.artstation.com/frontend_assets/assets/images/placeholders/asset/small_square.png\")",
+     "matchedForced": "exact",
+     "matchedPassive": "exact",
+     "capturedItem": {
+      "src": "https://www.artstation.com/frontend_assets/assets/images/placeholders/asset/small_square.png",
+      "originTag": "background",
+      "w": 232,
+      "h": 232
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-175",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://cdna.artstation.com/p/assets/images/images/102/393/408/20260913164605/small_square/andrew-sharpe-doc-2026-08-27-20-59-13.jpg?1789335965",
+     "path": "div.ng-star-inserted > projects-list.projects-list > div.gallery-grid > div.ng-tns-c57026603-1 > projects-list-item.gallery-grid-item > a.gallery-grid-link > img.d-block",
+     "box": {
+      "x": 490,
+      "y": 0,
+      "w": 228,
+      "h": 175,
+      "elW": 228,
+      "elH": 228
+     },
+     "nexusId": "nexus-media-131",
+     "naturalWidth": 800,
+     "inPicture": false,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://cdna.artstation.com/p/assets/images/images/102/393/408/20260913164605/small_square/andrew-sharpe-doc-2026-08-27-20-59-13.jpg?1789335965",
+      "originTag": "img",
+      "w": 800,
+      "h": 800
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-177",
+     "kind": "bg",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://www.artstation.com/frontend_assets/assets/images/placeholders/asset/small_square.png",
+     "path": "channel-project-list.ng-star-inserted > div.ng-star-inserted > projects-list.projects-list > div.gallery-grid > div.ng-tns-c57026603-1 > projects-list-item.gallery-grid-item > a.gallery-grid-link",
+     "box": {
+      "x": 720,
+      "y": 0,
+      "w": 232,
+      "h": 177,
+      "elW": 232,
+      "elH": 232
+     },
+     "nexusId": null,
+     "tag": "A",
+     "bgValue": "url(\"https://www.artstation.com/frontend_assets/assets/images/placeholders/asset/small_square.png\")",
+     "matchedForced": "exact",
+     "matchedPassive": "exact",
+     "capturedItem": {
+      "src": "https://www.artstation.com/frontend_assets/assets/images/placeholders/asset/small_square.png",
+      "originTag": "background",
+      "w": 232,
+      "h": 232
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-178",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://cdnb.artstation.com/p/assets/covers/images/102/393/715/small_square/tulio-brito-tulio-brito-template.jpg?1789337178",
+     "path": "div.ng-star-inserted > projects-list.projects-list > div.gallery-grid > div.ng-tns-c57026603-1 > projects-list-item.gallery-grid-item > a.gallery-grid-link > img.d-block",
+     "box": {
+      "x": 722,
+      "y": 0,
+      "w": 228,
+      "h": 175,
+      "elW": 228,
+      "elH": 228
+     },
+     "nexusId": "nexus-media-133",
+     "naturalWidth": 800,
+     "inPicture": false,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://cdnb.artstation.com/p/assets/covers/images/102/393/715/small_square/tulio-brito-tulio-brito-template.jpg?1789337178",
+      "originTag": "img",
+      "w": 800,
+      "h": 800
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-180",
+     "kind": "bg",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://www.artstation.com/frontend_assets/assets/images/placeholders/asset/small_square.png",
+     "path": "channel-project-list.ng-star-inserted > div.ng-star-inserted > projects-list.projects-list > div.gallery-grid > div.ng-tns-c57026603-1 > projects-list-item.gallery-grid-item > a.gallery-grid-link",
+     "box": {
+      "x": 952,
+      "y": 0,
+      "w": 232,
+      "h": 177,
+      "elW": 232,
+      "elH": 232
+     },
+     "nexusId": null,
+     "tag": "A",
+     "bgValue": "url(\"https://www.artstation.com/frontend_assets/assets/images/placeholders/asset/small_square.png\")",
+     "matchedForced": "exact",
+     "matchedPassive": "exact",
+     "capturedItem": {
+      "src": "https://www.artstation.com/frontend_assets/assets/images/placeholders/asset/small_square.png",
+      "originTag": "background",
+      "w": 232,
+      "h": 232
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-181",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://cdnb.artstation.com/p/assets/images/images/102/400/841/20260914022410/small_square/yin-zhen-chu-004.jpg?1789370651",
+     "path": "div.ng-star-inserted > projects-list.projects-list > div.gallery-grid > div.ng-tns-c57026603-1 > projects-list-item.gallery-grid-item > a.gallery-grid-link > img.d-block",
+     "box": {
+      "x": 954,
+      "y": 0,
+      "w": 228,
+      "h": 175,
+      "elW": 228,
+      "elH": 228
+     },
+     "nexusId": "nexus-media-134",
+     "naturalWidth": 800,
+     "inPicture": false,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://cdnb.artstation.com/p/assets/images/images/102/400/841/20260914022410/small_square/yin-zhen-chu-004.jpg?1789370651",
+      "originTag": "img",
+      "w": 800,
+      "h": 800
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-183",
+     "kind": "bg",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://www.artstation.com/frontend_assets/assets/images/placeholders/asset/small_square.png",
+     "path": "channel-project-list.ng-star-inserted > div.ng-star-inserted > projects-list.projects-list > div.gallery-grid > div.ng-tns-c57026603-1 > projects-list-item.gallery-grid-item > a.gallery-grid-link",
+     "box": {
+      "x": 1184,
+      "y": 0,
+      "w": 232,
+      "h": 177,
+      "elW": 232,
+      "elH": 232
+     },
+     "nexusId": null,
+     "tag": "A",
+     "bgValue": "url(\"https://www.artstation.com/frontend_assets/assets/images/placeholders/asset/small_square.png\")",
+     "matchedForced": "exact",
+     "matchedPassive": "exact",
+     "capturedItem": {
+      "src": "https://www.artstation.com/frontend_assets/assets/images/placeholders/asset/small_square.png",
+      "originTag": "background",
+      "w": 232,
+      "h": 232
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-184",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://cdna.artstation.com/p/assets/covers/images/102/400/966/small_square/mark-kirillov-mark-kirillov-texeldensityvalidator-artstation-thumbnail.jpg?178937084",
+     "path": "div.ng-star-inserted > projects-list.projects-list > div.gallery-grid > div.ng-tns-c57026603-1 > projects-list-item.gallery-grid-item > a.gallery-grid-link > img.d-block",
+     "box": {
+      "x": 1186,
+      "y": 0,
+      "w": 228,
+      "h": 175,
+      "elW": 228,
+      "elH": 228
+     },
+     "nexusId": "nexus-media-136",
+     "naturalWidth": 800,
+     "inPicture": false,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://cdna.artstation.com/p/assets/covers/images/102/400/966/small_square/mark-kirillov-mark-kirillov-texeldensityvalidator-artstation-thumbnail.jpg?178937084",
+      "originTag": "img",
+      "w": 800,
+      "h": 800
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-186",
+     "kind": "bg",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://www.artstation.com/frontend_assets/assets/images/placeholders/asset/small_square.png",
+     "path": "channel-project-list.ng-star-inserted > div.ng-star-inserted > projects-list.projects-list > div.gallery-grid > div.ng-tns-c57026603-1 > projects-list-item.gallery-grid-item > a.gallery-grid-link",
+     "box": {
+      "x": 24,
+      "y": 177,
+      "w": 232,
+      "h": 232,
+      "elW": 232,
+      "elH": 232
+     },
+     "nexusId": null,
+     "tag": "A",
+     "bgValue": "url(\"https://www.artstation.com/frontend_assets/assets/images/placeholders/asset/small_square.png\")",
+     "matchedForced": "exact",
+     "matchedPassive": "exact",
+     "capturedItem": {
+      "src": "https://www.artstation.com/frontend_assets/assets/images/placeholders/asset/small_square.png",
+      "originTag": "background",
+      "w": 232,
+      "h": 232
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-187",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://cdnb.artstation.com/p/assets/images/images/102/399/783/20260914015400/small_square/abc-bp-bronzesmelter-stove-01-a.jpg?1789368841",
+     "path": "div.ng-star-inserted > projects-list.projects-list > div.gallery-grid > div.ng-tns-c57026603-1 > projects-list-item.gallery-grid-item > a.gallery-grid-link > img.d-block",
+     "box": {
+      "x": 26,
+      "y": 179,
+      "w": 228,
+      "h": 228,
+      "elW": 228,
+      "elH": 228
+     },
+     "nexusId": "nexus-media-138",
+     "naturalWidth": 800,
+     "inPicture": false,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://cdnb.artstation.com/p/assets/images/images/102/399/783/20260914015400/small_square/abc-bp-bronzesmelter-stove-01-a.jpg?1789368841",
+      "originTag": "img",
+      "w": 800,
+      "h": 800
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-189",
+     "kind": "bg",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://www.artstation.com/frontend_assets/assets/images/placeholders/asset/small_square.png",
+     "path": "channel-project-list.ng-star-inserted > div.ng-star-inserted > projects-list.projects-list > div.gallery-grid > div.ng-tns-c57026603-1 > projects-list-item.gallery-grid-item > a.gallery-grid-link",
+     "box": {
+      "x": 256,
+      "y": 177,
+      "w": 232,
+      "h": 232,
+      "elW": 232,
+      "elH": 232
+     },
+     "nexusId": null,
+     "tag": "A",
+     "bgValue": "url(\"https://www.artstation.com/frontend_assets/assets/images/placeholders/asset/small_square.png\")",
+     "matchedForced": "exact",
+     "matchedPassive": "exact",
+     "capturedItem": {
+      "src": "https://www.artstation.com/frontend_assets/assets/images/placeholders/asset/small_square.png",
+      "originTag": "background",
+      "w": 232,
+      "h": 232
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-190",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://cdnb.artstation.com/p/assets/covers/images/102/400/443/small_square/sven-ulrich-sven-ulrich-blood-puddle-thumbnail.jpg?1789368843",
+     "path": "div.ng-star-inserted > projects-list.projects-list > div.gallery-grid > div.ng-tns-c57026603-1 > projects-list-item.gallery-grid-item > a.gallery-grid-link > img.d-block",
+     "box": {
+      "x": 258,
+      "y": 179,
+      "w": 228,
+      "h": 228,
+      "elW": 228,
+      "elH": 228
+     },
+     "nexusId": "nexus-media-140",
+     "naturalWidth": 800,
+     "inPicture": false,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://cdnb.artstation.com/p/assets/covers/images/102/400/443/small_square/sven-ulrich-sven-ulrich-blood-puddle-thumbnail.jpg?1789368843",
+      "originTag": "img",
+      "w": 800,
+      "h": 800
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-192",
+     "kind": "bg",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://www.artstation.com/frontend_assets/assets/images/placeholders/asset/small_square.png",
+     "path": "channel-project-list.ng-star-inserted > div.ng-star-inserted > projects-list.projects-list > div.gallery-grid > div.ng-tns-c57026603-1 > projects-list-item.gallery-grid-item > a.gallery-grid-link",
+     "box": {
+      "x": 488,
+      "y": 177,
+      "w": 232,
+      "h": 232,
+      "elW": 232,
+      "elH": 232
+     },
+     "nexusId": null,
+     "tag": "A",
+     "bgValue": "url(\"https://www.artstation.com/frontend_assets/assets/images/placeholders/asset/small_square.png\")",
+     "matchedForced": "exact",
+     "matchedPassive": "exact",
+     "capturedItem": {
+      "src": "https://www.artstation.com/frontend_assets/assets/images/placeholders/asset/small_square.png",
+      "originTag": "background",
+      "w": 232,
+      "h": 232
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-193",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://cdnb.artstation.com/p/assets/images/images/102/382/011/20260913074424/small_square/shi-bing-paiban2.jpg?1789303464",
+     "path": "div.ng-star-inserted > projects-list.projects-list > div.gallery-grid > div.ng-tns-c57026603-1 > projects-list-item.gallery-grid-item > a.gallery-grid-link > img.d-block",
+     "box": {
+      "x": 490,
+      "y": 179,
+      "w": 228,
+      "h": 228,
+      "elW": 228,
+      "elH": 228
+     },
+     "nexusId": "nexus-media-142",
+     "naturalWidth": 800,
+     "inPicture": false,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://cdnb.artstation.com/p/assets/images/images/102/382/011/20260913074424/small_square/shi-bing-paiban2.jpg?1789303464",
+      "originTag": "img",
+      "w": 800,
+      "h": 800
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-195",
+     "kind": "bg",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://www.artstation.com/frontend_assets/assets/images/placeholders/asset/small_square.png",
+     "path": "channel-project-list.ng-star-inserted > div.ng-star-inserted > projects-list.projects-list > div.gallery-grid > div.ng-tns-c57026603-1 > projects-list-item.gallery-grid-item > a.gallery-grid-link",
+     "box": {
+      "x": 720,
+      "y": 177,
+      "w": 232,
+      "h": 232,
+      "elW": 232,
+      "elH": 232
+     },
+     "nexusId": null,
+     "tag": "A",
+     "bgValue": "url(\"https://www.artstation.com/frontend_assets/assets/images/placeholders/asset/small_square.png\")",
+     "matchedForced": "exact",
+     "matchedPassive": "exact",
+     "capturedItem": {
+      "src": "https://www.artstation.com/frontend_assets/assets/images/placeholders/asset/small_square.png",
+      "originTag": "background",
+      "w": 232,
+      "h": 232
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-196",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://cdnb.artstation.com/p/assets/covers/images/102/372/297/20260912165809/small_square/santiago-forero-lopez-santiago-forero-lopez-woodshop-3.jpg?1789250289",
+     "path": "div.ng-star-inserted > projects-list.projects-list > div.gallery-grid > div.ng-tns-c57026603-1 > projects-list-item.gallery-grid-item > a.gallery-grid-link > img.d-block",
+     "box": {
+      "x": 722,
+      "y": 179,
+      "w": 228,
+      "h": 228,
+      "elW": 228,
+      "elH": 228
+     },
+     "nexusId": "nexus-media-144",
+     "naturalWidth": 800,
+     "inPicture": false,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://cdnb.artstation.com/p/assets/covers/images/102/372/297/20260912165809/small_square/santiago-forero-lopez-santiago-forero-lopez-woodshop-3.jpg?1789250289",
+      "originTag": "img",
+      "w": 800,
+      "h": 800
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-198",
+     "kind": "bg",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://www.artstation.com/frontend_assets/assets/images/placeholders/asset/small_square.png",
+     "path": "channel-project-list.ng-star-inserted > div.ng-star-inserted > projects-list.projects-list > div.gallery-grid > div.ng-tns-c57026603-1 > projects-list-item.gallery-grid-item > a.gallery-grid-link",
+     "box": {
+      "x": 952,
+      "y": 177,
+      "w": 232,
+      "h": 232,
+      "elW": 232,
+      "elH": 232
+     },
+     "nexusId": null,
+     "tag": "A",
+     "bgValue": "url(\"https://www.artstation.com/frontend_assets/assets/images/placeholders/asset/small_square.png\")",
+     "matchedForced": "exact",
+     "matchedPassive": "exact",
+     "capturedItem": {
+      "src": "https://www.artstation.com/frontend_assets/assets/images/placeholders/asset/small_square.png",
+      "originTag": "background",
+      "w": 232,
+      "h": 232
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-199",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://cdna.artstation.com/p/assets/covers/images/102/278/676/small_square/gabriel-nagypal-gabriel-nagypal-dsdsdsdd.jpg?1788958928",
+     "path": "div.ng-star-inserted > projects-list.projects-list > div.gallery-grid > div.ng-tns-c57026603-1 > projects-list-item.gallery-grid-item > a.gallery-grid-link > img.d-block",
+     "box": {
+      "x": 954,
+      "y": 179,
+      "w": 228,
+      "h": 228,
+      "elW": 228,
+      "elH": 228
+     },
+     "nexusId": "nexus-media-146",
+     "naturalWidth": 800,
+     "inPicture": false,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://cdna.artstation.com/p/assets/covers/images/102/278/676/small_square/gabriel-nagypal-gabriel-nagypal-dsdsdsdd.jpg?1788958928",
+      "originTag": "img",
+      "w": 800,
+      "h": 800
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-201",
+     "kind": "bg",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://www.artstation.com/frontend_assets/assets/images/placeholders/asset/small_square.png",
+     "path": "channel-project-list.ng-star-inserted > div.ng-star-inserted > projects-list.projects-list > div.gallery-grid > div.ng-tns-c57026603-1 > projects-list-item.gallery-grid-item > a.gallery-grid-link",
+     "box": {
+      "x": 1184,
+      "y": 177,
+      "w": 232,
+      "h": 232,
+      "elW": 232,
+      "elH": 232
+     },
+     "nexusId": null,
+     "tag": "A",
+     "bgValue": "url(\"https://www.artstation.com/frontend_assets/assets/images/placeholders/asset/small_square.png\")",
+     "matchedForced": "exact",
+     "matchedPassive": "exact",
+     "capturedItem": {
+      "src": "https://www.artstation.com/frontend_assets/assets/images/placeholders/asset/small_square.png",
+      "originTag": "background",
+      "w": 232,
+      "h": 232
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-202",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://cdna.artstation.com/p/assets/images/images/102/395/804/20260913192316/small_square/zhipei-fu-20260811-03.jpg?1789345396",
+     "path": "div.ng-star-inserted > projects-list.projects-list > div.gallery-grid > div.ng-tns-c57026603-1 > projects-list-item.gallery-grid-item > a.gallery-grid-link > img.d-block",
+     "box": {
+      "x": 1186,
+      "y": 179,
+      "w": 228,
+      "h": 228,
+      "elW": 228,
+      "elH": 228
+     },
+     "nexusId": "nexus-media-147",
+     "naturalWidth": 800,
+     "inPicture": false,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://cdna.artstation.com/p/assets/images/images/102/395/804/20260913192316/small_square/zhipei-fu-20260811-03.jpg?1789345396",
+      "originTag": "img",
+      "w": 800,
+      "h": 800
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-204",
+     "kind": "bg",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://www.artstation.com/frontend_assets/assets/images/placeholders/asset/small_square.png",
+     "path": "channel-project-list.ng-star-inserted > div.ng-star-inserted > projects-list.projects-list > div.gallery-grid > div.ng-tns-c57026603-1 > projects-list-item.gallery-grid-item > a.gallery-grid-link",
+     "box": {
+      "x": 24,
+      "y": 409,
+      "w": 232,
+      "h": 232,
+      "elW": 232,
+      "elH": 232
+     },
+     "nexusId": null,
+     "tag": "A",
+     "bgValue": "url(\"https://www.artstation.com/frontend_assets/assets/images/placeholders/asset/small_square.png\")",
+     "matchedForced": "exact",
+     "matchedPassive": "exact",
+     "capturedItem": {
+      "src": "https://www.artstation.com/frontend_assets/assets/images/placeholders/asset/small_square.png",
+      "originTag": "background",
+      "w": 232,
+      "h": 232
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-205",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://cdnb.artstation.com/p/assets/images/images/102/387/933/20260913122013/small_square/yin-zhen-chu-lark-area.jpg?1789320013",
+     "path": "div.ng-star-inserted > projects-list.projects-list > div.gallery-grid > div.ng-tns-c57026603-1 > projects-list-item.gallery-grid-item > a.gallery-grid-link > img.d-block",
+     "box": {
+      "x": 26,
+      "y": 411,
+      "w": 228,
+      "h": 228,
+      "elW": 228,
+      "elH": 228
+     },
+     "nexusId": "nexus-media-148",
+     "naturalWidth": 800,
+     "inPicture": false,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://cdnb.artstation.com/p/assets/images/images/102/387/933/20260913122013/small_square/yin-zhen-chu-lark-area.jpg?1789320013",
+      "originTag": "img",
+      "w": 800,
+      "h": 800
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-207",
+     "kind": "bg",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://www.artstation.com/frontend_assets/assets/images/placeholders/asset/small_square.png",
+     "path": "channel-project-list.ng-star-inserted > div.ng-star-inserted > projects-list.projects-list > div.gallery-grid > div.ng-tns-c57026603-1 > projects-list-item.gallery-grid-item > a.gallery-grid-link",
+     "box": {
+      "x": 256,
+      "y": 409,
+      "w": 232,
+      "h": 232,
+      "elW": 232,
+      "elH": 232
+     },
+     "nexusId": null,
+     "tag": "A",
+     "bgValue": "url(\"https://www.artstation.com/frontend_assets/assets/images/placeholders/asset/small_square.png\")",
+     "matchedForced": "exact",
+     "matchedPassive": "exact",
+     "capturedItem": {
+      "src": "https://www.artstation.com/frontend_assets/assets/images/placeholders/asset/small_square.png",
+      "originTag": "background",
+      "w": 232,
+      "h": 232
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-210",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://cdna.artstation.com/p/assets/covers/images/102/379/670/small_square/cycle-circle-cycle-circle-1.jpg?1789294318",
+     "path": "div.ng-star-inserted > projects-list.projects-list > div.gallery-grid > div.ng-tns-c57026603-1 > projects-list-item.gallery-grid-item > a.gallery-grid-link > img.d-block",
+     "box": {
+      "x": 258,
+      "y": 411,
+      "w": 228,
+      "h": 228,
+      "elW": 228,
+      "elH": 228
+     },
+     "nexusId": "nexus-media-149",
+     "naturalWidth": 800,
+     "inPicture": false,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://cdna.artstation.com/p/assets/covers/images/102/379/670/small_square/cycle-circle-cycle-circle-1.jpg?1789294318",
+      "originTag": "img",
+      "w": 800,
+      "h": 800
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-212",
+     "kind": "bg",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://www.artstation.com/frontend_assets/assets/images/placeholders/asset/small_square.png",
+     "path": "channel-project-list.ng-star-inserted > div.ng-star-inserted > projects-list.projects-list > div.gallery-grid > div.ng-tns-c57026603-1 > projects-list-item.gallery-grid-item > a.gallery-grid-link",
+     "box": {
+      "x": 488,
+      "y": 409,
+      "w": 232,
+      "h": 232,
+      "elW": 232,
+      "elH": 232
+     },
+     "nexusId": null,
+     "tag": "A",
+     "bgValue": "url(\"https://www.artstation.com/frontend_assets/assets/images/placeholders/asset/small_square.png\")",
+     "matchedForced": "exact",
+     "matchedPassive": "exact",
+     "capturedItem": {
+      "src": "https://www.artstation.com/frontend_assets/assets/images/placeholders/asset/small_square.png",
+      "originTag": "background",
+      "w": 232,
+      "h": 232
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-213",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://cdnb.artstation.com/p/assets/covers/images/102/386/777/small_square/olivier-bernard-olivier-bernard-ruric-thar-magecrusher-mtg-vignette-reality-fracture",
+     "path": "div.ng-star-inserted > projects-list.projects-list > div.gallery-grid > div.ng-tns-c57026603-1 > projects-list-item.gallery-grid-item > a.gallery-grid-link > img.d-block",
+     "box": {
+      "x": 490,
+      "y": 411,
+      "w": 228,
+      "h": 228,
+      "elW": 228,
+      "elH": 228
+     },
+     "nexusId": "nexus-media-151",
+     "naturalWidth": 800,
+     "inPicture": false,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://cdnb.artstation.com/p/assets/covers/images/102/386/777/small_square/olivier-bernard-olivier-bernard-ruric-thar-magecrusher-mtg-vignette-reality-fracture",
+      "originTag": "img",
+      "w": 800,
+      "h": 800
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-215",
+     "kind": "bg",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://www.artstation.com/frontend_assets/assets/images/placeholders/asset/small_square.png",
+     "path": "channel-project-list.ng-star-inserted > div.ng-star-inserted > projects-list.projects-list > div.gallery-grid > div.ng-tns-c57026603-1 > projects-list-item.gallery-grid-item > a.gallery-grid-link",
+     "box": {
+      "x": 720,
+      "y": 409,
+      "w": 232,
+      "h": 232,
+      "elW": 232,
+      "elH": 232
+     },
+     "nexusId": null,
+     "tag": "A",
+     "bgValue": "url(\"https://www.artstation.com/frontend_assets/assets/images/placeholders/asset/small_square.png\")",
+     "matchedForced": "exact",
+     "matchedPassive": "exact",
+     "capturedItem": {
+      "src": "https://www.artstation.com/frontend_assets/assets/images/placeholders/asset/small_square.png",
+      "originTag": "background",
+      "w": 232,
+      "h": 232
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-216",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://cdna.artstation.com/p/assets/images/images/102/387/970/small_square/yin-zhen-chu-void-3.jpg?1789320100",
+     "path": "div.ng-star-inserted > projects-list.projects-list > div.gallery-grid > div.ng-tns-c57026603-1 > projects-list-item.gallery-grid-item > a.gallery-grid-link > img.d-block",
+     "box": {
+      "x": 722,
+      "y": 411,
+      "w": 228,
+      "h": 228,
+      "elW": 228,
+      "elH": 228
+     },
+     "nexusId": "nexus-media-152",
+     "naturalWidth": 800,
+     "inPicture": false,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://cdna.artstation.com/p/assets/images/images/102/387/970/small_square/yin-zhen-chu-void-3.jpg?1789320100",
+      "originTag": "img",
+      "w": 800,
+      "h": 800
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-218",
+     "kind": "bg",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://www.artstation.com/frontend_assets/assets/images/placeholders/asset/small_square.png",
+     "path": "channel-project-list.ng-star-inserted > div.ng-star-inserted > projects-list.projects-list > div.gallery-grid > div.ng-tns-c57026603-1 > projects-list-item.gallery-grid-item > a.gallery-grid-link",
+     "box": {
+      "x": 952,
+      "y": 409,
+      "w": 232,
+      "h": 232,
+      "elW": 232,
+      "elH": 232
+     },
+     "nexusId": null,
+     "tag": "A",
+     "bgValue": "url(\"https://www.artstation.com/frontend_assets/assets/images/placeholders/asset/small_square.png\")",
+     "matchedForced": "exact",
+     "matchedPassive": "exact",
+     "capturedItem": {
+      "src": "https://www.artstation.com/frontend_assets/assets/images/placeholders/asset/small_square.png",
+      "originTag": "background",
+      "w": 232,
+      "h": 232
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-219",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://cdna.artstation.com/p/assets/covers/images/102/397/478/small_square/brian-valeza-brian-valeza-logo.jpg?1789354051",
+     "path": "div.ng-star-inserted > projects-list.projects-list > div.gallery-grid > div.ng-tns-c57026603-1 > projects-list-item.gallery-grid-item > a.gallery-grid-link > img.d-block",
+     "box": {
+      "x": 954,
+      "y": 411,
+      "w": 228,
+      "h": 228,
+      "elW": 228,
+      "elH": 228
+     },
+     "nexusId": "nexus-media-154",
+     "naturalWidth": 800,
+     "inPicture": false,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://cdna.artstation.com/p/assets/covers/images/102/397/478/small_square/brian-valeza-brian-valeza-logo.jpg?1789354051",
+      "originTag": "img",
+      "w": 800,
+      "h": 800
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-221",
+     "kind": "bg",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://www.artstation.com/frontend_assets/assets/images/placeholders/asset/small_square.png",
+     "path": "channel-project-list.ng-star-inserted > div.ng-star-inserted > projects-list.projects-list > div.gallery-grid > div.ng-tns-c57026603-1 > projects-list-item.gallery-grid-item > a.gallery-grid-link",
+     "box": {
+      "x": 1184,
+      "y": 409,
+      "w": 232,
+      "h": 232,
+      "elW": 232,
+      "elH": 232
+     },
+     "nexusId": null,
+     "tag": "A",
+     "bgValue": "url(\"https://www.artstation.com/frontend_assets/assets/images/placeholders/asset/small_square.png\")",
+     "matchedForced": "exact",
+     "matchedPassive": "exact",
+     "capturedItem": {
+      "src": "https://www.artstation.com/frontend_assets/assets/images/placeholders/asset/small_square.png",
+      "originTag": "background",
+      "w": 232,
+      "h": 232
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-222",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://cdna.artstation.com/p/assets/covers/images/102/396/062/small_square/zhipei-fu-zhipei-fu-cover04.jpg?1789347456",
+     "path": "div.ng-star-inserted > projects-list.projects-list > div.gallery-grid > div.ng-tns-c57026603-1 > projects-list-item.gallery-grid-item > a.gallery-grid-link > img.d-block",
+     "box": {
+      "x": 1186,
+      "y": 411,
+      "w": 228,
+      "h": 228,
+      "elW": 228,
+      "elH": 228
+     },
+     "nexusId": "nexus-media-155",
+     "naturalWidth": 800,
+     "inPicture": false,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://cdna.artstation.com/p/assets/covers/images/102/396/062/small_square/zhipei-fu-zhipei-fu-cover04.jpg?1789347456",
+      "originTag": "img",
+      "w": 800,
+      "h": 800
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-224",
+     "kind": "bg",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://www.artstation.com/frontend_assets/assets/images/placeholders/asset/small_square.png",
+     "path": "channel-project-list.ng-star-inserted > div.ng-star-inserted > projects-list.projects-list > div.gallery-grid > div.ng-tns-c57026603-1 > projects-list-item.gallery-grid-item > a.gallery-grid-link",
+     "box": {
+      "x": 24,
+      "y": 641,
+      "w": 232,
+      "h": 232,
+      "elW": 232,
+      "elH": 232
+     },
+     "nexusId": null,
+     "tag": "A",
+     "bgValue": "url(\"https://www.artstation.com/frontend_assets/assets/images/placeholders/asset/small_square.png\")",
+     "matchedForced": "exact",
+     "matchedPassive": "exact",
+     "capturedItem": {
+      "src": "https://www.artstation.com/frontend_assets/assets/images/placeholders/asset/small_square.png",
+      "originTag": "background",
+      "w": 232,
+      "h": 232
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-225",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://cdna.artstation.com/p/assets/covers/images/102/374/688/small_square/andrey-terentev-andrey-terentev.jpg?1789264585",
+     "path": "div.ng-star-inserted > projects-list.projects-list > div.gallery-grid > div.ng-tns-c57026603-1 > projects-list-item.gallery-grid-item > a.gallery-grid-link > img.d-block",
+     "box": {
+      "x": 26,
+      "y": 643,
+      "w": 228,
+      "h": 228,
+      "elW": 228,
+      "elH": 228
+     },
+     "nexusId": "nexus-media-157",
+     "naturalWidth": 800,
+     "inPicture": false,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://cdna.artstation.com/p/assets/covers/images/102/374/688/small_square/andrey-terentev-andrey-terentev.jpg?1789264585",
+      "originTag": "img",
+      "w": 800,
+      "h": 800
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-227",
+     "kind": "bg",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://www.artstation.com/frontend_assets/assets/images/placeholders/asset/small_square.png",
+     "path": "channel-project-list.ng-star-inserted > div.ng-star-inserted > projects-list.projects-list > div.gallery-grid > div.ng-tns-c57026603-1 > projects-list-item.gallery-grid-item > a.gallery-grid-link",
+     "box": {
+      "x": 256,
+      "y": 641,
+      "w": 232,
+      "h": 232,
+      "elW": 232,
+      "elH": 232
+     },
+     "nexusId": null,
+     "tag": "A",
+     "bgValue": "url(\"https://www.artstation.com/frontend_assets/assets/images/placeholders/asset/small_square.png\")",
+     "matchedForced": "exact",
+     "matchedPassive": "exact",
+     "capturedItem": {
+      "src": "https://www.artstation.com/frontend_assets/assets/images/placeholders/asset/small_square.png",
+      "originTag": "background",
+      "w": 232,
+      "h": 232
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-228",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://cdnb.artstation.com/p/assets/images/images/102/396/825/20260913205105/small_square/lzh-4.jpg?1789350665",
+     "path": "div.ng-star-inserted > projects-list.projects-list > div.gallery-grid > div.ng-tns-c57026603-1 > projects-list-item.gallery-grid-item > a.gallery-grid-link > img.d-block",
+     "box": {
+      "x": 258,
+      "y": 643,
+      "w": 228,
+      "h": 228,
+      "elW": 228,
+      "elH": 228
+     },
+     "nexusId": "nexus-media-159",
+     "naturalWidth": 800,
+     "inPicture": false,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://cdnb.artstation.com/p/assets/images/images/102/396/825/20260913205105/small_square/lzh-4.jpg?1789350665",
+      "originTag": "img",
+      "w": 800,
+      "h": 800
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-230",
+     "kind": "bg",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://www.artstation.com/frontend_assets/assets/images/placeholders/asset/small_square.png",
+     "path": "channel-project-list.ng-star-inserted > div.ng-star-inserted > projects-list.projects-list > div.gallery-grid > div.ng-tns-c57026603-1 > projects-list-item.gallery-grid-item > a.gallery-grid-link",
+     "box": {
+      "x": 488,
+      "y": 641,
+      "w": 232,
+      "h": 232,
+      "elW": 232,
+      "elH": 232
+     },
+     "nexusId": null,
+     "tag": "A",
+     "bgValue": "url(\"https://www.artstation.com/frontend_assets/assets/images/placeholders/asset/small_square.png\")",
+     "matchedForced": "exact",
+     "matchedPassive": "exact",
+     "capturedItem": {
+      "src": "https://www.artstation.com/frontend_assets/assets/images/placeholders/asset/small_square.png",
+      "originTag": "background",
+      "w": 232,
+      "h": 232
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-231",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://cdna.artstation.com/p/assets/covers/images/102/398/144/small_square/octopus-octopus.jpg?1789357426",
+     "path": "div.ng-star-inserted > projects-list.projects-list > div.gallery-grid > div.ng-tns-c57026603-1 > projects-list-item.gallery-grid-item > a.gallery-grid-link > img.d-block",
+     "box": {
+      "x": 490,
+      "y": 643,
+      "w": 228,
+      "h": 228,
+      "elW": 228,
+      "elH": 228
+     },
+     "nexusId": "nexus-media-161",
+     "naturalWidth": 800,
+     "inPicture": false,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://cdna.artstation.com/p/assets/covers/images/102/398/144/small_square/octopus-octopus.jpg?1789357426",
+      "originTag": "img",
+      "w": 800,
+      "h": 800
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-233",
+     "kind": "bg",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://www.artstation.com/frontend_assets/assets/images/placeholders/asset/small_square.png",
+     "path": "channel-project-list.ng-star-inserted > div.ng-star-inserted > projects-list.projects-list > div.gallery-grid > div.ng-tns-c57026603-1 > projects-list-item.gallery-grid-item > a.gallery-grid-link",
+     "box": {
+      "x": 720,
+      "y": 641,
+      "w": 232,
+      "h": 232,
+      "elW": 232,
+      "elH": 232
+     },
+     "nexusId": null,
+     "tag": "A",
+     "bgValue": "url(\"https://www.artstation.com/frontend_assets/assets/images/placeholders/asset/small_square.png\")",
+     "matchedForced": "exact",
+     "matchedPassive": "exact",
+     "capturedItem": {
+      "src": "https://www.artstation.com/frontend_assets/assets/images/placeholders/asset/small_square.png",
+      "originTag": "background",
+      "w": 232,
+      "h": 232
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-234",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://cdnb.artstation.com/p/assets/covers/images/102/396/653/small_square/zhipei-fu-zhipei-fu-cover03.jpg?1789349815",
+     "path": "div.ng-star-inserted > projects-list.projects-list > div.gallery-grid > div.ng-tns-c57026603-1 > projects-list-item.gallery-grid-item > a.gallery-grid-link > img.d-block",
+     "box": {
+      "x": 722,
+      "y": 643,
+      "w": 228,
+      "h": 228,
+      "elW": 228,
+      "elH": 228
+     },
+     "nexusId": "nexus-media-162",
+     "naturalWidth": 800,
+     "inPicture": false,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://cdnb.artstation.com/p/assets/covers/images/102/396/653/small_square/zhipei-fu-zhipei-fu-cover03.jpg?1789349815",
+      "originTag": "img",
+      "w": 800,
+      "h": 800
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-236",
+     "kind": "bg",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://www.artstation.com/frontend_assets/assets/images/placeholders/asset/small_square.png",
+     "path": "channel-project-list.ng-star-inserted > div.ng-star-inserted > projects-list.projects-list > div.gallery-grid > div.ng-tns-c57026603-1 > projects-list-item.gallery-grid-item > a.gallery-grid-link",
+     "box": {
+      "x": 952,
+      "y": 641,
+      "w": 232,
+      "h": 232,
+      "elW": 232,
+      "elH": 232
+     },
+     "nexusId": null,
+     "tag": "A",
+     "bgValue": "url(\"https://www.artstation.com/frontend_assets/assets/images/placeholders/asset/small_square.png\")",
+     "matchedForced": "exact",
+     "matchedPassive": "exact",
+     "capturedItem": {
+      "src": "https://www.artstation.com/frontend_assets/assets/images/placeholders/asset/small_square.png",
+      "originTag": "background",
+      "w": 232,
+      "h": 232
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-237",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://cdnb.artstation.com/p/assets/covers/images/102/278/215/small_square/artem-demura-artem-demura-props2.jpg?1788957883",
+     "path": "div.ng-star-inserted > projects-list.projects-list > div.gallery-grid > div.ng-tns-c57026603-1 > projects-list-item.gallery-grid-item > a.gallery-grid-link > img.d-block",
+     "box": {
+      "x": 954,
+      "y": 643,
+      "w": 228,
+      "h": 228,
+      "elW": 228,
+      "elH": 228
+     },
+     "nexusId": "nexus-media-163",
+     "naturalWidth": 800,
+     "inPicture": false,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://cdnb.artstation.com/p/assets/covers/images/102/278/215/small_square/artem-demura-artem-demura-props2.jpg?1788957883",
+      "originTag": "img",
+      "w": 800,
+      "h": 800
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-239",
+     "kind": "bg",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://www.artstation.com/frontend_assets/assets/images/placeholders/asset/small_square.png",
+     "path": "channel-project-list.ng-star-inserted > div.ng-star-inserted > projects-list.projects-list > div.gallery-grid > div.ng-tns-c57026603-1 > projects-list-item.gallery-grid-item > a.gallery-grid-link",
+     "box": {
+      "x": 1184,
+      "y": 641,
+      "w": 232,
+      "h": 232,
+      "elW": 232,
+      "elH": 232
+     },
+     "nexusId": null,
+     "tag": "A",
+     "bgValue": "url(\"https://www.artstation.com/frontend_assets/assets/images/placeholders/asset/small_square.png\")",
+     "matchedForced": "exact",
+     "matchedPassive": "exact",
+     "capturedItem": {
+      "src": "https://www.artstation.com/frontend_assets/assets/images/placeholders/asset/small_square.png",
+      "originTag": "background",
+      "w": 232,
+      "h": 232
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-240",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://cdna.artstation.com/p/assets/images/images/102/386/450/20260913111115/small_square/yin-zhen-chu-old-avatar-3.jpg?1789315875",
+     "path": "div.ng-star-inserted > projects-list.projects-list > div.gallery-grid > div.ng-tns-c57026603-1 > projects-list-item.gallery-grid-item > a.gallery-grid-link > img.d-block",
+     "box": {
+      "x": 1186,
+      "y": 643,
+      "w": 228,
+      "h": 228,
+      "elW": 228,
+      "elH": 228
+     },
+     "nexusId": "nexus-media-164",
+     "naturalWidth": 800,
+     "inPicture": false,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://cdna.artstation.com/p/assets/images/images/102/386/450/20260913111115/small_square/yin-zhen-chu-old-avatar-3.jpg?1789315875",
+      "originTag": "img",
+      "w": 800,
+      "h": 800
+     },
+     "dockHidden": null
+    }
+   ]
+  }
+ ],
+ "httpStatus": 200,
+ "finalUrl": "https://www.artstation.com/?sort_by=community&dimension=all",
+ "title": "ArtStation - All Channels",
+ "blockSignal": null,
+ "bodyTextLen": 1500,
+ "tabId": 321166419,
+ "closedShadow": {
+  "closedRoots": 0,
+  "openRoots": 75,
+  "mediaInClosed": {
+   "IMG": 0,
+   "VIDEO": 0,
+   "CANVAS": 0
+  },
+  "closedHosts": {}
+ },
+ "capturedByOriginTag": {
+  "img": 392,
+  "background": 2
+ },
+ "capturedSample": [
+  {
+   "src": "https://cdn.artstation.com/assets/logo-monochrome.svg",
+   "originTag": "img",
+   "w": 148,
+   "h": 150
+  },
+  {
+   "src": "https://cdn.artstation.com/assets/logo-epic-games.svg",
+   "originTag": "img",
+   "w": 129,
+   "h": 150
+  },
+  {
+   "src": "https://cdna.artstation.com/p/top_row_items/images/000/002/818/20260902160131/original/artstation-blog-header.webp?1788382891",
+   "originTag": "img",
+   "w": 890,
+   "h": 500
+  },
+  {
+   "src": "https://cdnb.artstation.com/p/top_row_items/images/000/002/817/20260831100609/original/top-row-x-final2-1.png?1788188769",
+   "originTag": "img",
+   "w": 890,
+   "h": 500
+  },
+  {
+   "src": "https://cdna.artstation.com/p/top_row_items/images/000/002/814/20260810134550/original/artstation-newsletter-570x200.png?1786387550",
+   "originTag": "img",
+   "w": 890,
+   "h": 500
+  },
+  {
+   "src": "https://cdnb.artstation.com/p/top_row_items/images/000/002/811/20260731122940/original/acbfr-artstation-toprowlinktoarticle-890x500-new.jpg?",
+   "originTag": "img",
+   "w": 890,
+   "h": 500
+  },
+  {
+   "src": "https://cdnb.artstation.com/p/top_row_items/images/000/002/809/20260727195412/original/giovani-magana-blog.png?1785200052",
+   "originTag": "img",
+   "w": 890,
+   "h": 500
+  },
+  {
+   "src": "https://cdnb.artstation.com/p/top_row_items/images/000/002/803/20260625165237/original/as-thumbnail.jpg?1782424357",
+   "originTag": "img",
+   "w": 890,
+   "h": 500
+  },
+  {
+   "src": "https://cdnb.artstation.com/p/top_row_items/images/000/002/799/20260618120155/original/marathon-artblast-890x500.jpg?1781802115",
+   "originTag": "img",
+   "w": 890,
+   "h": 500
+  },
+  {
+   "src": "https://cdna.artstation.com/p/top_row_items/images/000/002/798/20260617083617/original/unreal-engine-5-8-artstation-top-row-890x500-1.jpg?17",
+   "originTag": "img",
+   "w": 890,
+   "h": 500
+  },
+  {
+   "src": "https://cdnb.artstation.com/p/top_row_items/images/000/002/797/20260610093617/original/witchspire-art-blast-top-row.png?1781102177",
+   "originTag": "img",
+   "w": 890,
+   "h": 500
+  },
+  {
+   "src": "https://cdnb.artstation.com/p/top_row_items/images/000/002/795/20260609160828/original/soutoprow-2.jpg?1781039308",
+   "originTag": "img",
+   "w": 890,
+   "h": 500
+  },
+  {
+   "src": "https://cdnb.artstation.com/p/channels/covers/000/000/073/20200505111414/thumb/thumb.jpg?1588695254",
+   "originTag": "img",
+   "w": 488,
+   "h": 160
+  },
+  {
+   "src": "https://cdnb.artstation.com/p/channels/covers/000/000/105/20200505112355/thumb/thumb.jpg?1588695835",
+   "originTag": "img",
+   "w": 488,
+   "h": 160
+  },
+  {
+   "src": "https://cdnb.artstation.com/p/channels/covers/000/000/085/20200505143053/thumb/thumb.jpg?1588707053",
+   "originTag": "img",
+   "w": 488,
+   "h": 160
+  }
+ ],
+ "finishedAt": "2026-09-14T16:36:37.847Z"
+}

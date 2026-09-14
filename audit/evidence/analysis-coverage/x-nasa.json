@@ -1,0 +1,634 @@
+{
+ "site": "x-nasa",
+ "url": "https://x.com/NASA",
+ "headed": false,
+ "startedAt": "2026-09-14T16:29:15.965Z",
+ "errors": [],
+ "timing": {
+  "t0": {
+   "msAfterOpen": 2047,
+   "forcedOk": true,
+   "syncCount": 9,
+   "badge": "9"
+  },
+  "t15idle": {
+   "passiveUnion": 9,
+   "appends": 0,
+   "appendItems": 0,
+   "badge": "9"
+  },
+  "afterScroll3": {
+   "scrollY": 2562,
+   "passiveUnion": 9,
+   "appends": 0,
+   "appendItems": 0,
+   "badge": "9"
+  },
+  "final": {
+   "msAfterOpen": 43503,
+   "forcedUnion": 9,
+   "syncs": 5,
+   "appends": 0,
+   "appendItems": 0,
+   "badge": "9",
+   "dockImgEls": 9
+  }
+ },
+ "positions": [
+  {
+   "index": 0,
+   "scrollY": 0,
+   "scrollingTop": 0,
+   "docH": 3462,
+   "counters": {
+    "elementsWalked": 1550,
+    "shadowRootsOpen": 0,
+    "pseudoUnknownSize": 0,
+    "inlineSvgVisible": 1
+   },
+   "frames": [],
+   "capturedForced": 9,
+   "capturedPassive": 9,
+   "forcedOk": true,
+   "items": [
+    {
+     "nxcovId": "main-10",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://pbs.twimg.com/profile_banners/11348282/1788992290/600x200",
+     "path": "body > div.flex > div.flex > main.border-normal > div.h-[200px] > a.block > img.h-full",
+     "box": {
+      "x": 341,
+      "y": 53,
+      "w": 598,
+      "h": 200,
+      "elW": 598,
+      "elH": 200
+     },
+     "nexusId": "nexus-media-0",
+     "naturalWidth": 600,
+     "inPicture": false,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://pbs.twimg.com/profile_banners/11348282/1788992290/1500x500",
+      "originTag": "img",
+      "w": 600,
+      "h": 200
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-17",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://pbs.twimg.com/profile_images/1321163587679784960/0ZxKlEKB_400x400.jpg",
+     "path": "div.flex > div.@container > div.flex > div.relative > a.absolute > div.shrink-0 > img.size-full",
+     "box": {
+      "x": 361,
+      "y": 189,
+      "w": 128,
+      "h": 128,
+      "elW": 128,
+      "elH": 128
+     },
+     "nexusId": "nexus-media-1",
+     "naturalWidth": 400,
+     "inPicture": false,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://pbs.twimg.com/profile_images/1321163587679784960/0ZxKlEKB_400x400.jpg",
+      "originTag": "img",
+      "w": 400,
+      "h": 400
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-35",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://pbs.twimg.com/media/HR9k0dSW4AMngYx?format=webp&name=small",
+     "path": "div.flex > div.flex > div.relative > div.relative > div.h-full > a.block > img.w-full",
+     "box": {
+      "x": 406,
+      "y": 701,
+      "w": 516,
+      "h": 199,
+      "elW": 516,
+      "elH": 344
+     },
+     "nexusId": "nexus-media-2",
+     "naturalWidth": 600,
+     "inPicture": false,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://pbs.twimg.com/media/HR9k0dSW4AMngYx?format=webp&name=orig",
+      "originTag": "img",
+      "w": 600,
+      "h": 399
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-40",
+     "kind": "svg",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "",
+     "path": "div.flex > main.border-normal > aside.fixed > div.motion-safe:animate-ente > div.relative > span.animate-enter-fade > svg.pointer-events-none",
+     "box": {
+      "x": 671,
+      "y": 817,
+      "w": 102,
+      "h": 83,
+      "elW": 102,
+      "elH": 90
+     },
+     "nexusId": null,
+     "matchedForced": null,
+     "matchedPassive": null,
+     "capturedItem": null,
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-45",
+     "kind": "svgimage",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://abs.twimg.com/x-web/x-web/assets/tap-hand-BVP7TnyA.png",
+     "path": "span.animate-enter-fade > svg.pointer-events-none > g > g > g > g > image",
+     "box": {
+      "x": 697,
+      "y": 835,
+      "w": 76,
+      "h": 65,
+      "elW": 79,
+      "elH": 79
+     },
+     "nexusId": null,
+     "matchedForced": null,
+     "matchedPassive": null,
+     "capturedItem": null,
+     "dockHidden": null,
+     "missCategory": "svg-image-element",
+     "raw": {
+      "currentSrc": "",
+      "srcset": [],
+      "urls": []
+     },
+     "late": {
+      "matched": null,
+      "connected": true,
+      "nexusIdNow": null,
+      "naturalWidthNow": null
+     }
+    },
+    {
+     "nxcovId": "main-54",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://abs.twimg.com/x-web/x-web/assets/scan-to-get-app-qr-BrLDtiAI.svg",
+     "path": "html > body > button.border-normal > img.two-col:size-[112px]",
+     "box": {
+      "x": 1187,
+      "y": 696,
+      "w": 144,
+      "h": 144,
+      "elW": 144,
+      "elH": 144
+     },
+     "nexusId": "nexus-media-8",
+     "naturalWidth": 150,
+     "inPicture": false,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://abs.twimg.com/x-web/x-web/assets/scan-to-get-app-qr-BrLDtiAI.svg",
+      "originTag": "img",
+      "w": 150,
+      "h": 150
+     },
+     "dockHidden": null
+    }
+   ]
+  },
+  {
+   "index": 1,
+   "scrollY": 900,
+   "scrollingTop": 900,
+   "docH": 3462,
+   "counters": {
+    "elementsWalked": 1550,
+    "shadowRootsOpen": 0,
+    "pseudoUnknownSize": 0,
+    "inlineSvgVisible": 1
+   },
+   "frames": [],
+   "capturedForced": 9,
+   "capturedPassive": 9,
+   "forcedOk": true,
+   "items": [
+    {
+     "nxcovId": "main-35",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://pbs.twimg.com/media/HR9k0dSW4AMngYx?format=webp&name=small",
+     "path": "div.flex > div.flex > div.relative > div.relative > div.h-full > a.block > img.w-full",
+     "box": {
+      "x": 406,
+      "y": 0,
+      "w": 516,
+      "h": 145,
+      "elW": 516,
+      "elH": 344
+     },
+     "nexusId": "nexus-media-2",
+     "naturalWidth": 600,
+     "inPicture": false,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://pbs.twimg.com/media/HR9k0dSW4AMngYx?format=webp&name=orig",
+      "originTag": "img",
+      "w": 600,
+      "h": 399
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-70",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://pbs.twimg.com/media/HR8UlctXQAQ6J7-?format=webp&name=small",
+     "path": "div.flex > div.flex > div.relative > div.relative > div.h-full > a.block > img.w-full",
+     "box": {
+      "x": 406,
+      "y": 337,
+      "w": 516,
+      "h": 344,
+      "elW": 516,
+      "elH": 344
+     },
+     "nexusId": "nexus-media-3",
+     "naturalWidth": 600,
+     "inPicture": false,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://pbs.twimg.com/media/HR8UlctXQAQ6J7-?format=webp&name=orig",
+      "originTag": "img",
+      "w": 600,
+      "h": 399
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-85",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://pbs.twimg.com/media/HR4w-8PbMAAhg0k?format=webp&name=small",
+     "path": "div.flex > div.flex > div.relative > div.relative > div.h-full > a.block > img.w-full",
+     "box": {
+      "x": 406,
+      "y": 833,
+      "w": 516,
+      "h": 67,
+      "elW": 516,
+      "elH": 344
+     },
+     "nexusId": "nexus-media-4",
+     "naturalWidth": 600,
+     "inPicture": false,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://pbs.twimg.com/media/HR4w-8PbMAAhg0k?format=webp&name=orig",
+      "originTag": "img",
+      "w": 600,
+      "h": 399
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-40",
+     "kind": "svg",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "",
+     "path": "div.flex > main.border-normal > aside.fixed > div.motion-safe:animate-ente > div.relative > span.animate-enter-fade > svg.pointer-events-none",
+     "box": {
+      "x": 671,
+      "y": 817,
+      "w": 102,
+      "h": 83,
+      "elW": 102,
+      "elH": 90
+     },
+     "nexusId": null,
+     "matchedForced": null,
+     "matchedPassive": null,
+     "capturedItem": null,
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-45",
+     "kind": "svgimage",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://abs.twimg.com/x-web/x-web/assets/tap-hand-BVP7TnyA.png",
+     "path": "span.animate-enter-fade > svg.pointer-events-none > g > g > g > g > image",
+     "box": {
+      "x": 697,
+      "y": 835,
+      "w": 76,
+      "h": 65,
+      "elW": 79,
+      "elH": 79
+     },
+     "nexusId": null,
+     "matchedForced": null,
+     "matchedPassive": null,
+     "capturedItem": null,
+     "dockHidden": null,
+     "missCategory": "svg-image-element",
+     "raw": {
+      "currentSrc": "",
+      "srcset": [],
+      "urls": []
+     },
+     "late": {
+      "matched": null,
+      "connected": true,
+      "nexusIdNow": null,
+      "naturalWidthNow": null
+     }
+    },
+    {
+     "nxcovId": "main-54",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://abs.twimg.com/x-web/x-web/assets/scan-to-get-app-qr-BrLDtiAI.svg",
+     "path": "html > body > button.border-normal > img.two-col:size-[112px]",
+     "box": {
+      "x": 1187,
+      "y": 696,
+      "w": 144,
+      "h": 144,
+      "elW": 144,
+      "elH": 144
+     },
+     "nexusId": "nexus-media-8",
+     "naturalWidth": 150,
+     "inPicture": false,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://abs.twimg.com/x-web/x-web/assets/scan-to-get-app-qr-BrLDtiAI.svg",
+      "originTag": "img",
+      "w": 150,
+      "h": 150
+     },
+     "dockHidden": null
+    }
+   ]
+  },
+  {
+   "index": 2,
+   "scrollY": 1800,
+   "scrollingTop": 1800,
+   "docH": 3462,
+   "counters": {
+    "elementsWalked": 1550,
+    "shadowRootsOpen": 0,
+    "pseudoUnknownSize": 0,
+    "inlineSvgVisible": 1
+   },
+   "frames": [],
+   "capturedForced": 9,
+   "capturedPassive": 9,
+   "forcedOk": true,
+   "items": [
+    {
+     "nxcovId": "main-85",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://pbs.twimg.com/media/HR4w-8PbMAAhg0k?format=webp&name=small",
+     "path": "div.flex > div.flex > div.relative > div.relative > div.h-full > a.block > img.w-full",
+     "box": {
+      "x": 406,
+      "y": 0,
+      "w": 516,
+      "h": 277,
+      "elW": 516,
+      "elH": 344
+     },
+     "nexusId": "nexus-media-4",
+     "naturalWidth": 600,
+     "inPicture": false,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://pbs.twimg.com/media/HR4w-8PbMAAhg0k?format=webp&name=orig",
+      "originTag": "img",
+      "w": 600,
+      "h": 399
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-108",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://pbs.twimg.com/media/HR3fpy4WEAUie_u?format=webp&name=small",
+     "path": "div.group/carousel > div.scrollbar-hide > div.border-normal > div.relative > div.h-full > a.block > img.h-full",
+     "box": {
+      "x": 406,
+      "y": 469,
+      "w": 412,
+      "h": 350,
+      "elW": 412,
+      "elH": 350
+     },
+     "nexusId": "nexus-media-5",
+     "naturalWidth": 600,
+     "inPicture": false,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://pbs.twimg.com/media/HR3fpy4WEAUie_u?format=webp&name=orig",
+      "originTag": "img",
+      "w": 600,
+      "h": 411
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-114",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://pbs.twimg.com/media/HR3fqCFXQAsLpqb?format=webp&name=small",
+     "path": "div.group/carousel > div.scrollbar-hide > div.border-normal > div.relative > div.h-full > a.block > img.h-full",
+     "box": {
+      "x": 824,
+      "y": 469,
+      "w": 115,
+      "h": 350,
+      "elW": 412,
+      "elH": 350
+     },
+     "nexusId": "nexus-media-6",
+     "naturalWidth": 600,
+     "inPicture": false,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://pbs.twimg.com/media/HR3fqCFXQAsLpqb?format=webp&name=orig",
+      "originTag": "img",
+      "w": 600,
+      "h": 463
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-40",
+     "kind": "svg",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "",
+     "path": "div.flex > main.border-normal > aside.fixed > div.motion-safe:animate-ente > div.relative > span.animate-enter-fade > svg.pointer-events-none",
+     "box": {
+      "x": 671,
+      "y": 817,
+      "w": 102,
+      "h": 83,
+      "elW": 102,
+      "elH": 90
+     },
+     "nexusId": null,
+     "matchedForced": null,
+     "matchedPassive": null,
+     "capturedItem": null,
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-54",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://abs.twimg.com/x-web/x-web/assets/scan-to-get-app-qr-BrLDtiAI.svg",
+     "path": "html > body > button.border-normal > img.two-col:size-[112px]",
+     "box": {
+      "x": 1187,
+      "y": 696,
+      "w": 144,
+      "h": 144,
+      "elW": 144,
+      "elH": 144
+     },
+     "nexusId": "nexus-media-8",
+     "naturalWidth": 150,
+     "inPicture": false,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://abs.twimg.com/x-web/x-web/assets/scan-to-get-app-qr-BrLDtiAI.svg",
+      "originTag": "img",
+      "w": 150,
+      "h": 150
+     },
+     "dockHidden": null
+    }
+   ]
+  }
+ ],
+ "httpStatus": 200,
+ "finalUrl": "https://x.com/NASA",
+ "title": "NASA (@NASA) / X",
+ "blockSignal": null,
+ "bodyTextLen": 1500,
+ "tabId": 321166409,
+ "closedShadow": {
+  "closedRoots": 0,
+  "openRoots": 0,
+  "mediaInClosed": {
+   "IMG": 0,
+   "VIDEO": 0,
+   "CANVAS": 0
+  },
+  "closedHosts": {}
+ },
+ "capturedByOriginTag": {
+  "img": 9
+ },
+ "capturedSample": [
+  {
+   "src": "https://pbs.twimg.com/profile_banners/11348282/1788992290/1500x500",
+   "originTag": "img",
+   "w": 600,
+   "h": 200
+  },
+  {
+   "src": "https://pbs.twimg.com/profile_images/1321163587679784960/0ZxKlEKB_400x400.jpg",
+   "originTag": "img",
+   "w": 400,
+   "h": 400
+  },
+  {
+   "src": "https://pbs.twimg.com/media/HR9k0dSW4AMngYx?format=webp&name=orig",
+   "originTag": "img",
+   "w": 600,
+   "h": 399
+  },
+  {
+   "src": "https://pbs.twimg.com/media/HR8UlctXQAQ6J7-?format=webp&name=orig",
+   "originTag": "img",
+   "w": 600,
+   "h": 399
+  },
+  {
+   "src": "https://pbs.twimg.com/media/HR4w-8PbMAAhg0k?format=webp&name=orig",
+   "originTag": "img",
+   "w": 600,
+   "h": 399
+  },
+  {
+   "src": "https://pbs.twimg.com/media/HR3fpy4WEAUie_u?format=webp&name=orig",
+   "originTag": "img",
+   "w": 600,
+   "h": 411
+  },
+  {
+   "src": "https://pbs.twimg.com/media/HR3fqCFXQAsLpqb?format=webp&name=orig",
+   "originTag": "img",
+   "w": 600,
+   "h": 463
+  },
+  {
+   "src": "https://pbs.twimg.com/media/HRtS8ZFWMAAePQs?format=webp&name=orig",
+   "originTag": "img",
+   "w": 600,
+   "h": 477
+  },
+  {
+   "src": "https://abs.twimg.com/x-web/x-web/assets/scan-to-get-app-qr-BrLDtiAI.svg",
+   "originTag": "img",
+   "w": 150,
+   "h": 150
+  }
+ ],
+ "finishedAt": "2026-09-14T16:30:16.106Z"
+}

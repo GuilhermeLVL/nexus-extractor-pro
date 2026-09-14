@@ -1,0 +1,48 @@
+{
+ "site": "youtube-watch",
+ "url": "https://www.youtube.com/watch?v=jNQXAC9IVRw",
+ "headed": false,
+ "errors": [],
+ "title": "Me at the zoo - YouTube",
+ "simulated": {
+  "captured": 65,
+  "afterDedup": 65,
+  "dedupDropped": 0,
+  "minSizeHidden": 8,
+  "expectedGrid": 57,
+  "minSizeSamples": [
+   "48x48 https://yt3.ggpht.com/uI3VE4PVqvCy0xnWLqMJnEzyBUm3T8VHOCp4ee-1RxdHqKXCdUE_qXYQnpf9AfuEoIPactVyDhM=s4",
+   "30x20 https://www.gstatic.com/youtube/img/watch/yt_favicon_ringo2.png",
+   "48x48 https://yt3.ggpht.com/a/default-user=s48-c-k-c0x00ffffff-no-rj",
+   "36x36 https://yt3.ggpht.com/jWc-ryRnxJF6NlGry-1dUQ-sKks9RLjoGkkAihG7H97TH-4qYFHl_mP4I7NRHnznhhgwvDAhUeU=s8",
+   "36x36 https://yt3.ggpht.com/rjlSun6-0BKQY3Fs2DZkKPZSvBjrfZrIpwEdVlxVTrmR1bpa-nA6fK-s6X0V8_qOb8anmGFx5g=s88",
+   "36x36 https://yt3.ggpht.com/eq2uvbAota7BYZ2JmpVH5hAOMl5EviC-UmXbG4IVob91Fg8hNz8heS8tSSTrklP5IwFn3Im3Uek=s8",
+   "36x36 https://yt3.ggpht.com/ytc/AIdro_namTJrSuMiu1I6rruLNWbcuh3_dCBFRsG5oIK7atmR_xs=s88-c-k-c0x00ffffff-no",
+   "36x36 https://yt3.ggpht.com/qNjAcbzqBCLbLGZNXVYxCNIG3PNXC6XGs-nKZHvIm3Ntz7D-v4SxYwkkyU8MjuUxsAcwIyKe5Y4=s8"
+  ]
+ },
+ "byOriginTag": {
+  "img": 51,
+  "youtube_video": 1,
+  "background": 13
+ },
+ "grid": {
+  "counterDeN": null,
+  "tiles": 57,
+  "imgState": {
+   "total": 57,
+   "loaded": 57,
+   "hiddenAfterError": 0,
+   "pending": 0
+  },
+  "fallbackTiles": 0,
+  "fallbackTexts": [],
+  "videoTiles": 0,
+  "streamTextTiles": 0,
+  "failedHosts": {},
+  "retryAttrs": {
+   "0": 57
+  }
+ },
+ "badge": "65"
+}

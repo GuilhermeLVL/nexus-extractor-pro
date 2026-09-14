@@ -1,0 +1,109 @@
+{
+ "site": "youtube-home",
+ "url": "https://www.youtube.com/",
+ "headed": false,
+ "startedAt": "2026-09-14T16:29:18.378Z",
+ "errors": [],
+ "timing": {
+  "t0": {
+   "msAfterOpen": 2152,
+   "forcedOk": true,
+   "syncCount": 0,
+   "badge": ""
+  },
+  "t15idle": {
+   "passiveUnion": 0,
+   "appends": 0,
+   "appendItems": 0,
+   "badge": ""
+  },
+  "afterScroll3": {
+   "scrollY": 0,
+   "passiveUnion": 0,
+   "appends": 0,
+   "appendItems": 0,
+   "badge": ""
+  },
+  "final": {
+   "msAfterOpen": 43371,
+   "forcedUnion": 0,
+   "syncs": 5,
+   "appends": 0,
+   "appendItems": 0,
+   "badge": "",
+   "dockImgEls": 0
+  }
+ },
+ "positions": [
+  {
+   "index": 0,
+   "scrollY": 0,
+   "scrollingTop": 0,
+   "docH": 900,
+   "counters": {
+    "elementsWalked": 2317,
+    "shadowRootsOpen": 0,
+    "pseudoUnknownSize": 0,
+    "inlineSvgVisible": 0
+   },
+   "frames": [],
+   "capturedForced": 0,
+   "capturedPassive": 0,
+   "forcedOk": true,
+   "items": []
+  },
+  {
+   "index": 1,
+   "scrollY": 0,
+   "scrollingTop": 0,
+   "docH": 900,
+   "counters": {
+    "elementsWalked": 2317,
+    "shadowRootsOpen": 0,
+    "pseudoUnknownSize": 0,
+    "inlineSvgVisible": 0
+   },
+   "frames": [],
+   "capturedForced": 0,
+   "capturedPassive": 0,
+   "forcedOk": true,
+   "items": []
+  },
+  {
+   "index": 2,
+   "scrollY": 0,
+   "scrollingTop": 0,
+   "docH": 900,
+   "counters": {
+    "elementsWalked": 2317,
+    "shadowRootsOpen": 0,
+    "pseudoUnknownSize": 0,
+    "inlineSvgVisible": 0
+   },
+   "frames": [],
+   "capturedForced": 0,
+   "capturedPassive": 0,
+   "forcedOk": true,
+   "items": []
+  }
+ ],
+ "httpStatus": 200,
+ "finalUrl": "https://www.youtube.com/",
+ "title": "YouTube",
+ "blockSignal": null,
+ "bodyTextLen": 578,
+ "tabId": 490888833,
+ "closedShadow": {
+  "closedRoots": 0,
+  "openRoots": 0,
+  "mediaInClosed": {
+   "IMG": 0,
+   "VIDEO": 0,
+   "CANVAS": 0
+  },
+  "closedHosts": {}
+ },
+ "capturedByOriginTag": {},
+ "capturedSample": [],
+ "finishedAt": "2026-09-14T16:30:18.128Z"
+}

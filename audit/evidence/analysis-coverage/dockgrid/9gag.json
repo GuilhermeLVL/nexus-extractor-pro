@@ -1,0 +1,42 @@
+{
+ "site": "9gag",
+ "url": "https://9gag.com/",
+ "headed": false,
+ "errors": [],
+ "title": "9GAG - Best Funny Memes and Breaking News",
+ "simulated": {
+  "captured": 36,
+  "afterDedup": 36,
+  "dedupDropped": 0,
+  "minSizeHidden": 2,
+  "expectedGrid": 34,
+  "minSizeSamples": [
+   "40x40 https://9gag.com/s/fab0aa49/f2c475899f37df04d227486f1c1dec73267273c1/static/dist/es8/web/img/sprite.",
+   "72x48 https://9gag.com/s/fab0aa49/f2c475899f37df04d227486f1c1dec73267273c1/static/dist/es8/web/img/sprite-"
+  ]
+ },
+ "byOriginTag": {
+  "img": 31,
+  "background": 3,
+  "hls_stream": 2
+ },
+ "grid": {
+  "counterDeN": null,
+  "tiles": 34,
+  "imgState": {
+   "total": 32,
+   "loaded": 32,
+   "hiddenAfterError": 0,
+   "pending": 0
+  },
+  "fallbackTiles": 0,
+  "fallbackTexts": [],
+  "videoTiles": 0,
+  "streamTextTiles": 2,
+  "failedHosts": {},
+  "retryAttrs": {
+   "0": 32
+  }
+ },
+ "badge": "34"
+}

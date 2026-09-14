@@ -1,0 +1,533 @@
+{
+  "runAt": "2026-09-14T16:29:34.307Z",
+  "site": {
+    "name": "wikipedia-machado",
+    "url": "https://pt.wikipedia.org/wiki/Machado_de_Assis"
+  },
+  "steps": {
+    "itemUnderTest": {
+      "src": "https://upload.wikimedia.org/wikipedia/commons/0/03/Morro_do_Livramento%2C_onde_Machado_nasceu.jpg?utm_source=pt.wikipedia.org&utm_campaign=parser&utm_content=thumbnail_unscaled",
+      "alt": "",
+      "title": "Morro do Livramento em fotografia antiga. A seta no canto superior direito mostra a casa onde Machado provavelmente nasceu e passou a infância",
+      "titleFromPage": false,
+      "w": 330,
+      "h": 249
+    },
+    "dossierReverseTab": {
+      "opened": true,
+      "tabLabels": [
+        "Dossie de Investigacao",
+        "Busca",
+        "Dossie",
+        "Coment."
+      ],
+      "reverseContentVisible": true,
+      "links": [
+        {
+          "label": "Google Lens",
+          "href": "https://lens.google.com/uploadbyurl?url=https%3A%2F%2Fupload.wikimedia.org%2Fwikipedia%2Fcommons%2F0%2F03%2FMorro_do_Livramento%252C_onde_Machado_nasceu.jpg%3Futm_source%3Dpt.wikipedia.org%26utm_campaign%3Dparser%26utm_content%3Dthumbnail_unscaled"
+        },
+        {
+          "label": "TinEye",
+          "href": "https://tineye.com/search?url=https%3A%2F%2Fupload.wikimedia.org%2Fwikipedia%2Fcommons%2F0%2F03%2FMorro_do_Livramento%252C_onde_Machado_nasceu.jpg%3Futm_source%3Dpt.wikipedia.org%26utm_campaign%3Dparser%26utm_content%3Dthumbnail_unscaled&sort=crawl_date&order=asc"
+        },
+        {
+          "label": "Yandex",
+          "href": "https://yandex.com/images/search?rpt=imageview&url=https%3A%2F%2Fupload.wikimedia.org%2Fwikipedia%2Fcommons%2F0%2F03%2FMorro_do_Livramento%252C_onde_Machado_nasceu.jpg%3Futm_source%3Dpt.wikipedia.org%26utm_campaign%3Dparser%26utm_content%3Dthumbnail_unscaled"
+        },
+        {
+          "label": "Bing Visual",
+          "href": "https://www.bing.com/images/searchbyimage?cbir=sbi&imgurl=https%3A%2F%2Fupload.wikimedia.org%2Fwikipedia%2Fcommons%2F0%2F03%2FMorro_do_Livramento%252C_onde_Machado_nasceu.jpg%3Futm_source%3Dpt.wikipedia.org%26utm_campaign%3Dparser%26utm_content%3Dthumbnail_unscaled"
+        }
+      ],
+      "uploadButtonEnabled": true,
+      "aiLabel": "Morro do Livramento em fotografia antiga. A seta no canto superior direito mostra a casa onde Machado provavelmente nasceu e passou a infância\n\n330x249\nSomente evidencias (sem IA)\nBusca\nDossie\nComent.",
+      "engineProbes": [
+        {
+          "label": "Google Lens",
+          "requested": "https://lens.google.com/uploadbyurl?url=https%3A%2F%2Fupload.wikimedia.org%2Fwikipedia%2Fcommons%2F0%2F03%2FMorro_do_Livramento%252C_onde_Machado_nasceu.jpg%3Futm_source%3Dpt.wikipedia.org%26utm_campaign%3Dparser%26utm_content%3Dthumbnail_unscaled",
+          "httpStatus": 200,
+          "finalUrl": "https://www.google.com/sorry/index?continue=https://www.google.com/search%3Fvsrid%3DCJeEical7LyoYRACGAEiJDhmMWYxYTViLTVkNDktNDIzZi1hYTIzLTU0M2VlNmU4Yjg0NTKBASICY2coGEJzCi5sZmUtZHVtbXk6ODE1MmU5OTYtZDcxOC00OGZiLWI2YmQtMWUxMTIyMzQ0ZWMzEkEKPy9ibnMvY2cvYm9yZy9jZy9ibnMvbGVucy1mcm9udGVuZC1hcGkvcHJvZC5sZW5zLWZyb250ZW5kLWFwaS83N1oECgJjZzimu7DUvu6WAw%26vsint%3DCAIqDAoCCAcSAggKGAEgATojChYNAAAAPxUAAAA_HQAAgD8lAACAPzABEI0DGKsCJQAAgD8%26udm%3D26%26lns_mode%3Dun%26source%3Dlns.web.ukn%26vsdim%3D397,299%26gsessionid%3DLrEEHQzXAVQYVqurqZueYXj7gE7sIvhNgy2oYVefCWasPEnJcrIXrA%26lsessionid%3DqNhMDqn9LRiC5i5lTQCoHnFMhtJw2X5iYmNuhXkq3AU1Y8Cn1C1Rpg%26lns_surface%3D26%26lns_vfs%3De%26sei%3DiiCoaoPcLs7T1sQP_tLJiAY&q=EhAoBCSIcIIk8L3MvfmGrRf0GIvBoNUGIjBgbHNlbK7PIH--4a6G-5AhNHnsl4QBwnzUHthomQgWIvNNVLu1OYM-kT19xEG_rMcyAVJaAUM",
+          "title": "https://www.google.com/search?vsrid=CJeEical7LyoYRACGAEiJDhmMWYxYTViLTVkNDktNDIzZi1hYTIzLTU0M2VlNmU4Yjg0NTKBASICY2coGEJzCi5sZmUtZHVtbXk6ODE1MmU5OTYtZDcxOC00OGZiLWI2YmQtMWUxMTIyMzQ0ZWMzEkEKPy9ibnMvY2cvYm9yZy9jZy9ibnMvbGVucy1mcm9udGVuZC1hcGkvcHJvZC5sZW5zLWZyb250ZW5kLWFwaS83N1oECgJjZzimu7DUvu6WAw&vsint=CAIqDAoCCAcSAggKGAEgATojChYNAAAAPxUAAAA_HQAAgD8lAACAPzABEI0DGKsCJQAAgD8&udm=26&lns_mode=un&source=lns.web.ukn&vsdim=397,299&gsessionid=LrEEHQzXAVQYVqurqZueYXj7gE7sIvhNgy2oYVefCWasPEnJcrIXrA&lsessionid=qNhMDqn9LRiC5i5lTQCoHnFMhtJw2X5iYmNuhXkq3AU1Y8Cn1C1Rpg&lns_surface=26&lns_vfs=e&sei=iiCoaoPcLs7T1sQP_tLJiAY",
+          "bodyExcerpt": " Sobre esta página Nossos sistemas detectaram tráfego incomum na sua rede de computadores. Esta página verifica se é realmente você, e não um robô, que está enviando as solicitações. Por que isso aconteceu? Endereço IP: 2804:2488:7082:24f0:bdcc:bdf9:86ad:17f4 Hora: 2026-09-14T16:27:55Z URL: https://www.google.com/search?vsrid=CJeEical7LyoYRACGAEiJDhmMWYxYTViLTVkNDktNDIzZi1hYTIzLTU0M2VlNmU4Yjg0NTKB",
+          "errorSignals": [
+            "tráfego incomum"
+          ],
+          "shot": "shots/t2-engine-dossier-Google_Lens.png"
+        },
+        {
+          "label": "TinEye",
+          "requested": "https://tineye.com/search?url=https%3A%2F%2Fupload.wikimedia.org%2Fwikipedia%2Fcommons%2F0%2F03%2FMorro_do_Livramento%252C_onde_Machado_nasceu.jpg%3Futm_source%3Dpt.wikipedia.org%26utm_campaign%3Dparser%26utm_content%3Dthumbnail_unscaled&sort=crawl_date&order=asc",
+          "httpStatus": 200,
+          "finalUrl": "https://tineye.com/search/ad52619d0fe8c6c66ca5f2e2d6eeca3b740fd788?sort=crawl_date&order=asc&page=1",
+          "title": "TinEye - Search",
+          "bodyExcerpt": "Upload an image Enter a link to an image to search for 5 results TinEye searched 85.7 billion images for: upload.wikimedia.org/wikipedia/commons/0/03/Morro_do_Livramento%2C_onde_Machado_nasceu.jpg?utm_source=pt.wikipedia.org&utm_campaign=parser&utm_content=thumbnail_unscaled First indexed by TinEye on October 10, 2012 Result filters Show only the 1 result found in stock Oldest Filter by website Co",
+          "errorSignals": [],
+          "shot": "shots/t2-engine-dossier-TinEye.png"
+        },
+        {
+          "label": "Yandex",
+          "requested": "https://yandex.com/images/search?rpt=imageview&url=https%3A%2F%2Fupload.wikimedia.org%2Fwikipedia%2Fcommons%2F0%2F03%2FMorro_do_Livramento%252C_onde_Machado_nasceu.jpg%3Futm_source%3Dpt.wikipedia.org%26utm_campaign%3Dparser%26utm_content%3Dthumbnail_unscaled",
+          "httpStatus": 200,
+          "finalUrl": "https://yandex.com/showcaptcha?cc=1&form-fb-hint=2.4&mt=845B5F1C9D29F1E2DC11E2201D4C621B4DF4DA1B8F57EC9F41B5ED33DAFD64DD79AAFF2C4B3B084EB5B71292849158AA5C823589EC87A087B85D3C10A97F12E7026F4B015333A32F1FA017542841FDB205A74A30788220F98A1995185D8E852ED4056E3579114E7F398628A3B8F536575799F1C57A20E0C2FD83E5E8FCFEFB7C743BCBCE7F8892B544C7E06DE3DB5C8F0DCD901DB600894B3EC1C830DA99DFEC7719EC40ACB080F9603927011C148C702EEE5B8C08EBA9C0EC50BDDBF78709F81EC9D97C32A6AF6F0346A010ECE7CA7768F250E517EDF41B290FD07CEAB4EE88C0BEC254D5841DC8E29CD143A4F06FE24F416B06374D2DDB19AF408478F087C89A6AA5C8792156482772F873&retpath=aHR0cHM6Ly95YW5kZXguY29tL2ltYWdlcy9zZWFyY2g_cnB0PWltYWdldmlldyZ1cmw9aHR0cHMlM0ElMkYlMkZ1cGxvYWQud2lraW1lZGlhLm9yZyUyRndpa2lwZWRpYSUyRmNvbW1vbnMlMkYwJTJGMDMlMkZNb3Jyb19kb19MaXZyYW1lbnRvJTI1MkNfb25kZV9NYWNoYWRvX25hc2NldS5qcGclM0Z1dG1fc291cmNlJTNEcHQud2lraXBlZGlhLm9yZyUyNnV0bV9jYW1wYWlnbiUzRHBhcnNlciUyNnV0bV9jb250ZW50JTNEdGh1bWJuYWlsX3Vuc2NhbGVk_e90b3d97ed58b4d87d71184d106574d9&t=2%252F1789403296%252F2f2399a43d6d58054a8d2c46f458cc2a&u=9404357998883398982&s=634cf6f919ef416eee268da882c0bf28",
+          "title": "Are you not a robot?",
+          "bodyExcerpt": "Please confirm that you are not a robot We're sorry, but it looks like requests sent from your device are automated. Why might this happen? I'm not a robot Press to continue Yandex SmartCaptcha If you have any problems, please use the feedback form 9404357998883398982:1789403296",
+          "errorSignals": [
+            "not a robot",
+            "not a robot",
+            "Captcha"
+          ],
+          "shot": "shots/t2-engine-dossier-Yandex.png"
+        },
+        {
+          "label": "Bing Visual",
+          "requested": "https://www.bing.com/images/searchbyimage?cbir=sbi&imgurl=https%3A%2F%2Fupload.wikimedia.org%2Fwikipedia%2Fcommons%2F0%2F03%2FMorro_do_Livramento%252C_onde_Machado_nasceu.jpg%3Futm_source%3Dpt.wikipedia.org%26utm_campaign%3Dparser%26utm_content%3Dthumbnail_unscaled",
+          "httpStatus": 200,
+          "finalUrl": "https://www.bing.com/search?q=Ladeira+Da+Gamboa+Salvador+Hist%C3%B3ria&bcid=TueLrBGnHFsKGH0c5EZzaroVIQswR5drFvk&FORM=SBIESR&hq=1",
+          "title": "Ladeira Da Gamboa Salvador História - Pesquisar",
+          "bodyExcerpt": "A Microsoft e nossos fornecedores terceirizados usam cookies e tecnologias semelhantes para fornecer, manter e melhorar nossos serviços e anúncios. Se você concordar, usaremos esses dados para personalização de anúncios e análises associadas. Você pode selecionar 'Aceitar' para consentir com esses usos, 'Rejeitar' para recusar esses usos ou clicar em 'Mais opções' para revisar suas opções. Você po",
+          "errorSignals": [],
+          "shot": "shots/t2-engine-dossier-Bing_Visual.png"
+        }
+      ]
+    },
+    "consultarWikipedia": [
+      {
+        "query": "Machado de Assis",
+        "requestSeenFromPage": true,
+        "httpStatus": 200,
+        "article": "Machado de Assis",
+        "href": "https://pt.wikipedia.org/wiki/Machado_de_Assis",
+        "toast": "Artigo encontrado: Machado de Assis"
+      },
+      {
+        "query": "Einstein imaginação",
+        "requestSeenFromPage": true,
+        "httpStatus": 200,
+        "article": "Física",
+        "href": "https://pt.wikipedia.org/wiki/F%C3%ADsica",
+        "toast": null
+      }
+    ],
+    "consultarServerOffline": null,
+    "uploadReverse": {
+      "message": "Abertas 3 abas (tineye, baidu, lenso). A imagem sera inserida no campo de upload de cada site; confira cada aba. Alguns sites (ex.: Lenso) exigem que voce aceite os termos antes de buscar — a extensao nao aceita por voce.",
+      "stored": {
+        "nexus_upload_result_baidu_1789403442035": {
+          "at": 1789403453114,
+          "fileBytes": 28200,
+          "fileName": "nexus_busca_reversa.jpg",
+          "status": "injected",
+          "url": "https://graph.baidu.com/pcpage/index?tpl_from=pc"
+        },
+        "nexus_upload_result_lenso_1789403442035": {
+          "at": 1789403458823,
+          "status": "blocked-by-challenge",
+          "url": "https://lenso.ai/"
+        },
+        "nexus_upload_result_tineye_1789403442035": {
+          "at": 1789403458630,
+          "status": "blocked-by-challenge",
+          "url": "https://tineye.com/"
+        }
+      },
+      "tabs": [
+        {
+          "engine": "baidu",
+          "finalUrl": "https://graph.baidu.com/s?card_key=&entrance=GENERAL&extUiData%5BisLogoShow%5D=1&f=all&isLogoShow=1&session_id=3601611105308981375&sign=1261ae58c757de469a88e01789403331&tpl_from=pc",
+          "title": "百度识图搜索结果",
+          "excerpt": "识图一下 文字提取 解放双手的文档编辑神器来了！ 手机端拍照提取文字后，可一键传输到电脑端进行复制编辑。 知道啦 图中可能是老照片 相关商品 全部 图书 ￥275.00 浦东人家 1997-2006十年变迁图志 吴建平著 上海人民美术出版社 京东 ￥3.00 新工艺135 120 45黑白负片正冲反转冲洗套装简单易用效果好推荐 淘宝 ￥8.11 【旧影】抗战时期武汉会战日寇入侵广东作战老照片160张 淘宝 图片来源 八十本书环游地球｜巴西：《布拉斯·库巴斯死后的回忆》__财经头条__新浪财经 财"
+        },
+        {
+          "engine": "tineye",
+          "finalUrl": "https://tineye.com/",
+          "title": "Um momento…",
+          "excerpt": "tineye.com Executando verificação de segurança Este site utiliza um serviço de segurança para proteção contra bots maliciosos. Esta página é exibida enquanto o site verifica se você não é um bot. Ray ID: a3b0c41e69b4ca7e Desempenho e segurança da Clo"
+        },
+        {
+          "engine": "lenso",
+          "finalUrl": "https://lenso.ai/",
+          "title": "Um momento…",
+          "excerpt": "lenso.ai Executando verificação de segurança Este site utiliza um serviço de segurança para proteção contra bots maliciosos. Esta página é exibida enquanto o site verifica se você não é um bot. Ray ID: a3b0c41ffd29705d Desempenho e segurança da Cloud"
+        }
+      ]
+    },
+    "inspectorResearcher": {
+      "paletteOpened": true,
+      "inspectorItemTitle": "Inspector Unificado",
+      "dorks": [
+        {
+          "label": "Frase Exata da Postagem",
+          "query": "\"Machado de Assis – Wikipédia, a enciclopédia livre\"",
+          "href": "https://www.google.com/search?q=%22Machado%20de%20Assis%20%E2%80%93%20Wikip%C3%A9dia%2C%20a%20enciclop%C3%A9dia%20livre%22"
+        },
+        {
+          "label": "Reddit Discussões & Repercussão",
+          "query": "site:reddit.com \"Machado de Assis Wikipédia a enciclop\"",
+          "href": "https://www.google.com/search?q=site%3Areddit.com%20%22Machado%20de%20Assis%20%20%20Wikip%C3%A9dia%20%20a%20enciclop%22"
+        },
+        {
+          "label": "Checagem de Fatos & Desinformação",
+          "query": "\"Machado de Assis Wikipédia a enc\" (factcheck OR checagem OR boato OR \"fake news\")",
+          "href": "https://www.google.com/search?q=%22Machado%20de%20Assis%20%20%20Wikip%C3%A9dia%20%20a%20enc%22%20(factcheck%20OR%20checagem%20OR%20boato%20OR%20%22fake%20news%22)"
+        },
+        {
+          "label": "Consultar Snapshots (Wayback Machine)",
+          "query": "https://pt.wikipedia.org/wiki/Machado_de_Assis",
+          "href": "https://web.archive.org/web/*/https%3A%2F%2Fpt.wikipedia.org%2Fwiki%2FMachado_de_Assis"
+        }
+      ],
+      "reverseLinks": [
+        {
+          "label": "",
+          "href": "https://web.archive.org/web/*/https%3A%2F%2Fpt.wikipedia.org%2Fwiki%2FMachado_de_Assis"
+        },
+        {
+          "label": "Google Lens",
+          "href": "https://lens.google.com/uploadbyurl?url=https%3A%2F%2Fpt.wikipedia.org%2Fstatic%2Fimages%2Ficons%2Fwikipedia.png"
+        },
+        {
+          "label": "TinEye",
+          "href": "https://tineye.com/search?url=https%3A%2F%2Fpt.wikipedia.org%2Fstatic%2Fimages%2Ficons%2Fwikipedia.png"
+        },
+        {
+          "label": "Yandex Visual",
+          "href": "https://yandex.com/images/search?rpt=imageview&url=https%3A%2F%2Fpt.wikipedia.org%2Fstatic%2Fimages%2Ficons%2Fwikipedia.png"
+        },
+        {
+          "label": "Wayback Machine",
+          "href": "https://web.archive.org/web/*/https%3A%2F%2Fpt.wikipedia.org%2Fwiki%2FMachado_de_Assis"
+        }
+      ],
+      "probes": [
+        {
+          "label": "Frase Exata da Postagem",
+          "requested": "https://www.google.com/search?q=%22Machado%20de%20Assis%20%E2%80%93%20Wikip%C3%A9dia%2C%20a%20enciclop%C3%A9dia%20livre%22",
+          "httpStatus": 200,
+          "finalUrl": "https://www.google.com/sorry/index?continue=https://www.google.com/search%3Fq%3D%2522Machado%2520de%2520Assis%2520%25E2%2580%2593%2520Wikip%25C3%25A9dia%252C%2520a%2520enciclop%25C3%25A9dia%2520livre%2522%26sei%3D4CCoaou9GsqW5OUP5N3ZsA8&q=EhAoBCSIcIIk8L3MvfmGrRf0GOHBoNUGIjDvpa-wnz7t_HhIkwVdJRanCFyWD-cbFSPk9dlt3Br67gsfTMjHcjrs8hYNXtAzRmgyAVJaAUM",
+          "title": "https://www.google.com/search?q=%22Machado%20de%20Assis%20%E2%80%93%20Wikip%C3%A9dia%2C%20a%20enciclop%C3%A9dia%20livre%22&sei=4CCoaou9GsqW5OUP5N3ZsA8",
+          "bodyExcerpt": " Sobre esta página Nossos sistemas detectaram tráfego incomum na sua rede de computadores. Esta página verifica se é realmente você, e não um robô, que está enviando as solicitações. Por que isso aconteceu? Endereço IP: 2804:2488:7082:24f0:bdcc:bdf9:86ad:17f4 Hora: 2026-09-14T16:29:21Z URL: https://www.google.com/search?q=%22Machado%20de%20Assis%20%E2%80%93%20Wikip%C3%A9dia%2C%20a%20enciclop%C3%A9",
+          "errorSignals": [
+            "tráfego incomum"
+          ],
+          "shot": "shots/t2-inspector-Frase_Exata_da_Postagem.png"
+        },
+        {
+          "label": "Reddit Discussões & Repercussão",
+          "requested": "https://www.google.com/search?q=site%3Areddit.com%20%22Machado%20de%20Assis%20%20%20Wikip%C3%A9dia%20%20a%20enciclop%22",
+          "httpStatus": 200,
+          "finalUrl": "https://www.google.com/sorry/index?continue=https://www.google.com/search%3Fq%3Dsite%253Areddit.com%2520%2522Machado%2520de%2520Assis%2520%2520%2520Wikip%25C3%25A9dia%2520%2520a%2520enciclop%2522%26sei%3D7CCoapqNEOfH5OUP4cmL6Ag&q=EhAoBCSIcIIk8L3MvfmGrRf0GO_BoNUGIjBB5EL88MJdPPT8nx2eQF_F_32w7u1X_zPhw9BWjiG8jVRvcTrTFUKt46PpEI2Qb80yAVJaAUM",
+          "title": "https://www.google.com/search?q=site%3Areddit.com%20%22Machado%20de%20Assis%20%20%20Wikip%C3%A9dia%20%20a%20enciclop%22&sei=7CCoapqNEOfH5OUP4cmL6Ag",
+          "bodyExcerpt": " Sobre esta página Nossos sistemas detectaram tráfego incomum na sua rede de computadores. Esta página verifica se é realmente você, e não um robô, que está enviando as solicitações. Por que isso aconteceu? Endereço IP: 2804:2488:7082:24f0:bdcc:bdf9:86ad:17f4 Hora: 2026-09-14T16:29:38Z URL: https://www.google.com/search?q=site%3Areddit.com%20%22Machado%20de%20Assis%20%20%20Wikip%C3%A9dia%20%20a%20",
+          "errorSignals": [
+            "tráfego incomum"
+          ],
+          "shot": "shots/t2-inspector-Reddit_Discuss_es_Repercuss_o.png"
+        },
+        {
+          "label": "Checagem de Fatos & Desinformação",
+          "requested": "https://www.google.com/search?q=%22Machado%20de%20Assis%20%20%20Wikip%C3%A9dia%20%20a%20enc%22%20(factcheck%20OR%20checagem%20OR%20boato%20OR%20%22fake%20news%22)",
+          "httpStatus": 200,
+          "finalUrl": "https://www.google.com/sorry/index?continue=https://www.google.com/search%3Fq%3D%2522Machado%2520de%2520Assis%2520%2520%2520Wikip%25C3%25A9dia%2520%2520a%2520enc%2522%2520(factcheck%2520OR%2520checagem%2520OR%2520boato%2520OR%2520%2522fake%2520news%2522)%26sei%3DACGoavizA9eJ5OUP8OOU4Q4&q=EhAoBCSIcIIk8L3MvfmGrRf0GIDCoNUGIjDQALWcvUtQ6DoXtebG7t0nVrAPRzmnOaIbY-Fg3ZeMx90L-DuDicLOKrrbQQTo33AyAVJaAUM",
+          "title": "https://www.google.com/search?q=%22Machado%20de%20Assis%20%20%20Wikip%C3%A9dia%20%20a%20enc%22%20(factcheck%20OR%20checagem%20OR%20boato%20OR%20%22fake%20news%22)&sei=ACGoavizA9eJ5OUP8OOU4Q4",
+          "bodyExcerpt": " Sobre esta página Nossos sistemas detectaram tráfego incomum na sua rede de computadores. Esta página verifica se é realmente você, e não um robô, que está enviando as solicitações. Por que isso aconteceu? Endereço IP: 2804:2488:7082:24f0:bdcc:bdf9:86ad:17f4 Hora: 2026-09-14T16:29:52Z URL: https://www.google.com/search?q=%22Machado%20de%20Assis%20%20%20Wikip%C3%A9dia%20%20a%20enc%22%20(factcheck%",
+          "errorSignals": [
+            "tráfego incomum"
+          ],
+          "shot": "shots/t2-inspector-Checagem_de_Fatos_Desinforma_o.png"
+        },
+        {
+          "label": "Consultar Snapshots (Wayback Machine)",
+          "requested": "https://web.archive.org/web/*/https%3A%2F%2Fpt.wikipedia.org%2Fwiki%2FMachado_de_Assis",
+          "httpStatus": 200,
+          "finalUrl": "https://web.archive.org/web/20260000000000*/https://pt.wikipedia.org/wiki/Machado_de_Assis",
+          "title": "Wayback Machine - Calendar of https://pt.wikipedia.org/wiki/Machado_de_Assis",
+          "bodyExcerpt": " TEXTS VIDEO AUDIO SOFTWARE IMAGES SIGN UP | LOG IN UPLOAD Sign up for free Log in ABOUT BLOG EVENTS PROJECTS HELP DONATE CONTACT JOBS VOLUNTEER DONATE Explore more than 1 trillion web pages saved over time × Clear CalendarCollectionsChangesSummarySite MapURLs Saved 262 times between October 21, 2004 and August 25, 2026. 1996 1997 1998 1999 2000 2001 2002 2003 2004 2005 2006 2007 2008 2009 2010 20",
+          "errorSignals": [],
+          "shot": "shots/t2-inspector-Consultar_Snapshots_Wayback_Ma.png"
+        },
+        {
+          "label": "",
+          "requested": "https://web.archive.org/web/*/https%3A%2F%2Fpt.wikipedia.org%2Fwiki%2FMachado_de_Assis",
+          "httpStatus": 200,
+          "finalUrl": "https://web.archive.org/web/20260000000000*/https://pt.wikipedia.org/wiki/Machado_de_Assis",
+          "title": "Wayback Machine - Calendar of https://pt.wikipedia.org/wiki/Machado_de_Assis",
+          "bodyExcerpt": " TEXTS VIDEO AUDIO SOFTWARE IMAGES SIGN UP | LOG IN UPLOAD Sign up for free Log in ABOUT BLOG EVENTS PROJECTS HELP DONATE CONTACT JOBS VOLUNTEER DONATE Explore more than 1 trillion web pages saved over time × Clear CalendarCollectionsChangesSummarySite MapURLs Saved 262 times between October 21, 2004 and August 25, 2026. 1996 1997 1998 1999 2000 2001 2002 2003 2004 2005 2006 2007 2008 2009 2010 20",
+          "errorSignals": [],
+          "shot": "shots/t2-inspector-x.png"
+        },
+        {
+          "label": "TinEye",
+          "requested": "https://tineye.com/search?url=https%3A%2F%2Fpt.wikipedia.org%2Fstatic%2Fimages%2Ficons%2Fwikipedia.png",
+          "httpStatus": 200,
+          "finalUrl": "https://tineye.com/search/ad52619d0fe8c6c66ca5f2e2d6eeca3b740fd788?sort=crawl_date&order=asc&page=1",
+          "title": "TinEye - Search",
+          "bodyExcerpt": "Upload an image Enter a link to an image to search for 5 results TinEye searched 85.7 billion images for: nexus_busca_reversa.jpg First indexed by TinEye on October 10, 2012 Result filters Show only the 1 result found in stock Oldest Filter by website Compare STOCK · SPONSORED alamy.com stock-photo-morro-do-livramento-onde-machado-nasceu-171742364.html - Sep 5, 2021 Compare commons.wikimedia.org w",
+          "errorSignals": [],
+          "shot": "shots/t2-inspector-TinEye.png"
+        },
+        {
+          "label": "Wayback Machine",
+          "requested": "https://web.archive.org/web/*/https%3A%2F%2Fpt.wikipedia.org%2Fwiki%2FMachado_de_Assis",
+          "httpStatus": 200,
+          "finalUrl": "https://web.archive.org/web/20260000000000*/https://pt.wikipedia.org/wiki/Machado_de_Assis",
+          "title": "Wayback Machine - Calendar of https://pt.wikipedia.org/wiki/Machado_de_Assis",
+          "bodyExcerpt": " TEXTS VIDEO AUDIO SOFTWARE IMAGES SIGN UP | LOG IN UPLOAD Sign up for free Log in ABOUT BLOG EVENTS PROJECTS HELP DONATE CONTACT JOBS VOLUNTEER DONATE Explore more than 1 trillion web pages saved over time × Clear CalendarCollectionsChangesSummarySite MapURLs Saved 262 times between October 21, 2004 and August 25, 2026. 1996 1997 1998 1999 2000 2001 2002 2003 2004 2005 2006 2007 2008 2009 2010 20",
+          "errorSignals": [],
+          "shot": "shots/t2-inspector-Wayback_Machine.png"
+        }
+      ]
+    },
+    "lensPanel": {
+      "activated": true,
+      "actionsVisible": false
+    },
+    "inlineBuscaWeb": {
+      "buttons": [
+        "\n        \n        Salvar\n      ",
+        "\n        \n        Nexus Lens\n      ",
+        "\n        \n        Busca Web\n      ",
+        "\n        \n        IA\n      ",
+        "\n        \n        Link\n      ",
+        "\n        \n        Salvar\n      ",
+        "\n        \n        Nexus Lens\n      ",
+        "\n        \n        Busca Web\n      ",
+        "\n        \n        IA\n      ",
+        "\n        \n        Link\n      ",
+        "\n        \n        Salvar\n      ",
+        "\n        \n        Nexus Lens\n      ",
+        "\n        \n        Busca Web\n      ",
+        "\n        \n        IA\n      ",
+        "\n        \n        Link\n      ",
+        "\n        \n        Salvar\n      ",
+        "\n        \n        Nexus Lens\n      ",
+        "\n        \n        Busca Web\n      ",
+        "\n        \n        IA\n      ",
+        "\n        \n        Link\n      ",
+        "\n        \n        Salvar\n      ",
+        "\n        \n        Nexus Lens\n      ",
+        "\n        \n        Busca Web\n      ",
+        "\n        \n        IA\n      ",
+        "\n        \n        Link\n      ",
+        "\n        \n        Salvar\n      ",
+        "\n        \n        Nexus Lens\n      ",
+        "\n        \n        Busca Web\n      ",
+        "\n        \n        IA\n      ",
+        "\n        \n        Link\n      ",
+        "\n        \n        Salvar\n      ",
+        "\n        \n        Nexus Lens\n      ",
+        "\n        \n        Busca Web\n      ",
+        "\n        \n        IA\n      ",
+        "\n        \n        Link\n      ",
+        "\n        \n        Salvar\n      ",
+        "\n        \n        Nexus Lens\n      ",
+        "\n        \n        Busca Web\n      ",
+        "\n        \n        IA\n      ",
+        "\n        \n        Link\n      ",
+        "\n        \n        Salvar\n      ",
+        "\n        \n        Nexus Lens\n      ",
+        "\n        \n        Busca Web\n      ",
+        "\n        \n        IA\n      ",
+        "\n        \n        Link\n      ",
+        "\n        \n        Salvar\n      ",
+        "\n        \n        Nexus Lens\n      ",
+        "\n        \n        Busca Web\n      ",
+        "\n        \n        IA\n      ",
+        "\n        \n        Link\n      ",
+        "\n        \n        Salvar\n      ",
+        "\n        \n        Nexus Lens\n      ",
+        "\n        \n        Busca Web\n      ",
+        "\n        \n        IA\n      ",
+        "\n        \n        Link\n      ",
+        "\n        \n        Salvar\n      ",
+        "\n        \n        Nexus Lens\n      ",
+        "\n        \n        Busca Web\n      ",
+        "\n        \n        IA\n      ",
+        "\n        \n        Link\n      ",
+        "\n        \n        Salvar\n      ",
+        "\n        \n        Nexus Lens\n      ",
+        "\n        \n        Busca Web\n      ",
+        "\n        \n        IA\n      ",
+        "\n        \n        Link\n      ",
+        "\n        \n        Salvar\n      ",
+        "\n        \n        Nexus Lens\n      ",
+        "\n        \n        Busca Web\n      ",
+        "\n        \n        IA\n      ",
+        "\n        \n        Link\n      ",
+        "\n        \n        Salvar\n      ",
+        "\n        \n        Nexus Lens\n      ",
+        "\n        \n        Busca Web\n      ",
+        "\n        \n        IA\n      ",
+        "\n        \n        Link\n      ",
+        "\n        \n        Salvar\n      ",
+        "\n        \n        Nexus Lens\n      ",
+        "\n        \n        Busca Web\n      ",
+        "\n        \n        IA\n      ",
+        "\n        \n        Link\n      ",
+        "\n        \n        Salvar\n      ",
+        "\n        \n        Nexus Lens\n      ",
+        "\n        \n        Busca Web\n      ",
+        "\n        \n        IA\n      ",
+        "\n        \n        Link\n      ",
+        "\n        \n        Salvar\n      ",
+        "\n        \n        Nexus Lens\n      ",
+        "\n        \n        Busca Web\n      ",
+        "\n        \n        IA\n      ",
+        "\n        \n        Link\n      ",
+        "\n        \n        Salvar\n      ",
+        "\n        \n        Nexus Lens\n      ",
+        "\n        \n        Busca Web\n      ",
+        "\n        \n        IA\n      ",
+        "\n        \n        Link\n      ",
+        "\n        \n        Salvar\n      ",
+        "\n        \n        Nexus Lens\n      ",
+        "\n        \n        Busca Web\n      ",
+        "\n        \n        IA\n      ",
+        "\n        \n        Link\n      ",
+        "\n        \n        Salvar\n      ",
+        "\n        \n        Nexus Lens\n      ",
+        "\n        \n        Busca Web\n      ",
+        "\n        \n        IA\n      ",
+        "\n        \n        Link\n      ",
+        "\n        \n        Salvar\n      ",
+        "\n        \n        Nexus Lens\n      ",
+        "\n        \n        Busca Web\n      ",
+        "\n        \n        IA\n      ",
+        "\n        \n        Link\n      ",
+        "\n        \n        Salvar\n      ",
+        "\n        \n        Nexus Lens\n      ",
+        "\n        \n        Busca Web\n      ",
+        "\n        \n        IA\n      ",
+        "\n        \n        Link\n      ",
+        "\n        \n        Salvar\n      ",
+        "\n        \n        Nexus Lens\n      ",
+        "\n        \n        Busca Web\n      ",
+        "\n        \n        IA\n      ",
+        "\n        \n        Link\n      ",
+        "\n        \n        Salvar\n      ",
+        "\n        \n        Nexus Lens\n      ",
+        "\n        \n        Busca Web\n      ",
+        "\n        \n        IA\n      ",
+        "\n        \n        Link\n      ",
+        "\n        \n        Salvar\n      ",
+        "\n        \n        Nexus Lens\n      ",
+        "\n        \n        Busca Web\n      ",
+        "\n        \n        IA\n      ",
+        "\n        \n        Link\n      ",
+        "\n        \n        Salvar\n      ",
+        "\n        \n        Nexus Lens\n      ",
+        "\n        \n        Busca Web\n      ",
+        "\n        \n        IA\n      ",
+        "\n        \n        Link\n      ",
+        "\n        \n        Salvar\n      ",
+        "\n        \n        Nexus Lens\n      ",
+        "\n        \n        Busca Web\n      ",
+        "\n        \n        IA\n      ",
+        "\n        \n        Link\n      ",
+        "\n        \n        Salvar\n      ",
+        "\n        \n        Nexus Lens\n      ",
+        "\n        \n        Busca Web\n      ",
+        "\n        \n        IA\n      ",
+        "\n        \n        Link\n      ",
+        "\n        \n        Salvar\n      ",
+        "\n        \n        Nexus Lens\n      ",
+        "\n        \n        Busca Web\n      ",
+        "\n        \n        IA\n      ",
+        "\n        \n        Link\n      ",
+        "\n        \n        Salvar\n      ",
+        "\n        \n        Nexus Lens\n      ",
+        "\n        \n        Busca Web\n      ",
+        "\n        \n        IA\n      ",
+        "\n        \n        Link\n      ",
+        "\n        \n        Salvar\n      ",
+        "\n        \n        Nexus Lens\n      ",
+        "\n        \n        Busca Web\n      ",
+        "\n        \n        IA\n      ",
+        "\n        \n        Link\n      ",
+        "\n        \n        Salvar\n      ",
+        "\n        \n        Nexus Lens\n      ",
+        "\n        \n        Busca Web\n      ",
+        "\n        \n        IA\n      ",
+        "\n        \n        Link\n      ",
+        "\n        \n        Salvar\n      ",
+        "\n        \n        Nexus Lens\n      ",
+        "\n        \n        Busca Web\n      ",
+        "\n        \n        IA\n      ",
+        "\n        \n        Link\n      ",
+        "\n        \n        Salvar\n      ",
+        "\n        \n        Nexus Lens\n      ",
+        "\n        \n        Busca Web\n      ",
+        "\n        \n        IA\n      ",
+        "\n        \n        Link\n      ",
+        "\n        \n        Salvar\n      ",
+        "\n        \n        Nexus Lens\n      ",
+        "\n        \n        Busca Web\n      ",
+        "\n        \n        IA\n      ",
+        "\n        \n        Link\n      ",
+        "\n        \n        Salvar\n      ",
+        "\n        \n        Nexus Lens\n      ",
+        "\n        \n        Busca Web\n      ",
+        "\n        \n        IA\n      ",
+        "\n        \n        Link\n      ",
+        "\n        \n        Salvar\n      ",
+        "\n        \n        Nexus Lens\n      ",
+        "\n        \n        Busca Web\n      ",
+        "\n        \n        IA\n      ",
+        "\n        \n        Link\n      ",
+        "\n        \n        Salvar\n      ",
+        "\n        \n        Nexus Lens\n      ",
+        "\n        \n        Busca Web\n      ",
+        "\n        \n        IA\n      ",
+        "\n        \n        Link\n      ",
+        "\n        \n        Salvar\n      ",
+        "\n        \n        Nexus Lens\n      ",
+        "\n        \n        Busca Web\n      ",
+        "\n        \n        IA\n      ",
+        "\n        \n        Link\n      ",
+        "\n        \n        Salvar\n      ",
+        "\n        \n        Nexus Lens\n      ",
+        "\n        \n        Busca Web\n      ",
+        "\n        \n        IA\n      ",
+        "\n        \n        Link\n      ",
+        "\n        \n        Salvar\n      ",
+        "\n        \n        Nexus Lens\n      ",
+        "\n        \n        Busca Web\n      ",
+        "\n        \n        IA\n      ",
+        "\n        \n        Link\n      ",
+        "\n        \n        Salvar\n      ",
+        "\n        \n        Nexus Lens\n      ",
+        "\n        \n        Busca Web\n      ",
+        "\n        \n        IA\n      ",
+        "\n        \n        Link\n      ",
+        "\n        \n        Salvar\n      ",
+        "\n        \n        Nexus Lens\n      ",
+        "\n        \n        Busca Web\n      ",
+        "\n        \n        IA\n      ",
+        "\n        \n        Link\n      ",
+        "\n        \n        Salvar\n      ",
+        "\n        \n        Nexus Lens\n      ",
+        "\n        \n        Busca Web\n      ",
+        "\n        \n        IA\n      ",
+        "\n        \n        Link\n      ",
+        "\n        \n        Salvar\n      ",
+        "\n        \n        Nexus Lens\n      ",
+        "\n        \n        Busca Web\n      ",
+        "\n        \n        IA\n      ",
+        "\n        \n        Link\n      "
+      ],
+      "buttonsCount": 230
+    },
+    "sidePanelInvestigar": {
+      "tabExists": true
+    }
+  },
+  "sectionErrors": {
+    "sidePanelInvestigar": "locator.click: Timeout 30000ms exceeded."
+  },
+  "console": [
+    "[error] Failed to load resource: net::ERR_CONNECTION_REFUSED"
+  ],
+  "network": [
+    "FAILED http://localhost:3008/api/osint/search-knowledge net::ERR_CONNECTION_REFUSED"
+  ]
+}

@@ -1,0 +1,47 @@
+{
+ "site": "artstation",
+ "url": "https://www.artstation.com/",
+ "headed": false,
+ "errors": [],
+ "title": "ArtStation - All Channels",
+ "simulated": {
+  "captured": 318,
+  "afterDedup": 318,
+  "dedupDropped": 0,
+  "minSizeHidden": 110,
+  "expectedGrid": 208,
+  "minSizeSamples": [
+   "40x40 https://cdnb.artstation.com/p/channels/icon_image/000/514/989/20260429040221/thumb/thumb.jpg?1777453",
+   "40x40 https://cdnb.artstation.com/p/channels/icon_image/000/174/543/20240814154055/thumb/thumb.jpg?1723668",
+   "40x40 https://cdnb.artstation.com/p/channels/icon_image/000/000/069/20230130125303/thumb/thumb.jpg?1675104",
+   "36x36 https://cdna.artstation.com/p/channels/icon_image/000/000/078/20221213135211/thumb/thumb.jpg?1670961",
+   "40x40 https://cdna.artstation.com/p/channels/icon_image/000/008/064/20241011144239/thumb/thumb.jpg?1728675",
+   "40x40 https://cdna.artstation.com/p/channels/icon_image/000/175/298/20241111111308/thumb/thumb.jpg?1731345",
+   "72x72 https://cdnb.artstation.com/p/users/avatars/002/917/237/medium/a9b98cbf7648b0bdd9afd4e1ee9091c3.jpg?",
+   "72x72 https://cdna.artstation.com/p/users/avatars/000/282/728/medium/1299c6ea817c9f1343f7791661c18998.jpg?"
+  ]
+ },
+ "byOriginTag": {
+  "img": 316,
+  "background": 2
+ },
+ "grid": {
+  "counterDeN": null,
+  "tiles": 208,
+  "imgState": {
+   "total": 208,
+   "loaded": 208,
+   "hiddenAfterError": 0,
+   "pending": 0
+  },
+  "fallbackTiles": 0,
+  "fallbackTexts": [],
+  "videoTiles": 0,
+  "streamTextTiles": 0,
+  "failedHosts": {},
+  "retryAttrs": {
+   "0": 208
+  }
+ },
+ "badge": "318"
+}

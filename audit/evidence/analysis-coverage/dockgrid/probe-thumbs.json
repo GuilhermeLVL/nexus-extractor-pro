@@ -1,0 +1,1508 @@
+{
+ "reddit-pics": {
+  "site": "reddit-pics",
+  "items": [
+   {
+    "originTag": "hls_stream",
+    "type": "video",
+    "thumbSrc": "",
+    "src": "https://v.redd.it/eidi5na440ih1/HLSPlaylist.m3u8?f=hd%2ChlsTrimLow%2ChlsSpecOrder2&v=1&a=1791996835%2CMzhmMGZjYmFmYWM5YmFhZTRmNjZjNjgzNDc0YjJjMTczODA4N2M0N2M4YzdhYWViODM3",
+    "inPage": [
+     null,
+     "error"
+    ],
+    "inDockNoReferrer": [
+     null,
+     "error"
+    ],
+    "inDockWithReferrer": [
+     null,
+     "error"
+    ],
+    "swFetch": [
+     null,
+     "200 application/x-mpegurl"
+    ]
+   },
+   {
+    "originTag": "network_video",
+    "type": "video",
+    "thumbSrc": "",
+    "src": "https://v.redd.it/eidi5na440ih1/CMAF_480.mp4",
+    "inPage": [
+     null,
+     "error"
+    ],
+    "inDockNoReferrer": [
+     null,
+     "error"
+    ],
+    "inDockWithReferrer": [
+     null,
+     "error"
+    ],
+    "swFetch": [
+     null,
+     "200 video/mp4"
+    ]
+   },
+   {
+    "originTag": "network_video",
+    "type": "video",
+    "thumbSrc": "",
+    "src": "https://v.redd.it/eidi5na440ih1/CMAF_AUDIO_128.mp4",
+    "inPage": [
+     null,
+     "error"
+    ],
+    "inDockNoReferrer": [
+     null,
+     "error"
+    ],
+    "inDockWithReferrer": [
+     null,
+     "error"
+    ],
+    "swFetch": [
+     null,
+     "200 video/mp4"
+    ]
+   },
+   {
+    "originTag": "network_video",
+    "type": "video",
+    "thumbSrc": "",
+    "src": "https://v.redd.it/eidi5na440ih1/CMAF_720.mp4",
+    "inPage": [
+     null,
+     "error"
+    ],
+    "inDockNoReferrer": [
+     null,
+     "error"
+    ],
+    "inDockWithReferrer": [
+     null,
+     "error"
+    ],
+    "swFetch": [
+     null,
+     "200 video/mp4"
+    ]
+   },
+   {
+    "originTag": "img",
+    "type": "img",
+    "w": 256,
+    "h": 256,
+    "thumbSrc": "",
+    "src": "https://b.thumbs.redditmedia.com/VZX_KQLnI1DPhlEZ07bIcLzwR1Win808RIt7zm49VIQ.png",
+    "inPage": [
+     null,
+     "ok 256x256"
+    ],
+    "inDockNoReferrer": [
+     null,
+     "ok 256x256"
+    ],
+    "inDockWithReferrer": [
+     null,
+     "ok 256x256"
+    ],
+    "swFetch": [
+     null,
+     "200 image/png"
+    ]
+   },
+   {
+    "originTag": "img",
+    "type": "img",
+    "w": 128,
+    "h": 128,
+    "thumbSrc": "",
+    "src": "https://emoji.redditmedia.com/ad1td4bx9ezz_t5_3nqvj/upvote",
+    "inPage": [
+     null,
+     "ok 128x128"
+    ],
+    "inDockNoReferrer": [
+     null,
+     "ok 128x128"
+    ],
+    "inDockWithReferrer": [
+     null,
+     "ok 128x128"
+    ],
+    "swFetch": [
+     null,
+     "200 image/png"
+    ]
+   },
+   {
+    "originTag": "img",
+    "type": "img",
+    "w": 256,
+    "h": 256,
+    "thumbSrc": "",
+    "src": "https://www.redditstatic.com/avatars/defaults/v2/avatar_default_6.png",
+    "inPage": [
+     null,
+     "ok 256x256"
+    ],
+    "inDockNoReferrer": [
+     null,
+     "ok 256x256"
+    ],
+    "inDockWithReferrer": [
+     null,
+     "ok 256x256"
+    ],
+    "swFetch": [
+     null,
+     "200 image/png"
+    ]
+   },
+   {
+    "originTag": "img",
+    "type": "img",
+    "w": 750,
+    "h": 499,
+    "thumbSrc": "https://preview.redd.it/i-found-courages-house-in-rural-nebraska-v0-gqmq9s9awhph1.jpeg?width=1080&crop=smart&auto=webp&s=2dc2a5e139c1ef714f5328fc3a3e616854263a1f",
+    "src": "https://i.redd.it/i-found-courages-house-in-rural-nebraska-v0-gqmq9s9awhph1.jpeg",
+    "inPage": [
+     "ok 1080x719",
+     "error"
+    ],
+    "inDockNoReferrer": [
+     "ok 1080x719",
+     "error"
+    ],
+    "inDockWithReferrer": [
+     "ok 1080x719",
+     "error"
+    ],
+    "swFetch": [
+     "200 image/jpeg",
+     "403 text/html; charset=utf-8"
+    ]
+   },
+   {
+    "originTag": "img",
+    "type": "img",
+    "w": 48,
+    "h": 48,
+    "thumbSrc": "",
+    "src": "https://styles.redditmedia.com/t5_fy4up8/styles/profileIcon_ajpe6lfs5m2g1.png?width=48&height=48&frame=1&auto=webp&crop=48%3A48%2Csmart&s=192b3baefcf3211916eaa9a3768e082e",
+    "inPage": [
+     null,
+     "ok 48x48"
+    ],
+    "inDockNoReferrer": [
+     null,
+     "ok 48x48"
+    ],
+    "inDockWithReferrer": [
+     null,
+     "ok 48x48"
+    ],
+    "swFetch": [
+     null,
+     "200 image/png"
+    ]
+   },
+   {
+    "originTag": "img",
+    "type": "img",
+    "w": 640,
+    "h": 640,
+    "thumbSrc": "",
+    "src": "https://external-preview.redd.it/M3NjZWFxOTQ0MGloMVKtCZjnDHixJnuj9HBovIgUOk-dPwgCP1DYR5V62bXd.jpeg?width=640&crop=smart&format=pjpg&auto=webp&s=f2a2c29a44df68a7bf6065bea2",
+    "inPage": [
+     null,
+     "ok 640x640"
+    ],
+    "inDockNoReferrer": [
+     null,
+     "ok 640x640"
+    ],
+    "inDockWithReferrer": [
+     null,
+     "ok 640x640"
+    ],
+    "swFetch": [
+     null,
+     "200 image/jpeg"
+    ]
+   },
+   {
+    "originTag": "img",
+    "type": "img",
+    "w": 750,
+    "h": 831,
+    "thumbSrc": "https://preview.redd.it/ice-mugshot-of-milo-yiannopoulos-longtime-vocal-supporter-v0-je5ne7jfs6mh1.jpeg?auto=webp&s=65034f12eca1bb447edb6abfd1105160e57873f7",
+    "src": "https://i.redd.it/ice-mugshot-of-milo-yiannopoulos-longtime-vocal-supporter-v0-je5ne7jfs6mh1.jpeg",
+    "inPage": [
+     "ok 342x379",
+     "error"
+    ],
+    "inDockNoReferrer": [
+     "ok 342x379",
+     "error"
+    ],
+    "inDockWithReferrer": [
+     "ok 342x379",
+     "error"
+    ],
+    "swFetch": [
+     "200 image/jpeg",
+     "403 text/html; charset=utf-8"
+    ]
+   },
+   {
+    "originTag": "img",
+    "type": "img",
+    "w": 700,
+    "h": 540,
+    "thumbSrc": "",
+    "src": "https://i.redd.it/toilet-brush-i-found-for-sale-here-in-australia-v0-wmstzp9pmgph1.jpeg",
+    "inPage": [
+     null,
+     "error"
+    ],
+    "inDockNoReferrer": [
+     null,
+     "error"
+    ],
+    "inDockWithReferrer": [
+     null,
+     "error"
+    ],
+    "swFetch": [
+     null,
+     "403 text/html; charset=utf-8"
+    ]
+   },
+   {
+    "originTag": "img",
+    "type": "img",
+    "w": 768,
+    "h": 2211,
+    "thumbSrc": "",
+    "src": "https://i.redd.it/cms/b306fd8870bfee4b_snoo_map.png",
+    "inPage": [
+     null,
+     "ok 768x2211"
+    ],
+    "inDockNoReferrer": [
+     null,
+     "ok 768x2211"
+    ],
+    "inDockWithReferrer": [
+     null,
+     "ok 768x2211"
+    ],
+    "swFetch": [
+     null,
+     "200 image/png"
+    ]
+   },
+   {
+    "originTag": "background",
+    "type": "img",
+    "w": 1072,
+    "h": 128,
+    "thumbSrc": "",
+    "src": "https://styles.redditmedia.com/t5_2qh0u/styles/bannerBackgroundImage_if1cbgj4mc7b1.jpg?width=2176&frame=1&auto=webp&format=pjpg&s=fa40793938148015a9c149905cb9ebc036a258ad",
+    "inPage": [
+     null,
+     "ok 2176x261"
+    ],
+    "inDockNoReferrer": [
+     null,
+     "ok 2176x261"
+    ],
+    "inDockWithReferrer": [
+     null,
+     "ok 2176x261"
+    ],
+    "swFetch": [
+     null,
+     "200 image/jpeg"
+    ]
+   }
+  ]
+ },
+ "reddit-earthporn-top": {
+  "site": "reddit-earthporn-top",
+  "items": [
+   {
+    "originTag": "hls_stream",
+    "type": "video",
+    "thumbSrc": "",
+    "src": "https://v.redd.it/oo4c4y1nmclh1/HLSPlaylist.m3u8?f=sd%2ChlsTrimLow%2ChlsSpecOrder2&v=1&a=1791996846%2CZWNhOGM5MDgzODdjN2EwZDNhYjgzZGM0MDJkMmRmYzBjODI2Mjk4YTVlMzk4YjlkZDE0",
+    "inPage": [
+     null,
+     "error"
+    ],
+    "inDockNoReferrer": [
+     null,
+     "error"
+    ],
+    "inDockWithReferrer": [
+     null,
+     "error"
+    ],
+    "swFetch": [
+     null,
+     "200 application/x-mpegurl"
+    ]
+   },
+   {
+    "originTag": "network_video",
+    "type": "video",
+    "thumbSrc": "",
+    "src": "https://v.redd.it/oo4c4y1nmclh1/CMAF_AUDIO_128.mp4",
+    "inPage": [
+     null,
+     "error"
+    ],
+    "inDockNoReferrer": [
+     null,
+     "error"
+    ],
+    "inDockWithReferrer": [
+     null,
+     "error"
+    ],
+    "swFetch": [
+     null,
+     "200 video/mp4"
+    ]
+   },
+   {
+    "originTag": "network_video",
+    "type": "video",
+    "thumbSrc": "",
+    "src": "https://v.redd.it/oo4c4y1nmclh1/CMAF_480.mp4",
+    "inPage": [
+     null,
+     "error"
+    ],
+    "inDockNoReferrer": [
+     null,
+     "error"
+    ],
+    "inDockWithReferrer": [
+     null,
+     "error"
+    ],
+    "swFetch": [
+     null,
+     "200 video/mp4"
+    ]
+   },
+   {
+    "originTag": "img",
+    "type": "img",
+    "w": 128,
+    "h": 128,
+    "thumbSrc": "",
+    "src": "https://styles.redditmedia.com/t5_2sbq3/styles/communityIcon_pf6xg83rv3981.png?width=128&frame=1&auto=webp&s=8bbee66b82c1c7cd87e90b0a90938d1c57891e17",
+    "inPage": [
+     null,
+     "ok 128x128"
+    ],
+    "inDockNoReferrer": [
+     null,
+     "ok 128x128"
+    ],
+    "inDockWithReferrer": [
+     null,
+     "ok 128x128"
+    ],
+    "swFetch": [
+     null,
+     "200 image/png"
+    ]
+   },
+   {
+    "originTag": "img",
+    "type": "img",
+    "w": 256,
+    "h": 256,
+    "thumbSrc": "",
+    "src": "https://www.redditstatic.com/avatars/defaults/v2/avatar_default_0.png",
+    "inPage": [
+     null,
+     "ok 256x256"
+    ],
+    "inDockNoReferrer": [
+     null,
+     "ok 256x256"
+    ],
+    "inDockWithReferrer": [
+     null,
+     "ok 256x256"
+    ],
+    "swFetch": [
+     null,
+     "200 image/png"
+    ]
+   },
+   {
+    "originTag": "img",
+    "type": "img",
+    "w": 750,
+    "h": 999,
+    "thumbSrc": "https://preview.redd.it/appalachian-trail-border-of-tn-and-nc-oc-3888x5184-v0-jwvlt5ypuhoh1.jpeg?width=1080&crop=smart&auto=webp&s=868a2dcb4a7efdf23f0f317945faf06381d5d9a",
+    "src": "https://i.redd.it/appalachian-trail-border-of-tn-and-nc-oc-3888x5184-v0-jwvlt5ypuhoh1.jpeg",
+    "inPage": [
+     "ok 1080x1440",
+     "error"
+    ],
+    "inDockNoReferrer": [
+     "ok 1080x1440",
+     "error"
+    ],
+    "inDockWithReferrer": [
+     "ok 1080x1440",
+     "error"
+    ],
+    "swFetch": [
+     "200 image/jpeg",
+     "403 text/html; charset=utf-8"
+    ]
+   },
+   {
+    "originTag": "img",
+    "type": "img",
+    "thumbSrc": "",
+    "src": "https://i.redd.it/jwvlt5ypuhoh1.jpeg",
+    "inPage": [
+     null,
+     "ok 3888x5184"
+    ],
+    "inDockNoReferrer": [
+     null,
+     "ok 3888x5184"
+    ],
+    "inDockWithReferrer": [
+     null,
+     "ok 3888x5184"
+    ],
+    "swFetch": [
+     null,
+     "200 image/jpeg"
+    ]
+   },
+   {
+    "originTag": "img",
+    "type": "img",
+    "w": 48,
+    "h": 48,
+    "thumbSrc": "",
+    "src": "https://styles.redditmedia.com/t5_e75wm5/styles/profileIcon_plo4krinxhbg1.jpeg?width=48&height=48&frame=1&auto=webp&crop=48%3A48%2Csmart&s=d1debd4bcc3101e0ab64143326c2292",
+    "inPage": [
+     null,
+     "ok 48x48"
+    ],
+    "inDockNoReferrer": [
+     null,
+     "ok 48x48"
+    ],
+    "inDockWithReferrer": [
+     null,
+     "ok 48x48"
+    ],
+    "swFetch": [
+     null,
+     "200 image/jpeg"
+    ]
+   },
+   {
+    "originTag": "img",
+    "type": "img",
+    "w": 640,
+    "h": 360,
+    "thumbSrc": "",
+    "src": "https://external-preview.redd.it/MWtjMXJiMG5tY2xoMRcXmp9PY7ALbv4V-baEXZ2eC9NkiAgJ0luWP1_xnWpT.jpeg?width=640&crop=smart&format=pjpg&auto=webp&s=afb9f68bbea45e74684716d1a7",
+    "inPage": [
+     null,
+     "ok 640x360"
+    ],
+    "inDockNoReferrer": [
+     null,
+     "ok 640x360"
+    ],
+    "inDockWithReferrer": [
+     null,
+     "ok 640x360"
+    ],
+    "swFetch": [
+     null,
+     "200 image/jpeg"
+    ]
+   },
+   {
+    "originTag": "img",
+    "type": "img",
+    "w": 750,
+    "h": 1120,
+    "thumbSrc": "https://preview.redd.it/fall-in-mt-baker-wilderness-wa-usa-1370x2048-v0-avnc8jpbayoh1.jpeg?width=1080&crop=smart&auto=webp&s=927a777e42fc4f7f997f5ad36a5928ac55288fc8",
+    "src": "https://i.redd.it/fall-in-mt-baker-wilderness-wa-usa-1370x2048-v0-avnc8jpbayoh1.jpeg",
+    "inPage": [
+     "ok 1080x1614",
+     "error"
+    ],
+    "inDockNoReferrer": [
+     "ok 1080x1614",
+     "error"
+    ],
+    "inDockWithReferrer": [
+     "ok 1080x1614",
+     "error"
+    ],
+    "swFetch": [
+     "200 image/jpeg",
+     "403 text/html; charset=utf-8"
+    ]
+   },
+   {
+    "originTag": "img",
+    "type": "img",
+    "thumbSrc": "",
+    "src": "https://i.redd.it/avnc8jpbayoh1.jpeg",
+    "inPage": [
+     null,
+     "ok 1370x2048"
+    ],
+    "inDockNoReferrer": [
+     null,
+     "ok 1370x2048"
+    ],
+    "inDockWithReferrer": [
+     null,
+     "ok 1370x2048"
+    ],
+    "swFetch": [
+     null,
+     "200 image/jpeg"
+    ]
+   },
+   {
+    "originTag": "img",
+    "type": "img",
+    "w": 750,
+    "h": 999,
+    "thumbSrc": "https://preview.redd.it/sunset-at-rainier-3024x4032-v0-3fzstjspepoh1.jpeg?width=1080&crop=smart&auto=webp&s=6b3241e681e2dea53c96e0a501c63d89d0b73aed",
+    "src": "https://i.redd.it/sunset-at-rainier-3024x4032-v0-3fzstjspepoh1.jpeg",
+    "inPage": [
+     "ok 1080x1440",
+     "error"
+    ],
+    "inDockNoReferrer": [
+     "ok 1080x1440",
+     "error"
+    ],
+    "inDockWithReferrer": [
+     "ok 1080x1440",
+     "error"
+    ],
+    "swFetch": [
+     "200 image/jpeg",
+     "403 text/html; charset=utf-8"
+    ]
+   },
+   {
+    "originTag": "img",
+    "type": "img",
+    "thumbSrc": "",
+    "src": "https://i.redd.it/3fzstjspepoh1.jpeg",
+    "inPage": [
+     null,
+     "ok 3024x4032"
+    ],
+    "inDockNoReferrer": [
+     null,
+     "ok 3024x4032"
+    ],
+    "inDockWithReferrer": [
+     null,
+     "ok 3024x4032"
+    ],
+    "swFetch": [
+     null,
+     "200 image/jpeg"
+    ]
+   },
+   {
+    "originTag": "img",
+    "type": "img",
+    "w": 768,
+    "h": 2211,
+    "thumbSrc": "",
+    "src": "https://i.redd.it/cms/b306fd8870bfee4b_snoo_map.png",
+    "inPage": [
+     null,
+     "ok 768x2211"
+    ],
+    "inDockNoReferrer": [
+     null,
+     "ok 768x2211"
+    ],
+    "inDockWithReferrer": [
+     null,
+     "ok 768x2211"
+    ],
+    "swFetch": [
+     null,
+     "200 image/png"
+    ]
+   },
+   {
+    "originTag": "background",
+    "type": "img",
+    "w": 1072,
+    "h": 128,
+    "thumbSrc": "",
+    "src": "https://styles.redditmedia.com/t5_2sbq3/styles/bannerBackgroundImage_4attpv40bjk11.png?width=2176&frame=1&auto=webp&s=58cbb9583185c8819132f519bc96f4491bbed9c7",
+    "inPage": [
+     null,
+     "ok 2176x293"
+    ],
+    "inDockNoReferrer": [
+     null,
+     "ok 2176x293"
+    ],
+    "inDockWithReferrer": [
+     null,
+     "ok 2176x293"
+    ],
+    "swFetch": [
+     null,
+     "200 image/png"
+    ]
+   }
+  ]
+ },
+ "x-nasa": {
+  "site": "x-nasa",
+  "items": [
+   {
+    "originTag": "img",
+    "type": "img",
+    "w": 600,
+    "h": 200,
+    "thumbSrc": "https://pbs.twimg.com/profile_banners/11348282/1788992290/600x200",
+    "src": "https://pbs.twimg.com/profile_banners/11348282/1788992290/1500x500",
+    "inPage": [
+     "ok 600x200",
+     "ok 1500x500"
+    ],
+    "inDockNoReferrer": [
+     "ok 600x200",
+     "ok 1500x500"
+    ],
+    "inDockWithReferrer": [
+     "ok 600x200",
+     "ok 1500x500"
+    ],
+    "swFetch": [
+     "200 image/jpeg",
+     "200 image/jpeg"
+    ]
+   },
+   {
+    "originTag": "img",
+    "type": "img",
+    "w": 400,
+    "h": 400,
+    "thumbSrc": "",
+    "src": "https://pbs.twimg.com/profile_images/1321163587679784960/0ZxKlEKB_400x400.jpg",
+    "inPage": [
+     null,
+     "ok 400x400"
+    ],
+    "inDockNoReferrer": [
+     null,
+     "ok 400x400"
+    ],
+    "inDockWithReferrer": [
+     null,
+     "ok 400x400"
+    ],
+    "swFetch": [
+     null,
+     "200 image/jpeg"
+    ]
+   },
+   {
+    "originTag": "img",
+    "type": "img",
+    "w": 600,
+    "h": 399,
+    "thumbSrc": "https://pbs.twimg.com/media/HR9k0dSW4AMngYx?format=webp&name=small",
+    "src": "https://pbs.twimg.com/media/HR9k0dSW4AMngYx?format=webp&name=orig",
+    "inPage": [
+     "ok 680x453",
+     "error"
+    ],
+    "inDockNoReferrer": [
+     "ok 680x453",
+     "error"
+    ],
+    "inDockWithReferrer": [
+     "ok 680x453",
+     "error"
+    ],
+    "swFetch": [
+     "200 image/webp",
+     "404 null"
+    ]
+   },
+   {
+    "originTag": "img",
+    "type": "img",
+    "w": 600,
+    "h": 399,
+    "thumbSrc": "https://pbs.twimg.com/media/HR8UlctXQAQ6J7-?format=webp&name=small",
+    "src": "https://pbs.twimg.com/media/HR8UlctXQAQ6J7-?format=webp&name=orig",
+    "inPage": [
+     "ok 680x453",
+     "error"
+    ],
+    "inDockNoReferrer": [
+     "ok 680x453",
+     "error"
+    ],
+    "inDockWithReferrer": [
+     "ok 680x453",
+     "error"
+    ],
+    "swFetch": [
+     "200 image/webp",
+     "404 null"
+    ]
+   },
+   {
+    "originTag": "img",
+    "type": "img",
+    "w": 600,
+    "h": 399,
+    "thumbSrc": "https://pbs.twimg.com/media/HR4w-8PbMAAhg0k?format=webp&name=small",
+    "src": "https://pbs.twimg.com/media/HR4w-8PbMAAhg0k?format=webp&name=orig",
+    "inPage": [
+     "ok 680x453",
+     "error"
+    ],
+    "inDockNoReferrer": [
+     "ok 680x453",
+     "error"
+    ],
+    "inDockWithReferrer": [
+     "ok 680x453",
+     "error"
+    ],
+    "swFetch": [
+     "200 image/webp",
+     "404 null"
+    ]
+   },
+   {
+    "originTag": "img",
+    "type": "img",
+    "w": 412,
+    "h": 350,
+    "thumbSrc": "",
+    "src": "https://pbs.twimg.com/media/HR3fpy4WEAUie_u?format=webp&name=orig",
+    "inPage": [
+     null,
+     "error"
+    ],
+    "inDockNoReferrer": [
+     null,
+     "error"
+    ],
+    "inDockWithReferrer": [
+     null,
+     "error"
+    ],
+    "swFetch": [
+     null,
+     "404 null"
+    ]
+   },
+   {
+    "originTag": "img",
+    "type": "img",
+    "w": 412,
+    "h": 350,
+    "thumbSrc": "",
+    "src": "https://pbs.twimg.com/media/HR3fqCFXQAsLpqb?format=webp&name=orig",
+    "inPage": [
+     null,
+     "error"
+    ],
+    "inDockNoReferrer": [
+     null,
+     "error"
+    ],
+    "inDockWithReferrer": [
+     null,
+     "error"
+    ],
+    "swFetch": [
+     null,
+     "404 null"
+    ]
+   },
+   {
+    "originTag": "img",
+    "type": "img",
+    "w": 516,
+    "h": 410,
+    "thumbSrc": "",
+    "src": "https://pbs.twimg.com/media/HRtS8ZFWMAAePQs?format=webp&name=orig",
+    "inPage": [
+     null,
+     "error"
+    ],
+    "inDockNoReferrer": [
+     null,
+     "error"
+    ],
+    "inDockWithReferrer": [
+     null,
+     "error"
+    ],
+    "swFetch": [
+     null,
+     "404 null"
+    ]
+   },
+   {
+    "originTag": "img",
+    "type": "img",
+    "w": 150,
+    "h": 150,
+    "thumbSrc": "",
+    "src": "https://abs.twimg.com/x-web/x-web/assets/scan-to-get-app-qr-BrLDtiAI.svg",
+    "inPage": [
+     null,
+     "ok 150x150"
+    ],
+    "inDockNoReferrer": [
+     null,
+     "ok 150x150"
+    ],
+    "inDockWithReferrer": [
+     null,
+     "ok 150x150"
+    ],
+    "swFetch": [
+     null,
+     "200 image/svg+xml"
+    ]
+   }
+  ]
+ },
+ "imgur": {
+  "site": "imgur",
+  "items": [
+   {
+    "originTag": "network_video",
+    "type": "video",
+    "thumbSrc": "",
+    "src": "https://i.imgur.com/tyYKSLB_lq.mp4",
+    "inPage": [
+     null,
+     "error"
+    ],
+    "inDockNoReferrer": [
+     null,
+     "error"
+    ],
+    "inDockWithReferrer": [
+     null,
+     "error"
+    ],
+    "swFetch": [
+     null,
+     "200 video/mp4"
+    ]
+   },
+   {
+    "originTag": "network_video",
+    "type": "video",
+    "thumbSrc": "",
+    "src": "https://i.imgur.com/TUNJjl7_lq.mp4",
+    "inPage": [
+     null,
+     "error"
+    ],
+    "inDockNoReferrer": [
+     null,
+     "error"
+    ],
+    "inDockWithReferrer": [
+     null,
+     "error"
+    ],
+    "swFetch": [
+     null,
+     "200 video/mp4"
+    ]
+   },
+   {
+    "originTag": "network_video",
+    "type": "video",
+    "thumbSrc": "",
+    "src": "https://i.imgur.com/uS3d8Z2_lq.mp4",
+    "inPage": [
+     null,
+     "error"
+    ],
+    "inDockNoReferrer": [
+     null,
+     "error"
+    ],
+    "inDockWithReferrer": [
+     null,
+     "error"
+    ],
+    "swFetch": [
+     null,
+     "200 video/mp4"
+    ]
+   },
+   {
+    "originTag": "img",
+    "type": "img",
+    "w": 435,
+    "h": 244,
+    "thumbSrc": "",
+    "src": "https://i.imgur.com/uiVvj9q_d.webp?maxwidth=520&shape=thumb&fidelity=high",
+    "inPage": [
+     null,
+     "ok 435x244"
+    ],
+    "inDockNoReferrer": [
+     null,
+     "ok 435x244"
+    ],
+    "inDockWithReferrer": [
+     null,
+     "ok 435x244"
+    ],
+    "swFetch": [
+     null,
+     "200 image/webp"
+    ]
+   },
+   {
+    "originTag": "img",
+    "type": "img",
+    "w": 435,
+    "h": 473,
+    "thumbSrc": "",
+    "src": "https://i.imgur.com/JK4HH8H_d.webp?maxwidth=520&shape=thumb&fidelity=high",
+    "inPage": [
+     null,
+     "ok 435x473"
+    ],
+    "inDockNoReferrer": [
+     null,
+     "ok 435x473"
+    ],
+    "inDockWithReferrer": [
+     null,
+     "ok 435x473"
+    ],
+    "swFetch": [
+     null,
+     "200 image/webp"
+    ]
+   },
+   {
+    "originTag": "img",
+    "type": "img",
+    "w": 512,
+    "h": 512,
+    "thumbSrc": "",
+    "src": "https://s.imgur.com/images/accolades/best.png",
+    "inPage": [
+     null,
+     "ok 512x512"
+    ],
+    "inDockNoReferrer": [
+     null,
+     "ok 512x512"
+    ],
+    "inDockWithReferrer": [
+     null,
+     "ok 512x512"
+    ],
+    "swFetch": [
+     null,
+     "200 image/png"
+    ]
+   },
+   {
+    "originTag": "img",
+    "type": "img",
+    "w": 435,
+    "h": 327,
+    "thumbSrc": "",
+    "src": "https://i.imgur.com/LRuqleK_d.webp?maxwidth=520&shape=thumb&fidelity=high",
+    "inPage": [
+     null,
+     "ok 435x327"
+    ],
+    "inDockNoReferrer": [
+     null,
+     "ok 435x327"
+    ],
+    "inDockWithReferrer": [
+     null,
+     "ok 435x327"
+    ],
+    "swFetch": [
+     null,
+     "200 image/webp"
+    ]
+   },
+   {
+    "originTag": "img",
+    "type": "img",
+    "w": 435,
+    "h": 216,
+    "thumbSrc": "",
+    "src": "https://i.imgur.com/ahUpMdv_d.webp?maxwidth=520&shape=thumb&fidelity=high",
+    "inPage": [
+     null,
+     "ok 435x216"
+    ],
+    "inDockNoReferrer": [
+     null,
+     "ok 435x216"
+    ],
+    "inDockWithReferrer": [
+     null,
+     "ok 435x216"
+    ],
+    "swFetch": [
+     null,
+     "200 image/webp"
+    ]
+   },
+   {
+    "originTag": "img",
+    "type": "img",
+    "w": 435,
+    "h": 326,
+    "thumbSrc": "",
+    "src": "https://i.imgur.com/J0MwKxj_d.webp?maxwidth=520&shape=thumb&fidelity=high",
+    "inPage": [
+     null,
+     "ok 435x326"
+    ],
+    "inDockNoReferrer": [
+     null,
+     "ok 435x326"
+    ],
+    "inDockWithReferrer": [
+     null,
+     "ok 435x326"
+    ],
+    "swFetch": [
+     null,
+     "200 image/webp"
+    ]
+   },
+   {
+    "originTag": "img",
+    "type": "img",
+    "w": 435,
+    "h": 536,
+    "thumbSrc": "",
+    "src": "https://i.imgur.com/TGAHP0o_d.webp?maxwidth=520&shape=thumb&fidelity=high",
+    "inPage": [
+     null,
+     "ok 435x536"
+    ],
+    "inDockNoReferrer": [
+     null,
+     "ok 435x536"
+    ],
+    "inDockWithReferrer": [
+     null,
+     "ok 435x536"
+    ],
+    "swFetch": [
+     null,
+     "200 image/webp"
+    ]
+   },
+   {
+    "originTag": "img",
+    "type": "img",
+    "w": 435,
+    "h": 435,
+    "thumbSrc": "",
+    "src": "https://i.imgur.com/BwzYl82_d.webp?maxwidth=520&shape=thumb&fidelity=high",
+    "inPage": [
+     null,
+     "ok 435x435"
+    ],
+    "inDockNoReferrer": [
+     null,
+     "ok 435x435"
+    ],
+    "inDockWithReferrer": [
+     null,
+     "ok 435x435"
+    ],
+    "swFetch": [
+     null,
+     "200 image/webp"
+    ]
+   },
+   {
+    "originTag": "img",
+    "type": "img",
+    "w": 435,
+    "h": 652,
+    "thumbSrc": "",
+    "src": "https://i.imgur.com/nYxqudY_d.webp?maxwidth=520&shape=thumb&fidelity=high",
+    "inPage": [
+     null,
+     "ok 435x652"
+    ],
+    "inDockNoReferrer": [
+     null,
+     "ok 435x652"
+    ],
+    "inDockWithReferrer": [
+     null,
+     "ok 435x652"
+    ],
+    "swFetch": [
+     null,
+     "200 image/webp"
+    ]
+   },
+   {
+    "originTag": "img",
+    "type": "img",
+    "w": 435,
+    "h": 475,
+    "thumbSrc": "",
+    "src": "https://i.imgur.com/5XfZen3_d.webp?maxwidth=520&shape=thumb&fidelity=high",
+    "inPage": [
+     null,
+     "ok 435x475"
+    ],
+    "inDockNoReferrer": [
+     null,
+     "ok 435x475"
+    ],
+    "inDockWithReferrer": [
+     null,
+     "ok 435x475"
+    ],
+    "swFetch": [
+     null,
+     "200 image/webp"
+    ]
+   },
+   {
+    "originTag": "video",
+    "type": "video",
+    "w": 330,
+    "h": 588,
+    "thumbSrc": "https://i.imgur.com/tyYKSLB_lq.mp4",
+    "src": "https://i.imgur.com/tyYKSLB_lq.mp4",
+    "inPage": [
+     "error",
+     "error"
+    ],
+    "inDockNoReferrer": [
+     "error",
+     "error"
+    ],
+    "inDockWithReferrer": [
+     "error",
+     "error"
+    ],
+    "swFetch": [
+     "200 video/mp4",
+     "200 video/mp4"
+    ]
+   },
+   {
+    "originTag": "video",
+    "type": "video",
+    "w": 330,
+    "h": 586,
+    "thumbSrc": "https://i.imgur.com/TUNJjl7_lq.mp4",
+    "src": "https://i.imgur.com/TUNJjl7_lq.mp4",
+    "inPage": [
+     "error",
+     "error"
+    ],
+    "inDockNoReferrer": [
+     "error",
+     "error"
+    ],
+    "inDockWithReferrer": [
+     "error",
+     "error"
+    ],
+    "swFetch": [
+     "200 video/mp4",
+     "200 video/mp4"
+    ]
+   },
+   {
+    "originTag": "video",
+    "type": "video",
+    "w": 330,
+    "h": 330,
+    "thumbSrc": "https://i.imgur.com/uS3d8Z2_lq.mp4",
+    "src": "https://i.imgur.com/uS3d8Z2_lq.mp4",
+    "inPage": [
+     "error",
+     "error"
+    ],
+    "inDockNoReferrer": [
+     "error",
+     "error"
+    ],
+    "inDockWithReferrer": [
+     "error",
+     "error"
+    ],
+    "swFetch": [
+     "200 video/mp4",
+     "200 video/mp4"
+    ]
+   },
+   {
+    "originTag": "video",
+    "type": "video",
+    "w": 330,
+    "h": 588,
+    "thumbSrc": "https://i.imgur.com/UlYGc7l_lq.mp4",
+    "src": "https://i.imgur.com/UlYGc7l_lq.mp4",
+    "inPage": [
+     "error",
+     "error"
+    ],
+    "inDockNoReferrer": [
+     "error",
+     "error"
+    ],
+    "inDockWithReferrer": [
+     "error",
+     "error"
+    ],
+    "swFetch": [
+     "200 video/mp4",
+     "200 video/mp4"
+    ]
+   },
+   {
+    "originTag": "background",
+    "type": "img",
+    "w": 1440,
+    "h": 500,
+    "thumbSrc": "",
+    "src": "https://s.imgur.com/desktop-assets/desktop-assets/homebg.f51d3f34235dea1b7cdd.png",
+    "inPage": [
+     null,
+     "ok 1680x524"
+    ],
+    "inDockNoReferrer": [
+     null,
+     "ok 1680x524"
+    ],
+    "inDockWithReferrer": [
+     null,
+     "ok 1680x524"
+    ],
+    "swFetch": [
+     null,
+     "200 image/png"
+    ]
+   },
+   {
+    "originTag": "background",
+    "type": "img",
+    "w": 232,
+    "h": 130,
+    "thumbSrc": "",
+    "src": "https://i.imgur.com/jT7PdF3_d.jpg?maxwidth=800&shape=thumb&fidelity=high",
+    "inPage": [
+     null,
+     "ok 760x325"
+    ],
+    "inDockNoReferrer": [
+     null,
+     "ok 760x325"
+    ],
+    "inDockWithReferrer": [
+     null,
+     "ok 760x325"
+    ],
+    "swFetch": [
+     null,
+     "200 image/jpeg"
+    ]
+   },
+   {
+    "originTag": "background",
+    "type": "img",
+    "w": 110,
+    "h": 130,
+    "thumbSrc": "",
+    "src": "https://i.imgur.com/9r1qCDq_d.jpg?maxwidth=800&shape=thumb&fidelity=high",
+    "inPage": [
+     null,
+     "ok 760x325"
+    ],
+    "inDockNoReferrer": [
+     null,
+     "ok 760x325"
+    ],
+    "inDockWithReferrer": [
+     null,
+     "ok 760x325"
+    ],
+    "swFetch": [
+     null,
+     "200 image/jpeg"
+    ]
+   },
+   {
+    "originTag": "background",
+    "type": "img",
+    "w": 110,
+    "h": 130,
+    "thumbSrc": "",
+    "src": "https://i.imgur.com/avRBRpN_d.jpg?maxwidth=800&shape=thumb&fidelity=high",
+    "inPage": [
+     null,
+     "ok 760x325"
+    ],
+    "inDockNoReferrer": [
+     null,
+     "ok 760x325"
+    ],
+    "inDockWithReferrer": [
+     null,
+     "ok 760x325"
+    ],
+    "swFetch": [
+     null,
+     "200 image/jpeg"
+    ]
+   },
+   {
+    "originTag": "background",
+    "type": "img",
+    "w": 110,
+    "h": 130,
+    "thumbSrc": "",
+    "src": "https://i.imgur.com/kQFyoG7_d.jpg?maxwidth=800&shape=thumb&fidelity=high",
+    "inPage": [
+     null,
+     "ok 760x325"
+    ],
+    "inDockNoReferrer": [
+     null,
+     "ok 760x325"
+    ],
+    "inDockWithReferrer": [
+     null,
+     "ok 760x325"
+    ],
+    "swFetch": [
+     null,
+     "200 image/jpeg"
+    ]
+   },
+   {
+    "originTag": "background",
+    "type": "img",
+    "w": 110,
+    "h": 130,
+    "thumbSrc": "",
+    "src": "https://i.imgur.com/LClCb8C_d.jpg?maxwidth=800&shape=thumb&fidelity=high",
+    "inPage": [
+     null,
+     "ok 760x325"
+    ],
+    "inDockNoReferrer": [
+     null,
+     "ok 760x325"
+    ],
+    "inDockWithReferrer": [
+     null,
+     "ok 760x325"
+    ],
+    "swFetch": [
+     null,
+     "200 image/jpeg"
+    ]
+   },
+   {
+    "originTag": "background",
+    "type": "img",
+    "w": 110,
+    "h": 130,
+    "thumbSrc": "",
+    "src": "https://i.imgur.com/m0iKfvv_d.jpg?maxwidth=800&shape=thumb&fidelity=high",
+    "inPage": [
+     null,
+     "ok 161x81"
+    ],
+    "inDockNoReferrer": [
+     null,
+     "ok 161x81"
+    ],
+    "inDockWithReferrer": [
+     null,
+     "ok 161x81"
+    ],
+    "swFetch": [
+     null,
+     "200 image/png"
+    ]
+   },
+   {
+    "originTag": "background",
+    "type": "img",
+    "w": 110,
+    "h": 130,
+    "thumbSrc": "",
+    "src": "https://i.imgur.com/07cWFIo_d.jpg?maxwidth=800&shape=thumb&fidelity=high",
+    "inPage": [
+     null,
+     "ok 760x304"
+    ],
+    "inDockNoReferrer": [
+     null,
+     "ok 760x304"
+    ],
+    "inDockWithReferrer": [
+     null,
+     "ok 760x304"
+    ],
+    "swFetch": [
+     null,
+     "200 image/jpeg"
+    ]
+   }
+  ]
+ }
+}

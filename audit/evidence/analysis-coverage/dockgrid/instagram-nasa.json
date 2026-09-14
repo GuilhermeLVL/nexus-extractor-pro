@@ -1,0 +1,38 @@
+{
+ "site": "instagram-nasa",
+ "url": "https://www.instagram.com/nasa/",
+ "headed": false,
+ "errors": [],
+ "title": "NASA (@nasa) • Fotos e vídeos do Instagram",
+ "simulated": {
+  "captured": 31,
+  "afterDedup": 31,
+  "dedupDropped": 0,
+  "minSizeHidden": 0,
+  "expectedGrid": 31,
+  "minSizeSamples": []
+ },
+ "byOriginTag": {
+  "img": 29,
+  "canvas": 2
+ },
+ "grid": {
+  "counterDeN": null,
+  "tiles": 31,
+  "imgState": {
+   "total": 31,
+   "loaded": 31,
+   "hiddenAfterError": 0,
+   "pending": 0
+  },
+  "fallbackTiles": 0,
+  "fallbackTexts": [],
+  "videoTiles": 0,
+  "streamTextTiles": 0,
+  "failedHosts": {},
+  "retryAttrs": {
+   "0": 31
+  }
+ },
+ "badge": "31"
+}

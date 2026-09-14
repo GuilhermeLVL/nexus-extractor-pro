@@ -1,0 +1,161 @@
+{
+  "runAt": "2026-09-14T16:24:39.200Z",
+  "search": [
+    {
+      "query": "neon",
+      "uiCards": 2,
+      "emptyState": false,
+      "expectedByCode": 2,
+      "match": true
+    },
+    {
+      "query": "montanhas",
+      "uiCards": 1,
+      "emptyState": false,
+      "expectedByCode": 1,
+      "match": true
+    },
+    {
+      "query": "video",
+      "uiCards": 2,
+      "emptyState": false,
+      "expectedByCode": 2,
+      "match": true
+    },
+    {
+      "query": "img",
+      "uiCards": 10,
+      "emptyState": false,
+      "expectedByCode": 10,
+      "match": true
+    },
+    {
+      "query": "jpg",
+      "uiCards": 0,
+      "emptyState": true,
+      "expectedByCode": 0,
+      "expectedByIntentFormat": 0,
+      "match": true
+    },
+    {
+      "query": "png",
+      "uiCards": 0,
+      "emptyState": true,
+      "expectedByCode": 0,
+      "expectedByIntentFormat": 0,
+      "match": true
+    },
+    {
+      "query": "4k",
+      "uiCards": 0,
+      "emptyState": true,
+      "expectedByCode": 0,
+      "match": true
+    },
+    {
+      "query": "hd",
+      "uiCards": 7,
+      "emptyState": false,
+      "expectedByCode": 7,
+      "match": true
+    },
+    {
+      "query": "1200x800",
+      "uiCards": 3,
+      "emptyState": false,
+      "expectedByCode": 3,
+      "match": true
+    },
+    {
+      "query": "xyzzy",
+      "uiCards": 0,
+      "emptyState": true,
+      "expectedByCode": 0,
+      "match": true
+    }
+  ],
+  "palette": {
+    "buttonVisible": true,
+    "opensWithCtrlK": true,
+    "afterVideo": {
+      "cards": 2,
+      "emptyState": false,
+      "expected": 2
+    },
+    "afterSvg": {
+      "cards": 0,
+      "emptyState": true
+    },
+    "afterQuotes": {
+      "quotesModal": false,
+      "inspectorResearcher": true
+    }
+  },
+  "dossier": {
+    "links": [
+      {
+        "label": "Google Lens",
+        "href": "https://lens.google.com/uploadbyurl?url=https%3A%2F%2Fimages.unsplash.com%2Fphoto-1513694203232-719a280e022f%3Fw%3D1200%26auto%3Dformat%26fit%3Dcrop%26q%3D80"
+      },
+      {
+        "label": "TinEye",
+        "href": "https://tineye.com/search?url=https%3A%2F%2Fimages.unsplash.com%2Fphoto-1513694203232-719a280e022f%3Fw%3D1200%26auto%3Dformat%26fit%3Dcrop%26q%3D80&sort=crawl_date&order=asc"
+      },
+      {
+        "label": "Yandex",
+        "href": "https://yandex.com/images/search?rpt=imageview&url=https%3A%2F%2Fimages.unsplash.com%2Fphoto-1513694203232-719a280e022f%3Fw%3D1200%26auto%3Dformat%26fit%3Dcrop%26q%3D80"
+      },
+      {
+        "label": "Bing Visual",
+        "href": "https://www.bing.com/images/searchbyimage?cbir=sbi&imgurl=https%3A%2F%2Fimages.unsplash.com%2Fphoto-1513694203232-719a280e022f%3Fw%3D1200%26auto%3Dformat%26fit%3Dcrop%26q%3D80"
+      }
+    ],
+    "uploadButtonEnabled": false,
+    "uploadHint": "Envio automatico por upload disponivel apenas na extensao instalada.",
+    "consultar": {
+      "href": "https://pt.wikipedia.org/wiki/Machado_de_Assis",
+      "title": "Machado de Assis"
+    },
+    "aiNotice": [],
+    "bingProbe": {
+      "requested": "https://www.bing.com/images/searchbyimage?cbir=sbi&imgurl=https%3A%2F%2Fimages.unsplash.com%2Fphoto-1513694203232-719a280e022f%3Fw%3D1200%26auto%3Dformat%26fit%3Dcrop%26q%3D80",
+      "httpStatus": 200,
+      "finalUrl": "https://www.bing.com/images?FORM=SBIRDI",
+      "title": "Imagens do Bing",
+      "bodyExcerpt": "Rewards TUDOPESQUISARIMAGENS Criar Inspiração ColeçõesVÍDEOSMAPASNOTÍCIAS MAIS Explore os tópicos de imagem mais populares Animais Fotografia Beleza Veículos Arte Moda Feminina Viagens Jogos Design Fitness e Exercícios Ver mais Imagens para inspirar Todas as imagens inspiradoras Mais imagens inspiradoras \"Failed%20to%20execute%20%27insertRule%27%20on%20%27CSSStyleSheet%27%3A%20Cannot%20access%20St",
+      "errorSignals": [
+        "Error"
+      ],
+      "shot": "shots/t3-web-engine-bing.png"
+    }
+  },
+  "notes": [],
+  "dockSearchButtonCount": 1,
+  "mediaListCount": 12,
+  "baseCount": 12,
+  "fieldStats": {
+    "withAlt": 12,
+    "withMime": 0,
+    "withTags": 0,
+    "formats": {
+      "(desconhecido)": 10,
+      "mp4": 2
+    }
+  },
+  "initial": {
+    "cards": 12,
+    "emptyState": false
+  },
+  "console": [
+    "[error] Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "[warning] Unable to create a text session because the service is not running.",
+    "[warning] No output language was specified in a LanguageModel API request. An output language should be specified to ensure optimal output quality and properly attest to output safety. Please specify a supported output language code: [de, en, es, fr, ja]",
+    "[warning] Unable to create a text session because the service is not running."
+  ],
+  "network": [
+    "FAILED https://interactive-examples.mdn.mozilla.net/media/cc0-videos/friday.mp4 net::ERR_ABORTED",
+    "FAILED https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4 net::ERR_ABORTED",
+    "FAILED https://interactive-examples.mdn.mozilla.net/media/cc0-videos/friday.mp4 net::ERR_ABORTED",
+    "FAILED https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4 net::ERR_ABORTED"
+  ]
+}

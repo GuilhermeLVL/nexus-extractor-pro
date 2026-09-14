@@ -1,0 +1,58 @@
+{
+ "site": "reddit-brasil",
+ "url": "https://www.reddit.com/r/brasil/",
+ "headed": false,
+ "errors": [],
+ "title": "Brasil é terra indígena",
+ "simulated": {
+  "captured": 166,
+  "afterDedup": 166,
+  "dedupDropped": 0,
+  "minSizeHidden": 89,
+  "expectedGrid": 77,
+  "minSizeSamples": [
+   "64x64 https://styles.redditmedia.com/t5_1yz875/styles/profileIcon_klqlly9fc4l41.png?width=64&height=64&fra",
+   "64x64 https://styles.redditmedia.com/t5_bzh5z/styles/profileIcon_5evsdacw4sce1.png?width=64&height=64&fram",
+   "48x48 https://styles.redditmedia.com/t5_j7orq1/styles/profileIcon_4c4sh264wbgh1.png?width=48&height=48&fra",
+   "32x32 https://styles.redditmedia.com/t5_5rxayz/styles/communityIcon_jx21yi9nq2f81.png?width=96&height=96&f",
+   "32x32 https://styles.redditmedia.com/t5_395lw/styles/communityIcon_5t8igvdu9s4e1.png?width=96&height=96&fr",
+   "32x32 https://styles.redditmedia.com/t5_39av7b/styles/communityIcon_juyppmrg9gte1.png?width=96&height=96&f",
+   "32x32 https://styles.redditmedia.com/t5_2tfgu/styles/communityIcon_3pyxb475xxrc1.png?width=96&height=96&fr",
+   "32x32 https://styles.redditmedia.com/t5_3bbsj/styles/communityIcon_v4r89tb7vlce1.jpg?width=96&height=96&fr"
+  ]
+ },
+ "byOriginTag": {
+  "hls_stream": 3,
+  "network_video": 7,
+  "img": 155,
+  "background": 1
+ },
+ "grid": {
+  "counterDeN": null,
+  "tiles": 77,
+  "imgState": {
+   "total": 67,
+   "loaded": 41,
+   "hiddenAfterError": 26,
+   "pending": 0
+  },
+  "fallbackTiles": 26,
+  "fallbackTexts": [
+   "Nao carregoubloqueada: HTTP 403",
+   "Nao carregoubloqueada: HTTP 403",
+   "Nao carregoubloqueada: HTTP 403",
+   "Nao carregoubloqueada: HTTP 403",
+   "Nao carregoubloqueada: HTTP 403"
+  ],
+  "videoTiles": 7,
+  "streamTextTiles": 3,
+  "failedHosts": {
+   "i.redd.it": 26
+  },
+  "retryAttrs": {
+   "0": 41,
+   "2": 26
+  }
+ },
+ "badge": "166"
+}

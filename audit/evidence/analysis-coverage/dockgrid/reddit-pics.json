@@ -1,0 +1,57 @@
+{
+ "site": "reddit-pics",
+ "url": "https://www.reddit.com/r/pics/",
+ "headed": false,
+ "errors": [],
+ "title": "Reddit Pics",
+ "simulated": {
+  "captured": 105,
+  "afterDedup": 105,
+  "dedupDropped": 0,
+  "minSizeHidden": 7,
+  "expectedGrid": 98,
+  "minSizeSamples": [
+   "48x48 https://styles.redditmedia.com/t5_fy4up8/styles/profileIcon_ajpe6lfs5m2g1.png?width=48&height=48&fra",
+   "64x64 https://styles.redditmedia.com/t5_iw7xak/styles/profileIcon_auw9fci1gbnh1.png?width=64&height=64&fra",
+   "64x64 https://styles.redditmedia.com/t5_b8dgi/styles/profileIcon_mmos06nwg3ie1.png?width=64&height=64&fram",
+   "64x64 https://styles.redditmedia.com/t5_gfhn8x/styles/profileIcon_b32hzn2wkoeg1.png?width=64&height=64&fra",
+   "64x64 https://styles.redditmedia.com/t5_jo7ejl/styles/profileIcon_ynqjaf5ie4mh1.jpg?width=64&height=64&fra",
+   "64x64 https://styles.redditmedia.com/t5_ghv67o/styles/profileIcon_hdeg9o5kbbgg1.jpg?width=64&height=64&fra",
+   "64x64 https://styles.redditmedia.com/t5_196vsi/styles/profileIcon_07fr95vt57p71.jpg?width=64&height=64&fra"
+  ]
+ },
+ "byOriginTag": {
+  "hls_stream": 1,
+  "network_video": 3,
+  "img": 100,
+  "background": 1
+ },
+ "grid": {
+  "counterDeN": null,
+  "tiles": 98,
+  "imgState": {
+   "total": 94,
+   "loaded": 31,
+   "hiddenAfterError": 63,
+   "pending": 0
+  },
+  "fallbackTiles": 63,
+  "fallbackTexts": [
+   "Nao carregoubloqueada: HTTP 403",
+   "Nao carregoubloqueada: HTTP 403",
+   "Nao carregoubloqueada: HTTP 403",
+   "Nao carregoubloqueada: HTTP 403",
+   "Nao carregoubloqueada: HTTP 403"
+  ],
+  "videoTiles": 3,
+  "streamTextTiles": 1,
+  "failedHosts": {
+   "i.redd.it": 63
+  },
+  "retryAttrs": {
+   "0": 31,
+   "2": 63
+  }
+ },
+ "badge": "105"
+}

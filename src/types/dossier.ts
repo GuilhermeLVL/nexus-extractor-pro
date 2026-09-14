@@ -175,3 +175,126 @@ export interface CapturedPagePayload {
   captureMethod: CaptureMethod;
   capturedAt: string;
 }
+
+// ============================================================================
+// Nexus Dossier v2 — Contrato de Inteligencia, Rastreabilidade e Zero Alucinacao
+// ============================================================================
+
+export type TargetMediaType = "image" | "text" | "video" | "profile" | "webpage";
+
+export type DateConfidenceLevel =
+  | "verified_archive"    // Wayback Machine / Internet Archive CDX
+  | "verified_metadata"   // Schema.org, OpenGraph ou HTTP Last-Modified
+  | "serp_estimate"       // Snippet de buscador com data de indexacao
+  | "indeterminate";      // Nao verificada / privada / desconhecida
+
+export type AppearanceMatchType =
+  | "exact_image"
+  | "partial_crop"
+  | "visually_similar"
+  | "exact_quote"
+  | "keyframe_match"
+  | "mention";
+
+export type SortCriteria =
+  | "chronological_asc"   // Mais antiga (origem) para mais recente
+  | "chronological_desc"  // Mais recente para mais antiga
+  | "relevance_desc";     // Maior similaridade/autoridade
+
+export interface DossierV2Target {
+  type: TargetMediaType;
+  primaryUrl: string;
+  sourcePageUrl?: string;
+  contextTitle?: string;
+  fingerprints: {
+    sha256?: string;
+    pHash?: string;
+    dimensions?: { width: number; height: number };
+    byteLength?: number;
+    mimeType?: string;
+  };
+  textSnippet?: string;
+}
+
+export interface ProvenanceOrigin {
+  earliestDetectedDate?: string;
+  dateConfidenceLevel: DateConfidenceLevel;
+  originalPublisher?: string;
+  primarySourceUrl?: string;
+  verificationProof: string;
+}
+
+export interface WebAppearance {
+  id: string;
+  order: number;
+  url: string;
+  title: string;
+  domain: string;
+  datePublished?: string;
+  dateConfidence: DateConfidenceLevel;
+  platform: string;
+  matchType: AppearanceMatchType;
+  relevanceScore: number; // 0.0 a 1.0
+  summaryExcerpt: string;
+  author?: string;
+  verifiedStatus: "accessible_200" | "failed" | "unverified";
+  httpStatus?: number;
+  archiveSnapshotUrl?: string;
+}
+
+export interface TimelineEvent {
+  order: number;
+  date: string;
+  url?: string;
+  platform: string;
+  event: string;
+  description: string;
+  sourceType: "origin" | "archive" | "republication" | "discussion" | "current";
+  verificationProof: string;
+  origin: "verified-source" | "archive-cdx" | "metadata" | "ai-inference";
+}
+
+export interface KnowledgeGraphNode {
+  id: string;
+  label: string;
+  type: "Target" | "Publisher" | "Entity" | "Platform" | "Author";
+  metadata?: Record<string, any>;
+}
+
+export interface KnowledgeGraphEdge {
+  from: string;
+  to: string;
+  relation: "published_at" | "cites" | "depicts" | "reposted_by" | "matches";
+  confidence?: number;
+}
+
+export interface KnowledgeGraph {
+  nodes: KnowledgeGraphNode[];
+  edges: KnowledgeGraphEdge[];
+}
+
+export interface UnverifiedLimitation {
+  field: string;
+  reason: string;
+}
+
+export interface NexusDossierV2 {
+  schemaVersion: "2.0";
+  dossierId: string;
+  timestampUtc: string;
+  target: DossierV2Target;
+  originProvenance: ProvenanceOrigin;
+  timelineOfAppearances: TimelineEvent[];
+  webAppearances: WebAppearance[];
+  knowledgeGraph: KnowledgeGraph;
+  unverifiedOrUnavailable: UnverifiedLimitation[];
+  markdownExecutiveReport: string;
+  stats: {
+    totalAppearancesFound: number;
+    earliestAppearanceYear?: number;
+    highestRelevanceScore: number;
+    auditStatus: "clean_zero_hallucination" | "partial_unverified";
+    durationMs: number;
+  };
+}
+

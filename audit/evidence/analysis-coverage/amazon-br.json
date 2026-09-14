@@ -1,0 +1,130 @@
+{
+ "site": "amazon-br",
+ "url": "https://www.amazon.com.br/",
+ "headed": false,
+ "startedAt": "2026-09-14T16:39:31.784Z",
+ "errors": [],
+ "timing": {
+  "t0": {
+   "msAfterOpen": 2013,
+   "forcedOk": true,
+   "syncCount": 0,
+   "badge": ""
+  },
+  "t15idle": {
+   "passiveUnion": 0,
+   "appends": 0,
+   "appendItems": 0,
+   "badge": ""
+  },
+  "afterScroll3": {
+   "scrollY": 0,
+   "passiveUnion": 0,
+   "appends": 0,
+   "appendItems": 0,
+   "badge": ""
+  },
+  "final": {
+   "msAfterOpen": 42964,
+   "forcedUnion": 0,
+   "syncs": 5,
+   "appends": 0,
+   "appendItems": 0,
+   "badge": "",
+   "dockImgEls": 0
+  }
+ },
+ "positions": [
+  {
+   "index": 0,
+   "scrollY": 0,
+   "scrollingTop": 0,
+   "docH": 900,
+   "counters": {
+    "elementsWalked": 22,
+    "shadowRootsOpen": 0,
+    "pseudoUnknownSize": 0,
+    "inlineSvgVisible": 0
+   },
+   "frames": [
+    {
+     "url": "https://www.amazon.com.br/?588557E6-1F23-4BC8-8248-C08EA36D7C03_ksospc_cup_B2E7DBCB_5BD4_4A23_86A9_329C9410AC8F_SQ==",
+     "visible": true,
+     "sameOrigin": true,
+     "media": 0
+    }
+   ],
+   "capturedForced": 0,
+   "capturedPassive": 0,
+   "forcedOk": true,
+   "items": []
+  },
+  {
+   "index": 1,
+   "scrollY": 0,
+   "scrollingTop": 0,
+   "docH": 900,
+   "counters": {
+    "elementsWalked": 22,
+    "shadowRootsOpen": 0,
+    "pseudoUnknownSize": 0,
+    "inlineSvgVisible": 0
+   },
+   "frames": [
+    {
+     "url": "https://www.amazon.com.br/?588557E6-1F23-4BC8-8248-C08EA36D7C03_ksospc_cup_B2E7DBCB_5BD4_4A23_86A9_329C9410AC8F_SQ==",
+     "visible": true,
+     "sameOrigin": true,
+     "media": 0
+    }
+   ],
+   "capturedForced": 0,
+   "capturedPassive": 0,
+   "forcedOk": true,
+   "items": []
+  },
+  {
+   "index": 2,
+   "scrollY": 0,
+   "scrollingTop": 0,
+   "docH": 900,
+   "counters": {
+    "elementsWalked": 22,
+    "shadowRootsOpen": 0,
+    "pseudoUnknownSize": 0,
+    "inlineSvgVisible": 0
+   },
+   "frames": [
+    {
+     "url": "https://www.amazon.com.br/?588557E6-1F23-4BC8-8248-C08EA36D7C03_ksospc_cup_B2E7DBCB_5BD4_4A23_86A9_329C9410AC8F_SQ==",
+     "visible": true,
+     "sameOrigin": true,
+     "media": 0
+    }
+   ],
+   "capturedForced": 0,
+   "capturedPassive": 0,
+   "forcedOk": true,
+   "items": []
+  }
+ ],
+ "httpStatus": 499,
+ "finalUrl": "https://www.amazon.com.br/",
+ "title": "Safe Money",
+ "blockSignal": null,
+ "bodyTextLen": 0,
+ "tabId": 1554237478,
+ "closedShadow": {
+  "closedRoots": 0,
+  "openRoots": 0,
+  "mediaInClosed": {
+   "IMG": 0,
+   "VIDEO": 0,
+   "CANVAS": 0
+  },
+  "closedHosts": {}
+ },
+ "capturedByOriginTag": {},
+ "capturedSample": [],
+ "finishedAt": "2026-09-14T16:40:30.033Z"
+}

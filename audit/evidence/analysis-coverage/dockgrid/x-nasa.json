@@ -1,0 +1,44 @@
+{
+ "site": "x-nasa",
+ "url": "https://x.com/NASA",
+ "headed": false,
+ "errors": [],
+ "title": "NASA (@NASA) / X",
+ "simulated": {
+  "captured": 9,
+  "afterDedup": 9,
+  "dedupDropped": 0,
+  "minSizeHidden": 0,
+  "expectedGrid": 9,
+  "minSizeSamples": []
+ },
+ "byOriginTag": {
+  "img": 9
+ },
+ "grid": {
+  "counterDeN": null,
+  "tiles": 9,
+  "imgState": {
+   "total": 9,
+   "loaded": 6,
+   "hiddenAfterError": 3,
+   "pending": 0
+  },
+  "fallbackTiles": 3,
+  "fallbackTexts": [
+   "Nao carregoubloqueada: HTTP 404",
+   "Nao carregoubloqueada: HTTP 404",
+   "Nao carregoubloqueada: HTTP 404"
+  ],
+  "videoTiles": 0,
+  "streamTextTiles": 0,
+  "failedHosts": {
+   "pbs.twimg.com": 3
+  },
+  "retryAttrs": {
+   "0": 6,
+   "2": 3
+  }
+ },
+ "badge": "9"
+}

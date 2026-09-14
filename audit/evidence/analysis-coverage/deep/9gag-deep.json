@@ -1,0 +1,1160 @@
+{
+ "site": "9gag",
+ "url": "https://9gag.com/",
+ "mode": "deep-scroll",
+ "headed": false,
+ "startedAt": "2026-09-14T16:40:57.819Z",
+ "errors": [],
+ "steps": [
+  {
+   "step": 1,
+   "scrollY": 0,
+   "docH": 2987,
+   "gtMedia": 6,
+   "matchedPassive": 1,
+   "capturedPassive": 31,
+   "appends": 0,
+   "appendItems": 0,
+   "badge": "31"
+  },
+  {
+   "step": 2,
+   "scrollY": 900,
+   "docH": 2987,
+   "gtMedia": 6,
+   "matchedPassive": 1,
+   "capturedPassive": 36,
+   "appends": 5,
+   "appendItems": 5,
+   "badge": "36"
+  },
+  {
+   "step": 3,
+   "scrollY": 1800,
+   "docH": 3872,
+   "gtMedia": 7,
+   "matchedPassive": 1,
+   "capturedPassive": 40,
+   "appends": 7,
+   "appendItems": 9,
+   "badge": "40"
+  },
+  {
+   "step": 4,
+   "scrollY": 2700,
+   "docH": 7052,
+   "gtMedia": 8,
+   "matchedPassive": 1,
+   "capturedPassive": 48,
+   "appends": 13,
+   "appendItems": 17,
+   "badge": "48"
+  },
+  {
+   "step": 5,
+   "scrollY": 3600,
+   "docH": 7052,
+   "gtMedia": 7,
+   "matchedPassive": 1,
+   "capturedPassive": 49,
+   "appends": 14,
+   "appendItems": 18,
+   "badge": "49"
+  },
+  {
+   "step": 6,
+   "scrollY": 4500,
+   "docH": 7052,
+   "gtMedia": 6,
+   "matchedPassive": 1,
+   "capturedPassive": 49,
+   "appends": 14,
+   "appendItems": 18,
+   "badge": "49"
+  },
+  {
+   "step": 7,
+   "scrollY": 4117,
+   "docH": 11280,
+   "gtMedia": 6,
+   "matchedPassive": 2,
+   "capturedPassive": 57,
+   "appends": 17,
+   "appendItems": 26,
+   "badge": "55"
+  },
+  {
+   "step": 8,
+   "scrollY": 5017,
+   "docH": 11280,
+   "gtMedia": 7,
+   "matchedPassive": 2,
+   "capturedPassive": 59,
+   "appends": 18,
+   "appendItems": 28,
+   "badge": "59"
+  },
+  {
+   "step": 9,
+   "scrollY": 5917,
+   "docH": 11281,
+   "gtMedia": 5,
+   "matchedPassive": 2,
+   "capturedPassive": 59,
+   "appends": 18,
+   "appendItems": 28,
+   "badge": "59"
+  },
+  {
+   "step": 10,
+   "scrollY": 6817,
+   "docH": 11283,
+   "gtMedia": 5,
+   "matchedPassive": 1,
+   "capturedPassive": 60,
+   "appends": 19,
+   "appendItems": 29,
+   "badge": "60"
+  },
+  {
+   "step": 11,
+   "scrollY": 7415,
+   "docH": 10981,
+   "gtMedia": 4,
+   "matchedPassive": 1,
+   "capturedPassive": 64,
+   "appends": 22,
+   "appendItems": 33,
+   "badge": "64"
+  },
+  {
+   "step": 12,
+   "scrollY": 8315,
+   "docH": 10981,
+   "gtMedia": 5,
+   "matchedPassive": 2,
+   "capturedPassive": 65,
+   "appends": 23,
+   "appendItems": 34,
+   "badge": "65"
+  },
+  {
+   "step": 13,
+   "scrollY": 9215,
+   "docH": 12038,
+   "gtMedia": 4,
+   "matchedPassive": 1,
+   "capturedPassive": 67,
+   "appends": 25,
+   "appendItems": 36,
+   "badge": "67"
+  },
+  {
+   "step": 14,
+   "scrollY": 10115,
+   "docH": 16127,
+   "gtMedia": 5,
+   "matchedPassive": 2,
+   "capturedPassive": 77,
+   "appends": 31,
+   "appendItems": 46,
+   "badge": "77"
+  },
+  {
+   "step": 15,
+   "scrollY": 11015,
+   "docH": 16127,
+   "gtMedia": 4,
+   "matchedPassive": 1,
+   "capturedPassive": 77,
+   "appends": 31,
+   "appendItems": 46,
+   "badge": "77"
+  },
+  {
+   "step": 16,
+   "scrollY": 11915,
+   "docH": 16127,
+   "gtMedia": 3,
+   "matchedPassive": 1,
+   "capturedPassive": 77,
+   "appends": 31,
+   "appendItems": 46,
+   "badge": "77"
+  },
+  {
+   "step": 17,
+   "scrollY": 12510,
+   "docH": 15822,
+   "gtMedia": 3,
+   "matchedPassive": 1,
+   "capturedPassive": 79,
+   "appends": 33,
+   "appendItems": 48,
+   "badge": "77"
+  },
+  {
+   "step": 18,
+   "scrollY": 13410,
+   "docH": 15822,
+   "gtMedia": 3,
+   "matchedPassive": 1,
+   "capturedPassive": 81,
+   "appends": 34,
+   "appendItems": 50,
+   "badge": "81"
+  },
+  {
+   "step": 19,
+   "scrollY": 14310,
+   "docH": 20432,
+   "gtMedia": 3,
+   "matchedPassive": 1,
+   "capturedPassive": 94,
+   "appends": 39,
+   "appendItems": 63,
+   "badge": "94"
+  },
+  {
+   "step": 20,
+   "scrollY": 15210,
+   "docH": 20432,
+   "gtMedia": 8,
+   "matchedPassive": 1,
+   "capturedPassive": 96,
+   "appends": 41,
+   "appendItems": 65,
+   "badge": "94"
+  }
+ ],
+ "finalUrl": "https://9gag.com/",
+ "title": "9GAG - Best Funny Memes and Breaking News",
+ "t0": {
+  "captured": 31,
+  "badge": "31"
+ },
+ "items": [
+  {
+   "kind": "img",
+   "step": 1,
+   "url": "https://img-9gag-fun.9cache.com/photo/avybGm5_460swp.webp",
+   "path": "div.post-container > div > div > a.badge-evt > div.image-post > picture > img",
+   "shadowDepth": 0,
+   "frame": "main",
+   "matchedPassive": "elementId",
+   "passiveItemOrigin": "img",
+   "matchedAfterForced": "elementId",
+   "forcedItemOrigin": "img",
+   "connectedAtEnd": false,
+   "naturalWidth": 460
+  },
+  {
+   "kind": "bg",
+   "step": 1,
+   "url": "https://tpc.googlesyndication.com/simgad/12455735347985580995/14763004658117789537?w=200&h=200&tw=1&q=75",
+   "path": "html.i-amphtml-inabox > body.amp-animate > div.ns-s25dx-l-largeLogo > div#largeLogo.ns-s25dx-e-0 > div.ns-s25dx-e-1 > a.ns-s25dx-e-2 > svg.ns-s25dx-e-3",
+   "shadowDepth": 0,
+   "frame": "iframe-same",
+   "matchedPassive": null,
+   "passiveItemOrigin": null,
+   "matchedAfterForced": null,
+   "forcedItemOrigin": null,
+   "connectedAtEnd": null,
+   "passiveMissReason": "iframe-same-origin (content script so no top frame)"
+  },
+  {
+   "kind": "bg",
+   "step": 1,
+   "url": "https://tpc.googlesyndication.com/simgad/17359918840594075619/14763004658117789537?w=300&h=300&tw=1&q=75",
+   "path": "html.i-amphtml-inabox > body.amp-animate > div.ns-s25dx-l-largeLogo > div#largeLogo.ns-s25dx-e-0 > div.ns-s25dx-e-1 > a.ns-s25dx-e-11 > svg.ns-s25dx-e-12",
+   "shadowDepth": 0,
+   "frame": "iframe-same",
+   "matchedPassive": null,
+   "passiveItemOrigin": null,
+   "matchedAfterForced": null,
+   "forcedItemOrigin": null,
+   "connectedAtEnd": null,
+   "passiveMissReason": "iframe-same-origin (content script so no top frame)"
+  },
+  {
+   "kind": "bg",
+   "step": 1,
+   "url": "data:image/png;len=298;h=15a239d2;head=data:image/png;base64,iVBORw0KGgoAAAANSU",
+   "path": "html.i-amphtml-inabox > body.amp-animate > div",
+   "shadowDepth": 0,
+   "frame": "iframe-same",
+   "matchedPassive": null,
+   "passiveItemOrigin": null,
+   "matchedAfterForced": null,
+   "forcedItemOrigin": null,
+   "connectedAtEnd": null,
+   "passiveMissReason": "iframe-same-origin (content script so no top frame)"
+  },
+  {
+   "kind": "bg",
+   "step": 1,
+   "url": "https://tpc.googlesyndication.com/simgad/12818724599467954622/14763004658117789537?w=300&h=300&tw=1&q=75",
+   "path": "html.i-amphtml-inabox > body.amp-animate > div.ns-hyib4-l-landscape > div#landscape.ns-hyib4-e-0 > div.ns-hyib4-e-1 > a.ns-hyib4-e-11 > svg.ns-hyib4-e-12",
+   "shadowDepth": 0,
+   "frame": "iframe-same",
+   "matchedPassive": null,
+   "passiveItemOrigin": null,
+   "matchedAfterForced": null,
+   "forcedItemOrigin": null,
+   "connectedAtEnd": null,
+   "passiveMissReason": "iframe-same-origin (content script so no top frame)"
+  },
+  {
+   "kind": "bg",
+   "step": 1,
+   "url": "data:image/png;len=302;h=f0ae4b3a;head=data:image/png;base64,iVBORw0KGgoAAAANSU",
+   "path": "html.i-amphtml-inabox > body.amp-animate > div",
+   "shadowDepth": 0,
+   "frame": "iframe-same",
+   "matchedPassive": null,
+   "passiveItemOrigin": null,
+   "matchedAfterForced": null,
+   "forcedItemOrigin": null,
+   "connectedAtEnd": null,
+   "passiveMissReason": "iframe-same-origin (content script so no top frame)"
+  },
+  {
+   "kind": "img",
+   "step": 2,
+   "url": "https://img-9gag-fun.9cache.com/photo/aYQzxW0_460swp.webp",
+   "path": "div.post-container > div > div > a.badge-evt > div.image-post > picture > img",
+   "shadowDepth": 0,
+   "frame": "main",
+   "matchedPassive": "elementId",
+   "passiveItemOrigin": "img",
+   "matchedAfterForced": "elementId",
+   "forcedItemOrigin": "img",
+   "connectedAtEnd": false,
+   "naturalWidth": 460
+  },
+  {
+   "kind": "video",
+   "step": 3,
+   "url": "blob:https://9gag.com/3dc02fca-408a-40d6-a376-4c3c12833007",
+   "path": "html > body.player-body > div#vsly-player-container.player-is-muted > div#player.c-player > video",
+   "shadowDepth": 0,
+   "frame": "iframe-same",
+   "matchedPassive": null,
+   "passiveItemOrigin": null,
+   "matchedAfterForced": null,
+   "forcedItemOrigin": null,
+   "connectedAtEnd": null,
+   "passiveMissReason": "iframe-same-origin (content script so no top frame)"
+  },
+  {
+   "kind": "video",
+   "step": 4,
+   "url": "https://img-9gag-fun.9cache.com/photo/axypVjD_460svav1.mp4",
+   "path": "div.list-container > article#jsid-post-axypVjD > div.post-container > div > a.badge-track > div.post-view > video",
+   "shadowDepth": 0,
+   "frame": "main",
+   "matchedPassive": "elementId",
+   "passiveItemOrigin": "video",
+   "matchedAfterForced": "elementId",
+   "forcedItemOrigin": "video",
+   "connectedAtEnd": false
+  },
+  {
+   "kind": "video",
+   "step": 4,
+   "url": "blob:https://9gag.com/b6366945-a6e8-4000-af1d-d94bc839f917",
+   "path": "html > body.player-body > div#vsly-player-container.player-is-muted > div#player.c-player > video",
+   "shadowDepth": 0,
+   "frame": "iframe-same",
+   "matchedPassive": null,
+   "passiveItemOrigin": null,
+   "matchedAfterForced": null,
+   "forcedItemOrigin": null,
+   "connectedAtEnd": null,
+   "passiveMissReason": "iframe-same-origin (content script so no top frame)"
+  },
+  {
+   "kind": "bg",
+   "step": 4,
+   "url": "data:image/png;len=302;h=404c1b6a;head=data:image/png;base64,iVBORw0KGgoAAAANSU",
+   "path": "html > body > div",
+   "shadowDepth": 0,
+   "frame": "iframe-same",
+   "matchedPassive": null,
+   "passiveItemOrigin": null,
+   "matchedAfterForced": null,
+   "forcedItemOrigin": null,
+   "connectedAtEnd": null,
+   "passiveMissReason": "iframe-same-origin (content script so no top frame)"
+  },
+  {
+   "kind": "img",
+   "step": 4,
+   "url": "https://tpc.googlesyndication.com/daca_images/simgad/11722353610665382699",
+   "path": "html.i-amphtml-inabox > body.amp-animate > div#google_center_div > div#google_image_div > a#aw0 > amp-img.img_ad > img.i-amphtml-fill-content",
+   "shadowDepth": 0,
+   "frame": "iframe-same",
+   "matchedPassive": null,
+   "passiveItemOrigin": null,
+   "matchedAfterForced": null,
+   "forcedItemOrigin": null,
+   "connectedAtEnd": null,
+   "naturalWidth": 1160,
+   "passiveMissReason": "iframe-same-origin (content script so no top frame)"
+  },
+  {
+   "kind": "bg",
+   "step": 4,
+   "url": "data:image/png;len=310;h=f02ad4ba;head=data:image/png;base64,iVBORw0KGgoAAAANSU",
+   "path": "html.i-amphtml-inabox > body.amp-animate > div",
+   "shadowDepth": 0,
+   "frame": "iframe-same",
+   "matchedPassive": null,
+   "passiveItemOrigin": null,
+   "matchedAfterForced": null,
+   "forcedItemOrigin": null,
+   "connectedAtEnd": null,
+   "passiveMissReason": "iframe-same-origin (content script so no top frame)"
+  },
+  {
+   "kind": "img",
+   "step": 4,
+   "url": "https://s0.2mdn.net/simgad/17965293986690705792",
+   "path": "div > div > div#ad_unit > div#DfaVisibilityIdentifier_.GoogleActiveViewElement > div#gcc_RSOoauGlJIeJ5OUPjYL1.GoogleCreativeContainerC > a#img_anch_CKHc0qHB7pYDFYc > img",
+   "shadowDepth": 0,
+   "frame": "iframe-cross",
+   "matchedPassive": null,
+   "passiveItemOrigin": null,
+   "matchedAfterForced": null,
+   "forcedItemOrigin": null,
+   "connectedAtEnd": null,
+   "naturalWidth": 300,
+   "passiveMissReason": "cross-origin-iframe"
+  },
+  {
+   "kind": "img",
+   "step": 4,
+   "url": "https://tpc.googlesyndication.com/daca_images/simgad/11949088270480599261",
+   "path": "html.i-amphtml-inabox > body.amp-animate > div#google_center_div > div#google_image_div > a#aw0 > amp-img.img_ad > img.i-amphtml-fill-content",
+   "shadowDepth": 0,
+   "frame": "iframe-same",
+   "matchedPassive": null,
+   "passiveItemOrigin": null,
+   "matchedAfterForced": null,
+   "forcedItemOrigin": null,
+   "connectedAtEnd": null,
+   "naturalWidth": 600,
+   "passiveMissReason": "iframe-same-origin (content script so no top frame)"
+  },
+  {
+   "kind": "bg",
+   "step": 4,
+   "url": "data:image/png;len=310;h=448a3c53;head=data:image/png;base64,iVBORw0KGgoAAAANSU",
+   "path": "html.i-amphtml-inabox > body.amp-animate > div",
+   "shadowDepth": 0,
+   "frame": "iframe-same",
+   "matchedPassive": null,
+   "passiveItemOrigin": null,
+   "matchedAfterForced": null,
+   "forcedItemOrigin": null,
+   "connectedAtEnd": null,
+   "passiveMissReason": "iframe-same-origin (content script so no top frame)"
+  },
+  {
+   "kind": "video",
+   "step": 5,
+   "url": "https://img-9gag-fun.9cache.com/photo/aD2BW4Z_460svav1.mp4",
+   "path": "div.list-container > article#jsid-post-aD2BW4Z > div.post-container > div > a.badge-track > div.post-view > video",
+   "shadowDepth": 0,
+   "frame": "main",
+   "matchedPassive": "elementId",
+   "passiveItemOrigin": "video",
+   "matchedAfterForced": "elementId",
+   "forcedItemOrigin": "video",
+   "connectedAtEnd": false
+  },
+  {
+   "kind": "img",
+   "step": 5,
+   "url": "https://tpc.googlesyndication.com/daca_images/simgad/11949088270480599261",
+   "path": "html.i-amphtml-inabox > body.amp-animate > div#google_center_div > div#google_image_div > a#aw0 > amp-img.img_ad > img.i-amphtml-fill-content",
+   "shadowDepth": 0,
+   "frame": "iframe-same",
+   "matchedPassive": null,
+   "passiveItemOrigin": null,
+   "matchedAfterForced": null,
+   "forcedItemOrigin": null,
+   "connectedAtEnd": null,
+   "naturalWidth": 600,
+   "passiveMissReason": "iframe-same-origin (content script so no top frame)"
+  },
+  {
+   "kind": "bg",
+   "step": 5,
+   "url": "data:image/png;len=306;h=9842e6d0;head=data:image/png;base64,iVBORw0KGgoAAAANSU",
+   "path": "html.i-amphtml-inabox > body.amp-animate > div",
+   "shadowDepth": 0,
+   "frame": "iframe-same",
+   "matchedPassive": null,
+   "passiveItemOrigin": null,
+   "matchedAfterForced": null,
+   "forcedItemOrigin": null,
+   "connectedAtEnd": null,
+   "passiveMissReason": "iframe-same-origin (content script so no top frame)"
+  },
+  {
+   "kind": "bg",
+   "step": 5,
+   "url": "data:image/png;len=310;h=bc9d07c5;head=data:image/png;base64,iVBORw0KGgoAAAANSU",
+   "path": "html > body > div",
+   "shadowDepth": 0,
+   "frame": "iframe-same",
+   "matchedPassive": null,
+   "passiveItemOrigin": null,
+   "matchedAfterForced": null,
+   "forcedItemOrigin": null,
+   "connectedAtEnd": null,
+   "passiveMissReason": "iframe-same-origin (content script so no top frame)"
+  },
+  {
+   "kind": "img",
+   "step": 5,
+   "url": "https://s0.2mdn.net/simgad/17965293986690705792",
+   "path": "div > div > div#ad_unit > div#DfaVisibilityIdentifier_.GoogleActiveViewElement > div#gcc_SiOoauXtEeuZ-LAP0P-_.GoogleCreativeContainerC > a#img_anch_COW68aPB7pYDFes > img",
+   "shadowDepth": 0,
+   "frame": "iframe-cross",
+   "matchedPassive": null,
+   "passiveItemOrigin": null,
+   "matchedAfterForced": null,
+   "forcedItemOrigin": null,
+   "connectedAtEnd": null,
+   "naturalWidth": 300,
+   "passiveMissReason": "cross-origin-iframe"
+  },
+  {
+   "kind": "bg",
+   "step": 6,
+   "url": "data:image/svg+xml;len=738;h=5f8adf09;head=data:image/svg+xml;base64,PHN2ZyB3aWR0aD",
+   "path": "section#list-view-2 > div.stream-container > div#stream-1.list-stream > div.list-container > div.signup-list-banner > div.signup-list-banner__cont > div.signup-list-banner__cont",
+   "shadowDepth": 0,
+   "frame": "main",
+   "matchedPassive": null,
+   "passiveItemOrigin": null,
+   "matchedAfterForced": null,
+   "forcedItemOrigin": null,
+   "connectedAtEnd": true,
+   "passiveMissReason": "css-background-data-uri"
+  },
+  {
+   "kind": "img",
+   "step": 6,
+   "url": "https://img-9gag-fun.9cache.com/photo/aqyv14Q_460swp.webp",
+   "path": "div.post-container > div > div > a.badge-evt > div.image-post > picture > img",
+   "shadowDepth": 0,
+   "frame": "main",
+   "matchedPassive": "elementId",
+   "passiveItemOrigin": "img",
+   "matchedAfterForced": "elementId",
+   "forcedItemOrigin": "img",
+   "connectedAtEnd": false,
+   "naturalWidth": 460
+  },
+  {
+   "kind": "video",
+   "step": 7,
+   "url": "https://img-9gag-fun.9cache.com/photo/aVvGDzd_460svav1.mp4",
+   "path": "div.list-container > article#jsid-post-aVvGDzd > div.post-container > div > a.badge-track > div.post-view > video",
+   "shadowDepth": 0,
+   "frame": "main",
+   "matchedPassive": "elementId",
+   "passiveItemOrigin": "video",
+   "matchedAfterForced": "elementId",
+   "forcedItemOrigin": "video",
+   "connectedAtEnd": false
+  },
+  {
+   "kind": "video",
+   "step": 8,
+   "url": "https://img-9gag-fun.9cache.com/photo/a34o7Wv_460svav1.mp4",
+   "path": "div.list-container > article#jsid-post-a34o7Wv > div.post-container > div > a.badge-track > div.post-view > video",
+   "shadowDepth": 0,
+   "frame": "main",
+   "matchedPassive": "elementId",
+   "passiveItemOrigin": "video",
+   "matchedAfterForced": "elementId",
+   "forcedItemOrigin": "video",
+   "connectedAtEnd": false
+  },
+  {
+   "kind": "img",
+   "step": 8,
+   "url": "https://s0.2mdn.net/dfp/220791/12458031/1754008706572/oldmeme970x250.gif",
+   "path": "html > body > a > img",
+   "shadowDepth": 0,
+   "frame": "iframe-cross",
+   "matchedPassive": null,
+   "passiveItemOrigin": null,
+   "matchedAfterForced": null,
+   "forcedItemOrigin": null,
+   "connectedAtEnd": null,
+   "naturalWidth": 970,
+   "passiveMissReason": "cross-origin-iframe"
+  },
+  {
+   "kind": "bg",
+   "step": 8,
+   "url": "data:image/png;len=310;h=f08d0939;head=data:image/png;base64,iVBORw0KGgoAAAANSU",
+   "path": "html > body > div",
+   "shadowDepth": 0,
+   "frame": "iframe-same",
+   "matchedPassive": null,
+   "passiveItemOrigin": null,
+   "matchedAfterForced": null,
+   "forcedItemOrigin": null,
+   "connectedAtEnd": null,
+   "passiveMissReason": "iframe-same-origin (content script so no top frame)"
+  },
+  {
+   "kind": "img",
+   "step": 8,
+   "url": "https://s0.2mdn.net/simgad/7223432550922696835",
+   "path": "div > div > div#ad_unit > div#DfaVisibilityIdentifier_.GoogleActiveViewElement > div#gcc_VSOoatvmG5aIhuMPjdOM.GoogleCreativeContainerC > a#img_anch_CJvlmqnB7pYDFRa > img",
+   "shadowDepth": 0,
+   "frame": "iframe-cross",
+   "matchedPassive": null,
+   "passiveItemOrigin": null,
+   "matchedAfterForced": null,
+   "forcedItemOrigin": null,
+   "connectedAtEnd": null,
+   "naturalWidth": 300,
+   "passiveMissReason": "cross-origin-iframe"
+  },
+  {
+   "kind": "img",
+   "step": 9,
+   "url": "https://img-9gag-fun.9cache.com/photo/ayNyLXM_460swp.webp",
+   "path": "div.post-container > div > div > a.badge-evt > div.image-post > picture > img",
+   "shadowDepth": 0,
+   "frame": "main",
+   "matchedPassive": "elementId",
+   "passiveItemOrigin": "img",
+   "matchedAfterForced": "elementId",
+   "forcedItemOrigin": "img",
+   "connectedAtEnd": false,
+   "naturalWidth": 460
+  },
+  {
+   "kind": "img",
+   "step": 9,
+   "url": "https://s0.2mdn.net/dfp/220791/12458031/1754008844508/oldmeme300x600.gif",
+   "path": "html > body > a > img",
+   "shadowDepth": 0,
+   "frame": "iframe-cross",
+   "matchedPassive": null,
+   "passiveItemOrigin": null,
+   "matchedAfterForced": null,
+   "forcedItemOrigin": null,
+   "connectedAtEnd": null,
+   "naturalWidth": 300,
+   "passiveMissReason": "cross-origin-iframe"
+  },
+  {
+   "kind": "bg",
+   "step": 10,
+   "url": "data:image/svg+xml;len=738;h=5f8adf09;head=data:image/svg+xml;base64,PHN2ZyB3aWR0aD",
+   "path": "section#list-view-2 > div.stream-container > div#stream-2.list-stream > div.list-container > div.signup-list-banner > div.signup-list-banner__cont > div.signup-list-banner__cont",
+   "shadowDepth": 0,
+   "frame": "main",
+   "matchedPassive": null,
+   "passiveItemOrigin": null,
+   "matchedAfterForced": null,
+   "forcedItemOrigin": null,
+   "connectedAtEnd": true,
+   "passiveMissReason": "css-background-data-uri"
+  },
+  {
+   "kind": "img",
+   "step": 11,
+   "url": "https://img-9gag-fun.9cache.com/photo/a0emb3B_460swp.webp",
+   "path": "div.post-container > div > div > a.badge-evt > div.image-post > picture > img",
+   "shadowDepth": 0,
+   "frame": "main",
+   "matchedPassive": "elementId",
+   "passiveItemOrigin": "img",
+   "matchedAfterForced": "elementId",
+   "forcedItemOrigin": "img",
+   "connectedAtEnd": false,
+   "naturalWidth": 460
+  },
+  {
+   "kind": "img",
+   "step": 12,
+   "url": "https://img-9gag-fun.9cache.com/photo/aKGbVXO_460swp.webp",
+   "path": "div.post-container > div > div > a.badge-evt > div.image-post > picture > img",
+   "shadowDepth": 0,
+   "frame": "main",
+   "matchedPassive": "elementId",
+   "passiveItemOrigin": "img",
+   "matchedAfterForced": "elementId",
+   "forcedItemOrigin": "img",
+   "connectedAtEnd": false,
+   "naturalWidth": 460
+  },
+  {
+   "kind": "img",
+   "step": 13,
+   "url": "https://img-9gag-fun.9cache.com/photo/aYQz4PO_460swp.webp",
+   "path": "div.post-container > div > div > a.badge-evt > div.image-post > picture > img",
+   "shadowDepth": 0,
+   "frame": "main",
+   "matchedPassive": "elementId",
+   "passiveItemOrigin": "img",
+   "matchedAfterForced": "elementId",
+   "forcedItemOrigin": "img",
+   "connectedAtEnd": false,
+   "naturalWidth": 460
+  },
+  {
+   "kind": "video",
+   "step": 14,
+   "url": "https://img-9gag-fun.9cache.com/photo/ajP2q20_460svav1.mp4",
+   "path": "div.list-container > article#jsid-post-ajP2q20 > div.post-container > div > a.badge-track > div.post-view > video",
+   "shadowDepth": 0,
+   "frame": "main",
+   "matchedPassive": "elementId",
+   "passiveItemOrigin": "video",
+   "matchedAfterForced": "elementId",
+   "forcedItemOrigin": "video",
+   "connectedAtEnd": true
+  },
+  {
+   "kind": "img",
+   "step": 14,
+   "url": "https://s0.2mdn.net/dfp/220791/12458031/1754008649153/oldmeme728x90.gif",
+   "path": "html > body > a > img",
+   "shadowDepth": 0,
+   "frame": "iframe-cross",
+   "matchedPassive": null,
+   "passiveItemOrigin": null,
+   "matchedAfterForced": null,
+   "forcedItemOrigin": null,
+   "connectedAtEnd": null,
+   "naturalWidth": 728,
+   "passiveMissReason": "cross-origin-iframe"
+  },
+  {
+   "kind": "img",
+   "step": 14,
+   "url": "https://s0.2mdn.net/dfp/220791/12458031/1783001522790/20260702_AceTrader_300x250/20260702_300x250.png",
+   "path": "html > body > a > img",
+   "shadowDepth": 0,
+   "frame": "iframe-cross",
+   "matchedPassive": null,
+   "passiveItemOrigin": null,
+   "matchedAfterForced": null,
+   "forcedItemOrigin": null,
+   "connectedAtEnd": null,
+   "naturalWidth": 300,
+   "passiveMissReason": "cross-origin-iframe"
+  },
+  {
+   "kind": "bg",
+   "step": 15,
+   "url": "data:image/svg+xml;len=738;h=5f8adf09;head=data:image/svg+xml;base64,PHN2ZyB3aWR0aD",
+   "path": "section#list-view-2 > div.stream-container > div#stream-3.list-stream > div.list-container > div.signup-list-banner > div.signup-list-banner__cont > div.signup-list-banner__cont",
+   "shadowDepth": 0,
+   "frame": "main",
+   "matchedPassive": null,
+   "passiveItemOrigin": null,
+   "matchedAfterForced": null,
+   "forcedItemOrigin": null,
+   "connectedAtEnd": true,
+   "passiveMissReason": "css-background-data-uri"
+  },
+  {
+   "kind": "img",
+   "step": 15,
+   "url": "https://s0.2mdn.net/dfp/220791/12458031/1783001522785/20260702_AceTrader_300x600_V1/20260702_300x600_v1.png",
+   "path": "html > body > a > img",
+   "shadowDepth": 0,
+   "frame": "iframe-cross",
+   "matchedPassive": null,
+   "passiveItemOrigin": null,
+   "matchedAfterForced": null,
+   "forcedItemOrigin": null,
+   "connectedAtEnd": null,
+   "naturalWidth": 300,
+   "passiveMissReason": "cross-origin-iframe"
+  },
+  {
+   "kind": "video",
+   "step": 16,
+   "url": "https://img-9gag-fun.9cache.com/photo/aW4V8b3_460svvp9.webm",
+   "path": "div.list-container > article#jsid-post-aW4V8b3 > div.post-container > div > a.badge-track > div.post-view > video",
+   "shadowDepth": 0,
+   "frame": "main",
+   "matchedPassive": "elementId",
+   "passiveItemOrigin": "video",
+   "matchedAfterForced": "elementId",
+   "forcedItemOrigin": "video",
+   "connectedAtEnd": true
+  },
+  {
+   "kind": "video",
+   "step": 17,
+   "url": "https://img-9gag-fun.9cache.com/photo/aByDwzO_460svav1.mp4",
+   "path": "div.list-container > article#jsid-post-aByDwzO > div.post-container > div > a.badge-track > div.post-view > video",
+   "shadowDepth": 0,
+   "frame": "main",
+   "matchedPassive": "elementId",
+   "passiveItemOrigin": "video",
+   "matchedAfterForced": "elementId",
+   "forcedItemOrigin": "video",
+   "connectedAtEnd": true
+  },
+  {
+   "kind": "video",
+   "step": 18,
+   "url": "https://img-9gag-fun.9cache.com/photo/aZZ9BmX_460svav1.mp4",
+   "path": "div.list-container > article#jsid-post-aZZ9BmX > div.post-container > div > a.badge-track > div.post-view > video",
+   "shadowDepth": 0,
+   "frame": "main",
+   "matchedPassive": "elementId",
+   "passiveItemOrigin": "video",
+   "matchedAfterForced": "elementId",
+   "forcedItemOrigin": "video",
+   "connectedAtEnd": true
+  },
+  {
+   "kind": "img",
+   "step": 19,
+   "url": "https://img-9gag-fun.9cache.com/photo/a0emdMZ_460swp.webp",
+   "path": "div.post-container > div > div > a.badge-evt > div.image-post > picture > img",
+   "shadowDepth": 0,
+   "frame": "main",
+   "matchedPassive": "elementId",
+   "passiveItemOrigin": "img",
+   "matchedAfterForced": "elementId",
+   "forcedItemOrigin": "img",
+   "connectedAtEnd": true,
+   "naturalWidth": 460
+  },
+  {
+   "kind": "bg",
+   "step": 20,
+   "url": "data:image/svg+xml;len=738;h=5f8adf09;head=data:image/svg+xml;base64,PHN2ZyB3aWR0aD",
+   "path": "section#list-view-2 > div.stream-container > div#stream-3.list-stream > div.list-container > div.signup-list-banner > div.signup-list-banner__cont > div.signup-list-banner__cont",
+   "shadowDepth": 0,
+   "frame": "main",
+   "matchedPassive": null,
+   "passiveItemOrigin": null,
+   "matchedAfterForced": null,
+   "forcedItemOrigin": null,
+   "connectedAtEnd": true,
+   "passiveMissReason": "css-background-data-uri"
+  },
+  {
+   "kind": "video",
+   "step": 20,
+   "url": "https://img-9gag-fun.9cache.com/photo/aryPO16_460svav1.mp4",
+   "path": "div.list-container > article#jsid-post-aryPO16 > div.post-container > div > a.badge-track > div.post-view > video",
+   "shadowDepth": 0,
+   "frame": "main",
+   "matchedPassive": "elementId",
+   "passiveItemOrigin": "video",
+   "matchedAfterForced": "elementId",
+   "forcedItemOrigin": "video",
+   "connectedAtEnd": true
+  },
+  {
+   "kind": "bg",
+   "step": 20,
+   "url": "data:image/png;len=310;h=7ef39bc6;head=data:image/png;base64,iVBORw0KGgoAAAANSU",
+   "path": "html > body > div",
+   "shadowDepth": 0,
+   "frame": "iframe-same",
+   "matchedPassive": null,
+   "passiveItemOrigin": null,
+   "matchedAfterForced": null,
+   "forcedItemOrigin": null,
+   "connectedAtEnd": null,
+   "passiveMissReason": "iframe-same-origin (content script so no top frame)"
+  },
+  {
+   "kind": "img",
+   "step": 20,
+   "url": "data:image/avif;len=49147;h=2ec652dd;head=data:image/avif;base64,AAAAHGZ0eXBhdmlmA",
+   "path": "body > div#banner > swift-asset.zoom > div.swift-asset-inner > div.zoom0 > div.zoom1 > img",
+   "shadowDepth": 0,
+   "frame": "iframe-cross",
+   "matchedPassive": null,
+   "passiveItemOrigin": null,
+   "matchedAfterForced": null,
+   "forcedItemOrigin": null,
+   "connectedAtEnd": null,
+   "naturalWidth": 1940,
+   "passiveMissReason": "cross-origin-iframe"
+  },
+  {
+   "kind": "img",
+   "step": 20,
+   "url": "data:image/png;len=1670;h=18613338;head=data:image/png;base64,iVBORw0KGgoAAAANSU",
+   "path": "html > body > div#banner > swift-asset.swift-asset > div.swift-asset-inner > img",
+   "shadowDepth": 0,
+   "frame": "iframe-cross",
+   "matchedPassive": null,
+   "passiveItemOrigin": null,
+   "matchedAfterForced": null,
+   "forcedItemOrigin": null,
+   "connectedAtEnd": null,
+   "naturalWidth": 1940,
+   "passiveMissReason": "cross-origin-iframe"
+  },
+  {
+   "kind": "img",
+   "step": 20,
+   "url": "https://s0.2mdn.net/dfp/220791/12458031/1754008844508/oldmeme300x600.gif",
+   "path": "html > body > a > img",
+   "shadowDepth": 0,
+   "frame": "iframe-cross",
+   "matchedPassive": null,
+   "passiveItemOrigin": null,
+   "matchedAfterForced": null,
+   "forcedItemOrigin": null,
+   "connectedAtEnd": null,
+   "naturalWidth": 300,
+   "passiveMissReason": "cross-origin-iframe"
+  },
+  {
+   "kind": "img",
+   "step": 20,
+   "url": "https://s0.2mdn.net/dfp/220791/12458031/1754008127311/300x250%209gag%20house%20ad%20test.gif",
+   "path": "html > body > a > img",
+   "shadowDepth": 0,
+   "frame": "iframe-cross",
+   "matchedPassive": null,
+   "passiveItemOrigin": null,
+   "matchedAfterForced": null,
+   "forcedItemOrigin": null,
+   "connectedAtEnd": null,
+   "naturalWidth": 300,
+   "passiveMissReason": "cross-origin-iframe"
+  }
+ ],
+ "final": {
+  "capturedForced": 97,
+  "appends": 41,
+  "appendItems": 65,
+  "syncs": 4,
+  "badge": "97",
+  "log": [
+   {
+    "t": 1789404085981,
+    "type": "append",
+    "n": 1
+   },
+   {
+    "t": 1789404086194,
+    "type": "append",
+    "n": 1
+   },
+   {
+    "t": 1789404089447,
+    "type": "append",
+    "n": 1
+   },
+   {
+    "t": 1789404092339,
+    "type": "append",
+    "n": 1
+   },
+   {
+    "t": 1789404092674,
+    "type": "append",
+    "n": 3
+   },
+   {
+    "t": 1789404095600,
+    "type": "append",
+    "n": 1
+   },
+   {
+    "t": 1789404095607,
+    "type": "append",
+    "n": 1
+   },
+   {
+    "t": 1789404095921,
+    "type": "append",
+    "n": 3
+   },
+   {
+    "t": 1789404096811,
+    "type": "append",
+    "n": 1
+   },
+   {
+    "t": 1789404096970,
+    "type": "append",
+    "n": 1
+   },
+   {
+    "t": 1789404097192,
+    "type": "append",
+    "n": 1
+   },
+   {
+    "t": 1789404100373,
+    "type": "append",
+    "n": 1
+   },
+   {
+    "t": 1789404106927,
+    "type": "append",
+    "n": 6
+   },
+   {
+    "t": 1789404108003,
+    "type": "append",
+    "n": 1
+   },
+   {
+    "t": 1789404108214,
+    "type": "append",
+    "n": 1
+   },
+   {
+    "t": 1789404109920,
+    "type": "append",
+    "n": 2
+   },
+   {
+    "t": 1789404116048,
+    "type": "append",
+    "n": 1
+   },
+   {
+    "t": 1789404119120,
+    "type": "append",
+    "n": 1
+   },
+   {
+    "t": 1789404119335,
+    "type": "append",
+    "n": 1
+   },
+   {
+    "t": 1789404119446,
+    "type": "append",
+    "n": 2
+   },
+   {
+    "t": 1789404123380,
+    "type": "append",
+    "n": 1
+   },
+   {
+    "t": 1789404126193,
+    "type": "append",
+    "n": 1
+   },
+   {
+    "t": 1789404126330,
+    "type": "append",
+    "n": 1
+   },
+   {
+    "t": 1789404129874,
+    "type": "append",
+    "n": 1
+   },
+   {
+    "t": 1789404129886,
+    "type": "append",
+    "n": 1
+   },
+   {
+    "t": 1789404129886,
+    "type": "append",
+    "n": 1
+   },
+   {
+    "t": 1789404130134,
+    "type": "append",
+    "n": 5
+   },
+   {
+    "t": 1789404130213,
+    "type": "append",
+    "n": 1
+   },
+   {
+    "t": 1789404130426,
+    "type": "append",
+    "n": 1
+   },
+   {
+    "t": 1789404141005,
+    "type": "append",
+    "n": 1
+   },
+   {
+    "t": 1789404141218,
+    "type": "append",
+    "n": 1
+   },
+   {
+    "t": 1789404143105,
+    "type": "append",
+    "n": 2
+   },
+   {
+    "t": 1789404146482,
+    "type": "append",
+    "n": 1
+   },
+   {
+    "t": 1789404146493,
+    "type": "append",
+    "n": 1
+   },
+   {
+    "t": 1789404146493,
+    "type": "append",
+    "n": 1
+   },
+   {
+    "t": 1789404146502,
+    "type": "append",
+    "n": 1
+   },
+   {
+    "t": 1789404146737,
+    "type": "append",
+    "n": 9
+   },
+   {
+    "t": 1789404151858,
+    "type": "append",
+    "n": 1
+   },
+   {
+    "t": 1789404152074,
+    "type": "append",
+    "n": 1
+   },
+   {
+    "t": 1789404152920,
+    "type": "sync",
+    "n": 97
+   }
+  ]
+ },
+ "capturedByOriginTag": {
+  "img": 48,
+  "background": 9,
+  "hls_stream": 16,
+  "network_video": 11,
+  "video": 13
+ }
+}

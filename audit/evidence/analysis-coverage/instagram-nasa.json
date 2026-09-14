@@ -1,0 +1,1622 @@
+{
+ "site": "instagram-nasa",
+ "url": "https://www.instagram.com/nasa/",
+ "headed": false,
+ "startedAt": "2026-09-14T16:38:31.995Z",
+ "errors": [],
+ "timing": {
+  "t0": {
+   "msAfterOpen": 2057,
+   "forcedOk": true,
+   "syncCount": 31,
+   "badge": "31"
+  },
+  "t15idle": {
+   "passiveUnion": 31,
+   "appends": 0,
+   "appendItems": 0,
+   "badge": "31"
+  },
+  "afterScroll3": {
+   "scrollY": 0,
+   "passiveUnion": 31,
+   "appends": 0,
+   "appendItems": 0,
+   "badge": "31"
+  },
+  "final": {
+   "msAfterOpen": 43438,
+   "forcedUnion": 31,
+   "syncs": 5,
+   "appends": 0,
+   "appendItems": 0,
+   "badge": "31",
+   "dockImgEls": 31
+  }
+ },
+ "positions": [
+  {
+   "index": 0,
+   "scrollY": 0,
+   "scrollingTop": 0,
+   "docH": 900,
+   "counters": {
+    "elementsWalked": 2195,
+    "shadowRootsOpen": 0,
+    "pseudoUnknownSize": 0,
+    "inlineSvgVisible": 0
+   },
+   "frames": [],
+   "capturedForced": 31,
+   "capturedPassive": 31,
+   "forcedOk": true,
+   "items": [
+    {
+     "nxcovId": "main-17",
+     "kind": "canvas",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "",
+     "path": "div.x1iyjqo2 > div > header.xrvj5dj > section.x6s0dn4 > div.x6s0dn4 > div.x1i10hfl > canvas.x1upo8f9",
+     "box": {
+      "x": 312,
+      "y": 102,
+      "w": 165,
+      "h": 165,
+      "elW": 165,
+      "elH": 165
+     },
+     "nexusId": "nexus-media-29",
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "data:image/png;len=9626;h=a0c7c43;head=data:image/png;base64,iVBORw0KGgoAAAANSU",
+      "originTag": "canvas",
+      "w": 165,
+      "h": 165
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-19",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://scontent.cdninstagram.com/v/t51.2885-19/29090066_159271188110124_1152068159029641216_n.jpg?stp=dst-jpg_s150x150_tt6&_nc_cat=1&ccb=7-5&_nc_sid=f7ccc5&efg",
+     "path": "div > header.xrvj5dj > section.x6s0dn4 > div.x6s0dn4 > div.x1i10hfl > span.xnz67gz > img.xpdipgo",
+     "box": {
+      "x": 319,
+      "y": 110,
+      "w": 150,
+      "h": 150,
+      "elW": 150,
+      "elH": 150
+     },
+     "nexusId": "nexus-media-0",
+     "naturalWidth": 150,
+     "inPicture": false,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://scontent.cdninstagram.com/v/t51.2885-19/29090066_159271188110124_1152068159029641216_n.jpg?stp=dst-jpg_s150x150_tt6&_nc_cat=1&ccb=7-5&_nc_sid=f7ccc5&efg",
+      "originTag": "img",
+      "w": 150,
+      "h": 150
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-33",
+     "kind": "canvas",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "",
+     "path": "li.x972fbf > div.html-div > div.x9f619 > a.x1i10hfl > div.x1i10hfl > div.x1upo8f9 > canvas",
+     "box": {
+      "x": 293,
+      "y": 330,
+      "w": 92,
+      "h": 92,
+      "elW": 92,
+      "elH": 92
+     },
+     "nexusId": "nexus-media-30",
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "data:image/png;len=3742;h=b3aa8e2f;head=data:image/png;base64,iVBORw0KGgoAAAANSU",
+      "originTag": "canvas",
+      "w": 92,
+      "h": 92
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-35",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://scontent.cdninstagram.com/v/t51.71878-15/785745361_1537318174532484_931463605431094788_n.jpg?stp=dst-jpg_s150x150_tt6&_nc_cat=110&ccb=7-5&_nc_sid=acbce5",
+     "path": "div.html-div > div.x9f619 > a.x1i10hfl > div.x1i10hfl > div.x1upo8f9 > div.xnz67gz > img.xz74otr",
+     "box": {
+      "x": 301,
+      "y": 337,
+      "w": 77,
+      "h": 77,
+      "elW": 77,
+      "elH": 77
+     },
+     "nexusId": "nexus-media-1",
+     "naturalWidth": 150,
+     "inPicture": false,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://scontent.cdninstagram.com/v/t51.71878-15/785745361_1537318174532484_931463605431094788_n.jpg?stp=dst-jpg_s150x150_tt6&_nc_cat=110&ccb=7-5&_nc_sid=acbce5",
+      "originTag": "img",
+      "w": 150,
+      "h": 150
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-42",
+     "kind": "canvas",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "",
+     "path": "li.x972fbf > div.html-div > div.x9f619 > a.x1i10hfl > div.x1i10hfl > div.x1upo8f9 > canvas",
+     "box": {
+      "x": 425,
+      "y": 330,
+      "w": 92,
+      "h": 92,
+      "elW": 92,
+      "elH": 92
+     },
+     "nexusId": null,
+     "matchedForced": null,
+     "matchedPassive": null,
+     "capturedItem": null,
+     "dockHidden": null,
+     "missCategory": "canvas-other",
+     "raw": {
+      "currentSrc": "",
+      "srcset": [],
+      "urls": [],
+      "className": "",
+      "tainted": false
+     },
+     "late": {
+      "matched": null,
+      "connected": true,
+      "nexusIdNow": null,
+      "naturalWidthNow": null
+     }
+    },
+    {
+     "nxcovId": "main-44",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://scontent.cdninstagram.com/v/t51.71878-15/658392542_1443405937523344_3996096698761393443_n.jpg?stp=dst-jpg_s150x150_tt6&_nc_cat=102&ccb=7-5&_nc_sid=acbce",
+     "path": "div.html-div > div.x9f619 > a.x1i10hfl > div.x1i10hfl > div.x1upo8f9 > div.xnz67gz > img.xz74otr",
+     "box": {
+      "x": 433,
+      "y": 337,
+      "w": 77,
+      "h": 77,
+      "elW": 77,
+      "elH": 77
+     },
+     "nexusId": "nexus-media-2",
+     "naturalWidth": 150,
+     "inPicture": false,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://scontent.cdninstagram.com/v/t51.71878-15/658392542_1443405937523344_3996096698761393443_n.jpg?stp=dst-jpg_s150x150_tt6&_nc_cat=102&ccb=7-5&_nc_sid=acbce",
+      "originTag": "img",
+      "w": 150,
+      "h": 150
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-51",
+     "kind": "canvas",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "",
+     "path": "li.x972fbf > div.html-div > div.x9f619 > a.x1i10hfl > div.x1i10hfl > div.x1upo8f9 > canvas",
+     "box": {
+      "x": 557,
+      "y": 330,
+      "w": 92,
+      "h": 92,
+      "elW": 92,
+      "elH": 92
+     },
+     "nexusId": null,
+     "matchedForced": null,
+     "matchedPassive": null,
+     "capturedItem": null,
+     "dockHidden": null,
+     "missCategory": "canvas-other",
+     "raw": {
+      "currentSrc": "",
+      "srcset": [],
+      "urls": [],
+      "className": "",
+      "tainted": false
+     },
+     "late": {
+      "matched": null,
+      "connected": true,
+      "nexusIdNow": null,
+      "naturalWidthNow": null
+     }
+    },
+    {
+     "nxcovId": "main-53",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://scontent.cdninstagram.com/v/t51.71878-15/718648521_1211952567628335_6800572588539032748_n.jpg?stp=dst-jpg_s150x150_tt6&_nc_cat=108&ccb=7-5&_nc_sid=acbce",
+     "path": "div.html-div > div.x9f619 > a.x1i10hfl > div.x1i10hfl > div.x1upo8f9 > div.xnz67gz > img.xz74otr",
+     "box": {
+      "x": 565,
+      "y": 337,
+      "w": 77,
+      "h": 77,
+      "elW": 77,
+      "elH": 77
+     },
+     "nexusId": "nexus-media-3",
+     "naturalWidth": 150,
+     "inPicture": false,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://scontent.cdninstagram.com/v/t51.71878-15/718648521_1211952567628335_6800572588539032748_n.jpg?stp=dst-jpg_s150x150_tt6&_nc_cat=108&ccb=7-5&_nc_sid=acbce",
+      "originTag": "img",
+      "w": 150,
+      "h": 150
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-60",
+     "kind": "canvas",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "",
+     "path": "li.x972fbf > div.html-div > div.x9f619 > a.x1i10hfl > div.x1i10hfl > div.x1upo8f9 > canvas",
+     "box": {
+      "x": 689,
+      "y": 330,
+      "w": 92,
+      "h": 92,
+      "elW": 92,
+      "elH": 92
+     },
+     "nexusId": null,
+     "matchedForced": null,
+     "matchedPassive": null,
+     "capturedItem": null,
+     "dockHidden": null,
+     "missCategory": "canvas-other",
+     "raw": {
+      "currentSrc": "",
+      "srcset": [],
+      "urls": [],
+      "className": "",
+      "tainted": false
+     },
+     "late": {
+      "matched": null,
+      "connected": true,
+      "nexusIdNow": null,
+      "naturalWidthNow": null
+     }
+    },
+    {
+     "nxcovId": "main-62",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://scontent.cdninstagram.com/v/t51.71878-15/670771412_2883082318692834_1332554658152685636_n.jpg?stp=dst-jpg_s150x150_tt6&_nc_cat=105&ccb=7-5&_nc_sid=acbce",
+     "path": "div.html-div > div.x9f619 > a.x1i10hfl > div.x1i10hfl > div.x1upo8f9 > div.xnz67gz > img.xz74otr",
+     "box": {
+      "x": 697,
+      "y": 337,
+      "w": 77,
+      "h": 77,
+      "elW": 77,
+      "elH": 77
+     },
+     "nexusId": "nexus-media-4",
+     "naturalWidth": 150,
+     "inPicture": false,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://scontent.cdninstagram.com/v/t51.71878-15/670771412_2883082318692834_1332554658152685636_n.jpg?stp=dst-jpg_s150x150_tt6&_nc_cat=105&ccb=7-5&_nc_sid=acbce",
+      "originTag": "img",
+      "w": 150,
+      "h": 150
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-69",
+     "kind": "canvas",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "",
+     "path": "li.x972fbf > div.html-div > div.x9f619 > a.x1i10hfl > div.x1i10hfl > div.x1upo8f9 > canvas",
+     "box": {
+      "x": 821,
+      "y": 330,
+      "w": 92,
+      "h": 92,
+      "elW": 92,
+      "elH": 92
+     },
+     "nexusId": null,
+     "matchedForced": null,
+     "matchedPassive": null,
+     "capturedItem": null,
+     "dockHidden": null,
+     "missCategory": "canvas-other",
+     "raw": {
+      "currentSrc": "",
+      "srcset": [],
+      "urls": [],
+      "className": "",
+      "tainted": false
+     },
+     "late": {
+      "matched": null,
+      "connected": true,
+      "nexusIdNow": null,
+      "naturalWidthNow": null
+     }
+    },
+    {
+     "nxcovId": "main-71",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://scontent.cdninstagram.com/v/t51.71878-15/669458764_1452519816573199_5496294736639859932_n.jpg?stp=dst-jpg_s150x150_tt6&_nc_cat=102&ccb=7-5&_nc_sid=acbce",
+     "path": "div.html-div > div.x9f619 > a.x1i10hfl > div.x1i10hfl > div.x1upo8f9 > div.xnz67gz > img.xz74otr",
+     "box": {
+      "x": 829,
+      "y": 337,
+      "w": 77,
+      "h": 77,
+      "elW": 77,
+      "elH": 77
+     },
+     "nexusId": "nexus-media-5",
+     "naturalWidth": 150,
+     "inPicture": false,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://scontent.cdninstagram.com/v/t51.71878-15/669458764_1452519816573199_5496294736639859932_n.jpg?stp=dst-jpg_s150x150_tt6&_nc_cat=102&ccb=7-5&_nc_sid=acbce",
+      "originTag": "img",
+      "w": 150,
+      "h": 150
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-82",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://scontent.cdninstagram.com/v/t51.82787-15/780550892_18639053554049152_7611034912661011809_n.jpg?stp=dst-jpg_e35_s640x640_tt6&_nc_cat=110&ccb=7-5&_nc_sid=",
+     "path": "div > div._ac7v > div.x1lliihq > a.x1i10hfl > div._aagu > div._aagv > img.x5yr21d",
+     "box": {
+      "x": 253,
+      "y": 546,
+      "w": 311,
+      "h": 354,
+      "elW": 311,
+      "elH": 414
+     },
+     "nexusId": "nexus-media-6",
+     "naturalWidth": 640,
+     "inPicture": false,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://scontent.cdninstagram.com/v/t51.82787-15/780550892_18639053554049152_7611034912661011809_n.jpg?stp=dst-jpg_e35_s640x640_tt6&_nc_cat=110&ccb=7-5&_nc_sid=",
+      "originTag": "img",
+      "w": 640,
+      "h": 565
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-88",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://scontent.cdninstagram.com/v/t51.82787-15/779017700_18615481711026724_2930580986888954454_n.jpg?stp=dst-jpg_e35_s640x640_tt6&_nc_cat=102&ccb=7-5&_nc_sid=",
+     "path": "div > div._ac7v > div.x1lliihq > a.x1i10hfl > div._aagu > div._aagv > img.x5yr21d",
+     "box": {
+      "x": 564,
+      "y": 546,
+      "w": 311,
+      "h": 354,
+      "elW": 311,
+      "elH": 414
+     },
+     "nexusId": "nexus-media-7",
+     "naturalWidth": 360,
+     "inPicture": false,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://scontent.cdninstagram.com/v/t51.82787-15/779017700_18615481711026724_2930580986888954454_n.jpg?stp=dst-jpg_e35_s640x640_tt6&_nc_cat=102&ccb=7-5&_nc_sid=",
+      "originTag": "img",
+      "w": 360,
+      "h": 640
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-95",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://scontent.cdninstagram.com/v/t51.82787-15/773519852_18636422329049152_436670562988925045_n.jpg?stp=dst-jpg_e35_s640x640_tt6&_nc_cat=105&ccb=7-5&_nc_sid=1",
+     "path": "div > div._ac7v > div.x1lliihq > a.x1i10hfl > div._aagu > div._aagv > img.x5yr21d",
+     "box": {
+      "x": 876,
+      "y": 546,
+      "w": 311,
+      "h": 354,
+      "elW": 311,
+      "elH": 414
+     },
+     "nexusId": "nexus-media-8",
+     "naturalWidth": 640,
+     "inPicture": false,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://scontent.cdninstagram.com/v/t51.82787-15/773519852_18636422329049152_436670562988925045_n.jpg?stp=dst-jpg_e35_s640x640_tt6&_nc_cat=105&ccb=7-5&_nc_sid=1",
+      "originTag": "img",
+      "w": 640,
+      "h": 360
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-117",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://scontent.cdninstagram.com/v/t51.2885-19/29090066_159271188110124_1152068159029641216_n.jpg?stp=dst-jpg_s150x150_tt6&_nc_cat=1&ccb=7-5&_nc_sid=f7ccc5&efg",
+     "path": "div.xs83m0k > div.x7r02ix > div.html-div > div.html-div > div.html-div > span.xnz67gz > img.xpdipgo",
+     "box": {
+      "x": 672,
+      "y": 273,
+      "w": 96,
+      "h": 96,
+      "elW": 96,
+      "elH": 96
+     },
+     "nexusId": null,
+     "naturalWidth": 150,
+     "inPicture": false,
+     "matchedForced": "exact",
+     "matchedPassive": "exact",
+     "capturedItem": {
+      "src": "https://scontent.cdninstagram.com/v/t51.2885-19/29090066_159271188110124_1152068159029641216_n.jpg?stp=dst-jpg_s150x150_tt6&_nc_cat=1&ccb=7-5&_nc_sid=f7ccc5&efg",
+      "originTag": "img",
+      "w": 150,
+      "h": 150
+     },
+     "dockHidden": null
+    }
+   ]
+  },
+  {
+   "index": 1,
+   "scrollY": 0,
+   "scrollingTop": 0,
+   "docH": 900,
+   "counters": {
+    "elementsWalked": 2195,
+    "shadowRootsOpen": 0,
+    "pseudoUnknownSize": 0,
+    "inlineSvgVisible": 0
+   },
+   "frames": [],
+   "capturedForced": 31,
+   "capturedPassive": 31,
+   "forcedOk": true,
+   "items": [
+    {
+     "nxcovId": "main-17",
+     "kind": "canvas",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "",
+     "path": "div.x1iyjqo2 > div > header.xrvj5dj > section.x6s0dn4 > div.x6s0dn4 > div.x1i10hfl > canvas.x1upo8f9",
+     "box": {
+      "x": 312,
+      "y": 102,
+      "w": 165,
+      "h": 165,
+      "elW": 165,
+      "elH": 165
+     },
+     "nexusId": "nexus-media-29",
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "data:image/png;len=9626;h=a0c7c43;head=data:image/png;base64,iVBORw0KGgoAAAANSU",
+      "originTag": "canvas",
+      "w": 165,
+      "h": 165
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-19",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://scontent.cdninstagram.com/v/t51.2885-19/29090066_159271188110124_1152068159029641216_n.jpg?stp=dst-jpg_s150x150_tt6&_nc_cat=1&ccb=7-5&_nc_sid=f7ccc5&efg",
+     "path": "div > header.xrvj5dj > section.x6s0dn4 > div.x6s0dn4 > div.x1i10hfl > span.xnz67gz > img.xpdipgo",
+     "box": {
+      "x": 319,
+      "y": 110,
+      "w": 150,
+      "h": 150,
+      "elW": 150,
+      "elH": 150
+     },
+     "nexusId": "nexus-media-0",
+     "naturalWidth": 150,
+     "inPicture": false,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://scontent.cdninstagram.com/v/t51.2885-19/29090066_159271188110124_1152068159029641216_n.jpg?stp=dst-jpg_s150x150_tt6&_nc_cat=1&ccb=7-5&_nc_sid=f7ccc5&efg",
+      "originTag": "img",
+      "w": 150,
+      "h": 150
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-33",
+     "kind": "canvas",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "",
+     "path": "li.x972fbf > div.html-div > div.x9f619 > a.x1i10hfl > div.x1i10hfl > div.x1upo8f9 > canvas",
+     "box": {
+      "x": 293,
+      "y": 330,
+      "w": 92,
+      "h": 92,
+      "elW": 92,
+      "elH": 92
+     },
+     "nexusId": "nexus-media-30",
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "data:image/png;len=3742;h=b3aa8e2f;head=data:image/png;base64,iVBORw0KGgoAAAANSU",
+      "originTag": "canvas",
+      "w": 92,
+      "h": 92
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-35",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://scontent.cdninstagram.com/v/t51.71878-15/785745361_1537318174532484_931463605431094788_n.jpg?stp=dst-jpg_s150x150_tt6&_nc_cat=110&ccb=7-5&_nc_sid=acbce5",
+     "path": "div.html-div > div.x9f619 > a.x1i10hfl > div.x1i10hfl > div.x1upo8f9 > div.xnz67gz > img.xz74otr",
+     "box": {
+      "x": 301,
+      "y": 337,
+      "w": 77,
+      "h": 77,
+      "elW": 77,
+      "elH": 77
+     },
+     "nexusId": "nexus-media-1",
+     "naturalWidth": 150,
+     "inPicture": false,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://scontent.cdninstagram.com/v/t51.71878-15/785745361_1537318174532484_931463605431094788_n.jpg?stp=dst-jpg_s150x150_tt6&_nc_cat=110&ccb=7-5&_nc_sid=acbce5",
+      "originTag": "img",
+      "w": 150,
+      "h": 150
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-42",
+     "kind": "canvas",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "",
+     "path": "li.x972fbf > div.html-div > div.x9f619 > a.x1i10hfl > div.x1i10hfl > div.x1upo8f9 > canvas",
+     "box": {
+      "x": 425,
+      "y": 330,
+      "w": 92,
+      "h": 92,
+      "elW": 92,
+      "elH": 92
+     },
+     "nexusId": null,
+     "matchedForced": null,
+     "matchedPassive": null,
+     "capturedItem": null,
+     "dockHidden": null,
+     "missCategory": "canvas-other",
+     "raw": {
+      "currentSrc": "",
+      "srcset": [],
+      "urls": [],
+      "className": "",
+      "tainted": false
+     },
+     "late": {
+      "matched": null,
+      "connected": true,
+      "nexusIdNow": null,
+      "naturalWidthNow": null
+     }
+    },
+    {
+     "nxcovId": "main-44",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://scontent.cdninstagram.com/v/t51.71878-15/658392542_1443405937523344_3996096698761393443_n.jpg?stp=dst-jpg_s150x150_tt6&_nc_cat=102&ccb=7-5&_nc_sid=acbce",
+     "path": "div.html-div > div.x9f619 > a.x1i10hfl > div.x1i10hfl > div.x1upo8f9 > div.xnz67gz > img.xz74otr",
+     "box": {
+      "x": 433,
+      "y": 337,
+      "w": 77,
+      "h": 77,
+      "elW": 77,
+      "elH": 77
+     },
+     "nexusId": "nexus-media-2",
+     "naturalWidth": 150,
+     "inPicture": false,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://scontent.cdninstagram.com/v/t51.71878-15/658392542_1443405937523344_3996096698761393443_n.jpg?stp=dst-jpg_s150x150_tt6&_nc_cat=102&ccb=7-5&_nc_sid=acbce",
+      "originTag": "img",
+      "w": 150,
+      "h": 150
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-51",
+     "kind": "canvas",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "",
+     "path": "li.x972fbf > div.html-div > div.x9f619 > a.x1i10hfl > div.x1i10hfl > div.x1upo8f9 > canvas",
+     "box": {
+      "x": 557,
+      "y": 330,
+      "w": 92,
+      "h": 92,
+      "elW": 92,
+      "elH": 92
+     },
+     "nexusId": null,
+     "matchedForced": null,
+     "matchedPassive": null,
+     "capturedItem": null,
+     "dockHidden": null,
+     "missCategory": "canvas-other",
+     "raw": {
+      "currentSrc": "",
+      "srcset": [],
+      "urls": [],
+      "className": "",
+      "tainted": false
+     },
+     "late": {
+      "matched": null,
+      "connected": true,
+      "nexusIdNow": null,
+      "naturalWidthNow": null
+     }
+    },
+    {
+     "nxcovId": "main-53",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://scontent.cdninstagram.com/v/t51.71878-15/718648521_1211952567628335_6800572588539032748_n.jpg?stp=dst-jpg_s150x150_tt6&_nc_cat=108&ccb=7-5&_nc_sid=acbce",
+     "path": "div.html-div > div.x9f619 > a.x1i10hfl > div.x1i10hfl > div.x1upo8f9 > div.xnz67gz > img.xz74otr",
+     "box": {
+      "x": 565,
+      "y": 337,
+      "w": 77,
+      "h": 77,
+      "elW": 77,
+      "elH": 77
+     },
+     "nexusId": "nexus-media-3",
+     "naturalWidth": 150,
+     "inPicture": false,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://scontent.cdninstagram.com/v/t51.71878-15/718648521_1211952567628335_6800572588539032748_n.jpg?stp=dst-jpg_s150x150_tt6&_nc_cat=108&ccb=7-5&_nc_sid=acbce",
+      "originTag": "img",
+      "w": 150,
+      "h": 150
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-60",
+     "kind": "canvas",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "",
+     "path": "li.x972fbf > div.html-div > div.x9f619 > a.x1i10hfl > div.x1i10hfl > div.x1upo8f9 > canvas",
+     "box": {
+      "x": 689,
+      "y": 330,
+      "w": 92,
+      "h": 92,
+      "elW": 92,
+      "elH": 92
+     },
+     "nexusId": null,
+     "matchedForced": null,
+     "matchedPassive": null,
+     "capturedItem": null,
+     "dockHidden": null,
+     "missCategory": "canvas-other",
+     "raw": {
+      "currentSrc": "",
+      "srcset": [],
+      "urls": [],
+      "className": "",
+      "tainted": false
+     },
+     "late": {
+      "matched": null,
+      "connected": true,
+      "nexusIdNow": null,
+      "naturalWidthNow": null
+     }
+    },
+    {
+     "nxcovId": "main-62",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://scontent.cdninstagram.com/v/t51.71878-15/670771412_2883082318692834_1332554658152685636_n.jpg?stp=dst-jpg_s150x150_tt6&_nc_cat=105&ccb=7-5&_nc_sid=acbce",
+     "path": "div.html-div > div.x9f619 > a.x1i10hfl > div.x1i10hfl > div.x1upo8f9 > div.xnz67gz > img.xz74otr",
+     "box": {
+      "x": 697,
+      "y": 337,
+      "w": 77,
+      "h": 77,
+      "elW": 77,
+      "elH": 77
+     },
+     "nexusId": "nexus-media-4",
+     "naturalWidth": 150,
+     "inPicture": false,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://scontent.cdninstagram.com/v/t51.71878-15/670771412_2883082318692834_1332554658152685636_n.jpg?stp=dst-jpg_s150x150_tt6&_nc_cat=105&ccb=7-5&_nc_sid=acbce",
+      "originTag": "img",
+      "w": 150,
+      "h": 150
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-69",
+     "kind": "canvas",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "",
+     "path": "li.x972fbf > div.html-div > div.x9f619 > a.x1i10hfl > div.x1i10hfl > div.x1upo8f9 > canvas",
+     "box": {
+      "x": 821,
+      "y": 330,
+      "w": 92,
+      "h": 92,
+      "elW": 92,
+      "elH": 92
+     },
+     "nexusId": null,
+     "matchedForced": null,
+     "matchedPassive": null,
+     "capturedItem": null,
+     "dockHidden": null,
+     "missCategory": "canvas-other",
+     "raw": {
+      "currentSrc": "",
+      "srcset": [],
+      "urls": [],
+      "className": "",
+      "tainted": false
+     },
+     "late": {
+      "matched": null,
+      "connected": true,
+      "nexusIdNow": null,
+      "naturalWidthNow": null
+     }
+    },
+    {
+     "nxcovId": "main-71",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://scontent.cdninstagram.com/v/t51.71878-15/669458764_1452519816573199_5496294736639859932_n.jpg?stp=dst-jpg_s150x150_tt6&_nc_cat=102&ccb=7-5&_nc_sid=acbce",
+     "path": "div.html-div > div.x9f619 > a.x1i10hfl > div.x1i10hfl > div.x1upo8f9 > div.xnz67gz > img.xz74otr",
+     "box": {
+      "x": 829,
+      "y": 337,
+      "w": 77,
+      "h": 77,
+      "elW": 77,
+      "elH": 77
+     },
+     "nexusId": "nexus-media-5",
+     "naturalWidth": 150,
+     "inPicture": false,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://scontent.cdninstagram.com/v/t51.71878-15/669458764_1452519816573199_5496294736639859932_n.jpg?stp=dst-jpg_s150x150_tt6&_nc_cat=102&ccb=7-5&_nc_sid=acbce",
+      "originTag": "img",
+      "w": 150,
+      "h": 150
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-82",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://scontent.cdninstagram.com/v/t51.82787-15/780550892_18639053554049152_7611034912661011809_n.jpg?stp=dst-jpg_e35_s640x640_tt6&_nc_cat=110&ccb=7-5&_nc_sid=",
+     "path": "div > div._ac7v > div.x1lliihq > a.x1i10hfl > div._aagu > div._aagv > img.x5yr21d",
+     "box": {
+      "x": 253,
+      "y": 546,
+      "w": 311,
+      "h": 354,
+      "elW": 311,
+      "elH": 414
+     },
+     "nexusId": "nexus-media-6",
+     "naturalWidth": 640,
+     "inPicture": false,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://scontent.cdninstagram.com/v/t51.82787-15/780550892_18639053554049152_7611034912661011809_n.jpg?stp=dst-jpg_e35_s640x640_tt6&_nc_cat=110&ccb=7-5&_nc_sid=",
+      "originTag": "img",
+      "w": 640,
+      "h": 565
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-88",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://scontent.cdninstagram.com/v/t51.82787-15/779017700_18615481711026724_2930580986888954454_n.jpg?stp=dst-jpg_e35_s640x640_tt6&_nc_cat=102&ccb=7-5&_nc_sid=",
+     "path": "div > div._ac7v > div.x1lliihq > a.x1i10hfl > div._aagu > div._aagv > img.x5yr21d",
+     "box": {
+      "x": 564,
+      "y": 546,
+      "w": 311,
+      "h": 354,
+      "elW": 311,
+      "elH": 414
+     },
+     "nexusId": "nexus-media-7",
+     "naturalWidth": 360,
+     "inPicture": false,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://scontent.cdninstagram.com/v/t51.82787-15/779017700_18615481711026724_2930580986888954454_n.jpg?stp=dst-jpg_e35_s640x640_tt6&_nc_cat=102&ccb=7-5&_nc_sid=",
+      "originTag": "img",
+      "w": 360,
+      "h": 640
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-95",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://scontent.cdninstagram.com/v/t51.82787-15/773519852_18636422329049152_436670562988925045_n.jpg?stp=dst-jpg_e35_s640x640_tt6&_nc_cat=105&ccb=7-5&_nc_sid=1",
+     "path": "div > div._ac7v > div.x1lliihq > a.x1i10hfl > div._aagu > div._aagv > img.x5yr21d",
+     "box": {
+      "x": 876,
+      "y": 546,
+      "w": 311,
+      "h": 354,
+      "elW": 311,
+      "elH": 414
+     },
+     "nexusId": "nexus-media-8",
+     "naturalWidth": 640,
+     "inPicture": false,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://scontent.cdninstagram.com/v/t51.82787-15/773519852_18636422329049152_436670562988925045_n.jpg?stp=dst-jpg_e35_s640x640_tt6&_nc_cat=105&ccb=7-5&_nc_sid=1",
+      "originTag": "img",
+      "w": 640,
+      "h": 360
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-117",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://scontent.cdninstagram.com/v/t51.2885-19/29090066_159271188110124_1152068159029641216_n.jpg?stp=dst-jpg_s150x150_tt6&_nc_cat=1&ccb=7-5&_nc_sid=f7ccc5&efg",
+     "path": "div.xs83m0k > div.x7r02ix > div.html-div > div.html-div > div.html-div > span.xnz67gz > img.xpdipgo",
+     "box": {
+      "x": 672,
+      "y": 273,
+      "w": 96,
+      "h": 96,
+      "elW": 96,
+      "elH": 96
+     },
+     "nexusId": null,
+     "naturalWidth": 150,
+     "inPicture": false,
+     "matchedForced": "exact",
+     "matchedPassive": "exact",
+     "capturedItem": {
+      "src": "https://scontent.cdninstagram.com/v/t51.2885-19/29090066_159271188110124_1152068159029641216_n.jpg?stp=dst-jpg_s150x150_tt6&_nc_cat=1&ccb=7-5&_nc_sid=f7ccc5&efg",
+      "originTag": "img",
+      "w": 150,
+      "h": 150
+     },
+     "dockHidden": null
+    }
+   ]
+  },
+  {
+   "index": 2,
+   "scrollY": 0,
+   "scrollingTop": 0,
+   "docH": 900,
+   "counters": {
+    "elementsWalked": 2195,
+    "shadowRootsOpen": 0,
+    "pseudoUnknownSize": 0,
+    "inlineSvgVisible": 0
+   },
+   "frames": [],
+   "capturedForced": 31,
+   "capturedPassive": 31,
+   "forcedOk": true,
+   "items": [
+    {
+     "nxcovId": "main-17",
+     "kind": "canvas",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "",
+     "path": "div.x1iyjqo2 > div > header.xrvj5dj > section.x6s0dn4 > div.x6s0dn4 > div.x1i10hfl > canvas.x1upo8f9",
+     "box": {
+      "x": 312,
+      "y": 102,
+      "w": 165,
+      "h": 165,
+      "elW": 165,
+      "elH": 165
+     },
+     "nexusId": "nexus-media-29",
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "data:image/png;len=9626;h=a0c7c43;head=data:image/png;base64,iVBORw0KGgoAAAANSU",
+      "originTag": "canvas",
+      "w": 165,
+      "h": 165
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-19",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://scontent.cdninstagram.com/v/t51.2885-19/29090066_159271188110124_1152068159029641216_n.jpg?stp=dst-jpg_s150x150_tt6&_nc_cat=1&ccb=7-5&_nc_sid=f7ccc5&efg",
+     "path": "div > header.xrvj5dj > section.x6s0dn4 > div.x6s0dn4 > div.x1i10hfl > span.xnz67gz > img.xpdipgo",
+     "box": {
+      "x": 319,
+      "y": 110,
+      "w": 150,
+      "h": 150,
+      "elW": 150,
+      "elH": 150
+     },
+     "nexusId": "nexus-media-0",
+     "naturalWidth": 150,
+     "inPicture": false,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://scontent.cdninstagram.com/v/t51.2885-19/29090066_159271188110124_1152068159029641216_n.jpg?stp=dst-jpg_s150x150_tt6&_nc_cat=1&ccb=7-5&_nc_sid=f7ccc5&efg",
+      "originTag": "img",
+      "w": 150,
+      "h": 150
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-33",
+     "kind": "canvas",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "",
+     "path": "li.x972fbf > div.html-div > div.x9f619 > a.x1i10hfl > div.x1i10hfl > div.x1upo8f9 > canvas",
+     "box": {
+      "x": 293,
+      "y": 330,
+      "w": 92,
+      "h": 92,
+      "elW": 92,
+      "elH": 92
+     },
+     "nexusId": "nexus-media-30",
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "data:image/png;len=3742;h=b3aa8e2f;head=data:image/png;base64,iVBORw0KGgoAAAANSU",
+      "originTag": "canvas",
+      "w": 92,
+      "h": 92
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-35",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://scontent.cdninstagram.com/v/t51.71878-15/785745361_1537318174532484_931463605431094788_n.jpg?stp=dst-jpg_s150x150_tt6&_nc_cat=110&ccb=7-5&_nc_sid=acbce5",
+     "path": "div.html-div > div.x9f619 > a.x1i10hfl > div.x1i10hfl > div.x1upo8f9 > div.xnz67gz > img.xz74otr",
+     "box": {
+      "x": 301,
+      "y": 337,
+      "w": 77,
+      "h": 77,
+      "elW": 77,
+      "elH": 77
+     },
+     "nexusId": "nexus-media-1",
+     "naturalWidth": 150,
+     "inPicture": false,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://scontent.cdninstagram.com/v/t51.71878-15/785745361_1537318174532484_931463605431094788_n.jpg?stp=dst-jpg_s150x150_tt6&_nc_cat=110&ccb=7-5&_nc_sid=acbce5",
+      "originTag": "img",
+      "w": 150,
+      "h": 150
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-42",
+     "kind": "canvas",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "",
+     "path": "li.x972fbf > div.html-div > div.x9f619 > a.x1i10hfl > div.x1i10hfl > div.x1upo8f9 > canvas",
+     "box": {
+      "x": 425,
+      "y": 330,
+      "w": 92,
+      "h": 92,
+      "elW": 92,
+      "elH": 92
+     },
+     "nexusId": null,
+     "matchedForced": null,
+     "matchedPassive": null,
+     "capturedItem": null,
+     "dockHidden": null,
+     "missCategory": "canvas-other",
+     "raw": {
+      "currentSrc": "",
+      "srcset": [],
+      "urls": [],
+      "className": "",
+      "tainted": false
+     },
+     "late": {
+      "matched": null,
+      "connected": true,
+      "nexusIdNow": null,
+      "naturalWidthNow": null
+     }
+    },
+    {
+     "nxcovId": "main-44",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://scontent.cdninstagram.com/v/t51.71878-15/658392542_1443405937523344_3996096698761393443_n.jpg?stp=dst-jpg_s150x150_tt6&_nc_cat=102&ccb=7-5&_nc_sid=acbce",
+     "path": "div.html-div > div.x9f619 > a.x1i10hfl > div.x1i10hfl > div.x1upo8f9 > div.xnz67gz > img.xz74otr",
+     "box": {
+      "x": 433,
+      "y": 337,
+      "w": 77,
+      "h": 77,
+      "elW": 77,
+      "elH": 77
+     },
+     "nexusId": "nexus-media-2",
+     "naturalWidth": 150,
+     "inPicture": false,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://scontent.cdninstagram.com/v/t51.71878-15/658392542_1443405937523344_3996096698761393443_n.jpg?stp=dst-jpg_s150x150_tt6&_nc_cat=102&ccb=7-5&_nc_sid=acbce",
+      "originTag": "img",
+      "w": 150,
+      "h": 150
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-51",
+     "kind": "canvas",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "",
+     "path": "li.x972fbf > div.html-div > div.x9f619 > a.x1i10hfl > div.x1i10hfl > div.x1upo8f9 > canvas",
+     "box": {
+      "x": 557,
+      "y": 330,
+      "w": 92,
+      "h": 92,
+      "elW": 92,
+      "elH": 92
+     },
+     "nexusId": null,
+     "matchedForced": null,
+     "matchedPassive": null,
+     "capturedItem": null,
+     "dockHidden": null,
+     "missCategory": "canvas-other",
+     "raw": {
+      "currentSrc": "",
+      "srcset": [],
+      "urls": [],
+      "className": "",
+      "tainted": false
+     },
+     "late": {
+      "matched": null,
+      "connected": true,
+      "nexusIdNow": null,
+      "naturalWidthNow": null
+     }
+    },
+    {
+     "nxcovId": "main-53",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://scontent.cdninstagram.com/v/t51.71878-15/718648521_1211952567628335_6800572588539032748_n.jpg?stp=dst-jpg_s150x150_tt6&_nc_cat=108&ccb=7-5&_nc_sid=acbce",
+     "path": "div.html-div > div.x9f619 > a.x1i10hfl > div.x1i10hfl > div.x1upo8f9 > div.xnz67gz > img.xz74otr",
+     "box": {
+      "x": 565,
+      "y": 337,
+      "w": 77,
+      "h": 77,
+      "elW": 77,
+      "elH": 77
+     },
+     "nexusId": "nexus-media-3",
+     "naturalWidth": 150,
+     "inPicture": false,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://scontent.cdninstagram.com/v/t51.71878-15/718648521_1211952567628335_6800572588539032748_n.jpg?stp=dst-jpg_s150x150_tt6&_nc_cat=108&ccb=7-5&_nc_sid=acbce",
+      "originTag": "img",
+      "w": 150,
+      "h": 150
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-60",
+     "kind": "canvas",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "",
+     "path": "li.x972fbf > div.html-div > div.x9f619 > a.x1i10hfl > div.x1i10hfl > div.x1upo8f9 > canvas",
+     "box": {
+      "x": 689,
+      "y": 330,
+      "w": 92,
+      "h": 92,
+      "elW": 92,
+      "elH": 92
+     },
+     "nexusId": null,
+     "matchedForced": null,
+     "matchedPassive": null,
+     "capturedItem": null,
+     "dockHidden": null,
+     "missCategory": "canvas-other",
+     "raw": {
+      "currentSrc": "",
+      "srcset": [],
+      "urls": [],
+      "className": "",
+      "tainted": false
+     },
+     "late": {
+      "matched": null,
+      "connected": true,
+      "nexusIdNow": null,
+      "naturalWidthNow": null
+     }
+    },
+    {
+     "nxcovId": "main-62",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://scontent.cdninstagram.com/v/t51.71878-15/670771412_2883082318692834_1332554658152685636_n.jpg?stp=dst-jpg_s150x150_tt6&_nc_cat=105&ccb=7-5&_nc_sid=acbce",
+     "path": "div.html-div > div.x9f619 > a.x1i10hfl > div.x1i10hfl > div.x1upo8f9 > div.xnz67gz > img.xz74otr",
+     "box": {
+      "x": 697,
+      "y": 337,
+      "w": 77,
+      "h": 77,
+      "elW": 77,
+      "elH": 77
+     },
+     "nexusId": "nexus-media-4",
+     "naturalWidth": 150,
+     "inPicture": false,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://scontent.cdninstagram.com/v/t51.71878-15/670771412_2883082318692834_1332554658152685636_n.jpg?stp=dst-jpg_s150x150_tt6&_nc_cat=105&ccb=7-5&_nc_sid=acbce",
+      "originTag": "img",
+      "w": 150,
+      "h": 150
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-69",
+     "kind": "canvas",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "",
+     "path": "li.x972fbf > div.html-div > div.x9f619 > a.x1i10hfl > div.x1i10hfl > div.x1upo8f9 > canvas",
+     "box": {
+      "x": 821,
+      "y": 330,
+      "w": 92,
+      "h": 92,
+      "elW": 92,
+      "elH": 92
+     },
+     "nexusId": null,
+     "matchedForced": null,
+     "matchedPassive": null,
+     "capturedItem": null,
+     "dockHidden": null,
+     "missCategory": "canvas-other",
+     "raw": {
+      "currentSrc": "",
+      "srcset": [],
+      "urls": [],
+      "className": "",
+      "tainted": false
+     },
+     "late": {
+      "matched": null,
+      "connected": true,
+      "nexusIdNow": null,
+      "naturalWidthNow": null
+     }
+    },
+    {
+     "nxcovId": "main-71",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://scontent.cdninstagram.com/v/t51.71878-15/669458764_1452519816573199_5496294736639859932_n.jpg?stp=dst-jpg_s150x150_tt6&_nc_cat=102&ccb=7-5&_nc_sid=acbce",
+     "path": "div.html-div > div.x9f619 > a.x1i10hfl > div.x1i10hfl > div.x1upo8f9 > div.xnz67gz > img.xz74otr",
+     "box": {
+      "x": 829,
+      "y": 337,
+      "w": 77,
+      "h": 77,
+      "elW": 77,
+      "elH": 77
+     },
+     "nexusId": "nexus-media-5",
+     "naturalWidth": 150,
+     "inPicture": false,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://scontent.cdninstagram.com/v/t51.71878-15/669458764_1452519816573199_5496294736639859932_n.jpg?stp=dst-jpg_s150x150_tt6&_nc_cat=102&ccb=7-5&_nc_sid=acbce",
+      "originTag": "img",
+      "w": 150,
+      "h": 150
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-82",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://scontent.cdninstagram.com/v/t51.82787-15/780550892_18639053554049152_7611034912661011809_n.jpg?stp=dst-jpg_e35_s640x640_tt6&_nc_cat=110&ccb=7-5&_nc_sid=",
+     "path": "div > div._ac7v > div.x1lliihq > a.x1i10hfl > div._aagu > div._aagv > img.x5yr21d",
+     "box": {
+      "x": 253,
+      "y": 546,
+      "w": 311,
+      "h": 354,
+      "elW": 311,
+      "elH": 414
+     },
+     "nexusId": "nexus-media-6",
+     "naturalWidth": 640,
+     "inPicture": false,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://scontent.cdninstagram.com/v/t51.82787-15/780550892_18639053554049152_7611034912661011809_n.jpg?stp=dst-jpg_e35_s640x640_tt6&_nc_cat=110&ccb=7-5&_nc_sid=",
+      "originTag": "img",
+      "w": 640,
+      "h": 565
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-88",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://scontent.cdninstagram.com/v/t51.82787-15/779017700_18615481711026724_2930580986888954454_n.jpg?stp=dst-jpg_e35_s640x640_tt6&_nc_cat=102&ccb=7-5&_nc_sid=",
+     "path": "div > div._ac7v > div.x1lliihq > a.x1i10hfl > div._aagu > div._aagv > img.x5yr21d",
+     "box": {
+      "x": 564,
+      "y": 546,
+      "w": 311,
+      "h": 354,
+      "elW": 311,
+      "elH": 414
+     },
+     "nexusId": "nexus-media-7",
+     "naturalWidth": 360,
+     "inPicture": false,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://scontent.cdninstagram.com/v/t51.82787-15/779017700_18615481711026724_2930580986888954454_n.jpg?stp=dst-jpg_e35_s640x640_tt6&_nc_cat=102&ccb=7-5&_nc_sid=",
+      "originTag": "img",
+      "w": 360,
+      "h": 640
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-95",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://scontent.cdninstagram.com/v/t51.82787-15/773519852_18636422329049152_436670562988925045_n.jpg?stp=dst-jpg_e35_s640x640_tt6&_nc_cat=105&ccb=7-5&_nc_sid=1",
+     "path": "div > div._ac7v > div.x1lliihq > a.x1i10hfl > div._aagu > div._aagv > img.x5yr21d",
+     "box": {
+      "x": 876,
+      "y": 546,
+      "w": 311,
+      "h": 354,
+      "elW": 311,
+      "elH": 414
+     },
+     "nexusId": "nexus-media-8",
+     "naturalWidth": 640,
+     "inPicture": false,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://scontent.cdninstagram.com/v/t51.82787-15/773519852_18636422329049152_436670562988925045_n.jpg?stp=dst-jpg_e35_s640x640_tt6&_nc_cat=105&ccb=7-5&_nc_sid=1",
+      "originTag": "img",
+      "w": 640,
+      "h": 360
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-117",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://scontent.cdninstagram.com/v/t51.2885-19/29090066_159271188110124_1152068159029641216_n.jpg?stp=dst-jpg_s150x150_tt6&_nc_cat=1&ccb=7-5&_nc_sid=f7ccc5&efg",
+     "path": "div.xs83m0k > div.x7r02ix > div.html-div > div.html-div > div.html-div > span.xnz67gz > img.xpdipgo",
+     "box": {
+      "x": 672,
+      "y": 273,
+      "w": 96,
+      "h": 96,
+      "elW": 96,
+      "elH": 96
+     },
+     "nexusId": null,
+     "naturalWidth": 150,
+     "inPicture": false,
+     "matchedForced": "exact",
+     "matchedPassive": "exact",
+     "capturedItem": {
+      "src": "https://scontent.cdninstagram.com/v/t51.2885-19/29090066_159271188110124_1152068159029641216_n.jpg?stp=dst-jpg_s150x150_tt6&_nc_cat=1&ccb=7-5&_nc_sid=f7ccc5&efg",
+      "originTag": "img",
+      "w": 150,
+      "h": 150
+     },
+     "dockHidden": null
+    }
+   ]
+  }
+ ],
+ "httpStatus": 200,
+ "finalUrl": "https://www.instagram.com/nasa/",
+ "title": "NASA (@nasa) • Fotos e vídeos do Instagram",
+ "blockSignal": null,
+ "bodyTextLen": 1500,
+ "tabId": 1554237476,
+ "closedShadow": {
+  "closedRoots": 0,
+  "openRoots": 0,
+  "mediaInClosed": {
+   "IMG": 0,
+   "VIDEO": 0,
+   "CANVAS": 0
+  },
+  "closedHosts": {}
+ },
+ "capturedByOriginTag": {
+  "img": 29,
+  "canvas": 2
+ },
+ "capturedSample": [
+  {
+   "src": "https://scontent.cdninstagram.com/v/t51.2885-19/29090066_159271188110124_1152068159029641216_n.jpg?stp=dst-jpg_s150x150_tt6&_nc_cat=1&ccb=7-",
+   "originTag": "img",
+   "w": 150,
+   "h": 150
+  },
+  {
+   "src": "https://scontent.cdninstagram.com/v/t51.71878-15/785745361_1537318174532484_931463605431094788_n.jpg?stp=dst-jpg_s150x150_tt6&_nc_cat=110&cc",
+   "originTag": "img",
+   "w": 150,
+   "h": 150
+  },
+  {
+   "src": "https://scontent.cdninstagram.com/v/t51.71878-15/658392542_1443405937523344_3996096698761393443_n.jpg?stp=dst-jpg_s150x150_tt6&_nc_cat=102&c",
+   "originTag": "img",
+   "w": 150,
+   "h": 150
+  },
+  {
+   "src": "https://scontent.cdninstagram.com/v/t51.71878-15/718648521_1211952567628335_6800572588539032748_n.jpg?stp=dst-jpg_s150x150_tt6&_nc_cat=108&c",
+   "originTag": "img",
+   "w": 150,
+   "h": 150
+  },
+  {
+   "src": "https://scontent.cdninstagram.com/v/t51.71878-15/670771412_2883082318692834_1332554658152685636_n.jpg?stp=dst-jpg_s150x150_tt6&_nc_cat=105&c",
+   "originTag": "img",
+   "w": 150,
+   "h": 150
+  },
+  {
+   "src": "https://scontent.cdninstagram.com/v/t51.71878-15/669458764_1452519816573199_5496294736639859932_n.jpg?stp=dst-jpg_s150x150_tt6&_nc_cat=102&c",
+   "originTag": "img",
+   "w": 150,
+   "h": 150
+  },
+  {
+   "src": "https://scontent.cdninstagram.com/v/t51.82787-15/780550892_18639053554049152_7611034912661011809_n.jpg?stp=dst-jpg_e35_s640x640_tt6&_nc_cat=",
+   "originTag": "img",
+   "w": 640,
+   "h": 565
+  },
+  {
+   "src": "https://scontent.cdninstagram.com/v/t51.82787-15/779017700_18615481711026724_2930580986888954454_n.jpg?stp=dst-jpg_e35_s640x640_tt6&_nc_cat=",
+   "originTag": "img",
+   "w": 360,
+   "h": 640
+  },
+  {
+   "src": "https://scontent.cdninstagram.com/v/t51.82787-15/773519852_18636422329049152_436670562988925045_n.jpg?stp=dst-jpg_e35_s640x640_tt6&_nc_cat=1",
+   "originTag": "img",
+   "w": 640,
+   "h": 360
+  },
+  {
+   "src": "https://scontent.cdninstagram.com/v/t51.82787-15/804725828_17900878239663003_2262155966838771508_n.jpg?stp=dst-jpg_e35_s640x640_tt6&_nc_cat=",
+   "originTag": "img",
+   "w": 360,
+   "h": 640
+  },
+  {
+   "src": "https://scontent.cdninstagram.com/v/t51.82787-15/808080596_18627429661008622_4381225936849168010_n.jpg?stp=dst-jpg_e35_s640x640_tt6&_nc_cat=",
+   "originTag": "img",
+   "w": 640,
+   "h": 640
+  },
+  {
+   "src": "https://scontent.cdninstagram.com/v/t51.82787-15/806684656_18460171492143382_6329074003116244084_n.jpg?stp=dst-jpg_e35_s640x640_tt6&_nc_cat=",
+   "originTag": "img",
+   "w": 640,
+   "h": 640
+  },
+  {
+   "src": "https://scontent.cdninstagram.com/v/t51.82787-15/805027638_18646512067049152_2452744252009800703_n.jpg?stp=dst-jpg_e35_s640x640_tt6&_nc_cat=",
+   "originTag": "img",
+   "w": 512,
+   "h": 640
+  },
+  {
+   "src": "https://scontent.cdninstagram.com/v/t51.82787-15/801962799_18646148242049152_8221282425578912411_n.jpg?stp=dst-jpg_e35_s640x640_tt6&_nc_cat=",
+   "originTag": "img",
+   "w": 575,
+   "h": 640
+  },
+  {
+   "src": "https://scontent.cdninstagram.com/v/t51.82787-15/802030027_18459615937143382_6840393586416919925_n.jpg?stp=dst-jpg_e35_s640x640_tt6&_nc_cat=",
+   "originTag": "img",
+   "w": 360,
+   "h": 640
+  }
+ ],
+ "finishedAt": "2026-09-14T16:39:31.782Z"
+}

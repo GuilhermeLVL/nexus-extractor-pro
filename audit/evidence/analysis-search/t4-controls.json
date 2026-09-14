@@ -1,0 +1,31 @@
+{
+  "runAt": "2026-09-14T16:26:58.272Z",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f9/Biblioteca_nacional_rio_janeiro.jpg/330px-Biblioteca_nacional_rio_janeiro.jpg",
+  "bing": {
+    "appFormat": {
+      "requested": "https://www.bing.com/images/searchbyimage?cbir=sbi&imgurl=https%3A%2F%2Fupload.wikimedia.org%2Fwikipedia%2Fcommons%2Fthumb%2Ff%2Ff9%2FBiblioteca_nacional_rio_janeiro.jpg%2F330px-Biblioteca_nacional_rio_janeiro.jpg",
+      "httpStatus": 200,
+      "finalUrl": "https://www.bing.com/search?q=Biblioteca+Nacional+Do+Brasil&bcid=TuBPS93-UFsKCKi9bgzCYYgXcqq6DYdgNdA&FORM=SBIESR&hq=1",
+      "title": "Biblioteca Nacional Do Brasil - Pesquisar",
+      "bodyExcerpt": "A Microsoft e nossos fornecedores terceirizados usam cookies e tecnologias semelhantes para fornecer, manter e melhorar nossos serviços e anúncios. Se você concordar, usaremos esses dados para personalização de anúncios e análises associadas. Você pode selecionar 'Aceitar' para consentir com esses usos, 'Rejeitar' para recusar esses usos ou clicar em 'Mais opções' para revisar suas opções. Você po",
+      "errorSignals": [],
+      "shot": "shots/t4-bing-app-format.png"
+    },
+    "currentFormat": {
+      "requested": "https://www.bing.com/images/search?view=detailv2&iss=sbi&form=SBIVSP&sbisrc=UrlPaste&q=imgurl:https%3A%2F%2Fupload.wikimedia.org%2Fwikipedia%2Fcommons%2Fthumb%2Ff%2Ff9%2FBiblioteca_nacional_rio_janeiro.jpg%2F330px-Biblioteca_nacional_rio_janeiro.jpg",
+      "httpStatus": 200,
+      "finalUrl": "https://www.bing.com/images?FORM=SBIVSP",
+      "title": "Imagens do Bing",
+      "bodyExcerpt": "A Microsoft e nossos fornecedores terceirizados usam cookies e tecnologias semelhantes para fornecer, manter e melhorar nossos serviços e anúncios. Se você concordar, usaremos esses dados para personalização de anúncios e análises associadas. Você pode selecionar 'Aceitar' para consentir com esses usos, 'Rejeitar' para recusar esses usos ou clicar em 'Mais opções' para revisar suas opções. Você po",
+      "errorSignals": [
+        "Error"
+      ],
+      "shot": "shots/t4-bing-current-format.png"
+    }
+  },
+  "hostCtrlK": {
+    "activeElementIsIframe": false,
+    "paletteOpened": false,
+    "hostUrlAfter": "https://unsplash.com/pt-br/fotografias/pessoa-trabalhando-em-uma-mesa-com-laptop-e-livros-Zcp8xN9DnjM"
+  }
+}

@@ -1,0 +1,1132 @@
+{
+ "site": "9gag",
+ "url": "https://9gag.com/",
+ "headed": false,
+ "startedAt": "2026-09-14T16:36:59.070Z",
+ "errors": [],
+ "timing": {
+  "t0": {
+   "msAfterOpen": 2257,
+   "forcedOk": true,
+   "syncCount": 40,
+   "badge": "40"
+  },
+  "t15idle": {
+   "passiveUnion": 43,
+   "appends": 3,
+   "appendItems": 3,
+   "badge": "43"
+  },
+  "afterScroll3": {
+   "scrollY": 1800,
+   "passiveUnion": 49,
+   "appends": 7,
+   "appendItems": 9,
+   "badge": "49"
+  },
+  "final": {
+   "msAfterOpen": 46059,
+   "forcedUnion": 55,
+   "syncs": 7,
+   "appends": 11,
+   "appendItems": 13,
+   "badge": "55",
+   "dockImgEls": 40
+  }
+ },
+ "positions": [
+  {
+   "index": 0,
+   "scrollY": 0,
+   "scrollingTop": 0,
+   "docH": 4187,
+   "counters": {
+    "elementsWalked": 2501,
+    "shadowRootsOpen": 0,
+    "pseudoUnknownSize": 0,
+    "inlineSvgVisible": 0
+   },
+   "frames": [
+    {
+     "url": "about:blank",
+     "visible": true,
+     "sameOrigin": true,
+     "media": 1
+    },
+    {
+     "url": "about:blank",
+     "visible": true,
+     "sameOrigin": true,
+     "media": 1
+    },
+    {
+     "url": "about:blank",
+     "visible": true,
+     "sameOrigin": true,
+     "media": 1
+    },
+    {
+     "url": "about:blank",
+     "visible": true,
+     "sameOrigin": true,
+     "media": 1
+    },
+    {
+     "url": "https://34af4b23ed2fc54a3b4422c4e839d65b.safeframe.googlesyndication.com/safeframe/1-0-45/html/container.html",
+     "visible": true,
+     "sameOrigin": false,
+     "media": 0
+    },
+    {
+     "url": "https://34af4b23ed2fc54a3b4422c4e839d65b.safeframe.googlesyndication.com/safeframe/1-0-45/html/container.html",
+     "visible": true,
+     "sameOrigin": false,
+     "media": 0
+    },
+    {
+     "url": "https://s0.2mdn.net/dfp/220791/12458031/1754008127311/index_submit.html",
+     "visible": true,
+     "sameOrigin": false,
+     "media": 1
+    },
+    {
+     "url": "https://s0.2mdn.net/dfp/220791/12458031/1754008844508/index_300x600.html",
+     "visible": true,
+     "sameOrigin": false,
+     "media": 1
+    }
+   ],
+   "capturedForced": 49,
+   "capturedPassive": 49,
+   "forcedOk": true,
+   "items": [
+    {
+     "nxcovId": "main-28",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://img-9gag-fun.9cache.com/photo/avybGm5_460swp.webp",
+     "path": "div.post-container > div > div > a.badge-evt > div.image-post > picture > img",
+     "box": {
+      "x": 364,
+      "y": 302,
+      "w": 640,
+      "h": 536,
+      "elW": 640,
+      "elH": 536
+     },
+     "nexusId": "nexus-media-31",
+     "naturalWidth": 460,
+     "inPicture": true,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://img-9gag-fun.9cache.com/photo/avybGm5_460swp.webp",
+      "originTag": "img",
+      "w": 460,
+      "h": 385
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "frame16-6",
+     "kind": "img",
+     "frame": "iframe-same",
+     "shadowDepth": 0,
+     "url": "https://s0.2mdn.net/simgad/13744454440772021439",
+     "path": "div > div > div#ad_unit > div#DfaVisibilityIdentifier_.GoogleActiveViewElement > div#gcc_NyKoasfJEZvw-LAP1KSf.GoogleCreativeContainerC > a#img_anch_CIfB4KDA7pYDFRs > img",
+     "box": {
+      "x": 0,
+      "y": 40,
+      "w": 970,
+      "h": 250,
+      "elW": 970,
+      "elH": 250
+     },
+     "nexusId": null,
+     "naturalWidth": 970,
+     "inPicture": false,
+     "matchedForced": null,
+     "matchedPassive": null,
+     "capturedItem": null,
+     "dockHidden": null,
+     "missCategory": "iframe-same-origin (content script so no top frame)",
+     "raw": {
+      "currentSrc": "https://s0.2mdn.net/simgad/13744454440772021439",
+      "srcset": [],
+      "dataAttrs": {},
+      "urls": [],
+      "frameUrl": "about:blank",
+      "complete": true,
+      "loading": "auto"
+     },
+     "late": {
+      "matched": null,
+      "connected": null,
+      "nexusIdNow": null,
+      "naturalWidthNow": null
+     }
+    },
+    {
+     "nxcovId": "frame18-6",
+     "kind": "img",
+     "frame": "iframe-same",
+     "shadowDepth": 0,
+     "url": "https://s0.2mdn.net/simgad/13744454440772021439",
+     "path": "div > div > div#ad_unit > div#DfaVisibilityIdentifier_.GoogleActiveViewElement > div#gcc_NyKoav2vIPKf-LAP0evv.GoogleCreativeContainerC > a#img_anch_CL2n76DA7pYDFfI > img",
+     "box": {
+      "x": 0,
+      "y": 60,
+      "w": 970,
+      "h": 250,
+      "elW": 970,
+      "elH": 250
+     },
+     "nexusId": null,
+     "naturalWidth": 970,
+     "inPicture": false,
+     "matchedForced": null,
+     "matchedPassive": null,
+     "capturedItem": null,
+     "dockHidden": null,
+     "missCategory": "iframe-same-origin (content script so no top frame)",
+     "raw": {
+      "currentSrc": "https://s0.2mdn.net/simgad/13744454440772021439",
+      "srcset": [],
+      "dataAttrs": {},
+      "urls": [],
+      "frameUrl": "about:blank",
+      "complete": true,
+      "loading": "auto"
+     },
+     "late": {
+      "matched": null,
+      "connected": null,
+      "nexusIdNow": null,
+      "naturalWidthNow": null
+     }
+    },
+    {
+     "nxcovId": "frame20-6",
+     "kind": "img",
+     "frame": "iframe-same",
+     "shadowDepth": 0,
+     "url": "https://s0.2mdn.net/simgad/13744454440772021439",
+     "path": "div > div > div#ad_unit > div#DfaVisibilityIdentifier_.GoogleActiveViewElement > div#gcc_OCKoapCPA6vB9cYPt-qH.GoogleCreativeContainerC > a#img_anch_CJCLj6HA7pYDFat > img",
+     "box": {
+      "x": 0,
+      "y": 80,
+      "w": 970,
+      "h": 250,
+      "elW": 970,
+      "elH": 250
+     },
+     "nexusId": null,
+     "naturalWidth": 970,
+     "inPicture": false,
+     "matchedForced": null,
+     "matchedPassive": null,
+     "capturedItem": null,
+     "dockHidden": null,
+     "missCategory": "iframe-same-origin (content script so no top frame)",
+     "raw": {
+      "currentSrc": "https://s0.2mdn.net/simgad/13744454440772021439",
+      "srcset": [],
+      "dataAttrs": {},
+      "urls": [],
+      "frameUrl": "about:blank",
+      "complete": true,
+      "loading": "auto"
+     },
+     "late": {
+      "matched": null,
+      "connected": null,
+      "nexusIdNow": null,
+      "naturalWidthNow": null
+     }
+    },
+    {
+     "nxcovId": "frame22-6",
+     "kind": "img",
+     "frame": "iframe-same",
+     "shadowDepth": 0,
+     "url": "https://s0.2mdn.net/simgad/13744454440772021439",
+     "path": "div > div > div#ad_unit > div#DfaVisibilityIdentifier_.GoogleActiveViewElement > div#gcc_OCKoauuSE_LUhuMP9cfa.GoogleCreativeContainerC > a#img_anch_COuOn6HA7pYDFXK > img",
+     "box": {
+      "x": 0,
+      "y": 100,
+      "w": 970,
+      "h": 250,
+      "elW": 970,
+      "elH": 250
+     },
+     "nexusId": null,
+     "naturalWidth": 970,
+     "inPicture": false,
+     "matchedForced": null,
+     "matchedPassive": null,
+     "capturedItem": null,
+     "dockHidden": null,
+     "missCategory": "iframe-same-origin (content script so no top frame)",
+     "raw": {
+      "currentSrc": "https://s0.2mdn.net/simgad/13744454440772021439",
+      "srcset": [],
+      "dataAttrs": {},
+      "urls": [],
+      "frameUrl": "about:blank",
+      "complete": true,
+      "loading": "auto"
+     },
+     "late": {
+      "matched": null,
+      "connected": null,
+      "nexusIdNow": null,
+      "naturalWidthNow": null
+     }
+    },
+    {
+     "nxcovId": "frame147-4",
+     "kind": "img",
+     "frame": "iframe-cross",
+     "shadowDepth": 0,
+     "url": "https://s0.2mdn.net/dfp/220791/12458031/1754008127311/300x250%209gag%20house%20ad%20test.gif",
+     "path": "html > body > a > img",
+     "box": {
+      "x": 1048,
+      "y": 81,
+      "w": 300,
+      "h": 250,
+      "elW": 300,
+      "elH": 250
+     },
+     "nexusId": null,
+     "naturalWidth": 300,
+     "inPicture": false,
+     "matchedForced": null,
+     "matchedPassive": null,
+     "capturedItem": null,
+     "dockHidden": null,
+     "missCategory": "cross-origin-iframe",
+     "raw": {
+      "currentSrc": "https://s0.2mdn.net/dfp/220791/12458031/1754008127311/300x250%209gag%20house%20ad%20test.gif",
+      "srcset": [],
+      "dataAttrs": {},
+      "urls": [],
+      "frameUrl": "https://s0.2mdn.net/dfp/220791/12458031/1754008127311/index_submit.html",
+      "complete": true,
+      "loading": "auto"
+     },
+     "late": {
+      "matched": null,
+      "connected": null,
+      "nexusIdNow": null,
+      "naturalWidthNow": null
+     }
+    },
+    {
+     "nxcovId": "frame148-4",
+     "kind": "img",
+     "frame": "iframe-cross",
+     "shadowDepth": 0,
+     "url": "https://s0.2mdn.net/dfp/220791/12458031/1754008844508/oldmeme300x600.gif",
+     "path": "html > body > a > img",
+     "box": {
+      "x": 1048,
+      "y": 354,
+      "w": 300,
+      "h": 546,
+      "elW": 300,
+      "elH": 600
+     },
+     "nexusId": null,
+     "naturalWidth": 300,
+     "inPicture": false,
+     "matchedForced": null,
+     "matchedPassive": null,
+     "capturedItem": null,
+     "dockHidden": null,
+     "missCategory": "cross-origin-iframe",
+     "raw": {
+      "currentSrc": "https://s0.2mdn.net/dfp/220791/12458031/1754008844508/oldmeme300x600.gif",
+      "srcset": [],
+      "dataAttrs": {},
+      "urls": [],
+      "frameUrl": "https://s0.2mdn.net/dfp/220791/12458031/1754008844508/index_300x600.html",
+      "complete": true,
+      "loading": "auto"
+     },
+     "late": {
+      "matched": null,
+      "connected": null,
+      "nexusIdNow": null,
+      "naturalWidthNow": null
+     }
+    }
+   ]
+  },
+  {
+   "index": 1,
+   "scrollY": 0,
+   "scrollingTop": 0,
+   "docH": 4187,
+   "counters": {
+    "elementsWalked": 2501,
+    "shadowRootsOpen": 0,
+    "pseudoUnknownSize": 0,
+    "inlineSvgVisible": 0
+   },
+   "frames": [
+    {
+     "url": "about:blank",
+     "visible": true,
+     "sameOrigin": true,
+     "media": 1
+    },
+    {
+     "url": "about:blank",
+     "visible": true,
+     "sameOrigin": true,
+     "media": 1
+    },
+    {
+     "url": "about:blank",
+     "visible": true,
+     "sameOrigin": true,
+     "media": 1
+    },
+    {
+     "url": "about:blank",
+     "visible": true,
+     "sameOrigin": true,
+     "media": 1
+    },
+    {
+     "url": "https://34af4b23ed2fc54a3b4422c4e839d65b.safeframe.googlesyndication.com/safeframe/1-0-45/html/container.html",
+     "visible": true,
+     "sameOrigin": false,
+     "media": 0
+    },
+    {
+     "url": "https://34af4b23ed2fc54a3b4422c4e839d65b.safeframe.googlesyndication.com/safeframe/1-0-45/html/container.html",
+     "visible": true,
+     "sameOrigin": false,
+     "media": 0
+    },
+    {
+     "url": "https://s0.2mdn.net/dfp/220791/12458031/1754008127311/index_submit.html",
+     "visible": true,
+     "sameOrigin": false,
+     "media": 1
+    },
+    {
+     "url": "https://s0.2mdn.net/dfp/220791/12458031/1754008844508/index_300x600.html",
+     "visible": true,
+     "sameOrigin": false,
+     "media": 1
+    }
+   ],
+   "capturedForced": 52,
+   "capturedPassive": 51,
+   "forcedOk": true,
+   "items": [
+    {
+     "nxcovId": "main-28",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://img-9gag-fun.9cache.com/photo/avybGm5_460swp.webp",
+     "path": "div.post-container > div > div > a.badge-evt > div.image-post > picture > img",
+     "box": {
+      "x": 364,
+      "y": 302,
+      "w": 640,
+      "h": 536,
+      "elW": 640,
+      "elH": 536
+     },
+     "nexusId": "nexus-media-31",
+     "naturalWidth": 460,
+     "inPicture": true,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://img-9gag-fun.9cache.com/photo/avybGm5_460swp.webp",
+      "originTag": "img",
+      "w": 460,
+      "h": 385
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "frame16-6",
+     "kind": "img",
+     "frame": "iframe-same",
+     "shadowDepth": 0,
+     "url": "https://s0.2mdn.net/simgad/13744454440772021439",
+     "path": "div > div > div#ad_unit > div#DfaVisibilityIdentifier_.GoogleActiveViewElement > div#gcc_NyKoasfJEZvw-LAP1KSf.GoogleCreativeContainerC > a#img_anch_CIfB4KDA7pYDFRs > img",
+     "box": {
+      "x": 0,
+      "y": 40,
+      "w": 970,
+      "h": 250,
+      "elW": 970,
+      "elH": 250
+     },
+     "nexusId": null,
+     "naturalWidth": 970,
+     "inPicture": false,
+     "matchedForced": null,
+     "matchedPassive": null,
+     "capturedItem": null,
+     "dockHidden": null,
+     "missCategory": "iframe-same-origin (content script so no top frame)",
+     "raw": {
+      "currentSrc": "https://s0.2mdn.net/simgad/13744454440772021439",
+      "srcset": [],
+      "dataAttrs": {},
+      "urls": [],
+      "frameUrl": "about:blank",
+      "complete": true,
+      "loading": "auto"
+     },
+     "late": {
+      "matched": null,
+      "connected": null,
+      "nexusIdNow": null,
+      "naturalWidthNow": null
+     }
+    },
+    {
+     "nxcovId": "frame18-6",
+     "kind": "img",
+     "frame": "iframe-same",
+     "shadowDepth": 0,
+     "url": "https://s0.2mdn.net/simgad/13744454440772021439",
+     "path": "div > div > div#ad_unit > div#DfaVisibilityIdentifier_.GoogleActiveViewElement > div#gcc_NyKoav2vIPKf-LAP0evv.GoogleCreativeContainerC > a#img_anch_CL2n76DA7pYDFfI > img",
+     "box": {
+      "x": 0,
+      "y": 60,
+      "w": 970,
+      "h": 250,
+      "elW": 970,
+      "elH": 250
+     },
+     "nexusId": null,
+     "naturalWidth": 970,
+     "inPicture": false,
+     "matchedForced": null,
+     "matchedPassive": null,
+     "capturedItem": null,
+     "dockHidden": null,
+     "missCategory": "iframe-same-origin (content script so no top frame)",
+     "raw": {
+      "currentSrc": "https://s0.2mdn.net/simgad/13744454440772021439",
+      "srcset": [],
+      "dataAttrs": {},
+      "urls": [],
+      "frameUrl": "about:blank",
+      "complete": true,
+      "loading": "auto"
+     },
+     "late": {
+      "matched": null,
+      "connected": null,
+      "nexusIdNow": null,
+      "naturalWidthNow": null
+     }
+    },
+    {
+     "nxcovId": "frame20-6",
+     "kind": "img",
+     "frame": "iframe-same",
+     "shadowDepth": 0,
+     "url": "https://s0.2mdn.net/simgad/13744454440772021439",
+     "path": "div > div > div#ad_unit > div#DfaVisibilityIdentifier_.GoogleActiveViewElement > div#gcc_OCKoapCPA6vB9cYPt-qH.GoogleCreativeContainerC > a#img_anch_CJCLj6HA7pYDFat > img",
+     "box": {
+      "x": 0,
+      "y": 80,
+      "w": 970,
+      "h": 250,
+      "elW": 970,
+      "elH": 250
+     },
+     "nexusId": null,
+     "naturalWidth": 970,
+     "inPicture": false,
+     "matchedForced": null,
+     "matchedPassive": null,
+     "capturedItem": null,
+     "dockHidden": null,
+     "missCategory": "iframe-same-origin (content script so no top frame)",
+     "raw": {
+      "currentSrc": "https://s0.2mdn.net/simgad/13744454440772021439",
+      "srcset": [],
+      "dataAttrs": {},
+      "urls": [],
+      "frameUrl": "about:blank",
+      "complete": true,
+      "loading": "auto"
+     },
+     "late": {
+      "matched": null,
+      "connected": null,
+      "nexusIdNow": null,
+      "naturalWidthNow": null
+     }
+    },
+    {
+     "nxcovId": "frame22-6",
+     "kind": "img",
+     "frame": "iframe-same",
+     "shadowDepth": 0,
+     "url": "https://s0.2mdn.net/simgad/13744454440772021439",
+     "path": "div > div > div#ad_unit > div#DfaVisibilityIdentifier_.GoogleActiveViewElement > div#gcc_OCKoauuSE_LUhuMP9cfa.GoogleCreativeContainerC > a#img_anch_COuOn6HA7pYDFXK > img",
+     "box": {
+      "x": 0,
+      "y": 100,
+      "w": 970,
+      "h": 250,
+      "elW": 970,
+      "elH": 250
+     },
+     "nexusId": null,
+     "naturalWidth": 970,
+     "inPicture": false,
+     "matchedForced": null,
+     "matchedPassive": null,
+     "capturedItem": null,
+     "dockHidden": null,
+     "missCategory": "iframe-same-origin (content script so no top frame)",
+     "raw": {
+      "currentSrc": "https://s0.2mdn.net/simgad/13744454440772021439",
+      "srcset": [],
+      "dataAttrs": {},
+      "urls": [],
+      "frameUrl": "about:blank",
+      "complete": true,
+      "loading": "auto"
+     },
+     "late": {
+      "matched": null,
+      "connected": null,
+      "nexusIdNow": null,
+      "naturalWidthNow": null
+     }
+    },
+    {
+     "nxcovId": "frame147-4",
+     "kind": "img",
+     "frame": "iframe-cross",
+     "shadowDepth": 0,
+     "url": "https://s0.2mdn.net/dfp/220791/12458031/1754008127311/300x250%209gag%20house%20ad%20test.gif",
+     "path": "html > body > a > img",
+     "box": {
+      "x": 1048,
+      "y": 81,
+      "w": 300,
+      "h": 250,
+      "elW": 300,
+      "elH": 250
+     },
+     "nexusId": null,
+     "naturalWidth": 300,
+     "inPicture": false,
+     "matchedForced": null,
+     "matchedPassive": null,
+     "capturedItem": null,
+     "dockHidden": null,
+     "missCategory": "cross-origin-iframe",
+     "raw": {
+      "currentSrc": "https://s0.2mdn.net/dfp/220791/12458031/1754008127311/300x250%209gag%20house%20ad%20test.gif",
+      "srcset": [],
+      "dataAttrs": {},
+      "urls": [],
+      "frameUrl": "https://s0.2mdn.net/dfp/220791/12458031/1754008127311/index_submit.html",
+      "complete": true,
+      "loading": "auto"
+     },
+     "late": {
+      "matched": null,
+      "connected": null,
+      "nexusIdNow": null,
+      "naturalWidthNow": null
+     }
+    },
+    {
+     "nxcovId": "frame148-4",
+     "kind": "img",
+     "frame": "iframe-cross",
+     "shadowDepth": 0,
+     "url": "https://s0.2mdn.net/dfp/220791/12458031/1754008844508/oldmeme300x600.gif",
+     "path": "html > body > a > img",
+     "box": {
+      "x": 1048,
+      "y": 354,
+      "w": 300,
+      "h": 546,
+      "elW": 300,
+      "elH": 600
+     },
+     "nexusId": null,
+     "naturalWidth": 300,
+     "inPicture": false,
+     "matchedForced": null,
+     "matchedPassive": null,
+     "capturedItem": null,
+     "dockHidden": null,
+     "missCategory": "cross-origin-iframe",
+     "raw": {
+      "currentSrc": "https://s0.2mdn.net/dfp/220791/12458031/1754008844508/oldmeme300x600.gif",
+      "srcset": [],
+      "dataAttrs": {},
+      "urls": [],
+      "frameUrl": "https://s0.2mdn.net/dfp/220791/12458031/1754008844508/index_300x600.html",
+      "complete": true,
+      "loading": "auto"
+     },
+     "late": {
+      "matched": null,
+      "connected": null,
+      "nexusIdNow": null,
+      "naturalWidthNow": null
+     }
+    }
+   ]
+  },
+  {
+   "index": 2,
+   "scrollY": 900,
+   "scrollingTop": 900,
+   "docH": 7052,
+   "counters": {
+    "elementsWalked": 3024,
+    "shadowRootsOpen": 0,
+    "pseudoUnknownSize": 0,
+    "inlineSvgVisible": 0
+   },
+   "frames": [
+    {
+     "url": "about:blank",
+     "visible": true,
+     "sameOrigin": true,
+     "media": 1
+    },
+    {
+     "url": "about:blank",
+     "visible": true,
+     "sameOrigin": true,
+     "media": 1
+    },
+    {
+     "url": "about:blank",
+     "visible": true,
+     "sameOrigin": true,
+     "media": 1
+    },
+    {
+     "url": "about:blank",
+     "visible": true,
+     "sameOrigin": true,
+     "media": 1
+    },
+    {
+     "url": "https://34af4b23ed2fc54a3b4422c4e839d65b.safeframe.googlesyndication.com/safeframe/1-0-45/html/container.html",
+     "visible": true,
+     "sameOrigin": false,
+     "media": 0
+    },
+    {
+     "url": "https://34af4b23ed2fc54a3b4422c4e839d65b.safeframe.googlesyndication.com/safeframe/1-0-45/html/container.html",
+     "visible": true,
+     "sameOrigin": false,
+     "media": 0
+    },
+    {
+     "url": "https://s0.2mdn.net/dfp/220791/12458031/1754008127311/index_submit.html",
+     "visible": true,
+     "sameOrigin": false,
+     "media": 1
+    },
+    {
+     "url": "https://s0.2mdn.net/dfp/220791/12458031/1754008844508/index_300x600.html",
+     "visible": true,
+     "sameOrigin": false,
+     "media": 1
+    }
+   ],
+   "capturedForced": 52,
+   "capturedPassive": 52,
+   "forcedOk": true,
+   "items": [
+    {
+     "nxcovId": "main-55",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://img-9gag-fun.9cache.com/photo/aYQzxW0_460swp.webp",
+     "path": "div.post-container > div > div > a.badge-evt > div.image-post > picture > img",
+     "box": {
+      "x": 364,
+      "y": 389,
+      "w": 640,
+      "h": 511,
+      "elW": 640,
+      "elH": 915
+     },
+     "nexusId": "nexus-media-33",
+     "naturalWidth": 460,
+     "inPicture": true,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://img-9gag-fun.9cache.com/photo/aYQzxW0_460swp.webp",
+      "originTag": "img",
+      "w": 460,
+      "h": 658
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "frame16-6",
+     "kind": "img",
+     "frame": "iframe-same",
+     "shadowDepth": 0,
+     "url": "https://s0.2mdn.net/simgad/13744454440772021439",
+     "path": "div > div > div#ad_unit > div#DfaVisibilityIdentifier_.GoogleActiveViewElement > div#gcc_NyKoasfJEZvw-LAP1KSf.GoogleCreativeContainerC > a#img_anch_CIfB4KDA7pYDFRs > img",
+     "box": {
+      "x": 0,
+      "y": 40,
+      "w": 970,
+      "h": 250,
+      "elW": 970,
+      "elH": 250
+     },
+     "nexusId": null,
+     "naturalWidth": 970,
+     "inPicture": false,
+     "matchedForced": null,
+     "matchedPassive": null,
+     "capturedItem": null,
+     "dockHidden": null,
+     "missCategory": "iframe-same-origin (content script so no top frame)",
+     "raw": {
+      "currentSrc": "https://s0.2mdn.net/simgad/13744454440772021439",
+      "srcset": [],
+      "dataAttrs": {},
+      "urls": [],
+      "frameUrl": "about:blank",
+      "complete": true,
+      "loading": "auto"
+     },
+     "late": {
+      "matched": null,
+      "connected": null,
+      "nexusIdNow": null,
+      "naturalWidthNow": null
+     }
+    },
+    {
+     "nxcovId": "frame18-6",
+     "kind": "img",
+     "frame": "iframe-same",
+     "shadowDepth": 0,
+     "url": "https://s0.2mdn.net/simgad/13744454440772021439",
+     "path": "div > div > div#ad_unit > div#DfaVisibilityIdentifier_.GoogleActiveViewElement > div#gcc_NyKoav2vIPKf-LAP0evv.GoogleCreativeContainerC > a#img_anch_CL2n76DA7pYDFfI > img",
+     "box": {
+      "x": 0,
+      "y": 60,
+      "w": 970,
+      "h": 250,
+      "elW": 970,
+      "elH": 250
+     },
+     "nexusId": null,
+     "naturalWidth": 970,
+     "inPicture": false,
+     "matchedForced": null,
+     "matchedPassive": null,
+     "capturedItem": null,
+     "dockHidden": null,
+     "missCategory": "iframe-same-origin (content script so no top frame)",
+     "raw": {
+      "currentSrc": "https://s0.2mdn.net/simgad/13744454440772021439",
+      "srcset": [],
+      "dataAttrs": {},
+      "urls": [],
+      "frameUrl": "about:blank",
+      "complete": true,
+      "loading": "auto"
+     },
+     "late": {
+      "matched": null,
+      "connected": null,
+      "nexusIdNow": null,
+      "naturalWidthNow": null
+     }
+    },
+    {
+     "nxcovId": "frame20-6",
+     "kind": "img",
+     "frame": "iframe-same",
+     "shadowDepth": 0,
+     "url": "https://s0.2mdn.net/simgad/13744454440772021439",
+     "path": "div > div > div#ad_unit > div#DfaVisibilityIdentifier_.GoogleActiveViewElement > div#gcc_OCKoapCPA6vB9cYPt-qH.GoogleCreativeContainerC > a#img_anch_CJCLj6HA7pYDFat > img",
+     "box": {
+      "x": 0,
+      "y": 80,
+      "w": 970,
+      "h": 250,
+      "elW": 970,
+      "elH": 250
+     },
+     "nexusId": null,
+     "naturalWidth": 970,
+     "inPicture": false,
+     "matchedForced": null,
+     "matchedPassive": null,
+     "capturedItem": null,
+     "dockHidden": null,
+     "missCategory": "iframe-same-origin (content script so no top frame)",
+     "raw": {
+      "currentSrc": "https://s0.2mdn.net/simgad/13744454440772021439",
+      "srcset": [],
+      "dataAttrs": {},
+      "urls": [],
+      "frameUrl": "about:blank",
+      "complete": true,
+      "loading": "auto"
+     },
+     "late": {
+      "matched": null,
+      "connected": null,
+      "nexusIdNow": null,
+      "naturalWidthNow": null
+     }
+    },
+    {
+     "nxcovId": "frame22-6",
+     "kind": "img",
+     "frame": "iframe-same",
+     "shadowDepth": 0,
+     "url": "https://s0.2mdn.net/simgad/13744454440772021439",
+     "path": "div > div > div#ad_unit > div#DfaVisibilityIdentifier_.GoogleActiveViewElement > div#gcc_OCKoauuSE_LUhuMP9cfa.GoogleCreativeContainerC > a#img_anch_COuOn6HA7pYDFXK > img",
+     "box": {
+      "x": 0,
+      "y": 100,
+      "w": 970,
+      "h": 250,
+      "elW": 970,
+      "elH": 250
+     },
+     "nexusId": null,
+     "naturalWidth": 970,
+     "inPicture": false,
+     "matchedForced": null,
+     "matchedPassive": null,
+     "capturedItem": null,
+     "dockHidden": null,
+     "missCategory": "iframe-same-origin (content script so no top frame)",
+     "raw": {
+      "currentSrc": "https://s0.2mdn.net/simgad/13744454440772021439",
+      "srcset": [],
+      "dataAttrs": {},
+      "urls": [],
+      "frameUrl": "about:blank",
+      "complete": true,
+      "loading": "auto"
+     },
+     "late": {
+      "matched": null,
+      "connected": null,
+      "nexusIdNow": null,
+      "naturalWidthNow": null
+     }
+    },
+    {
+     "nxcovId": "frame147-4",
+     "kind": "img",
+     "frame": "iframe-cross",
+     "shadowDepth": 0,
+     "url": "https://s0.2mdn.net/dfp/220791/12458031/1754008127311/300x250%209gag%20house%20ad%20test.gif",
+     "path": "html > body > a > img",
+     "box": {
+      "x": 1048,
+      "y": 79,
+      "w": 300,
+      "h": 250,
+      "elW": 300,
+      "elH": 250
+     },
+     "nexusId": null,
+     "naturalWidth": 300,
+     "inPicture": false,
+     "matchedForced": null,
+     "matchedPassive": null,
+     "capturedItem": null,
+     "dockHidden": null,
+     "missCategory": "cross-origin-iframe",
+     "raw": {
+      "currentSrc": "https://s0.2mdn.net/dfp/220791/12458031/1754008127311/300x250%209gag%20house%20ad%20test.gif",
+      "srcset": [],
+      "dataAttrs": {},
+      "urls": [],
+      "frameUrl": "https://s0.2mdn.net/dfp/220791/12458031/1754008127311/index_submit.html",
+      "complete": true,
+      "loading": "auto"
+     },
+     "late": {
+      "matched": null,
+      "connected": null,
+      "nexusIdNow": null,
+      "naturalWidthNow": null
+     }
+    },
+    {
+     "nxcovId": "frame148-4",
+     "kind": "img",
+     "frame": "iframe-cross",
+     "shadowDepth": 0,
+     "url": "https://s0.2mdn.net/dfp/220791/12458031/1754008844508/oldmeme300x600.gif",
+     "path": "html > body > a > img",
+     "box": {
+      "x": 1048,
+      "y": 352,
+      "w": 300,
+      "h": 548,
+      "elW": 300,
+      "elH": 600
+     },
+     "nexusId": null,
+     "naturalWidth": 300,
+     "inPicture": false,
+     "matchedForced": null,
+     "matchedPassive": null,
+     "capturedItem": null,
+     "dockHidden": null,
+     "missCategory": "cross-origin-iframe",
+     "raw": {
+      "currentSrc": "https://s0.2mdn.net/dfp/220791/12458031/1754008844508/oldmeme300x600.gif",
+      "srcset": [],
+      "dataAttrs": {},
+      "urls": [],
+      "frameUrl": "https://s0.2mdn.net/dfp/220791/12458031/1754008844508/index_300x600.html",
+      "complete": true,
+      "loading": "auto"
+     },
+     "late": {
+      "matched": null,
+      "connected": null,
+      "nexusIdNow": null,
+      "naturalWidthNow": null
+     }
+    }
+   ]
+  }
+ ],
+ "httpStatus": 200,
+ "finalUrl": "https://9gag.com/",
+ "title": "9GAG - Best Funny Memes and Breaking News",
+ "blockSignal": null,
+ "bodyTextLen": 878,
+ "tabId": 1554237474,
+ "closedShadow": {
+  "closedRoots": 0,
+  "openRoots": 0,
+  "mediaInClosed": {
+   "IMG": 0,
+   "VIDEO": 0,
+   "CANVAS": 0
+  },
+  "closedHosts": {}
+ },
+ "capturedByOriginTag": {
+  "network_video": 3,
+  "hls_stream": 10,
+  "img": 32,
+  "video": 3,
+  "background": 7
+ },
+ "capturedSample": [
+  {
+   "src": "https://img-9gag-fun.9cache.com/photo/axypVjD_460svav1.mp4",
+   "originTag": "network_video"
+  },
+  {
+   "src": "https://www.viously.com/video/hls/aJNe3Onzup-/index.m3u8?pw=640&ph=360&spw=256&sph=144",
+   "originTag": "hls_stream"
+  },
+  {
+   "src": "https://img-9gag-fun.9cache.com/photo/aVvGDzd_460svav1.mp4",
+   "originTag": "network_video"
+  },
+  {
+   "src": "https://img-9gag-fun.9cache.com/photo/aD2BW4Z_460svav1.mp4",
+   "originTag": "network_video"
+  },
+  {
+   "src": "https://cdn.viously.com/streaming/aJNe3Onzup-/hls/media-2/stream.m3u8",
+   "originTag": "hls_stream"
+  },
+  {
+   "src": "https://miscmedia-9gag-fun.9cache.com/images/thumbnail-facebook/1689047923.2968_PeDUbu_100x100.jpg",
+   "originTag": "img",
+   "w": 100,
+   "h": 100
+  },
+  {
+   "src": "https://miscmedia-9gag-fun.9cache.com/img/9gag.png",
+   "originTag": "img",
+   "w": 512,
+   "h": 512
+  },
+  {
+   "src": "https://miscmedia-9gag-fun.9cache.com/images/thumbnail-facebook/1683177904.702_eWU6aP_100x100.jpg",
+   "originTag": "img",
+   "w": 100,
+   "h": 100
+  },
+  {
+   "src": "https://miscmedia-9gag-fun.9cache.com/images/thumbnail-facebook/1683177896.0516_u6Y9Ez_100x100.jpg",
+   "originTag": "img",
+   "w": 100,
+   "h": 100
+  },
+  {
+   "src": "https://miscmedia-9gag-fun.9cache.com/images/thumbnail-facebook/1755494013.0182_BugEgU_100x100.jpg",
+   "originTag": "img",
+   "w": 100,
+   "h": 100
+  },
+  {
+   "src": "https://miscmedia-9gag-fun.9cache.com/images/thumbnail-facebook/1746685976.286_abA7uX_100x100.jpg",
+   "originTag": "img",
+   "w": 100,
+   "h": 100
+  },
+  {
+   "src": "https://miscmedia-9gag-fun.9cache.com/images/thumbnail-facebook/1683178299.2874_je3YRE_100x100.jpg",
+   "originTag": "img",
+   "w": 100,
+   "h": 100
+  },
+  {
+   "src": "https://miscmedia-9gag-fun.9cache.com/images/thumbnail-facebook/1683179603.0589_Ty2yGa_100x100.jpg",
+   "originTag": "img",
+   "w": 100,
+   "h": 100
+  },
+  {
+   "src": "https://miscmedia-9gag-fun.9cache.com/images/thumbnail-facebook/1683179692.3556_A5eWY2_100x100.jpg",
+   "originTag": "img",
+   "w": 100,
+   "h": 100
+  },
+  {
+   "src": "https://miscmedia-9gag-fun.9cache.com/images/thumbnail-facebook/1683958069.2788_PA7eVy_100x100.jpg",
+   "originTag": "img",
+   "w": 100,
+   "h": 100
+  }
+ ],
+ "finishedAt": "2026-09-14T16:38:31.986Z"
+}

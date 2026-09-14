@@ -5,9 +5,10 @@ import {
   Hash, Palette, ArrowUpRight, MessageSquare,
   Users, BarChart3, Plus, Link2, Download,
   CheckCircle2, AlertCircle, AlertTriangle, Key, Quote,
-  Activity, Cpu
+  Activity, Cpu, Clock, ArrowUpDown, Archive
 } from 'lucide-react';
 import { MediaItem, NexusOriginDossier } from '../types';
+import { NexusDossierV2, SortCriteria } from '../types/dossier';
 import { apiUrl, readApiError } from '../services/apiBase';
 import { fingerprintImage, ImageFingerprint } from '../utils/imageFingerprint';
 import {
@@ -105,6 +106,11 @@ export const NexusUnifiedDossierModal: React.FC<NexusUnifiedDossierModalProps> =
   const [wikiSearchResult, setWikiSearchResult] = useState<any>(null);
   const [searchingWiki, setSearchingWiki] = useState<boolean>(false);
 
+  // Estados do Dossie v2 (Rastreabilidade Web, Timestamping e Zero Alucinacao)
+  const [dossierV2, setDossierV2] = useState<NexusDossierV2 | null>(null);
+  const [trackingWeb, setTrackingWeb] = useState<boolean>(false);
+  const [sortCriteria, setSortCriteria] = useState<SortCriteria>('chronological_asc');
+
   const showToast = (text: string, isError = false) => {
     setToast({ text, isError });
     setTimeout(() => setToast(null), isError ? 5000 : 2500);
@@ -153,6 +159,74 @@ export const NexusUnifiedDossierModal: React.FC<NexusUnifiedDossierModalProps> =
       setSearchingWiki(false);
     }
   };
+
+  const handleTrackAppearances = async (criteria: SortCriteria = sortCriteria) => {
+    if (!targetUrl) return;
+    setTrackingWeb(true);
+    try {
+      const knownUrls = [item?.sourceUrl, item?.postUrl].filter(Boolean) as string[];
+      const res = await fetch(apiUrl('/api/dossier/track'), {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', ...authHeaders() },
+        body: JSON.stringify({
+          imageUrl: targetUrl,
+          title: effectiveTitle,
+          sourceUrl: item?.sourceUrl,
+          knownUrls,
+          sortCriteria: criteria,
+        }),
+      });
+      if (!res.ok) {
+        const err = await readApiError(res);
+        showToast(`Rastreamento falhou: ${err.message}`, true);
+        return;
+      }
+      const data = await res.json();
+      if (data.dossier) {
+        setDossierV2(data.dossier);
+        showToast(`Rastreamento concluido: ${data.dossier.stats.totalAppearancesFound} aparicoes indexadas.`);
+      }
+    } catch (err: any) {
+      showToast(`Erro ao consultar motor de rastreamento: ${err?.message || err}`, true);
+    } finally {
+      setTrackingWeb(false);
+    }
+  };
+
+  const handleSortChange = async (newCriteria: SortCriteria) => {
+    setSortCriteria(newCriteria);
+    if (!dossierV2 || dossierV2.webAppearances.length === 0) return;
+    try {
+      const res = await fetch(apiUrl('/api/dossier/sort'), {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          appearances: dossierV2.webAppearances,
+          sortCriteria: newCriteria,
+        }),
+      });
+      if (res.ok) {
+        const data = await res.json();
+        setDossierV2({
+          ...dossierV2,
+          webAppearances: data.sorted,
+        });
+      }
+    } catch {
+      // Ignora erro de ordenacao em cache
+    }
+  };
+
+  const handleCopyDossierV2Markdown = async () => {
+    if (!dossierV2?.markdownExecutiveReport) return;
+    try {
+      await navigator.clipboard.writeText(dossierV2.markdownExecutiveReport);
+      showToast('Relatorio executivo do Dossie v2 copiado com sucesso.');
+    } catch {
+      showToast('Falha ao copiar relatorio.', true);
+    }
+  };
+
 
   useEffect(() => {
     setActiveTab(normalizeTab(initialTab));
@@ -655,6 +729,209 @@ export const NexusUnifiedDossierModal: React.FC<NexusUnifiedDossierModalProps> =
                         <p className={`text-[11px] ${uploadSearchState.isError ? 'text-red-300' : 'text-zinc-300'}`}>{uploadSearchState.message}</p>
                       )}
                     </div>
+                  </div>
+
+                  {/* MOTOR DE RASTREAMENTO E HISTORICO FORENSE (DOSSIE V2) */}
+                  <div className="p-4 rounded-xl bg-gradient-to-b from-zinc-900/90 to-zinc-950 border border-white/20 space-y-4">
+                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-white/10 pb-3">
+                      <div>
+                        <span className="text-xs font-bold text-white flex items-center gap-1.5">
+                          <Activity className="w-4 h-4 text-sky-400" /> Rastreamento de Aparições & Proveniência Web
+                        </span>
+                        <p className="text-[11px] text-zinc-400 mt-0.5">
+                          Busca reversa multi-fonte, histórico no Internet Archive CDX e ordenação cronológica estrita.
+                        </p>
+                      </div>
+                      <button
+                        onClick={() => handleTrackAppearances()}
+                        disabled={trackingWeb}
+                        className="px-3 py-1.5 rounded-lg bg-sky-500 hover:bg-sky-400 text-black font-bold text-xs flex items-center gap-1.5 disabled:opacity-50 cursor-pointer self-start sm:self-auto transition-colors"
+                      >
+                        {trackingWeb ? <RefreshCw className="w-3.5 h-3.5 animate-spin" /> : <Search className="w-3.5 h-3.5" />}
+                        <span>{trackingWeb ? 'Rastreando fontes...' : 'Rastrear Aparições'}</span>
+                      </button>
+                    </div>
+
+                    {dossierV2 ? (
+                      <div className="space-y-4 animate-in fade-in duration-200">
+                        {/* Origem e Prova Forense */}
+                        <div className="p-3.5 rounded-xl bg-black/40 border border-sky-500/20 space-y-2">
+                          <div className="flex items-center justify-between text-xs">
+                            <span className="font-bold text-white flex items-center gap-1.5">
+                              <Archive className="w-3.5 h-3.5 text-sky-400" /> Origem Forense Documentada
+                            </span>
+                            <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-sky-950 text-sky-300 border border-sky-800">
+                              {dossierV2.originProvenance.dateConfidenceLevel}
+                            </span>
+                          </div>
+                          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+                            <div>
+                              <span className="text-zinc-400 text-[11px] block">Primeira Ocorrência Detectada:</span>
+                              <span className="font-semibold text-white">
+                                {dossierV2.originProvenance.earliestDetectedDate
+                                  ? new Date(dossierV2.originProvenance.earliestDetectedDate).toLocaleDateString('pt-BR', {
+                                      year: 'numeric',
+                                      month: 'long',
+                                      day: 'numeric',
+                                      hour: '2-digit',
+                                      minute: '2-digit',
+                                    })
+                                  : 'Não documentada publicamente'}
+                              </span>
+                            </div>
+                            <div>
+                              <span className="text-zinc-400 text-[11px] block">Método de Validação:</span>
+                              <span className="text-zinc-200 text-[11px]">
+                                {dossierV2.originProvenance.verificationProof}
+                              </span>
+                            </div>
+                          </div>
+                          {dossierV2.originProvenance.primarySourceUrl && (
+                            <div className="pt-1.5 border-t border-white/5 text-xs flex items-center gap-1.5">
+                              <span className="text-zinc-400 text-[11px]">Fonte original:</span>
+                              <a
+                                href={dossierV2.originProvenance.primarySourceUrl}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="text-sky-400 hover:underline flex items-center gap-1 truncate"
+                              >
+                                {dossierV2.originProvenance.primarySourceUrl} <ArrowUpRight className="w-3 h-3 shrink-0" />
+                              </a>
+                            </div>
+                          )}
+                        </div>
+
+                        {/* Barra de Controles de Ordenação e Ações */}
+                        <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
+                          <div className="flex items-center gap-1.5 text-xs">
+                            <ArrowUpDown className="w-3.5 h-3.5 text-zinc-400" />
+                            <span className="text-zinc-400 text-[11px]">Ordenar por:</span>
+                            {(['chronological_asc', 'chronological_desc', 'relevance_desc'] as SortCriteria[]).map((crit) => (
+                              <button
+                                key={crit}
+                                onClick={() => handleSortChange(crit)}
+                                className={`px-2 py-1 rounded text-[10px] font-semibold border transition-all cursor-pointer ${
+                                  sortCriteria === crit
+                                    ? 'bg-white text-black border-white'
+                                    : 'bg-zinc-900 text-zinc-400 border-zinc-700 hover:text-white'
+                                }`}
+                              >
+                                {crit === 'chronological_asc' && 'Mais Antiga (Origem)'}
+                                {crit === 'chronological_desc' && 'Mais Recente'}
+                                {crit === 'relevance_desc' && 'Relevância'}
+                              </button>
+                            ))}
+                          </div>
+
+                          <button
+                            onClick={handleCopyDossierV2Markdown}
+                            className="px-2.5 py-1 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-zinc-200 text-[11px] font-semibold flex items-center gap-1 border border-zinc-700 cursor-pointer"
+                            title="Copiar relatório completo com links e bullet points"
+                          >
+                            <Copy className="w-3 h-3" />
+                            <span>Copiar Dossiê Executivo (MD)</span>
+                          </button>
+                        </div>
+
+                        {/* Lista de Aparições Verificadas */}
+                        <div className="space-y-2">
+                          <span className="text-[10px] font-mono uppercase tracking-wider text-zinc-400">
+                            Aparições Públicas Rastreadas ({dossierV2.webAppearances.length})
+                          </span>
+
+                          {dossierV2.webAppearances.length === 0 ? (
+                            <p className="text-xs text-zinc-500 py-3 text-center border border-dashed border-zinc-800 rounded-lg">
+                              Nenhuma aparição pública externa localizada nos provedores ativos.
+                            </p>
+                          ) : (
+                            <div className="space-y-2">
+                              {dossierV2.webAppearances.map((app) => (
+                                <div
+                                  key={app.id}
+                                  className="p-3 rounded-xl bg-zinc-900/80 border border-white/10 hover:border-white/20 transition-all space-y-1.5 text-xs"
+                                >
+                                  <div className="flex items-center justify-between gap-2">
+                                    <div className="flex items-center gap-2 min-w-0">
+                                      <span className="w-5 h-5 rounded-full bg-zinc-800 text-zinc-300 font-bold font-mono text-[10px] flex items-center justify-center shrink-0">
+                                        {app.order}
+                                      </span>
+                                      <a
+                                        href={app.url}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        className="font-bold text-white hover:text-sky-300 hover:underline truncate flex items-center gap-1"
+                                      >
+                                        {app.title} <ArrowUpRight className="w-3 h-3 shrink-0" />
+                                      </a>
+                                    </div>
+                                    <div className="flex items-center gap-1.5 shrink-0">
+                                      <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-zinc-800 text-zinc-300">
+                                        {app.matchType}
+                                      </span>
+                                      <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-sky-950 text-sky-300">
+                                        Score: {(app.relevanceScore * 100).toFixed(0)}%
+                                      </span>
+                                    </div>
+                                  </div>
+
+                                  <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-zinc-400">
+                                    <span>Domínio: <strong className="text-zinc-200">{app.domain}</strong></span>
+                                    {app.datePublished && (
+                                      <span>
+                                        Data: <strong className="text-zinc-200">{new Date(app.datePublished).toISOString().split('T')[0]}</strong> ({app.dateConfidence})
+                                      </span>
+                                    )}
+                                    {app.author && (
+                                      <span>Autor: <strong className="text-zinc-200">{app.author}</strong></span>
+                                    )}
+                                    {app.archiveSnapshotUrl && (
+                                      <a
+                                        href={app.archiveSnapshotUrl}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        className="text-amber-400 hover:underline flex items-center gap-0.5"
+                                      >
+                                        [Cópia Arquivada Wayback] <ArrowUpRight className="w-2.5 h-2.5" />
+                                      </a>
+                                    )}
+                                  </div>
+
+                                  {app.summaryExcerpt && (
+                                    <p className="text-[11px] text-zinc-300 leading-relaxed font-serif bg-black/30 p-2 rounded border border-white/5 line-clamp-2">
+                                      {app.summaryExcerpt}
+                                    </p>
+                                  )}
+                                </div>
+                              ))}
+                            </div>
+                          )}
+                        </div>
+
+                        {/* Limitações e Zero Alucinação */}
+                        {dossierV2.unverifiedOrUnavailable.length > 0 && (
+                          <div className="p-3 rounded-lg bg-zinc-950 border border-zinc-800 space-y-1 text-xs">
+                            <span className="text-[10px] font-mono uppercase tracking-wider text-amber-400 block font-bold">
+                              Transparência de Rastreamento (Zero Alucinação)
+                            </span>
+                            <ul className="space-y-0.5 text-[11px] text-zinc-400">
+                              {dossierV2.unverifiedOrUnavailable.map((lim, idx) => (
+                                <li key={idx} className="flex items-start gap-1">
+                                  <span className="text-zinc-600">•</span>
+                                  <span><strong className="text-zinc-300">{lim.field}:</strong> {lim.reason}</span>
+                                </li>
+                              ))}
+                            </ul>
+                          </div>
+                        )}
+                      </div>
+                    ) : (
+                      <div className="p-4 text-center border border-dashed border-zinc-800 rounded-xl space-y-2">
+                        <Clock className="w-6 h-6 mx-auto text-zinc-600" />
+                        <p className="text-xs text-zinc-400">
+                          Clique em "Rastrear Aparições" para mapear a circulação web deste ativo, identificar sua primeira publicação e ordenar cronologicamente.
+                        </p>
+                      </div>
+                    )}
                   </div>
 
                   <div className="p-4 rounded-xl bg-zinc-900/60 border border-white/10 space-y-3">

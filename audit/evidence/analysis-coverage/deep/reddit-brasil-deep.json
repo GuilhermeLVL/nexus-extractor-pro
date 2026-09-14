@@ -1,0 +1,1085 @@
+{
+ "site": "reddit-brasil",
+ "url": "https://www.reddit.com/r/brasil/",
+ "mode": "deep-scroll",
+ "headed": false,
+ "startedAt": "2026-09-14T16:38:12.559Z",
+ "errors": [],
+ "steps": [
+  {
+   "step": 1,
+   "scrollY": 900,
+   "docH": 18173,
+   "gtMedia": 4,
+   "matchedPassive": 4,
+   "capturedPassive": 161,
+   "appends": 1,
+   "appendItems": 59,
+   "badge": "161"
+  },
+  {
+   "step": 2,
+   "scrollY": 1800,
+   "docH": 18173,
+   "gtMedia": 3,
+   "matchedPassive": 3,
+   "capturedPassive": 162,
+   "appends": 2,
+   "appendItems": 60,
+   "badge": "161"
+  },
+  {
+   "step": 3,
+   "scrollY": 2692,
+   "docH": 18165,
+   "gtMedia": 5,
+   "matchedPassive": 5,
+   "capturedPassive": 169,
+   "appends": 9,
+   "appendItems": 67,
+   "badge": "169"
+  },
+  {
+   "step": 4,
+   "scrollY": 3592,
+   "docH": 18165,
+   "gtMedia": 4,
+   "matchedPassive": 4,
+   "capturedPassive": 169,
+   "appends": 9,
+   "appendItems": 67,
+   "badge": "169"
+  },
+  {
+   "step": 5,
+   "scrollY": 4492,
+   "docH": 18165,
+   "gtMedia": 3,
+   "matchedPassive": 3,
+   "capturedPassive": 170,
+   "appends": 10,
+   "appendItems": 68,
+   "badge": "170"
+  },
+  {
+   "step": 6,
+   "scrollY": 5392,
+   "docH": 18165,
+   "gtMedia": 4,
+   "matchedPassive": 4,
+   "capturedPassive": 173,
+   "appends": 13,
+   "appendItems": 71,
+   "badge": "170"
+  },
+  {
+   "step": 7,
+   "scrollY": 6292,
+   "docH": 18165,
+   "gtMedia": 4,
+   "matchedPassive": 4,
+   "capturedPassive": 173,
+   "appends": 13,
+   "appendItems": 71,
+   "badge": "170"
+  },
+  {
+   "step": 8,
+   "scrollY": 7192,
+   "docH": 18165,
+   "gtMedia": 4,
+   "matchedPassive": 4,
+   "capturedPassive": 173,
+   "appends": 13,
+   "appendItems": 71,
+   "badge": "170"
+  },
+  {
+   "step": 9,
+   "scrollY": 8092,
+   "docH": 18165,
+   "gtMedia": 4,
+   "matchedPassive": 4,
+   "capturedPassive": 176,
+   "appends": 16,
+   "appendItems": 74,
+   "badge": "170"
+  },
+  {
+   "step": 10,
+   "scrollY": 8992,
+   "docH": 18165,
+   "gtMedia": 5,
+   "matchedPassive": 5,
+   "capturedPassive": 177,
+   "appends": 17,
+   "appendItems": 75,
+   "badge": "170"
+  },
+  {
+   "step": 11,
+   "scrollY": 9892,
+   "docH": 18165,
+   "gtMedia": 4,
+   "matchedPassive": 4,
+   "capturedPassive": 177,
+   "appends": 17,
+   "appendItems": 75,
+   "badge": "170"
+  },
+  {
+   "step": 12,
+   "scrollY": 10792,
+   "docH": 18165,
+   "gtMedia": 3,
+   "matchedPassive": 3,
+   "capturedPassive": 182,
+   "appends": 22,
+   "appendItems": 80,
+   "badge": "170"
+  },
+  {
+   "step": 13,
+   "scrollY": 11692,
+   "docH": 18165,
+   "gtMedia": 4,
+   "matchedPassive": 4,
+   "capturedPassive": 182,
+   "appends": 22,
+   "appendItems": 80,
+   "badge": "170"
+  },
+  {
+   "step": 14,
+   "scrollY": 12592,
+   "docH": 18165,
+   "gtMedia": 2,
+   "matchedPassive": 2,
+   "capturedPassive": 182,
+   "appends": 22,
+   "appendItems": 80,
+   "badge": "170"
+  },
+  {
+   "step": 15,
+   "scrollY": 13492,
+   "docH": 18165,
+   "gtMedia": 5,
+   "matchedPassive": 5,
+   "capturedPassive": 182,
+   "appends": 22,
+   "appendItems": 80,
+   "badge": "170"
+  },
+  {
+   "step": 16,
+   "scrollY": 14392,
+   "docH": 18165,
+   "gtMedia": 5,
+   "matchedPassive": 5,
+   "capturedPassive": 182,
+   "appends": 22,
+   "appendItems": 80,
+   "badge": "170"
+  },
+  {
+   "step": 17,
+   "scrollY": 15292,
+   "docH": 31132,
+   "gtMedia": 5,
+   "matchedPassive": 5,
+   "capturedPassive": 217,
+   "appends": 23,
+   "appendItems": 115,
+   "badge": "217"
+  },
+  {
+   "step": 18,
+   "scrollY": 16192,
+   "docH": 31132,
+   "gtMedia": 4,
+   "matchedPassive": 4,
+   "capturedPassive": 221,
+   "appends": 27,
+   "appendItems": 119,
+   "badge": "217"
+  },
+  {
+   "step": 19,
+   "scrollY": 17092,
+   "docH": 31132,
+   "gtMedia": 4,
+   "matchedPassive": 4,
+   "capturedPassive": 224,
+   "appends": 30,
+   "appendItems": 122,
+   "badge": "217"
+  },
+  {
+   "step": 20,
+   "scrollY": 17992,
+   "docH": 31132,
+   "gtMedia": 4,
+   "matchedPassive": 4,
+   "capturedPassive": 229,
+   "appends": 35,
+   "appendItems": 127,
+   "badge": "217"
+  }
+ ],
+ "finalUrl": "https://www.reddit.com/r/brasil/",
+ "title": "Brasil é terra indígena",
+ "t0": {
+  "captured": 102,
+  "badge": "102"
+ },
+ "items": [
+  {
+   "kind": "img",
+   "step": 1,
+   "url": "https://preview.redd.it/lcq1nnvmmclh1.jpeg?width=1080&crop=smart&auto=webp&s=e53c2cc006b0d776c36aa81199d260f1f5fdd718",
+   "path": "shreddit-ad-post#t3_1vx7iu5.promotedlink > div.relative > div#t3_1vx7iu5-aspect-ratio.relative > div.absolute > shreddit-dynamic-ad-link > div.media-lightbox-img > img.absolute",
+   "shadowDepth": 0,
+   "frame": "main",
+   "matchedPassive": "elementId",
+   "passiveItemOrigin": "img",
+   "matchedAfterForced": "elementId",
+   "forcedItemOrigin": "img",
+   "connectedAtEnd": false,
+   "naturalWidth": 750
+  },
+  {
+   "kind": "img",
+   "step": 1,
+   "url": "https://preview.redd.it/lcq1nnvmmclh1.jpeg?width=1080&crop=smart&auto=webp&s=e53c2cc006b0d776c36aa81199d260f1f5fdd718",
+   "path": "shreddit-ad-post#t3_1vx7iu5.promotedlink > div.relative > div#t3_1vx7iu5-aspect-ratio.relative > div.absolute > shreddit-dynamic-ad-link > div.media-lightbox-img > img.i18n-post-media-img",
+   "shadowDepth": 0,
+   "frame": "main",
+   "matchedPassive": "exact",
+   "passiveItemOrigin": "img",
+   "matchedAfterForced": "exact",
+   "forcedItemOrigin": "img",
+   "connectedAtEnd": false,
+   "naturalWidth": 750
+  },
+  {
+   "kind": "video",
+   "step": 1,
+   "url": "blob:https://www.reddit.com/fb2575b3-2a08-4335-8e30-7a4d981adb92",
+   "path": "div.relative > div#t3_1vz20jm-aspect-ratio.relative > div.absolute > activate-feature > shreddit-async-loader > shreddit-player.block > >>shadow>> video",
+   "shadowDepth": 1,
+   "frame": "main",
+   "matchedPassive": "exact",
+   "passiveItemOrigin": "img",
+   "matchedAfterForced": "exact",
+   "forcedItemOrigin": "img",
+   "connectedAtEnd": false
+  },
+  {
+   "kind": "img",
+   "step": 1,
+   "url": "https://i.redd.it/cms/b306fd8870bfee4b_snoo_map.png",
+   "path": "body > shreddit-app.overflow-visible > div.grid-container > div#left-sidebar-container.left-sidebar > faceplate-tracker > div.flex > img.absolute",
+   "shadowDepth": 0,
+   "frame": "main",
+   "matchedPassive": "elementId",
+   "passiveItemOrigin": "img",
+   "matchedAfterForced": "elementId",
+   "forcedItemOrigin": "img",
+   "connectedAtEnd": true,
+   "naturalWidth": 768
+  },
+  {
+   "kind": "video",
+   "step": 2,
+   "url": "blob:https://www.reddit.com/d7a38ed0-4b0f-476b-9df9-aeefd2e0bd40",
+   "path": "div.relative > div#t3_1wg3xb3-aspect-ratio.relative > div.absolute > activate-feature > shreddit-async-loader > shreddit-player.block > >>shadow>> video",
+   "shadowDepth": 1,
+   "frame": "main",
+   "matchedPassive": "exact",
+   "passiveItemOrigin": "img",
+   "matchedAfterForced": "exact",
+   "forcedItemOrigin": "img",
+   "connectedAtEnd": false
+  },
+  {
+   "kind": "img",
+   "step": 3,
+   "url": "https://external-preview.redd.it/RfZ75L1WgsQ_9TOnniBDL1YPgX_N5_KBU_D81OuZtMg.jpeg?width=140&height=93&auto=webp&s=1b101a0031e192b6328ace57ade00ad1f444c8bb",
+   "path": "article.w-full > shreddit-post#t3_1wg879b.block > div.grid > div.col-start-2 > div.relative > a.block > img.mb-0",
+   "shadowDepth": 0,
+   "frame": "main",
+   "matchedPassive": "elementId",
+   "passiveItemOrigin": "img",
+   "matchedAfterForced": "elementId",
+   "forcedItemOrigin": "img",
+   "connectedAtEnd": true,
+   "naturalWidth": 140
+  },
+  {
+   "kind": "img",
+   "step": 3,
+   "url": "https://preview.redd.it/uma-escolha-muito-dif%C3%ADcil-2-0-v0-4qpft4tzjaoh1.jpeg?auto=webp&s=804195e66c10dd3c894007896fcee53dd6d731ba",
+   "path": "shreddit-post#t3_1wan8sh.block > div.relative > div#t3_1wan8sh-aspect-ratio.relative > div.absolute > shreddit-media-lightbox-listener.nd:visible > div.media-lightbox-img > img.absolute",
+   "shadowDepth": 0,
+   "frame": "main",
+   "matchedPassive": "elementId",
+   "passiveItemOrigin": "img",
+   "matchedAfterForced": "elementId",
+   "forcedItemOrigin": "img",
+   "connectedAtEnd": true,
+   "naturalWidth": 750
+  },
+  {
+   "kind": "img",
+   "step": 3,
+   "url": "https://preview.redd.it/uma-escolha-muito-dif%C3%ADcil-2-0-v0-4qpft4tzjaoh1.jpeg?auto=webp&s=804195e66c10dd3c894007896fcee53dd6d731ba",
+   "path": "shreddit-post#t3_1wan8sh.block > div.relative > div#t3_1wan8sh-aspect-ratio.relative > div.absolute > shreddit-media-lightbox-listener.nd:visible > div.media-lightbox-img > img.i18n-post-media-img",
+   "shadowDepth": 0,
+   "frame": "main",
+   "matchedPassive": "exact",
+   "passiveItemOrigin": "img",
+   "matchedAfterForced": "exact",
+   "forcedItemOrigin": "img",
+   "connectedAtEnd": true,
+   "naturalWidth": 750
+  },
+  {
+   "kind": "video",
+   "step": 4,
+   "url": "https://packaged-media.redd.it/vk6732j9qdph1/pb/m2-res_720p.mp4?m=DASHPlaylist.mpd&c=wh_ben_en&var=sgpssan&v=1&e=1789419600&s=3410dcdffb550dc6afc65a0530eceec388",
+   "path": "div.relative > div#t3_1wfoab4-aspect-ratio.relative > div.absolute > activate-feature > shreddit-async-loader > shreddit-player.block > >>shadow>> video",
+   "shadowDepth": 1,
+   "frame": "main",
+   "matchedPassive": "exact",
+   "passiveItemOrigin": "network_video",
+   "matchedAfterForced": "exact",
+   "forcedItemOrigin": "network_video",
+   "connectedAtEnd": true
+  },
+  {
+   "kind": "video",
+   "step": 5,
+   "url": "blob:https://www.reddit.com/6aef31e3-e415-4cb7-8d27-78da71cad35d",
+   "path": "div.relative > click-location-tracker.nd:visible > div#t3_1wbqpy4-aspect-ratio.relative > div.absolute > shreddit-async-loader > shreddit-player.block > >>shadow>> video",
+   "shadowDepth": 1,
+   "frame": "main",
+   "matchedPassive": "exact",
+   "passiveItemOrigin": "img",
+   "matchedAfterForced": "exact",
+   "forcedItemOrigin": "img",
+   "connectedAtEnd": true
+  },
+  {
+   "kind": "video",
+   "step": 5,
+   "url": "blob:https://www.reddit.com/bcf21793-8d77-4ac0-b5ff-748b539b7e8e",
+   "path": "div.relative > div#t3_1wg6g6w-aspect-ratio.relative > div.absolute > activate-feature > shreddit-async-loader > shreddit-player.block > >>shadow>> video",
+   "shadowDepth": 1,
+   "frame": "main",
+   "matchedPassive": "exact",
+   "passiveItemOrigin": "img",
+   "matchedAfterForced": "exact",
+   "forcedItemOrigin": "img",
+   "connectedAtEnd": true
+  },
+  {
+   "kind": "img",
+   "step": 6,
+   "url": "https://preview.redd.it/exatamente-isso-v0-bg1h9nd7i4mh1.jpeg?auto=webp&s=e14534b5ff426d5dece13c320898fa94abaf9822",
+   "path": "shreddit-post#t3_1w0rlwu.block > div.relative > div#t3_1w0rlwu-aspect-ratio.relative > div.absolute > shreddit-media-lightbox-listener.nd:visible > div.media-lightbox-img > img.absolute",
+   "shadowDepth": 0,
+   "frame": "main",
+   "matchedPassive": "elementId",
+   "passiveItemOrigin": "img",
+   "matchedAfterForced": "elementId",
+   "forcedItemOrigin": "img",
+   "connectedAtEnd": true,
+   "naturalWidth": 749
+  },
+  {
+   "kind": "img",
+   "step": 6,
+   "url": "https://preview.redd.it/exatamente-isso-v0-bg1h9nd7i4mh1.jpeg?auto=webp&s=e14534b5ff426d5dece13c320898fa94abaf9822",
+   "path": "shreddit-post#t3_1w0rlwu.block > div.relative > div#t3_1w0rlwu-aspect-ratio.relative > div.absolute > shreddit-media-lightbox-listener.nd:visible > div.media-lightbox-img > img.i18n-post-media-img",
+   "shadowDepth": 0,
+   "frame": "main",
+   "matchedPassive": "loose-size-token",
+   "passiveItemOrigin": "img",
+   "matchedAfterForced": "loose-size-token",
+   "forcedItemOrigin": "img",
+   "connectedAtEnd": true,
+   "naturalWidth": 749
+  },
+  {
+   "kind": "video",
+   "step": 7,
+   "url": "https://packaged-media.redd.it/ue3gsw8h4hph1/pb/m2-res_1280p.mp4?m=DASHPlaylist.mpd&c=wh_ben_en&var=sgpssan&v=1&e=1789419600&s=6efb39ceb80fd35f9feb1c973352f7372",
+   "path": "div.relative > div#t3_1wg158l-aspect-ratio.relative > div.absolute > activate-feature > shreddit-async-loader > shreddit-player.block > >>shadow>> video",
+   "shadowDepth": 1,
+   "frame": "main",
+   "matchedPassive": "exact",
+   "passiveItemOrigin": "network_video",
+   "matchedAfterForced": "exact",
+   "forcedItemOrigin": "network_video",
+   "connectedAtEnd": true
+  },
+  {
+   "kind": "img",
+   "step": 7,
+   "url": "https://preview.redd.it/essa-sim-%C3%A9-uma-patroa-de-verdade-v0-zkuxch5bbpoh1.jpeg?width=1080&crop=smart&auto=webp&s=6cb8026ab0cd7337bbe18b3e82e7ebdf7b8fad0b",
+   "path": "shreddit-post#t3_1wckg7v.block > div.relative > div#t3_1wckg7v-aspect-ratio.relative > div.absolute > shreddit-media-lightbox-listener.nd:visible > div.media-lightbox-img > img.absolute",
+   "shadowDepth": 0,
+   "frame": "main",
+   "matchedPassive": "elementId",
+   "passiveItemOrigin": "img",
+   "matchedAfterForced": "elementId",
+   "forcedItemOrigin": "img",
+   "connectedAtEnd": true,
+   "naturalWidth": 750
+  },
+  {
+   "kind": "img",
+   "step": 7,
+   "url": "https://preview.redd.it/essa-sim-%C3%A9-uma-patroa-de-verdade-v0-zkuxch5bbpoh1.jpeg?width=1080&crop=smart&auto=webp&s=6cb8026ab0cd7337bbe18b3e82e7ebdf7b8fad0b",
+   "path": "shreddit-post#t3_1wckg7v.block > div.relative > div#t3_1wckg7v-aspect-ratio.relative > div.absolute > shreddit-media-lightbox-listener.nd:visible > div.media-lightbox-img > img.i18n-post-media-img",
+   "shadowDepth": 0,
+   "frame": "main",
+   "matchedPassive": "loose-size-token",
+   "passiveItemOrigin": "img",
+   "matchedAfterForced": "loose-size-token",
+   "forcedItemOrigin": "img",
+   "connectedAtEnd": true,
+   "naturalWidth": 750
+  },
+  {
+   "kind": "video",
+   "step": 8,
+   "url": "blob:https://www.reddit.com/9b02e233-3135-4096-9f16-bc06c8f279b3",
+   "path": "div.relative > div#t3_1wg6y3a-aspect-ratio.relative > div.absolute > activate-feature > shreddit-async-loader > shreddit-player.block > >>shadow>> video",
+   "shadowDepth": 1,
+   "frame": "main",
+   "matchedPassive": "exact",
+   "passiveItemOrigin": "img",
+   "matchedAfterForced": "exact",
+   "forcedItemOrigin": "img",
+   "connectedAtEnd": true
+  },
+  {
+   "kind": "img",
+   "step": 9,
+   "url": "https://preview.redd.it/minha-esposa-acabou-de-receber-isso-no-local-de-trabalho-v0-mfbdmd2yhiph1.png?auto=webp&s=417dad5b1e1f693535404b4e7b29a4d650f084c7",
+   "path": "shreddit-post#t3_1wg8690.block > div.relative > div#t3_1wg8690-aspect-ratio.relative > div.absolute > shreddit-media-lightbox-listener.nd:visible > div.media-lightbox-img > img.absolute",
+   "shadowDepth": 0,
+   "frame": "main",
+   "matchedPassive": "elementId",
+   "passiveItemOrigin": "img",
+   "matchedAfterForced": "elementId",
+   "forcedItemOrigin": "img",
+   "connectedAtEnd": true,
+   "naturalWidth": 750
+  },
+  {
+   "kind": "img",
+   "step": 9,
+   "url": "https://preview.redd.it/minha-esposa-acabou-de-receber-isso-no-local-de-trabalho-v0-mfbdmd2yhiph1.png?auto=webp&s=417dad5b1e1f693535404b4e7b29a4d650f084c7",
+   "path": "shreddit-post#t3_1wg8690.block > div.relative > div#t3_1wg8690-aspect-ratio.relative > div.absolute > shreddit-media-lightbox-listener.nd:visible > div.media-lightbox-img > img.i18n-post-media-img",
+   "shadowDepth": 0,
+   "frame": "main",
+   "matchedPassive": "loose-size-token",
+   "passiveItemOrigin": "img",
+   "matchedAfterForced": "loose-size-token",
+   "forcedItemOrigin": "img",
+   "connectedAtEnd": true,
+   "naturalWidth": 750
+  },
+  {
+   "kind": "img",
+   "step": 10,
+   "url": "https://preview.redd.it/como-eu-detesto-essa-j%C3%BAlia-zanatta-v0-6pp7992535nh1.png?auto=webp&s=cc9ebd9a2dfc357a98c64de6213f0b826686b054",
+   "path": "shreddit-post#t3_1w5gfm3.block > div.relative > div#t3_1w5gfm3-aspect-ratio.relative > div.absolute > shreddit-media-lightbox-listener.nd:visible > div.media-lightbox-img > img.absolute",
+   "shadowDepth": 0,
+   "frame": "main",
+   "matchedPassive": "elementId",
+   "passiveItemOrigin": "img",
+   "matchedAfterForced": "elementId",
+   "forcedItemOrigin": "img",
+   "connectedAtEnd": true,
+   "naturalWidth": 749
+  },
+  {
+   "kind": "img",
+   "step": 10,
+   "url": "https://preview.redd.it/como-eu-detesto-essa-j%C3%BAlia-zanatta-v0-6pp7992535nh1.png?auto=webp&s=cc9ebd9a2dfc357a98c64de6213f0b826686b054",
+   "path": "shreddit-post#t3_1w5gfm3.block > div.relative > div#t3_1w5gfm3-aspect-ratio.relative > div.absolute > shreddit-media-lightbox-listener.nd:visible > div.media-lightbox-img > img.i18n-post-media-img",
+   "shadowDepth": 0,
+   "frame": "main",
+   "matchedPassive": "loose-size-token",
+   "passiveItemOrigin": "img",
+   "matchedAfterForced": "loose-size-token",
+   "forcedItemOrigin": "img",
+   "connectedAtEnd": true,
+   "naturalWidth": 749
+  },
+  {
+   "kind": "img",
+   "step": 10,
+   "url": "https://preview.redd.it/6c55gxqs39fh1.jpeg?width=1080&crop=smart&auto=webp&s=db0abe08d0e67370a1fd1c653fb0e804fd28c739",
+   "path": "shreddit-ad-post#t3_1v5pnwk.promotedlink > div.relative > div#t3_1v5pnwk-aspect-ratio.relative > div.absolute > shreddit-dynamic-ad-link > div.media-lightbox-img > img.absolute",
+   "shadowDepth": 0,
+   "frame": "main",
+   "matchedPassive": "elementId",
+   "passiveItemOrigin": "img",
+   "matchedAfterForced": "elementId",
+   "forcedItemOrigin": "img",
+   "connectedAtEnd": true,
+   "naturalWidth": 750
+  },
+  {
+   "kind": "img",
+   "step": 10,
+   "url": "https://preview.redd.it/6c55gxqs39fh1.jpeg?width=1080&crop=smart&auto=webp&s=db0abe08d0e67370a1fd1c653fb0e804fd28c739",
+   "path": "shreddit-ad-post#t3_1v5pnwk.promotedlink > div.relative > div#t3_1v5pnwk-aspect-ratio.relative > div.absolute > shreddit-dynamic-ad-link > div.media-lightbox-img > img.i18n-post-media-img",
+   "shadowDepth": 0,
+   "frame": "main",
+   "matchedPassive": "loose-size-token",
+   "passiveItemOrigin": "img",
+   "matchedAfterForced": "loose-size-token",
+   "forcedItemOrigin": "img",
+   "connectedAtEnd": true,
+   "naturalWidth": 750
+  },
+  {
+   "kind": "video",
+   "step": 11,
+   "url": "blob:https://www.reddit.com/662dee68-3e74-4f62-9e23-8a6eab23f980",
+   "path": "div.relative > div#t3_1wfp99m-aspect-ratio.relative > div.absolute > activate-feature > shreddit-async-loader > shreddit-player.block > >>shadow>> video",
+   "shadowDepth": 1,
+   "frame": "main",
+   "matchedPassive": "exact",
+   "passiveItemOrigin": "img",
+   "matchedAfterForced": "exact",
+   "forcedItemOrigin": "img",
+   "connectedAtEnd": true
+  },
+  {
+   "kind": "video",
+   "step": 12,
+   "url": "https://packaged-media.redd.it/4w0wplfjzkoh1/pb/m2-res_1280p.mp4?m=DASHPlaylist.mpd&var=sgpssan&v=1&e=1789419600&s=014ab9f7ee24b4754283fea6b6b64fb6dbf9c787",
+   "path": "div.relative > div#t3_1wc2dnr-aspect-ratio.relative > div.absolute > activate-feature > shreddit-async-loader > shreddit-player.block > >>shadow>> video",
+   "shadowDepth": 1,
+   "frame": "main",
+   "matchedPassive": "exact",
+   "passiveItemOrigin": "network_video",
+   "matchedAfterForced": "exact",
+   "forcedItemOrigin": "network_video",
+   "connectedAtEnd": true
+  },
+  {
+   "kind": "img",
+   "step": 12,
+   "url": "https://external-preview.redd.it/369JLWpK7LMvnlRx79Ax7JCbRfOmQYxDOpmyOc5Jcj0.jpeg?width=140&height=93&auto=webp&s=2279b74f66aacdb2a646083ebe3d20d169b91e21",
+   "path": "article.w-full > shreddit-post#t3_1wg4c3u.block > div.grid > div.col-start-2 > div.relative > a.block > img.mb-0",
+   "shadowDepth": 0,
+   "frame": "main",
+   "matchedPassive": "elementId",
+   "passiveItemOrigin": "img",
+   "matchedAfterForced": "elementId",
+   "forcedItemOrigin": "img",
+   "connectedAtEnd": true,
+   "naturalWidth": 140
+  },
+  {
+   "kind": "img",
+   "step": 13,
+   "url": "https://external-preview.redd.it/vP2NIe5eci93lPN5uyLArvEEp-OU6As6WrnT9byDtMM.jpeg?width=140&height=73&auto=webp&s=93c9b96ce960e0da49e202b9b727b7258b341828",
+   "path": "article.w-full > shreddit-post#t3_1wg31qe.block > div.grid > div.col-start-2 > div.relative > a.block > img.mb-0",
+   "shadowDepth": 0,
+   "frame": "main",
+   "matchedPassive": "elementId",
+   "passiveItemOrigin": "img",
+   "matchedAfterForced": "elementId",
+   "forcedItemOrigin": "img",
+   "connectedAtEnd": true,
+   "naturalWidth": 140
+  },
+  {
+   "kind": "img",
+   "step": 13,
+   "url": "https://preview.redd.it/fotos-historicas-do-brasil-v0-39vkxphrf7ph1.jpg?width=1080&crop=smart&auto=webp&s=a5afef3bddb8c149614a03fce1152cf9554d8165",
+   "path": "shreddit-post#t3_1wewag1.block > div.relative > shreddit-async-loader > gallery-carousel.nd:block > ul > li.relative > img.absolute",
+   "shadowDepth": 0,
+   "frame": "main",
+   "matchedPassive": "elementId",
+   "passiveItemOrigin": "img",
+   "matchedAfterForced": "elementId",
+   "forcedItemOrigin": "img",
+   "connectedAtEnd": true,
+   "naturalWidth": 750
+  },
+  {
+   "kind": "img",
+   "step": 13,
+   "url": "https://preview.redd.it/fotos-historicas-do-brasil-v0-39vkxphrf7ph1.jpg?width=1080&crop=smart&auto=webp&s=a5afef3bddb8c149614a03fce1152cf9554d8165",
+   "path": "div.relative > shreddit-async-loader > gallery-carousel.nd:block > ul > li.relative > figure.h-full > img.media-lightbox-img",
+   "shadowDepth": 0,
+   "frame": "main",
+   "matchedPassive": "loose-size-token",
+   "passiveItemOrigin": "img",
+   "matchedAfterForced": "loose-size-token",
+   "forcedItemOrigin": "img",
+   "connectedAtEnd": true,
+   "naturalWidth": 750
+  },
+  {
+   "kind": "video",
+   "step": 14,
+   "url": "blob:https://www.reddit.com/2cd2f6e3-73d1-4734-8cc1-40ef278936ec",
+   "path": "div.relative > div#t3_1wg5ba4-aspect-ratio.relative > div.absolute > activate-feature > shreddit-async-loader > shreddit-player.block > >>shadow>> video",
+   "shadowDepth": 1,
+   "frame": "main",
+   "matchedPassive": "exact",
+   "passiveItemOrigin": "img",
+   "matchedAfterForced": "exact",
+   "forcedItemOrigin": "img",
+   "connectedAtEnd": true
+  },
+  {
+   "kind": "img",
+   "step": 15,
+   "url": "https://preview.redd.it/que-fique-registrada-a-cara-da-esc%C3%B3ria-que-s%C3%B3-fode-com-o-v0-13sipb6m9inh1.jpg?width=1080&crop=smart&auto=webp&s=06e0cd8e63017c",
+   "path": "shreddit-post#t3_1w74g3f.block > div.relative > shreddit-async-loader > gallery-carousel.nd:block > ul > li.relative > img.absolute",
+   "shadowDepth": 0,
+   "frame": "main",
+   "matchedPassive": "elementId",
+   "passiveItemOrigin": "img",
+   "matchedAfterForced": "elementId",
+   "forcedItemOrigin": "img",
+   "connectedAtEnd": true,
+   "naturalWidth": 750
+  },
+  {
+   "kind": "img",
+   "step": 15,
+   "url": "https://preview.redd.it/que-fique-registrada-a-cara-da-esc%C3%B3ria-que-s%C3%B3-fode-com-o-v0-13sipb6m9inh1.jpg?width=1080&crop=smart&auto=webp&s=06e0cd8e63017c",
+   "path": "div.relative > shreddit-async-loader > gallery-carousel.nd:block > ul > li.relative > figure.h-full > img.media-lightbox-img",
+   "shadowDepth": 0,
+   "frame": "main",
+   "matchedPassive": "loose-size-token",
+   "passiveItemOrigin": "img",
+   "matchedAfterForced": "loose-size-token",
+   "forcedItemOrigin": "img",
+   "connectedAtEnd": true,
+   "naturalWidth": 750
+  },
+  {
+   "kind": "img",
+   "step": 15,
+   "url": "https://preview.redd.it/esse-a%C3%AD-consegue-ser-t%C3%A3o-ruim-ou-at%C3%A9-pior-que-o-fl%C3%A1vio-v0-tsiz3dldeqlh1.png?width=1080&crop=smart&auto=webp&s=f205e9",
+   "path": "shreddit-post#t3_1vyz0vf.block > div.relative > div#t3_1vyz0vf-aspect-ratio.relative > div.absolute > shreddit-media-lightbox-listener.nd:visible > div.media-lightbox-img > img.absolute",
+   "shadowDepth": 0,
+   "frame": "main",
+   "matchedPassive": "elementId",
+   "passiveItemOrigin": "img",
+   "matchedAfterForced": "elementId",
+   "forcedItemOrigin": "img",
+   "connectedAtEnd": true,
+   "naturalWidth": 750
+  },
+  {
+   "kind": "img",
+   "step": 15,
+   "url": "https://preview.redd.it/esse-a%C3%AD-consegue-ser-t%C3%A3o-ruim-ou-at%C3%A9-pior-que-o-fl%C3%A1vio-v0-tsiz3dldeqlh1.png?width=1080&crop=smart&auto=webp&s=f205e9",
+   "path": "shreddit-post#t3_1vyz0vf.block > div.relative > div#t3_1vyz0vf-aspect-ratio.relative > div.absolute > shreddit-media-lightbox-listener.nd:visible > div.media-lightbox-img > img.i18n-post-media-img",
+   "shadowDepth": 0,
+   "frame": "main",
+   "matchedPassive": "loose-size-token",
+   "passiveItemOrigin": "img",
+   "matchedAfterForced": "loose-size-token",
+   "forcedItemOrigin": "img",
+   "connectedAtEnd": true,
+   "naturalWidth": 750
+  },
+  {
+   "kind": "img",
+   "step": 16,
+   "url": "https://preview.redd.it/cpsqnc4ukeph1.png?auto=webp&s=a1bb41c7a9f2d84c7fa4df4f94f56ea211ca52af",
+   "path": "shreddit-ad-post#t3_1wfrwmg.promotedlink > div.relative > div#t3_1wfrwmg-aspect-ratio.relative > div.absolute > shreddit-dynamic-ad-link > div.media-lightbox-img > img.absolute",
+   "shadowDepth": 0,
+   "frame": "main",
+   "matchedPassive": "elementId",
+   "passiveItemOrigin": "img",
+   "matchedAfterForced": "elementId",
+   "forcedItemOrigin": "img",
+   "connectedAtEnd": true,
+   "naturalWidth": 750
+  },
+  {
+   "kind": "img",
+   "step": 16,
+   "url": "https://preview.redd.it/cpsqnc4ukeph1.png?auto=webp&s=a1bb41c7a9f2d84c7fa4df4f94f56ea211ca52af",
+   "path": "shreddit-ad-post#t3_1wfrwmg.promotedlink > div.relative > div#t3_1wfrwmg-aspect-ratio.relative > div.absolute > shreddit-dynamic-ad-link > div.media-lightbox-img > img.i18n-post-media-img",
+   "shadowDepth": 0,
+   "frame": "main",
+   "matchedPassive": "loose-size-token",
+   "passiveItemOrigin": "img",
+   "matchedAfterForced": "loose-size-token",
+   "forcedItemOrigin": "img",
+   "connectedAtEnd": true,
+   "naturalWidth": 750
+  },
+  {
+   "kind": "img",
+   "step": 17,
+   "url": "https://preview.redd.it/elei%C3%A7%C3%B5es-2026-%C3%A9-tipo-v0-oa8eggaoxznh1.jpeg?auto=webp&s=5dceb89aac955d8d64bff2190ecb3bf57373dbde",
+   "path": "shreddit-post#t3_1w9dkys.block > div.relative > div#t3_1w9dkys-aspect-ratio.relative > div.absolute > shreddit-media-lightbox-listener.nd:visible > div.media-lightbox-img > img.absolute",
+   "shadowDepth": 0,
+   "frame": "main",
+   "matchedPassive": "elementId",
+   "passiveItemOrigin": "img",
+   "matchedAfterForced": "elementId",
+   "forcedItemOrigin": "img",
+   "connectedAtEnd": true,
+   "naturalWidth": 750
+  },
+  {
+   "kind": "img",
+   "step": 17,
+   "url": "https://preview.redd.it/elei%C3%A7%C3%B5es-2026-%C3%A9-tipo-v0-oa8eggaoxznh1.jpeg?auto=webp&s=5dceb89aac955d8d64bff2190ecb3bf57373dbde",
+   "path": "shreddit-post#t3_1w9dkys.block > div.relative > div#t3_1w9dkys-aspect-ratio.relative > div.absolute > shreddit-media-lightbox-listener.nd:visible > div.media-lightbox-img > img.i18n-post-media-img",
+   "shadowDepth": 0,
+   "frame": "main",
+   "matchedPassive": "loose-size-token",
+   "passiveItemOrigin": "img",
+   "matchedAfterForced": "loose-size-token",
+   "forcedItemOrigin": "img",
+   "connectedAtEnd": true,
+   "naturalWidth": 750
+  },
+  {
+   "kind": "img",
+   "step": 18,
+   "url": "https://preview.redd.it/tentando-apagar-fogo-com-gasolina-v0-4zwr71oga7oh1.jpeg?auto=webp&s=5302b7a03e67b7c3568d3dcc164bc74d8c0d798a",
+   "path": "shreddit-post#t3_1waat98.block > div.relative > div#t3_1waat98-aspect-ratio.relative > div.absolute > shreddit-media-lightbox-listener.nd:visible > div.media-lightbox-img > img.absolute",
+   "shadowDepth": 0,
+   "frame": "main",
+   "matchedPassive": "elementId",
+   "passiveItemOrigin": "img",
+   "matchedAfterForced": "elementId",
+   "forcedItemOrigin": "img",
+   "connectedAtEnd": true,
+   "naturalWidth": 750
+  },
+  {
+   "kind": "img",
+   "step": 18,
+   "url": "https://preview.redd.it/tentando-apagar-fogo-com-gasolina-v0-4zwr71oga7oh1.jpeg?auto=webp&s=5302b7a03e67b7c3568d3dcc164bc74d8c0d798a",
+   "path": "shreddit-post#t3_1waat98.block > div.relative > div#t3_1waat98-aspect-ratio.relative > div.absolute > shreddit-media-lightbox-listener.nd:visible > div.media-lightbox-img > img.i18n-post-media-img",
+   "shadowDepth": 0,
+   "frame": "main",
+   "matchedPassive": "loose-size-token",
+   "passiveItemOrigin": "img",
+   "matchedAfterForced": "loose-size-token",
+   "forcedItemOrigin": "img",
+   "connectedAtEnd": true,
+   "naturalWidth": 750
+  },
+  {
+   "kind": "img",
+   "step": 18,
+   "url": "https://external-preview.redd.it/nkdjOgM6SyJstuK52PtTl1iTFxQKpfb4xlehWCcou3Q.jpeg?width=140&height=68&auto=webp&s=f11ab34350e511bccf18f175e28dde4cbc7586dc",
+   "path": "article.w-full > shreddit-post#t3_1wg3hh6.block > div.grid > div.col-start-2 > div.relative > a.block > img.mb-0",
+   "shadowDepth": 0,
+   "frame": "main",
+   "matchedPassive": "elementId",
+   "passiveItemOrigin": "img",
+   "matchedAfterForced": "elementId",
+   "forcedItemOrigin": "img",
+   "connectedAtEnd": true,
+   "naturalWidth": 140
+  },
+  {
+   "kind": "img",
+   "step": 19,
+   "url": "https://external-preview.redd.it/nikolas-recebendo-ovada-v0-eq6zfI92oo6CTw7y9w8OMrIffLHiSeQeHgkHTEFgWrM.jpeg?width=1080&crop=smart&auto=webp&s=d4d749d39d7254434",
+   "path": "shreddit-post#t3_1w7x1cp.block > div.relative > div#t3_1w7x1cp-aspect-ratio.relative > div.absolute > shreddit-media-lightbox-listener.nd:visible > div.media-lightbox-img > img.absolute",
+   "shadowDepth": 0,
+   "frame": "main",
+   "matchedPassive": "elementId",
+   "passiveItemOrigin": "img",
+   "matchedAfterForced": "elementId",
+   "forcedItemOrigin": "img",
+   "connectedAtEnd": true,
+   "naturalWidth": 750
+  },
+  {
+   "kind": "img",
+   "step": 19,
+   "url": "https://external-preview.redd.it/nikolas-recebendo-ovada-v0-eq6zfI92oo6CTw7y9w8OMrIffLHiSeQeHgkHTEFgWrM.jpeg?width=1080&crop=smart&auto=webp&s=d4d749d39d7254434",
+   "path": "shreddit-post#t3_1w7x1cp.block > div.relative > div#t3_1w7x1cp-aspect-ratio.relative > div.absolute > shreddit-media-lightbox-listener.nd:visible > div.media-lightbox-img > img.i18n-post-media-img",
+   "shadowDepth": 0,
+   "frame": "main",
+   "matchedPassive": "exact",
+   "passiveItemOrigin": "img",
+   "matchedAfterForced": "exact",
+   "forcedItemOrigin": "img",
+   "connectedAtEnd": true,
+   "naturalWidth": 750
+  },
+  {
+   "kind": "img",
+   "step": 19,
+   "url": "https://external-preview.redd.it/RqSKqcRElzZ_Mhoktt4Rvs0_ilzKtTgPDf2pIdLoMMI.jpeg?width=140&height=78&auto=webp&s=cd269c1b9df7ef0815fd44fe75f46634a400e462",
+   "path": "article.w-full > shreddit-post#t3_1wfqsoe.block > div.grid > div.col-start-2 > div.relative > a.block > img.mb-0",
+   "shadowDepth": 0,
+   "frame": "main",
+   "matchedPassive": "elementId",
+   "passiveItemOrigin": "img",
+   "matchedAfterForced": "elementId",
+   "forcedItemOrigin": "img",
+   "connectedAtEnd": true,
+   "naturalWidth": 140
+  },
+  {
+   "kind": "video",
+   "step": 20,
+   "url": "blob:https://www.reddit.com/2fcdb4be-5522-40ee-aa49-bf663845e233",
+   "path": "div.relative > div#t3_1wfzs2j-aspect-ratio.relative > div.absolute > activate-feature > shreddit-async-loader > shreddit-player.block > >>shadow>> video",
+   "shadowDepth": 1,
+   "frame": "main",
+   "matchedPassive": "exact",
+   "passiveItemOrigin": "img",
+   "matchedAfterForced": "exact",
+   "forcedItemOrigin": "img",
+   "connectedAtEnd": true
+  },
+  {
+   "kind": "img",
+   "step": 20,
+   "url": "https://preview.redd.it/o-lula-no-flow-podcast-na-campanha-das-elei%C3%A7%C3%B5es-de-2022-v0-g8l1wz7sk4ph1.jpeg?auto=webp&s=54665847b5f0d4aaf6bb648169cd118de478",
+   "path": "shreddit-post#t3_1weis7z.block > div.relative > div#t3_1weis7z-aspect-ratio.relative > div.absolute > shreddit-media-lightbox-listener.nd:visible > div.media-lightbox-img > img.absolute",
+   "shadowDepth": 0,
+   "frame": "main",
+   "matchedPassive": "elementId",
+   "passiveItemOrigin": "img",
+   "matchedAfterForced": "elementId",
+   "forcedItemOrigin": "img",
+   "connectedAtEnd": true,
+   "naturalWidth": 749
+  },
+  {
+   "kind": "img",
+   "step": 20,
+   "url": "https://preview.redd.it/o-lula-no-flow-podcast-na-campanha-das-elei%C3%A7%C3%B5es-de-2022-v0-g8l1wz7sk4ph1.jpeg?auto=webp&s=54665847b5f0d4aaf6bb648169cd118de478",
+   "path": "shreddit-post#t3_1weis7z.block > div.relative > div#t3_1weis7z-aspect-ratio.relative > div.absolute > shreddit-media-lightbox-listener.nd:visible > div.media-lightbox-img > img.i18n-post-media-img",
+   "shadowDepth": 0,
+   "frame": "main",
+   "matchedPassive": "loose-size-token",
+   "passiveItemOrigin": "img",
+   "matchedAfterForced": "loose-size-token",
+   "forcedItemOrigin": "img",
+   "connectedAtEnd": true,
+   "naturalWidth": 749
+  }
+ ],
+ "final": {
+  "capturedForced": 229,
+  "appends": 35,
+  "appendItems": 127,
+  "syncs": 2,
+  "badge": "229",
+  "log": [
+   {
+    "t": 1789403901312,
+    "type": "sync",
+    "n": 102
+   },
+   {
+    "t": 1789403903196,
+    "type": "append",
+    "n": 59
+   },
+   {
+    "t": 1789403905054,
+    "type": "append",
+    "n": 1
+   },
+   {
+    "t": 1789403907992,
+    "type": "append",
+    "n": 1
+   },
+   {
+    "t": 1789403908062,
+    "type": "append",
+    "n": 1
+   },
+   {
+    "t": 1789403908062,
+    "type": "append",
+    "n": 1
+   },
+   {
+    "t": 1789403908514,
+    "type": "append",
+    "n": 1
+   },
+   {
+    "t": 1789403908582,
+    "type": "append",
+    "n": 1
+   },
+   {
+    "t": 1789403908589,
+    "type": "append",
+    "n": 1
+   },
+   {
+    "t": 1789403908854,
+    "type": "append",
+    "n": 1
+   },
+   {
+    "t": 1789403914050,
+    "type": "append",
+    "n": 1
+   },
+   {
+    "t": 1789403917566,
+    "type": "append",
+    "n": 1
+   },
+   {
+    "t": 1789403917639,
+    "type": "append",
+    "n": 1
+   },
+   {
+    "t": 1789403917645,
+    "type": "append",
+    "n": 1
+   },
+   {
+    "t": 1789403926591,
+    "type": "append",
+    "n": 1
+   },
+   {
+    "t": 1789403926664,
+    "type": "append",
+    "n": 1
+   },
+   {
+    "t": 1789403926669,
+    "type": "append",
+    "n": 1
+   },
+   {
+    "t": 1789403929168,
+    "type": "append",
+    "n": 1
+   },
+   {
+    "t": 1789403935214,
+    "type": "append",
+    "n": 1
+   },
+   {
+    "t": 1789403935282,
+    "type": "append",
+    "n": 1
+   },
+   {
+    "t": 1789403935286,
+    "type": "append",
+    "n": 1
+   },
+   {
+    "t": 1789403935387,
+    "type": "append",
+    "n": 1
+   },
+   {
+    "t": 1789403935391,
+    "type": "append",
+    "n": 1
+   },
+   {
+    "t": 1789403952302,
+    "type": "append",
+    "n": 35
+   },
+   {
+    "t": 1789403953290,
+    "type": "append",
+    "n": 1
+   },
+   {
+    "t": 1789403953354,
+    "type": "append",
+    "n": 1
+   },
+   {
+    "t": 1789403953360,
+    "type": "append",
+    "n": 1
+   },
+   {
+    "t": 1789403953469,
+    "type": "append",
+    "n": 1
+   },
+   {
+    "t": 1789403956800,
+    "type": "append",
+    "n": 1
+   },
+   {
+    "t": 1789403956866,
+    "type": "append",
+    "n": 1
+   },
+   {
+    "t": 1789403956871,
+    "type": "append",
+    "n": 1
+   },
+   {
+    "t": 1789403959940,
+    "type": "append",
+    "n": 1
+   },
+   {
+    "t": 1789403959997,
+    "type": "append",
+    "n": 1
+   },
+   {
+    "t": 1789403960001,
+    "type": "append",
+    "n": 1
+   },
+   {
+    "t": 1789403960092,
+    "type": "append",
+    "n": 1
+   },
+   {
+    "t": 1789403960098,
+    "type": "append",
+    "n": 1
+   },
+   {
+    "t": 1789403962439,
+    "type": "sync",
+    "n": 229
+   }
+  ]
+ },
+ "capturedByOriginTag": {
+  "hls_stream": 10,
+  "network_video": 28,
+  "img": 190,
+  "background": 1
+ }
+}

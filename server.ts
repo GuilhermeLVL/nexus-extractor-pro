@@ -13,6 +13,10 @@ import {
   aspectRatioOf,
   KnowledgeLookupError,
 } from "./src/services/liveOsintHarvester";
+import { trackAppearancesAcrossWeb } from "./src/services/dossier/reverseIntelligenceEngine";
+import { synthesizeNexusDossierV2 } from "./src/services/dossier/dossierSynthesizer";
+import { sortWebAppearances } from "./src/services/dossier/dossierRankingService";
+import { SortCriteria, DossierV2Target, WebAppearance } from "./src/types/dossier";
 
 // .env.local tem prioridade (README orienta usar .env.local); .env continua aceito.
 dotenv.config({ path: [".env.local", ".env"] });
@@ -676,6 +680,98 @@ Responda somente JSON:
         { field: "palette", reason: "Paleta requer decodificacao de pixels (use a analise de IA ou a extracao no navegador)" },
       ],
     });
+  });
+
+  // ==========================================================================
+  // Endpoints de Inteligencia e Dossie v2 (Rastreabilidade e Zero Alucinacao)
+  // ==========================================================================
+
+  app.post("/api/dossier/track", async (req, res) => {
+    const {
+      imageUrl,
+      textQuery,
+      type = "image",
+      knownUrls = [],
+      sortCriteria = "chronological_asc",
+      title,
+      sourceUrl,
+    } = req.body || {};
+
+    const startTime = Date.now();
+
+    let imageBuffer: Buffer | undefined = undefined;
+    let mimeType: string | undefined = undefined;
+    let sha256: string | undefined = undefined;
+
+    if (imageUrl) {
+      const loaded = await loadImageBytes(imageUrl);
+      if (!("error" in loaded)) {
+        imageBuffer = loaded.buffer;
+        mimeType = loaded.mimeType;
+        sha256 = crypto.createHash("sha256").update(loaded.buffer).digest("hex");
+      }
+    }
+
+    const allKnownUrls: string[] = [];
+    if (sourceUrl) allKnownUrls.push(sourceUrl);
+    if (Array.isArray(knownUrls)) {
+      for (const u of knownUrls) {
+        if (u && !allKnownUrls.includes(u)) allKnownUrls.push(u);
+      }
+    }
+
+    const trackingResult = await trackAppearancesAcrossWeb(
+      {
+        type: type as any,
+        imageUrl,
+        imageBuffer,
+        mimeType,
+        textQuery,
+        sourceContextUrl: sourceUrl,
+      },
+      {
+        knownUrls: allKnownUrls,
+        googleVisionKey: process.env.GOOGLE_VISION_API_KEY,
+        serpApiKey: process.env.SERPAPI_KEY,
+        fetchFn: fetch,
+      }
+    );
+
+    const target: DossierV2Target = {
+      type: type as any,
+      primaryUrl: imageUrl || sourceUrl || "unknown",
+      sourcePageUrl: sourceUrl,
+      contextTitle: title,
+      fingerprints: {
+        sha256,
+        mimeType,
+        byteLength: imageBuffer?.length,
+      },
+      textSnippet: textQuery,
+    };
+
+    const dossierV2 = synthesizeNexusDossierV2({
+      target,
+      appearances: trackingResult.appearances,
+      unavailable: trackingResult.unavailable,
+      provenanceProof: trackingResult.provenanceProof,
+      sortCriteria: sortCriteria as SortCriteria,
+      durationMs: Date.now() - startTime,
+    });
+
+    res.json({
+      success: true,
+      dossier: dossierV2,
+    });
+  });
+
+  app.post("/api/dossier/sort", (req, res) => {
+    const { appearances, sortCriteria = "chronological_asc" } = req.body || {};
+    if (!Array.isArray(appearances)) {
+      return res.status(400).json({ success: false, reason: "appearances array obrigatorio" });
+    }
+    const sorted = sortWebAppearances(appearances as WebAppearance[], sortCriteria as SortCriteria);
+    res.json({ success: true, sorted, sortCriteria });
   });
 
   // Endpoints de Dossie (lens-investigate mantido por compatibilidade com a extensao)

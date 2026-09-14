@@ -1,0 +1,1297 @@
+{
+ "site": "pinterest-ideas",
+ "url": "https://br.pinterest.com/ideas/",
+ "headed": false,
+ "startedAt": "2026-09-14T16:30:16.108Z",
+ "errors": [],
+ "timing": {
+  "t0": {
+   "msAfterOpen": 2033,
+   "forcedOk": true,
+   "syncCount": 18,
+   "badge": "18"
+  },
+  "t15idle": {
+   "passiveUnion": 18,
+   "appends": 0,
+   "appendItems": 0,
+   "badge": "18"
+  },
+  "afterScroll3": {
+   "scrollY": 0,
+   "passiveUnion": 18,
+   "appends": 0,
+   "appendItems": 0,
+   "badge": "18"
+  },
+  "final": {
+   "msAfterOpen": 43358,
+   "forcedUnion": 18,
+   "syncs": 5,
+   "appends": 0,
+   "appendItems": 0,
+   "badge": "18",
+   "dockImgEls": 18
+  }
+ },
+ "positions": [
+  {
+   "index": 0,
+   "scrollY": 0,
+   "scrollingTop": 0,
+   "docH": 3079,
+   "counters": {
+    "elementsWalked": 1418,
+    "shadowRootsOpen": 0,
+    "pseudoUnknownSize": 0,
+    "inlineSvgVisible": 0
+   },
+   "frames": [],
+   "capturedForced": 18,
+   "capturedPassive": 18,
+   "forcedOk": true,
+   "items": [
+    {
+     "nxcovId": "main-34",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://i.pinimg.com/474x/cb/3f/78/cb3f78502f3b0352008d3c7220fcd095.jpg",
+     "path": "div.ADXRXN > a.etmDmh > div.ADXRXN > div.ADXRXN > div.ADXRXN > div.ADXRXN > img.iFOUS5",
+     "box": {
+      "x": 98,
+      "y": 196,
+      "w": 404,
+      "h": 303,
+      "elW": 404,
+      "elH": 303
+     },
+     "nexusId": "nexus-media-0",
+     "naturalWidth": 474,
+     "inPicture": false,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://i.pinimg.com/originals/cb/3f/78/cb3f78502f3b0352008d3c7220fcd095.jpg",
+      "originTag": "img",
+      "w": 474,
+      "h": 592
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-46",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://i.pinimg.com/474x/b5/9b/c2/b59bc25568935a6e0e1277982118e404.jpg",
+     "path": "div.ADXRXN > a.etmDmh > div.ADXRXN > div.ADXRXN > div.ADXRXN > div.ADXRXN > img.iFOUS5",
+     "box": {
+      "x": 518,
+      "y": 196,
+      "w": 404,
+      "h": 303,
+      "elW": 404,
+      "elH": 303
+     },
+     "nexusId": "nexus-media-1",
+     "naturalWidth": 474,
+     "inPicture": false,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://i.pinimg.com/originals/b5/9b/c2/b59bc25568935a6e0e1277982118e404.jpg",
+      "originTag": "img",
+      "w": 474,
+      "h": 474
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-58",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://i.pinimg.com/474x/f4/3f/d3/f43fd3ec3c541c4a8f8fba8aa7f7aebd.jpg",
+     "path": "div.ADXRXN > a.etmDmh > div.ADXRXN > div.ADXRXN > div.ADXRXN > div.ADXRXN > img.iFOUS5",
+     "box": {
+      "x": 938,
+      "y": 196,
+      "w": 404,
+      "h": 303,
+      "elW": 404,
+      "elH": 303
+     },
+     "nexusId": "nexus-media-2",
+     "naturalWidth": 474,
+     "inPicture": false,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://i.pinimg.com/originals/f4/3f/d3/f43fd3ec3c541c4a8f8fba8aa7f7aebd.jpg",
+      "originTag": "img",
+      "w": 474,
+      "h": 711
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-81",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://i.pinimg.com/originals/b2/62/00/b2620061ca887c12a7fc152d92c48b41.png",
+     "path": "a.etmDmh > div.ADXRXN > div.ADXRXN > div.ADXRXN > div.e2jAjp > div.ADXRXN > img.iFOUS5",
+     "box": {
+      "x": 98,
+      "y": 676,
+      "w": 236,
+      "h": 118,
+      "elW": 236,
+      "elH": 118
+     },
+     "nexusId": "nexus-media-3",
+     "naturalWidth": 472,
+     "inPicture": false,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://i.pinimg.com/originals/b2/62/00/b2620061ca887c12a7fc152d92c48b41.png",
+      "originTag": "img",
+      "w": 472,
+      "h": 236
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-93",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://i.pinimg.com/originals/68/f0/cb/68f0cbbc0a989d949950a81457b1c852.png",
+     "path": "a.etmDmh > div.ADXRXN > div.ADXRXN > div.ADXRXN > div.e2jAjp > div.ADXRXN > img.iFOUS5",
+     "box": {
+      "x": 350,
+      "y": 676,
+      "w": 236,
+      "h": 118,
+      "elW": 236,
+      "elH": 118
+     },
+     "nexusId": "nexus-media-4",
+     "naturalWidth": 472,
+     "inPicture": false,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://i.pinimg.com/originals/68/f0/cb/68f0cbbc0a989d949950a81457b1c852.png",
+      "originTag": "img",
+      "w": 472,
+      "h": 236
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-105",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://i.pinimg.com/originals/b0/19/a9/b019a9a80e2af476e922f4029285a7aa.png",
+     "path": "a.etmDmh > div.ADXRXN > div.ADXRXN > div.ADXRXN > div.e2jAjp > div.ADXRXN > img.iFOUS5",
+     "box": {
+      "x": 602,
+      "y": 676,
+      "w": 236,
+      "h": 118,
+      "elW": 236,
+      "elH": 118
+     },
+     "nexusId": "nexus-media-5",
+     "naturalWidth": 472,
+     "inPicture": false,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://i.pinimg.com/originals/b0/19/a9/b019a9a80e2af476e922f4029285a7aa.png",
+      "originTag": "img",
+      "w": 472,
+      "h": 236
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-117",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://i.pinimg.com/originals/41/74/1b/41741bbcc900e1bd9f2330088a76c159.png",
+     "path": "a.etmDmh > div.ADXRXN > div.ADXRXN > div.ADXRXN > div.e2jAjp > div.ADXRXN > img.iFOUS5",
+     "box": {
+      "x": 854,
+      "y": 676,
+      "w": 236,
+      "h": 118,
+      "elW": 236,
+      "elH": 118
+     },
+     "nexusId": "nexus-media-6",
+     "naturalWidth": 472,
+     "inPicture": false,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://i.pinimg.com/originals/41/74/1b/41741bbcc900e1bd9f2330088a76c159.png",
+      "originTag": "img",
+      "w": 472,
+      "h": 236
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-129",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://i.pinimg.com/originals/2b/e3/59/2be3591bcb02b242276c3989a839131c.png",
+     "path": "a.etmDmh > div.ADXRXN > div.ADXRXN > div.ADXRXN > div.e2jAjp > div.ADXRXN > img.iFOUS5",
+     "box": {
+      "x": 1106,
+      "y": 676,
+      "w": 236,
+      "h": 118,
+      "elW": 236,
+      "elH": 118
+     },
+     "nexusId": "nexus-media-7",
+     "naturalWidth": 472,
+     "inPicture": false,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://i.pinimg.com/originals/2b/e3/59/2be3591bcb02b242276c3989a839131c.png",
+      "originTag": "img",
+      "w": 472,
+      "h": 236
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-141",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://i.pinimg.com/originals/0c/f0/b8/0cf0b88f3377c8f5a47a73c9cd947e89.png",
+     "path": "a.etmDmh > div.ADXRXN > div.ADXRXN > div.ADXRXN > div.e2jAjp > div.ADXRXN > img.iFOUS5",
+     "box": {
+      "x": 98,
+      "y": 810,
+      "w": 236,
+      "h": 90,
+      "elW": 236,
+      "elH": 118
+     },
+     "nexusId": "nexus-media-8",
+     "naturalWidth": 472,
+     "inPicture": false,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://i.pinimg.com/originals/0c/f0/b8/0cf0b88f3377c8f5a47a73c9cd947e89.png",
+      "originTag": "img",
+      "w": 472,
+      "h": 236
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-153",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://i.pinimg.com/originals/19/d8/77/19d877f0d7eb2af146a42c932dc7c908.png",
+     "path": "a.etmDmh > div.ADXRXN > div.ADXRXN > div.ADXRXN > div.e2jAjp > div.ADXRXN > img.iFOUS5",
+     "box": {
+      "x": 350,
+      "y": 810,
+      "w": 236,
+      "h": 90,
+      "elW": 236,
+      "elH": 118
+     },
+     "nexusId": "nexus-media-9",
+     "naturalWidth": 472,
+     "inPicture": false,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://i.pinimg.com/originals/19/d8/77/19d877f0d7eb2af146a42c932dc7c908.png",
+      "originTag": "img",
+      "w": 472,
+      "h": 236
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-165",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://i.pinimg.com/originals/c2/28/36/c2283641e55e4b84bc6dd34144b87568.png",
+     "path": "a.etmDmh > div.ADXRXN > div.ADXRXN > div.ADXRXN > div.e2jAjp > div.ADXRXN > img.iFOUS5",
+     "box": {
+      "x": 602,
+      "y": 810,
+      "w": 236,
+      "h": 90,
+      "elW": 236,
+      "elH": 118
+     },
+     "nexusId": "nexus-media-10",
+     "naturalWidth": 472,
+     "inPicture": false,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://i.pinimg.com/originals/c2/28/36/c2283641e55e4b84bc6dd34144b87568.png",
+      "originTag": "img",
+      "w": 472,
+      "h": 236
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-177",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://i.pinimg.com/originals/41/bd/0e/41bd0e3907b3ccffadd8a5b89e50827d.png",
+     "path": "a.etmDmh > div.ADXRXN > div.ADXRXN > div.ADXRXN > div.e2jAjp > div.ADXRXN > img.iFOUS5",
+     "box": {
+      "x": 854,
+      "y": 810,
+      "w": 236,
+      "h": 90,
+      "elW": 236,
+      "elH": 118
+     },
+     "nexusId": "nexus-media-11",
+     "naturalWidth": 472,
+     "inPicture": false,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://i.pinimg.com/originals/41/bd/0e/41bd0e3907b3ccffadd8a5b89e50827d.png",
+      "originTag": "img",
+      "w": 472,
+      "h": 236
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-189",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://i.pinimg.com/originals/4c/06/ef/4c06efbdd740854f0d2814ab3f412ab8.png",
+     "path": "a.etmDmh > div.ADXRXN > div.ADXRXN > div.ADXRXN > div.e2jAjp > div.ADXRXN > img.iFOUS5",
+     "box": {
+      "x": 1106,
+      "y": 810,
+      "w": 236,
+      "h": 90,
+      "elW": 236,
+      "elH": 118
+     },
+     "nexusId": "nexus-media-12",
+     "naturalWidth": 472,
+     "inPicture": false,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://i.pinimg.com/originals/4c/06/ef/4c06efbdd740854f0d2814ab3f412ab8.png",
+      "originTag": "img",
+      "w": 472,
+      "h": 236
+     },
+     "dockHidden": null
+    }
+   ]
+  },
+  {
+   "index": 1,
+   "scrollY": 0,
+   "scrollingTop": 0,
+   "docH": 3079,
+   "counters": {
+    "elementsWalked": 1418,
+    "shadowRootsOpen": 0,
+    "pseudoUnknownSize": 0,
+    "inlineSvgVisible": 0
+   },
+   "frames": [],
+   "capturedForced": 18,
+   "capturedPassive": 18,
+   "forcedOk": true,
+   "items": [
+    {
+     "nxcovId": "main-34",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://i.pinimg.com/474x/cb/3f/78/cb3f78502f3b0352008d3c7220fcd095.jpg",
+     "path": "div.ADXRXN > a.etmDmh > div.ADXRXN > div.ADXRXN > div.ADXRXN > div.ADXRXN > img.iFOUS5",
+     "box": {
+      "x": 98,
+      "y": 196,
+      "w": 404,
+      "h": 303,
+      "elW": 404,
+      "elH": 303
+     },
+     "nexusId": "nexus-media-0",
+     "naturalWidth": 474,
+     "inPicture": false,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://i.pinimg.com/originals/cb/3f/78/cb3f78502f3b0352008d3c7220fcd095.jpg",
+      "originTag": "img",
+      "w": 474,
+      "h": 592
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-46",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://i.pinimg.com/474x/b5/9b/c2/b59bc25568935a6e0e1277982118e404.jpg",
+     "path": "div.ADXRXN > a.etmDmh > div.ADXRXN > div.ADXRXN > div.ADXRXN > div.ADXRXN > img.iFOUS5",
+     "box": {
+      "x": 518,
+      "y": 196,
+      "w": 404,
+      "h": 303,
+      "elW": 404,
+      "elH": 303
+     },
+     "nexusId": "nexus-media-1",
+     "naturalWidth": 474,
+     "inPicture": false,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://i.pinimg.com/originals/b5/9b/c2/b59bc25568935a6e0e1277982118e404.jpg",
+      "originTag": "img",
+      "w": 474,
+      "h": 474
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-58",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://i.pinimg.com/474x/f4/3f/d3/f43fd3ec3c541c4a8f8fba8aa7f7aebd.jpg",
+     "path": "div.ADXRXN > a.etmDmh > div.ADXRXN > div.ADXRXN > div.ADXRXN > div.ADXRXN > img.iFOUS5",
+     "box": {
+      "x": 938,
+      "y": 196,
+      "w": 404,
+      "h": 303,
+      "elW": 404,
+      "elH": 303
+     },
+     "nexusId": "nexus-media-2",
+     "naturalWidth": 474,
+     "inPicture": false,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://i.pinimg.com/originals/f4/3f/d3/f43fd3ec3c541c4a8f8fba8aa7f7aebd.jpg",
+      "originTag": "img",
+      "w": 474,
+      "h": 711
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-81",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://i.pinimg.com/originals/b2/62/00/b2620061ca887c12a7fc152d92c48b41.png",
+     "path": "a.etmDmh > div.ADXRXN > div.ADXRXN > div.ADXRXN > div.e2jAjp > div.ADXRXN > img.iFOUS5",
+     "box": {
+      "x": 98,
+      "y": 676,
+      "w": 236,
+      "h": 118,
+      "elW": 236,
+      "elH": 118
+     },
+     "nexusId": "nexus-media-3",
+     "naturalWidth": 472,
+     "inPicture": false,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://i.pinimg.com/originals/b2/62/00/b2620061ca887c12a7fc152d92c48b41.png",
+      "originTag": "img",
+      "w": 472,
+      "h": 236
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-93",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://i.pinimg.com/originals/68/f0/cb/68f0cbbc0a989d949950a81457b1c852.png",
+     "path": "a.etmDmh > div.ADXRXN > div.ADXRXN > div.ADXRXN > div.e2jAjp > div.ADXRXN > img.iFOUS5",
+     "box": {
+      "x": 350,
+      "y": 676,
+      "w": 236,
+      "h": 118,
+      "elW": 236,
+      "elH": 118
+     },
+     "nexusId": "nexus-media-4",
+     "naturalWidth": 472,
+     "inPicture": false,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://i.pinimg.com/originals/68/f0/cb/68f0cbbc0a989d949950a81457b1c852.png",
+      "originTag": "img",
+      "w": 472,
+      "h": 236
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-105",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://i.pinimg.com/originals/b0/19/a9/b019a9a80e2af476e922f4029285a7aa.png",
+     "path": "a.etmDmh > div.ADXRXN > div.ADXRXN > div.ADXRXN > div.e2jAjp > div.ADXRXN > img.iFOUS5",
+     "box": {
+      "x": 602,
+      "y": 676,
+      "w": 236,
+      "h": 118,
+      "elW": 236,
+      "elH": 118
+     },
+     "nexusId": "nexus-media-5",
+     "naturalWidth": 472,
+     "inPicture": false,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://i.pinimg.com/originals/b0/19/a9/b019a9a80e2af476e922f4029285a7aa.png",
+      "originTag": "img",
+      "w": 472,
+      "h": 236
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-117",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://i.pinimg.com/originals/41/74/1b/41741bbcc900e1bd9f2330088a76c159.png",
+     "path": "a.etmDmh > div.ADXRXN > div.ADXRXN > div.ADXRXN > div.e2jAjp > div.ADXRXN > img.iFOUS5",
+     "box": {
+      "x": 854,
+      "y": 676,
+      "w": 236,
+      "h": 118,
+      "elW": 236,
+      "elH": 118
+     },
+     "nexusId": "nexus-media-6",
+     "naturalWidth": 472,
+     "inPicture": false,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://i.pinimg.com/originals/41/74/1b/41741bbcc900e1bd9f2330088a76c159.png",
+      "originTag": "img",
+      "w": 472,
+      "h": 236
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-129",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://i.pinimg.com/originals/2b/e3/59/2be3591bcb02b242276c3989a839131c.png",
+     "path": "a.etmDmh > div.ADXRXN > div.ADXRXN > div.ADXRXN > div.e2jAjp > div.ADXRXN > img.iFOUS5",
+     "box": {
+      "x": 1106,
+      "y": 676,
+      "w": 236,
+      "h": 118,
+      "elW": 236,
+      "elH": 118
+     },
+     "nexusId": "nexus-media-7",
+     "naturalWidth": 472,
+     "inPicture": false,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://i.pinimg.com/originals/2b/e3/59/2be3591bcb02b242276c3989a839131c.png",
+      "originTag": "img",
+      "w": 472,
+      "h": 236
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-141",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://i.pinimg.com/originals/0c/f0/b8/0cf0b88f3377c8f5a47a73c9cd947e89.png",
+     "path": "a.etmDmh > div.ADXRXN > div.ADXRXN > div.ADXRXN > div.e2jAjp > div.ADXRXN > img.iFOUS5",
+     "box": {
+      "x": 98,
+      "y": 810,
+      "w": 236,
+      "h": 90,
+      "elW": 236,
+      "elH": 118
+     },
+     "nexusId": "nexus-media-8",
+     "naturalWidth": 472,
+     "inPicture": false,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://i.pinimg.com/originals/0c/f0/b8/0cf0b88f3377c8f5a47a73c9cd947e89.png",
+      "originTag": "img",
+      "w": 472,
+      "h": 236
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-153",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://i.pinimg.com/originals/19/d8/77/19d877f0d7eb2af146a42c932dc7c908.png",
+     "path": "a.etmDmh > div.ADXRXN > div.ADXRXN > div.ADXRXN > div.e2jAjp > div.ADXRXN > img.iFOUS5",
+     "box": {
+      "x": 350,
+      "y": 810,
+      "w": 236,
+      "h": 90,
+      "elW": 236,
+      "elH": 118
+     },
+     "nexusId": "nexus-media-9",
+     "naturalWidth": 472,
+     "inPicture": false,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://i.pinimg.com/originals/19/d8/77/19d877f0d7eb2af146a42c932dc7c908.png",
+      "originTag": "img",
+      "w": 472,
+      "h": 236
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-165",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://i.pinimg.com/originals/c2/28/36/c2283641e55e4b84bc6dd34144b87568.png",
+     "path": "a.etmDmh > div.ADXRXN > div.ADXRXN > div.ADXRXN > div.e2jAjp > div.ADXRXN > img.iFOUS5",
+     "box": {
+      "x": 602,
+      "y": 810,
+      "w": 236,
+      "h": 90,
+      "elW": 236,
+      "elH": 118
+     },
+     "nexusId": "nexus-media-10",
+     "naturalWidth": 472,
+     "inPicture": false,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://i.pinimg.com/originals/c2/28/36/c2283641e55e4b84bc6dd34144b87568.png",
+      "originTag": "img",
+      "w": 472,
+      "h": 236
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-177",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://i.pinimg.com/originals/41/bd/0e/41bd0e3907b3ccffadd8a5b89e50827d.png",
+     "path": "a.etmDmh > div.ADXRXN > div.ADXRXN > div.ADXRXN > div.e2jAjp > div.ADXRXN > img.iFOUS5",
+     "box": {
+      "x": 854,
+      "y": 810,
+      "w": 236,
+      "h": 90,
+      "elW": 236,
+      "elH": 118
+     },
+     "nexusId": "nexus-media-11",
+     "naturalWidth": 472,
+     "inPicture": false,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://i.pinimg.com/originals/41/bd/0e/41bd0e3907b3ccffadd8a5b89e50827d.png",
+      "originTag": "img",
+      "w": 472,
+      "h": 236
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-189",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://i.pinimg.com/originals/4c/06/ef/4c06efbdd740854f0d2814ab3f412ab8.png",
+     "path": "a.etmDmh > div.ADXRXN > div.ADXRXN > div.ADXRXN > div.e2jAjp > div.ADXRXN > img.iFOUS5",
+     "box": {
+      "x": 1106,
+      "y": 810,
+      "w": 236,
+      "h": 90,
+      "elW": 236,
+      "elH": 118
+     },
+     "nexusId": "nexus-media-12",
+     "naturalWidth": 472,
+     "inPicture": false,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://i.pinimg.com/originals/4c/06/ef/4c06efbdd740854f0d2814ab3f412ab8.png",
+      "originTag": "img",
+      "w": 472,
+      "h": 236
+     },
+     "dockHidden": null
+    }
+   ]
+  },
+  {
+   "index": 2,
+   "scrollY": 0,
+   "scrollingTop": 0,
+   "docH": 3079,
+   "counters": {
+    "elementsWalked": 1418,
+    "shadowRootsOpen": 0,
+    "pseudoUnknownSize": 0,
+    "inlineSvgVisible": 0
+   },
+   "frames": [],
+   "capturedForced": 18,
+   "capturedPassive": 18,
+   "forcedOk": true,
+   "items": [
+    {
+     "nxcovId": "main-34",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://i.pinimg.com/474x/cb/3f/78/cb3f78502f3b0352008d3c7220fcd095.jpg",
+     "path": "div.ADXRXN > a.etmDmh > div.ADXRXN > div.ADXRXN > div.ADXRXN > div.ADXRXN > img.iFOUS5",
+     "box": {
+      "x": 98,
+      "y": 196,
+      "w": 404,
+      "h": 303,
+      "elW": 404,
+      "elH": 303
+     },
+     "nexusId": "nexus-media-0",
+     "naturalWidth": 474,
+     "inPicture": false,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://i.pinimg.com/originals/cb/3f/78/cb3f78502f3b0352008d3c7220fcd095.jpg",
+      "originTag": "img",
+      "w": 474,
+      "h": 592
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-46",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://i.pinimg.com/474x/b5/9b/c2/b59bc25568935a6e0e1277982118e404.jpg",
+     "path": "div.ADXRXN > a.etmDmh > div.ADXRXN > div.ADXRXN > div.ADXRXN > div.ADXRXN > img.iFOUS5",
+     "box": {
+      "x": 518,
+      "y": 196,
+      "w": 404,
+      "h": 303,
+      "elW": 404,
+      "elH": 303
+     },
+     "nexusId": "nexus-media-1",
+     "naturalWidth": 474,
+     "inPicture": false,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://i.pinimg.com/originals/b5/9b/c2/b59bc25568935a6e0e1277982118e404.jpg",
+      "originTag": "img",
+      "w": 474,
+      "h": 474
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-58",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://i.pinimg.com/474x/f4/3f/d3/f43fd3ec3c541c4a8f8fba8aa7f7aebd.jpg",
+     "path": "div.ADXRXN > a.etmDmh > div.ADXRXN > div.ADXRXN > div.ADXRXN > div.ADXRXN > img.iFOUS5",
+     "box": {
+      "x": 938,
+      "y": 196,
+      "w": 404,
+      "h": 303,
+      "elW": 404,
+      "elH": 303
+     },
+     "nexusId": "nexus-media-2",
+     "naturalWidth": 474,
+     "inPicture": false,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://i.pinimg.com/originals/f4/3f/d3/f43fd3ec3c541c4a8f8fba8aa7f7aebd.jpg",
+      "originTag": "img",
+      "w": 474,
+      "h": 711
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-81",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://i.pinimg.com/originals/b2/62/00/b2620061ca887c12a7fc152d92c48b41.png",
+     "path": "a.etmDmh > div.ADXRXN > div.ADXRXN > div.ADXRXN > div.e2jAjp > div.ADXRXN > img.iFOUS5",
+     "box": {
+      "x": 98,
+      "y": 676,
+      "w": 236,
+      "h": 118,
+      "elW": 236,
+      "elH": 118
+     },
+     "nexusId": "nexus-media-3",
+     "naturalWidth": 472,
+     "inPicture": false,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://i.pinimg.com/originals/b2/62/00/b2620061ca887c12a7fc152d92c48b41.png",
+      "originTag": "img",
+      "w": 472,
+      "h": 236
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-93",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://i.pinimg.com/originals/68/f0/cb/68f0cbbc0a989d949950a81457b1c852.png",
+     "path": "a.etmDmh > div.ADXRXN > div.ADXRXN > div.ADXRXN > div.e2jAjp > div.ADXRXN > img.iFOUS5",
+     "box": {
+      "x": 350,
+      "y": 676,
+      "w": 236,
+      "h": 118,
+      "elW": 236,
+      "elH": 118
+     },
+     "nexusId": "nexus-media-4",
+     "naturalWidth": 472,
+     "inPicture": false,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://i.pinimg.com/originals/68/f0/cb/68f0cbbc0a989d949950a81457b1c852.png",
+      "originTag": "img",
+      "w": 472,
+      "h": 236
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-105",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://i.pinimg.com/originals/b0/19/a9/b019a9a80e2af476e922f4029285a7aa.png",
+     "path": "a.etmDmh > div.ADXRXN > div.ADXRXN > div.ADXRXN > div.e2jAjp > div.ADXRXN > img.iFOUS5",
+     "box": {
+      "x": 602,
+      "y": 676,
+      "w": 236,
+      "h": 118,
+      "elW": 236,
+      "elH": 118
+     },
+     "nexusId": "nexus-media-5",
+     "naturalWidth": 472,
+     "inPicture": false,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://i.pinimg.com/originals/b0/19/a9/b019a9a80e2af476e922f4029285a7aa.png",
+      "originTag": "img",
+      "w": 472,
+      "h": 236
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-117",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://i.pinimg.com/originals/41/74/1b/41741bbcc900e1bd9f2330088a76c159.png",
+     "path": "a.etmDmh > div.ADXRXN > div.ADXRXN > div.ADXRXN > div.e2jAjp > div.ADXRXN > img.iFOUS5",
+     "box": {
+      "x": 854,
+      "y": 676,
+      "w": 236,
+      "h": 118,
+      "elW": 236,
+      "elH": 118
+     },
+     "nexusId": "nexus-media-6",
+     "naturalWidth": 472,
+     "inPicture": false,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://i.pinimg.com/originals/41/74/1b/41741bbcc900e1bd9f2330088a76c159.png",
+      "originTag": "img",
+      "w": 472,
+      "h": 236
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-129",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://i.pinimg.com/originals/2b/e3/59/2be3591bcb02b242276c3989a839131c.png",
+     "path": "a.etmDmh > div.ADXRXN > div.ADXRXN > div.ADXRXN > div.e2jAjp > div.ADXRXN > img.iFOUS5",
+     "box": {
+      "x": 1106,
+      "y": 676,
+      "w": 236,
+      "h": 118,
+      "elW": 236,
+      "elH": 118
+     },
+     "nexusId": "nexus-media-7",
+     "naturalWidth": 472,
+     "inPicture": false,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://i.pinimg.com/originals/2b/e3/59/2be3591bcb02b242276c3989a839131c.png",
+      "originTag": "img",
+      "w": 472,
+      "h": 236
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-141",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://i.pinimg.com/originals/0c/f0/b8/0cf0b88f3377c8f5a47a73c9cd947e89.png",
+     "path": "a.etmDmh > div.ADXRXN > div.ADXRXN > div.ADXRXN > div.e2jAjp > div.ADXRXN > img.iFOUS5",
+     "box": {
+      "x": 98,
+      "y": 810,
+      "w": 236,
+      "h": 90,
+      "elW": 236,
+      "elH": 118
+     },
+     "nexusId": "nexus-media-8",
+     "naturalWidth": 472,
+     "inPicture": false,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://i.pinimg.com/originals/0c/f0/b8/0cf0b88f3377c8f5a47a73c9cd947e89.png",
+      "originTag": "img",
+      "w": 472,
+      "h": 236
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-153",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://i.pinimg.com/originals/19/d8/77/19d877f0d7eb2af146a42c932dc7c908.png",
+     "path": "a.etmDmh > div.ADXRXN > div.ADXRXN > div.ADXRXN > div.e2jAjp > div.ADXRXN > img.iFOUS5",
+     "box": {
+      "x": 350,
+      "y": 810,
+      "w": 236,
+      "h": 90,
+      "elW": 236,
+      "elH": 118
+     },
+     "nexusId": "nexus-media-9",
+     "naturalWidth": 472,
+     "inPicture": false,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://i.pinimg.com/originals/19/d8/77/19d877f0d7eb2af146a42c932dc7c908.png",
+      "originTag": "img",
+      "w": 472,
+      "h": 236
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-165",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://i.pinimg.com/originals/c2/28/36/c2283641e55e4b84bc6dd34144b87568.png",
+     "path": "a.etmDmh > div.ADXRXN > div.ADXRXN > div.ADXRXN > div.e2jAjp > div.ADXRXN > img.iFOUS5",
+     "box": {
+      "x": 602,
+      "y": 810,
+      "w": 236,
+      "h": 90,
+      "elW": 236,
+      "elH": 118
+     },
+     "nexusId": "nexus-media-10",
+     "naturalWidth": 472,
+     "inPicture": false,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://i.pinimg.com/originals/c2/28/36/c2283641e55e4b84bc6dd34144b87568.png",
+      "originTag": "img",
+      "w": 472,
+      "h": 236
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-177",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://i.pinimg.com/originals/41/bd/0e/41bd0e3907b3ccffadd8a5b89e50827d.png",
+     "path": "a.etmDmh > div.ADXRXN > div.ADXRXN > div.ADXRXN > div.e2jAjp > div.ADXRXN > img.iFOUS5",
+     "box": {
+      "x": 854,
+      "y": 810,
+      "w": 236,
+      "h": 90,
+      "elW": 236,
+      "elH": 118
+     },
+     "nexusId": "nexus-media-11",
+     "naturalWidth": 472,
+     "inPicture": false,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://i.pinimg.com/originals/41/bd/0e/41bd0e3907b3ccffadd8a5b89e50827d.png",
+      "originTag": "img",
+      "w": 472,
+      "h": 236
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-189",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://i.pinimg.com/originals/4c/06/ef/4c06efbdd740854f0d2814ab3f412ab8.png",
+     "path": "a.etmDmh > div.ADXRXN > div.ADXRXN > div.ADXRXN > div.e2jAjp > div.ADXRXN > img.iFOUS5",
+     "box": {
+      "x": 1106,
+      "y": 810,
+      "w": 236,
+      "h": 90,
+      "elW": 236,
+      "elH": 118
+     },
+     "nexusId": "nexus-media-12",
+     "naturalWidth": 472,
+     "inPicture": false,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://i.pinimg.com/originals/4c/06/ef/4c06efbdd740854f0d2814ab3f412ab8.png",
+      "originTag": "img",
+      "w": 472,
+      "h": 236
+     },
+     "dockHidden": null
+    }
+   ]
+  }
+ ],
+ "httpStatus": 200,
+ "finalUrl": "https://br.pinterest.com/ideas/",
+ "title": "Explore o melhor do Pinterest",
+ "blockSignal": null,
+ "bodyTextLen": 725,
+ "tabId": 321166411,
+ "closedShadow": {
+  "closedRoots": 0,
+  "openRoots": 0,
+  "mediaInClosed": {
+   "IMG": 0,
+   "VIDEO": 0,
+   "CANVAS": 0
+  },
+  "closedHosts": {}
+ },
+ "capturedByOriginTag": {
+  "img": 18
+ },
+ "capturedSample": [
+  {
+   "src": "https://i.pinimg.com/originals/cb/3f/78/cb3f78502f3b0352008d3c7220fcd095.jpg",
+   "originTag": "img",
+   "w": 474,
+   "h": 592
+  },
+  {
+   "src": "https://i.pinimg.com/originals/b5/9b/c2/b59bc25568935a6e0e1277982118e404.jpg",
+   "originTag": "img",
+   "w": 474,
+   "h": 474
+  },
+  {
+   "src": "https://i.pinimg.com/originals/f4/3f/d3/f43fd3ec3c541c4a8f8fba8aa7f7aebd.jpg",
+   "originTag": "img",
+   "w": 474,
+   "h": 711
+  },
+  {
+   "src": "https://i.pinimg.com/originals/b2/62/00/b2620061ca887c12a7fc152d92c48b41.png",
+   "originTag": "img",
+   "w": 472,
+   "h": 236
+  },
+  {
+   "src": "https://i.pinimg.com/originals/68/f0/cb/68f0cbbc0a989d949950a81457b1c852.png",
+   "originTag": "img",
+   "w": 472,
+   "h": 236
+  },
+  {
+   "src": "https://i.pinimg.com/originals/b0/19/a9/b019a9a80e2af476e922f4029285a7aa.png",
+   "originTag": "img",
+   "w": 472,
+   "h": 236
+  },
+  {
+   "src": "https://i.pinimg.com/originals/41/74/1b/41741bbcc900e1bd9f2330088a76c159.png",
+   "originTag": "img",
+   "w": 472,
+   "h": 236
+  },
+  {
+   "src": "https://i.pinimg.com/originals/2b/e3/59/2be3591bcb02b242276c3989a839131c.png",
+   "originTag": "img",
+   "w": 472,
+   "h": 236
+  },
+  {
+   "src": "https://i.pinimg.com/originals/0c/f0/b8/0cf0b88f3377c8f5a47a73c9cd947e89.png",
+   "originTag": "img",
+   "w": 472,
+   "h": 236
+  },
+  {
+   "src": "https://i.pinimg.com/originals/19/d8/77/19d877f0d7eb2af146a42c932dc7c908.png",
+   "originTag": "img",
+   "w": 472,
+   "h": 236
+  },
+  {
+   "src": "https://i.pinimg.com/originals/c2/28/36/c2283641e55e4b84bc6dd34144b87568.png",
+   "originTag": "img",
+   "w": 472,
+   "h": 236
+  },
+  {
+   "src": "https://i.pinimg.com/originals/41/bd/0e/41bd0e3907b3ccffadd8a5b89e50827d.png",
+   "originTag": "img",
+   "w": 472,
+   "h": 236
+  },
+  {
+   "src": "https://i.pinimg.com/originals/4c/06/ef/4c06efbdd740854f0d2814ab3f412ab8.png",
+   "originTag": "img",
+   "w": 472,
+   "h": 236
+  },
+  {
+   "src": "https://i.pinimg.com/originals/dd/78/86/dd788669b883f523f05340eea2793550.jpg",
+   "originTag": "img",
+   "w": 236,
+   "h": 419
+  },
+  {
+   "src": "https://i.pinimg.com/originals/54/3d/57/543d57daebf4665fb136413ab8fc179a.jpg",
+   "originTag": "img",
+   "w": 236,
+   "h": 419
+  }
+ ],
+ "finishedAt": "2026-09-14T16:31:15.407Z"
+}

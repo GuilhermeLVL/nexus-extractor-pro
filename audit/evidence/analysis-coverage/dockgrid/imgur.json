@@ -1,0 +1,48 @@
+{
+ "site": "imgur",
+ "url": "https://imgur.com/",
+ "headed": false,
+ "errors": [],
+ "title": "Imgur: The magic of the Internet",
+ "simulated": {
+  "captured": 57,
+  "afterDedup": 57,
+  "dedupDropped": 0,
+  "minSizeHidden": 0,
+  "expectedGrid": 57,
+  "minSizeSamples": []
+ },
+ "byOriginTag": {
+  "network_video": 13,
+  "img": 22,
+  "video": 14,
+  "background": 8
+ },
+ "grid": {
+  "counterDeN": null,
+  "tiles": 57,
+  "imgState": {
+   "total": 44,
+   "loaded": 30,
+   "hiddenAfterError": 14,
+   "pending": 0
+  },
+  "fallbackTiles": 14,
+  "fallbackTexts": [
+   "VÍDEOUpdate-NYC-Sheriff-Indictment-HA",
+   "VÍDEOBella-Says-Hello",
+   "VÍDEORHM",
+   "VÍDEOAll-Cops-You-Say",
+   "VÍDEOface-hugger-swimming"
+  ],
+  "videoTiles": 13,
+  "streamTextTiles": 0,
+  "failedHosts": {
+   "i.imgur.com": 14
+  },
+  "retryAttrs": {
+   "0": 44
+  }
+ },
+ "badge": "57"
+}

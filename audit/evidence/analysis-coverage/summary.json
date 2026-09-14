@@ -1,0 +1,3962 @@
+{
+ "generatedAt": "2026-09-14T16:55:58.053Z",
+ "deepScroll": [
+  {
+   "site": "9gag",
+   "errors": [],
+   "steps": 20,
+   "lastScrollY": 15210,
+   "docH": 20432,
+   "capturedAtOpen": 31,
+   "capturedFinal": 97,
+   "appendMessages": 41,
+   "appendItems": 65,
+   "uniqueVisibleMedia": 50,
+   "capturedPassively": 17,
+   "pct": 34,
+   "passiveMissReasons": {
+    "iframe-same-origin (content script so no top frame) [iframe]": 17,
+    "cross-origin-iframe [iframe]": 12,
+    "css-background-data-uri": 4
+   },
+   "byOriginTag": {
+    "img": 48,
+    "background": 9,
+    "hls_stream": 16,
+    "network_video": 11,
+    "video": 13
+   }
+  },
+  {
+   "site": "imgur",
+   "errors": [],
+   "steps": 20,
+   "lastScrollY": 18000,
+   "docH": 33518,
+   "capturedAtOpen": 26,
+   "capturedFinal": 242,
+   "appendMessages": 90,
+   "appendItems": 216,
+   "uniqueVisibleMedia": 152,
+   "capturedPassively": 144,
+   "pct": 94.7,
+   "passiveMissReasons": {
+    "iframe-same-origin (content script so no top frame) [iframe]": 6,
+    "cross-origin-iframe [iframe]": 2
+   },
+   "byOriginTag": {
+    "network_video": 71,
+    "img": 87,
+    "video": 73,
+    "background": 11
+   }
+  },
+  {
+   "site": "instagram-nasa",
+   "errors": [],
+   "steps": 20,
+   "lastScrollY": 0,
+   "docH": 900,
+   "capturedAtOpen": 31,
+   "capturedFinal": 31,
+   "appendMessages": 0,
+   "appendItems": 0,
+   "uniqueVisibleMedia": 16,
+   "capturedPassively": 12,
+   "pct": 75,
+   "passiveMissReasons": {
+    "canvas-other": 4
+   },
+   "byOriginTag": {
+    "img": 29,
+    "canvas": 2
+   }
+  },
+  {
+   "site": "reddit-brasil",
+   "errors": [],
+   "steps": 20,
+   "lastScrollY": 17992,
+   "docH": 31132,
+   "capturedAtOpen": 102,
+   "capturedFinal": 229,
+   "appendMessages": 35,
+   "appendItems": 127,
+   "uniqueVisibleMedia": 47,
+   "capturedPassively": 39,
+   "pct": 83,
+   "passiveMissReasons": {
+    "in-shadow-dom (video; so poster como img)": 8
+   },
+   "byOriginTag": {
+    "hls_stream": 10,
+    "network_video": 28,
+    "img": 190,
+    "background": 1
+   }
+  },
+  {
+   "site": "reddit-earthporn-top",
+   "errors": [],
+   "steps": 20,
+   "lastScrollY": 17992,
+   "docH": 36669,
+   "capturedAtOpen": 73,
+   "capturedFinal": 141,
+   "appendMessages": 11,
+   "appendItems": 68,
+   "uniqueVisibleMedia": 55,
+   "capturedPassively": 52,
+   "pct": 94.5,
+   "passiveMissReasons": {
+    "in-shadow-dom (video; so poster como img)": 3
+   },
+   "byOriginTag": {
+    "img": 131,
+    "background": 1,
+    "hls_stream": 3,
+    "network_video": 6
+   }
+  },
+  {
+   "site": "reddit-pics",
+   "errors": [],
+   "steps": 20,
+   "lastScrollY": 17992,
+   "docH": 39345,
+   "capturedAtOpen": 20,
+   "capturedFinal": 198,
+   "appendMessages": 3,
+   "appendItems": 178,
+   "uniqueVisibleMedia": 54,
+   "capturedPassively": 53,
+   "pct": 98.1,
+   "passiveMissReasons": {
+    "in-shadow-dom (video; so poster como img)": 1
+   },
+   "byOriginTag": {
+    "hls_stream": 1,
+    "network_video": 3,
+    "img": 193,
+    "background": 1
+   }
+  },
+  {
+   "site": "tumblr-trending",
+   "errors": [],
+   "steps": 20,
+   "lastScrollY": 6300,
+   "docH": 11742,
+   "capturedAtOpen": 72,
+   "capturedFinal": 112,
+   "appendMessages": 4,
+   "appendItems": 40,
+   "uniqueVisibleMedia": 26,
+   "capturedPassively": 26,
+   "pct": 100,
+   "passiveMissReasons": {},
+   "byOriginTag": {
+    "img": 108,
+    "network_video": 2,
+    "video": 2
+   }
+  },
+  {
+   "site": "unsplash",
+   "errors": [],
+   "steps": 20,
+   "lastScrollY": 18000,
+   "docH": 23444,
+   "capturedAtOpen": 52,
+   "capturedFinal": 242,
+   "appendMessages": 6,
+   "appendItems": 190,
+   "uniqueVisibleMedia": 239,
+   "capturedPassively": 239,
+   "pct": 100,
+   "passiveMissReasons": {},
+   "byOriginTag": {
+    "img": 242
+   }
+  },
+  {
+   "site": "x-nasa",
+   "errors": [],
+   "steps": 20,
+   "lastScrollY": 2562,
+   "docH": 3462,
+   "capturedAtOpen": 9,
+   "capturedFinal": 9,
+   "appendMessages": 0,
+   "appendItems": 0,
+   "uniqueVisibleMedia": 8,
+   "capturedPassively": 7,
+   "pct": 87.5,
+   "passiveMissReasons": {
+    "svg-image-element": 1
+   },
+   "byOriginTag": {
+    "img": 9
+   }
+  }
+ ],
+ "method": "ver README.md",
+ "perSite": [
+  {
+   "variant": "9gag",
+   "url": "https://9gag.com/",
+   "headed": false,
+   "title": "9GAG - Best Funny Memes and Breaking News",
+   "finalUrl": "https://9gag.com/",
+   "httpStatus": 200,
+   "blockSignal": null,
+   "errors": [],
+   "scrollYs": [
+    0,
+    0,
+    900
+   ],
+   "renderedMedia": 8,
+   "byKind": {
+    "img": 8
+   },
+   "inlineSvgVisible": 0,
+   "matched": 2,
+   "matchedPct": 25,
+   "missed": 6,
+   "missCategories": {
+    "iframe-same-origin (content script so no top frame) [anuncio]": 4,
+    "cross-origin-iframe [anuncio]": 2
+   },
+   "matchLevels": {
+    "elementId": 2
+   },
+   "matchedOnlyAfterForcedRescan": 0,
+   "matchedButHiddenInDockGrid": {},
+   "capturedTotal": 55,
+   "capturedByOriginTag": {
+    "network_video": 3,
+    "hls_stream": 10,
+    "img": 32,
+    "video": 3,
+    "background": 7
+   },
+   "timing": {
+    "t0": {
+     "msAfterOpen": 2257,
+     "forcedOk": true,
+     "syncCount": 40,
+     "badge": "40"
+    },
+    "t15idle": {
+     "passiveUnion": 43,
+     "appends": 3,
+     "appendItems": 3,
+     "badge": "43"
+    },
+    "afterScroll3": {
+     "scrollY": 1800,
+     "passiveUnion": 49,
+     "appends": 7,
+     "appendItems": 9,
+     "badge": "49"
+    },
+    "final": {
+     "msAfterOpen": 46059,
+     "forcedUnion": 55,
+     "syncs": 7,
+     "appends": 11,
+     "appendItems": 13,
+     "badge": "55",
+     "dockImgEls": 40
+    }
+   },
+   "closedShadow": {
+    "closedRoots": 0,
+    "openRoots": 0,
+    "mediaInClosed": {
+     "IMG": 0,
+     "VIDEO": 0,
+     "CANVAS": 0
+    },
+    "closedHosts": {}
+   },
+   "iframesVisible": [
+    {
+     "url": "about:blank",
+     "sameOrigin": true,
+     "media": 1
+    },
+    {
+     "url": "about:blank",
+     "sameOrigin": true,
+     "media": 1
+    },
+    {
+     "url": "about:blank",
+     "sameOrigin": true,
+     "media": 1
+    },
+    {
+     "url": "about:blank",
+     "sameOrigin": true,
+     "media": 1
+    },
+    {
+     "url": "https://34af4b23ed2fc54a3b4422c4e839d65b.safeframe.googlesyndication.com/safeframe/1-0-45/html/container.html",
+     "sameOrigin": false,
+     "media": 0
+    },
+    {
+     "url": "https://34af4b23ed2fc54a3b4422c4e839d65b.safeframe.googlesyndication.com/safeframe/1-0-45/html/container.html",
+     "sameOrigin": false,
+     "media": 0
+    },
+    {
+     "url": "https://s0.2mdn.net/dfp/220791/12458031/1754008127311/index_submit.html",
+     "sameOrigin": false,
+     "media": 1
+    },
+    {
+     "url": "https://s0.2mdn.net/dfp/220791/12458031/1754008844508/index_300x600.html",
+     "sameOrigin": false,
+     "media": 1
+    },
+    {
+     "url": "about:blank",
+     "sameOrigin": true,
+     "media": 1
+    },
+    {
+     "url": "about:blank",
+     "sameOrigin": true,
+     "media": 1
+    },
+    {
+     "url": "about:blank",
+     "sameOrigin": true,
+     "media": 1
+    },
+    {
+     "url": "about:blank",
+     "sameOrigin": true,
+     "media": 1
+    },
+    {
+     "url": "https://34af4b23ed2fc54a3b4422c4e839d65b.safeframe.googlesyndication.com/safeframe/1-0-45/html/container.html",
+     "sameOrigin": false,
+     "media": 0
+    },
+    {
+     "url": "https://34af4b23ed2fc54a3b4422c4e839d65b.safeframe.googlesyndication.com/safeframe/1-0-45/html/container.html",
+     "sameOrigin": false,
+     "media": 0
+    },
+    {
+     "url": "https://s0.2mdn.net/dfp/220791/12458031/1754008127311/index_submit.html",
+     "sameOrigin": false,
+     "media": 1
+    },
+    {
+     "url": "https://s0.2mdn.net/dfp/220791/12458031/1754008844508/index_300x600.html",
+     "sameOrigin": false,
+     "media": 1
+    },
+    {
+     "url": "about:blank",
+     "sameOrigin": true,
+     "media": 1
+    },
+    {
+     "url": "about:blank",
+     "sameOrigin": true,
+     "media": 1
+    },
+    {
+     "url": "about:blank",
+     "sameOrigin": true,
+     "media": 1
+    },
+    {
+     "url": "about:blank",
+     "sameOrigin": true,
+     "media": 1
+    },
+    {
+     "url": "https://34af4b23ed2fc54a3b4422c4e839d65b.safeframe.googlesyndication.com/safeframe/1-0-45/html/container.html",
+     "sameOrigin": false,
+     "media": 0
+    },
+    {
+     "url": "https://34af4b23ed2fc54a3b4422c4e839d65b.safeframe.googlesyndication.com/safeframe/1-0-45/html/container.html",
+     "sameOrigin": false,
+     "media": 0
+    },
+    {
+     "url": "https://s0.2mdn.net/dfp/220791/12458031/1754008127311/index_submit.html",
+     "sameOrigin": false,
+     "media": 1
+    },
+    {
+     "url": "https://s0.2mdn.net/dfp/220791/12458031/1754008844508/index_300x600.html",
+     "sameOrigin": false,
+     "media": 1
+    }
+   ]
+  },
+  {
+   "variant": "amazon-br-headed",
+   "url": "https://www.amazon.com.br/",
+   "headed": true,
+   "title": "Safe Money",
+   "finalUrl": "https://www.amazon.com.br/",
+   "httpStatus": 499,
+   "blockSignal": null,
+   "errors": [
+    "excecao: frame.evaluate: Target page, context or browser has been closed"
+   ],
+   "scrollYs": [
+    0,
+    0,
+    0
+   ],
+   "renderedMedia": 0,
+   "byKind": {},
+   "inlineSvgVisible": 0,
+   "matched": 0,
+   "matchedPct": null,
+   "missed": 0,
+   "missCategories": {},
+   "matchLevels": {},
+   "matchedOnlyAfterForcedRescan": 0,
+   "matchedButHiddenInDockGrid": {},
+   "capturedTotal": null,
+   "timing": {
+    "t0": {
+     "msAfterOpen": 1856,
+     "forcedOk": true,
+     "syncCount": 0,
+     "badge": ""
+    },
+    "t15idle": {
+     "passiveUnion": 0,
+     "appends": 0,
+     "appendItems": 0,
+     "badge": ""
+    },
+    "afterScroll3": {
+     "scrollY": 0,
+     "passiveUnion": 0,
+     "appends": 0,
+     "appendItems": 0,
+     "badge": ""
+    }
+   },
+   "closedShadow": {
+    "closedRoots": 0,
+    "openRoots": 0,
+    "mediaInClosed": {
+     "IMG": 0,
+     "VIDEO": 0,
+     "CANVAS": 0
+    },
+    "closedHosts": {}
+   },
+   "iframesVisible": [
+    {
+     "url": "https://www.amazon.com.br/?588557E6-1F23-4BC8-8248-C08EA36D7C03_ksospc_cup_B2E7DBCB_5BD4_4A23_86A9_329C9410AC8F_Sw==",
+     "sameOrigin": true,
+     "media": 0
+    },
+    {
+     "url": "https://www.amazon.com.br/?588557E6-1F23-4BC8-8248-C08EA36D7C03_ksospc_cup_B2E7DBCB_5BD4_4A23_86A9_329C9410AC8F_Sw==",
+     "sameOrigin": true,
+     "media": 0
+    },
+    {
+     "url": "https://www.amazon.com.br/?588557E6-1F23-4BC8-8248-C08EA36D7C03_ksospc_cup_B2E7DBCB_5BD4_4A23_86A9_329C9410AC8F_Sw==",
+     "sameOrigin": true,
+     "media": 0
+    }
+   ]
+  },
+  {
+   "variant": "amazon-br",
+   "url": "https://www.amazon.com.br/",
+   "headed": false,
+   "title": "Safe Money",
+   "finalUrl": "https://www.amazon.com.br/",
+   "httpStatus": 499,
+   "blockSignal": null,
+   "errors": [],
+   "scrollYs": [
+    0,
+    0,
+    0
+   ],
+   "renderedMedia": 0,
+   "byKind": {},
+   "inlineSvgVisible": 0,
+   "matched": 0,
+   "matchedPct": null,
+   "missed": 0,
+   "missCategories": {},
+   "matchLevels": {},
+   "matchedOnlyAfterForcedRescan": 0,
+   "matchedButHiddenInDockGrid": {},
+   "capturedTotal": 0,
+   "capturedByOriginTag": {},
+   "timing": {
+    "t0": {
+     "msAfterOpen": 2013,
+     "forcedOk": true,
+     "syncCount": 0,
+     "badge": ""
+    },
+    "t15idle": {
+     "passiveUnion": 0,
+     "appends": 0,
+     "appendItems": 0,
+     "badge": ""
+    },
+    "afterScroll3": {
+     "scrollY": 0,
+     "passiveUnion": 0,
+     "appends": 0,
+     "appendItems": 0,
+     "badge": ""
+    },
+    "final": {
+     "msAfterOpen": 42964,
+     "forcedUnion": 0,
+     "syncs": 5,
+     "appends": 0,
+     "appendItems": 0,
+     "badge": "",
+     "dockImgEls": 0
+    }
+   },
+   "closedShadow": {
+    "closedRoots": 0,
+    "openRoots": 0,
+    "mediaInClosed": {
+     "IMG": 0,
+     "VIDEO": 0,
+     "CANVAS": 0
+    },
+    "closedHosts": {}
+   },
+   "iframesVisible": [
+    {
+     "url": "https://www.amazon.com.br/?588557E6-1F23-4BC8-8248-C08EA36D7C03_ksospc_cup_B2E7DBCB_5BD4_4A23_86A9_329C9410AC8F_SQ==",
+     "sameOrigin": true,
+     "media": 0
+    },
+    {
+     "url": "https://www.amazon.com.br/?588557E6-1F23-4BC8-8248-C08EA36D7C03_ksospc_cup_B2E7DBCB_5BD4_4A23_86A9_329C9410AC8F_SQ==",
+     "sameOrigin": true,
+     "media": 0
+    },
+    {
+     "url": "https://www.amazon.com.br/?588557E6-1F23-4BC8-8248-C08EA36D7C03_ksospc_cup_B2E7DBCB_5BD4_4A23_86A9_329C9410AC8F_SQ==",
+     "sameOrigin": true,
+     "media": 0
+    }
+   ]
+  },
+  {
+   "variant": "artstation",
+   "url": "https://www.artstation.com/",
+   "headed": false,
+   "title": "ArtStation - All Channels",
+   "finalUrl": "https://www.artstation.com/?sort_by=community&dimension=all",
+   "httpStatus": 200,
+   "blockSignal": null,
+   "errors": [],
+   "scrollYs": [
+    0,
+    900,
+    1800
+   ],
+   "renderedMedia": 109,
+   "byKind": {
+    "bg": 53,
+    "img": 56
+   },
+   "inlineSvgVisible": 0,
+   "matched": 108,
+   "matchedPct": 99.1,
+   "missed": 1,
+   "missCategories": {
+    "unknown": 1
+   },
+   "matchLevels": {
+    "elementId": 57,
+    "exact": 51
+   },
+   "matchedOnlyAfterForcedRescan": 0,
+   "matchedButHiddenInDockGrid": {},
+   "capturedTotal": 394,
+   "capturedByOriginTag": {
+    "img": 392,
+    "background": 2
+   },
+   "timing": {
+    "t0": {
+     "msAfterOpen": 2420,
+     "forcedOk": true,
+     "syncCount": 394,
+     "badge": "394"
+    },
+    "t15idle": {
+     "passiveUnion": 394,
+     "appends": 0,
+     "appendItems": 0,
+     "badge": "394"
+    },
+    "afterScroll3": {
+     "scrollY": 2700,
+     "passiveUnion": 394,
+     "appends": 0,
+     "appendItems": 0,
+     "badge": "394"
+    },
+    "final": {
+     "msAfterOpen": 88987,
+     "forcedUnion": 394,
+     "syncs": 5,
+     "appends": 0,
+     "appendItems": 0,
+     "badge": "394",
+     "dockImgEls": 253
+    }
+   },
+   "closedShadow": {
+    "closedRoots": 0,
+    "openRoots": 75,
+    "mediaInClosed": {
+     "IMG": 0,
+     "VIDEO": 0,
+     "CANVAS": 0
+    },
+    "closedHosts": {}
+   },
+   "iframesVisible": []
+  },
+  {
+   "variant": "deviantart",
+   "url": "https://www.deviantart.com/",
+   "headed": false,
+   "title": "DeviantArt - The Largest Online Art Gallery and Community",
+   "finalUrl": "https://www.deviantart.com/",
+   "httpStatus": 200,
+   "blockSignal": null,
+   "errors": [],
+   "scrollYs": [
+    0,
+    900,
+    1800
+   ],
+   "renderedMedia": 36,
+   "byKind": {
+    "img": 29,
+    "bg": 7
+   },
+   "inlineSvgVisible": 1,
+   "matched": 36,
+   "matchedPct": 100,
+   "missed": 0,
+   "missCategories": {},
+   "matchLevels": {
+    "elementId": 36
+   },
+   "matchedOnlyAfterForcedRescan": 0,
+   "matchedButHiddenInDockGrid": {},
+   "capturedTotal": 55,
+   "capturedByOriginTag": {
+    "img": 43,
+    "background": 12
+   },
+   "timing": {
+    "t0": {
+     "msAfterOpen": 2140,
+     "forcedOk": true,
+     "syncCount": 55,
+     "badge": "55"
+    },
+    "t15idle": {
+     "passiveUnion": 55,
+     "appends": 0,
+     "appendItems": 0,
+     "badge": "55"
+    },
+    "afterScroll3": {
+     "scrollY": 2700,
+     "passiveUnion": 55,
+     "appends": 0,
+     "appendItems": 0,
+     "badge": "55"
+    },
+    "final": {
+     "msAfterOpen": 43666,
+     "forcedUnion": 55,
+     "syncs": 5,
+     "appends": 0,
+     "appendItems": 0,
+     "badge": "55",
+     "dockImgEls": 48
+    }
+   },
+   "closedShadow": {
+    "closedRoots": 0,
+    "openRoots": 0,
+    "mediaInClosed": {
+     "IMG": 0,
+     "VIDEO": 0,
+     "CANVAS": 0
+    },
+    "closedHosts": {}
+   },
+   "iframesVisible": []
+  },
+  {
+   "variant": "g1",
+   "url": "https://g1.globo.com/",
+   "headed": false,
+   "title": "g1 - O portal de notícias da Globo",
+   "finalUrl": "https://g1.globo.com/",
+   "httpStatus": 200,
+   "blockSignal": null,
+   "errors": [],
+   "scrollYs": [
+    0,
+    900,
+    1800
+   ],
+   "renderedMedia": 28,
+   "byKind": {
+    "pseudo": 2,
+    "bg": 3,
+    "img": 23
+   },
+   "inlineSvgVisible": 0,
+   "matched": 7,
+   "matchedPct": 25,
+   "missed": 21,
+   "missCategories": {
+    "cross-origin-iframe [anuncio]": 17,
+    "pseudo-element-background": 2,
+    "iframe-same-origin (content script so no top frame) [anuncio]": 2
+   },
+   "matchLevels": {
+    "elementId": 7
+   },
+   "matchedOnlyAfterForcedRescan": 0,
+   "matchedButHiddenInDockGrid": {},
+   "capturedTotal": 31,
+   "capturedByOriginTag": {
+    "img": 28,
+    "background": 3
+   },
+   "timing": {
+    "t0": {
+     "msAfterOpen": 2088,
+     "forcedOk": true,
+     "syncCount": 31,
+     "badge": "31"
+    },
+    "t15idle": {
+     "passiveUnion": 31,
+     "appends": 0,
+     "appendItems": 0,
+     "badge": "31"
+    },
+    "afterScroll3": {
+     "scrollY": 2700,
+     "passiveUnion": 31,
+     "appends": 0,
+     "appendItems": 0,
+     "badge": "31"
+    },
+    "final": {
+     "msAfterOpen": 43766,
+     "forcedUnion": 31,
+     "syncs": 5,
+     "appends": 0,
+     "appendItems": 0,
+     "badge": "31",
+     "dockImgEls": 25
+    }
+   },
+   "closedShadow": {
+    "closedRoots": 0,
+    "openRoots": 1,
+    "mediaInClosed": {
+     "IMG": 0,
+     "VIDEO": 0,
+     "CANVAS": 0
+    },
+    "closedHosts": {}
+   },
+   "iframesVisible": [
+    {
+     "url": "https://beb4ad5e93a7c592659504a581ce6ae0.safeframe.googlesyndication.com/safeframe/1-0-45/html/container.html",
+     "sameOrigin": false,
+     "media": 1
+    },
+    {
+     "url": "",
+     "sameOrigin": false,
+     "media": 6
+    },
+    {
+     "url": "https://beb4ad5e93a7c592659504a581ce6ae0.safeframe.googlesyndication.com/safeframe/1-0-45/html/container.html",
+     "sameOrigin": false,
+     "media": 1
+    },
+    {
+     "url": "",
+     "sameOrigin": false,
+     "media": 9
+    },
+    {
+     "url": "https://g1.globo.com/",
+     "sameOrigin": true,
+     "media": 2
+    }
+   ]
+  },
+  {
+   "variant": "imgur",
+   "url": "https://imgur.com/",
+   "headed": false,
+   "title": "Imgur: The magic of the Internet",
+   "finalUrl": "https://imgur.com/",
+   "httpStatus": 200,
+   "blockSignal": null,
+   "errors": [],
+   "scrollYs": [
+    0,
+    900,
+    1800
+   ],
+   "renderedMedia": 39,
+   "byKind": {
+    "bg": 15,
+    "video": 9,
+    "img": 15
+   },
+   "inlineSvgVisible": 0,
+   "matched": 28,
+   "matchedPct": 71.8,
+   "missed": 11,
+   "missCategories": {
+    "iframe-same-origin (content script so no top frame) [anuncio]": 10,
+    "css-background-multi-layer (nao comeca com url()": 1
+   },
+   "matchLevels": {
+    "elementId": 9,
+    "exact": 19
+   },
+   "matchedOnlyAfterForcedRescan": 0,
+   "matchedButHiddenInDockGrid": {},
+   "capturedTotal": 69,
+   "capturedByOriginTag": {
+    "network_video": 19,
+    "img": 23,
+    "video": 19,
+    "background": 8
+   },
+   "timing": {
+    "t0": {
+     "msAfterOpen": 3748,
+     "forcedOk": true,
+     "syncCount": 37,
+     "badge": "37"
+    },
+    "t15idle": {
+     "passiveUnion": 37,
+     "appends": 0,
+     "appendItems": 0,
+     "badge": "37"
+    },
+    "afterScroll3": {
+     "scrollY": 2700,
+     "passiveUnion": 69,
+     "appends": 9,
+     "appendItems": 32,
+     "badge": "69"
+    },
+    "final": {
+     "msAfterOpen": 61382,
+     "forcedUnion": 69,
+     "syncs": 5,
+     "appends": 9,
+     "appendItems": 32,
+     "badge": "69",
+     "dockImgEls": 50
+    }
+   },
+   "closedShadow": {
+    "closedRoots": 0,
+    "openRoots": 0,
+    "mediaInClosed": {
+     "IMG": 0,
+     "VIDEO": 0,
+     "CANVAS": 0
+    },
+    "closedHosts": {}
+   },
+   "iframesVisible": [
+    {
+     "url": "about:blank",
+     "sameOrigin": true,
+     "media": 2
+    },
+    {
+     "url": "about:blank",
+     "sameOrigin": true,
+     "media": 2
+    },
+    {
+     "url": "about:blank",
+     "sameOrigin": true,
+     "media": 2
+    },
+    {
+     "url": "about:blank",
+     "sameOrigin": true,
+     "media": 2
+    },
+    {
+     "url": "about:blank",
+     "sameOrigin": true,
+     "media": 2
+    }
+   ]
+  },
+  {
+   "variant": "instagram-nasa",
+   "url": "https://www.instagram.com/nasa/",
+   "headed": false,
+   "title": "NASA (@nasa) • Fotos e vídeos do Instagram",
+   "finalUrl": "https://www.instagram.com/nasa/",
+   "httpStatus": 200,
+   "blockSignal": null,
+   "errors": [],
+   "scrollYs": [
+    0,
+    0,
+    0
+   ],
+   "renderedMedia": 16,
+   "byKind": {
+    "canvas": 6,
+    "img": 10
+   },
+   "inlineSvgVisible": 0,
+   "matched": 12,
+   "matchedPct": 75,
+   "missed": 4,
+   "missCategories": {
+    "canvas-other": 4
+   },
+   "matchLevels": {
+    "elementId": 11,
+    "exact": 1
+   },
+   "matchedOnlyAfterForcedRescan": 0,
+   "matchedButHiddenInDockGrid": {},
+   "capturedTotal": 31,
+   "capturedByOriginTag": {
+    "img": 29,
+    "canvas": 2
+   },
+   "timing": {
+    "t0": {
+     "msAfterOpen": 2057,
+     "forcedOk": true,
+     "syncCount": 31,
+     "badge": "31"
+    },
+    "t15idle": {
+     "passiveUnion": 31,
+     "appends": 0,
+     "appendItems": 0,
+     "badge": "31"
+    },
+    "afterScroll3": {
+     "scrollY": 0,
+     "passiveUnion": 31,
+     "appends": 0,
+     "appendItems": 0,
+     "badge": "31"
+    },
+    "final": {
+     "msAfterOpen": 43438,
+     "forcedUnion": 31,
+     "syncs": 5,
+     "appends": 0,
+     "appendItems": 0,
+     "badge": "31",
+     "dockImgEls": 31
+    }
+   },
+   "closedShadow": {
+    "closedRoots": 0,
+    "openRoots": 0,
+    "mediaInClosed": {
+     "IMG": 0,
+     "VIDEO": 0,
+     "CANVAS": 0
+    },
+    "closedHosts": {}
+   },
+   "iframesVisible": []
+  },
+  {
+   "variant": "mercadolivre",
+   "url": "https://www.mercadolivre.com.br/",
+   "headed": false,
+   "title": "Mercado Livre Brasil - Frete Grátis no mesmo dia",
+   "finalUrl": "https://www.mercadolivre.com.br/",
+   "httpStatus": 200,
+   "blockSignal": null,
+   "errors": [],
+   "scrollYs": [
+    0,
+    900,
+    1800
+   ],
+   "renderedMedia": 26,
+   "byKind": {
+    "img": 25,
+    "video": 1
+   },
+   "inlineSvgVisible": 0,
+   "matched": 24,
+   "matchedPct": 92.3,
+   "missed": 2,
+   "missCategories": {
+    "in-shadow-dom": 2
+   },
+   "matchLevels": {
+    "elementId": 24
+   },
+   "matchedOnlyAfterForcedRescan": 0,
+   "matchedButHiddenInDockGrid": {},
+   "capturedTotal": 210,
+   "capturedByOriginTag": {
+    "network_video": 46,
+    "img": 162,
+    "background": 2
+   },
+   "timing": {
+    "t0": {
+     "msAfterOpen": 2420,
+     "forcedOk": true,
+     "syncCount": 200,
+     "badge": "200"
+    },
+    "t15idle": {
+     "passiveUnion": 200,
+     "appends": 0,
+     "appendItems": 0,
+     "badge": "200"
+    },
+    "afterScroll3": {
+     "scrollY": 2700,
+     "passiveUnion": 202,
+     "appends": 2,
+     "appendItems": 2,
+     "badge": "200"
+    },
+    "final": {
+     "msAfterOpen": 44402,
+     "forcedUnion": 210,
+     "syncs": 5,
+     "appends": 10,
+     "appendItems": 10,
+     "badge": "210",
+     "dockImgEls": 159
+    }
+   },
+   "closedShadow": {
+    "closedRoots": 0,
+    "openRoots": 4,
+    "mediaInClosed": {
+     "IMG": 0,
+     "VIDEO": 0,
+     "CANVAS": 0
+    },
+    "closedHosts": {}
+   },
+   "iframesVisible": []
+  },
+  {
+   "variant": "oldreddit-pics-headed",
+   "url": "https://old.reddit.com/r/pics/",
+   "headed": true,
+   "title": "Boas-vindas ao Reddit",
+   "finalUrl": "https://old.reddit.com/login/?reason=lor2&dest=https%3A%2F%2Fold.reddit.com%2Fr%2Fpics%2F",
+   "httpStatus": 200,
+   "blockSignal": null,
+   "errors": [],
+   "scrollYs": [
+    0,
+    0,
+    0
+   ],
+   "renderedMedia": 0,
+   "byKind": {},
+   "inlineSvgVisible": 0,
+   "matched": 0,
+   "matchedPct": null,
+   "missed": 0,
+   "missCategories": {},
+   "matchLevels": {},
+   "matchedOnlyAfterForcedRescan": 0,
+   "matchedButHiddenInDockGrid": {},
+   "capturedTotal": 0,
+   "capturedByOriginTag": {},
+   "timing": {
+    "t0": {
+     "msAfterOpen": 2279,
+     "forcedOk": true,
+     "syncCount": 0,
+     "badge": ""
+    },
+    "t15idle": {
+     "passiveUnion": 0,
+     "appends": 0,
+     "appendItems": 0,
+     "badge": ""
+    },
+    "afterScroll3": {
+     "scrollY": 0,
+     "passiveUnion": 0,
+     "appends": 0,
+     "appendItems": 0,
+     "badge": ""
+    },
+    "final": {
+     "msAfterOpen": 43240,
+     "forcedUnion": 0,
+     "syncs": 7,
+     "appends": 0,
+     "appendItems": 0,
+     "badge": "",
+     "dockImgEls": 0
+    }
+   },
+   "closedShadow": {
+    "closedRoots": 0,
+    "openRoots": 62,
+    "mediaInClosed": {
+     "IMG": 0,
+     "VIDEO": 0,
+     "CANVAS": 0
+    },
+    "closedHosts": {}
+   },
+   "iframesVisible": []
+  },
+  {
+   "variant": "oldreddit-pics",
+   "url": "https://old.reddit.com/r/pics/",
+   "headed": false,
+   "title": "Boas-vindas ao Reddit",
+   "finalUrl": "https://old.reddit.com/login/?reason=lor2&dest=https%3A%2F%2Fold.reddit.com%2Fr%2Fpics%2F",
+   "httpStatus": 200,
+   "blockSignal": null,
+   "errors": [],
+   "scrollYs": [
+    0,
+    0,
+    0
+   ],
+   "renderedMedia": 0,
+   "byKind": {},
+   "inlineSvgVisible": 0,
+   "matched": 0,
+   "matchedPct": null,
+   "missed": 0,
+   "missCategories": {},
+   "matchLevels": {},
+   "matchedOnlyAfterForcedRescan": 0,
+   "matchedButHiddenInDockGrid": {},
+   "capturedTotal": 0,
+   "capturedByOriginTag": {},
+   "timing": {
+    "t0": {
+     "msAfterOpen": 2008,
+     "forcedOk": true,
+     "syncCount": 0,
+     "badge": ""
+    },
+    "t15idle": {
+     "passiveUnion": 0,
+     "appends": 0,
+     "appendItems": 0,
+     "badge": ""
+    },
+    "afterScroll3": {
+     "scrollY": 0,
+     "passiveUnion": 0,
+     "appends": 0,
+     "appendItems": 0,
+     "badge": ""
+    },
+    "final": {
+     "msAfterOpen": 43408,
+     "forcedUnion": 0,
+     "syncs": 7,
+     "appends": 0,
+     "appendItems": 0,
+     "badge": "",
+     "dockImgEls": 0
+    }
+   },
+   "closedShadow": {
+    "closedRoots": 0,
+    "openRoots": 62,
+    "mediaInClosed": {
+     "IMG": 0,
+     "VIDEO": 0,
+     "CANVAS": 0
+    },
+    "closedHosts": {}
+   },
+   "iframesVisible": []
+  },
+  {
+   "variant": "pinterest-ideas-headed",
+   "url": "https://br.pinterest.com/ideas/",
+   "headed": true,
+   "title": "Explore o melhor do Pinterest",
+   "finalUrl": "https://br.pinterest.com/ideas/",
+   "httpStatus": 200,
+   "blockSignal": null,
+   "errors": [],
+   "scrollYs": [
+    0,
+    0,
+    0
+   ],
+   "renderedMedia": 13,
+   "byKind": {
+    "img": 13
+   },
+   "inlineSvgVisible": 0,
+   "matched": 13,
+   "matchedPct": 100,
+   "missed": 0,
+   "missCategories": {},
+   "matchLevels": {
+    "elementId": 3,
+    "exact": 10
+   },
+   "matchedOnlyAfterForcedRescan": 0,
+   "matchedButHiddenInDockGrid": {},
+   "capturedTotal": 18,
+   "capturedByOriginTag": {
+    "img": 18
+   },
+   "timing": {
+    "t0": {
+     "msAfterOpen": 2025,
+     "forcedOk": true,
+     "syncCount": 18,
+     "badge": "18"
+    },
+    "t15idle": {
+     "passiveUnion": 18,
+     "appends": 0,
+     "appendItems": 0,
+     "badge": "18"
+    },
+    "afterScroll3": {
+     "scrollY": 0,
+     "passiveUnion": 18,
+     "appends": 0,
+     "appendItems": 0,
+     "badge": "18"
+    },
+    "final": {
+     "msAfterOpen": 43417,
+     "forcedUnion": 18,
+     "syncs": 5,
+     "appends": 0,
+     "appendItems": 0,
+     "badge": "18",
+     "dockImgEls": 19
+    }
+   },
+   "closedShadow": {
+    "closedRoots": 0,
+    "openRoots": 0,
+    "mediaInClosed": {
+     "IMG": 0,
+     "VIDEO": 0,
+     "CANVAS": 0
+    },
+    "closedHosts": {}
+   },
+   "iframesVisible": []
+  },
+  {
+   "variant": "pinterest-ideas",
+   "url": "https://br.pinterest.com/ideas/",
+   "headed": false,
+   "title": "Explore o melhor do Pinterest",
+   "finalUrl": "https://br.pinterest.com/ideas/",
+   "httpStatus": 200,
+   "blockSignal": null,
+   "errors": [],
+   "scrollYs": [
+    0,
+    0,
+    0
+   ],
+   "renderedMedia": 13,
+   "byKind": {
+    "img": 13
+   },
+   "inlineSvgVisible": 0,
+   "matched": 13,
+   "matchedPct": 100,
+   "missed": 0,
+   "missCategories": {},
+   "matchLevels": {
+    "elementId": 13
+   },
+   "matchedOnlyAfterForcedRescan": 0,
+   "matchedButHiddenInDockGrid": {},
+   "capturedTotal": 18,
+   "capturedByOriginTag": {
+    "img": 18
+   },
+   "timing": {
+    "t0": {
+     "msAfterOpen": 2033,
+     "forcedOk": true,
+     "syncCount": 18,
+     "badge": "18"
+    },
+    "t15idle": {
+     "passiveUnion": 18,
+     "appends": 0,
+     "appendItems": 0,
+     "badge": "18"
+    },
+    "afterScroll3": {
+     "scrollY": 0,
+     "passiveUnion": 18,
+     "appends": 0,
+     "appendItems": 0,
+     "badge": "18"
+    },
+    "final": {
+     "msAfterOpen": 43358,
+     "forcedUnion": 18,
+     "syncs": 5,
+     "appends": 0,
+     "appendItems": 0,
+     "badge": "18",
+     "dockImgEls": 18
+    }
+   },
+   "closedShadow": {
+    "closedRoots": 0,
+    "openRoots": 0,
+    "mediaInClosed": {
+     "IMG": 0,
+     "VIDEO": 0,
+     "CANVAS": 0
+    },
+    "closedHosts": {}
+   },
+   "iframesVisible": []
+  },
+  {
+   "variant": "reddit-brasil",
+   "url": "https://www.reddit.com/r/brasil/",
+   "headed": false,
+   "title": "Brasil é terra indígena",
+   "finalUrl": "https://www.reddit.com/r/brasil/?solution=41a9a8c9c485a15941a9a8c9c485a159&js_challenge=1&jsc_token=7afd7253fec22262ff1c52b1703fe9ecc614e3dbe15aa2d327886786a2441c3d&jsc_orig_r=",
+   "httpStatus": 200,
+   "blockSignal": null,
+   "errors": [],
+   "scrollYs": [
+    0,
+    900,
+    1800
+   ],
+   "renderedMedia": 13,
+   "byKind": {
+    "bg": 6,
+    "img": 5,
+    "video": 2
+   },
+   "inlineSvgVisible": 0,
+   "matched": 6,
+   "matchedPct": 46.2,
+   "missed": 7,
+   "missCategories": {
+    "in-shadow-dom": 5,
+    "in-shadow-dom (video; so o poster foi capturado como img)": 2
+   },
+   "matchLevels": {
+    "elementId": 4,
+    "exact": 2
+   },
+   "matchedOnlyAfterForcedRescan": 0,
+   "matchedButHiddenInDockGrid": {},
+   "capturedTotal": 167,
+   "capturedByOriginTag": {
+    "hls_stream": 4,
+    "network_video": 8,
+    "img": 154,
+    "background": 1
+   },
+   "timing": {
+    "t0": {
+     "msAfterOpen": 2408,
+     "forcedOk": true,
+     "syncCount": 167,
+     "badge": "167"
+    },
+    "t15idle": {
+     "passiveUnion": 167,
+     "appends": 0,
+     "appendItems": 0,
+     "badge": "167"
+    },
+    "afterScroll3": {
+     "scrollY": 2692,
+     "passiveUnion": 167,
+     "appends": 0,
+     "appendItems": 0,
+     "badge": "167"
+    },
+    "final": {
+     "msAfterOpen": 44112,
+     "forcedUnion": 167,
+     "syncs": 7,
+     "appends": 0,
+     "appendItems": 0,
+     "badge": "167",
+     "dockImgEls": 68
+    }
+   },
+   "closedShadow": {
+    "closedRoots": 0,
+    "openRoots": 1319,
+    "mediaInClosed": {
+     "IMG": 0,
+     "VIDEO": 0,
+     "CANVAS": 0
+    },
+    "closedHosts": {}
+   },
+   "iframesVisible": []
+  },
+  {
+   "variant": "reddit-earthporn-top",
+   "url": "https://www.reddit.com/r/EarthPorn/top/?t=week",
+   "headed": false,
+   "title": "EarthPorn: Amazing images of light and landscape",
+   "finalUrl": "https://www.reddit.com/r/EarthPorn/top/?solution=df36ea4fa42abd39df36ea4fa42abd39&js_challenge=1&jsc_token=7afd7253fec22262ff1c52b1703fe9ec38a0b95c322346c8ae847e2226d8c810&jsc_orig_r=&t=week",
+   "httpStatus": 200,
+   "blockSignal": null,
+   "errors": [],
+   "scrollYs": [
+    0,
+    900,
+    1800
+   ],
+   "renderedMedia": 13,
+   "byKind": {
+    "bg": 1,
+    "img": 12
+   },
+   "inlineSvgVisible": 0,
+   "matched": 13,
+   "matchedPct": 100,
+   "missed": 0,
+   "missCategories": {},
+   "matchLevels": {
+    "elementId": 8,
+    "exact": 5
+   },
+   "matchedOnlyAfterForcedRescan": 0,
+   "matchedButHiddenInDockGrid": {},
+   "capturedTotal": 80,
+   "capturedByOriginTag": {
+    "hls_stream": 1,
+    "network_video": 3,
+    "img": 75,
+    "background": 1
+   },
+   "timing": {
+    "t0": {
+     "msAfterOpen": 2262,
+     "forcedOk": true,
+     "syncCount": 80,
+     "badge": "80"
+    },
+    "t15idle": {
+     "passiveUnion": 80,
+     "appends": 0,
+     "appendItems": 0,
+     "badge": "80"
+    },
+    "afterScroll3": {
+     "scrollY": 2700,
+     "passiveUnion": 80,
+     "appends": 0,
+     "appendItems": 0,
+     "badge": "80"
+    },
+    "final": {
+     "msAfterOpen": 43860,
+     "forcedUnion": 80,
+     "syncs": 7,
+     "appends": 0,
+     "appendItems": 0,
+     "badge": "80",
+     "dockImgEls": 67
+    }
+   },
+   "closedShadow": {
+    "closedRoots": 0,
+    "openRoots": 1153,
+    "mediaInClosed": {
+     "IMG": 0,
+     "VIDEO": 0,
+     "CANVAS": 0
+    },
+    "closedHosts": {}
+   },
+   "iframesVisible": []
+  },
+  {
+   "variant": "reddit-pics",
+   "url": "https://www.reddit.com/r/pics/",
+   "headed": false,
+   "title": "Reddit Pics",
+   "finalUrl": "https://www.reddit.com/r/pics/?solution=daac9ab30876144ddaac9ab30876144d&js_challenge=1&jsc_token=7afd7253fec22262ff1c52b1703fe9ecfdecffc4d58f677a7f7fbf0fda3b4c60&jsc_orig_r=",
+   "httpStatus": 200,
+   "blockSignal": null,
+   "errors": [],
+   "scrollYs": [
+    0,
+    900,
+    1800
+   ],
+   "renderedMedia": 10,
+   "byKind": {
+    "bg": 1,
+    "img": 8,
+    "video": 1
+   },
+   "inlineSvgVisible": 0,
+   "matched": 9,
+   "matchedPct": 90,
+   "missed": 1,
+   "missCategories": {
+    "in-shadow-dom (video; so o poster foi capturado como img)": 1
+   },
+   "matchLevels": {
+    "elementId": 5,
+    "exact": 4
+   },
+   "matchedOnlyAfterForcedRescan": 0,
+   "matchedButHiddenInDockGrid": {},
+   "capturedTotal": 97,
+   "capturedByOriginTag": {
+    "hls_stream": 1,
+    "network_video": 3,
+    "img": 92,
+    "background": 1
+   },
+   "timing": {
+    "t0": {
+     "msAfterOpen": 2387,
+     "forcedOk": true,
+     "syncCount": 97,
+     "badge": "97"
+    },
+    "t15idle": {
+     "passiveUnion": 97,
+     "appends": 0,
+     "appendItems": 0,
+     "badge": "97"
+    },
+    "afterScroll3": {
+     "scrollY": 2700,
+     "passiveUnion": 97,
+     "appends": 0,
+     "appendItems": 0,
+     "badge": "97"
+    },
+    "final": {
+     "msAfterOpen": 43830,
+     "forcedUnion": 97,
+     "syncs": 7,
+     "appends": 0,
+     "appendItems": 0,
+     "badge": "97",
+     "dockImgEls": 84
+    }
+   },
+   "closedShadow": {
+    "closedRoots": 0,
+    "openRoots": 1184,
+    "mediaInClosed": {
+     "IMG": 0,
+     "VIDEO": 0,
+     "CANVAS": 0
+    },
+    "closedHosts": {}
+   },
+   "iframesVisible": []
+  },
+  {
+   "variant": "tiktok-nasa",
+   "url": "https://www.tiktok.com/@nasa",
+   "headed": false,
+   "title": "NASA (@nasa) | TikTok",
+   "finalUrl": "https://www.tiktok.com/@nasa",
+   "httpStatus": 200,
+   "blockSignal": null,
+   "errors": [],
+   "scrollYs": [
+    0,
+    0,
+    0
+   ],
+   "renderedMedia": 3,
+   "byKind": {
+    "img": 3
+   },
+   "inlineSvgVisible": 1,
+   "matched": 3,
+   "matchedPct": 100,
+   "missed": 0,
+   "missCategories": {},
+   "matchLevels": {
+    "elementId": 3
+   },
+   "matchedOnlyAfterForcedRescan": 0,
+   "matchedButHiddenInDockGrid": {},
+   "capturedTotal": 4,
+   "capturedByOriginTag": {
+    "network_video": 1,
+    "img": 3
+   },
+   "timing": {
+    "t0": {
+     "msAfterOpen": 2040,
+     "forcedOk": true,
+     "syncCount": 4,
+     "badge": "4"
+    },
+    "t15idle": {
+     "passiveUnion": 4,
+     "appends": 0,
+     "appendItems": 0,
+     "badge": "4"
+    },
+    "afterScroll3": {
+     "scrollY": 0,
+     "passiveUnion": 4,
+     "appends": 0,
+     "appendItems": 0,
+     "badge": "4"
+    },
+    "final": {
+     "msAfterOpen": 43315,
+     "forcedUnion": 4,
+     "syncs": 5,
+     "appends": 0,
+     "appendItems": 0,
+     "badge": "4",
+     "dockImgEls": 3
+    }
+   },
+   "closedShadow": {
+    "closedRoots": 0,
+    "openRoots": 2,
+    "mediaInClosed": {
+     "IMG": 0,
+     "VIDEO": 0,
+     "CANVAS": 0
+    },
+    "closedHosts": {}
+   },
+   "iframesVisible": []
+  },
+  {
+   "variant": "tumblr-trending",
+   "url": "https://www.tumblr.com/explore/trending",
+   "headed": false,
+   "title": "Tumblr",
+   "finalUrl": "https://www.tumblr.com/explore/trending",
+   "httpStatus": 200,
+   "blockSignal": null,
+   "errors": [],
+   "scrollYs": [
+    0,
+    900,
+    1800
+   ],
+   "renderedMedia": 14,
+   "byKind": {
+    "img": 14
+   },
+   "inlineSvgVisible": 0,
+   "matched": 14,
+   "matchedPct": 100,
+   "missed": 0,
+   "missCategories": {},
+   "matchLevels": {
+    "elementId": 14
+   },
+   "matchedOnlyAfterForcedRescan": 0,
+   "matchedButHiddenInDockGrid": {
+    "dock-minSize-80": 4
+   },
+   "capturedTotal": 72,
+   "capturedByOriginTag": {
+    "img": 72
+   },
+   "timing": {
+    "t0": {
+     "msAfterOpen": 2400,
+     "forcedOk": true,
+     "syncCount": 72,
+     "badge": "72"
+    },
+    "t15idle": {
+     "passiveUnion": 72,
+     "appends": 0,
+     "appendItems": 0,
+     "badge": "72"
+    },
+    "afterScroll3": {
+     "scrollY": 2700,
+     "passiveUnion": 72,
+     "appends": 0,
+     "appendItems": 0,
+     "badge": "72"
+    },
+    "final": {
+     "msAfterOpen": 45044,
+     "forcedUnion": 72,
+     "syncs": 5,
+     "appends": 0,
+     "appendItems": 0,
+     "badge": "72",
+     "dockImgEls": 40
+    }
+   },
+   "closedShadow": {
+    "closedRoots": 0,
+    "openRoots": 0,
+    "mediaInClosed": {
+     "IMG": 0,
+     "VIDEO": 0,
+     "CANVAS": 0
+    },
+    "closedHosts": {}
+   },
+   "iframesVisible": []
+  },
+  {
+   "variant": "unsplash",
+   "url": "https://unsplash.com/",
+   "headed": false,
+   "title": "Lindas imagens e fotos gratuitas | Unsplash",
+   "finalUrl": "https://unsplash.com/pt-br",
+   "httpStatus": 200,
+   "blockSignal": null,
+   "errors": [],
+   "scrollYs": [
+    0,
+    900,
+    1800
+   ],
+   "renderedMedia": 35,
+   "byKind": {
+    "img": 18,
+    "bg": 17
+   },
+   "inlineSvgVisible": 0,
+   "matched": 35,
+   "matchedPct": 100,
+   "missed": 0,
+   "missCategories": {},
+   "matchLevels": {
+    "elementId": 35
+   },
+   "matchedOnlyAfterForcedRescan": 0,
+   "matchedButHiddenInDockGrid": {},
+   "capturedTotal": 93,
+   "capturedByOriginTag": {
+    "img": 93
+   },
+   "timing": {
+    "t0": {
+     "msAfterOpen": 2151,
+     "forcedOk": true,
+     "syncCount": 93,
+     "badge": "93"
+    },
+    "t15idle": {
+     "passiveUnion": 93,
+     "appends": 0,
+     "appendItems": 0,
+     "badge": "93"
+    },
+    "afterScroll3": {
+     "scrollY": 2700,
+     "passiveUnion": 93,
+     "appends": 0,
+     "appendItems": 0,
+     "badge": "93"
+    },
+    "final": {
+     "msAfterOpen": 43652,
+     "forcedUnion": 93,
+     "syncs": 5,
+     "appends": 0,
+     "appendItems": 0,
+     "badge": "93",
+     "dockImgEls": 50
+    }
+   },
+   "closedShadow": {
+    "closedRoots": 0,
+    "openRoots": 0,
+    "mediaInClosed": {
+     "IMG": 0,
+     "VIDEO": 0,
+     "CANVAS": 0
+    },
+    "closedHosts": {}
+   },
+   "iframesVisible": []
+  },
+  {
+   "variant": "wikipedia-brasil",
+   "url": "https://pt.wikipedia.org/wiki/Brasil",
+   "headed": false,
+   "title": "Brasil – Wikipédia, a enciclopédia livre",
+   "finalUrl": "https://pt.wikipedia.org/wiki/Brasil",
+   "httpStatus": 200,
+   "blockSignal": null,
+   "errors": [],
+   "scrollYs": [
+    0,
+    900,
+    1800
+   ],
+   "renderedMedia": 6,
+   "byKind": {
+    "img": 6
+   },
+   "inlineSvgVisible": 0,
+   "matched": 6,
+   "matchedPct": 100,
+   "missed": 0,
+   "missCategories": {},
+   "matchLevels": {
+    "elementId": 6
+   },
+   "matchedOnlyAfterForcedRescan": 0,
+   "matchedButHiddenInDockGrid": {
+    "dock-dedup-origin+path": 1
+   },
+   "capturedTotal": 97,
+   "capturedByOriginTag": {
+    "img": 94,
+    "background": 3
+   },
+   "timing": {
+    "t0": {
+     "msAfterOpen": 2270,
+     "forcedOk": true,
+     "syncCount": 95,
+     "badge": "95"
+    },
+    "t15idle": {
+     "passiveUnion": 95,
+     "appends": 0,
+     "appendItems": 0,
+     "badge": "95"
+    },
+    "afterScroll3": {
+     "scrollY": 2700,
+     "passiveUnion": 96,
+     "appends": 1,
+     "appendItems": 1,
+     "badge": "96"
+    },
+    "final": {
+     "msAfterOpen": 43859,
+     "forcedUnion": 97,
+     "syncs": 7,
+     "appends": 2,
+     "appendItems": 2,
+     "badge": "97",
+     "dockImgEls": 79
+    }
+   },
+   "closedShadow": {
+    "closedRoots": 0,
+    "openRoots": 0,
+    "mediaInClosed": {
+     "IMG": 0,
+     "VIDEO": 0,
+     "CANVAS": 0
+    },
+    "closedHosts": {}
+   },
+   "iframesVisible": []
+  },
+  {
+   "variant": "x-nasa",
+   "url": "https://x.com/NASA",
+   "headed": false,
+   "title": "NASA (@NASA) / X",
+   "finalUrl": "https://x.com/NASA",
+   "httpStatus": 200,
+   "blockSignal": null,
+   "errors": [],
+   "scrollYs": [
+    0,
+    900,
+    1800
+   ],
+   "renderedMedia": 9,
+   "byKind": {
+    "img": 8,
+    "svgimage": 1
+   },
+   "inlineSvgVisible": 1,
+   "matched": 8,
+   "matchedPct": 88.9,
+   "missed": 1,
+   "missCategories": {
+    "svg-image-element": 1
+   },
+   "matchLevels": {
+    "elementId": 8
+   },
+   "matchedOnlyAfterForcedRescan": 0,
+   "matchedButHiddenInDockGrid": {},
+   "capturedTotal": 9,
+   "capturedByOriginTag": {
+    "img": 9
+   },
+   "timing": {
+    "t0": {
+     "msAfterOpen": 2047,
+     "forcedOk": true,
+     "syncCount": 9,
+     "badge": "9"
+    },
+    "t15idle": {
+     "passiveUnion": 9,
+     "appends": 0,
+     "appendItems": 0,
+     "badge": "9"
+    },
+    "afterScroll3": {
+     "scrollY": 2562,
+     "passiveUnion": 9,
+     "appends": 0,
+     "appendItems": 0,
+     "badge": "9"
+    },
+    "final": {
+     "msAfterOpen": 43503,
+     "forcedUnion": 9,
+     "syncs": 5,
+     "appends": 0,
+     "appendItems": 0,
+     "badge": "9",
+     "dockImgEls": 9
+    }
+   },
+   "closedShadow": {
+    "closedRoots": 0,
+    "openRoots": 0,
+    "mediaInClosed": {
+     "IMG": 0,
+     "VIDEO": 0,
+     "CANVAS": 0
+    },
+    "closedHosts": {}
+   },
+   "iframesVisible": []
+  },
+  {
+   "variant": "youtube-home-headed",
+   "url": "https://www.youtube.com/",
+   "headed": true,
+   "title": "YouTube",
+   "finalUrl": "https://www.youtube.com/",
+   "httpStatus": 200,
+   "blockSignal": null,
+   "errors": [],
+   "scrollYs": [
+    0,
+    900,
+    1800
+   ],
+   "renderedMedia": 12,
+   "byKind": {
+    "img": 10,
+    "video": 2
+   },
+   "inlineSvgVisible": 0,
+   "matched": 8,
+   "matchedPct": 66.7,
+   "missed": 4,
+   "missCategories": {
+    "filtered-as-tracking": 2,
+    "youtube-video-element-not-scanned": 2
+   },
+   "matchLevels": {
+    "elementId": 8
+   },
+   "matchedOnlyAfterForcedRescan": 0,
+   "matchedButHiddenInDockGrid": {},
+   "capturedTotal": 47,
+   "capturedByOriginTag": {
+    "img": 24,
+    "youtube_video": 23
+   },
+   "timing": {
+    "t0": {
+     "msAfterOpen": 2222,
+     "forcedOk": true,
+     "syncCount": 0,
+     "badge": ""
+    },
+    "t15idle": {
+     "passiveUnion": 13,
+     "appends": 0,
+     "appendItems": 0,
+     "badge": "13"
+    },
+    "afterScroll3": {
+     "scrollY": 2700,
+     "passiveUnion": 46,
+     "appends": 4,
+     "appendItems": 33,
+     "badge": "46"
+    },
+    "final": {
+     "msAfterOpen": 43659,
+     "forcedUnion": 47,
+     "syncs": 9,
+     "appends": 5,
+     "appendItems": 34,
+     "badge": "47",
+     "dockImgEls": 36
+    }
+   },
+   "closedShadow": {
+    "closedRoots": 0,
+    "openRoots": 0,
+    "mediaInClosed": {
+     "IMG": 0,
+     "VIDEO": 0,
+     "CANVAS": 0
+    },
+    "closedHosts": {}
+   },
+   "iframesVisible": []
+  },
+  {
+   "variant": "youtube-home",
+   "url": "https://www.youtube.com/",
+   "headed": false,
+   "title": "YouTube",
+   "finalUrl": "https://www.youtube.com/",
+   "httpStatus": 200,
+   "blockSignal": null,
+   "errors": [],
+   "scrollYs": [
+    0,
+    0,
+    0
+   ],
+   "renderedMedia": 0,
+   "byKind": {},
+   "inlineSvgVisible": 0,
+   "matched": 0,
+   "matchedPct": null,
+   "missed": 0,
+   "missCategories": {},
+   "matchLevels": {},
+   "matchedOnlyAfterForcedRescan": 0,
+   "matchedButHiddenInDockGrid": {},
+   "capturedTotal": 0,
+   "capturedByOriginTag": {},
+   "timing": {
+    "t0": {
+     "msAfterOpen": 2152,
+     "forcedOk": true,
+     "syncCount": 0,
+     "badge": ""
+    },
+    "t15idle": {
+     "passiveUnion": 0,
+     "appends": 0,
+     "appendItems": 0,
+     "badge": ""
+    },
+    "afterScroll3": {
+     "scrollY": 0,
+     "passiveUnion": 0,
+     "appends": 0,
+     "appendItems": 0,
+     "badge": ""
+    },
+    "final": {
+     "msAfterOpen": 43371,
+     "forcedUnion": 0,
+     "syncs": 5,
+     "appends": 0,
+     "appendItems": 0,
+     "badge": "",
+     "dockImgEls": 0
+    }
+   },
+   "closedShadow": {
+    "closedRoots": 0,
+    "openRoots": 0,
+    "mediaInClosed": {
+     "IMG": 0,
+     "VIDEO": 0,
+     "CANVAS": 0
+    },
+    "closedHosts": {}
+   },
+   "iframesVisible": []
+  },
+  {
+   "variant": "youtube-watch",
+   "url": "https://www.youtube.com/watch?v=jNQXAC9IVRw",
+   "headed": false,
+   "title": "Me at the zoo - YouTube",
+   "finalUrl": "https://www.youtube.com/watch?v=jNQXAC9IVRw",
+   "httpStatus": 200,
+   "blockSignal": null,
+   "errors": [],
+   "scrollYs": [
+    0,
+    900,
+    1800
+   ],
+   "renderedMedia": 19,
+   "byKind": {
+    "bg": 1,
+    "img": 18
+   },
+   "inlineSvgVisible": 0,
+   "matched": 19,
+   "matchedPct": 100,
+   "missed": 0,
+   "missCategories": {},
+   "matchLevels": {
+    "elementId": 19
+   },
+   "matchedOnlyAfterForcedRescan": 0,
+   "matchedButHiddenInDockGrid": {},
+   "capturedTotal": 78,
+   "capturedByOriginTag": {
+    "img": 64,
+    "youtube_video": 1,
+    "background": 13
+   },
+   "timing": {
+    "t0": {
+     "msAfterOpen": 2389,
+     "forcedOk": true,
+     "syncCount": 78,
+     "badge": "78"
+    },
+    "t15idle": {
+     "passiveUnion": 78,
+     "appends": 0,
+     "appendItems": 0,
+     "badge": "78"
+    },
+    "afterScroll3": {
+     "scrollY": 2700,
+     "passiveUnion": 78,
+     "appends": 0,
+     "appendItems": 0,
+     "badge": "78"
+    },
+    "final": {
+     "msAfterOpen": 44125,
+     "forcedUnion": 78,
+     "syncs": 5,
+     "appends": 0,
+     "appendItems": 0,
+     "badge": "78",
+     "dockImgEls": 75
+    }
+   },
+   "closedShadow": {
+    "closedRoots": 0,
+    "openRoots": 0,
+    "mediaInClosed": {
+     "IMG": 0,
+     "VIDEO": 0,
+     "CANVAS": 0
+    },
+    "closedHosts": {}
+   },
+   "iframesVisible": []
+  }
+ ],
+ "crossSiteMissCategories": [
+  {
+   "category": "cross-origin-iframe [anuncio]",
+   "items": 19,
+   "sites": [
+    "9gag",
+    "g1"
+   ]
+  },
+  {
+   "category": "iframe-same-origin (content script so no top frame) [anuncio]",
+   "items": 16,
+   "sites": [
+    "9gag",
+    "g1",
+    "imgur"
+   ]
+  },
+  {
+   "category": "in-shadow-dom",
+   "items": 7,
+   "sites": [
+    "mercadolivre",
+    "reddit-brasil"
+   ]
+  },
+  {
+   "category": "canvas-other",
+   "items": 4,
+   "sites": [
+    "instagram-nasa"
+   ]
+  },
+  {
+   "category": "in-shadow-dom (video; so o poster foi capturado como img)",
+   "items": 3,
+   "sites": [
+    "reddit-brasil",
+    "reddit-pics"
+   ]
+  },
+  {
+   "category": "pseudo-element-background",
+   "items": 2,
+   "sites": [
+    "g1"
+   ]
+  },
+  {
+   "category": "filtered-as-tracking",
+   "items": 2,
+   "sites": [
+    "youtube-home-headed"
+   ]
+  },
+  {
+   "category": "youtube-video-element-not-scanned",
+   "items": 2,
+   "sites": [
+    "youtube-home-headed"
+   ]
+  },
+  {
+   "category": "unknown",
+   "items": 1,
+   "sites": [
+    "artstation"
+   ]
+  },
+  {
+   "category": "css-background-multi-layer (nao comeca com url()",
+   "items": 1,
+   "sites": [
+    "imgur"
+   ]
+  },
+  {
+   "category": "svg-image-element",
+   "items": 1,
+   "sites": [
+    "x-nasa"
+   ]
+  }
+ ],
+ "samples": {
+  "iframe-same-origin (content script so no top frame) [anuncio]": [
+   {
+    "site": "9gag",
+    "pos": 0,
+    "url": "https://s0.2mdn.net/simgad/13744454440772021439",
+    "path": "div > div > div#ad_unit > div#DfaVisibilityIdentifier_.GoogleActiveViewElement > div#gcc_NyKoasfJEZvw-LAP1KSf.GoogleCreativeContainerC > a#img_anch_CIfB4KDA7pYDFRs > img",
+    "box": {
+     "x": 0,
+     "y": 40,
+     "w": 970,
+     "h": 250,
+     "elW": 970,
+     "elH": 250
+    },
+    "raw": {
+     "currentSrc": "https://s0.2mdn.net/simgad/13744454440772021439",
+     "srcset": [],
+     "dataAttrs": {},
+     "urls": [],
+     "frameUrl": "about:blank",
+     "complete": true,
+     "loading": "auto"
+    },
+    "late": {
+     "matched": null,
+     "connected": null,
+     "nexusIdNow": null,
+     "naturalWidthNow": null
+    }
+   },
+   {
+    "site": "9gag",
+    "pos": 0,
+    "url": "https://s0.2mdn.net/simgad/13744454440772021439",
+    "path": "div > div > div#ad_unit > div#DfaVisibilityIdentifier_.GoogleActiveViewElement > div#gcc_NyKoav2vIPKf-LAP0evv.GoogleCreativeContainerC > a#img_anch_CL2n76DA7pYDFfI > img",
+    "box": {
+     "x": 0,
+     "y": 60,
+     "w": 970,
+     "h": 250,
+     "elW": 970,
+     "elH": 250
+    },
+    "raw": {
+     "currentSrc": "https://s0.2mdn.net/simgad/13744454440772021439",
+     "srcset": [],
+     "dataAttrs": {},
+     "urls": [],
+     "frameUrl": "about:blank",
+     "complete": true,
+     "loading": "auto"
+    },
+    "late": {
+     "matched": null,
+     "connected": null,
+     "nexusIdNow": null,
+     "naturalWidthNow": null
+    }
+   },
+   {
+    "site": "9gag",
+    "pos": 0,
+    "url": "https://s0.2mdn.net/simgad/13744454440772021439",
+    "path": "div > div > div#ad_unit > div#DfaVisibilityIdentifier_.GoogleActiveViewElement > div#gcc_OCKoapCPA6vB9cYPt-qH.GoogleCreativeContainerC > a#img_anch_CJCLj6HA7pYDFat > img",
+    "box": {
+     "x": 0,
+     "y": 80,
+     "w": 970,
+     "h": 250,
+     "elW": 970,
+     "elH": 250
+    },
+    "raw": {
+     "currentSrc": "https://s0.2mdn.net/simgad/13744454440772021439",
+     "srcset": [],
+     "dataAttrs": {},
+     "urls": [],
+     "frameUrl": "about:blank",
+     "complete": true,
+     "loading": "auto"
+    },
+    "late": {
+     "matched": null,
+     "connected": null,
+     "nexusIdNow": null,
+     "naturalWidthNow": null
+    }
+   },
+   {
+    "site": "9gag",
+    "pos": 0,
+    "url": "https://s0.2mdn.net/simgad/13744454440772021439",
+    "path": "div > div > div#ad_unit > div#DfaVisibilityIdentifier_.GoogleActiveViewElement > div#gcc_OCKoauuSE_LUhuMP9cfa.GoogleCreativeContainerC > a#img_anch_COuOn6HA7pYDFXK > img",
+    "box": {
+     "x": 0,
+     "y": 100,
+     "w": 970,
+     "h": 250,
+     "elW": 970,
+     "elH": 250
+    },
+    "raw": {
+     "currentSrc": "https://s0.2mdn.net/simgad/13744454440772021439",
+     "srcset": [],
+     "dataAttrs": {},
+     "urls": [],
+     "frameUrl": "about:blank",
+     "complete": true,
+     "loading": "auto"
+    },
+    "late": {
+     "matched": null,
+     "connected": null,
+     "nexusIdNow": null,
+     "naturalWidthNow": null
+    }
+   },
+   {
+    "site": "g1",
+    "pos": 2,
+    "url": "https://tpc.googlesyndication.com/daca_images/simgad/11227813315736018272",
+    "path": "html.i-amphtml-inabox > body.amp-animate > div#google_center_div > div#google_image_div > a#aw0 > amp-img.img_ad > img.i-amphtml-fill-content",
+    "box": {
+     "x": 990,
+     "y": 145,
+     "w": 300,
+     "h": 600,
+     "elW": 300,
+     "elH": 600
+    },
+    "raw": {
+     "currentSrc": "https://tpc.googlesyndication.com/daca_images/simgad/11227813315736018272",
+     "srcset": [],
+     "dataAttrs": {},
+     "urls": [],
+     "frameUrl": "https://g1.globo.com/",
+     "complete": true,
+     "loading": "auto"
+    },
+    "late": {
+     "matched": null,
+     "connected": null,
+     "nexusIdNow": null,
+     "naturalWidthNow": null
+    }
+   },
+   {
+    "site": "g1",
+    "pos": 2,
+    "url": "data:image/png;len=306;h=62d0fc5;head=data:image/png;base64,iVBORw0KGgoAAAANSU",
+    "path": "html.i-amphtml-inabox > body.amp-animate > div",
+    "box": {
+     "x": 990,
+     "y": 145,
+     "w": 300,
+     "h": 600,
+     "elW": 300,
+     "elH": 600
+    },
+    "raw": {
+     "currentSrc": "",
+     "srcset": [],
+     "urls": [
+      "data:image/png;len=306;h=62d0fc5;head=data:image/png;base64,iVBORw0KGgoAAAANSU"
+     ],
+     "frameUrl": "https://g1.globo.com/"
+    },
+    "late": {
+     "matched": null,
+     "connected": null,
+     "nexusIdNow": null,
+     "naturalWidthNow": null
+    }
+   },
+   {
+    "site": "imgur",
+    "pos": 0,
+    "url": "https://tpc.googlesyndication.com/simgad/16018661096478008014",
+    "path": "html > body.jar > div#google_image_div.GoogleActiveViewElement > a#aw0 > img.img_ad",
+    "box": {
+     "x": 1044,
+     "y": 349,
+     "w": 300,
+     "h": 250,
+     "elW": 300,
+     "elH": 250
+    },
+    "raw": {
+     "currentSrc": "https://tpc.googlesyndication.com/simgad/16018661096478008014",
+     "srcset": [],
+     "dataAttrs": {},
+     "urls": [],
+     "frameUrl": "about:blank",
+     "complete": true,
+     "loading": "auto"
+    },
+    "late": {
+     "matched": null,
+     "connected": null,
+     "nexusIdNow": null,
+     "naturalWidthNow": null
+    }
+   },
+   {
+    "site": "imgur",
+    "pos": 0,
+    "url": "data:image/png;len=306;h=dc82c440;head=data:image/png;base64,iVBORw0KGgoAAAANSU",
+    "path": "html > body.jar > div",
+    "box": {
+     "x": 1044,
+     "y": 349,
+     "w": 300,
+     "h": 250,
+     "elW": 300,
+     "elH": 250
+    },
+    "raw": {
+     "currentSrc": "",
+     "srcset": [],
+     "urls": [
+      "data:image/png;len=306;h=dc82c440;head=data:image/png;base64,iVBORw0KGgoAAAANSU"
+     ],
+     "frameUrl": "about:blank"
+    },
+    "late": {
+     "matched": null,
+     "connected": null,
+     "nexusIdNow": null,
+     "naturalWidthNow": null
+    }
+   },
+   {
+    "site": "imgur",
+    "pos": 1,
+    "url": "https://tpc.googlesyndication.com/simgad/18101237940862756949",
+    "path": "html > body.jar > div#google_image_div.GoogleActiveViewElement > a#aw0 > img.img_ad",
+    "box": {
+     "x": 96,
+     "y": 365,
+     "w": 300,
+     "h": 250,
+     "elW": 300,
+     "elH": 250
+    },
+    "raw": {
+     "currentSrc": "https://tpc.googlesyndication.com/simgad/18101237940862756949",
+     "srcset": [],
+     "dataAttrs": {},
+     "urls": [],
+     "frameUrl": "about:blank",
+     "complete": true,
+     "loading": "auto"
+    },
+    "late": {
+     "matched": null,
+     "connected": null,
+     "nexusIdNow": null,
+     "naturalWidthNow": null
+    }
+   },
+   {
+    "site": "imgur",
+    "pos": 1,
+    "url": "data:image/png;len=310;h=63625bb5;head=data:image/png;base64,iVBORw0KGgoAAAANSU",
+    "path": "html > body.jar > div",
+    "box": {
+     "x": 96,
+     "y": 365,
+     "w": 300,
+     "h": 250,
+     "elW": 300,
+     "elH": 250
+    },
+    "raw": {
+     "currentSrc": "",
+     "srcset": [],
+     "urls": [
+      "data:image/png;len=310;h=63625bb5;head=data:image/png;base64,iVBORw0KGgoAAAANSU"
+     ],
+     "frameUrl": "about:blank"
+    },
+    "late": {
+     "matched": null,
+     "connected": null,
+     "nexusIdNow": null,
+     "naturalWidthNow": null
+    }
+   },
+   {
+    "site": "imgur",
+    "pos": 2,
+    "url": "https://tpc.googlesyndication.com/simgad/6035735863775111925",
+    "path": "html > body.jar > div#google_image_div.GoogleActiveViewElement > a#aw0 > img.img_ad",
+    "box": {
+     "x": 412,
+     "y": 40,
+     "w": 300,
+     "h": 250,
+     "elW": 300,
+     "elH": 250
+    },
+    "raw": {
+     "currentSrc": "https://tpc.googlesyndication.com/simgad/6035735863775111925",
+     "srcset": [],
+     "dataAttrs": {},
+     "urls": [],
+     "frameUrl": "about:blank",
+     "complete": true,
+     "loading": "auto"
+    },
+    "late": {
+     "matched": null,
+     "connected": null,
+     "nexusIdNow": null,
+     "naturalWidthNow": null
+    }
+   },
+   {
+    "site": "imgur",
+    "pos": 2,
+    "url": "data:image/png;len=314;h=82ddea9b;head=data:image/png;base64,iVBORw0KGgoAAAANSU",
+    "path": "html > body.jar > div",
+    "box": {
+     "x": 412,
+     "y": 40,
+     "w": 300,
+     "h": 250,
+     "elW": 300,
+     "elH": 250
+    },
+    "raw": {
+     "currentSrc": "",
+     "srcset": [],
+     "urls": [
+      "data:image/png;len=314;h=82ddea9b;head=data:image/png;base64,iVBORw0KGgoAAAANSU"
+     ],
+     "frameUrl": "about:blank"
+    },
+    "late": {
+     "matched": null,
+     "connected": null,
+     "nexusIdNow": null,
+     "naturalWidthNow": null
+    }
+   },
+   {
+    "site": "imgur",
+    "pos": 2,
+    "url": "https://tpc.googlesyndication.com/simgad/17291675079406641818",
+    "path": "html > body.jar > div#google_image_div.GoogleActiveViewElement > a#aw0 > img.img_ad",
+    "box": {
+     "x": 728,
+     "y": 697,
+     "w": 300,
+     "h": 203,
+     "elW": 300,
+     "elH": 600
+    },
+    "raw": {
+     "currentSrc": "https://tpc.googlesyndication.com/simgad/17291675079406641818",
+     "srcset": [],
+     "dataAttrs": {},
+     "urls": [],
+     "frameUrl": "about:blank",
+     "complete": true,
+     "loading": "auto"
+    },
+    "late": {
+     "matched": null,
+     "connected": null,
+     "nexusIdNow": null,
+     "naturalWidthNow": null
+    }
+   },
+   {
+    "site": "imgur",
+    "pos": 2,
+    "url": "data:image/png;len=306;h=60e2e948;head=data:image/png;base64,iVBORw0KGgoAAAANSU",
+    "path": "html > body.jar > div",
+    "box": {
+     "x": 728,
+     "y": 697,
+     "w": 300,
+     "h": 203,
+     "elW": 300,
+     "elH": 600
+    },
+    "raw": {
+     "currentSrc": "",
+     "srcset": [],
+     "urls": [
+      "data:image/png;len=306;h=60e2e948;head=data:image/png;base64,iVBORw0KGgoAAAANSU"
+     ],
+     "frameUrl": "about:blank"
+    },
+    "late": {
+     "matched": null,
+     "connected": null,
+     "nexusIdNow": null,
+     "naturalWidthNow": null
+    }
+   },
+   {
+    "site": "imgur",
+    "pos": 2,
+    "url": "https://s0.2mdn.net/simgad/9328323993554179821",
+    "path": "div.GoogleActiveViewElement > div > div > div#ad_unit > div#gcc_IyGoapGvJPzx1sQPqriK.GoogleCreativeContainerC > a#img_anch_CN-GmJ2_7pYDFfy > img",
+    "box": {
+     "x": 96,
+     "y": 0,
+     "w": 300,
+     "h": 65,
+     "elW": 300,
+     "elH": 600
+    },
+    "raw": {
+     "currentSrc": "https://s0.2mdn.net/simgad/9328323993554179821",
+     "srcset": [],
+     "dataAttrs": {},
+     "urls": [],
+     "frameUrl": "about:blank",
+     "complete": true,
+     "loading": "auto"
+    },
+    "late": {
+     "matched": null,
+     "connected": null,
+     "nexusIdNow": null,
+     "naturalWidthNow": null
+    }
+   },
+   {
+    "site": "imgur",
+    "pos": 2,
+    "url": "data:image/png;len=310;h=4b36404d;head=data:image/png;base64,iVBORw0KGgoAAAANSU",
+    "path": "html > body.jar > div",
+    "box": {
+     "x": 96,
+     "y": 0,
+     "w": 300,
+     "h": 65,
+     "elW": 300,
+     "elH": 600
+    },
+    "raw": {
+     "currentSrc": "",
+     "srcset": [],
+     "urls": [
+      "data:image/png;len=310;h=4b36404d;head=data:image/png;base64,iVBORw0KGgoAAAANSU"
+     ],
+     "frameUrl": "about:blank"
+    },
+    "late": {
+     "matched": null,
+     "connected": null,
+     "nexusIdNow": null,
+     "naturalWidthNow": null
+    }
+   }
+  ],
+  "cross-origin-iframe [anuncio]": [
+   {
+    "site": "9gag",
+    "pos": 0,
+    "url": "https://s0.2mdn.net/dfp/220791/12458031/1754008127311/300x250%209gag%20house%20ad%20test.gif",
+    "path": "html > body > a > img",
+    "box": {
+     "x": 1048,
+     "y": 81,
+     "w": 300,
+     "h": 250,
+     "elW": 300,
+     "elH": 250
+    },
+    "raw": {
+     "currentSrc": "https://s0.2mdn.net/dfp/220791/12458031/1754008127311/300x250%209gag%20house%20ad%20test.gif",
+     "srcset": [],
+     "dataAttrs": {},
+     "urls": [],
+     "frameUrl": "https://s0.2mdn.net/dfp/220791/12458031/1754008127311/index_submit.html",
+     "complete": true,
+     "loading": "auto"
+    },
+    "late": {
+     "matched": null,
+     "connected": null,
+     "nexusIdNow": null,
+     "naturalWidthNow": null
+    }
+   },
+   {
+    "site": "9gag",
+    "pos": 0,
+    "url": "https://s0.2mdn.net/dfp/220791/12458031/1754008844508/oldmeme300x600.gif",
+    "path": "html > body > a > img",
+    "box": {
+     "x": 1048,
+     "y": 354,
+     "w": 300,
+     "h": 546,
+     "elW": 300,
+     "elH": 600
+    },
+    "raw": {
+     "currentSrc": "https://s0.2mdn.net/dfp/220791/12458031/1754008844508/oldmeme300x600.gif",
+     "srcset": [],
+     "dataAttrs": {},
+     "urls": [],
+     "frameUrl": "https://s0.2mdn.net/dfp/220791/12458031/1754008844508/index_300x600.html",
+     "complete": true,
+     "loading": "auto"
+    },
+    "late": {
+     "matched": null,
+     "connected": null,
+     "nexusIdNow": null,
+     "naturalWidthNow": null
+    }
+   },
+   {
+    "site": "g1",
+    "pos": 0,
+    "url": "data:image/png;len=310;h=cec91ae8;head=data:image/png;base64,iVBORw0KGgoAAAANSU",
+    "path": "html > body > span#7413726651138594977843 > div",
+    "box": {
+     "x": 235,
+     "y": 207,
+     "w": 970,
+     "h": 250,
+     "elW": 970,
+     "elH": 250
+    },
+    "raw": {
+     "currentSrc": "",
+     "srcset": [],
+     "urls": [
+      "data:image/png;len=310;h=cec91ae8;head=data:image/png;base64,iVBORw0KGgoAAAANSU"
+     ],
+     "frameUrl": "https://beb4ad5e93a7c592659504a581ce6ae0.safeframe.googlesyndication.com/safeframe/1-0-45/html/container.html"
+    },
+    "late": {
+     "matched": null,
+     "connected": null,
+     "nexusIdNow": null,
+     "naturalWidthNow": null
+    }
+   },
+   {
+    "site": "g1",
+    "pos": 0,
+    "url": "https://cdn.00px.net/rocket/240471/01.png",
+    "path": "html > body > div#ad-banner.ad-banner > a > img#img-01.layer-fixed",
+    "box": {
+     "x": 235,
+     "y": 207,
+     "w": 970,
+     "h": 250,
+     "elW": 970,
+     "elH": 250
+    },
+    "raw": {
+     "currentSrc": "https://cdn.00px.net/rocket/240471/01.png",
+     "srcset": [],
+     "dataAttrs": {},
+     "urls": [],
+     "frameUrl": "",
+     "complete": true,
+     "loading": "auto"
+    },
+    "late": {
+     "matched": null,
+     "connected": null,
+     "nexusIdNow": null,
+     "naturalWidthNow": null
+    }
+   },
+   {
+    "site": "g1",
+    "pos": 0,
+    "url": "https://cdn.00px.net/rocket/240471/02.png",
+    "path": "html > body > div#ad-banner.ad-banner > a > img#img-02.layer-fixed",
+    "box": {
+     "x": 235,
+     "y": 257,
+     "w": 970,
+     "h": 150,
+     "elW": 970,
+     "elH": 150
+    },
+    "raw": {
+     "currentSrc": "https://cdn.00px.net/rocket/240471/02.png",
+     "srcset": [],
+     "dataAttrs": {},
+     "urls": [],
+     "frameUrl": "",
+     "complete": true,
+     "loading": "auto"
+    },
+    "late": {
+     "matched": null,
+     "connected": null,
+     "nexusIdNow": null,
+     "naturalWidthNow": null
+    }
+   },
+   {
+    "site": "g1",
+    "pos": 0,
+    "url": "https://cdn.00px.net/rocket/240471/03.png",
+    "path": "html > body > div#ad-banner.ad-banner > a > img#img-03.layer-fixed",
+    "box": {
+     "x": 235,
+     "y": 257,
+     "w": 970,
+     "h": 150,
+     "elW": 970,
+     "elH": 150
+    },
+    "raw": {
+     "currentSrc": "https://cdn.00px.net/rocket/240471/03.png",
+     "srcset": [],
+     "dataAttrs": {},
+     "urls": [],
+     "frameUrl": "",
+     "complete": true,
+     "loading": "auto"
+    },
+    "late": {
+     "matched": null,
+     "connected": null,
+     "nexusIdNow": null,
+     "naturalWidthNow": null
+    }
+   },
+   {
+    "site": "g1",
+    "pos": 0,
+    "url": "https://cdn.00px.net/rocket/240471/04.png",
+    "path": "html > body > div#ad-banner.ad-banner > a > img#img-04.layer-fixed",
+    "box": {
+     "x": 235,
+     "y": 257,
+     "w": 970,
+     "h": 150,
+     "elW": 970,
+     "elH": 150
+    },
+    "raw": {
+     "currentSrc": "https://cdn.00px.net/rocket/240471/04.png",
+     "srcset": [],
+     "dataAttrs": {},
+     "urls": [],
+     "frameUrl": "",
+     "complete": true,
+     "loading": "auto"
+    },
+    "late": {
+     "matched": null,
+     "connected": null,
+     "nexusIdNow": null,
+     "naturalWidthNow": null
+    }
+   },
+   {
+    "site": "g1",
+    "pos": 0,
+    "url": "https://cdn.00px.net/rocket/240471/05.png",
+    "path": "html > body > div#ad-banner.ad-banner > a > img#img-05.layer-pessoa",
+    "box": {
+     "x": 235,
+     "y": 257,
+     "w": 970,
+     "h": 150,
+     "elW": 970,
+     "elH": 150
+    },
+    "raw": {
+     "currentSrc": "https://cdn.00px.net/rocket/240471/05.png",
+     "srcset": [],
+     "dataAttrs": {},
+     "urls": [],
+     "frameUrl": "",
+     "complete": true,
+     "loading": "auto"
+    },
+    "late": {
+     "matched": null,
+     "connected": null,
+     "nexusIdNow": null,
+     "naturalWidthNow": null
+    }
+   },
+   {
+    "site": "g1",
+    "pos": 0,
+    "url": "https://cdn.00px.net/rocket/240471/08.png",
+    "path": "html > body > div#ad-banner.ad-banner > a > img#img-08.layer-texto",
+    "box": {
+     "x": 235,
+     "y": 257,
+     "w": 970,
+     "h": 150,
+     "elW": 970,
+     "elH": 150
+    },
+    "raw": {
+     "currentSrc": "https://cdn.00px.net/rocket/240471/08.png",
+     "srcset": [],
+     "dataAttrs": {},
+     "urls": [],
+     "frameUrl": "",
+     "complete": true,
+     "loading": "auto"
+    },
+    "late": {
+     "matched": null,
+     "connected": null,
+     "nexusIdNow": null,
+     "naturalWidthNow": null
+    }
+   },
+   {
+    "site": "g1",
+    "pos": 1,
+    "url": "data:image/png;len=306;h=24ed1c08;head=data:image/png;base64,iVBORw0KGgoAAAANSU",
+    "path": "html > body > span#7413726189138594565698 > div",
+    "box": {
+     "x": 235,
+     "y": 171,
+     "w": 970,
+     "h": 250,
+     "elW": 970,
+     "elH": 250
+    },
+    "raw": {
+     "currentSrc": "",
+     "srcset": [],
+     "urls": [
+      "data:image/png;len=306;h=24ed1c08;head=data:image/png;base64,iVBORw0KGgoAAAANSU"
+     ],
+     "frameUrl": "https://beb4ad5e93a7c592659504a581ce6ae0.safeframe.googlesyndication.com/safeframe/1-0-45/html/container.html"
+    },
+    "late": {
+     "matched": null,
+     "connected": null,
+     "nexusIdNow": null,
+     "naturalWidthNow": null
+    }
+   },
+   {
+    "site": "g1",
+    "pos": 1,
+    "url": "https://cdn.00px.net/rocket/240483/01.png",
+    "path": "html > body > div#ad-banner.ad-banner > a > img#img-01.layer-fixed",
+    "box": {
+     "x": 235,
+     "y": 171,
+     "w": 970,
+     "h": 250,
+     "elW": 970,
+     "elH": 250
+    },
+    "raw": {
+     "currentSrc": "https://cdn.00px.net/rocket/240483/01.png",
+     "srcset": [],
+     "dataAttrs": {},
+     "urls": [],
+     "frameUrl": "",
+     "complete": true,
+     "loading": "auto"
+    },
+    "late": {
+     "matched": null,
+     "connected": null,
+     "nexusIdNow": null,
+     "naturalWidthNow": null
+    }
+   },
+   {
+    "site": "g1",
+    "pos": 1,
+    "url": "https://cdn.00px.net/rocket/240483/02.png",
+    "path": "html > body > div#ad-banner.ad-banner > a > img#img-02.layer-fixed",
+    "box": {
+     "x": 235,
+     "y": 221,
+     "w": 970,
+     "h": 150,
+     "elW": 970,
+     "elH": 150
+    },
+    "raw": {
+     "currentSrc": "https://cdn.00px.net/rocket/240483/02.png",
+     "srcset": [],
+     "dataAttrs": {},
+     "urls": [],
+     "frameUrl": "",
+     "complete": true,
+     "loading": "auto"
+    },
+    "late": {
+     "matched": null,
+     "connected": null,
+     "nexusIdNow": null,
+     "naturalWidthNow": null
+    }
+   },
+   {
+    "site": "g1",
+    "pos": 1,
+    "url": "https://cdn.00px.net/rocket/240483/03.png",
+    "path": "html > body > div#ad-banner.ad-banner > a > img#img-03.layer-fixed",
+    "box": {
+     "x": 235,
+     "y": 221,
+     "w": 970,
+     "h": 150,
+     "elW": 970,
+     "elH": 150
+    },
+    "raw": {
+     "currentSrc": "https://cdn.00px.net/rocket/240483/03.png",
+     "srcset": [],
+     "dataAttrs": {},
+     "urls": [],
+     "frameUrl": "",
+     "complete": true,
+     "loading": "auto"
+    },
+    "late": {
+     "matched": null,
+     "connected": null,
+     "nexusIdNow": null,
+     "naturalWidthNow": null
+    }
+   },
+   {
+    "site": "g1",
+    "pos": 1,
+    "url": "https://cdn.00px.net/rocket/240483/04.png",
+    "path": "html > body > div#ad-banner.ad-banner > a > img#img-04.layer-fixed",
+    "box": {
+     "x": 235,
+     "y": 221,
+     "w": 970,
+     "h": 150,
+     "elW": 970,
+     "elH": 150
+    },
+    "raw": {
+     "currentSrc": "https://cdn.00px.net/rocket/240483/04.png",
+     "srcset": [],
+     "dataAttrs": {},
+     "urls": [],
+     "frameUrl": "",
+     "complete": true,
+     "loading": "auto"
+    },
+    "late": {
+     "matched": null,
+     "connected": null,
+     "nexusIdNow": null,
+     "naturalWidthNow": null
+    }
+   },
+   {
+    "site": "g1",
+    "pos": 1,
+    "url": "https://cdn.00px.net/rocket/240483/05.png",
+    "path": "html > body > div#ad-banner.ad-banner > a > img#img-05.layer-pessoa",
+    "box": {
+     "x": 235,
+     "y": 221,
+     "w": 970,
+     "h": 150,
+     "elW": 970,
+     "elH": 150
+    },
+    "raw": {
+     "currentSrc": "https://cdn.00px.net/rocket/240483/05.png",
+     "srcset": [],
+     "dataAttrs": {},
+     "urls": [],
+     "frameUrl": "",
+     "complete": true,
+     "loading": "auto"
+    },
+    "late": {
+     "matched": null,
+     "connected": null,
+     "nexusIdNow": null,
+     "naturalWidthNow": null
+    }
+   },
+   {
+    "site": "g1",
+    "pos": 1,
+    "url": "https://cdn.00px.net/rocket/240483/07.png",
+    "path": "html > body > div#ad-banner.ad-banner > a > img#img-07.layer-pessoa",
+    "box": {
+     "x": 298,
+     "y": 241,
+     "w": 82,
+     "h": 95,
+     "elW": 82,
+     "elH": 95
+    },
+    "raw": {
+     "currentSrc": "https://cdn.00px.net/rocket/240483/07.png",
+     "srcset": [],
+     "dataAttrs": {},
+     "urls": [],
+     "frameUrl": "",
+     "complete": true,
+     "loading": "auto"
+    },
+    "late": {
+     "matched": null,
+     "connected": null,
+     "nexusIdNow": null,
+     "naturalWidthNow": null
+    }
+   },
+   {
+    "site": "g1",
+    "pos": 1,
+    "url": "https://cdn.00px.net/rocket/240483/08.png",
+    "path": "html > body > div#ad-banner.ad-banner > a > img#img-08.layer-texto",
+    "box": {
+     "x": 235,
+     "y": 221,
+     "w": 955,
+     "h": 150,
+     "elW": 970,
+     "elH": 150
+    },
+    "raw": {
+     "currentSrc": "https://cdn.00px.net/rocket/240483/08.png",
+     "srcset": [],
+     "dataAttrs": {},
+     "urls": [],
+     "frameUrl": "",
+     "complete": true,
+     "loading": "auto"
+    },
+    "late": {
+     "matched": null,
+     "connected": null,
+     "nexusIdNow": null,
+     "naturalWidthNow": null
+    }
+   },
+   {
+    "site": "g1",
+    "pos": 1,
+    "url": "https://cdn.00px.net/rocket/240483/10.png",
+    "path": "html > body > div#ad-banner.ad-banner > a > img#img-10.layer-texto",
+    "box": {
+     "x": 254,
+     "y": 221,
+     "w": 951,
+     "h": 150,
+     "elW": 970,
+     "elH": 150
+    },
+    "raw": {
+     "currentSrc": "https://cdn.00px.net/rocket/240483/10.png",
+     "srcset": [],
+     "dataAttrs": {},
+     "urls": [],
+     "frameUrl": "",
+     "complete": true,
+     "loading": "auto"
+    },
+    "late": {
+     "matched": null,
+     "connected": null,
+     "nexusIdNow": null,
+     "naturalWidthNow": null
+    }
+   },
+   {
+    "site": "g1",
+    "pos": 1,
+    "url": "https://cdn.00px.net/rocket/240483/11.png",
+    "path": "html > body > div#ad-banner.ad-banner > a > img#img-11.layer-extra",
+    "box": {
+     "x": 235,
+     "y": 221,
+     "w": 970,
+     "h": 150,
+     "elW": 970,
+     "elH": 150
+    },
+    "raw": {
+     "currentSrc": "https://cdn.00px.net/rocket/240483/11.png",
+     "srcset": [],
+     "dataAttrs": {},
+     "urls": [],
+     "frameUrl": "",
+     "complete": true,
+     "loading": "auto"
+    },
+    "late": {
+     "matched": null,
+     "connected": null,
+     "nexusIdNow": null,
+     "naturalWidthNow": null
+    }
+   }
+  ],
+  "unknown": [
+   {
+    "site": "artstation",
+    "pos": 0,
+    "url": "https://cdnb.artstation.com/p/assets/covers/images/102/261/811/small_square/kostiantyn-surkov-kostiantyn-surkov-hussar-1x1.jpg?1788898757",
+    "path": "div.ng-star-inserted > projects-list.projects-list > div.gallery-grid > div.ng-tns-c57026603-1 > projects-list-item.gallery-grid-item > a.gallery-grid-link > img.d-block",
+    "box": {
+     "x": 258,
+     "y": 651,
+     "w": 228,
+     "h": 228,
+     "elW": 228,
+     "elH": 228
+    },
+    "raw": {
+     "currentSrc": "https://cdnb.artstation.com/p/assets/covers/images/102/261/811/small_square/kostiantyn-surkov-kostiantyn-surkov-hussar-1x1.jpg?1788898757",
+     "srcset": [],
+     "dataAttrs": {},
+     "urls": [],
+     "complete": true,
+     "loading": "auto"
+    },
+    "late": {
+     "matched": null,
+     "connected": true,
+     "nexusIdNow": null,
+     "naturalWidthNow": 800
+    }
+   }
+  ],
+  "pseudo-element-background": [
+   {
+    "site": "g1",
+    "pos": 0,
+    "url": "https://s2-g1.glbimg.com/PwKGlzbaWwgJ41H8P34esFOAWSs=/0x0:1920x1080/1080x608/smart/filters:max_age(3600)/https://i.s3.glbimg.com/v1/AUTH_59edd422c0c84a879bd3767",
+    "path": "div.row > div.small-24 > div._evt > div.bstn-hls > div._evg > div.bstn-hl-wrapper > div.bstn-hl",
+    "box": {
+     "x": 791,
+     "y": 497,
+     "w": 523,
+     "h": 261,
+     "elW": 523,
+     "elH": 261
+    },
+    "raw": {
+     "currentSrc": "",
+     "srcset": [],
+     "urls": [
+      "https://s2-g1.glbimg.com/PwKGlzbaWwgJ41H8P34esFOAWSs=/0x0:1920x1080/1080x608/smart/filters:max_age(3600)/https://i.s3.glbimg.com/v1/AUTH_59edd422c0c84a879bd3767"
+     ]
+    },
+    "late": {
+     "matched": null,
+     "connected": true,
+     "nexusIdNow": null,
+     "naturalWidthNow": null
+    }
+   },
+   {
+    "site": "g1",
+    "pos": 0,
+    "url": "https://s2-g1.glbimg.com/1om7j8ovnFNmbaHYUa4X19bauMo=/0x0:1920x1080/1080x608/smart/filters:max_age(3600)/https://i.s3.glbimg.com/v1/AUTH_59edd422c0c84a879bd3767",
+    "path": "div.row > div.small-24 > div._evt > div.bstn-hls > div._evg > div.bstn-hl-wrapper > div.bstn-hl",
+    "box": {
+     "x": 791,
+     "y": 770,
+     "w": 523,
+     "h": 130,
+     "elW": 523,
+     "elH": 261
+    },
+    "raw": {
+     "currentSrc": "",
+     "srcset": [],
+     "urls": [
+      "https://s2-g1.glbimg.com/1om7j8ovnFNmbaHYUa4X19bauMo=/0x0:1920x1080/1080x608/smart/filters:max_age(3600)/https://i.s3.glbimg.com/v1/AUTH_59edd422c0c84a879bd3767"
+     ]
+    },
+    "late": {
+     "matched": null,
+     "connected": true,
+     "nexusIdNow": null,
+     "naturalWidthNow": null
+    }
+   }
+  ],
+  "css-background-multi-layer (nao comeca com url()": [
+   {
+    "site": "imgur",
+    "pos": 0,
+    "url": "https://cdn.lilsnack.co/assets/imgur-thumbnail.jpg",
+    "path": "div > div.desktop-app > div.Cover > div.HomeHeader > div.TrendingTags > div.TrendingTags-container > a.TagArcadeButton",
+    "box": {
+     "x": 116,
+     "y": 147,
+     "w": 232,
+     "h": 130,
+     "elW": 232,
+     "elH": 130
+    },
+    "raw": {
+     "currentSrc": "",
+     "srcset": [],
+     "urls": [
+      "https://cdn.lilsnack.co/assets/imgur-thumbnail.jpg"
+     ]
+    },
+    "late": {
+     "matched": null,
+     "connected": true,
+     "nexusIdNow": null,
+     "naturalWidthNow": null
+    }
+   }
+  ],
+  "canvas-other": [
+   {
+    "site": "instagram-nasa",
+    "pos": 0,
+    "url": "",
+    "path": "li.x972fbf > div.html-div > div.x9f619 > a.x1i10hfl > div.x1i10hfl > div.x1upo8f9 > canvas",
+    "box": {
+     "x": 425,
+     "y": 330,
+     "w": 92,
+     "h": 92,
+     "elW": 92,
+     "elH": 92
+    },
+    "raw": {
+     "currentSrc": "",
+     "srcset": [],
+     "urls": [],
+     "className": "",
+     "tainted": false
+    },
+    "late": {
+     "matched": null,
+     "connected": true,
+     "nexusIdNow": null,
+     "naturalWidthNow": null
+    }
+   },
+   {
+    "site": "instagram-nasa",
+    "pos": 0,
+    "url": "",
+    "path": "li.x972fbf > div.html-div > div.x9f619 > a.x1i10hfl > div.x1i10hfl > div.x1upo8f9 > canvas",
+    "box": {
+     "x": 557,
+     "y": 330,
+     "w": 92,
+     "h": 92,
+     "elW": 92,
+     "elH": 92
+    },
+    "raw": {
+     "currentSrc": "",
+     "srcset": [],
+     "urls": [],
+     "className": "",
+     "tainted": false
+    },
+    "late": {
+     "matched": null,
+     "connected": true,
+     "nexusIdNow": null,
+     "naturalWidthNow": null
+    }
+   },
+   {
+    "site": "instagram-nasa",
+    "pos": 0,
+    "url": "",
+    "path": "li.x972fbf > div.html-div > div.x9f619 > a.x1i10hfl > div.x1i10hfl > div.x1upo8f9 > canvas",
+    "box": {
+     "x": 689,
+     "y": 330,
+     "w": 92,
+     "h": 92,
+     "elW": 92,
+     "elH": 92
+    },
+    "raw": {
+     "currentSrc": "",
+     "srcset": [],
+     "urls": [],
+     "className": "",
+     "tainted": false
+    },
+    "late": {
+     "matched": null,
+     "connected": true,
+     "nexusIdNow": null,
+     "naturalWidthNow": null
+    }
+   },
+   {
+    "site": "instagram-nasa",
+    "pos": 0,
+    "url": "",
+    "path": "li.x972fbf > div.html-div > div.x9f619 > a.x1i10hfl > div.x1i10hfl > div.x1upo8f9 > canvas",
+    "box": {
+     "x": 821,
+     "y": 330,
+     "w": 92,
+     "h": 92,
+     "elW": 92,
+     "elH": 92
+    },
+    "raw": {
+     "currentSrc": "",
+     "srcset": [],
+     "urls": [],
+     "className": "",
+     "tainted": false
+    },
+    "late": {
+     "matched": null,
+     "connected": true,
+     "nexusIdNow": null,
+     "naturalWidthNow": null
+    }
+   }
+  ],
+  "in-shadow-dom": [
+   {
+    "site": "mercadolivre",
+    "pos": 2,
+    "url": "https://http2.mlstatic.com/D_NQ_2X_829617-MLU74642844308_022024-OO.webp",
+    "path": "div#_R_6gla_ > div > section.adn > video-simple-banner > >>shadow>> div.video-banner-container > div.banner-row > img.background-img",
+    "box": {
+     "x": 130,
+     "y": 82,
+     "w": 1180,
+     "h": 355,
+     "elW": 1180,
+     "elH": 355
+    },
+    "raw": {
+     "currentSrc": "https://http2.mlstatic.com/D_NQ_2X_829617-MLU74642844308_022024-OO.webp",
+     "srcset": [],
+     "dataAttrs": {},
+     "urls": [],
+     "complete": true,
+     "loading": "auto"
+    },
+    "late": {
+     "matched": null,
+     "connected": true,
+     "nexusIdNow": null,
+     "naturalWidthNow": 1920
+    }
+   },
+   {
+    "site": "mercadolivre",
+    "pos": 2,
+    "url": "blob:https://www.mercadolivre.com.br/b9fbf52a-47d4-4e68-a2f6-e861f7209b85",
+    "path": "div.banner-row > div.col > div.video-wrapper-trailer > div.video-player-wrapper > div.video-link > div#adn-video-player.video-player-skin > video#adn-video-player_html5_a.vjs-tech",
+    "box": {
+     "x": 730,
+     "y": 102,
+     "w": 560,
+     "h": 315,
+     "elW": 560,
+     "elH": 315
+    },
+    "raw": {
+     "currentSrc": "blob:https://www.mercadolivre.com.br/b9fbf52a-47d4-4e68-a2f6-e861f7209b85",
+     "srcset": [],
+     "poster": "",
+     "isBlob": true,
+     "readyState": 4,
+     "urls": [],
+     "className": "vjs-tech"
+    },
+    "late": {
+     "matched": null,
+     "connected": true,
+     "nexusIdNow": null,
+     "naturalWidthNow": null
+    }
+   },
+   {
+    "site": "reddit-brasil",
+    "pos": 0,
+    "url": "https://external-preview.redd.it/console-pc-mobile-ou-tabuleiro-o-que-voc%C3%AA-tem-jogado-post-v0-_V2vTMRWkhTNh-ZQ2JKFoKrFSAIPHWc06v-osK3SFg4.png?width=320&cro",
+    "path": "shreddit-gallery-carousel.block > li.highlight-list-item > a.block > community-highlight-card#highlight_card_t3_1wdipj.nd:invisible > >>shadow>> div.highlight-card > div.thumbnail > div.thumbnail-img",
+    "box": {
+     "x": 545,
+     "y": 341,
+     "w": 172,
+     "h": 158,
+     "elW": 172,
+     "elH": 158
+    },
+    "raw": {
+     "currentSrc": "",
+     "srcset": [],
+     "urls": [
+      "https://external-preview.redd.it/console-pc-mobile-ou-tabuleiro-o-que-voc%C3%AA-tem-jogado-post-v0-_V2vTMRWkhTNh-ZQ2JKFoKrFSAIPHWc06v-osK3SFg4.png?width=320&cro"
+     ]
+    },
+    "late": {
+     "matched": null,
+     "connected": true,
+     "nexusIdNow": null,
+     "naturalWidthNow": null
+    }
+   },
+   {
+    "site": "reddit-brasil",
+    "pos": 0,
+    "url": "https://external-preview.redd.it/quais-podcasts-voc%C3%AA-est%C3%A1-ouvindo-post-semanal-do-r-brasil-v0-_V2vTMRWkhTNh-ZQ2JKFoKrFSAIPHWc06v-osK3SFg4.png?width=32",
+    "path": "shreddit-gallery-carousel.block > li.highlight-list-item > a.block > community-highlight-card#highlight_card_t3_1rdihz.nd:invisible > >>shadow>> div.highlight-card > div.thumbnail > div.thumbnail-img",
+    "box": {
+     "x": 731,
+     "y": 341,
+     "w": 172,
+     "h": 158,
+     "elW": 172,
+     "elH": 158
+    },
+    "raw": {
+     "currentSrc": "",
+     "srcset": [],
+     "urls": [
+      "https://external-preview.redd.it/quais-podcasts-voc%C3%AA-est%C3%A1-ouvindo-post-semanal-do-r-brasil-v0-_V2vTMRWkhTNh-ZQ2JKFoKrFSAIPHWc06v-osK3SFg4.png?width=32"
+     ]
+    },
+    "late": {
+     "matched": null,
+     "connected": true,
+     "nexusIdNow": null,
+     "naturalWidthNow": null
+    }
+   },
+   {
+    "site": "reddit-brasil",
+    "pos": 0,
+    "url": "https://external-preview.redd.it/console-pc-mobile-ou-tabuleiro-o-que-voc%C3%AA-tem-jogado-post-v0-_V2vTMRWkhTNh-ZQ2JKFoKrFSAIPHWc06v-osK3SFg4.png?width=320&cro",
+    "path": "shreddit-gallery-carousel.block > li.highlight-list-item > a.block > community-highlight-card#highlight_card_t3_1q8ail.nd:invisible > >>shadow>> div.highlight-card > div.thumbnail > div.thumbnail-img",
+    "box": {
+     "x": 917,
+     "y": 341,
+     "w": 172,
+     "h": 158,
+     "elW": 172,
+     "elH": 158
+    },
+    "raw": {
+     "currentSrc": "",
+     "srcset": [],
+     "urls": [
+      "https://external-preview.redd.it/console-pc-mobile-ou-tabuleiro-o-que-voc%C3%AA-tem-jogado-post-v0-_V2vTMRWkhTNh-ZQ2JKFoKrFSAIPHWc06v-osK3SFg4.png?width=320&cro"
+     ]
+    },
+    "late": {
+     "matched": null,
+     "connected": true,
+     "nexusIdNow": null,
+     "naturalWidthNow": null
+    }
+   },
+   {
+    "site": "reddit-brasil",
+    "pos": 0,
+    "url": "https://external-preview.redd.it/filmes-s%C3%A9ries-novelas-ou-anima%C3%A7%C3%B5es-post-semanal-do-r-brasil-v0-_V2vTMRWkhTNh-ZQ2JKFoKrFSAIPHWc06v-osK3SFg4.png?w",
+    "path": "shreddit-gallery-carousel.block > li.highlight-list-item > a.block > community-highlight-card#highlight_card_t3_1o5m2l.nd:invisible > >>shadow>> div.highlight-card > div.thumbnail > div.thumbnail-img",
+    "box": {
+     "x": 1103,
+     "y": 341,
+     "w": 172,
+     "h": 158,
+     "elW": 172,
+     "elH": 158
+    },
+    "raw": {
+     "currentSrc": "",
+     "srcset": [],
+     "urls": [
+      "https://external-preview.redd.it/filmes-s%C3%A9ries-novelas-ou-anima%C3%A7%C3%B5es-post-semanal-do-r-brasil-v0-_V2vTMRWkhTNh-ZQ2JKFoKrFSAIPHWc06v-osK3SFg4.png?w"
+     ]
+    },
+    "late": {
+     "matched": null,
+     "connected": true,
+     "nexusIdNow": null,
+     "naturalWidthNow": null
+    }
+   },
+   {
+    "site": "reddit-brasil",
+    "pos": 0,
+    "url": "https://external-preview.redd.it/filmes-s%C3%A9ries-novelas-ou-anima%C3%A7%C3%B5es-post-semanal-do-r-brasil-v0-_V2vTMRWkhTNh-ZQ2JKFoKrFSAIPHWc06v-osK3SFg4.png?w",
+    "path": "shreddit-gallery-carousel.block > li.highlight-list-item > a.block > community-highlight-card#highlight_card_t3_1nbq2q.nd:invisible > >>shadow>> div.highlight-card > div.thumbnail > div.thumbnail-img",
+    "box": {
+     "x": 1289,
+     "y": 341,
+     "w": 152,
+     "h": 158,
+     "elW": 172,
+     "elH": 158
+    },
+    "raw": {
+     "currentSrc": "",
+     "srcset": [],
+     "urls": [
+      "https://external-preview.redd.it/filmes-s%C3%A9ries-novelas-ou-anima%C3%A7%C3%B5es-post-semanal-do-r-brasil-v0-_V2vTMRWkhTNh-ZQ2JKFoKrFSAIPHWc06v-osK3SFg4.png?w"
+     ]
+    },
+    "late": {
+     "matched": null,
+     "connected": true,
+     "nexusIdNow": null,
+     "naturalWidthNow": null
+    }
+   }
+  ],
+  "in-shadow-dom (video; so o poster foi capturado como img)": [
+   {
+    "site": "reddit-brasil",
+    "pos": 1,
+    "url": "blob:https://www.reddit.com/ac0cedae-792a-4b3f-8a82-22409119c45b",
+    "path": "div.relative > div#t3_1vz20jm-aspect-ratio.relative > div.absolute > activate-feature > shreddit-async-loader > shreddit-player.block > >>shadow>> video",
+    "box": {
+     "x": 358,
+     "y": 646,
+     "w": 700,
+     "h": 254,
+     "elW": 700,
+     "elH": 540
+    },
+    "raw": {
+     "note": "matched only via poster url",
+     "capturedItem": {
+      "src": "https://external-preview.redd.it/v%C3%ADdeo-do-lito-de-partir-o-cora%C3%A7%C3%A3o-v0-NmRhYndhdWx4cWxoMaGgdWDMXsLNa1ckoWGNs7B1-JlptmSHXoq13obZPa3y.png?width=640&",
+      "originTag": "img",
+      "w": 640,
+      "h": 1137
+     }
+    }
+   },
+   {
+    "site": "reddit-brasil",
+    "pos": 2,
+    "url": "blob:https://www.reddit.com/74d4d14f-508f-4fd8-8c4f-2f0357c7376f",
+    "path": "div.relative > div#t3_1wg3xb3-aspect-ratio.relative > div.absolute > activate-feature > shreddit-async-loader > shreddit-player.block > >>shadow>> video",
+    "box": {
+     "x": 358,
+     "y": 440,
+     "w": 700,
+     "h": 460,
+     "elW": 700,
+     "elH": 540
+    },
+    "raw": {
+     "note": "matched only via poster url",
+     "capturedItem": {
+      "src": "https://external-preview.redd.it/eleitor-bolsonarista-explica-teoria-dos-chap%C3%A9us-brancos-v0-cHRsZXgzcHpwaHBoMRYtPZQwHw3jErqzVmkAOWBu52JVsZLivljbJHuopRBs.pn",
+      "originTag": "img",
+      "w": 576,
+      "h": 692
+     }
+    }
+   },
+   {
+    "site": "reddit-pics",
+    "pos": 1,
+    "url": "blob:https://www.reddit.com/6187603e-94ed-4cb6-a11e-5d3f38d57c81",
+    "path": "div.relative > click-location-tracker.nd:visible > div#t3_1vi9mt4-aspect-ratio.relative > div.absolute > shreddit-async-loader > shreddit-player.block > >>shadow>> video",
+    "box": {
+     "x": 358,
+     "y": 88,
+     "w": 700,
+     "h": 540,
+     "elW": 700,
+     "elH": 540
+    },
+    "raw": {
+     "note": "matched only via poster url",
+     "capturedItem": {
+      "src": "https://external-preview.redd.it/cDFwNXQ4ZzA0MGloMezWeUL6NR0Pz8G6dQo_5OzHQDZXae0kXbedDkRPDAgw.jpeg?width=640&crop=smart&format=pjpg&auto=webp&s=48018d7db9646b47",
+      "originTag": "img",
+      "w": 640,
+      "h": 360
+     }
+    }
+   }
+  ],
+  "svg-image-element": [
+   {
+    "site": "x-nasa",
+    "pos": 0,
+    "url": "https://abs.twimg.com/x-web/x-web/assets/tap-hand-BVP7TnyA.png",
+    "path": "span.animate-enter-fade > svg.pointer-events-none > g > g > g > g > image",
+    "box": {
+     "x": 697,
+     "y": 835,
+     "w": 76,
+     "h": 65,
+     "elW": 79,
+     "elH": 79
+    },
+    "raw": {
+     "currentSrc": "",
+     "srcset": [],
+     "urls": []
+    },
+    "late": {
+     "matched": null,
+     "connected": true,
+     "nexusIdNow": null,
+     "naturalWidthNow": null
+    }
+   }
+  ],
+  "filtered-as-tracking": [
+   {
+    "site": "youtube-home-headed",
+    "pos": 0,
+    "url": "https://tpc.googlesyndication.com/simgad/5333434331443725152",
+    "path": "video-display-compact-button-group-layout-view-model.videoDisplayCompactButto > yt-lockup-view-model.ytLockupViewModelWrapper > div.ytLockupViewModelHost > a.ytLockupViewModelContent > yt-thumbnail-view-model.ytThumbnail",
+    "box": {
+     "x": 264,
+     "y": 128,
+     "w": 500,
+     "h": 281,
+     "elW": 500,
+     "elH": 281
+    },
+    "raw": {
+     "currentSrc": "https://tpc.googlesyndication.com/simgad/5333434331443725152",
+     "srcset": [],
+     "dataAttrs": {},
+     "urls": [],
+     "complete": true,
+     "loading": "auto"
+    },
+    "late": {
+     "matched": null,
+     "connected": true,
+     "nexusIdNow": null,
+     "naturalWidthNow": 1600
+    }
+   },
+   {
+    "site": "youtube-home-headed",
+    "pos": 1,
+    "url": "https://tpc.googlesyndication.com/simgad/6827392876493601636",
+    "path": "video-display-compact-button-group-layout-view-model.videoDisplayCompactButto > yt-lockup-view-model.ytLockupViewModelWrapper > div.ytLockupViewModelHost > a.ytLockupViewModelContent > yt-thumbnail-view-model.ytThumbnail",
+    "box": {
+     "x": 264,
+     "y": 121,
+     "w": 500,
+     "h": 281,
+     "elW": 500,
+     "elH": 281
+    },
+    "raw": {
+     "currentSrc": "https://tpc.googlesyndication.com/simgad/6827392876493601636",
+     "srcset": [],
+     "dataAttrs": {},
+     "urls": [],
+     "complete": true,
+     "loading": "auto"
+    },
+    "late": {
+     "matched": null,
+     "connected": true,
+     "nexusIdNow": null,
+     "naturalWidthNow": 1600
+    }
+   }
+  ],
+  "youtube-video-element-not-scanned": [
+   {
+    "site": "youtube-home-headed",
+    "pos": 1,
+    "url": "blob:https://www.youtube.com/2005579f-fe69-441d-ad4e-9adc5dcf4d0d",
+    "path": "div#player-container-wrapper.style-scope > div#player-container.style-scope > ytd-player#inline-player.style-scope > div#container.style-scope > div#inline-preview-player.html5-video-player > div.html5-video-container > ",
+    "box": {
+     "x": 264,
+     "y": 422,
+     "w": 500,
+     "h": 281,
+     "elW": 504,
+     "elH": 283
+    },
+    "raw": {
+     "currentSrc": "blob:https://www.youtube.com/2005579f-fe69-441d-ad4e-9adc5dcf4d0d",
+     "srcset": [],
+     "poster": "",
+     "isBlob": true,
+     "readyState": 4,
+     "urls": [],
+     "className": "video-stream html5-main-video"
+    },
+    "late": {
+     "matched": null,
+     "connected": true,
+     "nexusIdNow": null,
+     "naturalWidthNow": null
+    }
+   },
+   {
+    "site": "youtube-home-headed",
+    "pos": 2,
+    "url": "blob:https://www.youtube.com/074193e7-8267-4f74-9def-f84994f92e89",
+    "path": "div#player-container-wrapper.style-scope > div#player-container.style-scope > ytd-player#inline-player.style-scope > div#container.style-scope > div#inline-preview-player.html5-video-player > div.html5-video-container > ",
+    "box": {
+     "x": 434,
+     "y": 415,
+     "w": 159,
+     "h": 281,
+     "elW": 159,
+     "elH": 283
+    },
+    "raw": {
+     "currentSrc": "blob:https://www.youtube.com/074193e7-8267-4f74-9def-f84994f92e89",
+     "srcset": [],
+     "poster": "",
+     "isBlob": true,
+     "readyState": 4,
+     "urls": [],
+     "className": "video-stream html5-main-video"
+    },
+    "late": {
+     "matched": null,
+     "connected": true,
+     "nexusIdNow": null,
+     "naturalWidthNow": null
+    }
+   }
+  ]
+ }
+}

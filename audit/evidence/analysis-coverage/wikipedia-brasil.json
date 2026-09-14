@@ -1,0 +1,373 @@
+{
+ "site": "wikipedia-brasil",
+ "url": "https://pt.wikipedia.org/wiki/Brasil",
+ "headed": false,
+ "startedAt": "2026-09-14T16:22:49.050Z",
+ "errors": [],
+ "timing": {
+  "t0": {
+   "msAfterOpen": 2270,
+   "forcedOk": true,
+   "syncCount": 95,
+   "badge": "95"
+  },
+  "t15idle": {
+   "passiveUnion": 95,
+   "appends": 0,
+   "appendItems": 0,
+   "badge": "95"
+  },
+  "afterScroll3": {
+   "scrollY": 2700,
+   "passiveUnion": 96,
+   "appends": 1,
+   "appendItems": 1,
+   "badge": "96"
+  },
+  "final": {
+   "msAfterOpen": 43859,
+   "forcedUnion": 97,
+   "syncs": 7,
+   "appends": 2,
+   "appendItems": 2,
+   "badge": "97",
+   "dockImgEls": 79
+  }
+ },
+ "positions": [
+  {
+   "index": 0,
+   "scrollY": 0,
+   "scrollingTop": 0,
+   "docH": 53398,
+   "counters": {
+    "elementsWalked": 19853,
+    "shadowRootsOpen": 0,
+    "pseudoUnknownSize": 0,
+    "inlineSvgVisible": 0
+   },
+   "frames": [],
+   "capturedForced": 96,
+   "capturedPassive": 96,
+   "forcedOk": true,
+   "items": [
+    {
+     "nxcovId": "main-14",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4c/WLM_Brasil_2026_-_logo_vermelho.svg/120px-WLM_Brasil_2026_-_logo_vermelho.svg.png",
+     "path": "div#siteNotice > div#centralNotice.cn-wlm_2026_br > div#wlm_2026_br.cbnnr > div.cbnnr-main > a#banner1.cbnnr-message > figure.cbnnr-icon > img",
+     "box": {
+      "x": 60,
+      "y": 118,
+      "w": 68,
+      "h": 68,
+      "elW": 68,
+      "elH": 68
+     },
+     "nexusId": "nexus-media-3",
+     "naturalWidth": 120,
+     "inPicture": false,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4c/WLM_Brasil_2026_-_logo_vermelho.svg/120px-WLM_Brasil_2026_-_logo_vermelho.svg.png",
+      "originTag": "img",
+      "w": 120,
+      "h": 120
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-58",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/05/Flag_of_Brazil.svg/250px-Flag_of_Brazil.svg.png?utm_source=pt.wikipedia.org&utm_campaign=parser&utm_con",
+     "path": "td.infobox-image > div.noresize > div > div > span.mw-image-border > a.mw-file-description > img.mw-file-element",
+     "box": {
+      "x": 887,
+      "y": 469,
+      "w": 127,
+      "h": 90,
+      "elW": 127,
+      "elH": 90
+     },
+     "nexusId": "nexus-media-5",
+     "naturalWidth": 250,
+     "inPicture": false,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/05/Flag_of_Brazil.svg/250px-Flag_of_Brazil.svg.png?utm_source=pt.wikipedia.org&utm_campaign=parser&utm_con",
+      "originTag": "img",
+      "w": 250,
+      "h": 175
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-61",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/Coat_of_arms_of_Brazil.svg/120px-Coat_of_arms_of_Brazil.svg.png?utm_source=pt.wikipedia.org&utm_campaig",
+     "path": "td.infobox-image > div.noresize > div > div > span > a.mw-file-description > img.mw-file-element",
+     "box": {
+      "x": 1060,
+      "y": 472,
+      "w": 85,
+      "h": 85,
+      "elW": 85,
+      "elH": 85
+     },
+     "nexusId": "nexus-media-6",
+     "naturalWidth": 120,
+     "inPicture": false,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/Coat_of_arms_of_Brazil.svg/250px-Coat_of_arms_of_Brazil.svg.png?utm_source=pt.wikipedia.org&utm_campaig",
+      "originTag": "img",
+      "w": 120,
+      "h": 121
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-66",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c2/National_Seal_of_Brazil_%28color%29.svg/120px-National_Seal_of_Brazil_%28color%29.svg.png?utm_source=pt",
+     "path": "table.infobox > tbody > tr > td.infobox-full-data > span > a > img.mw-file-element",
+     "box": {
+      "x": 971,
+      "y": 785,
+      "w": 100,
+      "h": 100,
+      "elW": 100,
+      "elH": 100
+     },
+     "nexusId": "nexus-media-7",
+     "naturalWidth": 120,
+     "inPicture": false,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c2/National_Seal_of_Brazil_%28color%29.svg/250px-National_Seal_of_Brazil_%28color%29.svg.png?utm_source=pt",
+      "originTag": "img",
+      "w": 120,
+      "h": 120
+     },
+     "dockHidden": null
+    }
+   ]
+  },
+  {
+   "index": 1,
+   "scrollY": 900,
+   "scrollingTop": 900,
+   "docH": 53398,
+   "counters": {
+    "elementsWalked": 19901,
+    "shadowRootsOpen": 0,
+    "pseudoUnknownSize": 0,
+    "inlineSvgVisible": 0
+   },
+   "frames": [],
+   "capturedForced": 97,
+   "capturedPassive": 97,
+   "forcedOk": true,
+   "items": [
+    {
+     "nxcovId": "main-71",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/BRA_orthographic.svg/250px-BRA_orthographic.svg.png?utm_source=pt.wikipedia.org&utm_campaign=parser&utm",
+     "path": "table.infobox > tbody > tr > td.infobox-full-data > span.mw-default-size > a.mw-file-description > img.mw-file-element",
+     "box": {
+      "x": 896,
+      "y": 0,
+      "w": 250,
+      "h": 247,
+      "elW": 250,
+      "elH": 250
+     },
+     "nexusId": "nexus-media-8",
+     "naturalWidth": 250,
+     "inPicture": false,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/BRA_orthographic.svg/500px-BRA_orthographic.svg.png?utm_source=pt.wikipedia.org&utm_campaign=parser&utm",
+      "originTag": "img",
+      "w": 250,
+      "h": 250
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-89",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/Proclama%C3%A7%C3%A3o_da_Rep%C3%BAblica_by_Benedito_Calixto_1893.jpg/500px-Proclama%C3%A7%C3%A3o_da_Rep",
+     "path": "html.client-js > body.skin--responsive > div.mwe-popups > div.mwe-popups-container > a.mwe-popups-discreet > img.mwe-popups-thumbnail",
+     "box": {
+      "x": 282,
+      "y": 86,
+      "w": 320,
+      "h": 192,
+      "elW": 320,
+      "elH": 192
+     },
+     "nexusId": "nexus-media-96",
+     "naturalWidth": 500,
+     "inPicture": false,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/Proclama%C3%A7%C3%A3o_da_Rep%C3%BAblica_by_Benedito_Calixto_1893.jpg/500px-Proclama%C3%A7%C3%A3o_da_Rep",
+      "originTag": "img",
+      "w": 500,
+      "h": 308
+     },
+     "dockHidden": "dock-dedup-origin+path"
+    }
+   ]
+  },
+  {
+   "index": 2,
+   "scrollY": 1800,
+   "scrollingTop": 1800,
+   "docH": 53398,
+   "counters": {
+    "elementsWalked": 19853,
+    "shadowRootsOpen": 0,
+    "pseudoUnknownSize": 0,
+    "inlineSvgVisible": 0
+   },
+   "frames": [],
+   "capturedForced": 97,
+   "capturedPassive": 97,
+   "forcedOk": true,
+   "items": []
+  }
+ ],
+ "httpStatus": 200,
+ "finalUrl": "https://pt.wikipedia.org/wiki/Brasil",
+ "title": "Brasil – Wikipédia, a enciclopédia livre",
+ "blockSignal": null,
+ "bodyTextLen": 1500,
+ "tabId": 69677170,
+ "closedShadow": {
+  "closedRoots": 0,
+  "openRoots": 0,
+  "mediaInClosed": {
+   "IMG": 0,
+   "VIDEO": 0,
+   "CANVAS": 0
+  },
+  "closedHosts": {}
+ },
+ "capturedByOriginTag": {
+  "img": 94,
+  "background": 3
+ },
+ "capturedSample": [
+  {
+   "src": "https://pt.wikipedia.org/static/images/icons/wikipedia.png",
+   "originTag": "img",
+   "w": 100,
+   "h": 100
+  },
+  {
+   "src": "https://pt.wikipedia.org/static/images/mobile/copyright/wikipedia-wordmark-fr.svg",
+   "originTag": "img",
+   "w": 300,
+   "h": 45
+  },
+  {
+   "src": "https://pt.wikipedia.org/static/images/mobile/copyright/wikipedia-tagline-pt.svg",
+   "originTag": "img",
+   "w": 120,
+   "h": 13
+  },
+  {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4c/WLM_Brasil_2026_-_logo_vermelho.svg/120px-WLM_Brasil_2026_-_logo_vermelho.svg.png",
+   "originTag": "img",
+   "w": 120,
+   "h": 120
+  },
+  {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/de/Semi-protection-shackle-frwiki.svg/20px-Semi-protection-shackle-frwiki.svg.png",
+   "originTag": "img",
+   "w": 20,
+   "h": 29
+  },
+  {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/05/Flag_of_Brazil.svg/250px-Flag_of_Brazil.svg.png?utm_source=pt.wikipedia.org&utm_cam",
+   "originTag": "img",
+   "w": 250,
+   "h": 175
+  },
+  {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/Coat_of_arms_of_Brazil.svg/250px-Coat_of_arms_of_Brazil.svg.png?utm_source=pt.wikip",
+   "originTag": "img",
+   "w": 120,
+   "h": 121
+  },
+  {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c2/National_Seal_of_Brazil_%28color%29.svg/250px-National_Seal_of_Brazil_%28color%29.s",
+   "originTag": "img",
+   "w": 120,
+   "h": 120
+  },
+  {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/BRA_orthographic.svg/500px-BRA_orthographic.svg.png?utm_source=pt.wikipedia.org&utm",
+   "originTag": "img",
+   "w": 250,
+   "h": 250
+  },
+  {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/Pinturas_Rupestres_-_Serra_da_Capivara_I.jpg/500px-Pinturas_Rupestres_-_Serra_da_Ca",
+   "originTag": "img",
+   "w": 250,
+   "h": 167
+  },
+  {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/2/22/Fazenda_Colorada_%28cropped%29.jpg?utm_source=pt.wikipedia.org&utm_campaign=parser&utm_c",
+   "originTag": "img",
+   "w": 250,
+   "h": 199
+  },
+  {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/Desembarque_de_Pedro_%C3%81lvares_Cabral_em_Porto_Seguro_em_1500_by_Oscar_Pereira_d",
+   "originTag": "img",
+   "w": 250,
+   "h": 162
+  },
+  {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/12/Benedito_Calixto_de_Jesus_-_Funda%C3%A7%C3%A3o_de_S%C3%A3o_Vicente%2C_Acervo_do_Mus",
+   "originTag": "img",
+   "w": 250,
+   "h": 123
+  },
+  {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f8/L%27Ex%C3%A9cution_de_la_Punition_de_Fouet_by_Jean-Baptiste_Debret.jpg/500px-L%27Ex",
+   "originTag": "img",
+   "w": 250,
+   "h": 165
+  },
+  {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4d/Conjunto_arquitet%C3%B4nico_e_urban%C3%ADstico_de_Ouro_Preto.JPG/500px-Conjunto_arq",
+   "originTag": "img",
+   "w": 250,
+   "h": 167
+  }
+ ],
+ "finishedAt": "2026-09-14T16:23:48.567Z"
+}

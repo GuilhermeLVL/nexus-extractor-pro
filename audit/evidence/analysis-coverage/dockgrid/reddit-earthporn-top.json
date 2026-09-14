@@ -1,0 +1,56 @@
+{
+ "site": "reddit-earthporn-top",
+ "url": "https://www.reddit.com/r/EarthPorn/top/?t=week",
+ "headed": false,
+ "errors": [],
+ "title": "EarthPorn: Imagens incríveis de luz e paisagem",
+ "simulated": {
+  "captured": 76,
+  "afterDedup": 76,
+  "dedupDropped": 0,
+  "minSizeHidden": 9,
+  "expectedGrid": 67,
+  "minSizeSamples": [
+   "48x48 https://styles.redditmedia.com/t5_eoevdw/styles/profileIcon_qz83utc0jp6f1.png?width=48&height=48&fra",
+   "64x64 https://styles.redditmedia.com/t5_1v1sdx/styles/profileIcon_xlq9zh0e8rmh1.jpg?width=64&height=64&fra",
+   "64x64 https://styles.redditmedia.com/t5_11gnk5/styles/profileIcon_0j4i9p971hch1.jpg?width=64&height=64&fra",
+   "64x64 https://styles.redditmedia.com/t5_ji3k5c/styles/profileIcon_izv49dsfwyjh1.jpg?width=64&height=64&fra",
+   "64x64 https://styles.redditmedia.com/t5_hf3b8t/styles/profileIcon_hpk56623pyug1.jpg?width=64&height=64&fra",
+   "68x68 https://external-preview.redd.it/ZTNqYmhtMTJ2cXhnMei8ZA7q7-PihlM669bQ4ub7tsTGER_OU5U0x3rNdmNK.png?wi",
+   "68x68 https://external-preview.redd.it/amo0b2g3MWFuNjFoMV54DVMhDBIWLvzLru_Rcl_8uPILo4maphF8f4b4ajO3.png?wi",
+   "68x68 https://external-preview.redd.it/oPJxWFJD7j_w3wVSlK5BaYQ4j4n9Ld8WStCukl95wKc.png?width=140&height=73"
+  ]
+ },
+ "byOriginTag": {
+  "img": 75,
+  "background": 1
+ },
+ "grid": {
+  "counterDeN": null,
+  "tiles": 67,
+  "imgState": {
+   "total": 67,
+   "loaded": 42,
+   "hiddenAfterError": 25,
+   "pending": 0
+  },
+  "fallbackTiles": 25,
+  "fallbackTexts": [
+   "Nao carregoubloqueada: HTTP 403",
+   "Nao carregoubloqueada: HTTP 403",
+   "Nao carregoubloqueada: HTTP 403",
+   "Nao carregoubloqueada: HTTP 403",
+   "Nao carregoubloqueada: HTTP 403"
+  ],
+  "videoTiles": 0,
+  "streamTextTiles": 0,
+  "failedHosts": {
+   "i.redd.it": 25
+  },
+  "retryAttrs": {
+   "0": 42,
+   "2": 25
+  }
+ },
+ "badge": "76"
+}

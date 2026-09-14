@@ -1,0 +1,17 @@
+{
+  "runAt": "2026-09-14T16:30:28.953Z",
+  "site": "https://unsplash.com/",
+  "harvesterButtonVisible": true,
+  "before": {
+    "overlays": 1,
+    "quoteUi": true,
+    "textLength": 1538
+  },
+  "after": {
+    "overlays": 1,
+    "quoteUi": true,
+    "textLength": 1538
+  },
+  "bodyTextChanged": false,
+  "newTextSample": ""
+}

@@ -1,0 +1,588 @@
+{
+ "site": "reddit-pics",
+ "url": "https://www.reddit.com/r/pics/",
+ "headed": false,
+ "startedAt": "2026-09-14T16:28:15.468Z",
+ "errors": [],
+ "timing": {
+  "t0": {
+   "msAfterOpen": 2387,
+   "forcedOk": true,
+   "syncCount": 97,
+   "badge": "97"
+  },
+  "t15idle": {
+   "passiveUnion": 97,
+   "appends": 0,
+   "appendItems": 0,
+   "badge": "97"
+  },
+  "afterScroll3": {
+   "scrollY": 2700,
+   "passiveUnion": 97,
+   "appends": 0,
+   "appendItems": 0,
+   "badge": "97"
+  },
+  "final": {
+   "msAfterOpen": 43830,
+   "forcedUnion": 97,
+   "syncs": 7,
+   "appends": 0,
+   "appendItems": 0,
+   "badge": "97",
+   "dockImgEls": 84
+  }
+ },
+ "positions": [
+  {
+   "index": 0,
+   "scrollY": 0,
+   "scrollingTop": 0,
+   "docH": 21558,
+   "counters": {
+    "elementsWalked": 13545,
+    "shadowRootsOpen": 1184,
+    "pseudoUnknownSize": 0,
+    "inlineSvgVisible": 0
+   },
+   "frames": [],
+   "capturedForced": 97,
+   "capturedPassive": 97,
+   "forcedOk": true,
+   "items": [
+    {
+     "nxcovId": "main-9",
+     "kind": "bg",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://styles.redditmedia.com/t5_2qh0u/styles/bannerBackgroundImage_if1cbgj4mc7b1.jpg?width=2176&frame=1&auto=webp&format=pjpg&s=fa40793938148015a9c149905cb9eb",
+     "path": "body > shreddit-app.overflow-visible > div.grid-container > div#subgrid-container.subgrid-container > div.masthead > div.@container > div#subreddit-banner-img.community-banner",
+     "box": {
+      "x": 342,
+      "y": 64,
+      "w": 1072,
+      "h": 128,
+      "elW": 1072,
+      "elH": 128
+     },
+     "nexusId": "nexus-media-96",
+     "tag": "DIV",
+     "bgValue": "url(\"https://styles.redditmedia.com/t5_2qh0u/styles/bannerBackgroundImage_if1cbgj4mc7b1.jpg?width=2176&frame=1&auto=webp&format=pjpg&s=fa40793938148015a9c149905",
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://styles.redditmedia.com/t5_2qh0u/styles/bannerBackgroundImage_if1cbgj4mc7b1.jpg?width=2176&frame=1&auto=webp&format=pjpg&s=fa40793938148015a9c149905cb9eb",
+      "originTag": "background",
+      "w": 1072,
+      "h": 128
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-16",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://b.thumbs.redditmedia.com/VZX_KQLnI1DPhlEZ07bIcLzwR1Win808RIt7zm49VIQ.png",
+     "path": "section.flex > div.flex > div.flex > div.xs:w-[88px] > span#subreddit-icon-img-deskt.inline-flex > span#subreddit-icon-img-deskt.inline-block > img.mb-0",
+     "box": {
+      "x": 358,
+      "y": 156,
+      "w": 88,
+      "h": 88,
+      "elW": 88,
+      "elH": 88
+     },
+     "nexusId": null,
+     "naturalWidth": 256,
+     "inPicture": false,
+     "matchedForced": "exact",
+     "matchedPassive": "exact",
+     "capturedItem": {
+      "src": "https://b.thumbs.redditmedia.com/VZX_KQLnI1DPhlEZ07bIcLzwR1Win808RIt7zm49VIQ.png",
+      "originTag": "img",
+      "w": 256,
+      "h": 256
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-30",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://preview.redd.it/i-found-courages-house-in-rural-nebraska-v0-gqmq9s9awhph1.jpeg?width=1080&crop=smart&auto=webp&s=2dc2a5e139c1ef714f5328fc3a3e616854263a1",
+     "path": "shreddit-post#t3_1wg4ufg.block > div.relative > div#t3_1wg4ufg-aspect-ratio.relative > div.absolute > shreddit-media-lightbox-listener.nd:visible > div.media-lightbox-img > img.absolute",
+     "box": {
+      "x": 358,
+      "y": 377,
+      "w": 700,
+      "h": 466,
+      "elW": 840,
+      "elH": 559
+     },
+     "nexusId": "nexus-media-7",
+     "naturalWidth": 750,
+     "inPicture": false,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://i.redd.it/i-found-courages-house-in-rural-nebraska-v0-gqmq9s9awhph1.jpeg",
+      "originTag": "img",
+      "w": 750,
+      "h": 499
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-31",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://preview.redd.it/i-found-courages-house-in-rural-nebraska-v0-gqmq9s9awhph1.jpeg?width=1080&crop=smart&auto=webp&s=2dc2a5e139c1ef714f5328fc3a3e616854263a1",
+     "path": "shreddit-post#t3_1wg4ufg.block > div.relative > div#t3_1wg4ufg-aspect-ratio.relative > div.absolute > shreddit-media-lightbox-listener.nd:visible > div.media-lightbox-img > img#post-image.i18n-post-media-img",
+     "box": {
+      "x": 358,
+      "y": 377,
+      "w": 700,
+      "h": 466,
+      "elW": 700,
+      "elH": 466
+     },
+     "nexusId": null,
+     "naturalWidth": 750,
+     "inPicture": false,
+     "matchedForced": "exact",
+     "matchedPassive": "exact",
+     "capturedItem": {
+      "src": "https://i.redd.it/i-found-courages-house-in-rural-nebraska-v0-gqmq9s9awhph1.jpeg",
+      "originTag": "img",
+      "w": 750,
+      "h": 499
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-60",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://i.redd.it/cms/b306fd8870bfee4b_snoo_map.png",
+     "path": "body > shreddit-app.overflow-visible > div.grid-container > div#left-sidebar-container.left-sidebar > faceplate-tracker > div.flex > img.absolute",
+     "box": {
+      "x": 16,
+      "y": 72,
+      "w": 283,
+      "h": 812,
+      "elW": 283,
+      "elH": 812
+     },
+     "nexusId": "nexus-media-95",
+     "naturalWidth": 768,
+     "inPicture": false,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://i.redd.it/cms/b306fd8870bfee4b_snoo_map.png",
+      "originTag": "img",
+      "w": 768,
+      "h": 2211
+     },
+     "dockHidden": null
+    }
+   ]
+  },
+  {
+   "index": 1,
+   "scrollY": 900,
+   "scrollingTop": 900,
+   "docH": 21558,
+   "counters": {
+    "elementsWalked": 13545,
+    "shadowRootsOpen": 1184,
+    "pseudoUnknownSize": 0,
+    "inlineSvgVisible": 0
+   },
+   "frames": [],
+   "capturedForced": 97,
+   "capturedPassive": 97,
+   "forcedOk": true,
+   "items": [
+    {
+     "nxcovId": "main-76",
+     "kind": "video",
+     "frame": "main",
+     "shadowDepth": 1,
+     "url": "blob:https://www.reddit.com/6187603e-94ed-4cb6-a11e-5d3f38d57c81",
+     "path": "div.relative > click-location-tracker.nd:visible > div#t3_1vi9mt4-aspect-ratio.relative > div.absolute > shreddit-async-loader > shreddit-player.block > >>shadow>> video",
+     "box": {
+      "x": 358,
+      "y": 88,
+      "w": 700,
+      "h": 540,
+      "elW": 700,
+      "elH": 540
+     },
+     "nexusId": null,
+     "matchedForced": "exact",
+     "matchedPassive": "exact",
+     "capturedItem": {
+      "src": "https://external-preview.redd.it/cDFwNXQ4ZzA0MGloMezWeUL6NR0Pz8G6dQo_5OzHQDZXae0kXbedDkRPDAgw.jpeg?width=640&crop=smart&format=pjpg&auto=webp&s=48018d7db9646b47",
+      "originTag": "img",
+      "w": 640,
+      "h": 360
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-87",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://preview.redd.it/seen-at-a-hospital-parking-lot-oc-v0-uxjsn8w5leph1.jpeg?width=1080&crop=smart&auto=webp&s=cafd6faeddaa4a8de9c3d8ec9b5924f5952df03b",
+     "path": "shreddit-post#t3_1wfrxx8.block > div.relative > div#t3_1wfrxx8-aspect-ratio.relative > div.absolute > shreddit-media-lightbox-listener.nd:visible > div.media-lightbox-img > img.absolute",
+     "box": {
+      "x": 358,
+      "y": 798,
+      "w": 700,
+      "h": 102,
+      "elW": 840,
+      "elH": 648
+     },
+     "nexusId": "nexus-media-10",
+     "naturalWidth": 750,
+     "inPicture": false,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://i.redd.it/seen-at-a-hospital-parking-lot-oc-v0-uxjsn8w5leph1.jpeg",
+      "originTag": "img",
+      "w": 750,
+      "h": 999
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-88",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://preview.redd.it/seen-at-a-hospital-parking-lot-oc-v0-uxjsn8w5leph1.jpeg?width=1080&crop=smart&auto=webp&s=cafd6faeddaa4a8de9c3d8ec9b5924f5952df03b",
+     "path": "shreddit-post#t3_1wfrxx8.block > div.relative > div#t3_1wfrxx8-aspect-ratio.relative > div.absolute > shreddit-media-lightbox-listener.nd:visible > div.media-lightbox-img > img.i18n-post-media-img",
+     "box": {
+      "x": 358,
+      "y": 798,
+      "w": 700,
+      "h": 102,
+      "elW": 700,
+      "elH": 540
+     },
+     "nexusId": null,
+     "naturalWidth": 750,
+     "inPicture": false,
+     "matchedForced": "exact",
+     "matchedPassive": "exact",
+     "capturedItem": {
+      "src": "https://i.redd.it/seen-at-a-hospital-parking-lot-oc-v0-uxjsn8w5leph1.jpeg",
+      "originTag": "img",
+      "w": 750,
+      "h": 999
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-60",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://i.redd.it/cms/b306fd8870bfee4b_snoo_map.png",
+     "path": "body > shreddit-app.overflow-visible > div.grid-container > div#left-sidebar-container.left-sidebar > faceplate-tracker > div.flex > img.absolute",
+     "box": {
+      "x": 16,
+      "y": 72,
+      "w": 283,
+      "h": 812,
+      "elW": 283,
+      "elH": 812
+     },
+     "nexusId": "nexus-media-95",
+     "naturalWidth": 768,
+     "inPicture": false,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://i.redd.it/cms/b306fd8870bfee4b_snoo_map.png",
+      "originTag": "img",
+      "w": 768,
+      "h": 2211
+     },
+     "dockHidden": null
+    }
+   ]
+  },
+  {
+   "index": 2,
+   "scrollY": 1800,
+   "scrollingTop": 1800,
+   "docH": 21558,
+   "counters": {
+    "elementsWalked": 13545,
+    "shadowRootsOpen": 1184,
+    "pseudoUnknownSize": 0,
+    "inlineSvgVisible": 0
+   },
+   "frames": [],
+   "capturedForced": 97,
+   "capturedPassive": 97,
+   "forcedOk": true,
+   "items": [
+    {
+     "nxcovId": "main-87",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://preview.redd.it/seen-at-a-hospital-parking-lot-oc-v0-uxjsn8w5leph1.jpeg?width=1080&crop=smart&auto=webp&s=cafd6faeddaa4a8de9c3d8ec9b5924f5952df03b",
+     "path": "shreddit-post#t3_1wfrxx8.block > div.relative > div#t3_1wfrxx8-aspect-ratio.relative > div.absolute > shreddit-media-lightbox-listener.nd:visible > div.media-lightbox-img > img.absolute",
+     "box": {
+      "x": 358,
+      "y": 0,
+      "w": 700,
+      "h": 438,
+      "elW": 840,
+      "elH": 648
+     },
+     "nexusId": "nexus-media-10",
+     "naturalWidth": 750,
+     "inPicture": false,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://i.redd.it/seen-at-a-hospital-parking-lot-oc-v0-uxjsn8w5leph1.jpeg",
+      "originTag": "img",
+      "w": 750,
+      "h": 999
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-88",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://preview.redd.it/seen-at-a-hospital-parking-lot-oc-v0-uxjsn8w5leph1.jpeg?width=1080&crop=smart&auto=webp&s=cafd6faeddaa4a8de9c3d8ec9b5924f5952df03b",
+     "path": "shreddit-post#t3_1wfrxx8.block > div.relative > div#t3_1wfrxx8-aspect-ratio.relative > div.absolute > shreddit-media-lightbox-listener.nd:visible > div.media-lightbox-img > img.i18n-post-media-img",
+     "box": {
+      "x": 358,
+      "y": 0,
+      "w": 700,
+      "h": 438,
+      "elW": 700,
+      "elH": 540
+     },
+     "nexusId": null,
+     "naturalWidth": 750,
+     "inPicture": false,
+     "matchedForced": "exact",
+     "matchedPassive": "exact",
+     "capturedItem": {
+      "src": "https://i.redd.it/seen-at-a-hospital-parking-lot-oc-v0-uxjsn8w5leph1.jpeg",
+      "originTag": "img",
+      "w": 750,
+      "h": 999
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-98",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://preview.redd.it/grilling-out-in-nature-to-regain-my-strength-after-lung-v0-mx6fkgqz5bph1.jpeg?width=1080&crop=smart&auto=webp&s=235221def52a7925b462f1b3",
+     "path": "shreddit-post#t3_1wfba2v.block > div.relative > div#t3_1wfba2v-aspect-ratio.relative > div.absolute > shreddit-media-lightbox-listener.nd:visible > div.media-lightbox-img > img.absolute",
+     "box": {
+      "x": 358,
+      "y": 583,
+      "w": 700,
+      "h": 317,
+      "elW": 840,
+      "elH": 648
+     },
+     "nexusId": "nexus-media-12",
+     "naturalWidth": 750,
+     "inPicture": false,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://i.redd.it/grilling-out-in-nature-to-regain-my-strength-after-lung-v0-mx6fkgqz5bph1.jpeg",
+      "originTag": "img",
+      "w": 750,
+      "h": 999
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-99",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://preview.redd.it/grilling-out-in-nature-to-regain-my-strength-after-lung-v0-mx6fkgqz5bph1.jpeg?width=1080&crop=smart&auto=webp&s=235221def52a7925b462f1b3",
+     "path": "shreddit-post#t3_1wfba2v.block > div.relative > div#t3_1wfba2v-aspect-ratio.relative > div.absolute > shreddit-media-lightbox-listener.nd:visible > div.media-lightbox-img > img.i18n-post-media-img",
+     "box": {
+      "x": 358,
+      "y": 583,
+      "w": 700,
+      "h": 317,
+      "elW": 700,
+      "elH": 540
+     },
+     "nexusId": null,
+     "naturalWidth": 750,
+     "inPicture": false,
+     "matchedForced": "exact",
+     "matchedPassive": "exact",
+     "capturedItem": {
+      "src": "https://i.redd.it/grilling-out-in-nature-to-regain-my-strength-after-lung-v0-mx6fkgqz5bph1.jpeg",
+      "originTag": "img",
+      "w": 750,
+      "h": 999
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-60",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://i.redd.it/cms/b306fd8870bfee4b_snoo_map.png",
+     "path": "body > shreddit-app.overflow-visible > div.grid-container > div#left-sidebar-container.left-sidebar > faceplate-tracker > div.flex > img.absolute",
+     "box": {
+      "x": 16,
+      "y": 72,
+      "w": 283,
+      "h": 812,
+      "elW": 283,
+      "elH": 812
+     },
+     "nexusId": "nexus-media-95",
+     "naturalWidth": 768,
+     "inPicture": false,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://i.redd.it/cms/b306fd8870bfee4b_snoo_map.png",
+      "originTag": "img",
+      "w": 768,
+      "h": 2211
+     },
+     "dockHidden": null
+    }
+   ]
+  }
+ ],
+ "httpStatus": 200,
+ "finalUrl": "https://www.reddit.com/r/pics/?solution=daac9ab30876144ddaac9ab30876144d&js_challenge=1&jsc_token=7afd7253fec22262ff1c52b1703fe9ecfdecffc4d58f677a7f7fbf0fda3b4c60&jsc_orig_r=",
+ "title": "Reddit Pics",
+ "blockSignal": null,
+ "bodyTextLen": 1500,
+ "tabId": 321166407,
+ "closedShadow": {
+  "closedRoots": 0,
+  "openRoots": 1184,
+  "mediaInClosed": {
+   "IMG": 0,
+   "VIDEO": 0,
+   "CANVAS": 0
+  },
+  "closedHosts": {}
+ },
+ "capturedByOriginTag": {
+  "hls_stream": 1,
+  "network_video": 3,
+  "img": 92,
+  "background": 1
+ },
+ "capturedSample": [
+  {
+   "src": "https://v.redd.it/hqz5dxh040ih1/HLSPlaylist.m3u8?f=hd%2ChlsTrimLow%2ChlsSpecOrder2&v=1&a=1791995174%2CYWMyMGI5ODRiNGM2NzQxNmRkYzc1YmU2YTJlYT",
+   "originTag": "hls_stream"
+  },
+  {
+   "src": "https://v.redd.it/hqz5dxh040ih1/CMAF_480.mp4",
+   "originTag": "network_video"
+  },
+  {
+   "src": "https://v.redd.it/hqz5dxh040ih1/CMAF_AUDIO_128.mp4",
+   "originTag": "network_video"
+  },
+  {
+   "src": "https://v.redd.it/hqz5dxh040ih1/CMAF_720.mp4",
+   "originTag": "network_video"
+  },
+  {
+   "src": "https://b.thumbs.redditmedia.com/VZX_KQLnI1DPhlEZ07bIcLzwR1Win808RIt7zm49VIQ.png",
+   "originTag": "img",
+   "w": 256,
+   "h": 256
+  },
+  {
+   "src": "https://emoji.redditmedia.com/ad1td4bx9ezz_t5_3nqvj/upvote",
+   "originTag": "img",
+   "w": 128,
+   "h": 128
+  },
+  {
+   "src": "https://www.redditstatic.com/avatars/defaults/v2/avatar_default_6.png",
+   "originTag": "img",
+   "w": 256,
+   "h": 256
+  },
+  {
+   "src": "https://i.redd.it/i-found-courages-house-in-rural-nebraska-v0-gqmq9s9awhph1.jpeg",
+   "originTag": "img",
+   "w": 750,
+   "h": 499
+  },
+  {
+   "src": "https://styles.redditmedia.com/t5_fy4up8/styles/profileIcon_ajpe6lfs5m2g1.png?width=48&height=48&frame=1&auto=webp&crop=48%3A48%2Csmart&s=19",
+   "originTag": "img",
+   "w": 48,
+   "h": 48
+  },
+  {
+   "src": "https://external-preview.redd.it/cDFwNXQ4ZzA0MGloMezWeUL6NR0Pz8G6dQo_5OzHQDZXae0kXbedDkRPDAgw.jpeg?width=640&crop=smart&format=pjpg&auto=web",
+   "originTag": "img",
+   "w": 640,
+   "h": 360
+  },
+  {
+   "src": "https://i.redd.it/seen-at-a-hospital-parking-lot-oc-v0-uxjsn8w5leph1.jpeg",
+   "originTag": "img",
+   "w": 750,
+   "h": 999
+  },
+  {
+   "src": "https://styles.redditmedia.com/t5_ghv67o/styles/profileIcon_hdeg9o5kbbgg1.jpg?width=64&height=64&frame=1&auto=webp&crop=64%3A64%2Csmart&s=86",
+   "originTag": "img",
+   "w": 64,
+   "h": 64
+  },
+  {
+   "src": "https://i.redd.it/grilling-out-in-nature-to-regain-my-strength-after-lung-v0-mx6fkgqz5bph1.jpeg",
+   "originTag": "img",
+   "w": 750,
+   "h": 999
+  },
+  {
+   "src": "https://i.redd.it/canadian-prime-minister-mark-carney-having-lunch-with-bryan-v0-89egwv20gjnh1.jpeg",
+   "originTag": "img",
+   "w": 750,
+   "h": 864
+  },
+  {
+   "src": "https://i.redd.it/89egwv20gjnh1.jpeg",
+   "originTag": "img"
+  }
+ ],
+ "finishedAt": "2026-09-14T16:29:15.963Z"
+}
