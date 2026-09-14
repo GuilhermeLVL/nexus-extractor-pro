@@ -2,36 +2,36 @@
  "site": "youtube-watch",
  "url": "https://www.youtube.com/watch?v=jNQXAC9IVRw",
  "headed": false,
- "startedAt": "2026-09-14T16:30:21.671Z",
+ "startedAt": "2026-09-14T21:45:12.663Z",
  "errors": [],
  "timing": {
   "t0": {
-   "msAfterOpen": 2389,
+   "msAfterOpen": 2292,
    "forcedOk": true,
-   "syncCount": 78,
-   "badge": "78"
+   "syncCount": 79,
+   "badge": "79"
   },
   "t15idle": {
-   "passiveUnion": 78,
+   "passiveUnion": 79,
    "appends": 0,
    "appendItems": 0,
-   "badge": "78"
+   "badge": "79"
   },
   "afterScroll3": {
    "scrollY": 2700,
-   "passiveUnion": 78,
+   "passiveUnion": 79,
    "appends": 0,
    "appendItems": 0,
-   "badge": "78"
+   "badge": "79"
   },
   "final": {
-   "msAfterOpen": 44125,
-   "forcedUnion": 78,
+   "msAfterOpen": 44022,
+   "forcedUnion": 79,
    "syncs": 5,
    "appends": 0,
    "appendItems": 0,
-   "badge": "78",
-   "dockImgEls": 75
+   "badge": "79",
+   "dockImgEls": 76
   }
  },
  "positions": [
@@ -39,16 +39,16 @@
    "index": 0,
    "scrollY": 0,
    "scrollingTop": 0,
-   "docH": 8754,
+   "docH": 7383,
    "counters": {
-    "elementsWalked": 21156,
+    "elementsWalked": 19366,
     "shadowRootsOpen": 0,
     "pseudoUnknownSize": 0,
     "inlineSvgVisible": 0
    },
    "frames": [],
-   "capturedForced": 78,
-   "capturedPassive": 78,
+   "capturedForced": 79,
+   "capturedPassive": 79,
    "forcedOk": true,
    "items": [
     {
@@ -66,7 +66,7 @@
       "elW": 996,
       "elH": 747
      },
-     "nexusId": "nexus-media-65",
+     "nexusId": "nexus-media-66",
      "tag": "DIV",
      "bgValue": "url(\"https://i1.ytimg.com/vi/jNQXAC9IVRw/hqdefault.jpg\")",
      "matchedForced": "elementId",
@@ -94,7 +94,7 @@
       "elW": 248,
       "elH": 139
      },
-     "nexusId": "nexus-media-33",
+     "nexusId": "nexus-media-34",
      "naturalWidth": 336,
      "inPicture": false,
      "matchedForced": "elementId",
@@ -112,7 +112,7 @@
      "kind": "img",
      "frame": "main",
      "shadowDepth": 0,
-     "url": "https://i.ytimg.com/vi/NSXwqwz4Qd8/hqdefault.jpg?sqp=-oaymwEnCNACELwBSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLDlFf683rVo9qiC90n_I0DSEjkieA",
+     "url": "https://i.ytimg.com/vi/AaMdXZMvT3w/hqdefault.jpg?sqp=-oaymwEnCNACELwBSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLCp5GbNZRthPnsv2m8ttm1RwbdszQ",
      "path": "div#contents.style-scope > yt-lockup-view-model.ytd-item-section-rendere > div.ytLockupViewModelHost > a.ytLockupViewModelContent > yt-thumbnail-view-model.ytThumbnailViewModelHost > div.ytThumbnailViewModelImag > img.yt",
      "box": {
       "x": 1028,
@@ -122,63 +122,7 @@
       "elW": 248,
       "elH": 139
      },
-     "nexusId": "nexus-media-34",
-     "naturalWidth": 336,
-     "inPicture": false,
-     "matchedForced": "elementId",
-     "matchedPassive": "elementId",
-     "capturedItem": {
-      "src": "https://i.ytimg.com/vi/NSXwqwz4Qd8/hqdefault.jpg?sqp=-oaymwEnCNACELwBSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLDlFf683rVo9qiC90n_I0DSEjkieA",
-      "originTag": "img",
-      "w": 336,
-      "h": 188
-     },
-     "dockHidden": null
-    },
-    {
-     "nxcovId": "main-59",
-     "kind": "img",
-     "frame": "main",
-     "shadowDepth": 0,
-     "url": "https://i.ytimg.com/vi/3hSqYc-4LsM/hqdefault.jpg?sqp=-oaymwEnCNACELwBSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLDnv4QC76YXiRz20a5sYoFm86NMPw",
-     "path": "div#contents.style-scope > yt-lockup-view-model.ytd-item-section-rendere > div.ytLockupViewModelHost > a.ytLockupViewModelContent > yt-thumbnail-view-model.ytThumbnailViewModelHost > div.ytThumbnailViewModelImag > img.yt",
-     "box": {
-      "x": 1028,
-      "y": 362,
-      "w": 248,
-      "h": 139,
-      "elW": 248,
-      "elH": 139
-     },
      "nexusId": "nexus-media-35",
-     "naturalWidth": 336,
-     "inPicture": false,
-     "matchedForced": "elementId",
-     "matchedPassive": "elementId",
-     "capturedItem": {
-      "src": "https://i.ytimg.com/vi/3hSqYc-4LsM/hqdefault.jpg?sqp=-oaymwEnCNACELwBSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLDnv4QC76YXiRz20a5sYoFm86NMPw",
-      "originTag": "img",
-      "w": 336,
-      "h": 188
-     },
-     "dockHidden": null
-    },
-    {
-     "nxcovId": "main-69",
-     "kind": "img",
-     "frame": "main",
-     "shadowDepth": 0,
-     "url": "https://i.ytimg.com/vi/AaMdXZMvT3w/hqdefault.jpg?sqp=-oaymwEnCNACELwBSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLCp5GbNZRthPnsv2m8ttm1RwbdszQ",
-     "path": "div#contents.style-scope > yt-lockup-view-model.ytd-item-section-rendere > div.ytLockupViewModelHost > a.ytLockupViewModelContent > yt-thumbnail-view-model.ytThumbnailViewModelHost > div.ytThumbnailViewModelImag > img.yt",
-     "box": {
-      "x": 1028,
-      "y": 510,
-      "w": 248,
-      "h": 139,
-      "elW": 248,
-      "elH": 139
-     },
-     "nexusId": "nexus-media-36",
      "naturalWidth": 336,
      "inPicture": false,
      "matchedForced": "elementId",
@@ -192,15 +136,43 @@
      "dockHidden": null
     },
     {
-     "nxcovId": "main-81",
+     "nxcovId": "main-61",
      "kind": "img",
      "frame": "main",
      "shadowDepth": 0,
-     "url": "https://i.ytimg.com/vi/VJNxdAuz9bA/hqdefault.jpg?sqp=-oaymwEnCNACELwBSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLBH9GYHdGozZiBTfsTZR6sv2COYfA",
+     "url": "https://i.ytimg.com/vi/G_yzumtZrbE/hqdefault.jpg?sqp=-oaymwEnCNACELwBSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLBnkfRmg0-nWnlDIY4bjqV7axiFEQ",
      "path": "div#contents.style-scope > yt-lockup-view-model.ytd-item-section-rendere > div.ytLockupViewModelHost > a.ytLockupViewModelContent > yt-thumbnail-view-model.ytThumbnailViewModelHost > div.ytThumbnailViewModelImag > img.yt",
      "box": {
       "x": 1028,
-      "y": 657,
+      "y": 362,
+      "w": 248,
+      "h": 139,
+      "elW": 248,
+      "elH": 139
+     },
+     "nexusId": "nexus-media-36",
+     "naturalWidth": 336,
+     "inPicture": false,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://i.ytimg.com/vi/G_yzumtZrbE/hqdefault.jpg?sqp=-oaymwEnCNACELwBSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLBnkfRmg0-nWnlDIY4bjqV7axiFEQ",
+      "originTag": "img",
+      "w": 336,
+      "h": 188
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-71",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://i.ytimg.com/vi/YiUSa_WQwQQ/hqdefault.jpg?sqp=-oaymwEnCNACELwBSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLAJKIVFkKFElG__LoDAeXJybK7dhQ",
+     "path": "div#contents.style-scope > yt-lockup-view-model.ytd-item-section-rendere > div.ytLockupViewModelHost > a.ytLockupViewModelContent > yt-thumbnail-view-model.ytThumbnailViewModelHost > div.ytThumbnailViewModelImag > img.yt",
+     "box": {
+      "x": 1028,
+      "y": 510,
       "w": 248,
       "h": 139,
       "elW": 248,
@@ -212,7 +184,7 @@
      "matchedForced": "elementId",
      "matchedPassive": "elementId",
      "capturedItem": {
-      "src": "https://i.ytimg.com/vi/VJNxdAuz9bA/hqdefault.jpg?sqp=-oaymwEnCNACELwBSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLBH9GYHdGozZiBTfsTZR6sv2COYfA",
+      "src": "https://i.ytimg.com/vi/YiUSa_WQwQQ/hqdefault.jpg?sqp=-oaymwEnCNACELwBSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLAJKIVFkKFElG__LoDAeXJybK7dhQ",
       "originTag": "img",
       "w": 336,
       "h": 188
@@ -220,11 +192,39 @@
      "dockHidden": null
     },
     {
-     "nxcovId": "main-93",
+     "nxcovId": "main-81",
      "kind": "img",
      "frame": "main",
      "shadowDepth": 0,
-     "url": "https://i.ytimg.com/vi/JH03xu8R7fo/hqdefault.jpg?sqp=-oaymwEnCNACELwBSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLAAVCL3yYN0RPrxdHJzkb6lPOgiEA",
+     "url": "https://i.ytimg.com/vi/D7kcTj5IxuE/hqdefault.jpg?sqp=-oaymwEnCNACELwBSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLBAy2TuLMM0WirT4F5XeA2Wc7hT5w",
+     "path": "div#contents.style-scope > yt-lockup-view-model.ytd-item-section-rendere > div.ytLockupViewModelHost > a.ytLockupViewModelContent > yt-thumbnail-view-model.ytThumbnailViewModelHost > div.ytThumbnailViewModelImag > img.yt",
+     "box": {
+      "x": 1028,
+      "y": 657,
+      "w": 248,
+      "h": 139,
+      "elW": 248,
+      "elH": 139
+     },
+     "nexusId": "nexus-media-38",
+     "naturalWidth": 336,
+     "inPicture": false,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://i.ytimg.com/vi/D7kcTj5IxuE/hqdefault.jpg?sqp=-oaymwEnCNACELwBSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLBAy2TuLMM0WirT4F5XeA2Wc7hT5w",
+      "originTag": "img",
+      "w": 336,
+      "h": 188
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-91",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://i.ytimg.com/vi/rYgjGm2oXp4/hqdefault.jpg?sqp=-oaymwFBCNACELwBSFryq4qpAzMIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB8AEB-AG-AoAC8AGKAgwIABABGFUgWShlMA8=&rs=AOn4CLD",
      "path": "div#contents.style-scope > yt-lockup-view-model.ytd-item-section-rendere > div.ytLockupViewModelHost > a.ytLockupViewModelContent > yt-thumbnail-view-model.ytThumbnailViewModelHost > div.ytThumbnailViewModelImag > img.yt",
      "box": {
       "x": 1028,
@@ -234,7 +234,193 @@
       "elW": 248,
       "elH": 139
      },
-     "nexusId": "nexus-media-38",
+     "nexusId": "nexus-media-39",
+     "naturalWidth": 336,
+     "inPicture": false,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://i.ytimg.com/vi/rYgjGm2oXp4/hqdefault.jpg?sqp=-oaymwFBCNACELwBSFryq4qpAzMIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB8AEB-AG-AoAC8AGKAgwIABABGFUgWShlMA8=&rs=AOn4CLD",
+      "originTag": "img",
+      "w": 336,
+      "h": 188
+     },
+     "dockHidden": null
+    }
+   ]
+  },
+  {
+   "index": 1,
+   "scrollY": 900,
+   "scrollingTop": 900,
+   "docH": 7383,
+   "counters": {
+    "elementsWalked": 19366,
+    "shadowRootsOpen": 0,
+    "pseudoUnknownSize": 0,
+    "inlineSvgVisible": 0
+   },
+   "frames": [],
+   "capturedForced": 79,
+   "capturedPassive": 79,
+   "forcedOk": true,
+   "items": [
+    {
+     "nxcovId": "main-141",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://i.ytimg.com/vi/ZU6igLYRf50/hqdefault.jpg?sqp=-oaymwFBCNACELwBSFryq4qpAzMIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB8AEB-AHUBoAC4AOKAgwIABABGGQgTihlMA8=&rs=AOn4CLB",
+     "path": "div#contents.style-scope > yt-lockup-view-model.ytd-item-section-rendere > div.ytLockupViewModelHost > a.ytLockupViewModelContent > yt-thumbnail-view-model.ytThumbnailViewModelHost > div.ytThumbnailViewModelImag > img.yt",
+     "box": {
+      "x": 1028,
+      "y": 51,
+      "w": 248,
+      "h": 139,
+      "elW": 248,
+      "elH": 139
+     },
+     "nexusId": "nexus-media-40",
+     "naturalWidth": 336,
+     "inPicture": false,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://i.ytimg.com/vi/ZU6igLYRf50/hqdefault.jpg?sqp=-oaymwFBCNACELwBSFryq4qpAzMIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB8AEB-AHUBoAC4AOKAgwIABABGGQgTihlMA8=&rs=AOn4CLB",
+      "originTag": "img",
+      "w": 336,
+      "h": 188
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-151",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://i.ytimg.com/vi/W5v_IrhO-1w/hqdefault.jpg?sqp=-oaymwEnCNACELwBSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLCbiHm0eh8QiquYade6fpEuKwCctw",
+     "path": "div#contents.style-scope > yt-lockup-view-model.ytd-item-section-rendere > div.ytLockupViewModelHost > a.ytLockupViewModelContent > yt-thumbnail-view-model.ytThumbnailViewModelHost > div.ytThumbnailViewModelImag > img.yt",
+     "box": {
+      "x": 1028,
+      "y": 199,
+      "w": 248,
+      "h": 139,
+      "elW": 248,
+      "elH": 139
+     },
+     "nexusId": "nexus-media-41",
+     "naturalWidth": 336,
+     "inPicture": false,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://i.ytimg.com/vi/W5v_IrhO-1w/hqdefault.jpg?sqp=-oaymwEnCNACELwBSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLCbiHm0eh8QiquYade6fpEuKwCctw",
+      "originTag": "img",
+      "w": 336,
+      "h": 188
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-163",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://i.ytimg.com/vi/PZHR29X75Hk/hqdefault.jpg?sqp=-oaymwEnCNACELwBSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLD05uzDB-QRnOo3e6Guwt9u3EdTYw",
+     "path": "div#contents.style-scope > yt-lockup-view-model.ytd-item-section-rendere > div.ytLockupViewModelHost > a.ytLockupViewModelContent > yt-thumbnail-view-model.ytThumbnailViewModelHost > div.ytThumbnailViewModelImag > img.yt",
+     "box": {
+      "x": 1028,
+      "y": 346,
+      "w": 248,
+      "h": 139,
+      "elW": 248,
+      "elH": 139
+     },
+     "nexusId": "nexus-media-42",
+     "naturalWidth": 336,
+     "inPicture": false,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://i.ytimg.com/vi/PZHR29X75Hk/hqdefault.jpg?sqp=-oaymwEnCNACELwBSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLD05uzDB-QRnOo3e6Guwt9u3EdTYw",
+      "originTag": "img",
+      "w": 336,
+      "h": 188
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-173",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://i.ytimg.com/vi/48bbYzc6VNk/hqdefault.jpg?sqp=-oaymwEnCNACELwBSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLBt0b3rEHIYADTW8ePRkAebt1yg2w",
+     "path": "div#contents.style-scope > yt-lockup-view-model.ytd-item-section-rendere > div.ytLockupViewModelHost > a.ytLockupViewModelContent > yt-thumbnail-view-model.ytThumbnailViewModelHost > div.ytThumbnailViewModelImag > img.yt",
+     "box": {
+      "x": 1028,
+      "y": 493,
+      "w": 248,
+      "h": 139,
+      "elW": 248,
+      "elH": 139
+     },
+     "nexusId": "nexus-media-43",
+     "naturalWidth": 336,
+     "inPicture": false,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://i.ytimg.com/vi/48bbYzc6VNk/hqdefault.jpg?sqp=-oaymwEnCNACELwBSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLBt0b3rEHIYADTW8ePRkAebt1yg2w",
+      "originTag": "img",
+      "w": 336,
+      "h": 188
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-185",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://i.ytimg.com/vi/Dc3Aa0Ohuis/hqdefault.jpg?sqp=-oaymwEnCNACELwBSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLB-4ZRfmVhMMOfl1KrhH_Wd_WfOiQ",
+     "path": "div#contents.style-scope > yt-lockup-view-model.ytd-item-section-rendere > div.ytLockupViewModelHost > a.ytLockupViewModelContent > yt-thumbnail-view-model.ytThumbnailViewModelHost > div.ytThumbnailViewModelImag > img.yt",
+     "box": {
+      "x": 1028,
+      "y": 640,
+      "w": 248,
+      "h": 139,
+      "elW": 248,
+      "elH": 139
+     },
+     "nexusId": "nexus-media-44",
+     "naturalWidth": 336,
+     "inPicture": false,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://i.ytimg.com/vi/Dc3Aa0Ohuis/hqdefault.jpg?sqp=-oaymwEnCNACELwBSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLB-4ZRfmVhMMOfl1KrhH_Wd_WfOiQ",
+      "originTag": "img",
+      "w": 336,
+      "h": 188
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-195",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://i.ytimg.com/vi/JH03xu8R7fo/hqdefault.jpg?sqp=-oaymwEnCNACELwBSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLAAVCL3yYN0RPrxdHJzkb6lPOgiEA",
+     "path": "div#contents.style-scope > yt-lockup-view-model.ytd-item-section-rendere > div.ytLockupViewModelHost > a.ytLockupViewModelContent > yt-thumbnail-view-model.ytThumbnailViewModelHost > div.ytThumbnailViewModelImag > img.yt",
+     "box": {
+      "x": 1028,
+      "y": 787,
+      "w": 248,
+      "h": 113,
+      "elW": 248,
+      "elH": 139
+     },
+     "nexusId": "nexus-media-45",
      "naturalWidth": 336,
      "inPicture": false,
      "matchedForced": "elementId",
@@ -250,213 +436,27 @@
    ]
   },
   {
-   "index": 1,
-   "scrollY": 900,
-   "scrollingTop": 900,
-   "docH": 8754,
-   "counters": {
-    "elementsWalked": 21156,
-    "shadowRootsOpen": 0,
-    "pseudoUnknownSize": 0,
-    "inlineSvgVisible": 0
-   },
-   "frames": [],
-   "capturedForced": 78,
-   "capturedPassive": 78,
-   "forcedOk": true,
-   "items": [
-    {
-     "nxcovId": "main-137",
-     "kind": "img",
-     "frame": "main",
-     "shadowDepth": 0,
-     "url": "https://i.ytimg.com/vi/W5v_IrhO-1w/hqdefault.jpg?sqp=-oaymwEnCNACELwBSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLCbiHm0eh8QiquYade6fpEuKwCctw",
-     "path": "div#contents.style-scope > yt-lockup-view-model.ytd-item-section-rendere > div.ytLockupViewModelHost > a.ytLockupViewModelContent > yt-thumbnail-view-model.ytThumbnailViewModelHost > div.ytThumbnailViewModelImag > img.yt",
-     "box": {
-      "x": 1028,
-      "y": 51,
-      "w": 248,
-      "h": 139,
-      "elW": 248,
-      "elH": 139
-     },
-     "nexusId": "nexus-media-39",
-     "naturalWidth": 336,
-     "inPicture": false,
-     "matchedForced": "elementId",
-     "matchedPassive": "elementId",
-     "capturedItem": {
-      "src": "https://i.ytimg.com/vi/W5v_IrhO-1w/hqdefault.jpg?sqp=-oaymwEnCNACELwBSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLCbiHm0eh8QiquYade6fpEuKwCctw",
-      "originTag": "img",
-      "w": 336,
-      "h": 188
-     },
-     "dockHidden": null
-    },
-    {
-     "nxcovId": "main-149",
-     "kind": "img",
-     "frame": "main",
-     "shadowDepth": 0,
-     "url": "https://i.ytimg.com/vi/Cv4SyBVeUWA/hqdefault.jpg?sqp=-oaymwEnCNACELwBSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLDaZlzpcbU7SXjYfwXy-Zhia06Lpw",
-     "path": "div#contents.style-scope > yt-lockup-view-model.ytd-item-section-rendere > div.ytLockupViewModelHost > a.ytLockupViewModelContent > yt-thumbnail-view-model.ytThumbnailViewModelHost > div.ytThumbnailViewModelImag > img.yt",
-     "box": {
-      "x": 1028,
-      "y": 199,
-      "w": 248,
-      "h": 139,
-      "elW": 248,
-      "elH": 139
-     },
-     "nexusId": "nexus-media-40",
-     "naturalWidth": 336,
-     "inPicture": false,
-     "matchedForced": "elementId",
-     "matchedPassive": "elementId",
-     "capturedItem": {
-      "src": "https://i.ytimg.com/vi/Cv4SyBVeUWA/hqdefault.jpg?sqp=-oaymwEnCNACELwBSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLDaZlzpcbU7SXjYfwXy-Zhia06Lpw",
-      "originTag": "img",
-      "w": 336,
-      "h": 188
-     },
-     "dockHidden": null
-    },
-    {
-     "nxcovId": "main-159",
-     "kind": "img",
-     "frame": "main",
-     "shadowDepth": 0,
-     "url": "https://i.ytimg.com/vi/JKHujnHJ4iw/hqdefault.jpg?sqp=-oaymwEnCNACELwBSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLBfCWvqa4baEInu383Sd90FaH7Vqw",
-     "path": "div#contents.style-scope > yt-lockup-view-model.ytd-item-section-rendere > div.ytLockupViewModelHost > a.ytLockupViewModelContent > yt-thumbnail-view-model.ytThumbnailViewModelHost > div.ytThumbnailViewModelImag > img.yt",
-     "box": {
-      "x": 1028,
-      "y": 346,
-      "w": 248,
-      "h": 139,
-      "elW": 248,
-      "elH": 139
-     },
-     "nexusId": "nexus-media-41",
-     "naturalWidth": 336,
-     "inPicture": false,
-     "matchedForced": "elementId",
-     "matchedPassive": "elementId",
-     "capturedItem": {
-      "src": "https://i.ytimg.com/vi/JKHujnHJ4iw/hqdefault.jpg?sqp=-oaymwEnCNACELwBSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLBfCWvqa4baEInu383Sd90FaH7Vqw",
-      "originTag": "img",
-      "w": 336,
-      "h": 188
-     },
-     "dockHidden": null
-    },
-    {
-     "nxcovId": "main-169",
-     "kind": "img",
-     "frame": "main",
-     "shadowDepth": 0,
-     "url": "https://i.ytimg.com/vi/OsuQ9-PwSV0/hqdefault.jpg?sqp=-oaymwEnCNACELwBSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLAxcr_pQasjYUUmD-tSR4M32cjBuA",
-     "path": "div#contents.style-scope > yt-lockup-view-model.ytd-item-section-rendere > div.ytLockupViewModelHost > a.ytLockupViewModelContent > yt-thumbnail-view-model.ytThumbnailViewModelHost > div.ytThumbnailViewModelImag > img.yt",
-     "box": {
-      "x": 1028,
-      "y": 493,
-      "w": 248,
-      "h": 139,
-      "elW": 248,
-      "elH": 139
-     },
-     "nexusId": "nexus-media-42",
-     "naturalWidth": 336,
-     "inPicture": false,
-     "matchedForced": "elementId",
-     "matchedPassive": "elementId",
-     "capturedItem": {
-      "src": "https://i.ytimg.com/vi/OsuQ9-PwSV0/hqdefault.jpg?sqp=-oaymwEnCNACELwBSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLAxcr_pQasjYUUmD-tSR4M32cjBuA",
-      "originTag": "img",
-      "w": 336,
-      "h": 188
-     },
-     "dockHidden": null
-    },
-    {
-     "nxcovId": "main-179",
-     "kind": "img",
-     "frame": "main",
-     "shadowDepth": 0,
-     "url": "https://i.ytimg.com/vi/705786Rc_d0/hqdefault_custom_2.jpg?sqp=CNy_oNUG-oaymwEnCNACELwBSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLCT91FZnNX67CifNAj6kC",
-     "path": "div#contents.style-scope > yt-lockup-view-model.ytd-item-section-rendere > div.ytLockupViewModelHost > a.ytLockupViewModelContent > yt-thumbnail-view-model.ytThumbnailViewModelHost > div.ytThumbnailViewModelImag > img.yt",
-     "box": {
-      "x": 1028,
-      "y": 640,
-      "w": 248,
-      "h": 139,
-      "elW": 248,
-      "elH": 139
-     },
-     "nexusId": "nexus-media-43",
-     "naturalWidth": 336,
-     "inPicture": false,
-     "matchedForced": "elementId",
-     "matchedPassive": "elementId",
-     "capturedItem": {
-      "src": "https://i.ytimg.com/vi/705786Rc_d0/hqdefault_custom_2.jpg?sqp=CNy_oNUG-oaymwEnCNACELwBSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLCT91FZnNX67CifNAj6kC",
-      "originTag": "img",
-      "w": 336,
-      "h": 188
-     },
-     "dockHidden": null
-    },
-    {
-     "nxcovId": "main-189",
-     "kind": "img",
-     "frame": "main",
-     "shadowDepth": 0,
-     "url": "https://i.ytimg.com/vi/S-8QDxTKOYo/hqdefault.jpg?sqp=-oaymwEnCNACELwBSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLBUjDnxpZ2WzLKL3YHwg2bWy-gHlQ",
-     "path": "div#contents.style-scope > yt-lockup-view-model.ytd-item-section-rendere > div.ytLockupViewModelHost > a.ytLockupViewModelContent > yt-thumbnail-view-model.ytThumbnailViewModelHost > div.ytThumbnailViewModelImag > img.yt",
-     "box": {
-      "x": 1028,
-      "y": 787,
-      "w": 248,
-      "h": 113,
-      "elW": 248,
-      "elH": 139
-     },
-     "nexusId": "nexus-media-44",
-     "naturalWidth": 336,
-     "inPicture": false,
-     "matchedForced": "elementId",
-     "matchedPassive": "elementId",
-     "capturedItem": {
-      "src": "https://i.ytimg.com/vi/S-8QDxTKOYo/hqdefault.jpg?sqp=-oaymwEnCNACELwBSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLBUjDnxpZ2WzLKL3YHwg2bWy-gHlQ",
-      "originTag": "img",
-      "w": 336,
-      "h": 188
-     },
-     "dockHidden": null
-    }
-   ]
-  },
-  {
    "index": 2,
    "scrollY": 1800,
    "scrollingTop": 1800,
-   "docH": 8754,
+   "docH": 7383,
    "counters": {
-    "elementsWalked": 21156,
+    "elementsWalked": 19366,
     "shadowRootsOpen": 0,
     "pseudoUnknownSize": 0,
     "inlineSvgVisible": 0
    },
    "frames": [],
-   "capturedForced": 78,
-   "capturedPassive": 78,
+   "capturedForced": 79,
+   "capturedPassive": 79,
    "forcedOk": true,
    "items": [
     {
-     "nxcovId": "main-230",
+     "nxcovId": "main-241",
      "kind": "img",
      "frame": "main",
      "shadowDepth": 0,
-     "url": "https://i.ytimg.com/vi/48bbYzc6VNk/hqdefault.jpg?sqp=-oaymwEnCNACELwBSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLBt0b3rEHIYADTW8ePRkAebt1yg2w",
+     "url": "https://i.ytimg.com/vi/HuOnXRAGUL0/hqdefault_custom_1.jpg?sqp=CLDTodUG-oaymwEnCNACELwBSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLAyMfKxDh7Sui4vGT2tza",
      "path": "div#contents.style-scope > yt-lockup-view-model.ytd-item-section-rendere > div.ytLockupViewModelHost > a.ytLockupViewModelContent > yt-thumbnail-view-model.ytThumbnailViewModelHost > div.ytThumbnailViewModelImag > img.yt",
      "box": {
       "x": 1028,
@@ -466,13 +466,13 @@
       "elW": 248,
       "elH": 139
      },
-     "nexusId": "nexus-media-45",
+     "nexusId": "nexus-media-46",
      "naturalWidth": 336,
      "inPicture": false,
      "matchedForced": "elementId",
      "matchedPassive": "elementId",
      "capturedItem": {
-      "src": "https://i.ytimg.com/vi/48bbYzc6VNk/hqdefault.jpg?sqp=-oaymwEnCNACELwBSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLBt0b3rEHIYADTW8ePRkAebt1yg2w",
+      "src": "https://i.ytimg.com/vi/HuOnXRAGUL0/hqdefault_custom_1.jpg?sqp=CLDTodUG-oaymwEnCNACELwBSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLAyMfKxDh7Sui4vGT2tza",
       "originTag": "img",
       "w": 336,
       "h": 188
@@ -480,11 +480,11 @@
      "dockHidden": null
     },
     {
-     "nxcovId": "main-242",
+     "nxcovId": "main-253",
      "kind": "img",
      "frame": "main",
      "shadowDepth": 0,
-     "url": "https://i.ytimg.com/vi/rJYy0pHZDxA/hqdefault.jpg?sqp=-oaymwEnCNACELwBSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLBLs0dkPi8dNeLJaSx8-inO-brGbw",
+     "url": "https://i.ytimg.com/vi/ydEMNzksm2M/hqdefault.jpg?sqp=-oaymwEnCNACELwBSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLBIHB46JQEZ16KITrQI8Y78ybXOqQ",
      "path": "div#contents.style-scope > yt-lockup-view-model.ytd-item-section-rendere > div.ytLockupViewModelHost > a.ytLockupViewModelContent > yt-thumbnail-view-model.ytThumbnailViewModelHost > div.ytThumbnailViewModelImag > img.yt",
      "box": {
       "x": 1028,
@@ -494,7 +494,63 @@
       "elW": 248,
       "elH": 139
      },
-     "nexusId": "nexus-media-46",
+     "nexusId": "nexus-media-47",
+     "naturalWidth": 336,
+     "inPicture": false,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://i.ytimg.com/vi/ydEMNzksm2M/hqdefault.jpg?sqp=-oaymwEnCNACELwBSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLBIHB46JQEZ16KITrQI8Y78ybXOqQ",
+      "originTag": "img",
+      "w": 336,
+      "h": 188
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-263",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://i.ytimg.com/vi/aFhtyISNbYc/hqdefault.jpg?sqp=-oaymwEnCNACELwBSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLCBDjjgCJumn3iDpjeegC8h24FngA",
+     "path": "div#contents.style-scope > yt-lockup-view-model.ytd-item-section-rendere > div.ytLockupViewModelHost > a.ytLockupViewModelContent > yt-thumbnail-view-model.ytThumbnailViewModelHost > div.ytThumbnailViewModelImag > img.yt",
+     "box": {
+      "x": 1028,
+      "y": 329,
+      "w": 248,
+      "h": 139,
+      "elW": 248,
+      "elH": 139
+     },
+     "nexusId": "nexus-media-48",
+     "naturalWidth": 336,
+     "inPicture": false,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://i.ytimg.com/vi/aFhtyISNbYc/hqdefault.jpg?sqp=-oaymwEnCNACELwBSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLCBDjjgCJumn3iDpjeegC8h24FngA",
+      "originTag": "img",
+      "w": 336,
+      "h": 188
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-275",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://i.ytimg.com/vi/rJYy0pHZDxA/hqdefault.jpg?sqp=-oaymwEnCNACELwBSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLBLs0dkPi8dNeLJaSx8-inO-brGbw",
+     "path": "div#contents.style-scope > yt-lockup-view-model.ytd-item-section-rendere > div.ytLockupViewModelHost > a.ytLockupViewModelContent > yt-thumbnail-view-model.ytThumbnailViewModelHost > div.ytThumbnailViewModelImag > img.yt",
+     "box": {
+      "x": 1028,
+      "y": 476,
+      "w": 248,
+      "h": 139,
+      "elW": 248,
+      "elH": 139
+     },
+     "nexusId": "nexus-media-49",
      "naturalWidth": 336,
      "inPicture": false,
      "matchedForced": "elementId",
@@ -508,67 +564,11 @@
      "dockHidden": null
     },
     {
-     "nxcovId": "main-254",
+     "nxcovId": "main-287",
      "kind": "img",
      "frame": "main",
      "shadowDepth": 0,
-     "url": "https://i.ytimg.com/vi/wkeK8LnHogU/hqdefault.jpg?sqp=-oaymwEnCNACELwBSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLDqZERZ5LZCSQpgRkoSnaSTNwRl1Q",
-     "path": "div#contents.style-scope > yt-lockup-view-model.ytd-item-section-rendere > div.ytLockupViewModelHost > a.ytLockupViewModelContent > yt-thumbnail-view-model.ytThumbnailViewModelHost > div.ytThumbnailViewModelImag > img.yt",
-     "box": {
-      "x": 1028,
-      "y": 329,
-      "w": 248,
-      "h": 139,
-      "elW": 248,
-      "elH": 139
-     },
-     "nexusId": "nexus-media-47",
-     "naturalWidth": 336,
-     "inPicture": false,
-     "matchedForced": "elementId",
-     "matchedPassive": "elementId",
-     "capturedItem": {
-      "src": "https://i.ytimg.com/vi/wkeK8LnHogU/hqdefault.jpg?sqp=-oaymwEnCNACELwBSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLDqZERZ5LZCSQpgRkoSnaSTNwRl1Q",
-      "originTag": "img",
-      "w": 336,
-      "h": 188
-     },
-     "dockHidden": null
-    },
-    {
-     "nxcovId": "main-266",
-     "kind": "img",
-     "frame": "main",
-     "shadowDepth": 0,
-     "url": "https://i.ytimg.com/vi/rxjQIiKy3O8/hqdefault.jpg?sqp=-oaymwEnCNACELwBSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLDILdvd_ZSB6RxNFQMNvVXTJroCKw",
-     "path": "div#contents.style-scope > yt-lockup-view-model.ytd-item-section-rendere > div.ytLockupViewModelHost > a.ytLockupViewModelContent > yt-thumbnail-view-model.ytThumbnailViewModelHost > div.ytThumbnailViewModelImag > img.yt",
-     "box": {
-      "x": 1028,
-      "y": 476,
-      "w": 248,
-      "h": 139,
-      "elW": 248,
-      "elH": 139
-     },
-     "nexusId": "nexus-media-48",
-     "naturalWidth": 336,
-     "inPicture": false,
-     "matchedForced": "elementId",
-     "matchedPassive": "elementId",
-     "capturedItem": {
-      "src": "https://i.ytimg.com/vi/rxjQIiKy3O8/hqdefault.jpg?sqp=-oaymwEnCNACELwBSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLDILdvd_ZSB6RxNFQMNvVXTJroCKw",
-      "originTag": "img",
-      "w": 336,
-      "h": 188
-     },
-     "dockHidden": null
-    },
-    {
-     "nxcovId": "main-276",
-     "kind": "img",
-     "frame": "main",
-     "shadowDepth": 0,
-     "url": "https://i.ytimg.com/vi/7JCyU4ccptg/hqdefault.jpg?sqp=-oaymwEnCNACELwBSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLCQFzGJ72w1cV2k9iOptNVoEYzw-A",
+     "url": "https://i.ytimg.com/vi/B_yj29UV5qI/hqdefault.jpg?sqp=-oaymwEnCNACELwBSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLAUlRN0hsDKn-AkUPkPnBhtqoMauQ",
      "path": "div#contents.style-scope > yt-lockup-view-model.ytd-item-section-rendere > div.ytLockupViewModelHost > a.ytLockupViewModelContent > yt-thumbnail-view-model.ytThumbnailViewModelHost > div.ytThumbnailViewModelImag > img.yt",
      "box": {
       "x": 1028,
@@ -578,13 +578,13 @@
       "elW": 248,
       "elH": 139
      },
-     "nexusId": "nexus-media-49",
+     "nexusId": "nexus-media-50",
      "naturalWidth": 336,
      "inPicture": false,
      "matchedForced": "elementId",
      "matchedPassive": "elementId",
      "capturedItem": {
-      "src": "https://i.ytimg.com/vi/7JCyU4ccptg/hqdefault.jpg?sqp=-oaymwEnCNACELwBSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLCQFzGJ72w1cV2k9iOptNVoEYzw-A",
+      "src": "https://i.ytimg.com/vi/B_yj29UV5qI/hqdefault.jpg?sqp=-oaymwEnCNACELwBSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLAUlRN0hsDKn-AkUPkPnBhtqoMauQ",
       "originTag": "img",
       "w": 336,
       "h": 188
@@ -592,11 +592,11 @@
      "dockHidden": null
     },
     {
-     "nxcovId": "main-288",
+     "nxcovId": "main-297",
      "kind": "img",
      "frame": "main",
      "shadowDepth": 0,
-     "url": "https://i.ytimg.com/vi/n_b0-GImk4E/hqdefault.jpg?sqp=-oaymwEnCNACELwBSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLDAP5d15FGa3Lfl_38YNI6BVQJj_g",
+     "url": "https://i.ytimg.com/vi/JKHujnHJ4iw/hqdefault.jpg?sqp=-oaymwEnCNACELwBSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLBfCWvqa4baEInu383Sd90FaH7Vqw",
      "path": "div#contents.style-scope > yt-lockup-view-model.ytd-item-section-rendere > div.ytLockupViewModelHost > a.ytLockupViewModelContent > yt-thumbnail-view-model.ytThumbnailViewModelHost > div.ytThumbnailViewModelImag > img.yt",
      "box": {
       "x": 1028,
@@ -606,13 +606,13 @@
       "elW": 248,
       "elH": 139
      },
-     "nexusId": "nexus-media-50",
+     "nexusId": "nexus-media-51",
      "naturalWidth": 336,
      "inPicture": false,
      "matchedForced": "elementId",
      "matchedPassive": "elementId",
      "capturedItem": {
-      "src": "https://i.ytimg.com/vi/n_b0-GImk4E/hqdefault.jpg?sqp=-oaymwEnCNACELwBSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLDAP5d15FGa3Lfl_38YNI6BVQJj_g",
+      "src": "https://i.ytimg.com/vi/JKHujnHJ4iw/hqdefault.jpg?sqp=-oaymwEnCNACELwBSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLBfCWvqa4baEInu383Sd90FaH7Vqw",
       "originTag": "img",
       "w": 336,
       "h": 188
@@ -627,7 +627,7 @@
  "title": "Me at the zoo - YouTube",
  "blockSignal": null,
  "bodyTextLen": 1500,
- "tabId": 1278157615,
+ "tabId": 152628602,
  "closedShadow": {
   "closedRoots": 0,
   "openRoots": 0,
@@ -639,7 +639,7 @@
   "closedHosts": {}
  },
  "capturedByOriginTag": {
-  "img": 64,
+  "img": 65,
   "youtube_video": 1,
   "background": 13
  },
@@ -681,7 +681,19 @@
    "h": 88
   },
   {
+   "src": "https://yt3.ggpht.com/gDpkW-dps_oaKRENrlXYk9ZuxbtQwCLU5gwm4LoVH_FfExN-vrSka8AUsoOWNJHtoJBDoXbG=s88-c-k-c0x00ffffff-no-rj",
+   "originTag": "img",
+   "w": 88,
+   "h": 88
+  },
+  {
    "src": "https://yt3.ggpht.com/mer6fFbNNmlMpxzA7Lp95yLSu0ITAxgcxUgKD0w6FwVr54rl15O-Q4nVC--oniL32rxS4I5z=s88-c-k-c0x00ffffff-no-rj",
+   "originTag": "img",
+   "w": 88,
+   "h": 88
+  },
+  {
+   "src": "https://yt3.ggpht.com/m4CONSVK2uBMBbVuFVN0NUfY3k8bTkjffA0gZg3njCfx_lRhTv47LfjkbtoBG_2aJM7LaHluLTw=s88-c-k-c0x00ffffff-no-rj",
    "originTag": "img",
    "w": 88,
    "h": 88
@@ -693,13 +705,19 @@
    "h": 88
   },
   {
-   "src": "https://yt3.ggpht.com/0iF6qLZmfJvdvjUnn77h_lDr4Rfb0rfkzmmeIg5PkJmD9zbJcQytcwEENRF9aNxe3UVgRwa2-VU=s88-c-k-c0x00ffffff-no-rj",
+   "src": "https://yt3.ggpht.com/X0YvpQxSK8HFGyFR1AdpkRqsuT1d-WUDB9aKJQweKbZPZbjA7Ixi0XSdeXhOlXgxCt1Mnv3iopI=s88-c-k-c0x00ffffff-no-rj",
    "originTag": "img",
    "w": 88,
    "h": 88
   },
   {
-   "src": "https://yt3.ggpht.com/gDpkW-dps_oaKRENrlXYk9ZuxbtQwCLU5gwm4LoVH_FfExN-vrSka8AUsoOWNJHtoJBDoXbG=s88-c-k-c0x00ffffff-no-rj",
+   "src": "https://yt3.ggpht.com/G8_JJkak3SrTj3fB82WXr6VKvVCJ6LfV7o8wnnZ6IkybByRGhKv3jMYPkQTaU1lOMf8w_vDq=s88-c-k-c0x00ffffff-no-rj",
+   "originTag": "img",
+   "w": 88,
+   "h": 88
+  },
+  {
+   "src": "https://yt3.ggpht.com/0iF6qLZmfJvdvjUnn77h_lDr4Rfb0rfkzmmeIg5PkJmD9zbJcQytcwEENRF9aNxe3UVgRwa2-VU=s88-c-k-c0x00ffffff-no-rj",
    "originTag": "img",
    "w": 88,
    "h": 88
@@ -711,29 +729,11 @@
    "h": 88
   },
   {
-   "src": "https://yt3.ggpht.com/X0YvpQxSK8HFGyFR1AdpkRqsuT1d-WUDB9aKJQweKbZPZbjA7Ixi0XSdeXhOlXgxCt1Mnv3iopI=s88-c-k-c0x00ffffff-no-rj",
-   "originTag": "img",
-   "w": 88,
-   "h": 88
-  },
-  {
    "src": "https://yt3.ggpht.com/DydnrSKWQbb67o2CWGxwWTky3-aGTPq6uA2Kn6W-nvuEhZhu55rfAfkajfGtXuuWZGhA1DvxUw=s88-c-k-c0x00ffffff-no-rj",
-   "originTag": "img",
-   "w": 88,
-   "h": 88
-  },
-  {
-   "src": "https://yt3.ggpht.com/ytc/AIdro_lH1zJmlsA1WqGJZyMpgTbIfXRnmiC714MlofQqnMaTuRgkpG4o42a60HhOGPyJpAPAuA=s88-c-k-c0x00ffffff-no-rj",
-   "originTag": "img",
-   "w": 88,
-   "h": 88
-  },
-  {
-   "src": "https://yt3.ggpht.com/6PZZu7X9WU7ztb3DGX9w1oV2lQTn9pDM1uQ-ggJ0S-KItgrl3pTU-NmFdZTRuSbdF7My-i8KLQ=s88-c-k-c0x00ffffff-no-rj",
    "originTag": "img",
    "w": 88,
    "h": 88
   }
  ],
- "finishedAt": "2026-09-14T16:31:23.887Z"
+ "finishedAt": "2026-09-14T21:46:13.956Z"
 }

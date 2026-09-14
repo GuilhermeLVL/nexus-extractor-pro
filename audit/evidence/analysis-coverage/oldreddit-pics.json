@@ -2,11 +2,11 @@
  "site": "oldreddit-pics",
  "url": "https://old.reddit.com/r/pics/",
  "headed": false,
- "startedAt": "2026-09-14T16:29:22.302Z",
+ "startedAt": "2026-09-14T21:42:13.521Z",
  "errors": [],
  "timing": {
   "t0": {
-   "msAfterOpen": 2008,
+   "msAfterOpen": 1989,
    "forcedOk": true,
    "syncCount": 0,
    "badge": ""
@@ -25,7 +25,7 @@
    "badge": ""
   },
   "final": {
-   "msAfterOpen": 43408,
+   "msAfterOpen": 43379,
    "forcedUnion": 0,
    "syncs": 7,
    "appends": 0,
@@ -41,7 +41,7 @@
    "scrollingTop": 0,
    "docH": 900,
    "counters": {
-    "elementsWalked": 534,
+    "elementsWalked": 533,
     "shadowRootsOpen": 62,
     "pseudoUnknownSize": 0,
     "inlineSvgVisible": 0
@@ -58,7 +58,7 @@
    "scrollingTop": 0,
    "docH": 900,
    "counters": {
-    "elementsWalked": 534,
+    "elementsWalked": 533,
     "shadowRootsOpen": 62,
     "pseudoUnknownSize": 0,
     "inlineSvgVisible": 0
@@ -75,7 +75,7 @@
    "scrollingTop": 0,
    "docH": 900,
    "counters": {
-    "elementsWalked": 534,
+    "elementsWalked": 533,
     "shadowRootsOpen": 62,
     "pseudoUnknownSize": 0,
     "inlineSvgVisible": 0
@@ -92,7 +92,7 @@
  "title": "Boas-vindas ao Reddit",
  "blockSignal": null,
  "bodyTextLen": 502,
- "tabId": 1278157613,
+ "tabId": 152628596,
  "closedShadow": {
   "closedRoots": 0,
   "openRoots": 62,
@@ -105,5 +105,5 @@
  },
  "capturedByOriginTag": {},
  "capturedSample": [],
- "finishedAt": "2026-09-14T16:30:21.670Z"
+ "finishedAt": "2026-09-14T21:43:12.783Z"
 }

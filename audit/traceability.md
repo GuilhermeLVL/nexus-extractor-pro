@@ -1,0 +1,108 @@
+# Matriz de rastreabilidade — requisitos × entrega
+
+Atualizado em 2026-09-14 (auditoria de rebaseline, commit 07acb0c). As fontes são `SPEC.md`, `DOSSIE_INTELIGENCIA_PRODUTO.md`, `openspec/` e os relatórios 13–16.
+
+Status:
+- **V**: implementado e verificado com evidência;
+- **U**: implementado, não verificado;
+- **P**: parcial;
+- **F**: falso ou placeholder apresentado como real;
+- **M**: ausente;
+- **FE**: fora de escopo (decisão de 2026-09-14, change `rebaseline-product-scope`).
+
+## Captura e extração
+
+| Requisito | Fonte | Status | Evidência |
+|---|---|---|---|
+| Varredura do light DOM | SPEC §2, rel. 16 | V | rel. 16 §3: 100% em 8 sites; r/pics 90%, r/brasil 46%, 9gag/g1 25% |
+| Exibir as imagens que Reddit/X mostram (C1) | rel. 16 | P | upgrade de URL → 403/404 (`content.js` ~366/411); cache não atualiza (`content.js:532`); r/pics 31/105 exibidas |
+| Filtro de tamanho oculta sem aviso (C2) | rel. 16 | P | `NexusExtractorDock.tsx:435,696` `minSize:80`; 89/166 ocultas em r/brasil |
+| Shadow DOM (C3) | rel. 16, DOSSIE §1 | M | 10 itens perdidos; 8 vídeos no Reddit |
+| Iframes (C4) | rel. 16 | M | `manifest.json` sem `all_frames`; 35 itens |
+| Vídeo exibido corretamente (C5) | rel. 16 | P | `.mp4` do imgur renderizado como `<img>` |
+| Texto da página para o dossiê | rel. 13/14 | V | `audit/evidence/e2e/results.json`; `emptyReason` |
+
+## Lote e download
+
+| Requisito | Fonte | Status | Evidência |
+|---|---|---|---|
+| RF-USR-01 dedup pHash / CA-05 | SPEC | V | `src/utils/imageFingerprint.ts`; rel. 15 §9: precisão 100%, 0/4.360 FP; recorte de 5% com recall de 5% |
+| RF-USR-02 ZIP sem bloquear / CA-01 | SPEC | P | 774 ms com STORE no dock (rel. 15 §7); offscreen nunca é chamado (RNF-01) |
+| RF-USR-03 WebP→PNG/JPG | SPEC | P | `UnifiedInspectorSheet.tsx:174-188`, `ArtConverterModal.tsx`; não existe no lote |
+| RF-USR-04 HLS→MP4 / CA-02 | SPEC | V (limitado) | `src/utils/hlsToMp4.ts`; rel. 15 §8: 0 ms em 2 streams TS; áudio separado, DRM e ao vivo recusados |
+| Exportação CSV/JSON | rel. 02 | U | `NexusExtractorDock.tsx:1032` |
+
+## Busca, OSINT e busca reversa
+
+| Requisito | Fonte | Status | Evidência |
+|---|---|---|---|
+| RF-SRC-01 SHA-256 | SPEC | V | calculado sobre os bytes (`tests/image-fingerprint.test.ts`) |
+| RF-SRC-02 busca reversa | SPEC | P | links TinEye/Bing; upload TinEye/Baidu/Lenso verificado com navegador visível (rel. 15 §1); Lens/Yandex param em captcha; tabela inalcançável (B7) |
+| RF-SRC-03 árvore de comentários MD/JSON | SPEC, DOSSIE | FE | não existe |
+| RF-SRC-04 coletor Schema.org/OG | SPEC | P | JSON-LD/OG usados só para datas (`forensicSourceScraper.ts`) |
+| Busca textual no dock | rel. 16 | P | B2 alt herda título (`content.js:556`); B3 formato só pela URL; B4 filtro SVG = GIF; B8 filtro de cor vazio sem IA |
+| Busca de citações | openspec quote-semantic-discovery | P | B1 inalcançável; B10 autor = título da página (`quoteKnowledgeService.ts:171`) |
+| "Consultar" na Wikipedia | rel. 16 | P | B5 sem checagem de título (`server.ts:692`); B6 sem modo offline; B9 429 reportado como "inacessível" |
+
+## Dossiê
+
+| Requisito | Fonte | Status | Evidência |
+|---|---|---|---|
+| Dossiê de evidências v1 sem IA | deep-intelligence-dossier | V | rel. 13 §3, rel. 14 §3 |
+| Dossiê com chave Gemini | rel. 13 §4 | U | nenhuma chave disponível |
+| Dossiê offline no navegador | commit 033bf73 | V | `audit/evidence/e2e/results-offline.json` |
+| Rastreamento de aparições (v2) | dossier-intelligence-engine | F (rótulos) | página de captura rotulada `exact_image` (`reverseIntelligenceEngine.ts:165-170`); data Wayback da página como primeira ocorrência (`:232-246`); `verified_archive` fixo (`dossierSynthesizer.ts:213-219`); SSRF em `/api/dossier/track` |
+| Timeline v2 no painel lateral | tasks 5.1 | M | arquivo não alterado; task reaberta |
+
+## Serviços de IA
+
+| Requisito | Fonte | Status | Evidência |
+|---|---|---|---|
+| Rotas `/api/ai/*` honestas | rel. 13 | V sem chave / U com chave | 503 `AI_UNAVAILABLE` verificado |
+| CA-04 p95 < 2 s | SPEC | não medido | sem `GEMINI_API_KEY` |
+| IA embutida do Chrome | rel. 15 §2 | P | Translator verificado; LanguageModel/Summarizer indisponíveis |
+| RF-ART-02 prompts Midjourney/Flux | SPEC | F | `UnifiedInspectorSheet.tsx:190-194` mostra template sem rótulo quando não há IA |
+| RF-DEV-03 pares LoRA `.txt` | SPEC | F | tags padrão "photograph, high quality, 8k" (`UnifiedInspectorSheet.tsx:520`) |
+| RNF-04 structured outputs | SPEC | P | só em `/api/ai/prompt` com schema |
+| RNF-06 transcrição Whisper | SPEC | FE | `webGpuEngine.ts:61-73` lança erro |
+| Busca semântica por vetores | DOSSIE | FE | não existe |
+
+## Ferramentas de desenvolvedor e artista
+
+| Requisito | Fonte | Status | Evidência |
+|---|---|---|---|
+| RF-DEV-01 SVGO + JSX / CA-03 | SPEC | V | rel. 15 §6: mediana 33,7%, 0 inválidos, 98,2% visualmente íntegros |
+| RF-DEV-02 CSS→Tailwind | SPEC | P | nenhum código preenche `computedStyles`; exibe "Indisponível" |
+| RF-DEV-04 data URI / `<picture>` | SPEC | P | `DevToolsPanel.tsx`; proporção fixa `'1.78'` quando o tamanho é desconhecido |
+| RF-ART-01 paleta + ASE/CSS vars | SPEC | P | sem exportação ASE/CSS; conta-gotas grava `hsl` = hex (`UnifiedInspectorSheet.tsx:76`) |
+| RF-ART-03 moodboard | SPEC | FE | `ArtStudioModal` edita uma imagem só |
+| RF-ART-04 filtro de proporção/transparência | SPEC | P | transparência inferida pelo tipo; `mimeType` nunca preenchido |
+
+## Vídeo
+
+| Requisito | Fonte | Status | Evidência |
+|---|---|---|---|
+| HUD ±1 quadro, boost 300%, captura, PiP | SPEC §7.4 | U | `UniversalVideoController.tsx`, `content.js:1321-1470`; sem E2E |
+| MP3/WAV, clipes/GIF, SRT | DOSSIE | FE | não existe |
+
+## Interface
+
+| Requisito | Fonte | Status | Evidência |
+|---|---|---|---|
+| Dock fechado por padrão, Alt+X | SPEC §7.3 | V (na página) | `content.js:18,68,2103`; Alt+X provavelmente não funciona com foco no iframe |
+| Arrastar/redimensionar, mínimo 320x400 | SPEC §7.2 | P | duas implementações; mínimo de 380x420 |
+| Paleta ⌘K | SPEC §7.1 | P | botão oculto a 640 px; só funciona com foco no dock |
+| Inspector único | SPEC §7.1 | M | dossiê montado em 4 lugares, inspector em 2, Lightbox monta 4 modais legados |
+| Sistema visual único | rel. 06, pedido do usuário | M | 3 sistemas de cor; 0 tokens; roxo/rosa/índigo residual |
+| Acessibilidade | rel. 07/11 | P | 11 `aria-label` no app (dock: 0 em 82 botões); Lighthouse da landing 93, sem landmark `main` |
+| Shadow DOM fechado (RNF-03) | SPEC | M | Lens usa `mode:'open'` (`content.js:2461`) |
+
+## Não funcionais
+
+| Requisito | Status | Evidência |
+|---|---|---|
+| RNF-01 processamento offscreen | P | `background.js:518-540` existe e não é usado |
+| RNF-02 privacidade | P | CORS restrito; chave Gemini em `localStorage`; `/api/proxy-media` é proxy aberto com `Access-Control-Allow-Origin: *` e servidor em `0.0.0.0` |
+| RNF-05 Langfuse | FE | `telemetryService.ts` sem chamadas |
+| CA-06 SUS ≥ 85 | não medido | depende de usuários |
+| Métricas de produto | M | `benchmark:massive/sota` só testam formatação de string/URL |

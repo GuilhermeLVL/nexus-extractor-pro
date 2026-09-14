@@ -2,36 +2,36 @@
  "site": "amazon-br",
  "url": "https://www.amazon.com.br/",
  "headed": false,
- "startedAt": "2026-09-14T16:39:31.784Z",
+ "startedAt": "2026-09-14T21:54:35.844Z",
  "errors": [],
  "timing": {
   "t0": {
-   "msAfterOpen": 2013,
+   "msAfterOpen": 2276,
    "forcedOk": true,
-   "syncCount": 0,
-   "badge": ""
+   "syncCount": 210,
+   "badge": "210"
   },
   "t15idle": {
-   "passiveUnion": 0,
-   "appends": 0,
-   "appendItems": 0,
-   "badge": ""
+   "passiveUnion": 211,
+   "appends": 1,
+   "appendItems": 1,
+   "badge": "211"
   },
   "afterScroll3": {
-   "scrollY": 0,
-   "passiveUnion": 0,
-   "appends": 0,
-   "appendItems": 0,
-   "badge": ""
+   "scrollY": 2700,
+   "passiveUnion": 211,
+   "appends": 1,
+   "appendItems": 1,
+   "badge": "211"
   },
   "final": {
-   "msAfterOpen": 42964,
-   "forcedUnion": 0,
+   "msAfterOpen": 44238,
+   "forcedUnion": 212,
    "syncs": 5,
-   "appends": 0,
-   "appendItems": 0,
-   "badge": "",
-   "dockImgEls": 0
+   "appends": 1,
+   "appendItems": 1,
+   "badge": "212",
+   "dockImgEls": 198
   }
  },
  "positions": [
@@ -39,81 +39,2465 @@
    "index": 0,
    "scrollY": 0,
    "scrollingTop": 0,
-   "docH": 900,
+   "docH": 6424,
    "counters": {
-    "elementsWalked": 22,
+    "elementsWalked": 13223,
     "shadowRootsOpen": 0,
     "pseudoUnknownSize": 0,
     "inlineSvgVisible": 0
    },
-   "frames": [
-    {
-     "url": "https://www.amazon.com.br/?588557E6-1F23-4BC8-8248-C08EA36D7C03_ksospc_cup_B2E7DBCB_5BD4_4A23_86A9_329C9410AC8F_SQ==",
-     "visible": true,
-     "sameOrigin": true,
-     "media": 0
-    }
-   ],
-   "capturedForced": 0,
-   "capturedPassive": 0,
+   "frames": [],
+   "capturedForced": 212,
+   "capturedPassive": 211,
    "forcedOk": true,
-   "items": []
+   "items": [
+    {
+     "nxcovId": "main-26",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://m.media-amazon.com/images/S/al-na-9d5791cf-3faf/9713f6d5-a916-4862-a6cc-eb710715c027._SX285_.jpg",
+     "path": "div#wd-shoppable-1.horizontal-child > div#ape_Gateway_desktop-wd-1.celwidget > div#ape_Gateway_desktop-wd-1.ape-placement > div#CardInstancez6XXbh-mKOKZ._single-creative-card_st > div._single-creative-card_st > a.a-link-",
+     "box": {
+      "x": 16,
+      "y": 107,
+      "w": 267,
+      "h": 428,
+      "elW": 267,
+      "elH": 428
+     },
+     "nexusId": "nexus-media-6",
+     "naturalWidth": 285,
+     "inPicture": false,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://m.media-amazon.com/images/S/al-na-9d5791cf-3faf/9713f6d5-a916-4862-a6cc-eb710715c027._SX285_.jpg",
+      "originTag": "img",
+      "w": 285,
+      "h": 456
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-39",
+     "kind": "video",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://m.media-amazon.com/images/I/C1KjhQlc9RL.mp4",
+     "path": "div.a-section > div._single-video-card_share > div._single-video-card_style > div._single-video-card_style > div._single-video-card_style > div#singleVideoCard-282bbcec.video-js > video#singleVideoCard-282bbcec.vjs-tech",
+     "box": {
+      "x": 291,
+      "y": 107,
+      "w": 267,
+      "h": 428,
+      "elW": 267,
+      "elH": 428
+     },
+     "nexusId": "nexus-video-202",
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://m.media-amazon.com/images/I/C1KjhQlc9RL.mp4",
+      "originTag": "video",
+      "w": 854,
+      "h": 1368
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-40",
+     "kind": "bg",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://m.media-amazon.com/images/I/71TV3eGnnqL._SR854,1368_.jpg",
+     "path": "div.a-section > div._single-video-card_share > div._single-video-card_style > div._single-video-card_style > div._single-video-card_style > div#singleVideoCard-282bbcec.video-js > div.vjs-poster",
+     "box": {
+      "x": 291,
+      "y": 107,
+      "w": 267,
+      "h": 428,
+      "elW": 267,
+      "elH": 428
+     },
+     "nexusId": "nexus-media-210",
+     "tag": "DIV",
+     "bgValue": "url(\"https://m.media-amazon.com/images/I/71TV3eGnnqL._SR854,1368_.jpg\")",
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://m.media-amazon.com/images/I/71TV3eGnnqL._SR854,1368_.jpg",
+      "originTag": "background",
+      "w": 400,
+      "h": 300
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-55",
+     "kind": "video",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://m.media-amazon.com/images/I/C10LD9DjlFL.mp4",
+     "path": "div.a-section > div._single-video-card_share > div._single-video-card_style > div._single-video-card_style > div._single-video-card_style > div#singleVideoCard-dfe47bde.video-js > video#singleVideoCard-dfe47bde.vjs-tech",
+     "box": {
+      "x": 567,
+      "y": 107,
+      "w": 267,
+      "h": 428,
+      "elW": 267,
+      "elH": 428
+     },
+     "nexusId": "nexus-video-204",
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://m.media-amazon.com/images/I/C10LD9DjlFL.mp4",
+      "originTag": "video",
+      "w": 854,
+      "h": 1368
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-56",
+     "kind": "bg",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://m.media-amazon.com/images/I/61NEET3sY9L._SR854,1368_.jpg",
+     "path": "div.a-section > div._single-video-card_share > div._single-video-card_style > div._single-video-card_style > div._single-video-card_style > div#singleVideoCard-dfe47bde.video-js > div.vjs-poster",
+     "box": {
+      "x": 567,
+      "y": 107,
+      "w": 267,
+      "h": 428,
+      "elW": 267,
+      "elH": 428
+     },
+     "nexusId": "nexus-media-213",
+     "tag": "DIV",
+     "bgValue": "url(\"https://m.media-amazon.com/images/I/61NEET3sY9L._SR854,1368_.jpg\")",
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://m.media-amazon.com/images/I/61NEET3sY9L._SR854,1368_.jpg",
+      "originTag": "background",
+      "w": 267,
+      "h": 428
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-64",
+     "kind": "bg",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://m.media-amazon.com/images/I/615uFEr46IL._SX855_.jpg",
+     "path": "ul#gwm-window.a-unordered-list > li.gwm-window-tile > span.a-list-item > div#wd-strategic-1.horizontal-child > div#CardInstanceDMYN7-HSEy5J._npack-asin-card_style_w > div._npack-asin-card_style_s > div.theming-card-backg",
+     "box": {
+      "x": 842,
+      "y": 107,
+      "w": 267,
+      "h": 428,
+      "elW": 267,
+      "elH": 428
+     },
+     "nexusId": "nexus-media-211",
+     "tag": "DIV",
+     "bgValue": "url(\"https://m.media-amazon.com/images/I/615uFEr46IL._SX855_.jpg\")",
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://m.media-amazon.com/images/I/615uFEr46IL._SX855_.jpg",
+      "originTag": "background",
+      "w": 267,
+      "h": 428
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-80",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://m.media-amazon.com/images/I/71xoR4A6q-L._AC_AIweblab1374086,T2_FMavif_SF217.5,435_QL54_.jpg?aicid=homepage-faceout",
+     "path": "div.a-section > div.a-section > div.a-section > a.a-spacing-none > div.a-section > picture > img.a-amazon-image",
+     "box": {
+      "x": 862,
+      "y": 315,
+      "w": 102,
+      "h": 88,
+      "elW": 102,
+      "elH": 88
+     },
+     "nexusId": "nexus-media-9",
+     "naturalWidth": 144,
+     "inPicture": true,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://m.media-amazon.com/images/I/71xoR4A6q-L._AC_AIweblab1374086,T2_SF290,580_QL80_.jpg?aicid=homepage-faceout",
+      "originTag": "img",
+      "w": 144,
+      "h": 142
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-87",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://m.media-amazon.com/images/I/614YeT6MRAL._AC_AIweblab1374086,T2_FMavif_SF217.5,435_QL54_.jpg?aicid=homepage-faceout",
+     "path": "div.a-section > div.a-section > div.a-section > a.a-spacing-none > div.a-section > picture > img.a-amazon-image",
+     "box": {
+      "x": 988,
+      "y": 315,
+      "w": 102,
+      "h": 88,
+      "elW": 102,
+      "elH": 88
+     },
+     "nexusId": "nexus-media-10",
+     "naturalWidth": 144,
+     "inPicture": true,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://m.media-amazon.com/images/I/614YeT6MRAL._AC_AIweblab1374086,T2_SF290,580_QL80_.jpg?aicid=homepage-faceout",
+      "originTag": "img",
+      "w": 144,
+      "h": 135
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-94",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://m.media-amazon.com/images/I/718jJRdvDsL._AC_AIweblab1374086,T2_FMavif_SF217.5,435_QL54_.jpg?aicid=homepage-faceout",
+     "path": "div.a-section > div.a-section > div.a-section > a.a-spacing-none > div.a-section > picture > img.a-amazon-image",
+     "box": {
+      "x": 862,
+      "y": 427,
+      "w": 102,
+      "h": 88,
+      "elW": 102,
+      "elH": 88
+     },
+     "nexusId": "nexus-media-11",
+     "naturalWidth": 144,
+     "inPicture": true,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://m.media-amazon.com/images/I/718jJRdvDsL._AC_AIweblab1374086,T2_SF290,580_QL80_.jpg?aicid=homepage-faceout",
+      "originTag": "img",
+      "w": 144,
+      "h": 148
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-101",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://m.media-amazon.com/images/I/51lmPoxyYkL._AC_AIweblab1374086,T2_FMavif_SF217.5,435_QL54_.jpg?aicid=homepage-faceout",
+     "path": "div.a-section > div.a-section > div.a-section > a.a-spacing-none > div.a-section > picture > img.a-amazon-image",
+     "box": {
+      "x": 988,
+      "y": 427,
+      "w": 102,
+      "h": 88,
+      "elW": 102,
+      "elH": 88
+     },
+     "nexusId": "nexus-media-12",
+     "naturalWidth": 144,
+     "inPicture": true,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://m.media-amazon.com/images/I/51lmPoxyYkL._AC_AIweblab1374086,T2_SF290,580_QL80_.jpg?aicid=homepage-faceout",
+      "originTag": "img",
+      "w": 144,
+      "h": 96
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-114",
+     "kind": "video",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://m.media-amazon.com/images/I/C1uPheC6s-L.mp4",
+     "path": "div.a-section > div._single-video-card_share > div._single-video-card_style > div._single-video-card_style > div._single-video-card_style > div#singleVideoCard-318402ea.video-js > video#singleVideoCard-318402ea.vjs-tech",
+     "box": {
+      "x": 1117,
+      "y": 107,
+      "w": 267,
+      "h": 428,
+      "elW": 267,
+      "elH": 428
+     },
+     "nexusId": "nexus-video-206",
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://m.media-amazon.com/images/I/C1uPheC6s-L.mp4",
+      "originTag": "video",
+      "w": 854,
+      "h": 1368
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-128",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://m.media-amazon.com/images/G/32/jujancso/tudobw._CB770365329_UC145,145_.jpg",
+     "path": "div.dcl-vn-rail > ul.dcl-vn-track > li.dcl-vn-tile > div.a-cardui > a.a-color-base > div.a-cardui-body > img.a-dynamic-image",
+     "box": {
+      "x": 75,
+      "y": 587,
+      "w": 110,
+      "h": 88,
+      "elW": 110,
+      "elH": 88
+     },
+     "nexusId": "nexus-media-19",
+     "naturalWidth": 252,
+     "inPicture": false,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://m.media-amazon.com/images/G/32/jujancso/tudobw._CB770365329_UC145,145_.jpg",
+      "originTag": "img",
+      "w": 252,
+      "h": 145
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-133",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://m.media-amazon.com/images/G/32/jujancso/ofertasbw._CB770365329_UC145,145_.jpg",
+     "path": "div.dcl-vn-rail > ul.dcl-vn-track > li.dcl-vn-tile > div.a-cardui > a.a-color-base > div.a-cardui-body > img.a-dynamic-image",
+     "box": {
+      "x": 193,
+      "y": 587,
+      "w": 110,
+      "h": 88,
+      "elW": 110,
+      "elH": 88
+     },
+     "nexusId": "nexus-media-20",
+     "naturalWidth": 252,
+     "inPicture": false,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://m.media-amazon.com/images/G/32/jujancso/ofertasbw._CB770365329_UC145,145_.jpg",
+      "originTag": "img",
+      "w": 252,
+      "h": 145
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-138",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://m.media-amazon.com/images/G/32/jujancso/compreganhe._CB768652371_UC145,145_.jpg",
+     "path": "div.dcl-vn-rail > ul.dcl-vn-track > li.dcl-vn-tile > div.a-cardui > a.a-color-base > div.a-cardui-body > img.a-dynamic-image",
+     "box": {
+      "x": 311,
+      "y": 587,
+      "w": 110,
+      "h": 88,
+      "elW": 110,
+      "elH": 88
+     },
+     "nexusId": "nexus-media-21",
+     "naturalWidth": 252,
+     "inPicture": false,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://m.media-amazon.com/images/G/32/jujancso/compreganhe._CB768652371_UC145,145_.jpg",
+      "originTag": "img",
+      "w": 252,
+      "h": 145
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-143",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://m.media-amazon.com/images/G/32/jujancso/premiumbw._CB770365329_UC145,145_.jpg",
+     "path": "div.dcl-vn-rail > ul.dcl-vn-track > li.dcl-vn-tile > div.a-cardui > a.a-color-base > div.a-cardui-body > img.a-dynamic-image",
+     "box": {
+      "x": 429,
+      "y": 587,
+      "w": 110,
+      "h": 88,
+      "elW": 110,
+      "elH": 88
+     },
+     "nexusId": "nexus-media-22",
+     "naturalWidth": 252,
+     "inPicture": false,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://m.media-amazon.com/images/G/32/jujancso/premiumbw._CB770365329_UC145,145_.jpg",
+      "originTag": "img",
+      "w": 252,
+      "h": 145
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-148",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://m.media-amazon.com/images/G/32/jujancso/fragranciasbw._CB770365329_UC145,145_.jpg",
+     "path": "div.dcl-vn-rail > ul.dcl-vn-track > li.dcl-vn-tile > div.a-cardui > a.a-color-base > div.a-cardui-body > img.a-dynamic-image",
+     "box": {
+      "x": 547,
+      "y": 587,
+      "w": 110,
+      "h": 88,
+      "elW": 110,
+      "elH": 88
+     },
+     "nexusId": "nexus-media-23",
+     "naturalWidth": 252,
+     "inPicture": false,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://m.media-amazon.com/images/G/32/jujancso/fragranciasbw._CB770365329_UC145,145_.jpg",
+      "originTag": "img",
+      "w": 252,
+      "h": 145
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-153",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://m.media-amazon.com/images/G/32/jujancso/makebw._CB770365329_UC145,145_.jpg",
+     "path": "div.dcl-vn-rail > ul.dcl-vn-track > li.dcl-vn-tile > div.a-cardui > a.a-color-base > div.a-cardui-body > img.a-dynamic-image",
+     "box": {
+      "x": 665,
+      "y": 587,
+      "w": 110,
+      "h": 88,
+      "elW": 110,
+      "elH": 88
+     },
+     "nexusId": "nexus-media-24",
+     "naturalWidth": 252,
+     "inPicture": false,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://m.media-amazon.com/images/G/32/jujancso/makebw._CB770365329_UC145,145_.jpg",
+      "originTag": "img",
+      "w": 252,
+      "h": 145
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-158",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://m.media-amazon.com/images/G/32/jujancso/cabelobw._CB769060872_UC145,145_.jpg",
+     "path": "div.dcl-vn-rail > ul.dcl-vn-track > li.dcl-vn-tile > div.a-cardui > a.a-color-base > div.a-cardui-body > img.a-dynamic-image",
+     "box": {
+      "x": 783,
+      "y": 587,
+      "w": 110,
+      "h": 88,
+      "elW": 110,
+      "elH": 88
+     },
+     "nexusId": "nexus-media-25",
+     "naturalWidth": 252,
+     "inPicture": false,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://m.media-amazon.com/images/G/32/jujancso/cabelobw._CB769060872_UC145,145_.jpg",
+      "originTag": "img",
+      "w": 252,
+      "h": 145
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-163",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://m.media-amazon.com/images/G/32/jujancso/pelebw._CB770365329_UC145,145_.jpg",
+     "path": "div.dcl-vn-rail > ul.dcl-vn-track > li.dcl-vn-tile > div.a-cardui > a.a-color-base > div.a-cardui-body > img.a-dynamic-image",
+     "box": {
+      "x": 901,
+      "y": 587,
+      "w": 110,
+      "h": 88,
+      "elW": 110,
+      "elH": 88
+     },
+     "nexusId": "nexus-media-26",
+     "naturalWidth": 252,
+     "inPicture": false,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://m.media-amazon.com/images/G/32/jujancso/pelebw._CB770365329_UC145,145_.jpg",
+      "originTag": "img",
+      "w": 252,
+      "h": 145
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-168",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://m.media-amazon.com/images/G/32/jujancso/modabw._CB770365329_UC145,145_.jpg",
+     "path": "div.dcl-vn-rail > ul.dcl-vn-track > li.dcl-vn-tile > div.a-cardui > a.a-color-base > div.a-cardui-body > img.a-dynamic-image",
+     "box": {
+      "x": 1019,
+      "y": 587,
+      "w": 110,
+      "h": 88,
+      "elW": 110,
+      "elH": 88
+     },
+     "nexusId": "nexus-media-27",
+     "naturalWidth": 252,
+     "inPicture": false,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://m.media-amazon.com/images/G/32/jujancso/modabw._CB770365329_UC145,145_.jpg",
+      "originTag": "img",
+      "w": 252,
+      "h": 145
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-173",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://m.media-amazon.com/images/G/32/jujancso/decbw._CB770365329_UC145,145_.jpg",
+     "path": "div.dcl-vn-rail > ul.dcl-vn-track > li.dcl-vn-tile > div.a-cardui > a.a-color-base > div.a-cardui-body > img.a-dynamic-image",
+     "box": {
+      "x": 1137,
+      "y": 587,
+      "w": 110,
+      "h": 88,
+      "elW": 110,
+      "elH": 88
+     },
+     "nexusId": "nexus-media-28",
+     "naturalWidth": 252,
+     "inPicture": false,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://m.media-amazon.com/images/G/32/jujancso/decbw._CB770365329_UC145,145_.jpg",
+      "originTag": "img",
+      "w": 252,
+      "h": 145
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-178",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://m.media-amazon.com/images/G/32/jujancso/ocasiaobw._CB770365791_UC145,145_.jpg",
+     "path": "div.dcl-vn-rail > ul.dcl-vn-track > li.dcl-vn-tile > div.a-cardui > a.a-color-base > div.a-cardui-body > img.a-dynamic-image",
+     "box": {
+      "x": 1255,
+      "y": 587,
+      "w": 110,
+      "h": 88,
+      "elW": 110,
+      "elH": 88
+     },
+     "nexusId": "nexus-media-29",
+     "naturalWidth": 252,
+     "inPicture": false,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://m.media-amazon.com/images/G/32/jujancso/ocasiaobw._CB770365791_UC145,145_.jpg",
+      "originTag": "img",
+      "w": 252,
+      "h": 145
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-188",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://m.media-amazon.com/images/I/71sfm0MbB8L._AC_AIweblab1374086,T2_FMavif_SF232.5,232.5_QL54_.jpg?aicid=homepage-faceout",
+     "path": "div.a-section > div.a-section > div.a-section > a.a-spacing-none > div.a-section > picture > img.a-amazon-image",
+     "box": {
+      "x": 37,
+      "y": 801,
+      "w": 140,
+      "h": 99,
+      "elW": 140,
+      "elH": 150
+     },
+     "nexusId": "nexus-media-30",
+     "naturalWidth": 154,
+     "inPicture": true,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://m.media-amazon.com/images/I/71sfm0MbB8L._AC_AIweblab1374086,T2_SF310,310_QL80_.jpg?aicid=homepage-faceout",
+      "originTag": "img",
+      "w": 154,
+      "h": 154
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-194",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://m.media-amazon.com/images/I/31jLjKybymL._AC_AIweblab1374086,T2_FMavif_SF232.5,232.5_QL54_.jpg?aicid=homepage-faceout",
+     "path": "div.a-section > div.a-section > div.a-section > a.a-spacing-none > div.a-section > picture > img.a-amazon-image",
+     "box": {
+      "x": 201,
+      "y": 801,
+      "w": 140,
+      "h": 99,
+      "elW": 140,
+      "elH": 150
+     },
+     "nexusId": "nexus-media-31",
+     "naturalWidth": 154,
+     "inPicture": true,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://m.media-amazon.com/images/I/31jLjKybymL._AC_AIweblab1374086,T2_SF310,310_QL80_.jpg?aicid=homepage-faceout",
+      "originTag": "img",
+      "w": 154,
+      "h": 112
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-204",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://m.media-amazon.com/images/I/61VQwTCrnrL._AC_AIweblab1374086,T2_FMavif_SF232.5,232.5_QL54_.jpg?aicid=homepage-faceout",
+     "path": "div.a-section > div.a-section > div.a-section > a.a-spacing-none > div.a-section > picture > img.a-amazon-image",
+     "box": {
+      "x": 391,
+      "y": 801,
+      "w": 140,
+      "h": 99,
+      "elW": 140,
+      "elH": 150
+     },
+     "nexusId": "nexus-media-34",
+     "naturalWidth": 154,
+     "inPicture": true,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://m.media-amazon.com/images/I/61VQwTCrnrL._AC_AIweblab1374086,T2_SF310,310_QL80_.jpg?aicid=homepage-faceout",
+      "originTag": "img",
+      "w": 154,
+      "h": 73
+     },
+     "dockHidden": "dock-minSize-80"
+    },
+    {
+     "nxcovId": "main-210",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://m.media-amazon.com/images/I/61NNSyRjNWL._AC_AIweblab1374086,T2_FMavif_SF232.5,232.5_QL54_.jpg?aicid=homepage-faceout",
+     "path": "div.a-section > div.a-section > div.a-section > a.a-spacing-none > div.a-section > picture > img.a-amazon-image",
+     "box": {
+      "x": 555,
+      "y": 801,
+      "w": 140,
+      "h": 99,
+      "elW": 140,
+      "elH": 150
+     },
+     "nexusId": "nexus-media-35",
+     "naturalWidth": 154,
+     "inPicture": true,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://m.media-amazon.com/images/I/61NNSyRjNWL._AC_AIweblab1374086,T2_SF310,310_QL80_.jpg?aicid=homepage-faceout",
+      "originTag": "img",
+      "w": 154,
+      "h": 90
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-217",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://m.media-amazon.com/images/I/51Yj2M7+FiL._SR210,210_.jpg",
+     "path": "div.gwm-widget > div#CardInstanceRoABZzYtrFiZ.a-cardui > div.a-cardui-body > div._multi-category-card_sty > div > a.a-link-normal > img._multi-category-card_ima",
+     "box": {
+      "x": 737,
+      "y": 793,
+      "w": 156,
+      "h": 107,
+      "elW": 156,
+      "elH": 156
+     },
+     "nexusId": "nexus-media-38",
+     "naturalWidth": 210,
+     "inPicture": false,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://m.media-amazon.com/images/I/51Yj2M7+FiL._SR210,210_.jpg",
+      "originTag": "img",
+      "w": 210,
+      "h": 210
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-220",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://m.media-amazon.com/images/I/41Kh50UMz1L._SR210,210_.jpg",
+     "path": "div.gwm-widget > div#CardInstanceRoABZzYtrFiZ.a-cardui > div.a-cardui-body > div._multi-category-card_sty > div > a.a-link-normal > img._multi-category-card_ima",
+     "box": {
+      "x": 901,
+      "y": 793,
+      "w": 156,
+      "h": 107,
+      "elW": 156,
+      "elH": 156
+     },
+     "nexusId": "nexus-media-39",
+     "naturalWidth": 210,
+     "inPicture": false,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://m.media-amazon.com/images/I/41Kh50UMz1L._SR210,210_.jpg",
+      "originTag": "img",
+      "w": 210,
+      "h": 210
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-230",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://m.media-amazon.com/images/I/51XfVJIfE+L._AC_AIweblab1374086,T2_FMavif_SF232.5,232.5_QL54_.jpg?aicid=homepage-faceout",
+     "path": "div.a-section > div.a-section > div.a-section > a.a-spacing-none > div.a-section > picture > img.a-amazon-image",
+     "box": {
+      "x": 1099,
+      "y": 823,
+      "w": 140,
+      "h": 77,
+      "elW": 140,
+      "elH": 139
+     },
+     "nexusId": "nexus-media-42",
+     "naturalWidth": 112,
+     "inPicture": true,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://m.media-amazon.com/images/I/51XfVJIfE+L._AC_AIweblab1374086,T2_SF310,310_QL80_.jpg?aicid=homepage-faceout",
+      "originTag": "img",
+      "w": 112,
+      "h": 154
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-236",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://m.media-amazon.com/images/I/51NO5k9T3FL._AC_AIweblab1374086,T2_FMavif_SF232.5,232.5_QL54_.jpg?aicid=homepage-faceout",
+     "path": "div.a-section > div.a-section > div.a-section > a.a-spacing-none > div.a-section > picture > img.a-amazon-image",
+     "box": {
+      "x": 1263,
+      "y": 823,
+      "w": 140,
+      "h": 77,
+      "elW": 140,
+      "elH": 139
+     },
+     "nexusId": "nexus-media-43",
+     "naturalWidth": 70,
+     "inPicture": true,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://m.media-amazon.com/images/I/51NO5k9T3FL._AC_AIweblab1374086,T2_SF310,310_QL80_.jpg?aicid=homepage-faceout",
+      "originTag": "img",
+      "w": 70,
+      "h": 154
+     },
+     "dockHidden": "dock-minSize-80"
+    }
+   ]
   },
   {
    "index": 1,
-   "scrollY": 0,
-   "scrollingTop": 0,
-   "docH": 900,
+   "scrollY": 900,
+   "scrollingTop": 900,
+   "docH": 6364,
    "counters": {
-    "elementsWalked": 22,
+    "elementsWalked": 13223,
     "shadowRootsOpen": 0,
     "pseudoUnknownSize": 0,
     "inlineSvgVisible": 0
    },
-   "frames": [
-    {
-     "url": "https://www.amazon.com.br/?588557E6-1F23-4BC8-8248-C08EA36D7C03_ksospc_cup_B2E7DBCB_5BD4_4A23_86A9_329C9410AC8F_SQ==",
-     "visible": true,
-     "sameOrigin": true,
-     "media": 0
-    }
-   ],
-   "capturedForced": 0,
-   "capturedPassive": 0,
+   "frames": [],
+   "capturedForced": 212,
+   "capturedPassive": 212,
    "forcedOk": true,
-   "items": []
+   "items": [
+    {
+     "nxcovId": "main-242",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://m.media-amazon.com/images/I/51Xr-pAwGwL._AC_AIweblab1374086,T2_FMavif_SF232.5,232.5_QL54_.jpg?aicid=homepage-faceout",
+     "path": "div.a-section > div.a-section > div.a-section > a.a-spacing-none > div.a-section > picture > img.a-amazon-image",
+     "box": {
+      "x": 37,
+      "y": 62,
+      "w": 140,
+      "h": 150,
+      "elW": 140,
+      "elH": 150
+     },
+     "nexusId": "nexus-media-32",
+     "naturalWidth": 118,
+     "inPicture": true,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://m.media-amazon.com/images/I/51Xr-pAwGwL._AC_AIweblab1374086,T2_SF310,310_QL80_.jpg?aicid=homepage-faceout",
+      "originTag": "img",
+      "w": 118,
+      "h": 154
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-248",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://m.media-amazon.com/images/I/41oOKGEVNeL._AC_AIweblab1374086,T2_FMavif_SF232.5,232.5_QL54_.jpg?aicid=homepage-faceout",
+     "path": "div.a-section > div.a-section > div.a-section > a.a-spacing-none > div.a-section > picture > img.a-amazon-image",
+     "box": {
+      "x": 201,
+      "y": 62,
+      "w": 140,
+      "h": 150,
+      "elW": 140,
+      "elH": 150
+     },
+     "nexusId": "nexus-media-33",
+     "naturalWidth": 51,
+     "inPicture": true,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://m.media-amazon.com/images/I/41oOKGEVNeL._AC_AIweblab1374086,T2_SF310,310_QL80_.jpg?aicid=homepage-faceout",
+      "originTag": "img",
+      "w": 51,
+      "h": 154
+     },
+     "dockHidden": "dock-minSize-80"
+    },
+    {
+     "nxcovId": "main-254",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://m.media-amazon.com/images/I/61rIiTtVHNL._AC_AIweblab1374086,T2_FMavif_SF232.5,232.5_QL54_.jpg?aicid=homepage-faceout",
+     "path": "div.a-section > div.a-section > div.a-section > a.a-spacing-none > div.a-section > picture > img.a-amazon-image",
+     "box": {
+      "x": 391,
+      "y": 62,
+      "w": 140,
+      "h": 150,
+      "elW": 140,
+      "elH": 150
+     },
+     "nexusId": "nexus-media-36",
+     "naturalWidth": 154,
+     "inPicture": true,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://m.media-amazon.com/images/I/61rIiTtVHNL._AC_AIweblab1374086,T2_SF310,310_QL80_.jpg?aicid=homepage-faceout",
+      "originTag": "img",
+      "w": 154,
+      "h": 154
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-260",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://m.media-amazon.com/images/I/41sZG52PvRL._AC_AIweblab1374086,T2_FMavif_SF232.5,232.5_QL54_.jpg?aicid=homepage-faceout",
+     "path": "div.a-section > div.a-section > div.a-section > a.a-spacing-none > div.a-section > picture > img.a-amazon-image",
+     "box": {
+      "x": 555,
+      "y": 62,
+      "w": 140,
+      "h": 150,
+      "elW": 140,
+      "elH": 150
+     },
+     "nexusId": "nexus-media-37",
+     "naturalWidth": 154,
+     "inPicture": true,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://m.media-amazon.com/images/I/41sZG52PvRL._AC_AIweblab1374086,T2_SF310,310_QL80_.jpg?aicid=homepage-faceout",
+      "originTag": "img",
+      "w": 154,
+      "h": 154
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-263",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://m.media-amazon.com/images/I/41cNJ+snOML._SR210,210_.jpg",
+     "path": "div.gwm-widget > div#CardInstanceRoABZzYtrFiZ.a-cardui > div.a-cardui-body > div._multi-category-card_sty > div > a.a-link-normal > img._multi-category-card_ima",
+     "box": {
+      "x": 737,
+      "y": 54,
+      "w": 156,
+      "h": 156,
+      "elW": 156,
+      "elH": 156
+     },
+     "nexusId": "nexus-media-40",
+     "naturalWidth": 210,
+     "inPicture": false,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://m.media-amazon.com/images/I/41cNJ+snOML._SR210,210_.jpg",
+      "originTag": "img",
+      "w": 210,
+      "h": 210
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-266",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://m.media-amazon.com/images/I/51XrUaEciSL._SR210,210_.jpg",
+     "path": "div.gwm-widget > div#CardInstanceRoABZzYtrFiZ.a-cardui > div.a-cardui-body > div._multi-category-card_sty > div > a.a-link-normal > img._multi-category-card_ima",
+     "box": {
+      "x": 901,
+      "y": 54,
+      "w": 156,
+      "h": 156,
+      "elW": 156,
+      "elH": 156
+     },
+     "nexusId": "nexus-media-41",
+     "naturalWidth": 210,
+     "inPicture": false,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://m.media-amazon.com/images/I/51XrUaEciSL._SR210,210_.jpg",
+      "originTag": "img",
+      "w": 210,
+      "h": 210
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-272",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://m.media-amazon.com/images/I/519v9zFIZgL._AC_AIweblab1374086,T2_FMavif_SF232.5,232.5_QL54_.jpg?aicid=homepage-faceout",
+     "path": "div.a-section > div.a-section > div.a-section > a.a-spacing-none > div.a-section > picture > img.a-amazon-image",
+     "box": {
+      "x": 1099,
+      "y": 73,
+      "w": 140,
+      "h": 139,
+      "elW": 140,
+      "elH": 139
+     },
+     "nexusId": "nexus-media-44",
+     "naturalWidth": 154,
+     "inPicture": true,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://m.media-amazon.com/images/I/519v9zFIZgL._AC_AIweblab1374086,T2_SF310,310_QL80_.jpg?aicid=homepage-faceout",
+      "originTag": "img",
+      "w": 154,
+      "h": 148
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-278",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://m.media-amazon.com/images/I/51rXeCmLbuL._AC_AIweblab1374086,T2_FMavif_SF232.5,232.5_QL54_.jpg?aicid=homepage-faceout",
+     "path": "div.a-section > div.a-section > div.a-section > a.a-spacing-none > div.a-section > picture > img.a-amazon-image",
+     "box": {
+      "x": 1263,
+      "y": 73,
+      "w": 140,
+      "h": 139,
+      "elW": 140,
+      "elH": 139
+     },
+     "nexusId": "nexus-media-45",
+     "naturalWidth": 154,
+     "inPicture": true,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://m.media-amazon.com/images/I/51rXeCmLbuL._AC_AIweblab1374086,T2_SF310,310_QL80_.jpg?aicid=homepage-faceout",
+      "originTag": "img",
+      "w": 154,
+      "h": 64
+     },
+     "dockHidden": "dock-minSize-80"
+    },
+    {
+     "nxcovId": "main-285",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://m.media-amazon.com/images/I/21NAhv9kLzL._SR210,210_.jpg",
+     "path": "div.gwm-widget > div#CardInstanceIIeREk_EaljP.a-cardui > div.a-cardui-body > div._multi-category-card_sty > div > a.a-link-normal > img._multi-category-card_ima",
+     "box": {
+      "x": 29,
+      "y": 372,
+      "w": 156,
+      "h": 156,
+      "elW": 156,
+      "elH": 156
+     },
+     "nexusId": "nexus-media-46",
+     "naturalWidth": 210,
+     "inPicture": false,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://m.media-amazon.com/images/I/21NAhv9kLzL._SR210,210_.jpg",
+      "originTag": "img",
+      "w": 210,
+      "h": 210
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-288",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://m.media-amazon.com/images/I/312VSMUdAAL._SR210,210_.jpg",
+     "path": "div.gwm-widget > div#CardInstanceIIeREk_EaljP.a-cardui > div.a-cardui-body > div._multi-category-card_sty > div > a.a-link-normal > img._multi-category-card_ima",
+     "box": {
+      "x": 193,
+      "y": 372,
+      "w": 156,
+      "h": 156,
+      "elW": 156,
+      "elH": 156
+     },
+     "nexusId": "nexus-media-47",
+     "naturalWidth": 210,
+     "inPicture": false,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://m.media-amazon.com/images/I/312VSMUdAAL._SR210,210_.jpg",
+      "originTag": "img",
+      "w": 210,
+      "h": 210
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-291",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://m.media-amazon.com/images/I/31kN42Qam5L._SR210,210_.jpg",
+     "path": "div.gwm-widget > div#CardInstanceIIeREk_EaljP.a-cardui > div.a-cardui-body > div._multi-category-card_sty > div > a.a-link-normal > img._multi-category-card_ima",
+     "box": {
+      "x": 29,
+      "y": 583,
+      "w": 156,
+      "h": 156,
+      "elW": 156,
+      "elH": 156
+     },
+     "nexusId": "nexus-media-48",
+     "naturalWidth": 210,
+     "inPicture": false,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://m.media-amazon.com/images/I/31kN42Qam5L._SR210,210_.jpg",
+      "originTag": "img",
+      "w": 210,
+      "h": 210
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-294",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://m.media-amazon.com/images/I/31C21T+dYDL._SR210,210_.jpg",
+     "path": "div.gwm-widget > div#CardInstanceIIeREk_EaljP.a-cardui > div.a-cardui-body > div._multi-category-card_sty > div > a.a-link-normal > img._multi-category-card_ima",
+     "box": {
+      "x": 193,
+      "y": 583,
+      "w": 156,
+      "h": 156,
+      "elW": 156,
+      "elH": 156
+     },
+     "nexusId": "nexus-media-49",
+     "naturalWidth": 210,
+     "inPicture": false,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://m.media-amazon.com/images/I/31C21T+dYDL._SR210,210_.jpg",
+      "originTag": "img",
+      "w": 210,
+      "h": 210
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-304",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://m.media-amazon.com/images/I/61iG0H4WYWL._AC_AIweblab1374086,T2_FMavif_SF232.5,232.5_QL54_.jpg?aicid=homepage-faceout",
+     "path": "div.a-section > div.a-section > div.a-section > a.a-spacing-none > div.a-section > picture > img.a-amazon-image",
+     "box": {
+      "x": 391,
+      "y": 380,
+      "w": 140,
+      "h": 139,
+      "elW": 140,
+      "elH": 139
+     },
+     "nexusId": "nexus-media-50",
+     "naturalWidth": 149,
+     "inPicture": true,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://m.media-amazon.com/images/I/61iG0H4WYWL._AC_AIweblab1374086,T2_SF310,310_QL80_.jpg?aicid=homepage-faceout",
+      "originTag": "img",
+      "w": 149,
+      "h": 154
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-310",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://m.media-amazon.com/images/I/51w765-PTEL._AC_AIweblab1374086,T2_FMavif_SF232.5,232.5_QL54_.jpg?aicid=homepage-faceout",
+     "path": "div.a-section > div.a-section > div.a-section > a.a-spacing-none > div.a-section > picture > img.a-amazon-image",
+     "box": {
+      "x": 555,
+      "y": 380,
+      "w": 140,
+      "h": 139,
+      "elW": 140,
+      "elH": 139
+     },
+     "nexusId": "nexus-media-51",
+     "naturalWidth": 144,
+     "inPicture": true,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://m.media-amazon.com/images/I/51w765-PTEL._AC_AIweblab1374086,T2_SF310,310_QL80_.jpg?aicid=homepage-faceout",
+      "originTag": "img",
+      "w": 144,
+      "h": 154
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-316",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://m.media-amazon.com/images/I/61g2kxGzsgL._AC_AIweblab1374086,T2_FMavif_SF232.5,232.5_QL54_.jpg?aicid=homepage-faceout",
+     "path": "div.a-section > div.a-section > div.a-section > a.a-spacing-none > div.a-section > picture > img.a-amazon-image",
+     "box": {
+      "x": 391,
+      "y": 591,
+      "w": 140,
+      "h": 139,
+      "elW": 140,
+      "elH": 139
+     },
+     "nexusId": "nexus-media-52",
+     "naturalWidth": 154,
+     "inPicture": true,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://m.media-amazon.com/images/I/61g2kxGzsgL._AC_AIweblab1374086,T2_SF310,310_QL80_.jpg?aicid=homepage-faceout",
+      "originTag": "img",
+      "w": 154,
+      "h": 150
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-322",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://m.media-amazon.com/images/I/61ZCfWtfpoL._AC_AIweblab1374086,T2_FMavif_SF232.5,232.5_QL54_.jpg?aicid=homepage-faceout",
+     "path": "div.a-section > div.a-section > div.a-section > a.a-spacing-none > div.a-section > picture > img.a-amazon-image",
+     "box": {
+      "x": 555,
+      "y": 591,
+      "w": 140,
+      "h": 139,
+      "elW": 140,
+      "elH": 139
+     },
+     "nexusId": "nexus-media-53",
+     "naturalWidth": 154,
+     "inPicture": true,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://m.media-amazon.com/images/I/61ZCfWtfpoL._AC_AIweblab1374086,T2_SF310,310_QL80_.jpg?aicid=homepage-faceout",
+      "originTag": "img",
+      "w": 154,
+      "h": 139
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-332",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://m.media-amazon.com/images/I/71XQ3NmTTaL._AC_AIweblab1374086,T2_FMavif_SF232.5,232.5_QL54_.jpg?aicid=homepage-faceout",
+     "path": "div.a-section > div.a-section > div.a-section > a.a-spacing-none > div.a-section > picture > img.a-amazon-image",
+     "box": {
+      "x": 745,
+      "y": 380,
+      "w": 140,
+      "h": 139,
+      "elW": 140,
+      "elH": 139
+     },
+     "nexusId": "nexus-media-54",
+     "naturalWidth": 153,
+     "inPicture": true,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://m.media-amazon.com/images/I/71XQ3NmTTaL._AC_AIweblab1374086,T2_SF310,310_QL80_.jpg?aicid=homepage-faceout",
+      "originTag": "img",
+      "w": 153,
+      "h": 154
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-338",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://m.media-amazon.com/images/I/51m9K5ijNxL._AC_AIweblab1374086,T2_FMavif_SF232.5,232.5_QL54_.jpg?aicid=homepage-faceout",
+     "path": "div.a-section > div.a-section > div.a-section > a.a-spacing-none > div.a-section > picture > img.a-amazon-image",
+     "box": {
+      "x": 909,
+      "y": 380,
+      "w": 140,
+      "h": 139,
+      "elW": 140,
+      "elH": 139
+     },
+     "nexusId": "nexus-media-55",
+     "naturalWidth": 154,
+     "inPicture": true,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://m.media-amazon.com/images/I/51m9K5ijNxL._AC_AIweblab1374086,T2_SF310,310_QL80_.jpg?aicid=homepage-faceout",
+      "originTag": "img",
+      "w": 154,
+      "h": 134
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-344",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://m.media-amazon.com/images/I/41Sy1XymrLS._AC_AIweblab1374086,T2_FMavif_SF232.5,232.5_QL54_.jpg?aicid=homepage-faceout",
+     "path": "div.a-section > div.a-section > div.a-section > a.a-spacing-none > div.a-section > picture > img.a-amazon-image",
+     "box": {
+      "x": 745,
+      "y": 591,
+      "w": 140,
+      "h": 139,
+      "elW": 140,
+      "elH": 139
+     },
+     "nexusId": "nexus-media-56",
+     "naturalWidth": 52,
+     "inPicture": true,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://m.media-amazon.com/images/I/41Sy1XymrLS._AC_AIweblab1374086,T2_SF310,310_QL80_.jpg?aicid=homepage-faceout",
+      "originTag": "img",
+      "w": 52,
+      "h": 154
+     },
+     "dockHidden": "dock-minSize-80"
+    },
+    {
+     "nxcovId": "main-350",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://m.media-amazon.com/images/I/51T7vvoPyFL._AC_AIweblab1374086,T2_FMavif_SF232.5,232.5_QL54_.jpg?aicid=homepage-faceout",
+     "path": "div.a-section > div.a-section > div.a-section > a.a-spacing-none > div.a-section > picture > img.a-amazon-image",
+     "box": {
+      "x": 909,
+      "y": 591,
+      "w": 140,
+      "h": 139,
+      "elW": 140,
+      "elH": 139
+     },
+     "nexusId": "nexus-media-57",
+     "naturalWidth": 66,
+     "inPicture": true,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://m.media-amazon.com/images/I/51T7vvoPyFL._AC_AIweblab1374086,T2_SF310,310_QL80_.jpg?aicid=homepage-faceout",
+      "originTag": "img",
+      "w": 66,
+      "h": 154
+     },
+     "dockHidden": "dock-minSize-80"
+    },
+    {
+     "nxcovId": "main-360",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://m.media-amazon.com/images/I/71ExG4gEKWL._AC_AIweblab1374086,T2_FMavif_SF232.5,232.5_QL54_.jpg?aicid=homepage-faceout",
+     "path": "div.a-section > div.a-section > div.a-section > a.a-spacing-none > div.a-section > picture > img.a-amazon-image",
+     "box": {
+      "x": 1099,
+      "y": 380,
+      "w": 140,
+      "h": 139,
+      "elW": 140,
+      "elH": 139
+     },
+     "nexusId": "nexus-media-58",
+     "naturalWidth": 154,
+     "inPicture": true,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://m.media-amazon.com/images/I/71ExG4gEKWL._AC_AIweblab1374086,T2_SF310,310_QL80_.jpg?aicid=homepage-faceout",
+      "originTag": "img",
+      "w": 154,
+      "h": 154
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-366",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://m.media-amazon.com/images/I/71MqXx0F7xL._AC_AIweblab1374086,T2_FMavif_SF232.5,232.5_QL54_.jpg?aicid=homepage-faceout",
+     "path": "div.a-section > div.a-section > div.a-section > a.a-spacing-none > div.a-section > picture > img.a-amazon-image",
+     "box": {
+      "x": 1263,
+      "y": 380,
+      "w": 140,
+      "h": 139,
+      "elW": 140,
+      "elH": 139
+     },
+     "nexusId": "nexus-media-59",
+     "naturalWidth": 154,
+     "inPicture": true,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://m.media-amazon.com/images/I/71MqXx0F7xL._AC_AIweblab1374086,T2_SF310,310_QL80_.jpg?aicid=homepage-faceout",
+      "originTag": "img",
+      "w": 154,
+      "h": 149
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-372",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://m.media-amazon.com/images/I/71NW5kVE-yL._AC_AIweblab1374086,T2_FMavif_SF232.5,232.5_QL54_.jpg?aicid=homepage-faceout",
+     "path": "div.a-section > div.a-section > div.a-section > a.a-spacing-none > div.a-section > picture > img.a-amazon-image",
+     "box": {
+      "x": 1099,
+      "y": 591,
+      "w": 140,
+      "h": 139,
+      "elW": 140,
+      "elH": 139
+     },
+     "nexusId": "nexus-media-60",
+     "naturalWidth": 154,
+     "inPicture": true,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://m.media-amazon.com/images/I/71NW5kVE-yL._AC_AIweblab1374086,T2_SF310,310_QL80_.jpg?aicid=homepage-faceout",
+      "originTag": "img",
+      "w": 154,
+      "h": 116
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-378",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://m.media-amazon.com/images/I/51xWJz+wLrL._AC_AIweblab1374086,T2_FMavif_SF232.5,232.5_QL54_.jpg?aicid=homepage-faceout",
+     "path": "div.a-section > div.a-section > div.a-section > a.a-spacing-none > div.a-section > picture > img.a-amazon-image",
+     "box": {
+      "x": 1263,
+      "y": 591,
+      "w": 140,
+      "h": 139,
+      "elW": 140,
+      "elH": 139
+     },
+     "nexusId": "nexus-media-61",
+     "naturalWidth": 138,
+     "inPicture": true,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://m.media-amazon.com/images/I/51xWJz+wLrL._AC_AIweblab1374086,T2_SF310,310_QL80_.jpg?aicid=homepage-faceout",
+      "originTag": "img",
+      "w": 138,
+      "h": 154
+     },
+     "dockHidden": null
+    }
+   ]
   },
   {
    "index": 2,
-   "scrollY": 0,
-   "scrollingTop": 0,
-   "docH": 900,
+   "scrollY": 1800,
+   "scrollingTop": 1800,
+   "docH": 6364,
    "counters": {
-    "elementsWalked": 22,
+    "elementsWalked": 13223,
     "shadowRootsOpen": 0,
     "pseudoUnknownSize": 0,
     "inlineSvgVisible": 0
    },
-   "frames": [
-    {
-     "url": "https://www.amazon.com.br/?588557E6-1F23-4BC8-8248-C08EA36D7C03_ksospc_cup_B2E7DBCB_5BD4_4A23_86A9_329C9410AC8F_SQ==",
-     "visible": true,
-     "sameOrigin": true,
-     "media": 0
-    }
-   ],
-   "capturedForced": 0,
-   "capturedPassive": 0,
+   "frames": [],
+   "capturedForced": 212,
+   "capturedPassive": 212,
    "forcedOk": true,
-   "items": []
+   "items": [
+    {
+     "nxcovId": "main-391",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://m.media-amazon.com/images/I/31DNyyrEduL._SR210,210_.jpg",
+     "path": "div.gwm-widget > div#CardInstance0_U1Y-R1pU5v.a-cardui > div.a-cardui-body > div._multi-category-card_sty > div > a.a-link-normal > img._multi-category-card_ima",
+     "box": {
+      "x": 29,
+      "y": 0,
+      "w": 156,
+      "h": 125,
+      "elW": 156,
+      "elH": 156
+     },
+     "nexusId": "nexus-media-62",
+     "naturalWidth": 210,
+     "inPicture": false,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://m.media-amazon.com/images/I/31DNyyrEduL._SR210,210_.jpg",
+      "originTag": "img",
+      "w": 210,
+      "h": 210
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-394",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://m.media-amazon.com/images/I/41ljVjvTJdL._SR210,210_.jpg",
+     "path": "div.gwm-widget > div#CardInstance0_U1Y-R1pU5v.a-cardui > div.a-cardui-body > div._multi-category-card_sty > div > a.a-link-normal > img._multi-category-card_ima",
+     "box": {
+      "x": 193,
+      "y": 0,
+      "w": 156,
+      "h": 125,
+      "elW": 156,
+      "elH": 156
+     },
+     "nexusId": "nexus-media-63",
+     "naturalWidth": 210,
+     "inPicture": false,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://m.media-amazon.com/images/I/41ljVjvTJdL._SR210,210_.jpg",
+      "originTag": "img",
+      "w": 210,
+      "h": 210
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-397",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://m.media-amazon.com/images/I/31M32NDCweL._SR210,210_.jpg",
+     "path": "div.gwm-widget > div#CardInstance0_U1Y-R1pU5v.a-cardui > div.a-cardui-body > div._multi-category-card_sty > div > a.a-link-normal > img._multi-category-card_ima",
+     "box": {
+      "x": 29,
+      "y": 190,
+      "w": 156,
+      "h": 156,
+      "elW": 156,
+      "elH": 156
+     },
+     "nexusId": "nexus-media-64",
+     "naturalWidth": 210,
+     "inPicture": false,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://m.media-amazon.com/images/I/31M32NDCweL._SR210,210_.jpg",
+      "originTag": "img",
+      "w": 210,
+      "h": 210
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-400",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://m.media-amazon.com/images/I/31vPtG6lOJL._SR210,210_.jpg",
+     "path": "div.gwm-widget > div#CardInstance0_U1Y-R1pU5v.a-cardui > div.a-cardui-body > div._multi-category-card_sty > div > a.a-link-normal > img._multi-category-card_ima",
+     "box": {
+      "x": 193,
+      "y": 190,
+      "w": 156,
+      "h": 156,
+      "elW": 156,
+      "elH": 156
+     },
+     "nexusId": "nexus-media-65",
+     "naturalWidth": 210,
+     "inPicture": false,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://m.media-amazon.com/images/I/31vPtG6lOJL._SR210,210_.jpg",
+      "originTag": "img",
+      "w": 210,
+      "h": 210
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-405",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://m.media-amazon.com/images/I/41IVGC5XMTL._SR210,210_.jpg",
+     "path": "div.gwm-widget > div#CardInstanceYpJAT1Ot5fkl.a-cardui > div.a-cardui-body > div._multi-category-card_sty > div > a.a-link-normal > img._multi-category-card_ima",
+     "box": {
+      "x": 383,
+      "y": 0,
+      "w": 156,
+      "h": 125,
+      "elW": 156,
+      "elH": 156
+     },
+     "nexusId": "nexus-media-66",
+     "naturalWidth": 210,
+     "inPicture": false,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://m.media-amazon.com/images/I/41IVGC5XMTL._SR210,210_.jpg",
+      "originTag": "img",
+      "w": 210,
+      "h": 210
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-408",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://m.media-amazon.com/images/I/416irKVC3GL._SR210,210_.jpg",
+     "path": "div.gwm-widget > div#CardInstanceYpJAT1Ot5fkl.a-cardui > div.a-cardui-body > div._multi-category-card_sty > div > a.a-link-normal > img._multi-category-card_ima",
+     "box": {
+      "x": 547,
+      "y": 0,
+      "w": 156,
+      "h": 125,
+      "elW": 156,
+      "elH": 156
+     },
+     "nexusId": "nexus-media-67",
+     "naturalWidth": 210,
+     "inPicture": false,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://m.media-amazon.com/images/I/416irKVC3GL._SR210,210_.jpg",
+      "originTag": "img",
+      "w": 210,
+      "h": 210
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-411",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://m.media-amazon.com/images/I/41ce7MhQHQL._SR210,210_.jpg",
+     "path": "div.gwm-widget > div#CardInstanceYpJAT1Ot5fkl.a-cardui > div.a-cardui-body > div._multi-category-card_sty > div > a.a-link-normal > img._multi-category-card_ima",
+     "box": {
+      "x": 383,
+      "y": 190,
+      "w": 156,
+      "h": 156,
+      "elW": 156,
+      "elH": 156
+     },
+     "nexusId": "nexus-media-68",
+     "naturalWidth": 210,
+     "inPicture": false,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://m.media-amazon.com/images/I/41ce7MhQHQL._SR210,210_.jpg",
+      "originTag": "img",
+      "w": 210,
+      "h": 210
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-414",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://m.media-amazon.com/images/I/41s3-7G3XfL._SR210,210_.jpg",
+     "path": "div.gwm-widget > div#CardInstanceYpJAT1Ot5fkl.a-cardui > div.a-cardui-body > div._multi-category-card_sty > div > a.a-link-normal > img._multi-category-card_ima",
+     "box": {
+      "x": 547,
+      "y": 190,
+      "w": 156,
+      "h": 156,
+      "elW": 156,
+      "elH": 156
+     },
+     "nexusId": "nexus-media-69",
+     "naturalWidth": 210,
+     "inPicture": false,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://m.media-amazon.com/images/I/41s3-7G3XfL._SR210,210_.jpg",
+      "originTag": "img",
+      "w": 210,
+      "h": 210
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-422",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://m.media-amazon.com/images/I/51DbGVBV39L._AC_AIweblab1374086,T2_FMavif_SF232.5,232.5_QL54_.jpg?aicid=homepage-faceout",
+     "path": "div.a-section > div.a-section > div.a-section > a.a-spacing-none > div.a-section > picture > img.a-amazon-image",
+     "box": {
+      "x": 745,
+      "y": 0,
+      "w": 140,
+      "h": 138,
+      "elW": 140,
+      "elH": 139
+     },
+     "nexusId": "nexus-media-70",
+     "naturalWidth": 101,
+     "inPicture": true,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://m.media-amazon.com/images/I/51DbGVBV39L._AC_AIweblab1374086,T2_SF310,310_QL80_.jpg?aicid=homepage-faceout",
+      "originTag": "img",
+      "w": 101,
+      "h": 154
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-428",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://m.media-amazon.com/images/I/51+9pWWQI+L._AC_AIweblab1374086,T2_FMavif_SF232.5,232.5_QL54_.jpg?aicid=homepage-faceout",
+     "path": "div.a-section > div.a-section > div.a-section > a.a-spacing-none > div.a-section > picture > img.a-amazon-image",
+     "box": {
+      "x": 909,
+      "y": 0,
+      "w": 140,
+      "h": 138,
+      "elW": 140,
+      "elH": 139
+     },
+     "nexusId": "nexus-media-71",
+     "naturalWidth": 89,
+     "inPicture": true,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://m.media-amazon.com/images/I/51+9pWWQI+L._AC_AIweblab1374086,T2_SF310,310_QL80_.jpg?aicid=homepage-faceout",
+      "originTag": "img",
+      "w": 89,
+      "h": 154
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-434",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://m.media-amazon.com/images/I/61+9T9y0VbL._AC_AIweblab1374086,T2_FMavif_SF232.5,232.5_QL54_.jpg?aicid=homepage-faceout",
+     "path": "div.a-section > div.a-section > div.a-section > a.a-spacing-none > div.a-section > picture > img.a-amazon-image",
+     "box": {
+      "x": 745,
+      "y": 209,
+      "w": 140,
+      "h": 139,
+      "elW": 140,
+      "elH": 139
+     },
+     "nexusId": "nexus-media-72",
+     "naturalWidth": 154,
+     "inPicture": true,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://m.media-amazon.com/images/I/61+9T9y0VbL._AC_AIweblab1374086,T2_SF310,310_QL80_.jpg?aicid=homepage-faceout",
+      "originTag": "img",
+      "w": 154,
+      "h": 113
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-440",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://m.media-amazon.com/images/I/61RBX1HMDzL._AC_AIweblab1374086,T2_FMavif_SF232.5,232.5_QL54_.jpg?aicid=homepage-faceout",
+     "path": "div.a-section > div.a-section > div.a-section > a.a-spacing-none > div.a-section > picture > img.a-amazon-image",
+     "box": {
+      "x": 909,
+      "y": 209,
+      "w": 140,
+      "h": 139,
+      "elW": 140,
+      "elH": 139
+     },
+     "nexusId": "nexus-media-73",
+     "naturalWidth": 93,
+     "inPicture": true,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://m.media-amazon.com/images/I/61RBX1HMDzL._AC_AIweblab1374086,T2_SF310,310_QL80_.jpg?aicid=homepage-faceout",
+      "originTag": "img",
+      "w": 93,
+      "h": 154
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-445",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://m.media-amazon.com/images/I/31AUL3Mq-mL._SR210,210_.jpg",
+     "path": "div.gwm-widget > div#CardInstanceXrEfH8wX_5PH.a-cardui > div.a-cardui-body > div._multi-category-card_sty > div > a.a-link-normal > img._multi-category-card_ima",
+     "box": {
+      "x": 1091,
+      "y": 0,
+      "w": 156,
+      "h": 125,
+      "elW": 156,
+      "elH": 156
+     },
+     "nexusId": "nexus-media-74",
+     "naturalWidth": 210,
+     "inPicture": false,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://m.media-amazon.com/images/I/31AUL3Mq-mL._SR210,210_.jpg",
+      "originTag": "img",
+      "w": 210,
+      "h": 210
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-448",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://m.media-amazon.com/images/I/31EjCfTOa4L._SR210,210_.jpg",
+     "path": "div.gwm-widget > div#CardInstanceXrEfH8wX_5PH.a-cardui > div.a-cardui-body > div._multi-category-card_sty > div > a.a-link-normal > img._multi-category-card_ima",
+     "box": {
+      "x": 1255,
+      "y": 0,
+      "w": 156,
+      "h": 125,
+      "elW": 156,
+      "elH": 156
+     },
+     "nexusId": "nexus-media-75",
+     "naturalWidth": 210,
+     "inPicture": false,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://m.media-amazon.com/images/I/31EjCfTOa4L._SR210,210_.jpg",
+      "originTag": "img",
+      "w": 210,
+      "h": 210
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-451",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://m.media-amazon.com/images/I/31XRTVM+spL._SR210,210_.jpg",
+     "path": "div.gwm-widget > div#CardInstanceXrEfH8wX_5PH.a-cardui > div.a-cardui-body > div._multi-category-card_sty > div > a.a-link-normal > img._multi-category-card_ima",
+     "box": {
+      "x": 1091,
+      "y": 190,
+      "w": 156,
+      "h": 156,
+      "elW": 156,
+      "elH": 156
+     },
+     "nexusId": "nexus-media-76",
+     "naturalWidth": 210,
+     "inPicture": false,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://m.media-amazon.com/images/I/31XRTVM+spL._SR210,210_.jpg",
+      "originTag": "img",
+      "w": 210,
+      "h": 210
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-454",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://m.media-amazon.com/images/I/31mgKl7HI9L._SR210,210_.jpg",
+     "path": "div.gwm-widget > div#CardInstanceXrEfH8wX_5PH.a-cardui > div.a-cardui-body > div._multi-category-card_sty > div > a.a-link-normal > img._multi-category-card_ima",
+     "box": {
+      "x": 1255,
+      "y": 190,
+      "w": 156,
+      "h": 156,
+      "elW": 156,
+      "elH": 156
+     },
+     "nexusId": "nexus-media-77",
+     "naturalWidth": 210,
+     "inPicture": false,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://m.media-amazon.com/images/I/31mgKl7HI9L._SR210,210_.jpg",
+      "originTag": "img",
+      "w": 210,
+      "h": 210
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-461",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://m.media-amazon.com/images/I/31OHXHXRqvL._SR210,210_.jpg",
+     "path": "div.gwm-widget > div#CardInstancekYeg2Zsa_Hq3.a-cardui > div.a-cardui-body > div._multi-category-card_sty > div > a.a-link-normal > img._multi-category-card_ima",
+     "box": {
+      "x": 29,
+      "y": 486,
+      "w": 156,
+      "h": 156,
+      "elW": 156,
+      "elH": 156
+     },
+     "nexusId": "nexus-media-78",
+     "naturalWidth": 210,
+     "inPicture": false,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://m.media-amazon.com/images/I/31OHXHXRqvL._SR210,210_.jpg",
+      "originTag": "img",
+      "w": 210,
+      "h": 210
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-464",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://m.media-amazon.com/images/I/31iA7l5sYqL._SR210,210_.jpg",
+     "path": "div.gwm-widget > div#CardInstancekYeg2Zsa_Hq3.a-cardui > div.a-cardui-body > div._multi-category-card_sty > div > a.a-link-normal > img._multi-category-card_ima",
+     "box": {
+      "x": 193,
+      "y": 486,
+      "w": 156,
+      "h": 156,
+      "elW": 156,
+      "elH": 156
+     },
+     "nexusId": "nexus-media-79",
+     "naturalWidth": 210,
+     "inPicture": false,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://m.media-amazon.com/images/I/31iA7l5sYqL._SR210,210_.jpg",
+      "originTag": "img",
+      "w": 210,
+      "h": 210
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-467",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://m.media-amazon.com/images/I/31OZp-+1KFL._SR210,210_.jpg",
+     "path": "div.gwm-widget > div#CardInstancekYeg2Zsa_Hq3.a-cardui > div.a-cardui-body > div._multi-category-card_sty > div > a.a-link-normal > img._multi-category-card_ima",
+     "box": {
+      "x": 29,
+      "y": 708,
+      "w": 156,
+      "h": 156,
+      "elW": 156,
+      "elH": 156
+     },
+     "nexusId": "nexus-media-80",
+     "naturalWidth": 210,
+     "inPicture": false,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://m.media-amazon.com/images/I/31OZp-+1KFL._SR210,210_.jpg",
+      "originTag": "img",
+      "w": 210,
+      "h": 210
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-470",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://m.media-amazon.com/images/I/31+-6zn4mnL._SR210,210_.jpg",
+     "path": "div.gwm-widget > div#CardInstancekYeg2Zsa_Hq3.a-cardui > div.a-cardui-body > div._multi-category-card_sty > div > a.a-link-normal > img._multi-category-card_ima",
+     "box": {
+      "x": 193,
+      "y": 708,
+      "w": 156,
+      "h": 156,
+      "elW": 156,
+      "elH": 156
+     },
+     "nexusId": "nexus-media-81",
+     "naturalWidth": 210,
+     "inPicture": false,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://m.media-amazon.com/images/I/31+-6zn4mnL._SR210,210_.jpg",
+      "originTag": "img",
+      "w": 210,
+      "h": 210
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-480",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://m.media-amazon.com/images/I/71xoR4A6q-L._AC_AIweblab1374086,T2_FMavif_SF232.5,232.5_QL54_.jpg?aicid=homepage-faceout",
+     "path": "div.a-section > div.a-section > div.a-section > a.a-spacing-none > div.a-section > picture > img.a-amazon-image",
+     "box": {
+      "x": 391,
+      "y": 516,
+      "w": 140,
+      "h": 139,
+      "elW": 140,
+      "elH": 139
+     },
+     "nexusId": "nexus-media-82",
+     "naturalWidth": 154,
+     "inPicture": true,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://m.media-amazon.com/images/I/71xoR4A6q-L._AC_AIweblab1374086,T2_SF310,310_QL80_.jpg?aicid=homepage-faceout",
+      "originTag": "img",
+      "w": 154,
+      "h": 152
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-486",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://m.media-amazon.com/images/I/614YeT6MRAL._AC_AIweblab1374086,T2_FMavif_SF232.5,232.5_QL54_.jpg?aicid=homepage-faceout",
+     "path": "div.a-section > div.a-section > div.a-section > a.a-spacing-none > div.a-section > picture > img.a-amazon-image",
+     "box": {
+      "x": 555,
+      "y": 516,
+      "w": 140,
+      "h": 139,
+      "elW": 140,
+      "elH": 139
+     },
+     "nexusId": "nexus-media-83",
+     "naturalWidth": 154,
+     "inPicture": true,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://m.media-amazon.com/images/I/614YeT6MRAL._AC_AIweblab1374086,T2_SF310,310_QL80_.jpg?aicid=homepage-faceout",
+      "originTag": "img",
+      "w": 154,
+      "h": 144
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-492",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://m.media-amazon.com/images/I/718jJRdvDsL._AC_AIweblab1374086,T2_FMavif_SF232.5,232.5_QL54_.jpg?aicid=homepage-faceout",
+     "path": "div.a-section > div.a-section > div.a-section > a.a-spacing-none > div.a-section > picture > img.a-amazon-image",
+     "box": {
+      "x": 391,
+      "y": 727,
+      "w": 140,
+      "h": 139,
+      "elW": 140,
+      "elH": 139
+     },
+     "nexusId": "nexus-media-84",
+     "naturalWidth": 150,
+     "inPicture": true,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://m.media-amazon.com/images/I/718jJRdvDsL._AC_AIweblab1374086,T2_SF310,310_QL80_.jpg?aicid=homepage-faceout",
+      "originTag": "img",
+      "w": 150,
+      "h": 154
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-498",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://m.media-amazon.com/images/I/81v-cxglXcL._AC_AIweblab1374086,T2_FMavif_SF232.5,232.5_QL54_.jpg?aicid=homepage-faceout",
+     "path": "div.a-section > div.a-section > div.a-section > a.a-spacing-none > div.a-section > picture > img.a-amazon-image",
+     "box": {
+      "x": 555,
+      "y": 727,
+      "w": 140,
+      "h": 139,
+      "elW": 140,
+      "elH": 139
+     },
+     "nexusId": "nexus-media-85",
+     "naturalWidth": 154,
+     "inPicture": true,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://m.media-amazon.com/images/I/81v-cxglXcL._AC_AIweblab1374086,T2_SF310,310_QL80_.jpg?aicid=homepage-faceout",
+      "originTag": "img",
+      "w": 154,
+      "h": 101
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-505",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://m.media-amazon.com/images/I/31INxKhrDYL._SR210,210_.jpg",
+     "path": "div.gwm-widget > div#CardInstancec1kx4jVzec6x.a-cardui > div.a-cardui-body > div._multi-category-card_sty > div > a.a-link-normal > img._multi-category-card_ima",
+     "box": {
+      "x": 737,
+      "y": 486,
+      "w": 156,
+      "h": 156,
+      "elW": 156,
+      "elH": 156
+     },
+     "nexusId": "nexus-media-86",
+     "naturalWidth": 210,
+     "inPicture": false,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://m.media-amazon.com/images/I/31INxKhrDYL._SR210,210_.jpg",
+      "originTag": "img",
+      "w": 210,
+      "h": 210
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-508",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://m.media-amazon.com/images/I/31crH4QhapL._SR210,210_.jpg",
+     "path": "div.gwm-widget > div#CardInstancec1kx4jVzec6x.a-cardui > div.a-cardui-body > div._multi-category-card_sty > div > a.a-link-normal > img._multi-category-card_ima",
+     "box": {
+      "x": 901,
+      "y": 486,
+      "w": 156,
+      "h": 156,
+      "elW": 156,
+      "elH": 156
+     },
+     "nexusId": "nexus-media-87",
+     "naturalWidth": 210,
+     "inPicture": false,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://m.media-amazon.com/images/I/31crH4QhapL._SR210,210_.jpg",
+      "originTag": "img",
+      "w": 210,
+      "h": 210
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-511",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://m.media-amazon.com/images/I/316Cm6mQ4qL._SR210,210_.jpg",
+     "path": "div.gwm-widget > div#CardInstancec1kx4jVzec6x.a-cardui > div.a-cardui-body > div._multi-category-card_sty > div > a.a-link-normal > img._multi-category-card_ima",
+     "box": {
+      "x": 737,
+      "y": 708,
+      "w": 156,
+      "h": 156,
+      "elW": 156,
+      "elH": 156
+     },
+     "nexusId": "nexus-media-88",
+     "naturalWidth": 210,
+     "inPicture": false,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://m.media-amazon.com/images/I/316Cm6mQ4qL._SR210,210_.jpg",
+      "originTag": "img",
+      "w": 210,
+      "h": 210
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-514",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://m.media-amazon.com/images/I/41V+kYCjeKL._SR210,210_.jpg",
+     "path": "div.gwm-widget > div#CardInstancec1kx4jVzec6x.a-cardui > div.a-cardui-body > div._multi-category-card_sty > div > a.a-link-normal > img._multi-category-card_ima",
+     "box": {
+      "x": 901,
+      "y": 708,
+      "w": 156,
+      "h": 156,
+      "elW": 156,
+      "elH": 156
+     },
+     "nexusId": "nexus-media-89",
+     "naturalWidth": 210,
+     "inPicture": false,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://m.media-amazon.com/images/I/41V+kYCjeKL._SR210,210_.jpg",
+      "originTag": "img",
+      "w": 210,
+      "h": 210
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-521",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://m.media-amazon.com/images/I/41eUg7qIPLL._SR210,210_.jpg",
+     "path": "div.gwm-widget > div#CardInstanceT-L4DWwJ5gaP.a-cardui > div.a-cardui-body > div._multi-category-card_sty > div > a.a-link-normal > img._multi-category-card_ima",
+     "box": {
+      "x": 1091,
+      "y": 508,
+      "w": 156,
+      "h": 156,
+      "elW": 156,
+      "elH": 156
+     },
+     "nexusId": "nexus-media-90",
+     "naturalWidth": 210,
+     "inPicture": false,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://m.media-amazon.com/images/I/41eUg7qIPLL._SR210,210_.jpg",
+      "originTag": "img",
+      "w": 210,
+      "h": 210
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-524",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://m.media-amazon.com/images/I/41S4JPd-0rL._SR210,210_.jpg",
+     "path": "div.gwm-widget > div#CardInstanceT-L4DWwJ5gaP.a-cardui > div.a-cardui-body > div._multi-category-card_sty > div > a.a-link-normal > img._multi-category-card_ima",
+     "box": {
+      "x": 1255,
+      "y": 508,
+      "w": 156,
+      "h": 156,
+      "elW": 156,
+      "elH": 156
+     },
+     "nexusId": "nexus-media-91",
+     "naturalWidth": 210,
+     "inPicture": false,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://m.media-amazon.com/images/I/41S4JPd-0rL._SR210,210_.jpg",
+      "originTag": "img",
+      "w": 210,
+      "h": 210
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-527",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://m.media-amazon.com/images/I/41ViT76ATUL._SR210,210_.jpg",
+     "path": "div.gwm-widget > div#CardInstanceT-L4DWwJ5gaP.a-cardui > div.a-cardui-body > div._multi-category-card_sty > div > a.a-link-normal > img._multi-category-card_ima",
+     "box": {
+      "x": 1091,
+      "y": 719,
+      "w": 156,
+      "h": 156,
+      "elW": 156,
+      "elH": 156
+     },
+     "nexusId": "nexus-media-92",
+     "naturalWidth": 210,
+     "inPicture": false,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://m.media-amazon.com/images/I/41ViT76ATUL._SR210,210_.jpg",
+      "originTag": "img",
+      "w": 210,
+      "h": 210
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-530",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://m.media-amazon.com/images/I/31ute7eUdmL._SR210,210_.jpg",
+     "path": "div.gwm-widget > div#CardInstanceT-L4DWwJ5gaP.a-cardui > div.a-cardui-body > div._multi-category-card_sty > div > a.a-link-normal > img._multi-category-card_ima",
+     "box": {
+      "x": 1255,
+      "y": 719,
+      "w": 156,
+      "h": 156,
+      "elW": 156,
+      "elH": 156
+     },
+     "nexusId": "nexus-media-93",
+     "naturalWidth": 210,
+     "inPicture": false,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://m.media-amazon.com/images/I/31ute7eUdmL._SR210,210_.jpg",
+      "originTag": "img",
+      "w": 210,
+      "h": 210
+     },
+     "dockHidden": null
+    }
+   ]
   }
  ],
- "httpStatus": 499,
+ "httpStatus": 202,
  "finalUrl": "https://www.amazon.com.br/",
- "title": "Safe Money",
+ "title": "Amazon.com.br | Tudo pra você, de A a Z.",
  "blockSignal": null,
- "bodyTextLen": 0,
- "tabId": 1554237478,
+ "bodyTextLen": 1500,
+ "tabId": 152628620,
  "closedShadow": {
   "closedRoots": 0,
   "openRoots": 0,
@@ -124,7 +2508,97 @@
   },
   "closedHosts": {}
  },
- "capturedByOriginTag": {},
- "capturedSample": [],
- "finishedAt": "2026-09-14T16:40:30.033Z"
+ "capturedByOriginTag": {
+  "network_video": 3,
+  "img": 199,
+  "video": 3,
+  "background": 7
+ },
+ "capturedSample": [
+  {
+   "src": "https://m.media-amazon.com/images/I/C1KjhQlc9RL.mp4",
+   "originTag": "network_video"
+  },
+  {
+   "src": "https://m.media-amazon.com/images/I/C10LD9DjlFL.mp4",
+   "originTag": "network_video"
+  },
+  {
+   "src": "https://m.media-amazon.com/images/I/C1uPheC6s-L.mp4",
+   "originTag": "network_video"
+  },
+  {
+   "src": "https://m.media-amazon.com/images/G/32/gno/sprites/nav-sprite-global-1x-reorg-privacy._CB546817485_.png",
+   "originTag": "img",
+   "w": 350,
+   "h": 450
+  },
+  {
+   "src": "https://m.media-amazon.com/images/G/32/digital/video/merch/Movie/INTGR_2026_SWM_800x78_POST_Final_pt-BR_PV00079606._CB755486766_.jpg",
+   "originTag": "img",
+   "w": 800,
+   "h": 78
+  },
+  {
+   "src": "https://m.media-amazon.com/images/S/al-na-9d5791cf-3faf/4dd7d81b-530d-4949-8ee2-c0b437d0fff8._SR1701,400_FMpng_.png",
+   "originTag": "img",
+   "w": 1701,
+   "h": 400
+  },
+  {
+   "src": "https://m.media-amazon.com/images/S/al-na-9d5791cf-3faf/9713f6d5-a916-4862-a6cc-eb710715c027._SX285_.jpg",
+   "originTag": "img",
+   "w": 285,
+   "h": 456
+  },
+  {
+   "src": "data:image/jpeg;len=63755;h=6d3a8dbc;head=data:image/jpeg;base64,/9j/4AAQSkZJRgABA",
+   "originTag": "img",
+   "w": 427,
+   "h": 684
+  },
+  {
+   "src": "data:image/jpeg;len=59859;h=a0cbe532;head=data:image/jpeg;base64,/9j/4AAQSkZJRgABA",
+   "originTag": "img",
+   "w": 427,
+   "h": 684
+  },
+  {
+   "src": "https://m.media-amazon.com/images/I/71xoR4A6q-L._AC_AIweblab1374086,T2_SF290,580_QL80_.jpg?aicid=homepage-faceout",
+   "originTag": "img",
+   "w": 144,
+   "h": 142
+  },
+  {
+   "src": "https://m.media-amazon.com/images/I/614YeT6MRAL._AC_AIweblab1374086,T2_SF290,580_QL80_.jpg?aicid=homepage-faceout",
+   "originTag": "img",
+   "w": 144,
+   "h": 135
+  },
+  {
+   "src": "https://m.media-amazon.com/images/I/718jJRdvDsL._AC_AIweblab1374086,T2_SF290,580_QL80_.jpg?aicid=homepage-faceout",
+   "originTag": "img",
+   "w": 144,
+   "h": 148
+  },
+  {
+   "src": "https://m.media-amazon.com/images/I/51lmPoxyYkL._AC_AIweblab1374086,T2_SF290,580_QL80_.jpg?aicid=homepage-faceout",
+   "originTag": "img",
+   "w": 144,
+   "h": 96
+  },
+  {
+   "src": "https://m.media-amazon.com/images/I/71QWvSeTGsL._SR427,684_.jpg",
+   "originTag": "img",
+   "w": 427,
+   "h": 684
+  },
+  {
+   "src": "https://m.media-amazon.com/images/I/61pcgh-jtKL._AC_AIweblab1431263,T1_SF1710,2736_QL80_.jpg?aicid=homepage-single-creative-card",
+   "originTag": "img",
+   "w": 570,
+   "h": 912
+  }
+ ],
+ "finishedAt": "2026-09-14T21:55:35.762Z"
 }

@@ -2,36 +2,36 @@
  "site": "tiktok-nasa",
  "url": "https://www.tiktok.com/@nasa",
  "headed": false,
- "startedAt": "2026-09-14T16:32:50.196Z",
+ "startedAt": "2026-09-14T21:53:36.174Z",
  "errors": [],
  "timing": {
   "t0": {
-   "msAfterOpen": 2040,
+   "msAfterOpen": 2198,
    "forcedOk": true,
-   "syncCount": 4,
-   "badge": "4"
+   "syncCount": 25,
+   "badge": "25"
   },
   "t15idle": {
-   "passiveUnion": 4,
+   "passiveUnion": 25,
    "appends": 0,
    "appendItems": 0,
-   "badge": "4"
+   "badge": "25"
   },
   "afterScroll3": {
    "scrollY": 0,
-   "passiveUnion": 4,
+   "passiveUnion": 25,
    "appends": 0,
    "appendItems": 0,
-   "badge": "4"
+   "badge": "25"
   },
   "final": {
-   "msAfterOpen": 43315,
-   "forcedUnion": 4,
+   "msAfterOpen": 43554,
+   "forcedUnion": 25,
    "syncs": 5,
    "appends": 0,
    "appendItems": 0,
-   "badge": "4",
-   "dockImgEls": 3
+   "badge": "25",
+   "dockImgEls": 25
   }
  },
  "positions": [
@@ -39,16 +39,16 @@
    "index": 0,
    "scrollY": 0,
    "scrollingTop": 0,
-   "docH": 1002,
+   "docH": 1518,
    "counters": {
-    "elementsWalked": 824,
+    "elementsWalked": 2290,
     "shadowRootsOpen": 2,
     "pseudoUnknownSize": 0,
-    "inlineSvgVisible": 1
+    "inlineSvgVisible": 0
    },
    "frames": [],
-   "capturedForced": 4,
-   "capturedPassive": 4,
+   "capturedForced": 25,
+   "capturedPassive": 25,
    "forcedOk": true,
    "items": [
     {
@@ -56,7 +56,7 @@
      "kind": "img",
      "frame": "main",
      "shadowDepth": 0,
-     "url": "https://p16-common-sign.tiktokcdn.com/tos-maliva-avt-0068/e5143212a59c09a008bf50f487d54d1f~tplv-tiktokx-cropcenter:1080:1080.jpeg?dr=14579&refresh_token=c1a74e9",
+     "url": "https://p16-common-sign.tiktokcdn.com/tos-maliva-avt-0068/e5143212a59c09a008bf50f487d54d1f~tplv-tiktokx-cropcenter:1080:1080.jpeg?dr=14579&refresh_token=50d1acb",
      "path": "div.css-1bufrxq-5e6d46e3--Us > div#main-content-others_home.css-5rzchd-5e6d46e3--Div > div.css-18zjfog-5e6d46e3--Di > div > div.e117vybi14 > div.user-avatar-container > img.TUXBaseAvatar-src",
      "box": {
       "x": 272,
@@ -66,13 +66,13 @@
       "elW": 172,
       "elH": 172
      },
-     "nexusId": "nexus-media-1",
+     "nexusId": "nexus-media-0",
      "naturalWidth": 1080,
      "inPicture": false,
      "matchedForced": "elementId",
      "matchedPassive": "elementId",
      "capturedItem": {
-      "src": "https://p16-common-sign.tiktokcdn.com/tos-maliva-avt-0068/e5143212a59c09a008bf50f487d54d1f~tplv-tiktokx-cropcenter:1080:1080.jpeg?dr=14579&refresh_token=c1a74e9",
+      "src": "https://p16-common-sign.tiktokcdn.com/tos-maliva-avt-0068/e5143212a59c09a008bf50f487d54d1f~tplv-tiktokx-cropcenter:1080:1080.jpeg?dr=14579&refresh_token=50d1acb",
       "originTag": "img",
       "w": 1080,
       "h": 1080
@@ -84,8 +84,8 @@
      "kind": "img",
      "frame": "main",
      "shadowDepth": 0,
-     "url": "https://p16-common-sign.tiktokcdn.com/tos-useast5-p-0068-tx/ocA8fA5fRqE8dSDwBSDg1AFKWAVYgAxI7Ro3IE~tplv-tiktokx-origin.image?dr=14575&x-expires=1789423200&x-sig",
-     "path": "div.css-1dnevzo-5e6d46e3--Di > div.css-d7xbrm-5e6d46e3--Div > div.css-1f3qjgl-5e6d46e3--Di > a.css-v1384a > div.css-iy4f9j-5e6d46e3--Div > div.css-1xa99bz-5e6d46e3--Di > img.css-1hnqzla-5e6d46e3--Im",
+     "url": "https://p16-common-sign.tiktokcdn.com/tos-useast5-p-0068-tx/ocA8fA5fRqE8dSDwBSDg1AFKWAVYgAxI7Ro3IE~tplv-tiktokx-origin.image?dr=14575&x-expires=1789441200&x-sig",
+     "path": "div.css-1dnevzo-5e6d46e3--Di > div.css-d7xbrm-5e6d46e3--Div > div.css-1f3qjgl-5e6d46e3--Di > a.css-a6xqcf > div.css-iy4f9j-5e6d46e3--Div > div.css-1xa99bz-5e6d46e3--Di > img.css-1hnqzla-5e6d46e3--Im",
      "box": {
       "x": 284,
       "y": 345,
@@ -94,13 +94,13 @@
       "elW": 72,
       "elH": 72
      },
-     "nexusId": "nexus-media-2",
+     "nexusId": "nexus-media-21",
      "naturalWidth": 720,
      "inPicture": false,
      "matchedForced": "elementId",
      "matchedPassive": "elementId",
      "capturedItem": {
-      "src": "https://p16-common-sign.tiktokcdn.com/tos-useast5-p-0068-tx/ocA8fA5fRqE8dSDwBSDg1AFKWAVYgAxI7Ro3IE~tplv-tiktokx-origin.image?dr=14575&x-expires=1789423200&x-sig",
+      "src": "https://p16-common-sign.tiktokcdn.com/tos-useast5-p-0068-tx/ocA8fA5fRqE8dSDwBSDg1AFKWAVYgAxI7Ro3IE~tplv-tiktokx-origin.image?dr=14575&x-expires=1789441200&x-sig",
       "originTag": "img",
       "w": 720,
       "h": 1280
@@ -112,8 +112,8 @@
      "kind": "img",
      "frame": "main",
      "shadowDepth": 0,
-     "url": "https://p16-common-sign.tiktokcdn.com/tos-useast5-p-0068-tx/oMvAzi3IBgAAihva2gE7Ca4t98AoE7AkkB0CL~tplv-tiktokx-origin.image?dr=14575&x-expires=1789423200&x-sign",
-     "path": "div.css-1dnevzo-5e6d46e3--Di > div.css-d7xbrm-5e6d46e3--Div > div.css-1f3qjgl-5e6d46e3--Di > a.css-1kmj2lm > div.css-iy4f9j-5e6d46e3--Div > div.css-1xa99bz-5e6d46e3--Di > img.css-1hnqzla-5e6d46e3--Im",
+     "url": "https://p16-common-sign.tiktokcdn.com/tos-useast5-p-0068-tx/oMvAzi3IBgAAihva2gE7Ca4t98AoE7AkkB0CL~tplv-tiktokx-origin.image?dr=14575&x-expires=1789441200&x-sign",
+     "path": "div.css-1dnevzo-5e6d46e3--Di > div.css-d7xbrm-5e6d46e3--Div > div.css-1f3qjgl-5e6d46e3--Di > a.css-11ootzw > div.css-iy4f9j-5e6d46e3--Div > div.css-1xa99bz-5e6d46e3--Di > img.css-1hnqzla-5e6d46e3--Im",
      "box": {
       "x": 671,
       "y": 345,
@@ -122,13 +122,13 @@
       "elW": 72,
       "elH": 72
      },
-     "nexusId": "nexus-media-3",
+     "nexusId": "nexus-media-22",
      "naturalWidth": 1048,
      "inPicture": false,
      "matchedForced": "elementId",
      "matchedPassive": "elementId",
      "capturedItem": {
-      "src": "https://p16-common-sign.tiktokcdn.com/tos-useast5-p-0068-tx/oMvAzi3IBgAAihva2gE7Ca4t98AoE7AkkB0CL~tplv-tiktokx-origin.image?dr=14575&x-expires=1789423200&x-sign",
+      "src": "https://p16-common-sign.tiktokcdn.com/tos-useast5-p-0068-tx/oMvAzi3IBgAAihva2gE7Ca4t98AoE7AkkB0CL~tplv-tiktokx-origin.image?dr=14575&x-expires=1789441200&x-sign",
       "originTag": "img",
       "w": 1048,
       "h": 1518
@@ -136,24 +136,59 @@
      "dockHidden": null
     },
     {
-     "nxcovId": "main-40",
-     "kind": "svg",
+     "nxcovId": "main-56",
+     "kind": "img",
      "frame": "main",
      "shadowDepth": 0,
-     "url": "",
-     "path": "div#main-content-others_home.css-5rzchd-5e6d46e3--Div > div.css-18zjfog-5e6d46e3--Di > div.css-k4f67l-5e6d46e3--Div > main.css-10hozo2-5e6d46e3--Ma > div.css-1w7vxma-5e6d46e3--Di > div > svg",
+     "url": "data:image/webp;len=9567;h=691386ae;head=data:image/webp;base64,UklGRuwbAABXRUJQV",
+     "path": "div#:r3: > div.TUXModal-overlay > div#:r1:.TUXModal > div#captcha-verify-container.cap-flex > div.cap-flex > div.cap-flex > img.cap-h-[170px]",
      "box": {
-      "x": 804,
-      "y": 620,
-      "w": 72,
-      "h": 72,
-      "elW": 72,
-      "elH": 72
+      "x": 615,
+      "y": 337,
+      "w": 210,
+      "h": 210,
+      "elW": 210,
+      "elH": 210
      },
-     "nexusId": null,
-     "matchedForced": null,
-     "matchedPassive": null,
-     "capturedItem": null,
+     "nexusId": "nexus-media-23",
+     "naturalWidth": 347,
+     "inPicture": false,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "data:image/webp;len=9567;h=691386ae;head=data:image/webp;base64,UklGRuwbAABXRUJQV",
+      "originTag": "img",
+      "w": 347,
+      "h": 347
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-57",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "data:image/webp;len=3835;h=298e16e1;head=data:image/webp;base64,UklGRiILAABXRUJQV",
+     "path": "div#:r3: > div.TUXModal-overlay > div#:r1:.TUXModal > div#captcha-verify-container.cap-flex > div.cap-flex > div.cap-flex > img.cap-absolute",
+     "box": {
+      "x": 656,
+      "y": 378,
+      "w": 128,
+      "h": 128,
+      "elW": 128,
+      "elH": 128
+     },
+     "nexusId": "nexus-media-24",
+     "naturalWidth": 211,
+     "inPicture": false,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "data:image/webp;len=3835;h=298e16e1;head=data:image/webp;base64,UklGRiILAABXRUJQV",
+      "originTag": "img",
+      "w": 211,
+      "h": 211
+     },
      "dockHidden": null
     }
    ]
@@ -162,16 +197,16 @@
    "index": 1,
    "scrollY": 0,
    "scrollingTop": 0,
-   "docH": 1002,
+   "docH": 1518,
    "counters": {
-    "elementsWalked": 824,
+    "elementsWalked": 2290,
     "shadowRootsOpen": 2,
     "pseudoUnknownSize": 0,
-    "inlineSvgVisible": 1
+    "inlineSvgVisible": 0
    },
    "frames": [],
-   "capturedForced": 4,
-   "capturedPassive": 4,
+   "capturedForced": 25,
+   "capturedPassive": 25,
    "forcedOk": true,
    "items": [
     {
@@ -179,7 +214,7 @@
      "kind": "img",
      "frame": "main",
      "shadowDepth": 0,
-     "url": "https://p16-common-sign.tiktokcdn.com/tos-maliva-avt-0068/e5143212a59c09a008bf50f487d54d1f~tplv-tiktokx-cropcenter:1080:1080.jpeg?dr=14579&refresh_token=c1a74e9",
+     "url": "https://p16-common-sign.tiktokcdn.com/tos-maliva-avt-0068/e5143212a59c09a008bf50f487d54d1f~tplv-tiktokx-cropcenter:1080:1080.jpeg?dr=14579&refresh_token=50d1acb",
      "path": "div.css-1bufrxq-5e6d46e3--Us > div#main-content-others_home.css-5rzchd-5e6d46e3--Div > div.css-18zjfog-5e6d46e3--Di > div > div.e117vybi14 > div.user-avatar-container > img.TUXBaseAvatar-src",
      "box": {
       "x": 272,
@@ -189,13 +224,13 @@
       "elW": 172,
       "elH": 172
      },
-     "nexusId": "nexus-media-1",
+     "nexusId": "nexus-media-0",
      "naturalWidth": 1080,
      "inPicture": false,
      "matchedForced": "elementId",
      "matchedPassive": "elementId",
      "capturedItem": {
-      "src": "https://p16-common-sign.tiktokcdn.com/tos-maliva-avt-0068/e5143212a59c09a008bf50f487d54d1f~tplv-tiktokx-cropcenter:1080:1080.jpeg?dr=14579&refresh_token=c1a74e9",
+      "src": "https://p16-common-sign.tiktokcdn.com/tos-maliva-avt-0068/e5143212a59c09a008bf50f487d54d1f~tplv-tiktokx-cropcenter:1080:1080.jpeg?dr=14579&refresh_token=50d1acb",
       "originTag": "img",
       "w": 1080,
       "h": 1080
@@ -207,8 +242,8 @@
      "kind": "img",
      "frame": "main",
      "shadowDepth": 0,
-     "url": "https://p16-common-sign.tiktokcdn.com/tos-useast5-p-0068-tx/ocA8fA5fRqE8dSDwBSDg1AFKWAVYgAxI7Ro3IE~tplv-tiktokx-origin.image?dr=14575&x-expires=1789423200&x-sig",
-     "path": "div.css-1dnevzo-5e6d46e3--Di > div.css-d7xbrm-5e6d46e3--Div > div.css-1f3qjgl-5e6d46e3--Di > a.css-v1384a > div.css-iy4f9j-5e6d46e3--Div > div.css-1xa99bz-5e6d46e3--Di > img.css-1hnqzla-5e6d46e3--Im",
+     "url": "https://p16-common-sign.tiktokcdn.com/tos-useast5-p-0068-tx/ocA8fA5fRqE8dSDwBSDg1AFKWAVYgAxI7Ro3IE~tplv-tiktokx-origin.image?dr=14575&x-expires=1789441200&x-sig",
+     "path": "div.css-1dnevzo-5e6d46e3--Di > div.css-d7xbrm-5e6d46e3--Div > div.css-1f3qjgl-5e6d46e3--Di > a.css-a6xqcf > div.css-iy4f9j-5e6d46e3--Div > div.css-1xa99bz-5e6d46e3--Di > img.css-1hnqzla-5e6d46e3--Im",
      "box": {
       "x": 284,
       "y": 345,
@@ -217,13 +252,13 @@
       "elW": 72,
       "elH": 72
      },
-     "nexusId": "nexus-media-2",
+     "nexusId": "nexus-media-21",
      "naturalWidth": 720,
      "inPicture": false,
      "matchedForced": "elementId",
      "matchedPassive": "elementId",
      "capturedItem": {
-      "src": "https://p16-common-sign.tiktokcdn.com/tos-useast5-p-0068-tx/ocA8fA5fRqE8dSDwBSDg1AFKWAVYgAxI7Ro3IE~tplv-tiktokx-origin.image?dr=14575&x-expires=1789423200&x-sig",
+      "src": "https://p16-common-sign.tiktokcdn.com/tos-useast5-p-0068-tx/ocA8fA5fRqE8dSDwBSDg1AFKWAVYgAxI7Ro3IE~tplv-tiktokx-origin.image?dr=14575&x-expires=1789441200&x-sig",
       "originTag": "img",
       "w": 720,
       "h": 1280
@@ -235,8 +270,8 @@
      "kind": "img",
      "frame": "main",
      "shadowDepth": 0,
-     "url": "https://p16-common-sign.tiktokcdn.com/tos-useast5-p-0068-tx/oMvAzi3IBgAAihva2gE7Ca4t98AoE7AkkB0CL~tplv-tiktokx-origin.image?dr=14575&x-expires=1789423200&x-sign",
-     "path": "div.css-1dnevzo-5e6d46e3--Di > div.css-d7xbrm-5e6d46e3--Div > div.css-1f3qjgl-5e6d46e3--Di > a.css-1kmj2lm > div.css-iy4f9j-5e6d46e3--Div > div.css-1xa99bz-5e6d46e3--Di > img.css-1hnqzla-5e6d46e3--Im",
+     "url": "https://p16-common-sign.tiktokcdn.com/tos-useast5-p-0068-tx/oMvAzi3IBgAAihva2gE7Ca4t98AoE7AkkB0CL~tplv-tiktokx-origin.image?dr=14575&x-expires=1789441200&x-sign",
+     "path": "div.css-1dnevzo-5e6d46e3--Di > div.css-d7xbrm-5e6d46e3--Div > div.css-1f3qjgl-5e6d46e3--Di > a.css-11ootzw > div.css-iy4f9j-5e6d46e3--Div > div.css-1xa99bz-5e6d46e3--Di > img.css-1hnqzla-5e6d46e3--Im",
      "box": {
       "x": 671,
       "y": 345,
@@ -245,13 +280,13 @@
       "elW": 72,
       "elH": 72
      },
-     "nexusId": "nexus-media-3",
+     "nexusId": "nexus-media-22",
      "naturalWidth": 1048,
      "inPicture": false,
      "matchedForced": "elementId",
      "matchedPassive": "elementId",
      "capturedItem": {
-      "src": "https://p16-common-sign.tiktokcdn.com/tos-useast5-p-0068-tx/oMvAzi3IBgAAihva2gE7Ca4t98AoE7AkkB0CL~tplv-tiktokx-origin.image?dr=14575&x-expires=1789423200&x-sign",
+      "src": "https://p16-common-sign.tiktokcdn.com/tos-useast5-p-0068-tx/oMvAzi3IBgAAihva2gE7Ca4t98AoE7AkkB0CL~tplv-tiktokx-origin.image?dr=14575&x-expires=1789441200&x-sign",
       "originTag": "img",
       "w": 1048,
       "h": 1518
@@ -259,24 +294,59 @@
      "dockHidden": null
     },
     {
-     "nxcovId": "main-40",
-     "kind": "svg",
+     "nxcovId": "main-56",
+     "kind": "img",
      "frame": "main",
      "shadowDepth": 0,
-     "url": "",
-     "path": "div#main-content-others_home.css-5rzchd-5e6d46e3--Div > div.css-18zjfog-5e6d46e3--Di > div.css-k4f67l-5e6d46e3--Div > main.css-10hozo2-5e6d46e3--Ma > div.css-1w7vxma-5e6d46e3--Di > div > svg",
+     "url": "data:image/webp;len=9567;h=691386ae;head=data:image/webp;base64,UklGRuwbAABXRUJQV",
+     "path": "div#:r3: > div.TUXModal-overlay > div#:r1:.TUXModal > div#captcha-verify-container.cap-flex > div.cap-flex > div.cap-flex > img.cap-h-[170px]",
      "box": {
-      "x": 804,
-      "y": 620,
-      "w": 72,
-      "h": 72,
-      "elW": 72,
-      "elH": 72
+      "x": 615,
+      "y": 337,
+      "w": 210,
+      "h": 210,
+      "elW": 210,
+      "elH": 210
      },
-     "nexusId": null,
-     "matchedForced": null,
-     "matchedPassive": null,
-     "capturedItem": null,
+     "nexusId": "nexus-media-23",
+     "naturalWidth": 347,
+     "inPicture": false,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "data:image/webp;len=9567;h=691386ae;head=data:image/webp;base64,UklGRuwbAABXRUJQV",
+      "originTag": "img",
+      "w": 347,
+      "h": 347
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-57",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "data:image/webp;len=3835;h=298e16e1;head=data:image/webp;base64,UklGRiILAABXRUJQV",
+     "path": "div#:r3: > div.TUXModal-overlay > div#:r1:.TUXModal > div#captcha-verify-container.cap-flex > div.cap-flex > div.cap-flex > img.cap-absolute",
+     "box": {
+      "x": 656,
+      "y": 378,
+      "w": 128,
+      "h": 128,
+      "elW": 128,
+      "elH": 128
+     },
+     "nexusId": "nexus-media-24",
+     "naturalWidth": 211,
+     "inPicture": false,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "data:image/webp;len=3835;h=298e16e1;head=data:image/webp;base64,UklGRiILAABXRUJQV",
+      "originTag": "img",
+      "w": 211,
+      "h": 211
+     },
      "dockHidden": null
     }
    ]
@@ -285,16 +355,16 @@
    "index": 2,
    "scrollY": 0,
    "scrollingTop": 0,
-   "docH": 1002,
+   "docH": 1518,
    "counters": {
-    "elementsWalked": 824,
+    "elementsWalked": 2290,
     "shadowRootsOpen": 2,
     "pseudoUnknownSize": 0,
-    "inlineSvgVisible": 1
+    "inlineSvgVisible": 0
    },
    "frames": [],
-   "capturedForced": 4,
-   "capturedPassive": 4,
+   "capturedForced": 25,
+   "capturedPassive": 25,
    "forcedOk": true,
    "items": [
     {
@@ -302,7 +372,7 @@
      "kind": "img",
      "frame": "main",
      "shadowDepth": 0,
-     "url": "https://p16-common-sign.tiktokcdn.com/tos-maliva-avt-0068/e5143212a59c09a008bf50f487d54d1f~tplv-tiktokx-cropcenter:1080:1080.jpeg?dr=14579&refresh_token=c1a74e9",
+     "url": "https://p16-common-sign.tiktokcdn.com/tos-maliva-avt-0068/e5143212a59c09a008bf50f487d54d1f~tplv-tiktokx-cropcenter:1080:1080.jpeg?dr=14579&refresh_token=50d1acb",
      "path": "div.css-1bufrxq-5e6d46e3--Us > div#main-content-others_home.css-5rzchd-5e6d46e3--Div > div.css-18zjfog-5e6d46e3--Di > div > div.e117vybi14 > div.user-avatar-container > img.TUXBaseAvatar-src",
      "box": {
       "x": 272,
@@ -312,13 +382,13 @@
       "elW": 172,
       "elH": 172
      },
-     "nexusId": "nexus-media-1",
+     "nexusId": "nexus-media-0",
      "naturalWidth": 1080,
      "inPicture": false,
      "matchedForced": "elementId",
      "matchedPassive": "elementId",
      "capturedItem": {
-      "src": "https://p16-common-sign.tiktokcdn.com/tos-maliva-avt-0068/e5143212a59c09a008bf50f487d54d1f~tplv-tiktokx-cropcenter:1080:1080.jpeg?dr=14579&refresh_token=c1a74e9",
+      "src": "https://p16-common-sign.tiktokcdn.com/tos-maliva-avt-0068/e5143212a59c09a008bf50f487d54d1f~tplv-tiktokx-cropcenter:1080:1080.jpeg?dr=14579&refresh_token=50d1acb",
       "originTag": "img",
       "w": 1080,
       "h": 1080
@@ -330,8 +400,8 @@
      "kind": "img",
      "frame": "main",
      "shadowDepth": 0,
-     "url": "https://p16-common-sign.tiktokcdn.com/tos-useast5-p-0068-tx/ocA8fA5fRqE8dSDwBSDg1AFKWAVYgAxI7Ro3IE~tplv-tiktokx-origin.image?dr=14575&x-expires=1789423200&x-sig",
-     "path": "div.css-1dnevzo-5e6d46e3--Di > div.css-d7xbrm-5e6d46e3--Div > div.css-1f3qjgl-5e6d46e3--Di > a.css-v1384a > div.css-iy4f9j-5e6d46e3--Div > div.css-1xa99bz-5e6d46e3--Di > img.css-1hnqzla-5e6d46e3--Im",
+     "url": "https://p16-common-sign.tiktokcdn.com/tos-useast5-p-0068-tx/ocA8fA5fRqE8dSDwBSDg1AFKWAVYgAxI7Ro3IE~tplv-tiktokx-origin.image?dr=14575&x-expires=1789441200&x-sig",
+     "path": "div.css-1dnevzo-5e6d46e3--Di > div.css-d7xbrm-5e6d46e3--Div > div.css-1f3qjgl-5e6d46e3--Di > a.css-a6xqcf > div.css-iy4f9j-5e6d46e3--Div > div.css-1xa99bz-5e6d46e3--Di > img.css-1hnqzla-5e6d46e3--Im",
      "box": {
       "x": 284,
       "y": 345,
@@ -340,13 +410,13 @@
       "elW": 72,
       "elH": 72
      },
-     "nexusId": "nexus-media-2",
+     "nexusId": "nexus-media-21",
      "naturalWidth": 720,
      "inPicture": false,
      "matchedForced": "elementId",
      "matchedPassive": "elementId",
      "capturedItem": {
-      "src": "https://p16-common-sign.tiktokcdn.com/tos-useast5-p-0068-tx/ocA8fA5fRqE8dSDwBSDg1AFKWAVYgAxI7Ro3IE~tplv-tiktokx-origin.image?dr=14575&x-expires=1789423200&x-sig",
+      "src": "https://p16-common-sign.tiktokcdn.com/tos-useast5-p-0068-tx/ocA8fA5fRqE8dSDwBSDg1AFKWAVYgAxI7Ro3IE~tplv-tiktokx-origin.image?dr=14575&x-expires=1789441200&x-sig",
       "originTag": "img",
       "w": 720,
       "h": 1280
@@ -358,8 +428,8 @@
      "kind": "img",
      "frame": "main",
      "shadowDepth": 0,
-     "url": "https://p16-common-sign.tiktokcdn.com/tos-useast5-p-0068-tx/oMvAzi3IBgAAihva2gE7Ca4t98AoE7AkkB0CL~tplv-tiktokx-origin.image?dr=14575&x-expires=1789423200&x-sign",
-     "path": "div.css-1dnevzo-5e6d46e3--Di > div.css-d7xbrm-5e6d46e3--Div > div.css-1f3qjgl-5e6d46e3--Di > a.css-1kmj2lm > div.css-iy4f9j-5e6d46e3--Div > div.css-1xa99bz-5e6d46e3--Di > img.css-1hnqzla-5e6d46e3--Im",
+     "url": "https://p16-common-sign.tiktokcdn.com/tos-useast5-p-0068-tx/oMvAzi3IBgAAihva2gE7Ca4t98AoE7AkkB0CL~tplv-tiktokx-origin.image?dr=14575&x-expires=1789441200&x-sign",
+     "path": "div.css-1dnevzo-5e6d46e3--Di > div.css-d7xbrm-5e6d46e3--Div > div.css-1f3qjgl-5e6d46e3--Di > a.css-11ootzw > div.css-iy4f9j-5e6d46e3--Div > div.css-1xa99bz-5e6d46e3--Di > img.css-1hnqzla-5e6d46e3--Im",
      "box": {
       "x": 671,
       "y": 345,
@@ -368,13 +438,13 @@
       "elW": 72,
       "elH": 72
      },
-     "nexusId": "nexus-media-3",
+     "nexusId": "nexus-media-22",
      "naturalWidth": 1048,
      "inPicture": false,
      "matchedForced": "elementId",
      "matchedPassive": "elementId",
      "capturedItem": {
-      "src": "https://p16-common-sign.tiktokcdn.com/tos-useast5-p-0068-tx/oMvAzi3IBgAAihva2gE7Ca4t98AoE7AkkB0CL~tplv-tiktokx-origin.image?dr=14575&x-expires=1789423200&x-sign",
+      "src": "https://p16-common-sign.tiktokcdn.com/tos-useast5-p-0068-tx/oMvAzi3IBgAAihva2gE7Ca4t98AoE7AkkB0CL~tplv-tiktokx-origin.image?dr=14575&x-expires=1789441200&x-sign",
       "originTag": "img",
       "w": 1048,
       "h": 1518
@@ -382,24 +452,59 @@
      "dockHidden": null
     },
     {
-     "nxcovId": "main-40",
-     "kind": "svg",
+     "nxcovId": "main-56",
+     "kind": "img",
      "frame": "main",
      "shadowDepth": 0,
-     "url": "",
-     "path": "div#main-content-others_home.css-5rzchd-5e6d46e3--Div > div.css-18zjfog-5e6d46e3--Di > div.css-k4f67l-5e6d46e3--Div > main.css-10hozo2-5e6d46e3--Ma > div.css-1w7vxma-5e6d46e3--Di > div > svg",
+     "url": "data:image/webp;len=9567;h=691386ae;head=data:image/webp;base64,UklGRuwbAABXRUJQV",
+     "path": "div#:r3: > div.TUXModal-overlay > div#:r1:.TUXModal > div#captcha-verify-container.cap-flex > div.cap-flex > div.cap-flex > img.cap-h-[170px]",
      "box": {
-      "x": 804,
-      "y": 620,
-      "w": 72,
-      "h": 72,
-      "elW": 72,
-      "elH": 72
+      "x": 615,
+      "y": 337,
+      "w": 210,
+      "h": 210,
+      "elW": 210,
+      "elH": 210
      },
-     "nexusId": null,
-     "matchedForced": null,
-     "matchedPassive": null,
-     "capturedItem": null,
+     "nexusId": "nexus-media-23",
+     "naturalWidth": 347,
+     "inPicture": false,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "data:image/webp;len=9567;h=691386ae;head=data:image/webp;base64,UklGRuwbAABXRUJQV",
+      "originTag": "img",
+      "w": 347,
+      "h": 347
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-57",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "data:image/webp;len=3835;h=298e16e1;head=data:image/webp;base64,UklGRiILAABXRUJQV",
+     "path": "div#:r3: > div.TUXModal-overlay > div#:r1:.TUXModal > div#captcha-verify-container.cap-flex > div.cap-flex > div.cap-flex > img.cap-absolute",
+     "box": {
+      "x": 656,
+      "y": 378,
+      "w": 128,
+      "h": 128,
+      "elW": 128,
+      "elH": 128
+     },
+     "nexusId": "nexus-media-24",
+     "naturalWidth": 211,
+     "inPicture": false,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "data:image/webp;len=3835;h=298e16e1;head=data:image/webp;base64,UklGRiILAABXRUJQV",
+      "originTag": "img",
+      "w": 211,
+      "h": 211
+     },
      "dockHidden": null
     }
    ]
@@ -407,10 +512,10 @@
  ],
  "httpStatus": 200,
  "finalUrl": "https://www.tiktok.com/@nasa",
- "title": "NASA (@nasa) | TikTok",
+ "title": "TikTok - Make Your Day",
  "blockSignal": null,
- "bodyTextLen": 758,
- "tabId": 321166415,
+ "bodyTextLen": 178,
+ "tabId": 152628618,
  "closedShadow": {
   "closedRoots": 0,
   "openRoots": 2,
@@ -422,14 +527,9 @@
   "closedHosts": {}
  },
  "capturedByOriginTag": {
-  "network_video": 1,
-  "img": 3
+  "img": 25
  },
  "capturedSample": [
-  {
-   "src": "https://sf16-website-login.neutral.ttwstatic.com/obj/tiktok_web_login_static/tiktok/webapp/main/webapp-desktop/playback1.mp4",
-   "originTag": "network_video"
-  },
   {
    "src": "https://p16-common-sign.tiktokcdn.com/tos-maliva-avt-0068/e5143212a59c09a008bf50f487d54d1f~tplv-tiktokx-cropcenter:1080:1080.jpeg?dr=14579&r",
    "originTag": "img",
@@ -437,17 +537,89 @@
    "h": 1080
   },
   {
-   "src": "https://p16-common-sign.tiktokcdn.com/tos-useast5-p-0068-tx/ocA8fA5fRqE8dSDwBSDg1AFKWAVYgAxI7Ro3IE~tplv-tiktokx-origin.image?dr=14575&x-expi",
+   "src": "https://p19-common-sign.tiktokcdn.com/tos-maliva-avt-0068/d212cd7c6f86974545bcaf8263e899e9~tplv-tiktokx-cropcenter:100:100.jpeg?dr=14579&ref",
    "originTag": "img",
-   "w": 720,
-   "h": 1280
+   "w": 100,
+   "h": 100
   },
   {
-   "src": "https://p16-common-sign.tiktokcdn.com/tos-useast5-p-0068-tx/oMvAzi3IBgAAihva2gE7Ca4t98AoE7AkkB0CL~tplv-tiktokx-origin.image?dr=14575&x-expir",
+   "src": "https://p16-common-sign.tiktokcdn.com/tos-maliva-avt-0068/a6922778d14f1b53783fcccebe33e853~tplv-tiktokx-cropcenter:100:100.jpeg?dr=14579&ref",
    "originTag": "img",
-   "w": 1048,
-   "h": 1518
+   "w": 100,
+   "h": 100
+  },
+  {
+   "src": "https://p16-common-sign.tiktokcdn.com/tos-maliva-avt-0068/6d4c001efd35afecc2df7ef748e805ed~tplv-tiktokx-cropcenter:100:100.jpeg?dr=14579&ref",
+   "originTag": "img",
+   "w": 100,
+   "h": 100
+  },
+  {
+   "src": "https://p16-common-sign.tiktokcdn.com/tos-alisg-avt-0068/007c3baf1da5e3725eea53bdd1e663e3~tplv-tiktokx-cropcenter:100:100.jpeg?dr=14579&refr",
+   "originTag": "img",
+   "w": 100,
+   "h": 100
+  },
+  {
+   "src": "https://p16-common-sign.tiktokcdn.com/tos-maliva-avt-0068/176331e5a4738f8a93c0614af0cd0e97~tplv-tiktokx-cropcenter:100:100.jpeg?dr=14579&ref",
+   "originTag": "img",
+   "w": 100,
+   "h": 100
+  },
+  {
+   "src": "https://p16-common-sign.tiktokcdn.com/tos-alisg-avt-0068/bb7f511a4c890a4292eb68bfa0d4a952~tplv-tiktokx-cropcenter:100:100.jpeg?dr=14579&refr",
+   "originTag": "img",
+   "w": 100,
+   "h": 100
+  },
+  {
+   "src": "https://p19-common-sign.tiktokcdn.com/tos-alisg-avt-0068/f25e65ad12b2de6acb054663b3e28c47~tplv-tiktokx-cropcenter:100:100.jpeg?dr=14579&refr",
+   "originTag": "img",
+   "w": 100,
+   "h": 100
+  },
+  {
+   "src": "https://p19-common-sign.tiktokcdn.com/tos-maliva-avt-0068/65bebd986570d3d41b358a7d9e676127~tplv-tiktokx-cropcenter:100:100.jpeg?dr=14579&ref",
+   "originTag": "img",
+   "w": 100,
+   "h": 100
+  },
+  {
+   "src": "https://p16-common-sign.tiktokcdn.com/tos-maliva-avt-0068/e9827680c3cb361a6afa20d657fbc858~tplv-tiktokx-cropcenter:100:100.jpeg?dr=14579&ref",
+   "originTag": "img",
+   "w": 100,
+   "h": 100
+  },
+  {
+   "src": "https://p16-common-sign.tiktokcdn.com/tos-alisg-avt-0068/6d6f7f114468ff37fdc341ae4dafb54c~tplv-tiktokx-cropcenter:100:100.jpeg?dr=14579&refr",
+   "originTag": "img",
+   "w": 100,
+   "h": 100
+  },
+  {
+   "src": "https://p16-common-sign.tiktokcdn.com/tos-alisg-avt-0068/37cb2f57afb18dc54de15f82a8b03318~tplv-tiktokx-cropcenter:100:100.jpeg?dr=14579&refr",
+   "originTag": "img",
+   "w": 100,
+   "h": 100
+  },
+  {
+   "src": "https://p16-common-sign.tiktokcdn.com/tos-maliva-avt-0068/af845ca7057cb36635e618761b6425cf~tplv-tiktokx-cropcenter:100:100.jpeg?dr=14579&ref",
+   "originTag": "img",
+   "w": 100,
+   "h": 100
+  },
+  {
+   "src": "https://p16-common-sign.tiktokcdn.com/tos-alisg-avt-0068/e9a79ab3f8468ec147fd2504cc29298e~tplv-tiktokx-cropcenter:100:100.jpeg?dr=14579&refr",
+   "originTag": "img",
+   "w": 100,
+   "h": 100
+  },
+  {
+   "src": "https://p16-common-sign.tiktokcdn.com/tos-alisg-avt-0068/b1984a211233bd4e4190ec0aab1d62ef~tplv-tiktokx-cropcenter:100:100.jpeg?dr=14579&refr",
+   "originTag": "img",
+   "w": 100,
+   "h": 100
   }
  ],
- "finishedAt": "2026-09-14T16:33:50.293Z"
+ "finishedAt": "2026-09-14T21:54:35.843Z"
 }

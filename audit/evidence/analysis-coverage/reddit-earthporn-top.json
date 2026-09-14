@@ -2,36 +2,36 @@
  "site": "reddit-earthporn-top",
  "url": "https://www.reddit.com/r/EarthPorn/top/?t=week",
  "headed": false,
- "startedAt": "2026-09-14T16:28:22.666Z",
+ "startedAt": "2026-09-14T21:41:13.887Z",
  "errors": [],
  "timing": {
   "t0": {
-   "msAfterOpen": 2262,
+   "msAfterOpen": 2097,
    "forcedOk": true,
-   "syncCount": 80,
-   "badge": "80"
+   "syncCount": 75,
+   "badge": "75"
   },
   "t15idle": {
-   "passiveUnion": 80,
+   "passiveUnion": 75,
    "appends": 0,
    "appendItems": 0,
-   "badge": "80"
+   "badge": "75"
   },
   "afterScroll3": {
    "scrollY": 2700,
-   "passiveUnion": 80,
+   "passiveUnion": 75,
    "appends": 0,
    "appendItems": 0,
-   "badge": "80"
+   "badge": "75"
   },
   "final": {
-   "msAfterOpen": 43860,
-   "forcedUnion": 80,
-   "syncs": 7,
+   "msAfterOpen": 43741,
+   "forcedUnion": 75,
+   "syncs": 5,
    "appends": 0,
    "appendItems": 0,
-   "badge": "80",
-   "dockImgEls": 67
+   "badge": "75",
+   "dockImgEls": 68
   }
  },
  "positions": [
@@ -39,16 +39,16 @@
    "index": 0,
    "scrollY": 0,
    "scrollingTop": 0,
-   "docH": 21114,
+   "docH": 20404,
    "counters": {
-    "elementsWalked": 13448,
-    "shadowRootsOpen": 1153,
+    "elementsWalked": 13040,
+    "shadowRootsOpen": 1116,
     "pseudoUnknownSize": 0,
     "inlineSvgVisible": 0
    },
    "frames": [],
-   "capturedForced": 80,
-   "capturedPassive": 80,
+   "capturedForced": 75,
+   "capturedPassive": 75,
    "forcedOk": true,
    "items": [
     {
@@ -66,7 +66,7 @@
       "elW": 1072,
       "elH": 128
      },
-     "nexusId": "nexus-media-79",
+     "nexusId": "nexus-media-74",
      "tag": "DIV",
      "bgValue": "url(\"https://styles.redditmedia.com/t5_2sbq3/styles/bannerBackgroundImage_4attpv40bjk11.png?width=2176&frame=1&auto=webp&s=58cbb9583185c8819132f519bc96f4491bbed",
      "matchedForced": "elementId",
@@ -122,7 +122,7 @@
       "elW": 840,
       "elH": 648
      },
-     "nexusId": "nexus-media-6",
+     "nexusId": "nexus-media-2",
      "naturalWidth": 750,
      "inPicture": false,
      "matchedForced": "elementId",
@@ -164,7 +164,7 @@
      "dockHidden": null
     },
     {
-     "nxcovId": "main-50",
+     "nxcovId": "main-49",
      "kind": "img",
      "frame": "main",
      "shadowDepth": 0,
@@ -178,7 +178,7 @@
       "elW": 283,
       "elH": 812
      },
-     "nexusId": "nexus-media-78",
+     "nexusId": "nexus-media-73",
      "naturalWidth": 768,
      "inPicture": false,
      "matchedForced": "elementId",
@@ -197,40 +197,40 @@
    "index": 1,
    "scrollY": 900,
    "scrollingTop": 900,
-   "docH": 21114,
+   "docH": 20404,
    "counters": {
-    "elementsWalked": 13448,
-    "shadowRootsOpen": 1153,
+    "elementsWalked": 13040,
+    "shadowRootsOpen": 1116,
     "pseudoUnknownSize": 0,
     "inlineSvgVisible": 0
    },
    "frames": [],
-   "capturedForced": 80,
-   "capturedPassive": 80,
+   "capturedForced": 75,
+   "capturedPassive": 75,
    "forcedOk": true,
    "items": [
     {
-     "nxcovId": "main-64",
+     "nxcovId": "main-63",
      "kind": "img",
      "frame": "main",
      "shadowDepth": 0,
-     "url": "https://preview.redd.it/9r2uwq298iph1.png?width=1080&crop=smart&auto=webp&s=1bbab50dd1e86ded190cc0c3d7d5d7f57f63a2a4",
-     "path": "shreddit-ad-post#t3_1wg6m7r.promotedlink > div.relative > div#t3_1wg6m7r-aspect-ratio.relative > div.absolute > delegated-link.no-underline > div.media-lightbox-img > img.absolute",
+     "url": "https://external-preview.redd.it/FkngwguPqFmLni-bGEo10v-AZIacd2hHFno_IIffxEU.jpg?width=1080&crop=smart&auto=webp&s=2e1b57a9d2e497a9d6a10cd14a8820528db016e3",
+     "path": "shreddit-ad-post#t3_1mwc9p9.promotedlink > div.relative > div#t3_1mwc9p9-aspect-ratio.relative > div.absolute > delegated-link.no-underline > div.media-lightbox-img > img.absolute",
      "box": {
       "x": 358,
-      "y": 142,
+      "y": 162,
       "w": 700,
       "h": 540,
       "elW": 840,
       "elH": 648
      },
-     "nexusId": "nexus-media-8",
+     "nexusId": "nexus-media-5",
      "naturalWidth": 750,
      "inPicture": false,
      "matchedForced": "elementId",
      "matchedPassive": "elementId",
      "capturedItem": {
-      "src": "https://i.redd.it/9r2uwq298iph1.png",
+      "src": "https://external-preview.redd.it/FkngwguPqFmLni-bGEo10v-AZIacd2hHFno_IIffxEU.jpg?width=1080&crop=smart&auto=webp&s=2e1b57a9d2e497a9d6a10cd14a8820528db016e3",
       "originTag": "img",
       "w": 750,
       "h": 750
@@ -238,15 +238,15 @@
      "dockHidden": null
     },
     {
-     "nxcovId": "main-65",
+     "nxcovId": "main-64",
      "kind": "img",
      "frame": "main",
      "shadowDepth": 0,
-     "url": "https://preview.redd.it/9r2uwq298iph1.png?width=1080&crop=smart&auto=webp&s=1bbab50dd1e86ded190cc0c3d7d5d7f57f63a2a4",
-     "path": "shreddit-ad-post#t3_1wg6m7r.promotedlink > div.relative > div#t3_1wg6m7r-aspect-ratio.relative > div.absolute > delegated-link.no-underline > div.media-lightbox-img > img.i18n-post-media-img",
+     "url": "https://external-preview.redd.it/FkngwguPqFmLni-bGEo10v-AZIacd2hHFno_IIffxEU.jpg?width=1080&crop=smart&auto=webp&s=2e1b57a9d2e497a9d6a10cd14a8820528db016e3",
+     "path": "shreddit-ad-post#t3_1mwc9p9.promotedlink > div.relative > div#t3_1mwc9p9-aspect-ratio.relative > div.absolute > delegated-link.no-underline > div.media-lightbox-img > img.i18n-post-media-img",
      "box": {
       "x": 358,
-      "y": 142,
+      "y": 162,
       "w": 700,
       "h": 540,
       "elW": 700,
@@ -258,7 +258,7 @@
      "matchedForced": "exact",
      "matchedPassive": "exact",
      "capturedItem": {
-      "src": "https://i.redd.it/9r2uwq298iph1.png",
+      "src": "https://external-preview.redd.it/FkngwguPqFmLni-bGEo10v-AZIacd2hHFno_IIffxEU.jpg?width=1080&crop=smart&auto=webp&s=2e1b57a9d2e497a9d6a10cd14a8820528db016e3",
       "originTag": "img",
       "w": 750,
       "h": 750
@@ -266,63 +266,7 @@
      "dockHidden": null
     },
     {
-     "nxcovId": "main-73",
-     "kind": "img",
-     "frame": "main",
-     "shadowDepth": 0,
-     "url": "https://preview.redd.it/0si6apjmttfh1.jpg?width=140&height=140&auto=webp&s=22fdba99da0a6be51b893a2c9ca003584e22f2c4",
-     "path": "shreddit-ad-post#t3_1wg6m7r.promotedlink > shreddit-gallery-carousel.gallery-images-container > li.list-none > click-location-tracker > a.!no-underline > div.inline-flex > img.h-100",
-     "box": {
-      "x": 571,
-      "y": 772,
-      "w": 68,
-      "h": 68,
-      "elW": 68,
-      "elH": 68
-     },
-     "nexusId": "nexus-media-9",
-     "naturalWidth": 140,
-     "inPicture": false,
-     "matchedForced": "elementId",
-     "matchedPassive": "elementId",
-     "capturedItem": {
-      "src": "https://i.redd.it/0si6apjmttfh1.jpg",
-      "originTag": "img",
-      "w": 140,
-      "h": 140
-     },
-     "dockHidden": null
-    },
-    {
-     "nxcovId": "main-78",
-     "kind": "img",
-     "frame": "main",
-     "shadowDepth": 0,
-     "url": "https://preview.redd.it/80vti0we3h7h1.png?width=140&height=140&crop=1%3A1%2Csmart&auto=webp&s=fe5f18c41f234bb8d4d1ccb7ad3f2c9faab79b20",
-     "path": "shreddit-ad-post#t3_1wg6m7r.promotedlink > shreddit-gallery-carousel.gallery-images-container > li.list-none > click-location-tracker > a.!no-underline > div.inline-flex > img.h-100",
-     "box": {
-      "x": 861,
-      "y": 772,
-      "w": 68,
-      "h": 68,
-      "elW": 68,
-      "elH": 68
-     },
-     "nexusId": "nexus-media-10",
-     "naturalWidth": 140,
-     "inPicture": false,
-     "matchedForced": "elementId",
-     "matchedPassive": "elementId",
-     "capturedItem": {
-      "src": "https://i.redd.it/80vti0we3h7h1.png",
-      "originTag": "img",
-      "w": 140,
-      "h": 140
-     },
-     "dockHidden": null
-    },
-    {
-     "nxcovId": "main-50",
+     "nxcovId": "main-49",
      "kind": "img",
      "frame": "main",
      "shadowDepth": 0,
@@ -336,7 +280,7 @@
       "elW": 283,
       "elH": 812
      },
-     "nexusId": "nexus-media-78",
+     "nexusId": "nexus-media-73",
      "naturalWidth": 768,
      "inPicture": false,
      "matchedForced": "elementId",
@@ -355,20 +299,20 @@
    "index": 2,
    "scrollY": 1800,
    "scrollingTop": 1800,
-   "docH": 21114,
+   "docH": 20404,
    "counters": {
-    "elementsWalked": 13448,
-    "shadowRootsOpen": 1153,
+    "elementsWalked": 13040,
+    "shadowRootsOpen": 1116,
     "pseudoUnknownSize": 0,
     "inlineSvgVisible": 0
    },
    "frames": [],
-   "capturedForced": 80,
-   "capturedPassive": 80,
+   "capturedForced": 75,
+   "capturedPassive": 75,
    "forcedOk": true,
    "items": [
     {
-     "nxcovId": "main-102",
+     "nxcovId": "main-84",
      "kind": "img",
      "frame": "main",
      "shadowDepth": 0,
@@ -376,13 +320,13 @@
      "path": "shreddit-post#t3_1wdrptf.block > div.relative > div#t3_1wdrptf-aspect-ratio.relative > div.absolute > shreddit-media-lightbox-listener.nd:visible > div.media-lightbox-img > img.absolute",
      "box": {
       "x": 358,
-      "y": 102,
+      "y": 0,
       "w": 700,
-      "h": 540,
+      "h": 512,
       "elW": 840,
       "elH": 648
      },
-     "nexusId": "nexus-media-14",
+     "nexusId": "nexus-media-6",
      "naturalWidth": 750,
      "inPicture": false,
      "matchedForced": "elementId",
@@ -396,7 +340,7 @@
      "dockHidden": null
     },
     {
-     "nxcovId": "main-103",
+     "nxcovId": "main-85",
      "kind": "img",
      "frame": "main",
      "shadowDepth": 0,
@@ -404,9 +348,9 @@
      "path": "shreddit-post#t3_1wdrptf.block > div.relative > div#t3_1wdrptf-aspect-ratio.relative > div.absolute > shreddit-media-lightbox-listener.nd:visible > div.media-lightbox-img > img.i18n-post-media-img",
      "box": {
       "x": 358,
-      "y": 102,
+      "y": 0,
       "w": 700,
-      "h": 540,
+      "h": 512,
       "elW": 700,
       "elH": 540
      },
@@ -424,7 +368,7 @@
      "dockHidden": null
     },
     {
-     "nxcovId": "main-112",
+     "nxcovId": "main-94",
      "kind": "img",
      "frame": "main",
      "shadowDepth": 0,
@@ -432,13 +376,13 @@
      "path": "shreddit-post#t3_1wckyh5.block > div.relative > div#t3_1wckyh5-aspect-ratio.relative > div.absolute > shreddit-media-lightbox-listener.nd:visible > div.media-lightbox-img > img.absolute",
      "box": {
       "x": 358,
-      "y": 767,
+      "y": 633,
       "w": 700,
-      "h": 133,
+      "h": 267,
       "elW": 840,
       "elH": 648
      },
-     "nexusId": "nexus-media-15",
+     "nexusId": "nexus-media-8",
      "naturalWidth": 750,
      "inPicture": false,
      "matchedForced": "elementId",
@@ -452,7 +396,7 @@
      "dockHidden": null
     },
     {
-     "nxcovId": "main-113",
+     "nxcovId": "main-95",
      "kind": "img",
      "frame": "main",
      "shadowDepth": 0,
@@ -460,9 +404,9 @@
      "path": "shreddit-post#t3_1wckyh5.block > div.relative > div#t3_1wckyh5-aspect-ratio.relative > div.absolute > shreddit-media-lightbox-listener.nd:visible > div.media-lightbox-img > img.i18n-post-media-img",
      "box": {
       "x": 358,
-      "y": 767,
+      "y": 633,
       "w": 700,
-      "h": 133,
+      "h": 267,
       "elW": 700,
       "elH": 540
      },
@@ -480,7 +424,7 @@
      "dockHidden": null
     },
     {
-     "nxcovId": "main-50",
+     "nxcovId": "main-49",
      "kind": "img",
      "frame": "main",
      "shadowDepth": 0,
@@ -494,7 +438,7 @@
       "elW": 283,
       "elH": 812
      },
-     "nexusId": "nexus-media-78",
+     "nexusId": "nexus-media-73",
      "naturalWidth": 768,
      "inPicture": false,
      "matchedForced": "elementId",
@@ -511,14 +455,14 @@
   }
  ],
  "httpStatus": 200,
- "finalUrl": "https://www.reddit.com/r/EarthPorn/top/?solution=df36ea4fa42abd39df36ea4fa42abd39&js_challenge=1&jsc_token=7afd7253fec22262ff1c52b1703fe9ec38a0b95c322346c8ae847e2226d8c810&jsc_orig_r=&t=week",
- "title": "EarthPorn: Amazing images of light and landscape",
+ "finalUrl": "https://www.reddit.com/r/EarthPorn/top/?t=week",
+ "title": "EarthPorn: Imagens incríveis de luz e paisagem",
  "blockSignal": null,
  "bodyTextLen": 1500,
- "tabId": 1278157611,
+ "tabId": 152628594,
  "closedShadow": {
   "closedRoots": 0,
-  "openRoots": 1153,
+  "openRoots": 1116,
   "mediaInClosed": {
    "IMG": 0,
    "VIDEO": 0,
@@ -527,28 +471,10 @@
   "closedHosts": {}
  },
  "capturedByOriginTag": {
-  "hls_stream": 1,
-  "network_video": 3,
-  "img": 75,
+  "img": 74,
   "background": 1
  },
  "capturedSample": [
-  {
-   "src": "https://v.redd.it/hqz5dxh040ih1/HLSPlaylist.m3u8?f=hd%2ChlsTrimLow%2ChlsSpecOrder2&v=1&a=1791995188%2CNjUwNGM2MzljYWM4MmQ2ZmM2YjU1MGMwYWVjMm",
-   "originTag": "hls_stream"
-  },
-  {
-   "src": "https://v.redd.it/hqz5dxh040ih1/CMAF_480.mp4",
-   "originTag": "network_video"
-  },
-  {
-   "src": "https://v.redd.it/hqz5dxh040ih1/CMAF_AUDIO_128.mp4",
-   "originTag": "network_video"
-  },
-  {
-   "src": "https://v.redd.it/hqz5dxh040ih1/CMAF_720.mp4",
-   "originTag": "network_video"
-  },
   {
    "src": "https://styles.redditmedia.com/t5_2sbq3/styles/communityIcon_pf6xg83rv3981.png?width=128&frame=1&auto=webp&s=8bbee66b82c1c7cd87e90b0a90938d1",
    "originTag": "img",
@@ -568,53 +494,67 @@
    "h": 999
   },
   {
-   "src": "https://styles.redditmedia.com/t5_d5hvmp/styles/profileIcon_0wnhqyn4dehe1.png?width=48&height=48&frame=1&auto=webp&crop=48%3A48%2Csmart&s=da",
-   "originTag": "img",
-   "w": 48,
-   "h": 48
+   "src": "https://i.redd.it/jwvlt5ypuhoh1.jpeg",
+   "originTag": "img"
   },
   {
-   "src": "https://i.redd.it/9r2uwq298iph1.png",
+   "src": "https://www.redditstatic.com/avatars/defaults/v2/avatar_default_6.png",
+   "originTag": "img",
+   "w": 256,
+   "h": 256
+  },
+  {
+   "src": "https://external-preview.redd.it/FkngwguPqFmLni-bGEo10v-AZIacd2hHFno_IIffxEU.jpg?width=1080&crop=smart&auto=webp&s=2e1b57a9d2e497a9d6a10cd14",
    "originTag": "img",
    "w": 750,
    "h": 750
-  },
-  {
-   "src": "https://i.redd.it/0si6apjmttfh1.jpg",
-   "originTag": "img",
-   "w": 140,
-   "h": 140
-  },
-  {
-   "src": "https://i.redd.it/80vti0we3h7h1.png",
-   "originTag": "img",
-   "w": 140,
-   "h": 140
-  },
-  {
-   "src": "https://b.thumbs.redditmedia.com/UrVVbKJcipwdCF8cVPThIStfhUHbzTpnpPDl9F5ZaBg.jpg",
-   "originTag": "img",
-   "w": 140,
-   "h": 105
-  },
-  {
-   "src": "https://a.thumbs.redditmedia.com/4wlgFKFfMmCajNqwTEKPAfhQMxo7yjbsn4xyaZPdjs0.jpg",
-   "originTag": "img",
-   "w": 140,
-   "h": 78
-  },
-  {
-   "src": "https://external-preview.redd.it/M3Qzc2R0bGFrdzRnMReo7Gpnmsi3RjolJhiTMWmhSi8iW13JXdF0tP5yeeao.png?width=140&height=78&format=jpg&auto=webp&s",
-   "originTag": "img",
-   "w": 68,
-   "h": 68
   },
   {
    "src": "https://i.redd.it/fall-in-mt-baker-wilderness-wa-usa-1370x2048-v0-avnc8jpbayoh1.jpeg",
    "originTag": "img",
    "w": 750,
    "h": 1120
+  },
+  {
+   "src": "https://i.redd.it/avnc8jpbayoh1.jpeg",
+   "originTag": "img"
+  },
+  {
+   "src": "https://i.redd.it/sunset-at-rainier-3024x4032-v0-3fzstjspepoh1.jpeg",
+   "originTag": "img",
+   "w": 750,
+   "h": 999
+  },
+  {
+   "src": "https://i.redd.it/3fzstjspepoh1.jpeg",
+   "originTag": "img"
+  },
+  {
+   "src": "https://i.redd.it/glacier-national-park-montana-usa-5400x3600-v0-nx2zl4x0gdoh1.jpeg",
+   "originTag": "img",
+   "w": 750,
+   "h": 499
+  },
+  {
+   "src": "https://i.redd.it/nx2zl4x0gdoh1.jpeg",
+   "originTag": "img"
+  },
+  {
+   "src": "https://www.redditstatic.com/avatars/defaults/v2/avatar_default_7.png",
+   "originTag": "img",
+   "w": 256,
+   "h": 256
+  },
+  {
+   "src": "https://i.redd.it/kamnik-savinja-alps-slovenia-1067x1600-v0-ky97x5uig2ph1.jpeg",
+   "originTag": "img",
+   "w": 750,
+   "h": 1124
+  },
+  {
+   "src": "https://i.redd.it/ky97x5uig2ph1.jpeg",
+   "originTag": "img"
   }
  ],
- "finishedAt": "2026-09-14T16:29:22.300Z"
+ "finishedAt": "2026-09-14T21:42:13.519Z"
 }

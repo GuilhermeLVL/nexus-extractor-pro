@@ -2,36 +2,36 @@
  "site": "reddit-brasil",
  "url": "https://www.reddit.com/r/brasil/",
  "headed": false,
- "startedAt": "2026-09-14T16:28:18.470Z",
+ "startedAt": "2026-09-14T21:40:14.662Z",
  "errors": [],
  "timing": {
   "t0": {
-   "msAfterOpen": 2408,
+   "msAfterOpen": 2166,
    "forcedOk": true,
-   "syncCount": 167,
-   "badge": "167"
+   "syncCount": 168,
+   "badge": "168"
   },
   "t15idle": {
-   "passiveUnion": 167,
+   "passiveUnion": 168,
    "appends": 0,
    "appendItems": 0,
-   "badge": "167"
+   "badge": "168"
   },
   "afterScroll3": {
    "scrollY": 2692,
-   "passiveUnion": 167,
+   "passiveUnion": 168,
    "appends": 0,
    "appendItems": 0,
-   "badge": "167"
+   "badge": "168"
   },
   "final": {
-   "msAfterOpen": 44112,
-   "forcedUnion": 167,
-   "syncs": 7,
+   "msAfterOpen": 43997,
+   "forcedUnion": 168,
+   "syncs": 5,
    "appends": 0,
    "appendItems": 0,
-   "badge": "167",
-   "dockImgEls": 68
+   "badge": "168",
+   "dockImgEls": 67
   }
  },
  "positions": [
@@ -39,16 +39,16 @@
    "index": 0,
    "scrollY": 0,
    "scrollingTop": 0,
-   "docH": 17749,
+   "docH": 16839,
    "counters": {
-    "elementsWalked": 15015,
-    "shadowRootsOpen": 1319,
+    "elementsWalked": 15102,
+    "shadowRootsOpen": 1303,
     "pseudoUnknownSize": 0,
     "inlineSvgVisible": 0
    },
    "frames": [],
-   "capturedForced": 167,
-   "capturedPassive": 167,
+   "capturedForced": 168,
+   "capturedPassive": 168,
    "forcedOk": true,
    "items": [
     {
@@ -66,7 +66,7 @@
       "elW": 1072,
       "elH": 128
      },
-     "nexusId": "nexus-media-166",
+     "nexusId": "nexus-media-167",
      "tag": "DIV",
      "bgValue": "url(\"https://styles.redditmedia.com/t5_2qh9i/styles/bannerBackgroundImage_qpi782kn5tda1.png?width=2176&frame=1&auto=webp&s=7bcac56f3c06171d6c394b832bce3b60fb186",
      "matchedForced": "elementId",
@@ -307,7 +307,7 @@
       "elW": 128,
       "elH": 98
      },
-     "nexusId": "nexus-media-16",
+     "nexusId": "nexus-media-13",
      "naturalWidth": 140,
      "inPicture": false,
      "matchedForced": "elementId",
@@ -321,63 +321,33 @@
      "dockHidden": null
     },
     {
-     "nxcovId": "main-104",
-     "kind": "img",
+     "nxcovId": "main-103",
+     "kind": "video",
      "frame": "main",
-     "shadowDepth": 0,
-     "url": "https://preview.redd.it/sfc2sjxmmclh1.png?width=1080&crop=smart&auto=webp&s=e758526af20769d46da38b6bbb400053b42663d0",
-     "path": "shreddit-ad-post#t3_1vx7iun.promotedlink > div.relative > div#t3_1vx7iun-aspect-ratio.relative > div.absolute > shreddit-dynamic-ad-link > div.media-lightbox-img > img.absolute",
+     "shadowDepth": 1,
+     "url": "blob:https://www.reddit.com/92e984a2-2d38-4ebb-9ab1-354e4cdfcfb5",
+     "path": "div.relative > span.nd:visible > div#t3_1vi9eng-aspect-ratio.relative > div.absolute > shreddit-async-loader > shreddit-player.block > >>shadow>> video",
      "box": {
       "x": 358,
-      "y": 803,
+      "y": 779,
       "w": 700,
-      "h": 97,
-      "elW": 840,
-      "elH": 648
-     },
-     "nexusId": "nexus-media-18",
-     "naturalWidth": 750,
-     "inPicture": false,
-     "matchedForced": "elementId",
-     "matchedPassive": "elementId",
-     "capturedItem": {
-      "src": "https://i.redd.it/sfc2sjxmmclh1.png",
-      "originTag": "img",
-      "w": 750,
-      "h": 937
-     },
-     "dockHidden": null
-    },
-    {
-     "nxcovId": "main-105",
-     "kind": "img",
-     "frame": "main",
-     "shadowDepth": 0,
-     "url": "https://preview.redd.it/sfc2sjxmmclh1.png?width=1080&crop=smart&auto=webp&s=e758526af20769d46da38b6bbb400053b42663d0",
-     "path": "shreddit-ad-post#t3_1vx7iun.promotedlink > div.relative > div#t3_1vx7iun-aspect-ratio.relative > div.absolute > shreddit-dynamic-ad-link > div.media-lightbox-img > img.i18n-post-media-img",
-     "box": {
-      "x": 358,
-      "y": 803,
-      "w": 700,
-      "h": 97,
+      "h": 121,
       "elW": 700,
       "elH": 540
      },
      "nexusId": null,
-     "naturalWidth": 750,
-     "inPicture": false,
      "matchedForced": "exact",
      "matchedPassive": "exact",
      "capturedItem": {
-      "src": "https://i.redd.it/sfc2sjxmmclh1.png",
+      "src": "https://external-preview.redd.it/NzEwczZiYWkyMGloMdV73GSbX3JxzShzdubKOIU2nETZxFXinpRtJl68B9BO.jpeg?width=640&crop=smart&format=pjpg&auto=webp&s=ce0de452ebad6f50",
       "originTag": "img",
-      "w": 750,
-      "h": 937
+      "w": 640,
+      "h": 640
      },
      "dockHidden": null
     },
     {
-     "nxcovId": "main-124",
+     "nxcovId": "main-125",
      "kind": "img",
      "frame": "main",
      "shadowDepth": 0,
@@ -391,7 +361,7 @@
       "elW": 283,
       "elH": 812
      },
-     "nexusId": "nexus-media-165",
+     "nexusId": "nexus-media-166",
      "naturalWidth": 768,
      "inPicture": false,
      "matchedForced": "elementId",
@@ -410,86 +380,56 @@
    "index": 1,
    "scrollY": 900,
    "scrollingTop": 900,
-   "docH": 17749,
+   "docH": 16839,
    "counters": {
-    "elementsWalked": 15015,
-    "shadowRootsOpen": 1319,
+    "elementsWalked": 15102,
+    "shadowRootsOpen": 1303,
     "pseudoUnknownSize": 0,
     "inlineSvgVisible": 0
    },
    "frames": [],
-   "capturedForced": 167,
-   "capturedPassive": 167,
+   "capturedForced": 168,
+   "capturedPassive": 168,
    "forcedOk": true,
    "items": [
     {
-     "nxcovId": "main-104",
-     "kind": "img",
+     "nxcovId": "main-103",
+     "kind": "video",
      "frame": "main",
-     "shadowDepth": 0,
-     "url": "https://preview.redd.it/sfc2sjxmmclh1.png?width=1080&crop=smart&auto=webp&s=e758526af20769d46da38b6bbb400053b42663d0",
-     "path": "shreddit-ad-post#t3_1vx7iun.promotedlink > div.relative > div#t3_1vx7iun-aspect-ratio.relative > div.absolute > shreddit-dynamic-ad-link > div.media-lightbox-img > img.absolute",
+     "shadowDepth": 1,
+     "url": "blob:https://www.reddit.com/92e984a2-2d38-4ebb-9ab1-354e4cdfcfb5",
+     "path": "div.relative > span.nd:visible > div#t3_1vi9eng-aspect-ratio.relative > div.absolute > shreddit-async-loader > shreddit-player.block > >>shadow>> video",
      "box": {
       "x": 358,
       "y": 0,
       "w": 700,
-      "h": 443,
-      "elW": 840,
-      "elH": 648
-     },
-     "nexusId": "nexus-media-18",
-     "naturalWidth": 750,
-     "inPicture": false,
-     "matchedForced": "elementId",
-     "matchedPassive": "elementId",
-     "capturedItem": {
-      "src": "https://i.redd.it/sfc2sjxmmclh1.png",
-      "originTag": "img",
-      "w": 750,
-      "h": 937
-     },
-     "dockHidden": null
-    },
-    {
-     "nxcovId": "main-105",
-     "kind": "img",
-     "frame": "main",
-     "shadowDepth": 0,
-     "url": "https://preview.redd.it/sfc2sjxmmclh1.png?width=1080&crop=smart&auto=webp&s=e758526af20769d46da38b6bbb400053b42663d0",
-     "path": "shreddit-ad-post#t3_1vx7iun.promotedlink > div.relative > div#t3_1vx7iun-aspect-ratio.relative > div.absolute > shreddit-dynamic-ad-link > div.media-lightbox-img > img.i18n-post-media-img",
-     "box": {
-      "x": 358,
-      "y": 0,
-      "w": 700,
-      "h": 443,
+      "h": 419,
       "elW": 700,
       "elH": 540
      },
      "nexusId": null,
-     "naturalWidth": 750,
-     "inPicture": false,
      "matchedForced": "exact",
      "matchedPassive": "exact",
      "capturedItem": {
-      "src": "https://i.redd.it/sfc2sjxmmclh1.png",
+      "src": "https://external-preview.redd.it/NzEwczZiYWkyMGloMdV73GSbX3JxzShzdubKOIU2nETZxFXinpRtJl68B9BO.jpeg?width=640&crop=smart&format=pjpg&auto=webp&s=ce0de452ebad6f50",
       "originTag": "img",
-      "w": 750,
-      "h": 937
+      "w": 640,
+      "h": 640
      },
      "dockHidden": null
     },
     {
-     "nxcovId": "main-142",
+     "nxcovId": "main-143",
      "kind": "video",
      "frame": "main",
      "shadowDepth": 1,
-     "url": "blob:https://www.reddit.com/ac0cedae-792a-4b3f-8a82-22409119c45b",
+     "url": "blob:https://www.reddit.com/6715949a-7422-4715-b749-1c5bd7c105a7",
      "path": "div.relative > div#t3_1vz20jm-aspect-ratio.relative > div.absolute > activate-feature > shreddit-async-loader > shreddit-player.block > >>shadow>> video",
      "box": {
       "x": 358,
-      "y": 646,
+      "y": 622,
       "w": 700,
-      "h": 254,
+      "h": 278,
       "elW": 700,
       "elH": 540
      },
@@ -505,7 +445,7 @@
      "dockHidden": null
     },
     {
-     "nxcovId": "main-124",
+     "nxcovId": "main-125",
      "kind": "img",
      "frame": "main",
      "shadowDepth": 0,
@@ -519,7 +459,7 @@
       "elW": 283,
       "elH": 812
      },
-     "nexusId": "nexus-media-165",
+     "nexusId": "nexus-media-166",
      "naturalWidth": 768,
      "inPicture": false,
      "matchedForced": "elementId",
@@ -538,30 +478,30 @@
    "index": 2,
    "scrollY": 1800,
    "scrollingTop": 1800,
-   "docH": 17749,
+   "docH": 16839,
    "counters": {
-    "elementsWalked": 15015,
-    "shadowRootsOpen": 1319,
+    "elementsWalked": 15102,
+    "shadowRootsOpen": 1303,
     "pseudoUnknownSize": 0,
     "inlineSvgVisible": 0
    },
    "frames": [],
-   "capturedForced": 167,
-   "capturedPassive": 167,
+   "capturedForced": 168,
+   "capturedPassive": 168,
    "forcedOk": true,
    "items": [
     {
-     "nxcovId": "main-142",
+     "nxcovId": "main-143",
      "kind": "video",
      "frame": "main",
      "shadowDepth": 1,
-     "url": "blob:https://www.reddit.com/ac0cedae-792a-4b3f-8a82-22409119c45b",
+     "url": "blob:https://www.reddit.com/6715949a-7422-4715-b749-1c5bd7c105a7",
      "path": "div.relative > div#t3_1vz20jm-aspect-ratio.relative > div.absolute > activate-feature > shreddit-async-loader > shreddit-player.block > >>shadow>> video",
      "box": {
       "x": 358,
       "y": 0,
       "w": 700,
-      "h": 286,
+      "h": 262,
       "elW": 700,
       "elH": 540
      },
@@ -577,33 +517,63 @@
      "dockHidden": null
     },
     {
-     "nxcovId": "main-165",
-     "kind": "video",
+     "nxcovId": "main-164",
+     "kind": "img",
      "frame": "main",
-     "shadowDepth": 1,
-     "url": "blob:https://www.reddit.com/74d4d14f-508f-4fd8-8c4f-2f0357c7376f",
-     "path": "div.relative > div#t3_1wg3xb3-aspect-ratio.relative > div.absolute > activate-feature > shreddit-async-loader > shreddit-player.block > >>shadow>> video",
+     "shadowDepth": 0,
+     "url": "https://preview.redd.it/minha-esposa-acabou-de-receber-isso-no-local-de-trabalho-v0-mfbdmd2yhiph1.png?auto=webp&s=417dad5b1e1f693535404b4e7b29a4d650f084c7",
+     "path": "shreddit-post#t3_1wg8690.block > div.relative > div#t3_1wg8690-aspect-ratio.relative > div.absolute > shreddit-media-lightbox-listener.nd:visible > div.media-lightbox-img > img.absolute",
      "box": {
       "x": 358,
-      "y": 440,
+      "y": 416,
       "w": 700,
-      "h": 460,
-      "elW": 700,
-      "elH": 540
+      "h": 414,
+      "elW": 840,
+      "elH": 496
      },
-     "nexusId": null,
-     "matchedForced": "exact",
-     "matchedPassive": "exact",
+     "nexusId": "nexus-media-19",
+     "naturalWidth": 750,
+     "inPicture": false,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
      "capturedItem": {
-      "src": "https://external-preview.redd.it/eleitor-bolsonarista-explica-teoria-dos-chap%C3%A9us-brancos-v0-cHRsZXgzcHpwaHBoMRYtPZQwHw3jErqzVmkAOWBu52JVsZLivljbJHuopRBs.pn",
+      "src": "https://i.redd.it/minha-esposa-acabou-de-receber-isso-no-local-de-trabalho-v0-mfbdmd2yhiph1.png",
       "originTag": "img",
-      "w": 576,
-      "h": 692
+      "w": 750,
+      "h": 443
      },
      "dockHidden": null
     },
     {
-     "nxcovId": "main-124",
+     "nxcovId": "main-165",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://preview.redd.it/minha-esposa-acabou-de-receber-isso-no-local-de-trabalho-v0-mfbdmd2yhiph1.png?auto=webp&s=417dad5b1e1f693535404b4e7b29a4d650f084c7",
+     "path": "shreddit-post#t3_1wg8690.block > div.relative > div#t3_1wg8690-aspect-ratio.relative > div.absolute > shreddit-media-lightbox-listener.nd:visible > div.media-lightbox-img > img.i18n-post-media-img",
+     "box": {
+      "x": 358,
+      "y": 416,
+      "w": 700,
+      "h": 414,
+      "elW": 700,
+      "elH": 414
+     },
+     "nexusId": null,
+     "naturalWidth": 750,
+     "inPicture": false,
+     "matchedForced": "exact",
+     "matchedPassive": "exact",
+     "capturedItem": {
+      "src": "https://i.redd.it/minha-esposa-acabou-de-receber-isso-no-local-de-trabalho-v0-mfbdmd2yhiph1.png",
+      "originTag": "img",
+      "w": 750,
+      "h": 443
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-125",
      "kind": "img",
      "frame": "main",
      "shadowDepth": 0,
@@ -617,7 +587,7 @@
       "elW": 283,
       "elH": 812
      },
-     "nexusId": "nexus-media-165",
+     "nexusId": "nexus-media-166",
      "naturalWidth": 768,
      "inPicture": false,
      "matchedForced": "elementId",
@@ -634,14 +604,14 @@
   }
  ],
  "httpStatus": 200,
- "finalUrl": "https://www.reddit.com/r/brasil/?solution=41a9a8c9c485a15941a9a8c9c485a159&js_challenge=1&jsc_token=7afd7253fec22262ff1c52b1703fe9ecc614e3dbe15aa2d327886786a2441c3d&jsc_orig_r=",
+ "finalUrl": "https://www.reddit.com/r/brasil/?solution=39914b2d7def6da739914b2d7def6da7&js_challenge=1&jsc_token=7afd7253fec22262ff1c52b1703fe9ec79efaabd62cf5e2b58d09fb2f9dacc46&jsc_orig_r=",
  "title": "Brasil é terra indígena",
  "blockSignal": null,
  "bodyTextLen": 1500,
- "tabId": 490888831,
+ "tabId": 152628592,
  "closedShadow": {
   "closedRoots": 0,
-  "openRoots": 1319,
+  "openRoots": 1303,
   "mediaInClosed": {
    "IMG": 0,
    "VIDEO": 0,
@@ -650,26 +620,26 @@
   "closedHosts": {}
  },
  "capturedByOriginTag": {
-  "hls_stream": 4,
-  "network_video": 8,
-  "img": 154,
+  "hls_stream": 3,
+  "network_video": 6,
+  "img": 158,
   "background": 1
  },
  "capturedSample": [
   {
-   "src": "https://v.redd.it/k77e8hexphph1/HLSPlaylist.m3u8?f=sd%2CsubsAll%2ChlsSpecOrder&v=1&a=1791995177%2CNzc1MjNlODA4NjljMGVlY2UxMTI5ZTU3NzU0YTVjND",
+   "src": "https://v.redd.it/sf6k5ibi20ih1/HLSPlaylist.m3u8?f=hd%2ChlsTrimLow%2ChlsSpecOrder2&v=1&a=1792013893%2CYWI0NzM2ZTdkYmM4NWVkOWEwMjlhMWNmYTg2Mj",
    "originTag": "hls_stream"
   },
   {
-   "src": "https://v.redd.it/k5nnz9ulxqlh1/HLSPlaylist.m3u8?f=sd%2CsubsAll%2ChlsSpecOrder&v=1&a=1791995177%2CMjc1N2YxMDU2YTg2YWViMWE4ODg3Mjk0YzE0ZGVjZm",
+   "src": "https://v.redd.it/k5nnz9ulxqlh1/HLSPlaylist.m3u8?f=sd%2CsubsAll%2ChlsSpecOrder&v=1&a=1792013893%2CNzZjNWJlY2I2NTA3ZTEzZWNhMzUzZjZiZjA3NWFmN2",
    "originTag": "hls_stream"
   },
   {
-   "src": "https://v.redd.it/k77e8hexphph1/CMAF_480.mp4",
+   "src": "https://v.redd.it/sf6k5ibi20ih1/CMAF_720.mp4",
    "originTag": "network_video"
   },
   {
-   "src": "https://v.redd.it/k77e8hexphph1/CMAF_AUDIO_128.mp4",
+   "src": "https://v.redd.it/sf6k5ibi20ih1/CMAF_AUDIO_128.mp4",
    "originTag": "network_video"
   },
   {
@@ -681,27 +651,15 @@
    "originTag": "network_video"
   },
   {
-   "src": "https://v.redd.it/eha27za47iph1/HLSPlaylist.m3u8?f=sd%2CsubsAll%2ChlsSpecOrder&v=1&a=1791995183%2CNjZiNzZlN2YzYTAxNzkxZWQwOTM5NjNlNDExYmVmNW",
+   "src": "https://v.redd.it/k77e8hexphph1/HLSPlaylist.m3u8?f=sd%2CsubsAll%2ChlsSpecOrder&v=1&a=1792013895%2CZTlkMDdhOTUzZDhiNTE2MWM0ZTc3ZWE1MzU2MWE5YT",
    "originTag": "hls_stream"
   },
   {
-   "src": "https://v.redd.it/eha27za47iph1/CMAF_480.mp4",
+   "src": "https://v.redd.it/k77e8hexphph1/CMAF_AUDIO_128.mp4",
    "originTag": "network_video"
   },
   {
-   "src": "https://v.redd.it/eha27za47iph1/CMAF_AUDIO_128.mp4",
-   "originTag": "network_video"
-  },
-  {
-   "src": "https://v.redd.it/sf6k5ibi20ih1/HLSPlaylist.m3u8?f=hd%2ChlsTrimLow%2ChlsSpecOrder2&v=1&a=1791995183%2CM2IzYzAyOTlmNDMyY2FjMDI2NTg4NTE4NmQxMG",
-   "originTag": "hls_stream"
-  },
-  {
-   "src": "https://v.redd.it/sf6k5ibi20ih1/CMAF_720.mp4",
-   "originTag": "network_video"
-  },
-  {
-   "src": "https://v.redd.it/sf6k5ibi20ih1/CMAF_AUDIO_128.mp4",
+   "src": "https://v.redd.it/k77e8hexphph1/CMAF_480.mp4",
    "originTag": "network_video"
   },
   {
@@ -721,7 +679,25 @@
    "originTag": "img",
    "w": 64,
    "h": 64
+  },
+  {
+   "src": "https://styles.redditmedia.com/t5_bzh5z/styles/profileIcon_5evsdacw4sce1.png?width=64&height=64&frame=1&auto=webp&crop=64%3A64%2Csmart&s=e65",
+   "originTag": "img",
+   "w": 64,
+   "h": 64
+  },
+  {
+   "src": "https://external-preview.redd.it/D63UieywQi3ORQeLPdaoXReL0QHhEFQfhau1WxzKRPk.jpeg?width=140&height=93&auto=webp&s=6ecfb2233e7727b94a3e461257",
+   "originTag": "img",
+   "w": 140,
+   "h": 93
+  },
+  {
+   "src": "https://styles.redditmedia.com/t5_fy4up8/styles/profileIcon_ajpe6lfs5m2g1.png?width=48&height=48&frame=1&auto=webp&crop=48%3A48%2Csmart&s=19",
+   "originTag": "img",
+   "w": 48,
+   "h": 48
   }
  ],
- "finishedAt": "2026-09-14T16:29:18.371Z"
+ "finishedAt": "2026-09-14T21:41:13.885Z"
 }

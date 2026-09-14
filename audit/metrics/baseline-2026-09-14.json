@@ -1,0 +1,127 @@
+{
+  "measuredAt": "2026-09-14",
+  "commit": "07acb0c",
+  "environment": {
+    "os": "Windows 11 Pro 10.0.26100",
+    "browserForE2E": "Chromium 1234 (Playwright), headless, extension loaded unpacked",
+    "server": "npm run dev (tsx server.ts) on port 3008, GEMINI_API_KEY absent"
+  },
+  "static": {
+    "tscErrors": 0,
+    "unitTests": {
+      "command": "npm test",
+      "passed": 257,
+      "failed": 0,
+      "suites": {
+        "run-unit-tests": 47,
+        "dossier-v2-intelligence": 5,
+        "dossier-pipeline": 18,
+        "real-platforms-pipeline": 52,
+        "ai-honesty": 71,
+        "image-fingerprint": 15,
+        "svg-optimizer": 31,
+        "hls-to-mp4": 18
+      },
+      "caveat": "suites cover pure functions and mocked DOM/fetch; they do not measure capture coverage, search precision or dossier label honesty"
+    }
+  },
+  "security": {
+    "semgrep": {
+      "rulesets": ["p/typescript", "p/javascript", "p/react", "p/secrets", "p/nodejs"],
+      "filesScanned": 153,
+      "findings": 14,
+      "triage": {
+        "real": [
+          "server.ts:138-156 /api/proxy-media is an open proxy returning remote bytes with remote Content-Type and Access-Control-Allow-Origin * while the server listens on 0.0.0.0 (server.ts:810)"
+        ],
+        "lowRisk": [
+          "12x postMessage with targetOrigin '*' (dock drag/resize geometry, NEXUS_REQUEST_PAGE_CAPTURE, lens media src); payloads carry no secrets"
+        ],
+        "falsePositive": [
+          "server.ts:117 CORS reflects origin only after allowlist regex (chrome-extension:// or localhost); note any installed extension origin is accepted"
+        ]
+      },
+      "notCoveredByRules": [
+        "SSRF in POST /api/dossier/track fetching arbitrary imageUrl/knownUrls (found by manual review)"
+      ]
+    },
+    "npmAudit": { "moderate": 2, "high": 0, "critical": 0, "packages": ["express (direct)", "qs (transitive)"], "fixAvailable": true }
+  },
+  "ui": {
+    "lighthouseLanding": {
+      "device": "desktop",
+      "accessibility": 93,
+      "seo": 91,
+      "bestPractices": null,
+      "failed": ["landmark-one-main", "robots-txt", "llms-txt"],
+      "report": "audit/evidence/lighthouse/report.html"
+    },
+    "impeccableDetector": {
+      "version": "3.9.1",
+      "targets": ["src/components", "src/extension", "extension/popup.html", "extension/content.js", "extension/styles.css"],
+      "findings": 32,
+      "byAntipattern": {
+        "gray-on-color": 20,
+        "border-accent-on-rounded": 5,
+        "overused-font": 2,
+        "bounce-easing": 2,
+        "broken-image": 1,
+        "flat-type-hierarchy": 1,
+        "side-tab": 1
+      }
+    },
+    "staticCounts": {
+      "ariaLabelsWholeApp": 11,
+      "dockButtons": 82,
+      "dockAriaLabels": 0,
+      "colorSystems": 3,
+      "designTokens": 0,
+      "orphanComponentLines": 1742,
+      "dossierModalMountPoints": 4,
+      "inspectorMountPoints": 2
+    }
+  },
+  "acceptanceAlreadyMeasured": {
+    "CA-01_zip300_ms": 774,
+    "CA-02_hls_desync_ms": 0,
+    "CA-03_svgo_median_reduction_pct": 33.7,
+    "CA-03_svgo_invalid": 0,
+    "CA-05_phash_precision": 1.0,
+    "CA-05_phash_false_positives": "0/4360",
+    "source": "audit/reports/15-*.md"
+  },
+  "captureCoverage": {
+    "script": "tests/e2e/analysis/coverage/coverage.mjs + aggregate.mjs",
+    "mode": "headless",
+    "metric": "visible media found in extension capture list (not dock display rate)",
+    "target": 0.95,
+    "sitesValid": 17,
+    "sitesMeetingTarget": 10,
+    "matchBySite": {
+      "amazon-br": 1.0, "artstation": 0.991, "deviantart": 1.0, "pinterest-ideas": 1.0,
+      "reddit-earthporn-top": 1.0, "tiktok-nasa": 1.0, "tumblr-trending": 1.0, "unsplash": 1.0,
+      "wikipedia-brasil": 1.0, "youtube-watch": 1.0, "x-nasa": 0.875, "imgur": 0.8,
+      "mercadolivre": 0.793, "instagram-nasa": 0.75, "9gag": 0.5, "reddit-brasil": 0.462, "g1": 0.226
+    },
+    "invalid": {
+      "reddit-pics": "blocked (You've been blocked)",
+      "oldreddit-pics": "Reddit welcome interstitial",
+      "youtube-home": "0 media headless"
+    },
+    "missesByReason": {
+      "cross-origin-iframe-ad": 22,
+      "shadow-dom": 13,
+      "same-origin-iframe": 8,
+      "canvas": 4,
+      "pseudo-element/multi-layer-background/svg-image": 4
+    },
+    "hiddenInDockByMinSize80": { "amazon-br": 6, "tumblr-trending": 4 },
+    "displayRate": "not measured in this run (dockgrid.mjs)"
+  },
+  "notMeasured": {
+    "CA-04": "no GEMINI_API_KEY",
+    "CA-06": "requires real users (SUS)",
+    "dossierLabelHonesty": "golden set not yet built",
+    "searchPrecision": "golden set not yet built; report 16 ran 61 exploratory queries"
+  }
+}

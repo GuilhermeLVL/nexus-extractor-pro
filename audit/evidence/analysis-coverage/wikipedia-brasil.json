@@ -2,11 +2,11 @@
  "site": "wikipedia-brasil",
  "url": "https://pt.wikipedia.org/wiki/Brasil",
  "headed": false,
- "startedAt": "2026-09-14T16:22:49.050Z",
+ "startedAt": "2026-09-14T21:57:35.823Z",
  "errors": [],
  "timing": {
   "t0": {
-   "msAfterOpen": 2270,
+   "msAfterOpen": 2327,
    "forcedOk": true,
    "syncCount": 95,
    "badge": "95"
@@ -25,9 +25,9 @@
    "badge": "96"
   },
   "final": {
-   "msAfterOpen": 43859,
+   "msAfterOpen": 43716,
    "forcedUnion": 97,
-   "syncs": 7,
+   "syncs": 5,
    "appends": 2,
    "appendItems": 2,
    "badge": "97",
@@ -41,7 +41,7 @@
    "scrollingTop": 0,
    "docH": 53398,
    "counters": {
-    "elementsWalked": 19853,
+    "elementsWalked": 19852,
     "shadowRootsOpen": 0,
     "pseudoUnknownSize": 0,
     "inlineSvgVisible": 0
@@ -171,7 +171,7 @@
    "scrollingTop": 900,
    "docH": 53398,
    "counters": {
-    "elementsWalked": 19901,
+    "elementsWalked": 19900,
     "shadowRootsOpen": 0,
     "pseudoUnknownSize": 0,
     "inlineSvgVisible": 0
@@ -245,7 +245,7 @@
    "scrollingTop": 1800,
    "docH": 53398,
    "counters": {
-    "elementsWalked": 19853,
+    "elementsWalked": 19852,
     "shadowRootsOpen": 0,
     "pseudoUnknownSize": 0,
     "inlineSvgVisible": 0
@@ -262,7 +262,7 @@
  "title": "Brasil – Wikipédia, a enciclopédia livre",
  "blockSignal": null,
  "bodyTextLen": 1500,
- "tabId": 69677170,
+ "tabId": 152628626,
  "closedShadow": {
   "closedRoots": 0,
   "openRoots": 0,
@@ -369,5 +369,5 @@
    "h": 167
   }
  ],
- "finishedAt": "2026-09-14T16:23:48.567Z"
+ "finishedAt": "2026-09-14T21:58:35.430Z"
 }
