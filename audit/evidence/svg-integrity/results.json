@@ -1,0 +1,133 @@
+{
+  "runAt": "2026-09-14T12:55:16.887Z",
+  "environment": {
+    "node": "v24.18.0",
+    "cpu": "AMD Ryzen 5 5600 6-Core Processor              ",
+    "chromium": "C:\\Users\\Guilh\\AppData\\Local\\ms-playwright\\chromium-1234\\chrome-win64\\chrome.exe"
+  },
+  "population": {
+    "source": "Wikimedia Commons (arquivos SVG originais aleatorios, <= 3 MB) + icones do repositorio",
+    "files": 223,
+    "originalsInvalid": 0,
+    "originalsNotRenderable": 2,
+    "errors": 0
+  },
+  "integrityRule": "diferenca media <= 2/255 por canal e <= 1% de pixels com diferenca > 32, raster 256x256 sobre fundo branco",
+  "specTarget": "CA-03: XML valido, viewBox valido, reducao de bytes >= 25%, integridade vetorial mantida",
+  "svgo": {
+    "files": 223,
+    "medianReductionPct": 33.6996336996337,
+    "meanReductionPct": 35.302120136098125,
+    "p10ReductionPct": 14.145383104125736,
+    "p90ReductionPct": 61.015037593984964,
+    "shareAtLeast25Pct": 65.02242152466367,
+    "invalidOutputs": 0,
+    "missingViewBox": 1,
+    "renderComparable": 221,
+    "visuallyIntact": 217,
+    "visuallyIntactPct": 98.19004524886877,
+    "worstDiffs": [
+      {
+        "file": "108_Periodic_table_zh-tw.svg",
+        "meanAbsDiff": 12.8529052734375,
+        "differingPixelPct": 8.0841064453125
+      },
+      {
+        "file": "059_BSicon_utdSTR_4.svg",
+        "meanAbsDiff": 10.064671834309896,
+        "differingPixelPct": 5.59234619140625
+      },
+      {
+        "file": "164_Structure_of_avenanthramide.svg",
+        "meanAbsDiff": 6.67376708984375,
+        "differingPixelPct": 4.57763671875
+      },
+      {
+        "file": "019_BSicon_tSTRr_F.svg",
+        "meanAbsDiff": 2.4682108561197915,
+        "differingPixelPct": 1.617431640625
+      },
+      {
+        "file": "010_ABS-3401.0-OverseasArrivalsDeparturesAustralia-ShorttermMovementVisito.svg",
+        "meanAbsDiff": 0.4931538899739583,
+        "differingPixelPct": 0.9063720703125
+      },
+      {
+        "file": "168_BSicon_tINTACC2_r_cyan.svg",
+        "meanAbsDiff": 0.4656575520833333,
+        "differingPixelPct": 0.55999755859375
+      },
+      {
+        "file": "167_BSicon_xtINTACC2_sky.svg",
+        "meanAbsDiff": 0.4155782063802083,
+        "differingPixelPct": 0.5523681640625
+      },
+      {
+        "file": "043_Per_capita_renewable_freshwater_resources_1961_to_2022_GRC.svg",
+        "meanAbsDiff": 0.937042236328125,
+        "differingPixelPct": 0.5340576171875
+      }
+    ],
+    "fallbacks": [],
+    "passAllCriteriaPct": 64.12556053811659,
+    "medianMs": 17.100000001490116
+  },
+  "regex": {
+    "files": 223,
+    "medianReductionPct": 11.68091168091168,
+    "meanReductionPct": 17.83533518522359,
+    "p10ReductionPct": 3.9657676473059427,
+    "p90ReductionPct": 38.79043600562588,
+    "shareAtLeast25Pct": 31.838565022421523,
+    "invalidOutputs": 0,
+    "missingViewBox": 1,
+    "renderComparable": 221,
+    "visuallyIntact": 212,
+    "visuallyIntactPct": 95.92760180995475,
+    "worstDiffs": [
+      {
+        "file": "207_Pyrocatechol_200.svg",
+        "meanAbsDiff": 20.833038330078125,
+        "differingPixelPct": 9.38262939453125
+      },
+      {
+        "file": "087_Child_mortality_rate_including_un_projections_through_2100_South_Ameri.svg",
+        "meanAbsDiff": 3.182856241861979,
+        "differingPixelPct": 8.77227783203125
+      },
+      {
+        "file": "136_GNU_Unifont_-_U_71E6.svg",
+        "meanAbsDiff": 4.207550048828125,
+        "differingPixelPct": 4.13970947265625
+      },
+      {
+        "file": "106_Antic_escut_municipal_de_Durro.svg",
+        "meanAbsDiff": 1.5015462239583333,
+        "differingPixelPct": 3.31573486328125
+      },
+      {
+        "file": "028_Colorado_316_1946_.svg",
+        "meanAbsDiff": 2.10870361328125,
+        "differingPixelPct": 2.44598388671875
+      },
+      {
+        "file": "134_GNU_Unifont_-_U_2E8F.svg",
+        "meanAbsDiff": 2.6674652099609375,
+        "differingPixelPct": 2.4383544921875
+      },
+      {
+        "file": "037_GNU_Unifont_-_U_1A2B.svg",
+        "meanAbsDiff": 1.8665924072265625,
+        "differingPixelPct": 1.76239013671875
+      },
+      {
+        "file": "091_Coat_of_arms_of_Francesco_Antonio_Soddu_archbishop_.svg",
+        "meanAbsDiff": 0.9732513427734375,
+        "differingPixelPct": 1.35040283203125
+      }
+    ],
+    "passAllCriteriaPct": 30.94170403587444,
+    "medianMs": 1
+  },
+  "totalMs": 41086
+}

@@ -142,6 +142,16 @@ async function main() {
   const { chromium } = loadPlaywright();
   const browser = await chromium.launch({ executablePath: resolveChromium(), headless: true });
   const page = await browser.newPage();
+  // Sem o cliente HMR do Vite a pagina nao recarrega se arquivos de src/ mudarem durante a medicao
+  // (a primeira execucao perdeu o contexto exatamente assim).
+  await page.route('**/@vite/client', (route) =>
+    route.fulfill({
+      status: 200,
+      contentType: 'application/javascript',
+      body: 'export const createHotContext=()=>({accept(){},dispose(){},prune(){},invalidate(){},on(){},send(){},data:{}});export const injectQuery=(u)=>u;export const updateStyle=()=>{};export const removeStyle=()=>{};',
+    })
+  );
+  const initPage = async () => {
   await page.goto('http://localhost:3008/', { waitUntil: 'domcontentloaded' });
   await page.evaluate(async () => {
     const mod = await import('/src/utils/imageFingerprint.ts');
@@ -206,14 +216,15 @@ async function main() {
       return out;
     };
   });
+  };
+  await initPage();
 
   const hashes = [];
   let decodeFailures = 0;
+  let contextRecoveries = 0;
   const started = Date.now();
   const BATCH = 10;
-  for (let i = 0; i < images.length; i += BATCH) {
-    const batch = images.slice(i, i + BATCH).map((img) => ({ b64: fs.readFileSync(img.file).toString('base64'), mime: img.mime, title: img.title }));
-    const res = await page.evaluate(async (items) => {
+  const evaluateBatch = (batch) => page.evaluate(async (items) => {
       const r = [];
       for (const it of items) {
         try {
@@ -224,6 +235,18 @@ async function main() {
       }
       return r;
     }, batch);
+
+  for (let i = 0; i < images.length; i += BATCH) {
+    const batch = images.slice(i, i + BATCH).map((img) => ({ b64: fs.readFileSync(img.file).toString('base64'), mime: img.mime, title: img.title }));
+    let res;
+    try {
+      res = await evaluateBatch(batch);
+    } catch (err) {
+      contextRecoveries++;
+      console.warn(`[phash] contexto perdido no lote ${i / BATCH} (${String(err?.message || err).split('\n')[0]}); recarregando`);
+      await initPage();
+      res = await evaluateBatch(batch);
+    }
     for (const r of res) {
       if (r.error) decodeFailures++;
       else hashes.push(r);
@@ -297,6 +320,7 @@ async function main() {
       listed: list.length,
       downloadFailures: failures,
       decodeFailures,
+      contextRecoveries,
       hashed: hashes.length,
       positivePairsRobust: hashes.length * ROBUST.length,
       negativePairs: negDist.length,

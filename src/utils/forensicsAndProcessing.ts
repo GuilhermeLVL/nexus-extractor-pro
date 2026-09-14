@@ -39,56 +39,165 @@ export function calculateHammingDistance(hashA: string, hashB: string): number {
   return dist;
 }
 
-// 3. LIMPEZA & OTIMIZAÇÃO VETORIAL SVG (SVGO-Lightweight)
+// 3. LIMPEZA & OTIMIZAÇÃO VETORIAL SVG
+// O otimizador principal e o SVGO real (src/utils/svgOptimizer.ts). Esta funcao sincrona e o
+// saneador de reserva (sem dependencia) e fornece utilitarios compartilhados.
+
+/** Expande entidades internas do DOCTYPE (Illustrator: <!ENTITY ns_svg "...">) para o XML seguir valido sem o DOCTYPE. */
+export function expandDoctypeEntities(rawSvg: string): string {
+  const doctypeSubset = rawSvg.match(/<!DOCTYPE[^>[]*\[([\s\S]*?)\]\s*>/i);
+  if (!doctypeSubset) return rawSvg;
+  const entities = new Map<string, string>();
+  for (const m of doctypeSubset[1].matchAll(/<!ENTITY\s+([\w.-]+)\s+(?:"([^"]*)"|'([^']*)')\s*>/g)) {
+    entities.set(m[1], m[2] ?? m[3] ?? '');
+  }
+  if (entities.size === 0) return rawSvg;
+  const body = rawSvg.replace(/<!DOCTYPE[^>[]*\[[\s\S]*?\]\s*>/i, '');
+  return body.replace(/&([\w.-]+);/g, (full, name: string) => (entities.has(name) ? entities.get(name)! : full));
+}
+
+/** Adiciona viewBox a partir do width/height do ELEMENTO RAIZ (numeros ou px), se ausente. */
+export function ensureRootViewBox(svg: string): string {
+  const rootMatch = svg.match(/<svg\b[^>]*>/i);
+  if (!rootMatch || /\sviewBox\s*=/.test(rootMatch[0])) return svg;
+  const attr = (name: string) => rootMatch[0].match(new RegExp(`\\s${name}\\s*=\\s*["']\\s*([\\d.]+)(px)?\\s*["']`));
+  const w = attr('width');
+  const h = attr('height');
+  if (!w || !h || !(Number(w[1]) > 0) || !(Number(h[1]) > 0)) return svg;
+  const newRoot = rootMatch[0].replace(/^<svg/i, `<svg viewBox="0 0 ${Number(w[1])} ${Number(h[1])}"`);
+  return svg.replace(rootMatch[0], newRoot);
+}
+
+const cssPropToCamel = (prop: string) => prop.trim().replace(/-([a-z])/g, (_m, c: string) => c.toUpperCase());
+
+/** Converte SVG em componente React: atributos hifenizados em camelCase, xlink/xml, class e style em objeto. */
+export function svgToReactComponent(svg: string): string {
+  const jsx = svg
+    .replace(/\sclass=/g, ' className=')
+    .replace(/\sxlink:href=/g, ' xlinkHref=')
+    .replace(/\sxml:space=/g, ' xmlSpace=')
+    .replace(/\sxmlns:xlink=/g, ' xmlnsXlink=')
+    .replace(/\s(?!data-|aria-)([a-z]+(?:-[a-z]+)+)=/g, (_m, name: string) => ` ${cssPropToCamel(name)}=`)
+    .replace(/\sstyle="([^"]*)"/g, (_m, css: string) => {
+      const entries = css
+        .split(';')
+        .map((decl) => decl.split(':'))
+        .filter((parts) => parts.length >= 2 && parts[0].trim())
+        .map(([prop, ...rest]) => `${JSON.stringify(cssPropToCamel(prop))}: ${JSON.stringify(rest.join(':').trim())}`);
+      return ` style={{ ${entries.join(', ')} }}`;
+    });
+  return `import React from 'react';\n\nexport const SvgIcon: React.FC<React.SVGProps<SVGSVGElement>> = (props) => (\n  ${jsx.replace('<svg', '<svg {...props}')}\n);`;
+}
 export function sanitizeAndOptimizeSvg(rawSvg: string): {
   cleanSvg: string;
   reactComponent: string;
   reductionPercentage: number;
 } {
-  const originalSize = rawSvg.length;
-  let clean = rawSvg
-    // Remove declarações XML e DOCTYPE
-    .replace(/<\?xml.*?\?>/gi, '')
-    .replace(/<!DOCTYPE.*?>/gi, '')
-    // Remove comentários
+  const byteLength = (s: string) => new TextEncoder().encode(s).length;
+  const originalSize = byteLength(rawSvg);
+
+  // Prefixos de editores (Inkscape, Sodipodi, Sketch, Illustrator) que o navegador ignora.
+  // Antes: removia xmlns:sodipodi/xmlns:inkscape mas mantinha atributos com o prefixo -> XML invalido
+  // (35 de 223 SVGs reais do Wikimedia Commons quebrados no benchmark CA-03).
+  const EDITOR_PREFIXES = ['sodipodi', 'inkscape', 'sketch', 'i', 'x', 'graph', 'serif', 'figma', 'krita'];
+
+  // Entidades internas do DOCTYPE sao expandidas antes de remover o DOCTYPE (senao "&ns_svg;" quebra o XML)
+  const source = expandDoctypeEntities(rawSvg);
+
+  let clean = source
+    .replace(/<\?xml[\s\S]*?\?>/gi, '')
+    .replace(/<!DOCTYPE[^>[]*(\[[\s\S]*?\])?\s*>/gi, '')
     .replace(/<!--[\s\S]*?-->/g, '')
-    // Remove metadados de softwares (Illustrator, Sketch, Figma, Inkscape)
-    .replace(/xmlns:sketch=".*?"/gi, '')
-    .replace(/sketch:type=".*?"/gi, '')
-    .replace(/xmlns:inkscape=".*?"/gi, '')
-    .replace(/inkscape:version=".*?"/gi, '')
-    .replace(/xmlns:sodipodi=".*?"/gi, '')
-    .replace(/<sodipodi:namedview[\s\S]*?\/>/gi, '')
     .replace(/<metadata[\s\S]*?<\/metadata>/gi, '')
-    .replace(/id="Layer_\d+"/gi, '')
-    // Remove espaços em branco redundantes
-    .replace(/\s+/g, ' ')
-    .trim();
+    .replace(/<metadata\b[^>]*\/>/gi, '');
 
-  // Garante a presença do viewBox se width/height existirem
-  if (!clean.includes('viewBox=') && clean.includes('width=') && clean.includes('height=')) {
-    const wMatch = clean.match(/width=["'](\d+)["']/);
-    const hMatch = clean.match(/height=["'](\d+)["']/);
-    if (wMatch && hMatch) {
-      clean = clean.replace('<svg', `<svg viewBox="0 0 ${wMatch[1]} ${hMatch[1]}"`);
-    }
+  // Elementos de editor (com ou sem conteudo)
+  for (const p of EDITOR_PREFIXES) {
+    clean = clean
+      .replace(new RegExp(`<${p}:([\\w-]+)\\b[^>]*\\/>`, 'g'), '')
+      .replace(new RegExp(`<${p}:([\\w-]+)\\b[^>]*>[\\s\\S]*?<\\/${p}:\\1>`, 'g'), '');
   }
+  // Atributos de editor
+  for (const p of EDITOR_PREFIXES) {
+    clean = clean.replace(new RegExp(`\\s${p}:[\\w.-]+\\s*=\\s*("[^"]*"|'[^']*')`, 'g'), '');
+  }
+  // Declaracoes de namespace sem uso restante (inclui dc/cc/rdf que so existiam em <metadata>)
+  clean = clean.replace(/\sxmlns:([\w.-]+)\s*=\s*("[^"]*"|'[^']*')/g, (full, prefix: string) => {
+    const withoutDecl = clean.replace(full, '');
+    return new RegExp(`[<\\s]${prefix}:`).test(withoutDecl) ? full : '';
+  });
 
-  // Gera componente React JSX formatado
-  const jsxProps = clean
-    .replace(/class=/g, 'className=')
-    .replace(/fill-rule=/g, 'fillRule=')
-    .replace(/clip-rule=/g, 'clipRule=')
-    .replace(/stroke-width=/g, 'strokeWidth=')
-    .replace(/stroke-linecap=/g, 'strokeLinecap=')
-    .replace(/stroke-linejoin=/g, 'strokeLinejoin=')
-    .replace(/stop-color=/g, 'stopColor=')
-    .replace(/stop-opacity=/g, 'stopOpacity=');
+  // IDs sem referencia sao removidos; referenciados (#id, url(#id), href, CSS, aria-*) sao preservados.
+  // Uma unica varredura para montar o conjunto (evita custo quadratico em SVGs grandes).
+  const referencedIds = new Set<string>();
+  for (const m of clean.matchAll(/#([\w.:-]+)/g)) referencedIds.add(m[1]);
+  for (const m of clean.matchAll(/\s(?:aria-labelledby|aria-describedby|begin|end)\s*=\s*"([^"]*)"/g)) {
+    m[1].split(/[\s;+-]+/).forEach((token) => token && referencedIds.add(token.split('.')[0]));
+  }
+  clean = clean.replace(/\sid\s*=\s*"([^"]+)"/g, (full, id: string) => (referencedIds.has(id) ? full : ''));
 
-  const reactComponent = `import React from 'react';\n\nexport const SvgIcon: React.FC<React.SVGProps<SVGSVGElement>> = (props) => (\n  ${jsxProps.replace('<svg', '<svg {...props}')}\n);`;
+  // Precisao numerica de 3 casas em atributos geometricos (mesmo padrao do SVGO).
+  // O elemento raiz <svg> fica intacto: width/height/viewBox definem o sistema de coordenadas.
+  const rootTagMatch = clean.match(/<svg\b[^>]*>/i);
+  const rootEnd = rootTagMatch ? (rootTagMatch.index ?? 0) + rootTagMatch[0].length : 0;
+  clean =
+    clean.slice(0, rootEnd) +
+    clean.slice(rootEnd).replace(
+      /\s(d|points|transform|x|y|x1|y1|x2|y2|cx|cy|r|rx|ry|width|height|offset|stroke-width|font-size|viewBox)\s*=\s*"([^"]*)"/g,
+      (_full, attr: string, value: string) => {
+        const rounded = value.replace(/-?\d*\.\d{4,}(?:e[-+]?\d+)?/gi, (num) => {
+          const n = Number(num);
+          if (!Number.isFinite(n)) return num;
+          return String(Math.round(n * 1000) / 1000);
+        });
+        return ` ${attr}="${rounded}"`;
+      }
+    );
 
-  const finalSize = clean.length;
-  const reduction = Math.max(0, Math.round(((originalSize - finalSize) / originalSize) * 100));
+  // Compactacao sem perda de dados de caminho (d, points): separadores, zeros a esquerda e espacos
+  // em torno de comandos. E onde fica a maior parte do tamanho de SVGs exportados por editores.
+  const compactNumbers = (value: string) =>
+    value
+      .replace(/(\d*\.\d*?)0+(?=[^\d]|$)/g, (m, head: string) => (head.endsWith('.') ? head.slice(0, -1) : head)) // 1.500 -> 1.5, 2.0 -> 2
+      .replace(/(^|[^\d.])0+(\.\d)/g, '$1$2') // 0.5 -> .5
+      .replace(/(^|[^\d.eE])-0+(\.\d)/g, '$1-$2'); // -0.5 -> -.5
+  clean = clean.replace(/\s(d|points)\s*=\s*"([^"]*)"/g, (_full, attr: string, value: string) => {
+    let v = compactNumbers(value.trim())
+      .replace(/\s*,\s*/g, ',')
+      .replace(/\s+/g, ' ')
+      .replace(/\s*([MmLlHhVvCcSsQqTtAaZz])\s*/g, '$1')
+      .replace(/,?(-)/g, (m, minus: string, offset: number, str: string) => {
+        // separador antes de numero negativo e redundante, exceto apos expoente (1e-5)
+        const prev = str[offset - 1];
+        return prev === 'e' || prev === 'E' ? m : minus;
+      })
+      .replace(/(\d) (-)/g, '$1$2');
+    return ` ${attr}="${v}"`;
+  });
+  // Cores hexadecimais redutiveis (#aabbcc -> #abc) somente em atributos/propriedades de cor
+  // (nunca em url(#id) ou href="#id", onde o valor e um identificador)
+  clean = clean.replace(
+    /((?:fill|stroke|stop-color|color|flood-color|lighting-color)\s*(?:=\s*["']|:\s*))#([0-9a-fA-F])\2([0-9a-fA-F])\3([0-9a-fA-F])\4(?![0-9a-fA-F])/gi,
+    '$1#$2$3$4'
+  );
+
+  // Espacos: colapsa somente fora de <text> (onde o espaco e conteudo visivel).
+  // Com xml:space="preserve" no documento, nenhum espaco entre tags e alterado.
+  if (!/xml:space\s*=\s*["']preserve["']/i.test(clean)) {
+    clean = clean
+      .split(/(<text\b[\s\S]*?<\/text>)/gi)
+      .map((chunk) => (/^<text\b/i.test(chunk) ? chunk : chunk.replace(/>\s+</g, '><').replace(/\s{2,}/g, ' ')))
+      .join('');
+  }
+  clean = clean.trim();
+
+  // viewBox a partir do width/height DO ELEMENTO RAIZ (antes pegava o primeiro width do documento)
+  clean = ensureRootViewBox(clean);
+
+  const reactComponent = svgToReactComponent(clean);
+
+  const finalSize = byteLength(clean);
+  const reduction = originalSize > 0 ? Math.max(0, Math.round(((originalSize - finalSize) / originalSize) * 100)) : 0;
 
   return {
     cleanSvg: clean,

@@ -49,8 +49,9 @@ async function handleBatchZipCreation(items, zipName) {
 
   const contentBlob = await zip.generateAsync({
     type: 'blob',
-    compression: 'DEFLATE',
-    compressionOptions: { level: 6 },
+    // Midias (JPEG/PNG/WebP/MP4) ja sao comprimidas: DEFLATE ganhava 0,35% e levava 5,3 s para
+    // 300 imagens (benchmark CA-01); STORE levou 774 ms no Chromium com o mesmo lote.
+    compression: 'STORE',
   });
 
   return new Promise((resolve) => {

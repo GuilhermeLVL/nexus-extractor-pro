@@ -1,7 +1,7 @@
 {
   "criterion": "CA-03: SVG passa no parser XML, tem viewBox valido e reducao de bytes >= 25% (SPEC.md:118)",
   "environment": {
-    "date": "2026-09-14T12:44:00.505Z",
+    "date": "2026-09-14T12:50:19.553Z",
     "node": "v24.18.0",
     "v8": "13.6.233.17-node.50",
     "platform": "win32 10.0.26100 x64",
@@ -34,11 +34,18 @@
   "validator": {
     "own": "scripts/bench/lib/xml-check.ts (boa formacao + namespaces, parcial)",
     "chromium": {
-      "used": false,
-      "reason": "Falha ao iniciar Chromium: browserType.launch: Executable doesn't exist at C:\\Users\\Guilh\\AppData\\Local\\ms-playwright\\chromium_headless_shell-1226\\chrome-headless-shell-win64\\chrome-headless-shell.exe"
+      "used": true,
+      "playwright": "1.61.0-alpha-1781023400000 (C:\\Users\\Guilh\\AppData\\Roaming\\npm\\node_modules\\@playwright\\mcp\\node_modules\\playwright)",
+      "chromium": "151.0.7922.34",
+      "executable": "C:\\Users\\Guilh\\AppData\\Local\\ms-playwright\\chromium_headless_shell-1234\\chrome-headless-shell-win64\\chrome-headless-shell.exe"
     },
-    "basisForValidity": "verificador proprio (parcial)",
-    "agreement": null
+    "basisForValidity": "Chromium DOMParser image/svg+xml (sem parsererror, root svg no namespace SVG)",
+    "agreement": {
+      "documents": 446,
+      "agree": 446,
+      "ownOkChromiumFail": 0,
+      "ownFailChromiumOk": 0
+    }
   },
   "notes": [
     "reductionPercentage do otimizador usa String.length (unidades UTF-16) e Math.round; byteReductionPct usa bytes UTF-8.",
@@ -48,96 +55,98 @@
   "all": {
     "n": 223,
     "inputMB": 22.01,
-    "outputMB": 21.27,
-    "aggregateByteReductionPct": 3.36,
+    "outputMB": 18.67,
+    "aggregateByteReductionPct": 15.17,
     "reportedReductionPct": {
-      "mean": 8.27,
-      "median": 4,
-      "p10_nearestRank": 0,
-      "p90_nearestRank": 22,
+      "mean": 17.81,
+      "median": 12,
+      "p10_nearestRank": 4,
+      "p90_nearestRank": 39,
       "min": 0,
-      "max": 56,
-      "shareAtLeast25Pct": 7.17
+      "max": 85,
+      "shareAtLeast25Pct": 32.29
     },
     "byteReductionPct": {
-      "mean": 8.23,
-      "median": 4.26,
-      "p10_nearestRank": 0.22,
-      "p90_nearestRank": 21.82,
-      "min": -0.71,
-      "max": 54.65,
-      "shareAtLeast25Pct": 7.17
+      "mean": 17.84,
+      "median": 11.68,
+      "p10_nearestRank": 3.97,
+      "p90_nearestRank": 38.79,
+      "min": 0,
+      "max": 84.66,
+      "shareAtLeast25Pct": 31.84
     },
     "inputValid": 223,
     "inputInvalid": 0,
-    "brokenByOptimizer": 35,
-    "brokenShareOfValidInputsPct": 15.7,
-    "outputValid": 188,
+    "brokenByOptimizer": 0,
+    "brokenShareOfValidInputsPct": 0,
+    "outputValid": 223,
     "rootAttrLossFiles": 0,
-    "viewBoxAddedFiles": 45,
-    "outputWithValidViewBox": 180,
+    "viewBoxAddedFiles": 67,
+    "viewBoxAddedMismatchRootFiles": 0,
+    "outputWithValidViewBox": 222,
     "semanticRiskFiles": 32,
-    "passCA03PerFile": 10,
-    "passCA03PerFilePct": 4.48,
-    "optimizeMsMedian": 0.15
+    "passCA03PerFile": 72,
+    "passCA03PerFilePct": 32.29,
+    "optimizeMsMedian": 0.88
   },
   "commons": {
     "n": 220,
     "inputMB": 22.01,
-    "outputMB": 21.27,
-    "aggregateByteReductionPct": 3.36,
+    "outputMB": 18.67,
+    "aggregateByteReductionPct": 15.17,
     "reportedReductionPct": {
-      "mean": 8.35,
-      "median": 4,
-      "p10_nearestRank": 0,
-      "p90_nearestRank": 22,
+      "mean": 18,
+      "median": 12,
+      "p10_nearestRank": 4,
+      "p90_nearestRank": 39,
       "min": 0,
-      "max": 56,
-      "shareAtLeast25Pct": 7.27
+      "max": 85,
+      "shareAtLeast25Pct": 32.73
     },
     "byteReductionPct": {
-      "mean": 8.31,
-      "median": 4.3,
-      "p10_nearestRank": 0.22,
-      "p90_nearestRank": 21.82,
-      "min": -0.71,
-      "max": 54.65,
-      "shareAtLeast25Pct": 7.27
+      "mean": 18.02,
+      "median": 12.25,
+      "p10_nearestRank": 3.96,
+      "p90_nearestRank": 38.79,
+      "min": 0,
+      "max": 84.66,
+      "shareAtLeast25Pct": 32.27
     },
     "inputValid": 220,
     "inputInvalid": 0,
-    "brokenByOptimizer": 35,
-    "brokenShareOfValidInputsPct": 15.91,
-    "outputValid": 185,
+    "brokenByOptimizer": 0,
+    "brokenShareOfValidInputsPct": 0,
+    "outputValid": 220,
     "rootAttrLossFiles": 0,
-    "viewBoxAddedFiles": 45,
-    "outputWithValidViewBox": 177,
+    "viewBoxAddedFiles": 67,
+    "viewBoxAddedMismatchRootFiles": 0,
+    "outputWithValidViewBox": 219,
     "semanticRiskFiles": 32,
-    "passCA03PerFile": 10,
-    "passCA03PerFilePct": 4.55,
-    "optimizeMsMedian": 0.15
+    "passCA03PerFile": 72,
+    "passCA03PerFilePct": 32.73,
+    "optimizeMsMedian": 0.9
   },
   "repo": {
     "n": 3,
     "inputMB": 0,
     "outputMB": 0,
-    "aggregateByteReductionPct": 2.18,
+    "aggregateByteReductionPct": 4.36,
     "reportedReductionPct": {
-      "mean": 2,
-      "median": 2,
-      "p10_nearestRank": 2,
-      "p90_nearestRank": 2,
-      "min": 2,
-      "max": 2,
+      "mean": 4,
+      "median": 4,
+      "p10_nearestRank": 4,
+      "p90_nearestRank": 4,
+      "min": 4,
+      "max": 4,
       "shareAtLeast25Pct": 0
     },
     "byteReductionPct": {
-      "mean": 2.18,
-      "median": 2.18,
-      "p10_nearestRank": 2.18,
-      "p90_nearestRank": 2.18,
-      "min": 2.18,
-      "max": 2.18,
+      "mean": 4.36,
+      "median": 4.36,
+      "p10_nearestRank": 4.36,
+      "p90_nearestRank": 4.36,
+      "min": 4.36,
+      "max": 4.36,
       "shareAtLeast25Pct": 0
     },
     "inputValid": 3,
@@ -147,109 +156,22 @@
     "outputValid": 3,
     "rootAttrLossFiles": 0,
     "viewBoxAddedFiles": 0,
+    "viewBoxAddedMismatchRootFiles": 0,
     "outputWithValidViewBox": 3,
     "semanticRiskFiles": 0,
     "passCA03PerFile": 0,
     "passCA03PerFilePct": 0,
-    "optimizeMsMedian": 0.01
+    "optimizeMsMedian": 0.06
   },
-  "brokenCauses": {
-    "remocao de xmlns:sodipodi mantendo elementos/atributos com esse prefixo (regex das linhas 56-60)": 32,
-    "remocao de xmlns:inkscape mantendo elementos/atributos com esse prefixo (regex das linhas 56-60)": 3
-  },
-  "defectExamples": [
-    {
-      "file": "003_Localitzaci_d_Esparreguera_respecte_del_Baix_Llobregat.svg",
-      "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a2/Localitzaci%C3%B3_d%27Esparreguera_respecte_del_Baix_Llobregat.svg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-      "suspectedCause": "remocao de xmlns:sodipodi mantendo elementos/atributos com esse prefixo (regex das linhas 56-60)",
-      "ownCheckerError": "prefixo de namespace nao declarado \"sodipodi\" no atributo \"sodipodi:version\" de <svg>",
-      "contextNearError": "<svg version=\"1.0\" id=\"svg3973\" sodipodi:version=\"0.32\" sodipodi:docna"
-    },
-    {
-      "file": "004_Salyan-got_nevit_025.svg",
-      "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/5/5d/Salyan-got_nevit_025.svg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-      "suspectedCause": "remocao de xmlns:sodipodi mantendo elementos/atributos com esse prefixo (regex das linhas 56-60)",
-      "ownCheckerError": "prefixo de namespace nao declarado \"sodipodi\" no atributo \"sodipodi:version\" de <svg>",
-      "contextNearError": "<svg viewBox=\"0 0 2 2\" xmlns:dc=\"http://purl.org/dc/elements/1.1/\" xml"
-    },
-    {
-      "file": "005_PiratePartiesMap11.svg",
-      "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c7/PiratePartiesMap11.svg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-      "suspectedCause": "remocao de xmlns:sodipodi mantendo elementos/atributos com esse prefixo (regex das linhas 56-60)",
-      "ownCheckerError": "prefixo de namespace nao declarado \"sodipodi\" no atributo \"sodipodi:version\" de <svg>",
-      "contextNearError": "<svg xmlns:dc=\"http://purl.org/dc/elements/1.1/\" xmlns:cc=\"http://crea"
-    },
-    {
-      "file": "014_Ongoing_Conflicts_around_the_World.svg",
-      "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/3/3c/Ongoing_Conflicts_around_the_World.svg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-      "suspectedCause": "remocao de xmlns:sodipodi mantendo elementos/atributos com esse prefixo (regex das linhas 56-60)",
-      "ownCheckerError": "prefixo de namespace nao declarado \"sodipodi\" no atributo \"sodipodi:docname\" de <svg>",
-      "contextNearError": "<svg xmlns:osb=\"http://www.openswatchbook.org/uri/2009/osb\" xmlns:dc=\""
-    },
-    {
-      "file": "016_Louisiana_87_2008_.svg",
-      "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/1/13/Louisiana_87_%282008%29.svg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-      "suspectedCause": "remocao de xmlns:inkscape mantendo elementos/atributos com esse prefixo (regex das linhas 56-60)",
-      "ownCheckerError": "prefixo de namespace nao declarado \"inkscape\" no atributo \"inkscape:connector-curvature\" de <path>",
-      "contextNearError": "0,0,1.5625,-0.78125,-0.78125)\" id=\"g5\"><g id=\"g7\"><path d=\"m 0.5,24.5 c 0,-13.255 10.745,-24 24,-24 h 336 c 13.254,0 24,"
-    },
-    {
-      "file": "022_Endotherme_Reaktion_mit_Aktivierungsenergie.svg",
-      "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/5/59/Endotherme_Reaktion_mit_Aktivierungsenergie.svg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-      "suspectedCause": "remocao de xmlns:sodipodi mantendo elementos/atributos com esse prefixo (regex das linhas 56-60)",
-      "ownCheckerError": "prefixo de namespace nao declarado \"sodipodi\" no atributo \"sodipodi:docname\" de <svg>",
-      "contextNearError": "<svg xmlns:dc=\"http://purl.org/dc/elements/1.1/\" xmlns:cc=\"http://crea"
-    },
-    {
-      "file": "024_DEK_Deutsche_Einheitskurzschrift_-_Verkehrsschrift_-_geblieben.svg",
-      "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/4/4a/DEK_Deutsche_Einheitskurzschrift_-_Verkehrsschrift_-_geblieben.svg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-      "suspectedCause": "remocao de xmlns:sodipodi mantendo elementos/atributos com esse prefixo (regex das linhas 56-60)",
-      "ownCheckerError": "prefixo de namespace nao declarado \"sodipodi\" no atributo \"sodipodi:docname\" de <svg>",
-      "contextNearError": "<svg xmlns:dc=\"http://purl.org/dc/elements/1.1/\" xmlns:cc=\"http://crea"
-    },
-    {
-      "file": "026_Rome_subdivisions_locator_map_-_Q._XI_Portuense.svg",
-      "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/5/5c/Rome_subdivisions_locator_map_-_Q._XI_Portuense.svg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-      "suspectedCause": "remocao de xmlns:sodipodi mantendo elementos/atributos com esse prefixo (regex das linhas 56-60)",
-      "ownCheckerError": "prefixo de namespace nao declarado \"sodipodi\" no atributo \"sodipodi:docname\" de <svg>",
-      "contextNearError": "<svg xmlns:dc=\"http://purl.org/dc/elements/1.1/\" xmlns:cc=\"http://crea"
-    },
-    {
-      "file": "035_France_road_sign_M10z.svg",
-      "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/8/8a/France_road_sign_M10z.svg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-      "suspectedCause": "remocao de xmlns:sodipodi mantendo elementos/atributos com esse prefixo (regex das linhas 56-60)",
-      "ownCheckerError": "prefixo de namespace nao declarado \"sodipodi\" no atributo \"sodipodi:docname\" de <svg>",
-      "contextNearError": "<svg version=\"1.1\" x=\"0px\" y=\"0px\" width=\"640\" height=\"187.5\" viewBox="
-    },
-    {
-      "file": "053_Mantidactylus_betsileanus_map-fr.svg",
-      "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/7/7b/Mantidactylus_betsileanus_map-fr.svg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-      "suspectedCause": "remocao de xmlns:sodipodi mantendo elementos/atributos com esse prefixo (regex das linhas 56-60)",
-      "ownCheckerError": "prefixo de namespace nao declarado \"sodipodi\" no atributo \"sodipodi:version\" de <svg>",
-      "contextNearError": "<svg xmlns:dc=\"http://purl.org/dc/elements/1.1/\" xmlns:cc=\"http://crea"
-    },
-    {
-      "file": "054_Blason_famille_fr_Berthier_de_Grandry_Nivernais_.svg",
-      "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/a/ab/Blason_famille_fr_Berthier_de_Grandry_%28Nivernais%29.svg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-      "suspectedCause": "remocao de xmlns:sodipodi mantendo elementos/atributos com esse prefixo (regex das linhas 56-60)",
-      "ownCheckerError": "prefixo de namespace nao declarado \"sodipodi\" no atributo \"sodipodi:version\" de <svg>",
-      "contextNearError": "<svg xmlns:dc=\"http://purl.org/dc/elements/1.1/\" xmlns:cc=\"http://crea"
-    },
-    {
-      "file": "055_Blason_ville_fr_Eywiller_Bas-Rhin.svg",
-      "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/5/5f/Blason_ville_fr_Eywiller_Bas-Rhin.svg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-      "suspectedCause": "remocao de xmlns:sodipodi mantendo elementos/atributos com esse prefixo (regex das linhas 56-60)",
-      "ownCheckerError": "prefixo de namespace nao declarado \"sodipodi\" no atributo \"sodipodi:version\" de <svg>",
-      "contextNearError": "<svg viewBox=\"0 0 600 660\" xmlns:dc=\"http://purl.org/dc/elements/1.1/\""
-    }
-  ],
+  "brokenCauses": {},
+  "defectExamples": [],
   "attrLossExamples": [],
   "verdict": {
-    "medianReportedReductionPct": 4,
-    "medianByteReductionPct": 4.26,
+    "medianReportedReductionPct": 12,
+    "medianByteReductionPct": 11.68,
     "passReductionByMedian": false,
-    "brokenByOptimizer": 35,
-    "passPerFilePct": 4.48,
+    "brokenByOptimizer": 0,
+    "passPerFilePct": 32.29,
     "pass": false
   }
 }

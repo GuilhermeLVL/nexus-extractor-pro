@@ -14,8 +14,8 @@ import {
   NativeCapabilities
 } from '../services/nativeBrowserApis';
 import { loadImageBlob, sha256Hex } from '../utils/imageFingerprint';
+import { optimizeSvg, SvgOptimizationResult } from '../utils/svgOptimizer';
 import {
-  sanitizeAndOptimizeSvg,
   convertComputedCssToTailwind, 
   convertWebPToFormat, 
   extractPaletteColors,
@@ -48,7 +48,8 @@ export const UnifiedInspectorSheet: React.FC<UnifiedInspectorSheetProps> = ({
 }) => {
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
   const [sha256, setSha256] = useState<string>('Calculando...');
-  const [svgOpt, setSvgOpt] = useState<{ cleanSvg: string; reactComponent: string; reductionPercentage: number } | null>(null);
+  const [svgOpt, setSvgOpt] = useState<SvgOptimizationResult | null>(null);
+  const [svgError, setSvgError] = useState<string | null>(null);
   const [tailwindClasses, setTailwindClasses] = useState<string>('');
   const [palette, setPalette] = useState<{ hex: string; hsl: string }[]>([]);
   const [isConvertingFormat, setIsConvertingFormat] = useState(false);
@@ -118,31 +119,24 @@ export const UnifiedInspectorSheet: React.FC<UnifiedInspectorSheetProps> = ({
         .catch((err) => setSha256(`Indisponivel: ${err?.message || 'falha ao ler os bytes da midia'}`));
     }
 
-    // 2. Se for SVG, otimiza
+    // 2. Se for SVG, otimiza com SVGO real (antes: em falha, "otimizava" um quadrado ficticio)
+    setSvgOpt(null);
+    setSvgError(null);
     if (item.type === 'svg') {
       fetch(item.src)
-        .then(r => r.text())
-        .then(text => {
-          const opt = sanitizeAndOptimizeSvg(text);
-          setSvgOpt(opt);
+        .then((r) => {
+          if (!r.ok) throw new Error(`HTTP ${r.status}`);
+          return r.text();
         })
-        .catch(() => {
-          const mockSvg = `<svg viewBox="0 0 ${item.width || 100} ${item.height || 100}"><path d="M10 10 h 80 v 80 h -80 Z" fill="#00d2ff"/></svg>`;
-          setSvgOpt(sanitizeAndOptimizeSvg(mockSvg));
-        });
+        .then((text) => optimizeSvg(text))
+        .then(setSvgOpt)
+        .catch((err) => setSvgError(`Nao foi possivel ler o SVG (${err?.message || 'CORS/rede'}).`));
     }
 
-    // 3. CSS para Tailwind v4
-    const simulatedStyles: Record<string, string> = {
-      display: 'flex',
-      alignItems: 'center',
-      justifyContent: 'center',
-      borderRadius: '16px',
-      boxShadow: '0 25px 50px rgba(0,0,0,0.5)',
-      objectFit: 'cover',
-      borderWidth: '1px',
-    };
-    setTailwindClasses(convertComputedCssToTailwind(simulatedStyles));
+    // 3. CSS para Tailwind v4: somente com estilos computados reais do elemento.
+    // Antes: convertia estilos fixos ("simulatedStyles") e exibia como se fossem do item.
+    const realStyles = (item as MediaItem & { computedStyles?: Record<string, string> }).computedStyles;
+    setTailwindClasses(realStyles ? convertComputedCssToTailwind(realStyles) : '');
 
     // 4. Paleta Cromática
     if (item.type === 'img') {
@@ -450,17 +444,21 @@ export const UnifiedInspectorSheet: React.FC<UnifiedInspectorSheetProps> = ({
         {workspace === 'dev' && (
           <div className="space-y-3">
             {/* SVG Cleaner */}
+            {item.type === 'svg' && svgError && (
+              <div className="p-3 rounded-xl bg-neutral-900/80 border border-white/10 text-[11px] text-amber-300">{svgError}</div>
+            )}
             {item.type === 'svg' && svgOpt && (
               <div className="p-3 rounded-xl bg-neutral-900/80 border border-white/10 space-y-2">
                 <div className="flex items-center justify-between">
                   <h5 className="text-xs font-bold text-white flex items-center gap-1.5">
                     <Code className="w-3.5 h-3.5 text-zinc-300" />
-                    <span>SVGO Vetorial Otimizado</span>
+                    <span>{svgOpt.engine === 'svgo' ? `SVGO ${svgOpt.engineVersion}` : 'Saneador de reserva (SVGO falhou)'}</span>
                   </h5>
                   <span className="text-[10px] font-mono text-zinc-300">
-                    -{svgOpt.reductionPercentage}% de peso
+                    -{svgOpt.reductionPercentage}% ({svgOpt.inputBytes} → {svgOpt.outputBytes} bytes)
                   </span>
                 </div>
+                {svgOpt.error && <p className="text-[10px] text-amber-300/90">Motivo: {svgOpt.error}</p>}
                 <div className="flex items-center gap-2 pt-1">
                   <button
                     onClick={() => handleCopy(svgOpt.cleanSvg, 'svg-clean')}
@@ -487,17 +485,25 @@ export const UnifiedInspectorSheet: React.FC<UnifiedInspectorSheetProps> = ({
                   <Layers className="w-3.5 h-3.5 text-zinc-300" />
                   <span>Tailwind CSS v4 Computado</span>
                 </h5>
-                <button
-                  onClick={() => handleCopy(tailwindClasses, 'tailwind')}
-                  className="text-[10px] text-zinc-400 hover:text-white hover:underline flex items-center gap-1"
-                >
-                  {copiedKey === 'tailwind' ? <Check className="w-3 h-3 text-white" /> : <Copy className="w-3 h-3" />}
-                  <span>{copiedKey === 'tailwind' ? 'Copiado!' : 'Copiar'}</span>
-                </button>
+                {tailwindClasses && (
+                  <button
+                    onClick={() => handleCopy(tailwindClasses, 'tailwind')}
+                    className="text-[10px] text-zinc-400 hover:text-white hover:underline flex items-center gap-1"
+                  >
+                    {copiedKey === 'tailwind' ? <Check className="w-3 h-3 text-white" /> : <Copy className="w-3 h-3" />}
+                    <span>{copiedKey === 'tailwind' ? 'Copiado!' : 'Copiar'}</span>
+                  </button>
+                )}
               </div>
-              <p className="text-[11px] font-mono text-neutral-300 bg-black/60 p-2 rounded-lg border border-white/5">
-                {tailwindClasses}
-              </p>
+              {tailwindClasses ? (
+                <p className="text-[11px] font-mono text-neutral-300 bg-black/60 p-2 rounded-lg border border-white/5">
+                  {tailwindClasses}
+                </p>
+              ) : (
+                <p className="text-[11px] text-neutral-400">
+                  Indisponivel: os estilos computados do elemento na pagina nao foram capturados para esta midia.
+                </p>
+              )}
             </div>
 
             {/* LoRA Dataset Caption Generator */}

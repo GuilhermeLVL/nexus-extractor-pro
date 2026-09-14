@@ -1,0 +1,144 @@
+{
+  "runAt": "2026-09-14T13:08:00.419Z",
+  "environment": {
+    "node": "v24.18.0",
+    "cpu": "AMD Ryzen 5 5600 6-Core Processor              ",
+    "browser": "C:/Program Files/Google/Chrome/Application/chrome.exe"
+  },
+  "specTarget": "CA-02: manifesto interceptado, chunks baixados, .mp4 com audio e video sincronizados; desfasagem 0 ms",
+  "note": "Sincronia medida pelo primeiro tfdt de cada trilha no MP4 gerado (ms). Limite de segmentos por stream para conter o download.",
+  "results": [
+    {
+      "name": "mux-bbb-ts",
+      "url": "https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8",
+      "maxSegments": 6,
+      "expect": "mp4",
+      "ms": 455,
+      "method": "ts-remux",
+      "bytes": 1811733,
+      "segments": 6,
+      "expectedDuration": 60,
+      "variant": {
+        "bandwidth": 246440,
+        "resolution": "320x184",
+        "codecs": "mp4a.40.5,avc1.42000d"
+      },
+      "headBoxes": [
+        "ftyp",
+        "moov",
+        "moof",
+        "mdat",
+        "moof",
+        "mdat"
+      ],
+      "tracks": [
+        {
+          "id": 257,
+          "handler": "soun",
+          "timescale": 22050,
+          "firstDecodeSeconds": 0
+        },
+        {
+          "id": 258,
+          "handler": "vide",
+          "timescale": 90000,
+          "firstDecodeSeconds": 0
+        }
+      ],
+      "hasVideoTrack": true,
+      "hasAudioTrack": true,
+      "outputOffsetMs": 0,
+      "startOffsetMs": 0,
+      "sourceOffsetMs": 0,
+      "syncErrorMs": 0,
+      "canPlayTypeMp4": "probably",
+      "loadedMetadata": true,
+      "mediaError": null,
+      "playbackDuration": 60.000317,
+      "videoWidth": 320,
+      "videoHeight": 184,
+      "seeked": true,
+      "currentTimeAfterSeek": 30.000158,
+      "advancedWhilePlaying": true,
+      "decodedAudioDuration": 60.00031746031746,
+      "verdict": {
+        "pass": true,
+        "durationOk": true,
+        "reason": "ok"
+      }
+    },
+    {
+      "name": "apple-bipbop-ts",
+      "url": "https://devstreaming-cdn.apple.com/videos/streaming/examples/bipbop_4x3/bipbop_4x3_variant.m3u8",
+      "maxSegments": 6,
+      "expect": "mp4",
+      "ms": 1370,
+      "method": "ts-remux",
+      "bytes": 1758298,
+      "segments": 6,
+      "expectedDuration": 59.86002,
+      "variant": {
+        "bandwidth": 232370,
+        "codecs": "mp4a.40.2, avc1.4d4015"
+      },
+      "headBoxes": [
+        "ftyp",
+        "moov",
+        "moof",
+        "mdat",
+        "moof",
+        "mdat"
+      ],
+      "tracks": [
+        {
+          "id": 257,
+          "handler": "vide",
+          "timescale": 90000,
+          "firstDecodeSeconds": 0.09577777777777778
+        },
+        {
+          "id": 258,
+          "handler": "soun",
+          "timescale": 22050,
+          "firstDecodeSeconds": 0
+        }
+      ],
+      "hasVideoTrack": true,
+      "hasAudioTrack": true,
+      "outputOffsetMs": 95.78,
+      "startOffsetMs": 95.78,
+      "sourceOffsetMs": 95.78,
+      "syncErrorMs": 0,
+      "canPlayTypeMp4": "probably",
+      "loadedMetadata": true,
+      "mediaError": null,
+      "playbackDuration": 60.086556,
+      "videoWidth": 400,
+      "videoHeight": 300,
+      "seeked": true,
+      "currentTimeAfterSeek": 30.043278,
+      "advancedWhilePlaying": true,
+      "decodedAudioDuration": 59.86104308390023,
+      "verdict": {
+        "pass": true,
+        "durationOk": true,
+        "reason": "ok"
+      }
+    },
+    {
+      "name": "apple-fmp4-audio-separado",
+      "url": "https://devstreaming-cdn.apple.com/videos/streaming/examples/img_bipbop_adv_example_fmp4/master.m3u8",
+      "maxSegments": 4,
+      "expect": "SEPARATE_AUDIO",
+      "error": {
+        "code": "SEPARATE_AUDIO",
+        "message": "Audio em playlist separada (EXT-X-MEDIA) ainda nao e suportado: o MP4 sairia sem som"
+      },
+      "ms": 19.90000000037253,
+      "verdict": {
+        "pass": true,
+        "reason": "erro esperado SEPARATE_AUDIO"
+      }
+    }
+  ]
+}

@@ -1,0 +1,7795 @@
+[
+  {
+    "file": "001_Georgia_115.svg",
+    "origin": "commons",
+    "inputBytes": 4744,
+    "originalValid": true,
+    "originalRendered": true,
+    "svgo": {
+      "engineUsed": "svgo",
+      "outputBytes": 2522,
+      "reductionPct": 46.838111298482296,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0.06982421875,
+        "differingPixelPct": 0.06103515625
+      },
+      "ms": 987.0999999996275
+    },
+    "regex": {
+      "engineUsed": "regex",
+      "outputBytes": 3343,
+      "reductionPct": 29.53204047217538,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0.056793212890625,
+        "differingPixelPct": 0.0152587890625
+      },
+      "ms": 2.300000000745058
+    }
+  },
+  {
+    "file": "002_Legenda_przelecz.svg",
+    "origin": "commons",
+    "inputBytes": 197,
+    "originalValid": true,
+    "originalRendered": true,
+    "svgo": {
+      "engineUsed": "svgo",
+      "outputBytes": 193,
+      "reductionPct": 2.030456852791878,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0,
+        "differingPixelPct": 0
+      },
+      "ms": 1.5
+    },
+    "regex": {
+      "engineUsed": "regex",
+      "outputBytes": 195,
+      "reductionPct": 1.015228426395939,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0,
+        "differingPixelPct": 0
+      },
+      "ms": 0.09999999962747097
+    }
+  },
+  {
+    "file": "003_Localitzaci_d_Esparreguera_respecte_del_Baix_Llobregat.svg",
+    "origin": "commons",
+    "inputBytes": 21859,
+    "originalValid": true,
+    "originalRendered": true,
+    "svgo": {
+      "engineUsed": "svgo",
+      "outputBytes": 17101,
+      "reductionPct": 21.76677798618418,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0.0012308756510416667,
+        "differingPixelPct": 0
+      },
+      "ms": 23.300000000745058
+    },
+    "regex": {
+      "engineUsed": "regex",
+      "outputBytes": 18057,
+      "reductionPct": 17.39329338030102,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0.0010935465494791667,
+        "differingPixelPct": 0
+      },
+      "ms": 1.699999999254942
+    }
+  },
+  {
+    "file": "004_Salyan-got_nevit_025.svg",
+    "origin": "commons",
+    "inputBytes": 59738,
+    "originalValid": true,
+    "originalRendered": true,
+    "svgo": {
+      "engineUsed": "svgo",
+      "outputBytes": 4411,
+      "reductionPct": 92.61609026080552,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0.027949015299479168,
+        "differingPixelPct": 0.03814697265625
+      },
+      "ms": 8.5
+    },
+    "regex": {
+      "engineUsed": "regex",
+      "outputBytes": 9162,
+      "reductionPct": 84.66302855803676,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0.026270548502604168,
+        "differingPixelPct": 0.03662109375
+      },
+      "ms": 0.7999999988824129
+    }
+  },
+  {
+    "file": "005_PiratePartiesMap11.svg",
+    "origin": "commons",
+    "inputBytes": 1689461,
+    "originalValid": true,
+    "originalRendered": true,
+    "svgo": {
+      "engineUsed": "svgo",
+      "outputBytes": 854358,
+      "reductionPct": 49.43014369671747,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0.015752156575520832,
+        "differingPixelPct": 0
+      },
+      "ms": 1339.5999999996275
+    },
+    "regex": {
+      "engineUsed": "regex",
+      "outputBytes": 1567707,
+      "reductionPct": 7.206677159164965,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0,
+        "differingPixelPct": 0
+      },
+      "ms": 92.30000000074506
+    }
+  },
+  {
+    "file": "006_Japanese_Crest_hitotu_Uroko.svg",
+    "origin": "commons",
+    "inputBytes": 939,
+    "originalValid": true,
+    "originalRendered": true,
+    "svgo": {
+      "engineUsed": "svgo",
+      "outputBytes": 488,
+      "reductionPct": 48.02981895633653,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0,
+        "differingPixelPct": 0
+      },
+      "ms": 1.400000000372529
+    },
+    "regex": {
+      "engineUsed": "regex",
+      "outputBytes": 587,
+      "reductionPct": 37.48668796592119,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0,
+        "differingPixelPct": 0
+      },
+      "ms": 0.2000000011175871
+    }
+  },
+  {
+    "file": "007_Population_-_Municipality_code_48082.svg",
+    "origin": "commons",
+    "inputBytes": 12578,
+    "originalValid": true,
+    "originalRendered": true,
+    "svgo": {
+      "engineUsed": "svgo",
+      "outputBytes": 9439,
+      "reductionPct": 24.95627285737001,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0.0014495849609375,
+        "differingPixelPct": 0
+      },
+      "ms": 17.100000001490116
+    },
+    "regex": {
+      "engineUsed": "regex",
+      "outputBytes": 10761,
+      "reductionPct": 14.445857847034505,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0.0014495849609375,
+        "differingPixelPct": 0
+      },
+      "ms": 0.599999999627471
+    }
+  },
+  {
+    "file": "008_Population_-_Municipality_code_55265.svg",
+    "origin": "commons",
+    "inputBytes": 12820,
+    "originalValid": true,
+    "originalRendered": true,
+    "svgo": {
+      "engineUsed": "svgo",
+      "outputBytes": 9469,
+      "reductionPct": 26.138845553822154,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0.0013275146484375,
+        "differingPixelPct": 0
+      },
+      "ms": 11.699999999254942
+    },
+    "regex": {
+      "engineUsed": "regex",
+      "outputBytes": 10791,
+      "reductionPct": 15.826833073322932,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0.0013275146484375,
+        "differingPixelPct": 0
+      },
+      "ms": 0.599999999627471
+    }
+  },
+  {
+    "file": "009_OR5n6_RM_Sergeant.svg",
+    "origin": "commons",
+    "inputBytes": 2218,
+    "originalValid": true,
+    "originalRendered": true,
+    "svgo": {
+      "engineUsed": "svgo",
+      "outputBytes": 1213,
+      "reductionPct": 45.311091073038774,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0.0019175211588541667,
+        "differingPixelPct": 0
+      },
+      "ms": 1.5
+    },
+    "regex": {
+      "engineUsed": "regex",
+      "outputBytes": 1268,
+      "reductionPct": 42.83137962128043,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0,
+        "differingPixelPct": 0
+      },
+      "ms": 0.09999999962747097
+    }
+  },
+  {
+    "file": "010_ABS-3401.0-OverseasArrivalsDeparturesAustralia-ShorttermMovementVisito.svg",
+    "origin": "commons",
+    "inputBytes": 46698,
+    "originalValid": true,
+    "originalRendered": true,
+    "svgo": {
+      "engineUsed": "svgo",
+      "outputBytes": 32796,
+      "reductionPct": 29.770011563664394,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0.4931538899739583,
+        "differingPixelPct": 0.9063720703125
+      },
+      "ms": 112.90000000037253
+    },
+    "regex": {
+      "engineUsed": "regex",
+      "outputBytes": 43971,
+      "reductionPct": 5.8396505203648985,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0,
+        "differingPixelPct": 0
+      },
+      "ms": 1
+    }
+  },
+  {
+    "file": "011_ABS-5220.0-AustralianNationalAccounts-StateAccounts-ExpenditureIncomeI.svg",
+    "origin": "commons",
+    "inputBytes": 26600,
+    "originalValid": true,
+    "originalRendered": true,
+    "svgo": {
+      "engineUsed": "svgo",
+      "outputBytes": 10370,
+      "reductionPct": 61.015037593984964,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0.00011698404947916667,
+        "differingPixelPct": 0
+      },
+      "ms": 22.300000000745058
+    },
+    "regex": {
+      "engineUsed": "regex",
+      "outputBytes": 25437,
+      "reductionPct": 4.37218045112782,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0,
+        "differingPixelPct": 0
+      },
+      "ms": 0.6999999992549419
+    }
+  },
+  {
+    "file": "012_Regular_truncation_6_-0.75.svg",
+    "origin": "commons",
+    "inputBytes": 2595,
+    "originalValid": true,
+    "originalRendered": true,
+    "svgo": {
+      "engineUsed": "svgo",
+      "outputBytes": 1747,
+      "reductionPct": 32.678227360308284,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0.0589141845703125,
+        "differingPixelPct": 0
+      },
+      "ms": 5.699999999254942
+    },
+    "regex": {
+      "engineUsed": "regex",
+      "outputBytes": 2112,
+      "reductionPct": 18.61271676300578,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0,
+        "differingPixelPct": 0
+      },
+      "ms": 0.2000000011175871
+    }
+  },
+  {
+    "file": "013_Omnibus_Mueller.svg",
+    "origin": "commons",
+    "inputBytes": 25194,
+    "originalValid": true,
+    "originalRendered": true,
+    "svgo": {
+      "engineUsed": "svgo",
+      "outputBytes": 9735,
+      "reductionPct": 61.3598475827578,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0.08588663736979167,
+        "differingPixelPct": 0
+      },
+      "ms": 15.699999999254942
+    },
+    "regex": {
+      "engineUsed": "regex",
+      "outputBytes": 23564,
+      "reductionPct": 6.46979439549099,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0.06624857584635417,
+        "differingPixelPct": 0
+      },
+      "ms": 1.099999999627471
+    }
+  },
+  {
+    "file": "014_Ongoing_Conflicts_around_the_World.svg",
+    "origin": "commons",
+    "inputBytes": 1698140,
+    "originalValid": true,
+    "originalRendered": true,
+    "svgo": {
+      "engineUsed": "svgo",
+      "outputBytes": 931171,
+      "reductionPct": 45.16523961510829,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0.006525675455729167,
+        "differingPixelPct": 0
+      },
+      "ms": 2235.7999999988824
+    },
+    "regex": {
+      "engineUsed": "regex",
+      "outputBytes": 1465598,
+      "reductionPct": 13.693923940311164,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0.0014699300130208333,
+        "differingPixelPct": 0
+      },
+      "ms": 80.10000000149012
+    }
+  },
+  {
+    "file": "015_DEU_Sandbostel_COA.svg",
+    "origin": "commons",
+    "inputBytes": 28849,
+    "originalValid": true,
+    "originalRendered": true,
+    "svgo": {
+      "engineUsed": "svgo",
+      "outputBytes": 18736,
+      "reductionPct": 35.05494124579708,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0.0866546630859375,
+        "differingPixelPct": 0.0732421875
+      },
+      "ms": 30.200000001117587
+    },
+    "regex": {
+      "engineUsed": "regex",
+      "outputBytes": 22536,
+      "reductionPct": 21.882907553121424,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0.9628397623697916,
+        "differingPixelPct": 1.31378173828125
+      },
+      "ms": 1.5
+    }
+  },
+  {
+    "file": "016_Louisiana_87_2008_.svg",
+    "origin": "commons",
+    "inputBytes": 9631,
+    "originalValid": true,
+    "originalRendered": true,
+    "svgo": {
+      "engineUsed": "svgo",
+      "outputBytes": 5992,
+      "reductionPct": 37.78423839684353,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0.0093841552734375,
+        "differingPixelPct": 0.0030517578125
+      },
+      "ms": 6.5
+    },
+    "regex": {
+      "engineUsed": "regex",
+      "outputBytes": 6516,
+      "reductionPct": 32.34347419790261,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0.375885009765625,
+        "differingPixelPct": 0.38909912109375
+      },
+      "ms": 0.6999999992549419
+    }
+  },
+  {
+    "file": "017_BSicon_exkABZg23_saffron.svg",
+    "origin": "commons",
+    "inputBytes": 297,
+    "originalValid": true,
+    "originalRendered": true,
+    "svgo": {
+      "engineUsed": "svgo",
+      "outputBytes": 268,
+      "reductionPct": 9.764309764309765,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0,
+        "differingPixelPct": 0
+      },
+      "ms": 0.599999999627471
+    },
+    "regex": {
+      "engineUsed": "regex",
+      "outputBytes": 268,
+      "reductionPct": 9.764309764309765,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0,
+        "differingPixelPct": 0
+      },
+      "ms": 0.09999999962747097
+    }
+  },
+  {
+    "file": "018_BSicon_extkSTRr_1_red.svg",
+    "origin": "commons",
+    "inputBytes": 495,
+    "originalValid": true,
+    "originalRendered": true,
+    "svgo": {
+      "engineUsed": "svgo",
+      "outputBytes": 438,
+      "reductionPct": 11.515151515151516,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0,
+        "differingPixelPct": 0
+      },
+      "ms": 1.199999999254942
+    },
+    "regex": {
+      "engineUsed": "regex",
+      "outputBytes": 438,
+      "reductionPct": 11.515151515151516,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0,
+        "differingPixelPct": 0
+      },
+      "ms": 0.19999999925494194
+    }
+  },
+  {
+    "file": "019_BSicon_tSTRr_F.svg",
+    "origin": "commons",
+    "inputBytes": 471,
+    "originalValid": true,
+    "originalRendered": true,
+    "svgo": {
+      "engineUsed": "svgo",
+      "outputBytes": 403,
+      "reductionPct": 14.437367303609342,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 2.4682108561197915,
+        "differingPixelPct": 1.617431640625
+      },
+      "ms": 1
+    },
+    "regex": {
+      "engineUsed": "regex",
+      "outputBytes": 413,
+      "reductionPct": 12.314225053078557,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0,
+        "differingPixelPct": 0
+      },
+      "ms": 0.09999999962747097
+    }
+  },
+  {
+    "file": "020_Thoth_mirror.svg",
+    "origin": "commons",
+    "inputBytes": 43697,
+    "originalValid": true,
+    "originalRendered": true,
+    "svgo": {
+      "engineUsed": "svgo",
+      "outputBytes": 38818,
+      "reductionPct": 11.165526237499142,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0.004755655924479167,
+        "differingPixelPct": 0.00152587890625
+      },
+      "ms": 696.8999999985099
+    },
+    "regex": {
+      "engineUsed": "regex",
+      "outputBytes": 34771,
+      "reductionPct": 20.427031604000277,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0,
+        "differingPixelPct": 0
+      },
+      "ms": 2.800000000745058
+    }
+  },
+  {
+    "file": "021_BSicon_xhINT2_4_orange.svg",
+    "origin": "commons",
+    "inputBytes": 568,
+    "originalValid": true,
+    "originalRendered": true,
+    "svgo": {
+      "engineUsed": "svgo",
+      "outputBytes": 573,
+      "reductionPct": -0.8802816901408451,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0.0002899169921875,
+        "differingPixelPct": 0
+      },
+      "ms": 1.700000001117587
+    },
+    "regex": {
+      "engineUsed": "regex",
+      "outputBytes": 521,
+      "reductionPct": 8.274647887323944,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0,
+        "differingPixelPct": 0
+      },
+      "ms": 0.09999999962747097
+    }
+  },
+  {
+    "file": "022_Endotherme_Reaktion_mit_Aktivierungsenergie.svg",
+    "origin": "commons",
+    "inputBytes": 84073,
+    "originalValid": true,
+    "originalRendered": true,
+    "svgo": {
+      "engineUsed": "svgo",
+      "outputBytes": 34226,
+      "reductionPct": 59.290140711048736,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0.01544189453125,
+        "differingPixelPct": 0
+      },
+      "ms": 78.10000000149012
+    },
+    "regex": {
+      "engineUsed": "regex",
+      "outputBytes": 53392,
+      "reductionPct": 36.49328559704067,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0.0282135009765625,
+        "differingPixelPct": 0.0244140625
+      },
+      "ms": 4.599999999627471
+    }
+  },
+  {
+    "file": "023_BSicon_hHSTaeq_black.svg",
+    "origin": "commons",
+    "inputBytes": 373,
+    "originalValid": true,
+    "originalRendered": true,
+    "svgo": {
+      "engineUsed": "svgo",
+      "outputBytes": 315,
+      "reductionPct": 15.549597855227882,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0,
+        "differingPixelPct": 0
+      },
+      "ms": 1.299999998882413
+    },
+    "regex": {
+      "engineUsed": "regex",
+      "outputBytes": 333,
+      "reductionPct": 10.723860589812332,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0,
+        "differingPixelPct": 0
+      },
+      "ms": 0.09999999962747097
+    }
+  },
+  {
+    "file": "024_DEK_Deutsche_Einheitskurzschrift_-_Verkehrsschrift_-_geblieben.svg",
+    "origin": "commons",
+    "inputBytes": 6054,
+    "originalValid": true,
+    "originalRendered": true,
+    "svgo": {
+      "engineUsed": "svgo",
+      "outputBytes": 2461,
+      "reductionPct": 59.349190617773374,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0.000335693359375,
+        "differingPixelPct": 0
+      },
+      "ms": 5.400000000372529
+    },
+    "regex": {
+      "engineUsed": "regex",
+      "outputBytes": 2943,
+      "reductionPct": 51.38751238850347,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0.0002593994140625,
+        "differingPixelPct": 0
+      },
+      "ms": 0.2999999988824129
+    }
+  },
+  {
+    "file": "025_Military_Symbol_-_Neutral_Unit_Bichrome_1.1x1.1_Frame_-_Special_Operat.svg",
+    "origin": "commons",
+    "inputBytes": 1183,
+    "originalValid": true,
+    "originalRendered": true,
+    "svgo": {
+      "engineUsed": "svgo",
+      "outputBytes": 821,
+      "reductionPct": 30.600169061707522,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0.000244140625,
+        "differingPixelPct": 0
+      },
+      "ms": 2.099999999627471
+    },
+    "regex": {
+      "engineUsed": "regex",
+      "outputBytes": 869,
+      "reductionPct": 26.542688081149617,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0,
+        "differingPixelPct": 0
+      },
+      "ms": 0.10000000149011612
+    }
+  },
+  {
+    "file": "026_Rome_subdivisions_locator_map_-_Q._XI_Portuense.svg",
+    "origin": "commons",
+    "inputBytes": 744588,
+    "originalValid": true,
+    "originalRendered": true,
+    "svgo": {
+      "engineUsed": "svgo",
+      "outputBytes": 436337,
+      "reductionPct": 41.39886756165826,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0.007517496744791667,
+        "differingPixelPct": 0
+      },
+      "ms": 260.59999999962747
+    },
+    "regex": {
+      "engineUsed": "regex",
+      "outputBytes": 486924,
+      "reductionPct": 34.60490902351368,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0.09787495930989583,
+        "differingPixelPct": 0
+      },
+      "ms": 44.80000000074506
+    }
+  },
+  {
+    "file": "027_Noto_Emoji_v2.034_1f9cc.svg",
+    "origin": "commons",
+    "inputBytes": 18380,
+    "originalValid": true,
+    "originalRendered": true,
+    "svgo": {
+      "engineUsed": "svgo",
+      "outputBytes": 15273,
+      "reductionPct": 16.904243743199128,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0.00439453125,
+        "differingPixelPct": 0
+      },
+      "ms": 18.600000001490116
+    },
+    "regex": {
+      "engineUsed": "regex",
+      "outputBytes": 16820,
+      "reductionPct": 8.487486398258977,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0.0032450358072916665,
+        "differingPixelPct": 0
+      },
+      "ms": 1
+    }
+  },
+  {
+    "file": "028_Colorado_316_1946_.svg",
+    "origin": "commons",
+    "inputBytes": 6804,
+    "originalValid": true,
+    "originalRendered": true,
+    "svgo": {
+      "engineUsed": "svgo",
+      "outputBytes": 3911,
+      "reductionPct": 42.5191064079953,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0.1261138916015625,
+        "differingPixelPct": 0.09307861328125
+      },
+      "ms": 6.099999999627471
+    },
+    "regex": {
+      "engineUsed": "regex",
+      "outputBytes": 4992,
+      "reductionPct": 26.63139329805996,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 2.10870361328125,
+        "differingPixelPct": 2.44598388671875
+      },
+      "ms": 0.5
+    }
+  },
+  {
+    "file": "029_Life_expectancy_in_Romania.svg",
+    "origin": "commons",
+    "inputBytes": 32325,
+    "originalValid": true,
+    "originalRendered": true,
+    "svgo": {
+      "engineUsed": "svgo",
+      "outputBytes": 26853,
+      "reductionPct": 16.928074245939676,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0.00022379557291666666,
+        "differingPixelPct": 0
+      },
+      "ms": 52.29999999888241
+    },
+    "regex": {
+      "engineUsed": "regex",
+      "outputBytes": 31960,
+      "reductionPct": 1.1291569992266048,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0,
+        "differingPixelPct": 0
+      },
+      "ms": 3.200000001117587
+    }
+  },
+  {
+    "file": "030_Hong_Kong_Expressway_map.svg",
+    "origin": "commons",
+    "inputBytes": 2728640,
+    "originalValid": true,
+    "originalRendered": true,
+    "svgo": {
+      "engineUsed": "svgo",
+      "outputBytes": 1790271,
+      "reductionPct": 34.389622669168524,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0.037562052408854164,
+        "differingPixelPct": 0
+      },
+      "ms": 8095.700000001118
+    },
+    "regex": {
+      "engineUsed": "regex",
+      "outputBytes": 2231882,
+      "reductionPct": 18.20533305969274,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0.026346842447916668,
+        "differingPixelPct": 0.03662109375
+      },
+      "ms": 140.19999999925494
+    }
+  },
+  {
+    "file": "031_Ux1DA68_F3_R7_NotoSansSignWriting-Regular.svg",
+    "origin": "commons",
+    "inputBytes": 393,
+    "originalValid": true,
+    "originalRendered": true,
+    "svgo": {
+      "engineUsed": "svgo",
+      "outputBytes": 177,
+      "reductionPct": 54.961832061068705,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0,
+        "differingPixelPct": 0
+      },
+      "ms": 0.7999999988824129
+    },
+    "regex": {
+      "engineUsed": "regex",
+      "outputBytes": 195,
+      "reductionPct": 50.38167938931297,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0,
+        "differingPixelPct": 0
+      },
+      "ms": 0.10000000149011612
+    }
+  },
+  {
+    "file": "032_UniAB03_NotoSerifEthiopic-SemiCondensedThin.svg",
+    "origin": "commons",
+    "inputBytes": 718,
+    "originalValid": true,
+    "originalRendered": true,
+    "svgo": {
+      "engineUsed": "svgo",
+      "outputBytes": 458,
+      "reductionPct": 36.211699164345404,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0,
+        "differingPixelPct": 0
+      },
+      "ms": 0.7000000011175871
+    },
+    "regex": {
+      "engineUsed": "regex",
+      "outputBytes": 491,
+      "reductionPct": 31.615598885793872,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0,
+        "differingPixelPct": 0
+      },
+      "ms": 0.09999999962747097
+    }
+  },
+  {
+    "file": "033_BSicon_exldBST_R_ochre.svg",
+    "origin": "commons",
+    "inputBytes": 224,
+    "originalValid": true,
+    "originalRendered": true,
+    "svgo": {
+      "engineUsed": "svgo",
+      "outputBytes": 195,
+      "reductionPct": 12.946428571428573,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0,
+        "differingPixelPct": 0
+      },
+      "ms": 0.6999999992549419
+    },
+    "regex": {
+      "engineUsed": "regex",
+      "outputBytes": 202,
+      "reductionPct": 9.821428571428571,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0,
+        "differingPixelPct": 0
+      },
+      "ms": 0
+    }
+  },
+  {
+    "file": "034_UniFE3D_IBMPlexSansJP-Medm.svg",
+    "origin": "commons",
+    "inputBytes": 396,
+    "originalValid": true,
+    "originalRendered": true,
+    "svgo": {
+      "engineUsed": "svgo",
+      "outputBytes": 181,
+      "reductionPct": 54.292929292929294,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0,
+        "differingPixelPct": 0
+      },
+      "ms": 0.599999999627471
+    },
+    "regex": {
+      "engineUsed": "regex",
+      "outputBytes": 199,
+      "reductionPct": 49.74747474747475,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0,
+        "differingPixelPct": 0
+      },
+      "ms": 0
+    }
+  },
+  {
+    "file": "035_France_road_sign_M10z.svg",
+    "origin": "commons",
+    "inputBytes": 11499,
+    "originalValid": true,
+    "originalRendered": true,
+    "svgo": {
+      "engineUsed": "svgo",
+      "outputBytes": 5469,
+      "reductionPct": 52.439342551526224,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0.0619659423828125,
+        "differingPixelPct": 0.0030517578125
+      },
+      "ms": 11
+    },
+    "regex": {
+      "engineUsed": "regex",
+      "outputBytes": 6914,
+      "reductionPct": 39.873032437603264,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0.9555206298828125,
+        "differingPixelPct": 0.8544921875
+      },
+      "ms": 0.8000000007450581
+    }
+  },
+  {
+    "file": "036_Refugee_population_by_country_or_territory_of_asylum_South_America_202.svg",
+    "origin": "commons",
+    "inputBytes": 152872,
+    "originalValid": true,
+    "originalRendered": true,
+    "svgo": {
+      "engineUsed": "svgo",
+      "outputBytes": 127060,
+      "reductionPct": 16.884714009105657,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0.040049235026041664,
+        "differingPixelPct": 0
+      },
+      "ms": 171.30000000074506
+    },
+    "regex": {
+      "engineUsed": "regex",
+      "outputBytes": 145915,
+      "reductionPct": 4.550866084044167,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0.029261271158854168,
+        "differingPixelPct": 0
+      },
+      "ms": 9.300000000745058
+    }
+  },
+  {
+    "file": "037_GNU_Unifont_-_U_1A2B.svg",
+    "origin": "commons",
+    "inputBytes": 883,
+    "originalValid": true,
+    "originalRendered": true,
+    "svgo": {
+      "engineUsed": "svgo",
+      "outputBytes": 630,
+      "reductionPct": 28.652321630804078,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0.000244140625,
+        "differingPixelPct": 0
+      },
+      "ms": 1.700000001117587
+    },
+    "regex": {
+      "engineUsed": "regex",
+      "outputBytes": 878,
+      "reductionPct": 0.5662514156285391,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 1.8665924072265625,
+        "differingPixelPct": 1.76239013671875
+      },
+      "ms": 0.19999999925494194
+    }
+  },
+  {
+    "file": "038_Road_accident_deaths_per_passenger_kilometers_Africa_2012.svg",
+    "origin": "commons",
+    "inputBytes": 153904,
+    "originalValid": true,
+    "originalRendered": true,
+    "svgo": {
+      "engineUsed": "svgo",
+      "outputBytes": 112029,
+      "reductionPct": 27.208519596631664,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0.037974039713541664,
+        "differingPixelPct": 0
+      },
+      "ms": 242
+    },
+    "regex": {
+      "engineUsed": "regex",
+      "outputBytes": 146966,
+      "reductionPct": 4.508004990123713,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0.059488932291666664,
+        "differingPixelPct": 0
+      },
+      "ms": 7.700000001117587
+    }
+  },
+  {
+    "file": "039_Anxiety_disorders_prevalence_ZMB.svg",
+    "origin": "commons",
+    "inputBytes": 18191,
+    "originalValid": true,
+    "originalRendered": true,
+    "svgo": {
+      "engineUsed": "svgo",
+      "outputBytes": 11383,
+      "reductionPct": 37.425100324336206,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0.0023701985677083335,
+        "differingPixelPct": 0
+      },
+      "ms": 36.40000000037253
+    },
+    "regex": {
+      "engineUsed": "regex",
+      "outputBytes": 16523,
+      "reductionPct": 9.169369468418449,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0,
+        "differingPixelPct": 0
+      },
+      "ms": 0.900000000372529
+    }
+  },
+  {
+    "file": "040_Political_regime_polity_North_America_1856.svg",
+    "origin": "commons",
+    "inputBytes": 150641,
+    "originalValid": true,
+    "originalRendered": true,
+    "svgo": {
+      "engineUsed": "svgo",
+      "outputBytes": 113395,
+      "reductionPct": 24.725008463831227,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0.046574910481770836,
+        "differingPixelPct": 0
+      },
+      "ms": 149
+    },
+    "regex": {
+      "engineUsed": "regex",
+      "outputBytes": 144066,
+      "reductionPct": 4.364681593988356,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0.13733418782552084,
+        "differingPixelPct": 0.00762939453125
+      },
+      "ms": 9.799999998882413
+    }
+  },
+  {
+    "file": "041_Rigorous_and_impartial_public_administration_score_World_2013.svg",
+    "origin": "commons",
+    "inputBytes": 168498,
+    "originalValid": true,
+    "originalRendered": true,
+    "svgo": {
+      "engineUsed": "svgo",
+      "outputBytes": 120097,
+      "reductionPct": 28.724970029317852,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0.0417633056640625,
+        "differingPixelPct": 0
+      },
+      "ms": 168.59999999962747
+    },
+    "regex": {
+      "engineUsed": "regex",
+      "outputBytes": 159685,
+      "reductionPct": 5.230329143372622,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0.06999715169270833,
+        "differingPixelPct": 0
+      },
+      "ms": 8.400000000372529
+    }
+  },
+  {
+    "file": "042_Political_centralization_index_Europe_1853.svg",
+    "origin": "commons",
+    "inputBytes": 162644,
+    "originalValid": true,
+    "originalRendered": true,
+    "svgo": {
+      "engineUsed": "svgo",
+      "outputBytes": 126534,
+      "reductionPct": 22.201864194190993,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0.06271870930989583,
+        "differingPixelPct": 0
+      },
+      "ms": 176
+    },
+    "regex": {
+      "engineUsed": "regex",
+      "outputBytes": 155623,
+      "reductionPct": 4.316790044514399,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0.509033203125,
+        "differingPixelPct": 0.48828125
+      },
+      "ms": 13.400000000372529
+    }
+  },
+  {
+    "file": "043_Per_capita_renewable_freshwater_resources_1961_to_2022_GRC.svg",
+    "origin": "commons",
+    "inputBytes": 16766,
+    "originalValid": true,
+    "originalRendered": true,
+    "svgo": {
+      "engineUsed": "svgo",
+      "outputBytes": 2493,
+      "reductionPct": 85.13062149588453,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0.937042236328125,
+        "differingPixelPct": 0.5340576171875
+      },
+      "ms": 127.5
+    },
+    "regex": {
+      "engineUsed": "regex",
+      "outputBytes": 14591,
+      "reductionPct": 12.97268281044972,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0,
+        "differingPixelPct": 0
+      },
+      "ms": 0.8000000007450581
+    }
+  },
+  {
+    "file": "044_Share_of_the_daily_calorie_supply_that_comes_from_animal_protein_Asia_.svg",
+    "origin": "commons",
+    "inputBytes": 153351,
+    "originalValid": true,
+    "originalRendered": true,
+    "svgo": {
+      "engineUsed": "svgo",
+      "outputBytes": 120534,
+      "reductionPct": 21.39992566073909,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0.049189249674479164,
+        "differingPixelPct": 0
+      },
+      "ms": 206.09999999962747
+    },
+    "regex": {
+      "engineUsed": "regex",
+      "outputBytes": 144923,
+      "reductionPct": 5.495888517192584,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0.09478759765625,
+        "differingPixelPct": 0.0030517578125
+      },
+      "ms": 7.800000000745058
+    }
+  },
+  {
+    "file": "045_Foreign_direct_investment_net_outflows_as_share_of_gdp_1970_to_2024_PR.svg",
+    "origin": "commons",
+    "inputBytes": 20066,
+    "originalValid": true,
+    "originalRendered": true,
+    "svgo": {
+      "engineUsed": "svgo",
+      "outputBytes": 12128,
+      "reductionPct": 39.55945380245191,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0.0015106201171875,
+        "differingPixelPct": 0
+      },
+      "ms": 36
+    },
+    "regex": {
+      "engineUsed": "regex",
+      "outputBytes": 18010,
+      "reductionPct": 10.246187580982758,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0,
+        "differingPixelPct": 0
+      },
+      "ms": 1.400000000372529
+    }
+  },
+  {
+    "file": "046_Share_of_women_in_parliament_ipu_South_America_2008.svg",
+    "origin": "commons",
+    "inputBytes": 150568,
+    "originalValid": true,
+    "originalRendered": true,
+    "svgo": {
+      "engineUsed": "svgo",
+      "outputBytes": 121067,
+      "reductionPct": 19.593140640773605,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0.040095011393229164,
+        "differingPixelPct": 0
+      },
+      "ms": 177.2000000011176
+    },
+    "regex": {
+      "engineUsed": "regex",
+      "outputBytes": 143383,
+      "reductionPct": 4.771930290632804,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0.06685892740885417,
+        "differingPixelPct": 0
+      },
+      "ms": 6.5
+    }
+  },
+  {
+    "file": "047_Share_people_fully_vaccinated_covid_Europe_Aug_1_2021.svg",
+    "origin": "commons",
+    "inputBytes": 161039,
+    "originalValid": true,
+    "originalRendered": true,
+    "svgo": {
+      "engineUsed": "svgo",
+      "outputBytes": 122679,
+      "reductionPct": 23.820316817665287,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0.0634918212890625,
+        "differingPixelPct": 0.0030517578125
+      },
+      "ms": 155.69999999925494
+    },
+    "regex": {
+      "engineUsed": "regex",
+      "outputBytes": 154656,
+      "reductionPct": 3.9636361378299663,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0.000050862630208333336,
+        "differingPixelPct": 0
+      },
+      "ms": 6.800000000745058
+    }
+  },
+  {
+    "file": "048_Total_covid_cases_deaths_per_million_Oceania_Jul_1_2020.svg",
+    "origin": "commons",
+    "inputBytes": 150739,
+    "originalValid": true,
+    "originalRendered": true,
+    "svgo": {
+      "engineUsed": "svgo",
+      "outputBytes": 123621,
+      "reductionPct": 17.99003575716968,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0.0614166259765625,
+        "differingPixelPct": 0
+      },
+      "ms": 236.5
+    },
+    "regex": {
+      "engineUsed": "regex",
+      "outputBytes": 143817,
+      "reductionPct": 4.592043200498876,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0.0000762939453125,
+        "differingPixelPct": 0
+      },
+      "ms": 9.599999999627471
+    }
+  },
+  {
+    "file": "049_Death_rate_from_natural_disasters_AZE.svg",
+    "origin": "commons",
+    "inputBytes": 23583,
+    "originalValid": true,
+    "originalRendered": true,
+    "svgo": {
+      "engineUsed": "svgo",
+      "outputBytes": 2064,
+      "reductionPct": 91.24793283297291,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0.669036865234375,
+        "differingPixelPct": 0.32196044921875
+      },
+      "ms": 172.39999999850988
+    },
+    "regex": {
+      "engineUsed": "regex",
+      "outputBytes": 20522,
+      "reductionPct": 12.979688758851715,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0,
+        "differingPixelPct": 0
+      },
+      "ms": 0.900000000372529
+    }
+  },
+  {
+    "file": "050_BSicon_exWSLgaq_carrot.svg",
+    "origin": "commons",
+    "inputBytes": 762,
+    "originalValid": true,
+    "originalRendered": true,
+    "svgo": {
+      "engineUsed": "svgo",
+      "outputBytes": 623,
+      "reductionPct": 18.241469816272964,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0.0002644856770833333,
+        "differingPixelPct": 0
+      },
+      "ms": 1.800000000745058
+    },
+    "regex": {
+      "engineUsed": "regex",
+      "outputBytes": 703,
+      "reductionPct": 7.742782152230972,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0.0002644856770833333,
+        "differingPixelPct": 0
+      },
+      "ms": 0
+    }
+  },
+  {
+    "file": "051_Madrid-MetroL3-Termometro.svg",
+    "origin": "commons",
+    "inputBytes": 92236,
+    "originalValid": true,
+    "originalRendered": true,
+    "svgo": {
+      "engineUsed": "svgo",
+      "outputBytes": 72590,
+      "reductionPct": 21.299709440999177,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0.0631256103515625,
+        "differingPixelPct": 0.0030517578125
+      },
+      "ms": 105.70000000111759
+    },
+    "regex": {
+      "engineUsed": "regex",
+      "outputBytes": 85704,
+      "reductionPct": 7.081833557396244,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0,
+        "differingPixelPct": 0
+      },
+      "ms": 7.299999998882413
+    }
+  },
+  {
+    "file": "052_Sstday.svg",
+    "origin": "commons",
+    "inputBytes": 7610,
+    "originalValid": true,
+    "originalRendered": true,
+    "svgo": {
+      "engineUsed": "svgo",
+      "outputBytes": 5815,
+      "reductionPct": 23.587385019710908,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0,
+        "differingPixelPct": 0
+      },
+      "ms": 9.799999998882413
+    },
+    "regex": {
+      "engineUsed": "regex",
+      "outputBytes": 7014,
+      "reductionPct": 7.83180026281209,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0.000885009765625,
+        "differingPixelPct": 0
+      },
+      "ms": 0.8000000007450581
+    }
+  },
+  {
+    "file": "053_Mantidactylus_betsileanus_map-fr.svg",
+    "origin": "commons",
+    "inputBytes": 454391,
+    "originalValid": true,
+    "originalRendered": true,
+    "svgo": {
+      "engineUsed": "svgo",
+      "outputBytes": 212163,
+      "reductionPct": 53.3082741515567,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0.2686309814453125,
+        "differingPixelPct": 0.00457763671875
+      },
+      "ms": 308.69999999925494
+    },
+    "regex": {
+      "engineUsed": "regex",
+      "outputBytes": 341505,
+      "reductionPct": 24.84336177433092,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0.06855265299479167,
+        "differingPixelPct": 0.00152587890625
+      },
+      "ms": 28.5
+    }
+  },
+  {
+    "file": "054_Blason_famille_fr_Berthier_de_Grandry_Nivernais_.svg",
+    "origin": "commons",
+    "inputBytes": 53512,
+    "originalValid": true,
+    "originalRendered": true,
+    "svgo": {
+      "engineUsed": "svgo",
+      "outputBytes": 12112,
+      "reductionPct": 77.36582448796531,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0.021067301432291668,
+        "differingPixelPct": 0
+      },
+      "ms": 36.80000000074506
+    },
+    "regex": {
+      "engineUsed": "regex",
+      "outputBytes": 33227,
+      "reductionPct": 37.90738525938107,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0.003753662109375,
+        "differingPixelPct": 0
+      },
+      "ms": 2.699999999254942
+    }
+  },
+  {
+    "file": "055_Blason_ville_fr_Eywiller_Bas-Rhin.svg",
+    "origin": "commons",
+    "inputBytes": 13200,
+    "originalValid": true,
+    "originalRendered": true,
+    "svgo": {
+      "engineUsed": "svgo",
+      "outputBytes": 1946,
+      "reductionPct": 85.25757575757575,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0.0059356689453125,
+        "differingPixelPct": 0
+      },
+      "ms": 6.599999999627471
+    },
+    "regex": {
+      "engineUsed": "regex",
+      "outputBytes": 6259,
+      "reductionPct": 52.583333333333336,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0.009099324544270834,
+        "differingPixelPct": 0
+      },
+      "ms": 0.8000000007450581
+    }
+  },
+  {
+    "file": "056_Population_-_Municipality_code_09019.svg",
+    "origin": "commons",
+    "inputBytes": 12514,
+    "originalValid": true,
+    "originalRendered": true,
+    "svgo": {
+      "engineUsed": "svgo",
+      "outputBytes": 9379,
+      "reductionPct": 25.051941825155826,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0,
+        "differingPixelPct": 0
+      },
+      "ms": 13.799999998882413
+    },
+    "regex": {
+      "engineUsed": "regex",
+      "outputBytes": 10701,
+      "reductionPct": 14.487773693463321,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0,
+        "differingPixelPct": 0
+      },
+      "ms": 0.8000000007450581
+    }
+  },
+  {
+    "file": "057_Population_-_Municipality_code_10126.svg",
+    "origin": "commons",
+    "inputBytes": 12817,
+    "originalValid": true,
+    "originalRendered": true,
+    "svgo": {
+      "engineUsed": "svgo",
+      "outputBytes": 9470,
+      "reductionPct": 26.11375516891628,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0.000020345052083333332,
+        "differingPixelPct": 0
+      },
+      "ms": 16.699999999254942
+    },
+    "regex": {
+      "engineUsed": "regex",
+      "outputBytes": 10792,
+      "reductionPct": 15.799329016150427,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0.000020345052083333332,
+        "differingPixelPct": 0
+      },
+      "ms": 0.900000000372529
+    }
+  },
+  {
+    "file": "058_Diban_nahiyah.svg",
+    "origin": "commons",
+    "inputBytes": 25762,
+    "originalValid": true,
+    "originalRendered": true,
+    "svgo": {
+      "engineUsed": "svgo",
+      "outputBytes": 16329,
+      "reductionPct": 36.61594596692803,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0.014307657877604166,
+        "differingPixelPct": 0
+      },
+      "ms": 19.300000000745058
+    },
+    "regex": {
+      "engineUsed": "regex",
+      "outputBytes": 21557,
+      "reductionPct": 16.322490489868798,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0,
+        "differingPixelPct": 0
+      },
+      "ms": 1.199999999254942
+    }
+  },
+  {
+    "file": "059_BSicon_utdSTR_4.svg",
+    "origin": "commons",
+    "inputBytes": 509,
+    "originalValid": true,
+    "originalRendered": true,
+    "svgo": {
+      "engineUsed": "svgo",
+      "outputBytes": 437,
+      "reductionPct": 14.145383104125736,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 10.064671834309896,
+        "differingPixelPct": 5.59234619140625
+      },
+      "ms": 1.5
+    },
+    "regex": {
+      "engineUsed": "regex",
+      "outputBytes": 447,
+      "reductionPct": 12.180746561886052,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0,
+        "differingPixelPct": 0
+      },
+      "ms": 0.19999999925494194
+    }
+  },
+  {
+    "file": "060_OH-888_1967_.svg",
+    "origin": "commons",
+    "inputBytes": 7657,
+    "originalValid": true,
+    "originalRendered": true,
+    "svgo": {
+      "engineUsed": "svgo",
+      "outputBytes": 2705,
+      "reductionPct": 64.67284837403683,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0.3744964599609375,
+        "differingPixelPct": 0.2960205078125
+      },
+      "ms": 4.300000000745058
+    },
+    "regex": {
+      "engineUsed": "regex",
+      "outputBytes": 4305,
+      "reductionPct": 43.77693613686823,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0.59625244140625,
+        "differingPixelPct": 0.73699951171875
+      },
+      "ms": 0.6999999992549419
+    }
+  },
+  {
+    "file": "061_ABS-6291.0.55.003-LabourForceAustraliaDetailedQuarterly-EmployedPerson.svg",
+    "origin": "commons",
+    "inputBytes": 35877,
+    "originalValid": true,
+    "originalRendered": true,
+    "svgo": {
+      "engineUsed": "svgo",
+      "outputBytes": 16713,
+      "reductionPct": 53.41583744460239,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0.0006561279296875,
+        "differingPixelPct": 0
+      },
+      "ms": 38.70000000111759
+    },
+    "regex": {
+      "engineUsed": "regex",
+      "outputBytes": 34054,
+      "reductionPct": 5.081249825793685,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0,
+        "differingPixelPct": 0
+      },
+      "ms": 0.6999999992549419
+    }
+  },
+  {
+    "file": "062_Maki2-triangle-18.svg",
+    "origin": "commons",
+    "inputBytes": 3335,
+    "originalValid": true,
+    "originalRendered": true,
+    "svgo": {
+      "engineUsed": "svgo",
+      "outputBytes": 1774,
+      "reductionPct": 46.80659670164918,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0.0037994384765625,
+        "differingPixelPct": 0
+      },
+      "ms": 3.699999999254942
+    },
+    "regex": {
+      "engineUsed": "regex",
+      "outputBytes": 2028,
+      "reductionPct": 39.1904047976012,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0.0021820068359375,
+        "differingPixelPct": 0
+      },
+      "ms": 0.40000000037252903
+    }
+  },
+  {
+    "file": "063_BSicon_BST2_deepsky.svg",
+    "origin": "commons",
+    "inputBytes": 335,
+    "originalValid": true,
+    "originalRendered": true,
+    "svgo": {
+      "engineUsed": "svgo",
+      "outputBytes": 300,
+      "reductionPct": 10.44776119402985,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0,
+        "differingPixelPct": 0
+      },
+      "ms": 1.300000000745058
+    },
+    "regex": {
+      "engineUsed": "regex",
+      "outputBytes": 302,
+      "reductionPct": 9.850746268656717,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0,
+        "differingPixelPct": 0
+      },
+      "ms": 0.09999999962747097
+    }
+  },
+  {
+    "file": "064_Language_CoreUI_Icons_v1.0.0_.svg",
+    "origin": "commons",
+    "inputBytes": 992,
+    "originalValid": true,
+    "originalRendered": true,
+    "svgo": {
+      "engineUsed": "svgo",
+      "outputBytes": 744,
+      "reductionPct": 25,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0.0114898681640625,
+        "differingPixelPct": 0.00152587890625
+      },
+      "ms": 1.699999999254942
+    },
+    "regex": {
+      "engineUsed": "regex",
+      "outputBytes": 883,
+      "reductionPct": 10.987903225806452,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0,
+        "differingPixelPct": 0
+      },
+      "ms": 0.2000000011175871
+    }
+  },
+  {
+    "file": "065_DEK_Deutsche_Einheitskurzschrift_-_Verkehrsschrift_-_harmonisch.svg",
+    "origin": "commons",
+    "inputBytes": 8366,
+    "originalValid": true,
+    "originalRendered": true,
+    "svgo": {
+      "engineUsed": "svgo",
+      "outputBytes": 2917,
+      "reductionPct": 65.13267989481234,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0.0081329345703125,
+        "differingPixelPct": 0.00457763671875
+      },
+      "ms": 7.899999998509884
+    },
+    "regex": {
+      "engineUsed": "regex",
+      "outputBytes": 4395,
+      "reductionPct": 47.465933540521156,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0.0015716552734375,
+        "differingPixelPct": 0
+      },
+      "ms": 0.6000000014901161
+    }
+  },
+  {
+    "file": "066_Military_Symbol_-_Unknown_Aligned_Unit_Bichrome_Quatrefoil_Frame_-_CSS.svg",
+    "origin": "commons",
+    "inputBytes": 2316,
+    "originalValid": true,
+    "originalRendered": true,
+    "svgo": {
+      "engineUsed": "svgo",
+      "outputBytes": 1330,
+      "reductionPct": 42.573402417962,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0.007792154947916667,
+        "differingPixelPct": 0
+      },
+      "ms": 2.900000000372529
+    },
+    "regex": {
+      "engineUsed": "regex",
+      "outputBytes": 1652,
+      "reductionPct": 28.670120898100173,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0.0057525634765625,
+        "differingPixelPct": 0.0152587890625
+      },
+      "ms": 0.3999999985098839
+    }
+  },
+  {
+    "file": "067_Unicode_0x2E21.svg",
+    "origin": "commons",
+    "inputBytes": 875,
+    "originalValid": true,
+    "originalRendered": true,
+    "svgo": {
+      "engineUsed": "svgo",
+      "outputBytes": 864,
+      "reductionPct": 1.2571428571428571,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0.002166748046875,
+        "differingPixelPct": 0.00152587890625
+      },
+      "ms": 2.300000000745058
+    },
+    "regex": {
+      "engineUsed": "regex",
+      "outputBytes": 875,
+      "reductionPct": 0,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0,
+        "differingPixelPct": 0
+      },
+      "ms": 0.09999999962747097
+    }
+  },
+  {
+    "file": "068_193347005_Mackenzie.svg",
+    "origin": "commons",
+    "inputBytes": 772824,
+    "originalValid": true,
+    "originalRendered": true,
+    "svgo": {
+      "engineUsed": "svgo",
+      "outputBytes": 412411,
+      "reductionPct": 46.63584464250592,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0.0136260986328125,
+        "differingPixelPct": 0
+      },
+      "ms": 1087.199999999255
+    },
+    "regex": {
+      "engineUsed": "regex",
+      "outputBytes": 723426,
+      "reductionPct": 6.391882239681998,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0.3423055013020833,
+        "differingPixelPct": 0.0030517578125
+      },
+      "ms": 56.80000000074506
+    }
+  },
+  {
+    "file": "069_U2d7b9.svg",
+    "origin": "commons",
+    "inputBytes": 2694,
+    "originalValid": true,
+    "originalRendered": true,
+    "svgo": {
+      "engineUsed": "svgo",
+      "outputBytes": 1288,
+      "reductionPct": 52.19005196733482,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0.0001678466796875,
+        "differingPixelPct": 0
+      },
+      "ms": 14.5
+    },
+    "regex": {
+      "engineUsed": "regex",
+      "outputBytes": 2003,
+      "reductionPct": 25.64959168522643,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0.000091552734375,
+        "differingPixelPct": 0
+      },
+      "ms": 0.19999999925494194
+    }
+  },
+  {
+    "file": "070_U1D82E_F3_R8_NotoSansSignWriting-Regular.svg",
+    "origin": "commons",
+    "inputBytes": 464,
+    "originalValid": true,
+    "originalRendered": true,
+    "svgo": {
+      "engineUsed": "svgo",
+      "outputBytes": 242,
+      "reductionPct": 47.8448275862069,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0,
+        "differingPixelPct": 0
+      },
+      "ms": 1.1000000014901161
+    },
+    "regex": {
+      "engineUsed": "regex",
+      "outputBytes": 263,
+      "reductionPct": 43.31896551724138,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0,
+        "differingPixelPct": 0
+      },
+      "ms": 0.09999999962747097
+    }
+  },
+  {
+    "file": "071_1988_US_house_elections_in_South_Carolina.svg",
+    "origin": "commons",
+    "inputBytes": 239518,
+    "originalValid": true,
+    "originalRendered": true,
+    "svgo": {
+      "engineUsed": "svgo",
+      "outputBytes": 121801,
+      "reductionPct": 49.147454471062716,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0.0020548502604166665,
+        "differingPixelPct": 0
+      },
+      "ms": 87.60000000149012
+    },
+    "regex": {
+      "engineUsed": "regex",
+      "outputBytes": 237443,
+      "reductionPct": 0.8663231990915088,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0,
+        "differingPixelPct": 0
+      },
+      "ms": 16.299999998882413
+    }
+  },
+  {
+    "file": "072_Uni85F7_IBMPlexSansJP-Text.svg",
+    "origin": "commons",
+    "inputBytes": 858,
+    "originalValid": true,
+    "originalRendered": true,
+    "svgo": {
+      "engineUsed": "svgo",
+      "outputBytes": 570,
+      "reductionPct": 33.56643356643357,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0,
+        "differingPixelPct": 0
+      },
+      "ms": 0.7999999988824129
+    },
+    "regex": {
+      "engineUsed": "regex",
+      "outputBytes": 649,
+      "reductionPct": 24.358974358974358,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0,
+        "differingPixelPct": 0
+      },
+      "ms": 0.2000000011175871
+    }
+  },
+  {
+    "file": "073_UniB720_IBMPlexSansKR-ExtLt.svg",
+    "origin": "commons",
+    "inputBytes": 819,
+    "originalValid": true,
+    "originalRendered": true,
+    "svgo": {
+      "engineUsed": "svgo",
+      "outputBytes": 543,
+      "reductionPct": 33.6996336996337,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0,
+        "differingPixelPct": 0
+      },
+      "ms": 0.900000000372529
+    },
+    "regex": {
+      "engineUsed": "regex",
+      "outputBytes": 592,
+      "reductionPct": 27.716727716727718,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0,
+        "differingPixelPct": 0
+      },
+      "ms": 0.09999999962747097
+    }
+  },
+  {
+    "file": "074_U2c6ac.svg",
+    "origin": "commons",
+    "inputBytes": 3881,
+    "originalValid": true,
+    "originalRendered": true,
+    "svgo": {
+      "engineUsed": "svgo",
+      "outputBytes": 1788,
+      "reductionPct": 53.929399639268226,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0.0003204345703125,
+        "differingPixelPct": 0
+      },
+      "ms": 2.099999999627471
+    },
+    "regex": {
+      "engineUsed": "regex",
+      "outputBytes": 2713,
+      "reductionPct": 30.095336253542904,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0.000274658203125,
+        "differingPixelPct": 0
+      },
+      "ms": 0.40000000037252903
+    }
+  },
+  {
+    "file": "075_Uni840A_NotoSansSC-Medium.svg",
+    "origin": "commons",
+    "inputBytes": 1074,
+    "originalValid": true,
+    "originalRendered": true,
+    "svgo": {
+      "engineUsed": "svgo",
+      "outputBytes": 736,
+      "reductionPct": 31.471135940409685,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0,
+        "differingPixelPct": 0
+      },
+      "ms": 1.300000000745058
+    },
+    "regex": {
+      "engineUsed": "regex",
+      "outputBytes": 829,
+      "reductionPct": 22.811918063314714,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0,
+        "differingPixelPct": 0
+      },
+      "ms": 0.19999999925494194
+    }
+  },
+  {
+    "file": "076_OH-782.svg",
+    "origin": "commons",
+    "inputBytes": 5819,
+    "originalValid": true,
+    "originalRendered": true,
+    "svgo": {
+      "engineUsed": "svgo",
+      "outputBytes": 2874,
+      "reductionPct": 50.610070458841726,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0.1188507080078125,
+        "differingPixelPct": 0.0762939453125
+      },
+      "ms": 5.300000000745058
+    },
+    "regex": {
+      "engineUsed": "regex",
+      "outputBytes": 3423,
+      "reductionPct": 41.17545970097955,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0.109954833984375,
+        "differingPixelPct": 0.0701904296875
+      },
+      "ms": 0.5
+    }
+  },
+  {
+    "file": "077_Share-of-population-in-extreme-poverty_Africa_1980.svg",
+    "origin": "commons",
+    "inputBytes": 158345,
+    "originalValid": true,
+    "originalRendered": true,
+    "svgo": {
+      "engineUsed": "svgo",
+      "outputBytes": 73393,
+      "reductionPct": 53.64994158325176,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0.0669708251953125,
+        "differingPixelPct": 0
+      },
+      "ms": 183.19999999925494
+    },
+    "regex": {
+      "engineUsed": "regex",
+      "outputBytes": 150065,
+      "reductionPct": 5.2290883829612556,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0,
+        "differingPixelPct": 0
+      },
+      "ms": 12.600000001490116
+    }
+  },
+  {
+    "file": "078_Share_of_the_population_with_access_to_electricity_Africa_1998.svg",
+    "origin": "commons",
+    "inputBytes": 153730,
+    "originalValid": true,
+    "originalRendered": true,
+    "svgo": {
+      "engineUsed": "svgo",
+      "outputBytes": 71850,
+      "reductionPct": 53.262212970792945,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0.068939208984375,
+        "differingPixelPct": 0
+      },
+      "ms": 181.7999999988824
+    },
+    "regex": {
+      "engineUsed": "regex",
+      "outputBytes": 146544,
+      "reductionPct": 4.674429194041501,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0,
+        "differingPixelPct": 0
+      },
+      "ms": 6.900000000372529
+    }
+  },
+  {
+    "file": "079_Share_of_the_population_with_access_to_electricity_South_America_1993..svg",
+    "origin": "commons",
+    "inputBytes": 125177,
+    "originalValid": true,
+    "originalRendered": true,
+    "svgo": {
+      "engineUsed": "svgo",
+      "outputBytes": 59877,
+      "reductionPct": 52.16613275601748,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0.060826619466145836,
+        "differingPixelPct": 0
+      },
+      "ms": 126.69999999925494
+    },
+    "regex": {
+      "engineUsed": "regex",
+      "outputBytes": 117956,
+      "reductionPct": 5.7686316176294365,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0,
+        "differingPixelPct": 0
+      },
+      "ms": 8.5
+    }
+  },
+  {
+    "file": "080_Women_married_by_age_18_World_2006.svg",
+    "origin": "commons",
+    "inputBytes": 166626,
+    "originalValid": true,
+    "originalRendered": true,
+    "svgo": {
+      "engineUsed": "svgo",
+      "outputBytes": 104691,
+      "reductionPct": 37.17006949695726,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0.1291351318359375,
+        "differingPixelPct": 0
+      },
+      "ms": 159.7999999988824
+    },
+    "regex": {
+      "engineUsed": "regex",
+      "outputBytes": 160018,
+      "reductionPct": 3.9657676473059427,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0.08950297037760417,
+        "differingPixelPct": 0.00152587890625
+      },
+      "ms": 13.200000001117587
+    }
+  },
+  {
+    "file": "081_Census_based_on_population_register_recently_completed_North_America_1.svg",
+    "origin": "commons",
+    "inputBytes": 149468,
+    "originalValid": true,
+    "originalRendered": true,
+    "svgo": {
+      "engineUsed": "svgo",
+      "outputBytes": 116216,
+      "reductionPct": 22.24690234699066,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0.0350799560546875,
+        "differingPixelPct": 0
+      },
+      "ms": 162.2000000011176
+    },
+    "regex": {
+      "engineUsed": "regex",
+      "outputBytes": 143135,
+      "reductionPct": 4.237027323574276,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0.14181009928385416,
+        "differingPixelPct": 0
+      },
+      "ms": 6.599999999627471
+    }
+  },
+  {
+    "file": "082_Gender_of_the_head_of_state_Asia_1802.svg",
+    "origin": "commons",
+    "inputBytes": 152657,
+    "originalValid": true,
+    "originalRendered": true,
+    "svgo": {
+      "engineUsed": "svgo",
+      "outputBytes": 118411,
+      "reductionPct": 22.433298178268927,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0.0352783203125,
+        "differingPixelPct": 0
+      },
+      "ms": 155.69999999925494
+    },
+    "regex": {
+      "engineUsed": "regex",
+      "outputBytes": 144297,
+      "reductionPct": 5.47632928722561,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0.0814208984375,
+        "differingPixelPct": 0
+      },
+      "ms": 8.700000001117587
+    }
+  },
+  {
+    "file": "083_Judicial_corruption_score_Europe_2024.svg",
+    "origin": "commons",
+    "inputBytes": 160565,
+    "originalValid": true,
+    "originalRendered": true,
+    "svgo": {
+      "engineUsed": "svgo",
+      "outputBytes": 126468,
+      "reductionPct": 21.235636658051256,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0.033152262369791664,
+        "differingPixelPct": 0
+      },
+      "ms": 151
+    },
+    "regex": {
+      "engineUsed": "regex",
+      "outputBytes": 153763,
+      "reductionPct": 4.236290598822907,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0.4079538981119792,
+        "differingPixelPct": 0.225830078125
+      },
+      "ms": 8.300000000745058
+    }
+  },
+  {
+    "file": "084_The_rise_and_fall_of_the_share_of_employment_in_industry_18702018_Ocea.svg",
+    "origin": "commons",
+    "inputBytes": 152474,
+    "originalValid": true,
+    "originalRendered": true,
+    "svgo": {
+      "engineUsed": "svgo",
+      "outputBytes": 123294,
+      "reductionPct": 19.137689048624683,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0.046910603841145836,
+        "differingPixelPct": 0
+      },
+      "ms": 188.09999999962747
+    },
+    "regex": {
+      "engineUsed": "regex",
+      "outputBytes": 145633,
+      "reductionPct": 4.4866665792200635,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0.030248006184895832,
+        "differingPixelPct": 0
+      },
+      "ms": 13
+    }
+  },
+  {
+    "file": "085_Maize_yields_1866_to_2024_VNM.svg",
+    "origin": "commons",
+    "inputBytes": 20984,
+    "originalValid": true,
+    "originalRendered": true,
+    "svgo": {
+      "engineUsed": "svgo",
+      "outputBytes": 12399,
+      "reductionPct": 40.91212352268395,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0.0025533040364583335,
+        "differingPixelPct": 0
+      },
+      "ms": 58.90000000037253
+    },
+    "regex": {
+      "engineUsed": "regex",
+      "outputBytes": 18654,
+      "reductionPct": 11.103698055661457,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0,
+        "differingPixelPct": 0
+      },
+      "ms": 1.400000000372529
+    }
+  },
+  {
+    "file": "086_Children_born_per_woman_South_America_1967.svg",
+    "origin": "commons",
+    "inputBytes": 151702,
+    "originalValid": true,
+    "originalRendered": true,
+    "svgo": {
+      "engineUsed": "svgo",
+      "outputBytes": 121279,
+      "reductionPct": 20.05444885367365,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0.0522613525390625,
+        "differingPixelPct": 0
+      },
+      "ms": 173.60000000149012
+    },
+    "regex": {
+      "engineUsed": "regex",
+      "outputBytes": 144927,
+      "reductionPct": 4.465992538002136,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0.0368804931640625,
+        "differingPixelPct": 0
+      },
+      "ms": 12.899999998509884
+    }
+  },
+  {
+    "file": "087_Child_mortality_rate_including_un_projections_through_2100_South_Ameri.svg",
+    "origin": "commons",
+    "inputBytes": 156049,
+    "originalValid": true,
+    "originalRendered": true,
+    "svgo": {
+      "engineUsed": "svgo",
+      "outputBytes": 118869,
+      "reductionPct": 23.82584957289057,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0.039377848307291664,
+        "differingPixelPct": 0
+      },
+      "ms": 197.59999999962747
+    },
+    "regex": {
+      "engineUsed": "regex",
+      "outputBytes": 147750,
+      "reductionPct": 5.318201334196311,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 3.182856241861979,
+        "differingPixelPct": 8.77227783203125
+      },
+      "ms": 6.300000000745058
+    }
+  },
+  {
+    "file": "088_Death_rates_from_drug_use_disorders_1980_to_2023_BHR.svg",
+    "origin": "commons",
+    "inputBytes": 20159,
+    "originalValid": true,
+    "originalRendered": true,
+    "svgo": {
+      "engineUsed": "svgo",
+      "outputBytes": 12579,
+      "reductionPct": 37.601071481720325,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0.0023040771484375,
+        "differingPixelPct": 0
+      },
+      "ms": 31.09999999962747
+    },
+    "regex": {
+      "engineUsed": "regex",
+      "outputBytes": 18160,
+      "reductionPct": 9.916166476511732,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0,
+        "differingPixelPct": 0
+      },
+      "ms": 1.099999999627471
+    }
+  },
+  {
+    "file": "089_Deaths_due_to_alcohol_use_1990_to_2023_QAT.svg",
+    "origin": "commons",
+    "inputBytes": 18081,
+    "originalValid": true,
+    "originalRendered": true,
+    "svgo": {
+      "engineUsed": "svgo",
+      "outputBytes": 11271,
+      "reductionPct": 37.66384602621537,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0.00225830078125,
+        "differingPixelPct": 0
+      },
+      "ms": 24.5
+    },
+    "regex": {
+      "engineUsed": "regex",
+      "outputBytes": 16385,
+      "reductionPct": 9.380012167468614,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0,
+        "differingPixelPct": 0
+      },
+      "ms": 0.8000000007450581
+    }
+  },
+  {
+    "file": "090_Deaths_from_fires_and_burns_who_2000_to_2021_THA.svg",
+    "origin": "commons",
+    "inputBytes": 16338,
+    "originalValid": true,
+    "originalRendered": true,
+    "svgo": {
+      "engineUsed": "svgo",
+      "outputBytes": 10114,
+      "reductionPct": 38.095238095238095,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0.0025533040364583335,
+        "differingPixelPct": 0
+      },
+      "ms": 20
+    },
+    "regex": {
+      "engineUsed": "regex",
+      "outputBytes": 14882,
+      "reductionPct": 8.911739502999144,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0,
+        "differingPixelPct": 0
+      },
+      "ms": 0.7999999988824129
+    }
+  },
+  {
+    "file": "091_Coat_of_arms_of_Francesco_Antonio_Soddu_archbishop_.svg",
+    "origin": "commons",
+    "inputBytes": 55590,
+    "originalValid": true,
+    "originalRendered": true,
+    "svgo": {
+      "engineUsed": "svgo",
+      "outputBytes": 56266,
+      "reductionPct": -1.2160460514481022,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0.011973063151041666,
+        "differingPixelPct": 0.0030517578125
+      },
+      "ms": 577.6000000014901
+    },
+    "regex": {
+      "engineUsed": "regex",
+      "outputBytes": 55534,
+      "reductionPct": 0.10073754272351143,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0.9732513427734375,
+        "differingPixelPct": 1.35040283203125
+      },
+      "ms": 3
+    }
+  },
+  {
+    "file": "092_Co2_international_aviation_South_America_2014.svg",
+    "origin": "commons",
+    "inputBytes": 150022,
+    "originalValid": true,
+    "originalRendered": true,
+    "svgo": {
+      "engineUsed": "svgo",
+      "outputBytes": 120630,
+      "reductionPct": 19.591793203663464,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0.06855265299479167,
+        "differingPixelPct": 0
+      },
+      "ms": 163
+    },
+    "regex": {
+      "engineUsed": "regex",
+      "outputBytes": 143039,
+      "reductionPct": 4.6546506512378185,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0.11700439453125,
+        "differingPixelPct": 0.00152587890625
+      },
+      "ms": 8.800000000745058
+    }
+  },
+  {
+    "file": "093_Covid_19_testing_policy_North_America_Oct_5_2020.svg",
+    "origin": "commons",
+    "inputBytes": 151005,
+    "originalValid": true,
+    "originalRendered": true,
+    "svgo": {
+      "engineUsed": "svgo",
+      "outputBytes": 116243,
+      "reductionPct": 23.020429787093143,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0.08656819661458333,
+        "differingPixelPct": 0
+      },
+      "ms": 176
+    },
+    "regex": {
+      "engineUsed": "regex",
+      "outputBytes": 144247,
+      "reductionPct": 4.475348498394093,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0.13960774739583334,
+        "differingPixelPct": 0.0030517578125
+      },
+      "ms": 12.599999999627471
+    }
+  },
+  {
+    "file": "094_Biweekly_covid_cases_per_million_people_North_America_Jan_12_2023.svg",
+    "origin": "commons",
+    "inputBytes": 150697,
+    "originalValid": true,
+    "originalRendered": true,
+    "svgo": {
+      "engineUsed": "svgo",
+      "outputBytes": 117209,
+      "reductionPct": 22.22207475928519,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0.059687296549479164,
+        "differingPixelPct": 0
+      },
+      "ms": 190.80000000074506
+    },
+    "regex": {
+      "engineUsed": "regex",
+      "outputBytes": 144306,
+      "reductionPct": 4.240960337631141,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0.0000762939453125,
+        "differingPixelPct": 0
+      },
+      "ms": 10.099999999627471
+    }
+  },
+  {
+    "file": "095_Biweekly_covid_deaths_per_million_people_North_America_Feb_28_2020.svg",
+    "origin": "commons",
+    "inputBytes": 150812,
+    "originalValid": true,
+    "originalRendered": true,
+    "svgo": {
+      "engineUsed": "svgo",
+      "outputBytes": 117258,
+      "reductionPct": 22.248892661061454,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0.062449137369791664,
+        "differingPixelPct": 0
+      },
+      "ms": 142.09999999962747
+    },
+    "regex": {
+      "engineUsed": "regex",
+      "outputBytes": 144455,
+      "reductionPct": 4.215181815770628,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0.0000762939453125,
+        "differingPixelPct": 0
+      },
+      "ms": 6.099999999627471
+    }
+  },
+  {
+    "file": "096_Covid_containment_and_health_index_Jan_1_2020_to_Dec_31_2022_NOR.svg",
+    "origin": "commons",
+    "inputBytes": 39549,
+    "originalValid": true,
+    "originalRendered": true,
+    "svgo": {
+      "engineUsed": "svgo",
+      "outputBytes": 10797,
+      "reductionPct": 72.69968899340058,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0.031977335611979164,
+        "differingPixelPct": 0
+      },
+      "ms": 19.199999999254942
+    },
+    "regex": {
+      "engineUsed": "regex",
+      "outputBytes": 38517,
+      "reductionPct": 2.6094212243040276,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0,
+        "differingPixelPct": 0
+      },
+      "ms": 1.800000000745058
+    }
+  },
+  {
+    "file": "097_Weekly_icu_admissions_covid_World_Jun_2_2024.svg",
+    "origin": "commons",
+    "inputBytes": 167935,
+    "originalValid": true,
+    "originalRendered": true,
+    "svgo": {
+      "engineUsed": "svgo",
+      "outputBytes": 95228,
+      "reductionPct": 43.294727126566826,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0.056421915690104164,
+        "differingPixelPct": 0
+      },
+      "ms": 128.90000000037253
+    },
+    "regex": {
+      "engineUsed": "regex",
+      "outputBytes": 161891,
+      "reductionPct": 3.5990115223151813,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0,
+        "differingPixelPct": 0
+      },
+      "ms": 6.399999998509884
+    }
+  },
+  {
+    "file": "098_Covid_world_unvaccinated_people_Asia_Jan_21_2022.svg",
+    "origin": "commons",
+    "inputBytes": 155000,
+    "originalValid": true,
+    "originalRendered": true,
+    "svgo": {
+      "engineUsed": "svgo",
+      "outputBytes": 119894,
+      "reductionPct": 22.649032258064516,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0.10581461588541667,
+        "differingPixelPct": 0
+      },
+      "ms": 189.80000000074506
+    },
+    "regex": {
+      "engineUsed": "regex",
+      "outputBytes": 146203,
+      "reductionPct": 5.675483870967741,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0,
+        "differingPixelPct": 0
+      },
+      "ms": 7.599999999627471
+    }
+  },
+  {
+    "file": "099_Codex_icon_largerText_color-subtle_v2.6_.svg",
+    "origin": "commons",
+    "inputBytes": 303,
+    "originalValid": true,
+    "originalRendered": true,
+    "svgo": {
+      "engineUsed": "svgo",
+      "outputBytes": 259,
+      "reductionPct": 14.521452145214523,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0.07373046875,
+        "differingPixelPct": 0.03662109375
+      },
+      "ms": 0.7000000011175871
+    },
+    "regex": {
+      "engineUsed": "regex",
+      "outputBytes": 281,
+      "reductionPct": 7.2607260726072615,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0.0741119384765625,
+        "differingPixelPct": 0.03662109375
+      },
+      "ms": 0.09999999962747097
+    }
+  },
+  {
+    "file": "100_1926_Saxon_Landtag_Elections_edit_.svg",
+    "origin": "commons",
+    "inputBytes": 7672,
+    "originalValid": true,
+    "originalRendered": true,
+    "svgo": {
+      "engineUsed": "svgo",
+      "outputBytes": 5391,
+      "reductionPct": 29.731491136600624,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0,
+        "differingPixelPct": 0
+      },
+      "ms": 12.300000000745058
+    },
+    "regex": {
+      "engineUsed": "regex",
+      "outputBytes": 5527,
+      "reductionPct": 27.958811261730972,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0,
+        "differingPixelPct": 0
+      },
+      "ms": 0.5
+    }
+  },
+  {
+    "file": "101_Map_of_North_Dakota_highlighting_Grant_County.svg",
+    "origin": "commons",
+    "inputBytes": 42117,
+    "originalValid": true,
+    "originalRendered": true,
+    "svgo": {
+      "engineUsed": "svgo",
+      "outputBytes": 35536,
+      "reductionPct": 15.625519386471021,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0.0024515787760416665,
+        "differingPixelPct": 0
+      },
+      "ms": 93.79999999888241
+    },
+    "regex": {
+      "engineUsed": "regex",
+      "outputBytes": 36495,
+      "reductionPct": 13.348529097514067,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0,
+        "differingPixelPct": 0
+      },
+      "ms": 2.800000000745058
+    }
+  },
+  {
+    "file": "102_Logo_78.svg",
+    "origin": "commons",
+    "inputBytes": 52192,
+    "originalValid": true,
+    "originalRendered": true,
+    "svgo": {
+      "engineUsed": "svgo",
+      "outputBytes": 30074,
+      "reductionPct": 42.37814224402207,
+      "valid": true,
+      "hasViewBox": false,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0.0012563069661458333,
+        "differingPixelPct": 0
+      },
+      "ms": 12.5
+    },
+    "regex": {
+      "engineUsed": "regex",
+      "outputBytes": 40211,
+      "reductionPct": 22.95562538320049,
+      "valid": true,
+      "hasViewBox": false,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0.176605224609375,
+        "differingPixelPct": 0.04119873046875
+      },
+      "ms": 2.599999999627471
+    }
+  },
+  {
+    "file": "103_Gvba5.svg",
+    "origin": "commons",
+    "inputBytes": 692,
+    "originalValid": true,
+    "originalRendered": true,
+    "svgo": {
+      "engineUsed": "svgo",
+      "outputBytes": 478,
+      "reductionPct": 30.924855491329478,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0,
+        "differingPixelPct": 0
+      },
+      "ms": 2.199999999254942
+    },
+    "regex": {
+      "engineUsed": "regex",
+      "outputBytes": 539,
+      "reductionPct": 22.109826589595375,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0,
+        "differingPixelPct": 0
+      },
+      "ms": 0.10000000149011612
+    }
+  },
+  {
+    "file": "104_Map_-_NL_-_Amsterdam_-_Stadsdeel_Binnenstad_-_Buurt_05_Haarlemmerbuurt.svg",
+    "origin": "commons",
+    "inputBytes": 86038,
+    "originalValid": true,
+    "originalRendered": true,
+    "svgo": {
+      "engineUsed": "svgo",
+      "outputBytes": 38239,
+      "reductionPct": 55.55568469745926,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0.09923807779947917,
+        "differingPixelPct": 0.0030517578125
+      },
+      "ms": 53.19999999925494
+    },
+    "regex": {
+      "engineUsed": "regex",
+      "outputBytes": 69664,
+      "reductionPct": 19.03112578163137,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0.6056315104166666,
+        "differingPixelPct": 0.03509521484375
+      },
+      "ms": 4.300000000745058
+    }
+  },
+  {
+    "file": "105_Arctic_orthographic_projection_.svg",
+    "origin": "commons",
+    "inputBytes": 337257,
+    "originalValid": true,
+    "originalRendered": true,
+    "svgo": {
+      "engineUsed": "svgo",
+      "outputBytes": 184134,
+      "reductionPct": 45.40246755441696,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0.0035196940104166665,
+        "differingPixelPct": 0
+      },
+      "ms": 505.5
+    },
+    "regex": {
+      "engineUsed": "regex",
+      "outputBytes": 271405,
+      "reductionPct": 19.52576225252552,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0.0035349527994791665,
+        "differingPixelPct": 0
+      },
+      "ms": 15.599999999627471
+    }
+  },
+  {
+    "file": "106_Antic_escut_municipal_de_Durro.svg",
+    "origin": "commons",
+    "inputBytes": 89946,
+    "originalValid": true,
+    "originalRendered": true,
+    "svgo": {
+      "engineUsed": "svgo",
+      "outputBytes": 41509,
+      "reductionPct": 53.85119960865408,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0.08617655436197917,
+        "differingPixelPct": 0.115966796875
+      },
+      "ms": 44.69999999925494
+    },
+    "regex": {
+      "engineUsed": "regex",
+      "outputBytes": 68777,
+      "reductionPct": 23.535232250461387,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 1.5015462239583333,
+        "differingPixelPct": 3.31573486328125
+      },
+      "ms": 5.5
+    }
+  },
+  {
+    "file": "107_Gallery_KINO_Logotype.svg",
+    "origin": "commons",
+    "inputBytes": 6204,
+    "originalValid": true,
+    "originalRendered": true,
+    "svgo": {
+      "engineUsed": "svgo",
+      "outputBytes": 4797,
+      "reductionPct": 22.678916827852998,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0.319488525390625,
+        "differingPixelPct": 0.0152587890625
+      },
+      "ms": 4.599999999627471
+    },
+    "regex": {
+      "engineUsed": "regex",
+      "outputBytes": 5733,
+      "reductionPct": 7.591876208897485,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0,
+        "differingPixelPct": 0
+      },
+      "ms": 0.30000000074505806
+    }
+  },
+  {
+    "file": "108_Periodic_table_zh-tw.svg",
+    "origin": "commons",
+    "inputBytes": 30149,
+    "originalValid": true,
+    "originalRendered": true,
+    "svgo": {
+      "engineUsed": "svgo",
+      "outputBytes": 35870,
+      "reductionPct": -18.975753756343494,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 12.8529052734375,
+        "differingPixelPct": 8.0841064453125
+      },
+      "ms": 83.70000000111759
+    },
+    "regex": {
+      "engineUsed": "regex",
+      "outputBytes": 29553,
+      "reductionPct": 1.976848320010614,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0,
+        "differingPixelPct": 0
+      },
+      "ms": 1
+    }
+  },
+  {
+    "file": "109_Anarchist_flags_and_stars-jp.svg",
+    "origin": "commons",
+    "inputBytes": 18047,
+    "originalValid": true,
+    "originalRendered": true,
+    "svgo": {
+      "engineUsed": "svgo",
+      "outputBytes": 10940,
+      "reductionPct": 39.38050645536654,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0.112457275390625,
+        "differingPixelPct": 0
+      },
+      "ms": 22.90000000037253
+    },
+    "regex": {
+      "engineUsed": "regex",
+      "outputBytes": 12309,
+      "reductionPct": 31.794758131545407,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0.009521484375,
+        "differingPixelPct": 0
+      },
+      "ms": 1.699999999254942
+    }
+  },
+  {
+    "file": "110_Gambia_Divisions_hi.svg",
+    "origin": "commons",
+    "inputBytes": 5030,
+    "originalValid": true,
+    "originalRendered": true,
+    "svgo": {
+      "engineUsed": "svgo",
+      "outputBytes": 2892,
+      "reductionPct": 42.50497017892644,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0.0008188883463541666,
+        "differingPixelPct": 0
+      },
+      "ms": 4.5
+    },
+    "regex": {
+      "engineUsed": "regex",
+      "outputBytes": 3268,
+      "reductionPct": 35.02982107355865,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0,
+        "differingPixelPct": 0
+      },
+      "ms": 0.5
+    }
+  },
+  {
+    "file": "111_ABS-6202.0-LabourForceAustralia-LabourForceStatusFor1564YearOldsBySex_.svg",
+    "origin": "commons",
+    "inputBytes": 81993,
+    "originalValid": true,
+    "originalRendered": true,
+    "svgo": {
+      "engineUsed": "svgo",
+      "outputBytes": 46190,
+      "reductionPct": 43.665922700718355,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0.00009663899739583333,
+        "differingPixelPct": 0
+      },
+      "ms": 92.90000000037253
+    },
+    "regex": {
+      "engineUsed": "regex",
+      "outputBytes": 77455,
+      "reductionPct": 5.534618808922713,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0,
+        "differingPixelPct": 0
+      },
+      "ms": 2.199999999254942
+    }
+  },
+  {
+    "file": "112_Dumbell_483790_-_The_Noun_Project.svg",
+    "origin": "commons",
+    "inputBytes": 17392,
+    "originalValid": true,
+    "originalRendered": true,
+    "svgo": {
+      "engineUsed": "svgo",
+      "outputBytes": 3520,
+      "reductionPct": 79.7608095676173,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0.075714111328125,
+        "differingPixelPct": 0.05340576171875
+      },
+      "ms": 5.599999999627471
+    },
+    "regex": {
+      "engineUsed": "regex",
+      "outputBytes": 12275,
+      "reductionPct": 29.421573137074517,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0.0215606689453125,
+        "differingPixelPct": 0.006103515625
+      },
+      "ms": 1.300000000745058
+    }
+  },
+  {
+    "file": "113_Tram_map_of_Olsztyn.svg",
+    "origin": "commons",
+    "inputBytes": 63515,
+    "originalValid": true,
+    "originalRendered": true,
+    "svgo": {
+      "engineUsed": "svgo",
+      "outputBytes": 41003,
+      "reductionPct": 35.44359600094466,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0.0018870035807291667,
+        "differingPixelPct": 0
+      },
+      "ms": 96.69999999925494
+    },
+    "regex": {
+      "engineUsed": "regex",
+      "outputBytes": 48746,
+      "reductionPct": 23.252774935054713,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0.0011240641276041667,
+        "differingPixelPct": 0
+      },
+      "ms": 3.699999999254942
+    }
+  },
+  {
+    "file": "114_BSicon_exhINTACC3_1_pink.svg",
+    "origin": "commons",
+    "inputBytes": 980,
+    "originalValid": true,
+    "originalRendered": true,
+    "svgo": {
+      "engineUsed": "svgo",
+      "outputBytes": 942,
+      "reductionPct": 3.877551020408163,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0.0004475911458333333,
+        "differingPixelPct": 0
+      },
+      "ms": 1.800000000745058
+    },
+    "regex": {
+      "engineUsed": "regex",
+      "outputBytes": 893,
+      "reductionPct": 8.877551020408163,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0.036127726236979164,
+        "differingPixelPct": 0.02593994140625
+      },
+      "ms": 0.19999999925494194
+    }
+  },
+  {
+    "file": "115_Military_Symbol_-_Neutral_Unit_Monochrome_Dark_1.1x1.1_Frame_-_Aviatio.svg",
+    "origin": "commons",
+    "inputBytes": 1001,
+    "originalValid": true,
+    "originalRendered": true,
+    "svgo": {
+      "engineUsed": "svgo",
+      "outputBytes": 789,
+      "reductionPct": 21.178821178821178,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0,
+        "differingPixelPct": 0
+      },
+      "ms": 1.700000001117587
+    },
+    "regex": {
+      "engineUsed": "regex",
+      "outputBytes": 802,
+      "reductionPct": 19.88011988011988,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0,
+        "differingPixelPct": 0
+      },
+      "ms": 0.19999999925494194
+    }
+  },
+  {
+    "file": "116_DEK_Deutsche_Einheitskurzschrift_-_Verkehrsschrift_-_fl_ssigem.svg",
+    "origin": "commons",
+    "inputBytes": 7741,
+    "originalValid": true,
+    "originalRendered": true,
+    "svgo": {
+      "engineUsed": "svgo",
+      "outputBytes": 3714,
+      "reductionPct": 52.02170262240021,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0.003753662109375,
+        "differingPixelPct": 0
+      },
+      "ms": 8
+    },
+    "regex": {
+      "engineUsed": "regex",
+      "outputBytes": 4208,
+      "reductionPct": 45.640098178529904,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0.00341796875,
+        "differingPixelPct": 0
+      },
+      "ms": 0.7000000011175871
+    }
+  },
+  {
+    "file": "117_Dppbz.svg",
+    "origin": "commons",
+    "inputBytes": 13169,
+    "originalValid": true,
+    "originalRendered": true,
+    "svgo": {
+      "engineUsed": "svgo",
+      "outputBytes": 3676,
+      "reductionPct": 72.08595945022401,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0.1129302978515625,
+        "differingPixelPct": 0.0152587890625
+      },
+      "ms": 10.100000001490116
+    },
+    "regex": {
+      "engineUsed": "regex",
+      "outputBytes": 11906,
+      "reductionPct": 9.590705444604755,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0,
+        "differingPixelPct": 0
+      },
+      "ms": 0.599999999627471
+    }
+  },
+  {
+    "file": "118_Kita-ku_in_Saitama_City.svg",
+    "origin": "commons",
+    "inputBytes": 18827,
+    "originalValid": true,
+    "originalRendered": true,
+    "svgo": {
+      "engineUsed": "svgo",
+      "outputBytes": 11913,
+      "reductionPct": 36.723854039411485,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0.059417724609375,
+        "differingPixelPct": 0
+      },
+      "ms": 19
+    },
+    "regex": {
+      "engineUsed": "regex",
+      "outputBytes": 12521,
+      "reductionPct": 33.494449460880645,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0,
+        "differingPixelPct": 0
+      },
+      "ms": 1.599999999627471
+    }
+  },
+  {
+    "file": "119_Ecuaci_n_Potencia_t_rmica_de_entrada.svg",
+    "origin": "commons",
+    "inputBytes": 6731,
+    "originalValid": true,
+    "originalRendered": true,
+    "svgo": {
+      "engineUsed": "svgo",
+      "outputBytes": 4840,
+      "reductionPct": 28.093893923636905,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0.017120361328125,
+        "differingPixelPct": 0
+      },
+      "ms": 5.699999999254942
+    },
+    "regex": {
+      "engineUsed": "regex",
+      "outputBytes": 6602,
+      "reductionPct": 1.9165057198038924,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0,
+        "differingPixelPct": 0
+      },
+      "ms": 0.6999999992549419
+    }
+  },
+  {
+    "file": "120_Sumero-Akkadian_cuneiform_U121C7_MesZL_766.svg",
+    "origin": "commons",
+    "inputBytes": 3352,
+    "originalValid": true,
+    "originalRendered": true,
+    "svgo": {
+      "engineUsed": "svgo",
+      "outputBytes": 2731,
+      "reductionPct": 18.526252983293556,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0,
+        "differingPixelPct": 0
+      },
+      "ms": 3.800000000745058
+    },
+    "regex": {
+      "engineUsed": "regex",
+      "outputBytes": 2887,
+      "reductionPct": 13.872315035799524,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0,
+        "differingPixelPct": 0
+      },
+      "ms": 0.30000000074505806
+    }
+  },
+  {
+    "file": "121_ESP_PO-253.svg",
+    "origin": "commons",
+    "inputBytes": 3094,
+    "originalValid": true,
+    "originalRendered": true,
+    "svgo": {
+      "engineUsed": "svgo",
+      "outputBytes": 2940,
+      "reductionPct": 4.97737556561086,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0.00006103515625,
+        "differingPixelPct": 0
+      },
+      "ms": 2.099999999627471
+    },
+    "regex": {
+      "engineUsed": "regex",
+      "outputBytes": 3081,
+      "reductionPct": 0.42016806722689076,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0,
+        "differingPixelPct": 0
+      },
+      "ms": 0.2000000011175871
+    }
+  },
+  {
+    "file": "122_Uni5A5B_NotoSansSC-ExtraLight.svg",
+    "origin": "commons",
+    "inputBytes": 1171,
+    "originalValid": true,
+    "originalRendered": true,
+    "svgo": {
+      "engineUsed": "svgo",
+      "outputBytes": 826,
+      "reductionPct": 29.461998292058073,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0.00048828125,
+        "differingPixelPct": 0
+      },
+      "ms": 0.900000000372529
+    },
+    "regex": {
+      "engineUsed": "regex",
+      "outputBytes": 916,
+      "reductionPct": 21.77625960717336,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0,
+        "differingPixelPct": 0
+      },
+      "ms": 0.09999999962747097
+    }
+  },
+  {
+    "file": "123_Uni5548_NotoSansSC-Light.svg",
+    "origin": "commons",
+    "inputBytes": 683,
+    "originalValid": true,
+    "originalRendered": true,
+    "svgo": {
+      "engineUsed": "svgo",
+      "outputBytes": 407,
+      "reductionPct": 40.4099560761347,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0,
+        "differingPixelPct": 0
+      },
+      "ms": 0.8000000007450581
+    },
+    "regex": {
+      "engineUsed": "regex",
+      "outputBytes": 477,
+      "reductionPct": 30.161054172767205,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0,
+        "differingPixelPct": 0
+      },
+      "ms": 0.09999999962747097
+    }
+  },
+  {
+    "file": "124_Uni6570_NotoSansSC-Light.svg",
+    "origin": "commons",
+    "inputBytes": 1424,
+    "originalValid": true,
+    "originalRendered": true,
+    "svgo": {
+      "engineUsed": "svgo",
+      "outputBytes": 1054,
+      "reductionPct": 25.98314606741573,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0,
+        "differingPixelPct": 0
+      },
+      "ms": 0.900000000372529
+    },
+    "regex": {
+      "engineUsed": "regex",
+      "outputBytes": 1150,
+      "reductionPct": 19.241573033707866,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0,
+        "differingPixelPct": 0
+      },
+      "ms": 0.09999999962747097
+    }
+  },
+  {
+    "file": "125_Municipal_council_Nova_Friburgo_RJ_Brazil_2016_election.svg",
+    "origin": "commons",
+    "inputBytes": 3917,
+    "originalValid": true,
+    "originalRendered": true,
+    "svgo": {
+      "engineUsed": "svgo",
+      "outputBytes": 2145,
+      "reductionPct": 45.2387030890988,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0,
+        "differingPixelPct": 0
+      },
+      "ms": 5.200000001117587
+    },
+    "regex": {
+      "engineUsed": "regex",
+      "outputBytes": 2399,
+      "reductionPct": 38.754148583099315,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0,
+        "differingPixelPct": 0
+      },
+      "ms": 0.2999999988824129
+    }
+  },
+  {
+    "file": "126_Uni4A10_NotoSansSC-Medium.svg",
+    "origin": "commons",
+    "inputBytes": 851,
+    "originalValid": true,
+    "originalRendered": true,
+    "svgo": {
+      "engineUsed": "svgo",
+      "outputBytes": 543,
+      "reductionPct": 36.19271445358402,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0,
+        "differingPixelPct": 0
+      },
+      "ms": 0.900000000372529
+    },
+    "regex": {
+      "engineUsed": "regex",
+      "outputBytes": 637,
+      "reductionPct": 25.146886016451237,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0,
+        "differingPixelPct": 0
+      },
+      "ms": 0.09999999962747097
+    }
+  },
+  {
+    "file": "127_Uni5515_NotoSansSC-Regular.svg",
+    "origin": "commons",
+    "inputBytes": 580,
+    "originalValid": true,
+    "originalRendered": true,
+    "svgo": {
+      "engineUsed": "svgo",
+      "outputBytes": 318,
+      "reductionPct": 45.17241379310345,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0,
+        "differingPixelPct": 0
+      },
+      "ms": 0.6999999992549419
+    },
+    "regex": {
+      "engineUsed": "regex",
+      "outputBytes": 380,
+      "reductionPct": 34.48275862068966,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0,
+        "differingPixelPct": 0
+      },
+      "ms": 0.19999999925494194
+    }
+  },
+  {
+    "file": "128_Uni047C_CMUSansSerif-BoldOblique.svg",
+    "origin": "commons",
+    "inputBytes": 1579,
+    "originalValid": true,
+    "originalRendered": true,
+    "svgo": {
+      "engineUsed": "svgo",
+      "outputBytes": 1223,
+      "reductionPct": 22.54591513616213,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0,
+        "differingPixelPct": 0
+      },
+      "ms": 1
+    },
+    "regex": {
+      "engineUsed": "regex",
+      "outputBytes": 1287,
+      "reductionPct": 18.492716909436353,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0,
+        "differingPixelPct": 0
+      },
+      "ms": 0.19999999925494194
+    }
+  },
+  {
+    "file": "129_Reins_International_Logo.svg",
+    "origin": "commons",
+    "inputBytes": 32611,
+    "originalValid": true,
+    "originalRendered": true,
+    "svgo": {
+      "engineUsed": "svgo",
+      "outputBytes": 21813,
+      "reductionPct": 33.111526785440496,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0.115264892578125,
+        "differingPixelPct": 0
+      },
+      "ms": 40.69999999925494
+    },
+    "regex": {
+      "engineUsed": "regex",
+      "outputBytes": 27088,
+      "reductionPct": 16.93600318910797,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0.0012664794921875,
+        "differingPixelPct": 0
+      },
+      "ms": 2.300000000745058
+    }
+  },
+  {
+    "file": "130_Durham_RR_20.svg",
+    "origin": "commons",
+    "inputBytes": 3827,
+    "originalValid": true,
+    "originalRendered": true,
+    "svgo": {
+      "engineUsed": "svgo",
+      "outputBytes": 3260,
+      "reductionPct": 14.815782597334726,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0.0000152587890625,
+        "differingPixelPct": 0
+      },
+      "ms": 2.400000000372529
+    },
+    "regex": {
+      "engineUsed": "regex",
+      "outputBytes": 3702,
+      "reductionPct": 3.2662660047034233,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0,
+        "differingPixelPct": 0
+      },
+      "ms": 0.19999999925494194
+    }
+  },
+  {
+    "file": "131_Oil_share_energy_Asia_1966.svg",
+    "origin": "commons",
+    "inputBytes": 162259,
+    "originalValid": true,
+    "originalRendered": true,
+    "svgo": {
+      "engineUsed": "svgo",
+      "outputBytes": 87178,
+      "reductionPct": 46.27231771427163,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0.055964152018229164,
+        "differingPixelPct": 0
+      },
+      "ms": 146
+    },
+    "regex": {
+      "engineUsed": "regex",
+      "outputBytes": 153864,
+      "reductionPct": 5.173827029625476,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0,
+        "differingPixelPct": 0
+      },
+      "ms": 7.800000000745058
+    }
+  },
+  {
+    "file": "132_Labor_productivity_per_hour_pennworldtable_1983_to_2023_VNM.svg",
+    "origin": "commons",
+    "inputBytes": 21403,
+    "originalValid": true,
+    "originalRendered": true,
+    "svgo": {
+      "engineUsed": "svgo",
+      "outputBytes": 14321,
+      "reductionPct": 33.088819324393775,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0.0024820963541666665,
+        "differingPixelPct": 0
+      },
+      "ms": 36
+    },
+    "regex": {
+      "engineUsed": "regex",
+      "outputBytes": 20371,
+      "reductionPct": 4.821753959725273,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0,
+        "differingPixelPct": 0
+      },
+      "ms": 1
+    }
+  },
+  {
+    "file": "133_Women_civil_liberties_index_South_America_2005.svg",
+    "origin": "commons",
+    "inputBytes": 152639,
+    "originalValid": true,
+    "originalRendered": true,
+    "svgo": {
+      "engineUsed": "svgo",
+      "outputBytes": 122642,
+      "reductionPct": 19.652251390535838,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0.0645294189453125,
+        "differingPixelPct": 0
+      },
+      "ms": 180.69999999925494
+    },
+    "regex": {
+      "engineUsed": "regex",
+      "outputBytes": 145892,
+      "reductionPct": 4.420233361067617,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0,
+        "differingPixelPct": 0
+      },
+      "ms": 8.300000000745058
+    }
+  },
+  {
+    "file": "134_GNU_Unifont_-_U_2E8F.svg",
+    "origin": "commons",
+    "inputBytes": 974,
+    "originalValid": true,
+    "originalRendered": true,
+    "svgo": {
+      "engineUsed": "svgo",
+      "outputBytes": 630,
+      "reductionPct": 35.318275154004105,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0.0131988525390625,
+        "differingPixelPct": 0.018310546875
+      },
+      "ms": 1.900000000372529
+    },
+    "regex": {
+      "engineUsed": "regex",
+      "outputBytes": 969,
+      "reductionPct": 0.5133470225872689,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 2.6674652099609375,
+        "differingPixelPct": 2.4383544921875
+      },
+      "ms": 0.09999999962747097
+    }
+  },
+  {
+    "file": "135_Share_of_children_with_diarrhea_receiving_treatment_1986_to_2021_COG.s.svg",
+    "origin": "commons",
+    "inputBytes": 15222,
+    "originalValid": true,
+    "originalRendered": true,
+    "svgo": {
+      "engineUsed": "svgo",
+      "outputBytes": 10281,
+      "reductionPct": 32.45959795033504,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0.0019378662109375,
+        "differingPixelPct": 0
+      },
+      "ms": 24
+    },
+    "regex": {
+      "engineUsed": "regex",
+      "outputBytes": 14358,
+      "reductionPct": 5.675995270003941,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0,
+        "differingPixelPct": 0
+      },
+      "ms": 1.099999999627471
+    }
+  },
+  {
+    "file": "136_GNU_Unifont_-_U_71E6.svg",
+    "origin": "commons",
+    "inputBytes": 1679,
+    "originalValid": true,
+    "originalRendered": true,
+    "svgo": {
+      "engineUsed": "svgo",
+      "outputBytes": 1184,
+      "reductionPct": 29.48183442525313,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0.017578125,
+        "differingPixelPct": 0.01678466796875
+      },
+      "ms": 1.599999999627471
+    },
+    "regex": {
+      "engineUsed": "regex",
+      "outputBytes": 1674,
+      "reductionPct": 0.29779630732578916,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 4.207550048828125,
+        "differingPixelPct": 4.13970947265625
+      },
+      "ms": 0.30000000074505806
+    }
+  },
+  {
+    "file": "137_Ph_ben_Flagge.svg",
+    "origin": "commons",
+    "inputBytes": 26295,
+    "originalValid": true,
+    "originalRendered": true,
+    "svgo": {
+      "engineUsed": "svgo",
+      "outputBytes": 19662,
+      "reductionPct": 25.225328009127214,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0.014994303385416666,
+        "differingPixelPct": 0.00152587890625
+      },
+      "ms": 141
+    },
+    "regex": {
+      "engineUsed": "regex",
+      "outputBytes": 22768,
+      "reductionPct": 13.413196425175888,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0,
+        "differingPixelPct": 0
+      },
+      "ms": 1.5
+    }
+  },
+  {
+    "file": "138_Sunflower_seed_yield_Europe_1976.svg",
+    "origin": "commons",
+    "inputBytes": 160604,
+    "originalValid": true,
+    "originalRendered": true,
+    "svgo": {
+      "engineUsed": "svgo",
+      "outputBytes": 118149,
+      "reductionPct": 26.43458444372494,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0.0507659912109375,
+        "differingPixelPct": 0
+      },
+      "ms": 161.7999999988824
+    },
+    "regex": {
+      "engineUsed": "regex",
+      "outputBytes": 153458,
+      "reductionPct": 4.449453313740629,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0.18364461263020834,
+        "differingPixelPct": 0.030517578125
+      },
+      "ms": 6.800000000745058
+    }
+  },
+  {
+    "file": "139_Manuskrip_Isolated_Vector_Al_Quran_Hs._Or._15230_Staatsbibliothek_zu_B.svg",
+    "origin": "commons",
+    "inputBytes": 1459130,
+    "originalValid": true,
+    "originalRendered": true,
+    "svgo": {
+      "engineUsed": "svgo",
+      "outputBytes": 1265407,
+      "reductionPct": 13.276610034746733,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0.07422892252604167,
+        "differingPixelPct": 0
+      },
+      "ms": 1319.5999999996275
+    },
+    "regex": {
+      "engineUsed": "regex",
+      "outputBytes": 1410031,
+      "reductionPct": 3.3649503471246565,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0,
+        "differingPixelPct": 0
+      },
+      "ms": 117.20000000111759
+    }
+  },
+  {
+    "file": "140_Low_carbon_elec_per_capita_Oceania_2002.svg",
+    "origin": "commons",
+    "inputBytes": 154285,
+    "originalValid": true,
+    "originalRendered": true,
+    "svgo": {
+      "engineUsed": "svgo",
+      "outputBytes": 126085,
+      "reductionPct": 18.2778623975111,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0.08667500813802083,
+        "differingPixelPct": 0.01068115234375
+      },
+      "ms": 336
+    },
+    "regex": {
+      "engineUsed": "regex",
+      "outputBytes": 146886,
+      "reductionPct": 4.795670350325696,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0.048884073893229164,
+        "differingPixelPct": 0.00457763671875
+      },
+      "ms": 15.199999999254942
+    }
+  },
+  {
+    "file": "141_Hivaids_deaths_and_averted_due_to_art_South_America_1994.svg",
+    "origin": "commons",
+    "inputBytes": 151725,
+    "originalValid": true,
+    "originalRendered": true,
+    "svgo": {
+      "engineUsed": "svgo",
+      "outputBytes": 118347,
+      "reductionPct": 21.999011369253584,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0.0286712646484375,
+        "differingPixelPct": 0
+      },
+      "ms": 234.90000000037253
+    },
+    "regex": {
+      "engineUsed": "regex",
+      "outputBytes": 144874,
+      "reductionPct": 4.515406162464986,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0.09899393717447917,
+        "differingPixelPct": 0
+      },
+      "ms": 12.199999999254942
+    }
+  },
+  {
+    "file": "142_Deaths_from_aids_un_South_America_2017.svg",
+    "origin": "commons",
+    "inputBytes": 150419,
+    "originalValid": true,
+    "originalRendered": true,
+    "svgo": {
+      "engineUsed": "svgo",
+      "outputBytes": 120587,
+      "reductionPct": 19.83260093472234,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0.034784952799479164,
+        "differingPixelPct": 0
+      },
+      "ms": 220.39999999850988
+    },
+    "regex": {
+      "engineUsed": "regex",
+      "outputBytes": 143663,
+      "reductionPct": 4.4914538721837,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0.10046895345052083,
+        "differingPixelPct": 0.0030517578125
+      },
+      "ms": 12.800000000745058
+    }
+  },
+  {
+    "file": "143_Modeled_female_employment_to_population_ratio_1991_to_2025_ITA.svg",
+    "origin": "commons",
+    "inputBytes": 22236,
+    "originalValid": true,
+    "originalRendered": true,
+    "svgo": {
+      "engineUsed": "svgo",
+      "outputBytes": 14636,
+      "reductionPct": 34.17880913833423,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0.0016123453776041667,
+        "differingPixelPct": 0
+      },
+      "ms": 49.69999999925494
+    },
+    "regex": {
+      "engineUsed": "regex",
+      "outputBytes": 20356,
+      "reductionPct": 8.454758050008994,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0,
+        "differingPixelPct": 0
+      },
+      "ms": 1.700000001117587
+    }
+  },
+  {
+    "file": "144_Homicidesghe_2000_to_2021_BEL.svg",
+    "origin": "commons",
+    "inputBytes": 16064,
+    "originalValid": true,
+    "originalRendered": true,
+    "svgo": {
+      "engineUsed": "svgo",
+      "outputBytes": 10149,
+      "reductionPct": 36.8214641434263,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0.0023752848307291665,
+        "differingPixelPct": 0
+      },
+      "ms": 30
+    },
+    "regex": {
+      "engineUsed": "regex",
+      "outputBytes": 14628,
+      "reductionPct": 8.939243027888446,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0,
+        "differingPixelPct": 0
+      },
+      "ms": 1
+    }
+  },
+  {
+    "file": "145_Debt_relief_covid_North_America_Jun_18_2021.svg",
+    "origin": "commons",
+    "inputBytes": 149361,
+    "originalValid": true,
+    "originalRendered": true,
+    "svgo": {
+      "engineUsed": "svgo",
+      "outputBytes": 117715,
+      "reductionPct": 21.187592477286575,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0.04931640625,
+        "differingPixelPct": 0
+      },
+      "ms": 202.2000000011176
+    },
+    "regex": {
+      "engineUsed": "regex",
+      "outputBytes": 143321,
+      "reductionPct": 4.043893653631135,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0.000035603841145833336,
+        "differingPixelPct": 0
+      },
+      "ms": 10.199999999254942
+    }
+  },
+  {
+    "file": "146_Biweekly_covid_deaths_OWID_EUR.svg",
+    "origin": "commons",
+    "inputBytes": 65778,
+    "originalValid": true,
+    "originalRendered": true,
+    "svgo": {
+      "engineUsed": "svgo",
+      "outputBytes": 24093,
+      "reductionPct": 63.372252120769865,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0.011678059895833334,
+        "differingPixelPct": 0
+      },
+      "ms": 49.09999999962747
+    },
+    "regex": {
+      "engineUsed": "regex",
+      "outputBytes": 64715,
+      "reductionPct": 1.616041837696494,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0,
+        "differingPixelPct": 0
+      },
+      "ms": 4
+    }
+  },
+  {
+    "file": "147_Current_covid_patients_hospital_World_Dec_9_2022.svg",
+    "origin": "commons",
+    "inputBytes": 167689,
+    "originalValid": true,
+    "originalRendered": true,
+    "svgo": {
+      "engineUsed": "svgo",
+      "outputBytes": 101261,
+      "reductionPct": 39.61380889623052,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0.056818644205729164,
+        "differingPixelPct": 0
+      },
+      "ms": 237
+    },
+    "regex": {
+      "engineUsed": "regex",
+      "outputBytes": 161548,
+      "reductionPct": 3.662136454985121,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0.0000762939453125,
+        "differingPixelPct": 0
+      },
+      "ms": 9.800000000745058
+    }
+  },
+  {
+    "file": "148_Flag_of_the_United_States_Red_Ensign_.svg",
+    "origin": "commons",
+    "inputBytes": 13910,
+    "originalValid": true,
+    "originalRendered": true,
+    "svgo": {
+      "engineUsed": "svgo",
+      "outputBytes": 7178,
+      "reductionPct": 48.396836808051766,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0.0031789143880208335,
+        "differingPixelPct": 0
+      },
+      "ms": 9.700000001117587
+    },
+    "regex": {
+      "engineUsed": "regex",
+      "outputBytes": 12407,
+      "reductionPct": 10.805176132278936,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0,
+        "differingPixelPct": 0
+      },
+      "ms": 1
+    }
+  },
+  {
+    "file": "149_Weekly_covid_cases_South_America_Jul_3_2025.svg",
+    "origin": "commons",
+    "inputBytes": 149834,
+    "originalValid": true,
+    "originalRendered": true,
+    "svgo": {
+      "engineUsed": "svgo",
+      "outputBytes": 122705,
+      "reductionPct": 18.106037347998452,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0.0483551025390625,
+        "differingPixelPct": 0
+      },
+      "ms": 211.90000000037253
+    },
+    "regex": {
+      "engineUsed": "regex",
+      "outputBytes": 143028,
+      "reductionPct": 4.542360211967911,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0,
+        "differingPixelPct": 0
+      },
+      "ms": 6.5
+    }
+  },
+  {
+    "file": "150_Weekly_covid_cases_Asia_Mar_25_2022.svg",
+    "origin": "commons",
+    "inputBytes": 153457,
+    "originalValid": true,
+    "originalRendered": true,
+    "svgo": {
+      "engineUsed": "svgo",
+      "outputBytes": 121210,
+      "reductionPct": 21.01370416468457,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0.0578155517578125,
+        "differingPixelPct": 0
+      },
+      "ms": 194.09999999962747
+    },
+    "regex": {
+      "engineUsed": "regex",
+      "outputBytes": 145306,
+      "reductionPct": 5.311585655916641,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0,
+        "differingPixelPct": 0
+      },
+      "ms": 9.5
+    }
+  },
+  {
+    "file": "151_NY-273.svg",
+    "origin": "commons",
+    "inputBytes": 7297,
+    "originalValid": true,
+    "originalRendered": true,
+    "svgo": {
+      "engineUsed": "svgo",
+      "outputBytes": 3147,
+      "reductionPct": 56.872687405783196,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0.1183319091796875,
+        "differingPixelPct": 0.0518798828125
+      },
+      "ms": 3
+    },
+    "regex": {
+      "engineUsed": "regex",
+      "outputBytes": 5454,
+      "reductionPct": 25.256954912977935,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0.005584716796875,
+        "differingPixelPct": 0
+      },
+      "ms": 0.5
+    }
+  },
+  {
+    "file": "152_Carte_Champion_Namur_.svg",
+    "origin": "commons",
+    "inputBytes": 85489,
+    "originalValid": true,
+    "originalRendered": true,
+    "svgo": {
+      "engineUsed": "svgo",
+      "outputBytes": 40648,
+      "reductionPct": 52.45236229222473,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0.004740397135416667,
+        "differingPixelPct": 0
+      },
+      "ms": 59
+    },
+    "regex": {
+      "engineUsed": "regex",
+      "outputBytes": 59238,
+      "reductionPct": 30.706874568657955,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0.004221598307291667,
+        "differingPixelPct": 0
+      },
+      "ms": 5.100000001490116
+    }
+  },
+  {
+    "file": "153_Cercleste.svg",
+    "origin": "commons",
+    "inputBytes": 14142,
+    "originalValid": true,
+    "originalRendered": true,
+    "svgo": {
+      "engineUsed": "svgo",
+      "outputBytes": 8894,
+      "reductionPct": 37.10931975675293,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0.035807291666666664,
+        "differingPixelPct": 0
+      },
+      "ms": 13.199999999254942
+    },
+    "regex": {
+      "engineUsed": "regex",
+      "outputBytes": 12119,
+      "reductionPct": 14.30490736812332,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0,
+        "differingPixelPct": 0
+      },
+      "ms": 1.300000000745058
+    }
+  },
+  {
+    "file": "154_Ochsenfurt_in_W_.svg",
+    "origin": "commons",
+    "inputBytes": 1690939,
+    "originalValid": true,
+    "originalRendered": false,
+    "svgo": {
+      "engineUsed": "svgo",
+      "outputBytes": 634369,
+      "reductionPct": 62.48421734905871,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": false,
+      "diff": null,
+      "ms": 1386.9000000003725
+    },
+    "regex": {
+      "engineUsed": "regex",
+      "outputBytes": 882286,
+      "reductionPct": 47.82271861965452,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": false,
+      "diff": null,
+      "ms": 69.09999999962747
+    }
+  },
+  {
+    "file": "155_Amatan_en_Chiapas.svg",
+    "origin": "commons",
+    "inputBytes": 119145,
+    "originalValid": true,
+    "originalRendered": true,
+    "svgo": {
+      "engineUsed": "svgo",
+      "outputBytes": 69009,
+      "reductionPct": 42.079818708296614,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0.013509114583333334,
+        "differingPixelPct": 0
+      },
+      "ms": 131.2000000011176
+    },
+    "regex": {
+      "engineUsed": "regex",
+      "outputBytes": 74890,
+      "reductionPct": 37.14381635821898,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0.0225067138671875,
+        "differingPixelPct": 0
+      },
+      "ms": 9.299999998882413
+    }
+  },
+  {
+    "file": "156_Seven_Wonders_of_the_World_timelineC.svg",
+    "origin": "commons",
+    "inputBytes": 49879,
+    "originalValid": true,
+    "originalRendered": true,
+    "svgo": {
+      "engineUsed": "svgo",
+      "outputBytes": 10407,
+      "reductionPct": 79.13550792918863,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0.016947428385416668,
+        "differingPixelPct": 0
+      },
+      "ms": 40.5
+    },
+    "regex": {
+      "engineUsed": "regex",
+      "outputBytes": 31883,
+      "reductionPct": 36.07931193488241,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0.007080078125,
+        "differingPixelPct": 0.01068115234375
+      },
+      "ms": 3.299999998882413
+    }
+  },
+  {
+    "file": "157_Shuowen_Seal_Radical_446.svg",
+    "origin": "commons",
+    "inputBytes": 1263,
+    "originalValid": true,
+    "originalRendered": true,
+    "svgo": {
+      "engineUsed": "svgo",
+      "outputBytes": 1081,
+      "reductionPct": 14.410134600158353,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0.000091552734375,
+        "differingPixelPct": 0
+      },
+      "ms": 1.5
+    },
+    "regex": {
+      "engineUsed": "regex",
+      "outputBytes": 1193,
+      "reductionPct": 5.542359461599366,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0.0001068115234375,
+        "differingPixelPct": 0
+      },
+      "ms": 0.2000000011175871
+    }
+  },
+  {
+    "file": "158_Lithuania_road_sign_318.svg",
+    "origin": "commons",
+    "inputBytes": 59002,
+    "originalValid": true,
+    "originalRendered": true,
+    "svgo": {
+      "engineUsed": "svgo",
+      "outputBytes": 3876,
+      "reductionPct": 93.43073116165553,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0.0315399169921875,
+        "differingPixelPct": 0.0152587890625
+      },
+      "ms": 14
+    },
+    "regex": {
+      "engineUsed": "regex",
+      "outputBytes": 33698,
+      "reductionPct": 42.88668180739636,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0.002410888671875,
+        "differingPixelPct": 0
+      },
+      "ms": 4.400000000372529
+    }
+  },
+  {
+    "file": "159_Phenacetine_Synthesis_BAYER_1888_V1.svg",
+    "origin": "commons",
+    "inputBytes": 74263,
+    "originalValid": true,
+    "originalRendered": true,
+    "svgo": {
+      "engineUsed": "svgo",
+      "outputBytes": 35432,
+      "reductionPct": 52.28848821081831,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0.1187896728515625,
+        "differingPixelPct": 0.03662109375
+      },
+      "ms": 123.80000000074506
+    },
+    "regex": {
+      "engineUsed": "regex",
+      "outputBytes": 54538,
+      "reductionPct": 26.561006153804723,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0.003753662109375,
+        "differingPixelPct": 0
+      },
+      "ms": 5.099999999627471
+    }
+  },
+  {
+    "file": "160_Coats_of_arms_of_Siena.svg",
+    "origin": "commons",
+    "inputBytes": 3704,
+    "originalValid": true,
+    "originalRendered": true,
+    "svgo": {
+      "engineUsed": "svgo",
+      "outputBytes": 1149,
+      "reductionPct": 68.97948164146868,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0,
+        "differingPixelPct": 0
+      },
+      "ms": 3.599999999627471
+    },
+    "regex": {
+      "engineUsed": "regex",
+      "outputBytes": 1320,
+      "reductionPct": 64.36285097192224,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0,
+        "differingPixelPct": 0
+      },
+      "ms": 0.40000000037252903
+    }
+  },
+  {
+    "file": "161_Senado_de_Bolivia_elecciones_1980.svg",
+    "origin": "commons",
+    "inputBytes": 1991,
+    "originalValid": true,
+    "originalRendered": true,
+    "svgo": {
+      "engineUsed": "svgo",
+      "outputBytes": 1434,
+      "reductionPct": 27.975891511803113,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0,
+        "differingPixelPct": 0
+      },
+      "ms": 3.799999998882413
+    },
+    "regex": {
+      "engineUsed": "regex",
+      "outputBytes": 1488,
+      "reductionPct": 25.26368658965344,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0,
+        "differingPixelPct": 0
+      },
+      "ms": 0.2000000011175871
+    }
+  },
+  {
+    "file": "162_Owner_Mr_David_Redvers.svg",
+    "origin": "commons",
+    "inputBytes": 15819,
+    "originalValid": true,
+    "originalRendered": true,
+    "svgo": {
+      "engineUsed": "svgo",
+      "outputBytes": 12424,
+      "reductionPct": 21.46153359883684,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0.0095977783203125,
+        "differingPixelPct": 0
+      },
+      "ms": 12.300000000745058
+    },
+    "regex": {
+      "engineUsed": "regex",
+      "outputBytes": 14757,
+      "reductionPct": 6.713445856248815,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0.00020853678385416666,
+        "differingPixelPct": 0
+      },
+      "ms": 1
+    }
+  },
+  {
+    "file": "163_ACC-j29749.svg",
+    "origin": "commons",
+    "inputBytes": 1160,
+    "originalValid": true,
+    "originalRendered": true,
+    "svgo": {
+      "engineUsed": "svgo",
+      "outputBytes": 769,
+      "reductionPct": 33.706896551724135,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0,
+        "differingPixelPct": 0
+      },
+      "ms": 1.5
+    },
+    "regex": {
+      "engineUsed": "regex",
+      "outputBytes": 802,
+      "reductionPct": 30.862068965517242,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0,
+        "differingPixelPct": 0
+      },
+      "ms": 0.30000000074505806
+    }
+  },
+  {
+    "file": "164_Structure_of_avenanthramide.svg",
+    "origin": "commons",
+    "inputBytes": 19561,
+    "originalValid": true,
+    "originalRendered": true,
+    "svgo": {
+      "engineUsed": "svgo",
+      "outputBytes": 10712,
+      "reductionPct": 45.23797351873626,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 6.67376708984375,
+        "differingPixelPct": 4.57763671875
+      },
+      "ms": 28.199999999254942
+    },
+    "regex": {
+      "engineUsed": "regex",
+      "outputBytes": 12001,
+      "reductionPct": 38.64833086243035,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0.01361083984375,
+        "differingPixelPct": 0.00457763671875
+      },
+      "ms": 1.400000000372529
+    }
+  },
+  {
+    "file": "165_BSicon_xtXBHF-Rq_teal.svg",
+    "origin": "commons",
+    "inputBytes": 383,
+    "originalValid": true,
+    "originalRendered": true,
+    "svgo": {
+      "engineUsed": "svgo",
+      "outputBytes": 338,
+      "reductionPct": 11.74934725848564,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0,
+        "differingPixelPct": 0
+      },
+      "ms": 1.400000000372529
+    },
+    "regex": {
+      "engineUsed": "regex",
+      "outputBytes": 340,
+      "reductionPct": 11.22715404699739,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0,
+        "differingPixelPct": 0
+      },
+      "ms": 0.09999999962747097
+    }
+  },
+  {
+    "file": "166_BSicon_exhkACC3_l_yellow.svg",
+    "origin": "commons",
+    "inputBytes": 1125,
+    "originalValid": true,
+    "originalRendered": true,
+    "svgo": {
+      "engineUsed": "svgo",
+      "outputBytes": 983,
+      "reductionPct": 12.622222222222224,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0.00006103515625,
+        "differingPixelPct": 0
+      },
+      "ms": 2.200000001117587
+    },
+    "regex": {
+      "engineUsed": "regex",
+      "outputBytes": 1031,
+      "reductionPct": 8.355555555555554,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0,
+        "differingPixelPct": 0
+      },
+      "ms": 0.09999999962747097
+    }
+  },
+  {
+    "file": "167_BSicon_xtINTACC2_sky.svg",
+    "origin": "commons",
+    "inputBytes": 1006,
+    "originalValid": true,
+    "originalRendered": true,
+    "svgo": {
+      "engineUsed": "svgo",
+      "outputBytes": 889,
+      "reductionPct": 11.630218687872764,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0.4155782063802083,
+        "differingPixelPct": 0.5523681640625
+      },
+      "ms": 1.900000000372529
+    },
+    "regex": {
+      "engineUsed": "regex",
+      "outputBytes": 906,
+      "reductionPct": 9.940357852882704,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0.049509684244791664,
+        "differingPixelPct": 0.048828125
+      },
+      "ms": 0.19999999925494194
+    }
+  },
+  {
+    "file": "168_BSicon_tINTACC2_r_cyan.svg",
+    "origin": "commons",
+    "inputBytes": 1008,
+    "originalValid": true,
+    "originalRendered": true,
+    "svgo": {
+      "engineUsed": "svgo",
+      "outputBytes": 892,
+      "reductionPct": 11.507936507936508,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0.4656575520833333,
+        "differingPixelPct": 0.55999755859375
+      },
+      "ms": 1.900000000372529
+    },
+    "regex": {
+      "engineUsed": "regex",
+      "outputBytes": 909,
+      "reductionPct": 9.821428571428571,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0.06451416015625,
+        "differingPixelPct": 0.08697509765625
+      },
+      "ms": 0.19999999925494194
+    }
+  },
+  {
+    "file": "169_BSicon_tHSTACCl_green.svg",
+    "origin": "commons",
+    "inputBytes": 832,
+    "originalValid": true,
+    "originalRendered": true,
+    "svgo": {
+      "engineUsed": "svgo",
+      "outputBytes": 739,
+      "reductionPct": 11.177884615384617,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0,
+        "differingPixelPct": 0
+      },
+      "ms": 2.200000001117587
+    },
+    "regex": {
+      "engineUsed": "regex",
+      "outputBytes": 760,
+      "reductionPct": 8.653846153846153,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0.057179768880208336,
+        "differingPixelPct": 0.067138671875
+      },
+      "ms": 0.19999999925494194
+    }
+  },
+  {
+    "file": "170_Typeface_specimen_Courier_Prime_Code.svg",
+    "origin": "commons",
+    "inputBytes": 85784,
+    "originalValid": true,
+    "originalRendered": true,
+    "svgo": {
+      "engineUsed": "svgo",
+      "outputBytes": 40574,
+      "reductionPct": 52.7021355963816,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0.19829305013020834,
+        "differingPixelPct": 0.1190185546875
+      },
+      "ms": 104.20000000111759
+    },
+    "regex": {
+      "engineUsed": "regex",
+      "outputBytes": 65985,
+      "reductionPct": 23.080061549939384,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0.01171875,
+        "differingPixelPct": 0
+      },
+      "ms": 7.899999998509884
+    }
+  },
+  {
+    "file": "171_Military_Symbol_-_Friendly_Unit_Black_White_1.5x1_Frame_-_Air_Defence_.svg",
+    "origin": "commons",
+    "inputBytes": 879,
+    "originalValid": true,
+    "originalRendered": true,
+    "svgo": {
+      "engineUsed": "svgo",
+      "outputBytes": 602,
+      "reductionPct": 31.513083048919228,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0,
+        "differingPixelPct": 0
+      },
+      "ms": 2.400000000372529
+    },
+    "regex": {
+      "engineUsed": "regex",
+      "outputBytes": 628,
+      "reductionPct": 28.555176336746303,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0,
+        "differingPixelPct": 0
+      },
+      "ms": 0.09999999962747097
+    }
+  },
+  {
+    "file": "172_Military_Symbol_-_Unknown_Aligned_Unit_Black_White_Quatrefoil_Frame_-_.svg",
+    "origin": "commons",
+    "inputBytes": 3025,
+    "originalValid": true,
+    "originalRendered": true,
+    "svgo": {
+      "engineUsed": "svgo",
+      "outputBytes": 1843,
+      "reductionPct": 39.074380165289256,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0.019439697265625,
+        "differingPixelPct": 0
+      },
+      "ms": 4.800000000745058
+    },
+    "regex": {
+      "engineUsed": "regex",
+      "outputBytes": 2195,
+      "reductionPct": 27.43801652892562,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0.01678466796875,
+        "differingPixelPct": 0.0152587890625
+      },
+      "ms": 0.2999999988824129
+    }
+  },
+  {
+    "file": "173_Military_Symbol_-_Unknown_Aligned_Unit_Monochrome_Dark_Quatrefoil_Fram.svg",
+    "origin": "commons",
+    "inputBytes": 2334,
+    "originalValid": true,
+    "originalRendered": true,
+    "svgo": {
+      "engineUsed": "svgo",
+      "outputBytes": 1350,
+      "reductionPct": 42.159383033419026,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0.007792154947916667,
+        "differingPixelPct": 0
+      },
+      "ms": 2.700000001117587
+    },
+    "regex": {
+      "engineUsed": "regex",
+      "outputBytes": 1673,
+      "reductionPct": 28.320479862896313,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0.0057525634765625,
+        "differingPixelPct": 0.0152587890625
+      },
+      "ms": 0.2999999988824129
+    }
+  },
+  {
+    "file": "174_Jazan_Region_-_Samtah_v2.svg",
+    "origin": "commons",
+    "inputBytes": 186592,
+    "originalValid": true,
+    "originalRendered": true,
+    "svgo": {
+      "engineUsed": "svgo",
+      "outputBytes": 68724,
+      "reductionPct": 63.16883896415709,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0.0031534830729166665,
+        "differingPixelPct": 0
+      },
+      "ms": 80.90000000037253
+    },
+    "regex": {
+      "engineUsed": "regex",
+      "outputBytes": 118371,
+      "reductionPct": 36.5615889212828,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0.0032908121744791665,
+        "differingPixelPct": 0
+      },
+      "ms": 14.5
+    }
+  },
+  {
+    "file": "175_UniA646_NotoSans-Italic.svg",
+    "origin": "commons",
+    "inputBytes": 503,
+    "originalValid": true,
+    "originalRendered": true,
+    "svgo": {
+      "engineUsed": "svgo",
+      "outputBytes": 274,
+      "reductionPct": 45.52683896620278,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0,
+        "differingPixelPct": 0
+      },
+      "ms": 1.400000000372529
+    },
+    "regex": {
+      "engineUsed": "regex",
+      "outputBytes": 297,
+      "reductionPct": 40.95427435387674,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0,
+        "differingPixelPct": 0
+      },
+      "ms": 0
+    }
+  },
+  {
+    "file": "176_Numbersign_equal.liga_FiraCode-SemiBold.svg",
+    "origin": "commons",
+    "inputBytes": 570,
+    "originalValid": true,
+    "originalRendered": true,
+    "svgo": {
+      "engineUsed": "svgo",
+      "outputBytes": 333,
+      "reductionPct": 41.578947368421055,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0,
+        "differingPixelPct": 0
+      },
+      "ms": 1.300000000745058
+    },
+    "regex": {
+      "engineUsed": "regex",
+      "outputBytes": 369,
+      "reductionPct": 35.26315789473684,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0,
+        "differingPixelPct": 0
+      },
+      "ms": 0.19999999925494194
+    }
+  },
+  {
+    "file": "177_Grave.case_FiraCode-Light.svg",
+    "origin": "commons",
+    "inputBytes": 347,
+    "originalValid": true,
+    "originalRendered": true,
+    "svgo": {
+      "engineUsed": "svgo",
+      "outputBytes": 135,
+      "reductionPct": 61.09510086455331,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0,
+        "differingPixelPct": 0
+      },
+      "ms": 1.200000001117587
+    },
+    "regex": {
+      "engineUsed": "regex",
+      "outputBytes": 152,
+      "reductionPct": 56.195965417867434,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0,
+        "differingPixelPct": 0
+      },
+      "ms": 0.09999999962747097
+    }
+  },
+  {
+    "file": "178_Wh-emblem-gray.svg",
+    "origin": "commons",
+    "inputBytes": 85975,
+    "originalValid": true,
+    "originalRendered": true,
+    "svgo": {
+      "engineUsed": "svgo",
+      "outputBytes": 53932,
+      "reductionPct": 37.27013666763594,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0.0024261474609375,
+        "differingPixelPct": 0
+      },
+      "ms": 66.69999999925494
+    },
+    "regex": {
+      "engineUsed": "regex",
+      "outputBytes": 82996,
+      "reductionPct": 3.464960744402443,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0.0003814697265625,
+        "differingPixelPct": 0
+      },
+      "ms": 6.5
+    }
+  },
+  {
+    "file": "179_Uni589E_IBMPlexSansJP-ExtLt.svg",
+    "origin": "commons",
+    "inputBytes": 824,
+    "originalValid": true,
+    "originalRendered": true,
+    "svgo": {
+      "engineUsed": "svgo",
+      "outputBytes": 539,
+      "reductionPct": 34.5873786407767,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0,
+        "differingPixelPct": 0
+      },
+      "ms": 1.6000000014901161
+    },
+    "regex": {
+      "engineUsed": "regex",
+      "outputBytes": 602,
+      "reductionPct": 26.941747572815533,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0,
+        "differingPixelPct": 0
+      },
+      "ms": 0.09999999962747097
+    }
+  },
+  {
+    "file": "180_Rho_NotoSansSC-Bold.svg",
+    "origin": "commons",
+    "inputBytes": 616,
+    "originalValid": true,
+    "originalRendered": true,
+    "svgo": {
+      "engineUsed": "svgo",
+      "outputBytes": 369,
+      "reductionPct": 40.0974025974026,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0,
+        "differingPixelPct": 0
+      },
+      "ms": 1.5
+    },
+    "regex": {
+      "engineUsed": "regex",
+      "outputBytes": 404,
+      "reductionPct": 34.41558441558442,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0,
+        "differingPixelPct": 0
+      },
+      "ms": 0.2000000011175871
+    }
+  },
+  {
+    "file": "181_Uni8E3A_NotoSansSC-ExtraBold.svg",
+    "origin": "commons",
+    "inputBytes": 1201,
+    "originalValid": true,
+    "originalRendered": true,
+    "svgo": {
+      "engineUsed": "svgo",
+      "outputBytes": 847,
+      "reductionPct": 29.475437135720234,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0.0001983642578125,
+        "differingPixelPct": 0
+      },
+      "ms": 1.400000000372529
+    },
+    "regex": {
+      "engineUsed": "regex",
+      "outputBytes": 962,
+      "reductionPct": 19.900083263946712,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0,
+        "differingPixelPct": 0
+      },
+      "ms": 0.19999999925494194
+    }
+  },
+  {
+    "file": "182_Uni8D22_NotoSansSC-Thin.svg",
+    "origin": "commons",
+    "inputBytes": 888,
+    "originalValid": true,
+    "originalRendered": true,
+    "svgo": {
+      "engineUsed": "svgo",
+      "outputBytes": 593,
+      "reductionPct": 33.22072072072072,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0,
+        "differingPixelPct": 0
+      },
+      "ms": 1.699999999254942
+    },
+    "regex": {
+      "engineUsed": "regex",
+      "outputBytes": 653,
+      "reductionPct": 26.463963963963966,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0,
+        "differingPixelPct": 0
+      },
+      "ms": 0.09999999962747097
+    }
+  },
+  {
+    "file": "183_Conductometry_Titration_HCl_NaOH_1_Cl.svg",
+    "origin": "commons",
+    "inputBytes": 813,
+    "originalValid": true,
+    "originalRendered": true,
+    "svgo": {
+      "engineUsed": "svgo",
+      "outputBytes": 428,
+      "reductionPct": 47.35547355473555,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0.0132904052734375,
+        "differingPixelPct": 0
+      },
+      "ms": 1.900000000372529
+    },
+    "regex": {
+      "engineUsed": "regex",
+      "outputBytes": 594,
+      "reductionPct": 26.937269372693727,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0,
+        "differingPixelPct": 0
+      },
+      "ms": 0.09999999962747097
+    }
+  },
+  {
+    "file": "184_Uni04BB_Rubik-Maps-Regular.svg",
+    "origin": "commons",
+    "inputBytes": 6569,
+    "originalValid": true,
+    "originalRendered": true,
+    "svgo": {
+      "engineUsed": "svgo",
+      "outputBytes": 5070,
+      "reductionPct": 22.819302785812148,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0.000823974609375,
+        "differingPixelPct": 0
+      },
+      "ms": 4
+    },
+    "regex": {
+      "engineUsed": "regex",
+      "outputBytes": 6037,
+      "reductionPct": 8.098645151469022,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0,
+        "differingPixelPct": 0
+      },
+      "ms": 0.5
+    }
+  },
+  {
+    "file": "185_Uni04DE_Rubik-Storm-Regular.svg",
+    "origin": "commons",
+    "inputBytes": 5104,
+    "originalValid": true,
+    "originalRendered": true,
+    "svgo": {
+      "engineUsed": "svgo",
+      "outputBytes": 4189,
+      "reductionPct": 17.927115987460816,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0,
+        "differingPixelPct": 0
+      },
+      "ms": 3.699999999254942
+    },
+    "regex": {
+      "engineUsed": "regex",
+      "outputBytes": 4844,
+      "reductionPct": 5.094043887147335,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0,
+        "differingPixelPct": 0
+      },
+      "ms": 0.40000000037252903
+    }
+  },
+  {
+    "file": "186_Guillemotright_Archivo-SemiBoldItalic.svg",
+    "origin": "commons",
+    "inputBytes": 411,
+    "originalValid": true,
+    "originalRendered": true,
+    "svgo": {
+      "engineUsed": "svgo",
+      "outputBytes": 185,
+      "reductionPct": 54.98783454987834,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0,
+        "differingPixelPct": 0
+      },
+      "ms": 1.199999999254942
+    },
+    "regex": {
+      "engineUsed": "regex",
+      "outputBytes": 214,
+      "reductionPct": 47.93187347931874,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0,
+        "differingPixelPct": 0
+      },
+      "ms": 0.2000000011175871
+    }
+  },
+  {
+    "file": "187_J_uni030C.cap_NewCM10-Regular.svg",
+    "origin": "commons",
+    "inputBytes": 730,
+    "originalValid": true,
+    "originalRendered": true,
+    "svgo": {
+      "engineUsed": "svgo",
+      "outputBytes": 467,
+      "reductionPct": 36.02739726027397,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0,
+        "differingPixelPct": 0
+      },
+      "ms": 1.400000000372529
+    },
+    "regex": {
+      "engineUsed": "regex",
+      "outputBytes": 493,
+      "reductionPct": 32.465753424657535,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0,
+        "differingPixelPct": 0
+      },
+      "ms": 0.09999999962747097
+    }
+  },
+  {
+    "file": "188_WP25_Sources_of_knowledge_Radio_.svg",
+    "origin": "commons",
+    "inputBytes": 328924,
+    "originalValid": true,
+    "originalRendered": true,
+    "svgo": {
+      "engineUsed": "svgo",
+      "outputBytes": 178380,
+      "reductionPct": 45.76862740329073,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0.015055338541666666,
+        "differingPixelPct": 0
+      },
+      "ms": 273.69999999925494
+    },
+    "regex": {
+      "engineUsed": "regex",
+      "outputBytes": 328719,
+      "reductionPct": 0.06232442752733154,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0,
+        "differingPixelPct": 0
+      },
+      "ms": 22.800000000745058
+    }
+  },
+  {
+    "file": "189_Per_capita_hydro_Africa_1978.svg",
+    "origin": "commons",
+    "inputBytes": 156124,
+    "originalValid": true,
+    "originalRendered": true,
+    "svgo": {
+      "engineUsed": "svgo",
+      "outputBytes": 72630,
+      "reductionPct": 53.47928569598525,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0.044932047526041664,
+        "differingPixelPct": 0
+      },
+      "ms": 187.2000000011176
+    },
+    "regex": {
+      "engineUsed": "regex",
+      "outputBytes": 148630,
+      "reductionPct": 4.8000307447926005,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0,
+        "differingPixelPct": 0
+      },
+      "ms": 12.900000000372529
+    }
+  },
+  {
+    "file": "190_Death_rate_from_alzheimers_other_dementias_gbd_SRB.svg",
+    "origin": "commons",
+    "inputBytes": 19575,
+    "originalValid": true,
+    "originalRendered": true,
+    "svgo": {
+      "engineUsed": "svgo",
+      "outputBytes": 12030,
+      "reductionPct": 38.54406130268199,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0.0023701985677083335,
+        "differingPixelPct": 0
+      },
+      "ms": 45.09999999962747
+    },
+    "regex": {
+      "engineUsed": "regex",
+      "outputBytes": 17700,
+      "reductionPct": 9.578544061302683,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0,
+        "differingPixelPct": 0
+      },
+      "ms": 1.099999999627471
+    }
+  },
+  {
+    "file": "191_Number_of_reported_smallpox_cases_South_America_1931.svg",
+    "origin": "commons",
+    "inputBytes": 150729,
+    "originalValid": true,
+    "originalRendered": true,
+    "svgo": {
+      "engineUsed": "svgo",
+      "outputBytes": 120527,
+      "reductionPct": 20.037285459334303,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0.041951497395833336,
+        "differingPixelPct": 0
+      },
+      "ms": 244
+    },
+    "regex": {
+      "engineUsed": "regex",
+      "outputBytes": 146105,
+      "reductionPct": 3.0677573658685455,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0.07563273111979167,
+        "differingPixelPct": 0.00457763671875
+      },
+      "ms": 8.900000000372529
+    }
+  },
+  {
+    "file": "192_Census_based_on_population_register_recently_completed_North_America_1.svg",
+    "origin": "commons",
+    "inputBytes": 149468,
+    "originalValid": true,
+    "originalRendered": true,
+    "svgo": {
+      "engineUsed": "svgo",
+      "outputBytes": 116216,
+      "reductionPct": 22.24690234699066,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0.034871419270833336,
+        "differingPixelPct": 0
+      },
+      "ms": 183.69999999925494
+    },
+    "regex": {
+      "engineUsed": "regex",
+      "outputBytes": 143135,
+      "reductionPct": 4.237027323574276,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0.14181009928385416,
+        "differingPixelPct": 0
+      },
+      "ms": 7.199999999254942
+    }
+  },
+  {
+    "file": "193_Life_expectancy_at_age_15_Europe_1776.svg",
+    "origin": "commons",
+    "inputBytes": 162816,
+    "originalValid": true,
+    "originalRendered": true,
+    "svgo": {
+      "engineUsed": "svgo",
+      "outputBytes": 119440,
+      "reductionPct": 26.641116352201262,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0.056437174479166664,
+        "differingPixelPct": 0
+      },
+      "ms": 262.40000000037253
+    },
+    "regex": {
+      "engineUsed": "regex",
+      "outputBytes": 155600,
+      "reductionPct": 4.431996855345912,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0.068145751953125,
+        "differingPixelPct": 0
+      },
+      "ms": 9.5
+    }
+  },
+  {
+    "file": "194_Nitrous_oxide_emissions_South_America_1866.svg",
+    "origin": "commons",
+    "inputBytes": 152186,
+    "originalValid": true,
+    "originalRendered": true,
+    "svgo": {
+      "engineUsed": "svgo",
+      "outputBytes": 122386,
+      "reductionPct": 19.58130182802623,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0.050130208333333336,
+        "differingPixelPct": 0
+      },
+      "ms": 223.5
+    },
+    "regex": {
+      "engineUsed": "regex",
+      "outputBytes": 145035,
+      "reductionPct": 4.698855348060926,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0.08254496256510417,
+        "differingPixelPct": 0
+      },
+      "ms": 10.400000000372529
+    }
+  },
+  {
+    "file": "195_Weighted_carbon_price_ets_UZB.svg",
+    "origin": "commons",
+    "inputBytes": 19851,
+    "originalValid": true,
+    "originalRendered": true,
+    "svgo": {
+      "engineUsed": "svgo",
+      "outputBytes": 12306,
+      "reductionPct": 38.00816079794469,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0.0030517578125,
+        "differingPixelPct": 0
+      },
+      "ms": 36.100000001490116
+    },
+    "regex": {
+      "engineUsed": "regex",
+      "outputBytes": 17780,
+      "reductionPct": 10.432723792252279,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0,
+        "differingPixelPct": 0
+      },
+      "ms": 1.099999999627471
+    }
+  },
+  {
+    "file": "196_Ratio_of_business_trips_to_trips_for_personal_reasons_North_America_20.svg",
+    "origin": "commons",
+    "inputBytes": 151438,
+    "originalValid": true,
+    "originalRendered": true,
+    "svgo": {
+      "engineUsed": "svgo",
+      "outputBytes": 113871,
+      "reductionPct": 24.8068516488596,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0.06397501627604167,
+        "differingPixelPct": 0
+      },
+      "ms": 202.69999999925494
+    },
+    "regex": {
+      "engineUsed": "regex",
+      "outputBytes": 144631,
+      "reductionPct": 4.494908807564812,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0.06665547688802083,
+        "differingPixelPct": 0
+      },
+      "ms": 8.400000000372529
+    }
+  },
+  {
+    "file": "197_Colibre_Dark_arrowshapes.left-right-arrow-callout.svg",
+    "origin": "commons",
+    "inputBytes": 848,
+    "originalValid": true,
+    "originalRendered": true,
+    "svgo": {
+      "engineUsed": "svgo",
+      "outputBytes": 572,
+      "reductionPct": 32.54716981132076,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0.0000762939453125,
+        "differingPixelPct": 0
+      },
+      "ms": 1.199999999254942
+    },
+    "regex": {
+      "engineUsed": "regex",
+      "outputBytes": 596,
+      "reductionPct": 29.71698113207547,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0.0000762939453125,
+        "differingPixelPct": 0
+      },
+      "ms": 0.09999999962747097
+    }
+  },
+  {
+    "file": "198_Current_covid_patients_icu_Asia_Apr_24_2020.svg",
+    "origin": "commons",
+    "inputBytes": 154833,
+    "originalValid": true,
+    "originalRendered": true,
+    "svgo": {
+      "engineUsed": "svgo",
+      "outputBytes": 113820,
+      "reductionPct": 26.48853926488539,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0.08188883463541667,
+        "differingPixelPct": 0
+      },
+      "ms": 196.80000000074506
+    },
+    "regex": {
+      "engineUsed": "regex",
+      "outputBytes": 146535,
+      "reductionPct": 5.359322625021798,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0.000025431315104166668,
+        "differingPixelPct": 0
+      },
+      "ms": 9.299999998882413
+    }
+  },
+  {
+    "file": "199_Weekly_covid_cases_per_million_people_World_Jun_6_2021.svg",
+    "origin": "commons",
+    "inputBytes": 163543,
+    "originalValid": true,
+    "originalRendered": true,
+    "svgo": {
+      "engineUsed": "svgo",
+      "outputBytes": 119510,
+      "reductionPct": 26.924417431501197,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0.038706461588541664,
+        "differingPixelPct": 0
+      },
+      "ms": 204.89999999850988
+    },
+    "regex": {
+      "engineUsed": "regex",
+      "outputBytes": 157814,
+      "reductionPct": 3.5030542426150917,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0.00013224283854166666,
+        "differingPixelPct": 0
+      },
+      "ms": 10.100000001490116
+    }
+  },
+  {
+    "file": "200_Total_daily_covid_deaths_Europe_Nov_22_2022.svg",
+    "origin": "commons",
+    "inputBytes": 163907,
+    "originalValid": true,
+    "originalRendered": true,
+    "svgo": {
+      "engineUsed": "svgo",
+      "outputBytes": 128897,
+      "reductionPct": 21.359673473372094,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0.060496012369791664,
+        "differingPixelPct": 0
+      },
+      "ms": 237.80000000074506
+    },
+    "regex": {
+      "engineUsed": "regex",
+      "outputBytes": 156410,
+      "reductionPct": 4.573935219362199,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0.000055948893229166664,
+        "differingPixelPct": 0
+      },
+      "ms": 12.400000000372529
+    }
+  },
+  {
+    "file": "201_ROUB_EL_HIZB_06DE.svg",
+    "origin": "commons",
+    "inputBytes": 811,
+    "originalValid": true,
+    "originalRendered": true,
+    "svgo": {
+      "engineUsed": "svgo",
+      "outputBytes": 434,
+      "reductionPct": 46.48581997533909,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0.24005126953125,
+        "differingPixelPct": 0
+      },
+      "ms": 2.699999999254942
+    },
+    "regex": {
+      "engineUsed": "regex",
+      "outputBytes": 550,
+      "reductionPct": 32.182490752157825,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0,
+        "differingPixelPct": 0
+      },
+      "ms": 0.30000000074505806
+    }
+  },
+  {
+    "file": "202_S_tif_CoA_French_Algeria_.svg",
+    "origin": "commons",
+    "inputBytes": 72995,
+    "originalValid": true,
+    "originalRendered": true,
+    "svgo": {
+      "engineUsed": "svgo",
+      "outputBytes": 35888,
+      "reductionPct": 50.83498869785602,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0.017242431640625,
+        "differingPixelPct": 0.0030517578125
+      },
+      "ms": 97.09999999962747
+    },
+    "regex": {
+      "engineUsed": "regex",
+      "outputBytes": 46602,
+      "reductionPct": 36.157271045962055,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0.34442138671875,
+        "differingPixelPct": 0.0640869140625
+      },
+      "ms": 4.599999999627471
+    }
+  },
+  {
+    "file": "203_Vnit_n_Z_padn_Karpaty_d.svg",
+    "origin": "commons",
+    "inputBytes": 108358,
+    "originalValid": true,
+    "originalRendered": true,
+    "svgo": {
+      "engineUsed": "svgo",
+      "outputBytes": 63201,
+      "reductionPct": 41.67389578988169,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0.26922607421875,
+        "differingPixelPct": 0.299072265625
+      },
+      "ms": 126.59999999962747
+    },
+    "regex": {
+      "engineUsed": "regex",
+      "outputBytes": 78471,
+      "reductionPct": 27.58171985455619,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0.14444478352864584,
+        "differingPixelPct": 0.067138671875
+      },
+      "ms": 7.300000000745058
+    }
+  },
+  {
+    "file": "204_Blason_de_la_ville_de_Botans_90_.svg",
+    "origin": "commons",
+    "inputBytes": 43044,
+    "originalValid": true,
+    "originalRendered": true,
+    "svgo": {
+      "engineUsed": "svgo",
+      "outputBytes": 4656,
+      "reductionPct": 89.18316141622526,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0.017979939778645832,
+        "differingPixelPct": 0
+      },
+      "ms": 15.299999998882413
+    },
+    "regex": {
+      "engineUsed": "regex",
+      "outputBytes": 24629,
+      "reductionPct": 42.78180466499396,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0.5695851643880209,
+        "differingPixelPct": 0.63323974609375
+      },
+      "ms": 1.800000000745058
+    }
+  },
+  {
+    "file": "205_City_of_London_logo.svg",
+    "origin": "commons",
+    "inputBytes": 86475,
+    "originalValid": true,
+    "originalRendered": true,
+    "svgo": {
+      "engineUsed": "svgo",
+      "outputBytes": 57130,
+      "reductionPct": 33.93466319745591,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0.0640869140625,
+        "differingPixelPct": 0.00457763671875
+      },
+      "ms": 58
+    },
+    "regex": {
+      "engineUsed": "regex",
+      "outputBytes": 68850,
+      "reductionPct": 20.38161318300087,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0,
+        "differingPixelPct": 0
+      },
+      "ms": 6.200000001117587
+    }
+  },
+  {
+    "file": "206_Cankuzo_in_Burundi.svg",
+    "origin": "commons",
+    "inputBytes": 123801,
+    "originalValid": true,
+    "originalRendered": false,
+    "svgo": {
+      "engineUsed": "svgo",
+      "outputBytes": 106252,
+      "reductionPct": 14.17516821350393,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": false,
+      "diff": null,
+      "ms": 105.90000000037253
+    },
+    "regex": {
+      "engineUsed": "regex",
+      "outputBytes": 114724,
+      "reductionPct": 7.331927851955962,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": false,
+      "diff": null,
+      "ms": 8.900000000372529
+    }
+  },
+  {
+    "file": "207_Pyrocatechol_200.svg",
+    "origin": "commons",
+    "inputBytes": 3555,
+    "originalValid": true,
+    "originalRendered": true,
+    "svgo": {
+      "engineUsed": "svgo",
+      "outputBytes": 1839,
+      "reductionPct": 48.270042194092824,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0.029937744140625,
+        "differingPixelPct": 0.02593994140625
+      },
+      "ms": 2.699999999254942
+    },
+    "regex": {
+      "engineUsed": "regex",
+      "outputBytes": 2176,
+      "reductionPct": 38.79043600562588,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 20.833038330078125,
+        "differingPixelPct": 9.38262939453125
+      },
+      "ms": 0.40000000037252903
+    }
+  },
+  {
+    "file": "208_Unibuinone3.svg",
+    "origin": "commons",
+    "inputBytes": 12631,
+    "originalValid": true,
+    "originalRendered": true,
+    "svgo": {
+      "engineUsed": "svgo",
+      "outputBytes": 4627,
+      "reductionPct": 63.36790436228327,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0.078765869140625,
+        "differingPixelPct": 0.00762939453125
+      },
+      "ms": 24.700000001117587
+    },
+    "regex": {
+      "engineUsed": "regex",
+      "outputBytes": 11025,
+      "reductionPct": 12.71474942601536,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0.004364013671875,
+        "differingPixelPct": 0
+      },
+      "ms": 0.8999999985098839
+    }
+  },
+  {
+    "file": "209_Venezuela_-_T_chira_-_Andr_s_Bello.svg",
+    "origin": "commons",
+    "inputBytes": 583882,
+    "originalValid": true,
+    "originalRendered": true,
+    "svgo": {
+      "engineUsed": "svgo",
+      "outputBytes": 111770,
+      "reductionPct": 80.8574335225268,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0.015477498372395834,
+        "differingPixelPct": 0
+      },
+      "ms": 324.19999999925494
+    },
+    "regex": {
+      "engineUsed": "regex",
+      "outputBytes": 376896,
+      "reductionPct": 35.44997105579552,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0.13510640462239584,
+        "differingPixelPct": 0
+      },
+      "ms": 34
+    }
+  },
+  {
+    "file": "210_BSicon_hABZlxr_teal.svg",
+    "origin": "commons",
+    "inputBytes": 409,
+    "originalValid": true,
+    "originalRendered": true,
+    "svgo": {
+      "engineUsed": "svgo",
+      "outputBytes": 341,
+      "reductionPct": 16.625916870415647,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0,
+        "differingPixelPct": 0
+      },
+      "ms": 1.800000000745058
+    },
+    "regex": {
+      "engineUsed": "regex",
+      "outputBytes": 362,
+      "reductionPct": 11.491442542787286,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0,
+        "differingPixelPct": 0
+      },
+      "ms": 0.09999999962747097
+    }
+  },
+  {
+    "file": "211_BSicon_ABZq2x1_teal.svg",
+    "origin": "commons",
+    "inputBytes": 351,
+    "originalValid": true,
+    "originalRendered": true,
+    "svgo": {
+      "engineUsed": "svgo",
+      "outputBytes": 307,
+      "reductionPct": 12.535612535612536,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0,
+        "differingPixelPct": 0
+      },
+      "ms": 1.599999999627471
+    },
+    "regex": {
+      "engineUsed": "regex",
+      "outputBytes": 310,
+      "reductionPct": 11.68091168091168,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0,
+        "differingPixelPct": 0
+      },
+      "ms": 0.09999999962747097
+    }
+  },
+  {
+    "file": "212_Signature_of_Kone_Samardzhiev.svg",
+    "origin": "commons",
+    "inputBytes": 31025,
+    "originalValid": true,
+    "originalRendered": true,
+    "svgo": {
+      "engineUsed": "svgo",
+      "outputBytes": 16276,
+      "reductionPct": 47.539081385979046,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0.0336456298828125,
+        "differingPixelPct": 0.006103515625
+      },
+      "ms": 11.900000000372529
+    },
+    "regex": {
+      "engineUsed": "regex",
+      "outputBytes": 17963,
+      "reductionPct": 42.10153102336825,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0.0527496337890625,
+        "differingPixelPct": 0.006103515625
+      },
+      "ms": 1.700000001117587
+    }
+  },
+  {
+    "file": "213_American_Samoa_Exports_Treemap_2017.svg",
+    "origin": "commons",
+    "inputBytes": 172057,
+    "originalValid": true,
+    "originalRendered": true,
+    "svgo": {
+      "engineUsed": "svgo",
+      "outputBytes": 141102,
+      "reductionPct": 17.99113084617307,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0.005299886067708333,
+        "differingPixelPct": 0
+      },
+      "ms": 95.19999999925494
+    },
+    "regex": {
+      "engineUsed": "regex",
+      "outputBytes": 159522,
+      "reductionPct": 7.285376357834903,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0,
+        "differingPixelPct": 0
+      },
+      "ms": 7.800000000745058
+    }
+  },
+  {
+    "file": "214_BSicon_tvKDSTxa_fuchsia.svg",
+    "origin": "commons",
+    "inputBytes": 469,
+    "originalValid": true,
+    "originalRendered": true,
+    "svgo": {
+      "engineUsed": "svgo",
+      "outputBytes": 397,
+      "reductionPct": 15.351812366737741,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0,
+        "differingPixelPct": 0
+      },
+      "ms": 6.5
+    },
+    "regex": {
+      "engineUsed": "regex",
+      "outputBytes": 397,
+      "reductionPct": 15.351812366737741,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0,
+        "differingPixelPct": 0
+      },
+      "ms": 0.09999999962747097
+    }
+  },
+  {
+    "file": "215_Bandera_de_Colindres_Cantabria_.svg",
+    "origin": "commons",
+    "inputBytes": 204222,
+    "originalValid": true,
+    "originalRendered": true,
+    "svgo": {
+      "engineUsed": "svgo",
+      "outputBytes": 107757,
+      "reductionPct": 47.23536151834768,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0.036732991536458336,
+        "differingPixelPct": 0.00762939453125
+      },
+      "ms": 207.59999999962747
+    },
+    "regex": {
+      "engineUsed": "regex",
+      "outputBytes": 127052,
+      "reductionPct": 37.78730988825886,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0.5432942708333334,
+        "differingPixelPct": 0.830078125
+      },
+      "ms": 12.099999999627471
+    }
+  },
+  {
+    "file": "216_Zastupitelstvo_m_sta_T_bora_1932.svg",
+    "origin": "commons",
+    "inputBytes": 2872,
+    "originalValid": true,
+    "originalRendered": true,
+    "svgo": {
+      "engineUsed": "svgo",
+      "outputBytes": 2184,
+      "reductionPct": 23.955431754874652,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0,
+        "differingPixelPct": 0
+      },
+      "ms": 8.699999999254942
+    },
+    "regex": {
+      "engineUsed": "regex",
+      "outputBytes": 2305,
+      "reductionPct": 19.742339832869078,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0,
+        "differingPixelPct": 0
+      },
+      "ms": 0.30000000074505806
+    }
+  },
+  {
+    "file": "217_Backslash_NotoSerifDevanagari-Black.svg",
+    "origin": "commons",
+    "inputBytes": 345,
+    "originalValid": true,
+    "originalRendered": true,
+    "svgo": {
+      "engineUsed": "svgo",
+      "outputBytes": 130,
+      "reductionPct": 62.31884057971014,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0,
+        "differingPixelPct": 0
+      },
+      "ms": 1.300000000745058
+    },
+    "regex": {
+      "engineUsed": "regex",
+      "outputBytes": 151,
+      "reductionPct": 56.231884057971016,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0,
+        "differingPixelPct": 0
+      },
+      "ms": 0.19999999925494194
+    }
+  },
+  {
+    "file": "218_Uni215B_IBMPlexSans-Medm.svg",
+    "origin": "commons",
+    "inputBytes": 756,
+    "originalValid": true,
+    "originalRendered": true,
+    "svgo": {
+      "engineUsed": "svgo",
+      "outputBytes": 490,
+      "reductionPct": 35.18518518518518,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0,
+        "differingPixelPct": 0
+      },
+      "ms": 1.299999998882413
+    },
+    "regex": {
+      "engineUsed": "regex",
+      "outputBytes": 523,
+      "reductionPct": 30.82010582010582,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0,
+        "differingPixelPct": 0
+      },
+      "ms": 0.10000000149011612
+    }
+  },
+  {
+    "file": "219_Uni5EF3_IBMPlexSansJP-Light.svg",
+    "origin": "commons",
+    "inputBytes": 1161,
+    "originalValid": true,
+    "originalRendered": true,
+    "svgo": {
+      "engineUsed": "svgo",
+      "outputBytes": 832,
+      "reductionPct": 28.33763996554694,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0,
+        "differingPixelPct": 0
+      },
+      "ms": 1.699999999254942
+    },
+    "regex": {
+      "engineUsed": "regex",
+      "outputBytes": 931,
+      "reductionPct": 19.810508182601204,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0,
+        "differingPixelPct": 0
+      },
+      "ms": 0.09999999962747097
+    }
+  },
+  {
+    "file": "220_UniC455_IBMPlexSansKR-ExtLt.svg",
+    "origin": "commons",
+    "inputBytes": 893,
+    "originalValid": true,
+    "originalRendered": true,
+    "svgo": {
+      "engineUsed": "svgo",
+      "outputBytes": 611,
+      "reductionPct": 31.57894736842105,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0,
+        "differingPixelPct": 0
+      },
+      "ms": 1.699999999254942
+    },
+    "regex": {
+      "engineUsed": "regex",
+      "outputBytes": 665,
+      "reductionPct": 25.53191489361702,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0,
+        "differingPixelPct": 0
+      },
+      "ms": 0.19999999925494194
+    }
+  },
+  {
+    "file": "extension/icons/icon16.svg",
+    "origin": "repo",
+    "inputBytes": 367,
+    "originalValid": true,
+    "originalRendered": true,
+    "svgo": {
+      "engineUsed": "svgo",
+      "outputBytes": 351,
+      "reductionPct": 4.35967302452316,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0,
+        "differingPixelPct": 0
+      },
+      "ms": 1.5
+    },
+    "regex": {
+      "engineUsed": "regex",
+      "outputBytes": 351,
+      "reductionPct": 4.35967302452316,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0,
+        "differingPixelPct": 0
+      },
+      "ms": 0.19999999925494194
+    }
+  },
+  {
+    "file": "extension/icons/icon48.svg",
+    "origin": "repo",
+    "inputBytes": 367,
+    "originalValid": true,
+    "originalRendered": true,
+    "svgo": {
+      "engineUsed": "svgo",
+      "outputBytes": 351,
+      "reductionPct": 4.35967302452316,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0,
+        "differingPixelPct": 0
+      },
+      "ms": 1.199999999254942
+    },
+    "regex": {
+      "engineUsed": "regex",
+      "outputBytes": 351,
+      "reductionPct": 4.35967302452316,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0,
+        "differingPixelPct": 0
+      },
+      "ms": 0.19999999925494194
+    }
+  },
+  {
+    "file": "extension/icons/icon128.svg",
+    "origin": "repo",
+    "inputBytes": 367,
+    "originalValid": true,
+    "originalRendered": true,
+    "svgo": {
+      "engineUsed": "svgo",
+      "outputBytes": 351,
+      "reductionPct": 4.35967302452316,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0,
+        "differingPixelPct": 0
+      },
+      "ms": 1.300000000745058
+    },
+    "regex": {
+      "engineUsed": "regex",
+      "outputBytes": 351,
+      "reductionPct": 4.35967302452316,
+      "valid": true,
+      "hasViewBox": true,
+      "parseError": null,
+      "rendered": true,
+      "diff": {
+        "meanAbsDiff": 0,
+        "differingPixelPct": 0
+      },
+      "ms": 0
+    }
+  }
+]

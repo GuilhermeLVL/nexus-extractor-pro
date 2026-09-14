@@ -897,6 +897,21 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
           const ext = item.type === 'video' ? 'mp4' : item.type === 'gif' ? 'gif' : 'jpg';
           const domain = item.sourceDomain ? item.sourceDomain.replace(/[^a-z0-9]/gi, '_') : 'web';
           const name = `${domain}_${item.type}_${item.id}_${i + 1}.${ext}`;
+          // HLS: antes o texto da playlist .m3u8 era salvo com extensao .mp4 (arquivo de video falso)
+          const hlsSource = [item.videoUrl, item.src].find((u) => u && /\.m3u8(\?|#|$)/i.test(u));
+          if (hlsSource) {
+            try {
+              const { convertHlsToMp4 } = await import('../utils/hlsToMp4');
+              const converted = await convertHlsToMp4(hlsSource);
+              targetFolder.file(name, converted.blob);
+            } catch (hlsErr: any) {
+              targetFolder.file(
+                `${name.replace(/\.mp4$/, '')}_NAO_CONVERTIDO.txt`,
+                `Stream HLS nao convertido em MP4.\nMotivo: ${hlsErr?.message || hlsErr}\nPlaylist: ${hlsSource}\n`
+              );
+            }
+            continue;
+          }
           try {
             let blob: Blob;
             if (item.src.startsWith('data:') || item.src.startsWith('blob:')) {

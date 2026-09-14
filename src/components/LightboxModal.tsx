@@ -128,6 +128,33 @@ export const LightboxModal: React.FC<LightboxModalProps> = ({
     }
   }, [showToolsMenu]);
 
+  // HLS: baixar o link da playlist entregaria um texto .m3u8, nao um video. Converte para MP4 real.
+  const [hlsDownloadStatus, setHlsDownloadStatus] = useState<string | null>(null);
+  const handleDownloadItem = async (target: MediaItem) => {
+    const hlsSource = [target.videoUrl, target.src].find((u) => u && /\.m3u8(\?|#|$)/i.test(u));
+    if (!hlsSource) {
+      onDownload(target);
+      return;
+    }
+    try {
+      setHlsDownloadStatus('Convertendo HLS em MP4...');
+      const { convertHlsToMp4 } = await import('../utils/hlsToMp4');
+      const result = await convertHlsToMp4(hlsSource, {
+        onProgress: (done, total) => setHlsDownloadStatus(`Baixando segmentos ${done}/${total}...`),
+      });
+      const url = URL.createObjectURL(result.blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `nexus_${target.id}_hls.mp4`;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 60000);
+      setHlsDownloadStatus(`MP4 gerado: ${(result.bytes / 1048576).toFixed(1)} MB, ${Math.round(result.durationSeconds)} s (${result.method}).`);
+    } catch (err: any) {
+      setHlsDownloadStatus(`Nao foi possivel converter: ${err?.message || err}`);
+    }
+    setTimeout(() => setHlsDownloadStatus(null), 8000);
+  };
+
   const handleDownloadAudio = async () => {
     if (!item?.src) return;
     setToastMessage('Extraindo áudio do vídeo...');
@@ -632,7 +659,7 @@ export const LightboxModal: React.FC<LightboxModalProps> = ({
                         <span>Abrir no YouTube</span>
                       </a>
                       <button
-                        onClick={() => onDownload(item)}
+                        onClick={() => handleDownloadItem(item)}
                         className="px-3 py-1.5 rounded-lg bg-neutral-800 hover:bg-neutral-700 text-neutral-200 text-xs font-semibold border border-neutral-700 flex items-center gap-1.5 transition-all"
                       >
                         <Download className="w-3.5 h-3.5" />
@@ -781,7 +808,7 @@ export const LightboxModal: React.FC<LightboxModalProps> = ({
                   <span>Abrir Imagem</span>
                 </a>
                 <button
-                  onClick={() => onDownload(item)}
+                  onClick={() => handleDownloadItem(item)}
                   className="px-4 py-2 rounded-lg bg-neutral-800 hover:bg-neutral-700 text-white font-medium text-xs border border-neutral-700"
                 >
                   Baixar
@@ -1241,9 +1268,15 @@ export const LightboxModal: React.FC<LightboxModalProps> = ({
               )}
             </button>
 
+            {hlsDownloadStatus && (
+              <span className="text-[11px] text-neutral-300 max-w-[260px] truncate" role="status" aria-live="polite" title={hlsDownloadStatus}>
+                {hlsDownloadStatus}
+              </span>
+            )}
+
             {/* Download Alta Resolução (Primary CTA) */}
             <button
-              onClick={() => onDownload(item)}
+              onClick={() => handleDownloadItem(item)}
               className="px-4 py-2 rounded-xl bg-white hover:bg-neutral-100 text-neutral-950 text-xs font-bold flex items-center gap-2 shadow-lg shadow-white/10 transition-all cursor-pointer active:scale-95 shrink-0"
             >
               <Download className="w-4 h-4" />

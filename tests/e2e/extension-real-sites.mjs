@@ -428,7 +428,10 @@ async function main() {
   const results = [];
   // E2E_ONLY=upload testa somente a busca reversa por upload (use com HEADED=1 para sites com verificacao anti-robo)
   const onlyUpload = process.env.E2E_ONLY === 'upload';
-  for (const site of onlyUpload ? [] : SITES) {
+  // E2E_SITES=pinterest,x repete somente os sites indicados (ex.: apos falha de rede)
+  const siteFilter = process.env.E2E_SITES ? process.env.E2E_SITES.split(',').map((s) => s.trim()) : null;
+  const selectedSites = siteFilter ? SITES.filter((s) => siteFilter.includes(s.name)) : SITES;
+  for (const site of onlyUpload ? [] : selectedSites) {
     console.log(`[e2e] ${site.name} -> ${site.url}`);
     const r = await runSite(context, sw, site);
     console.log(JSON.stringify(r, null, 2));

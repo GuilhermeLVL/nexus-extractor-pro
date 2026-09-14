@@ -1,0 +1,182 @@
+{
+  "criterion": "CA-03: SVG passa no parser XML, tem viewBox valido e reducao de bytes >= 25% (SPEC.md:118)",
+  "environment": {
+    "date": "2026-09-14T12:55:41.725Z",
+    "node": "v24.18.0",
+    "v8": "13.6.233.17-node.50",
+    "platform": "win32 10.0.26100 x64",
+    "cpuModel": "AMD Ryzen 5 5600 6-Core Processor              ",
+    "logicalCores": 12,
+    "totalMemGB": 15.9
+  },
+  "optimizer": {
+    "module": "C:\\Users\\Guilh\\Downloads\\nexus-extractor-pro\\src\\utils\\forensicsAndProcessing.ts",
+    "sourceSha256": "8f4efc112373fc3f7057471e152874bbb77ca72f6ee0d16261ff120369ad28b1",
+    "label": "arvore de trabalho no momento da execucao"
+  },
+  "population": {
+    "commonsFiles": 220,
+    "repoFiles": [
+      "extension/icons/icon128.svg",
+      "extension/icons/icon16.svg",
+      "extension/icons/icon48.svg"
+    ],
+    "minRequired": 200,
+    "source": "Wikimedia Commons, generator=search filemime:image/svg+xml, gsrsort=random, arquivo original <= 3 MB; mais .svg de public/ e extension/",
+    "corpusStats": {
+      "apiCalls": 0,
+      "candidates": 0,
+      "skippedMime": 0,
+      "skippedTooLarge": 0,
+      "httpFail": 0,
+      "notSvg": 0,
+      "duplicates": 0,
+      "downloaded": 0,
+      "fromCache": 220
+    },
+    "manifest": "audit/evidence/bench/cache/svg/manifest.json"
+  },
+  "validator": {
+    "own": "scripts/bench/lib/xml-check.ts (boa formacao + namespaces, parcial)",
+    "chromium": {
+      "used": true,
+      "playwright": "1.61.0-alpha-1781023400000 (C:\\Users\\Guilh\\AppData\\Roaming\\npm\\node_modules\\@playwright\\mcp\\node_modules\\playwright)",
+      "chromium": "151.0.7922.34",
+      "executable": "C:\\Users\\Guilh\\AppData\\Local\\ms-playwright\\chromium_headless_shell-1234\\chrome-headless-shell-win64\\chrome-headless-shell.exe"
+    },
+    "basisForValidity": "Chromium DOMParser image/svg+xml (sem parsererror, root svg no namespace SVG)",
+    "agreement": {
+      "documents": 446,
+      "agree": 446,
+      "ownOkChromiumFail": 0,
+      "ownFailChromiumOk": 0
+    }
+  },
+  "notes": [
+    "reductionPercentage do otimizador usa String.length (unidades UTF-16) e Math.round; byteReductionPct usa bytes UTF-8.",
+    "O otimizador e um conjunto de regex, nao SVGO (src/utils/forensicsAndProcessing.ts:48-66).",
+    "Integridade visual (rasterizacao antes/depois) NAO foi medida."
+  ],
+  "all": {
+    "n": 223,
+    "inputMB": 22.01,
+    "outputMB": 18.67,
+    "aggregateByteReductionPct": 15.17,
+    "reportedReductionPct": {
+      "mean": 17.81,
+      "median": 12,
+      "p10_nearestRank": 4,
+      "p90_nearestRank": 39,
+      "min": 0,
+      "max": 85,
+      "shareAtLeast25Pct": 32.29
+    },
+    "byteReductionPct": {
+      "mean": 17.84,
+      "median": 11.68,
+      "p10_nearestRank": 3.97,
+      "p90_nearestRank": 38.79,
+      "min": 0,
+      "max": 84.66,
+      "shareAtLeast25Pct": 31.84
+    },
+    "inputValid": 223,
+    "inputInvalid": 0,
+    "brokenByOptimizer": 0,
+    "brokenShareOfValidInputsPct": 0,
+    "outputValid": 223,
+    "rootAttrLossFiles": 0,
+    "viewBoxAddedFiles": 67,
+    "viewBoxAddedMismatchRootFiles": 0,
+    "outputWithValidViewBox": 222,
+    "semanticRiskFiles": 32,
+    "passCA03PerFile": 72,
+    "passCA03PerFilePct": 32.29,
+    "optimizeMsMedian": 0.88
+  },
+  "commons": {
+    "n": 220,
+    "inputMB": 22.01,
+    "outputMB": 18.67,
+    "aggregateByteReductionPct": 15.17,
+    "reportedReductionPct": {
+      "mean": 18,
+      "median": 12,
+      "p10_nearestRank": 4,
+      "p90_nearestRank": 39,
+      "min": 0,
+      "max": 85,
+      "shareAtLeast25Pct": 32.73
+    },
+    "byteReductionPct": {
+      "mean": 18.02,
+      "median": 12.25,
+      "p10_nearestRank": 3.96,
+      "p90_nearestRank": 38.79,
+      "min": 0,
+      "max": 84.66,
+      "shareAtLeast25Pct": 32.27
+    },
+    "inputValid": 220,
+    "inputInvalid": 0,
+    "brokenByOptimizer": 0,
+    "brokenShareOfValidInputsPct": 0,
+    "outputValid": 220,
+    "rootAttrLossFiles": 0,
+    "viewBoxAddedFiles": 67,
+    "viewBoxAddedMismatchRootFiles": 0,
+    "outputWithValidViewBox": 219,
+    "semanticRiskFiles": 32,
+    "passCA03PerFile": 72,
+    "passCA03PerFilePct": 32.73,
+    "optimizeMsMedian": 0.91
+  },
+  "repo": {
+    "n": 3,
+    "inputMB": 0,
+    "outputMB": 0,
+    "aggregateByteReductionPct": 4.36,
+    "reportedReductionPct": {
+      "mean": 4,
+      "median": 4,
+      "p10_nearestRank": 4,
+      "p90_nearestRank": 4,
+      "min": 4,
+      "max": 4,
+      "shareAtLeast25Pct": 0
+    },
+    "byteReductionPct": {
+      "mean": 4.36,
+      "median": 4.36,
+      "p10_nearestRank": 4.36,
+      "p90_nearestRank": 4.36,
+      "min": 4.36,
+      "max": 4.36,
+      "shareAtLeast25Pct": 0
+    },
+    "inputValid": 3,
+    "inputInvalid": 0,
+    "brokenByOptimizer": 0,
+    "brokenShareOfValidInputsPct": 0,
+    "outputValid": 3,
+    "rootAttrLossFiles": 0,
+    "viewBoxAddedFiles": 0,
+    "viewBoxAddedMismatchRootFiles": 0,
+    "outputWithValidViewBox": 3,
+    "semanticRiskFiles": 0,
+    "passCA03PerFile": 0,
+    "passCA03PerFilePct": 0,
+    "optimizeMsMedian": 0.06
+  },
+  "brokenCauses": {},
+  "defectExamples": [],
+  "attrLossExamples": [],
+  "verdict": {
+    "medianReportedReductionPct": 12,
+    "medianByteReductionPct": 11.68,
+    "passReductionByMedian": false,
+    "brokenByOptimizer": 0,
+    "passPerFilePct": 32.29,
+    "pass": false
+  }
+}

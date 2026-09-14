@@ -1,4 +1,4 @@
-import{c as L,r as c,j as e,l as R,X as D,z as I,C as l,m as o}from"./dock.js";import{H as M}from"./chunk-hash.js";import{C as E}from"./chunk-cpu.js";/**
+import{c as L,r as c,j as e,l as R,X as D,H as I,C as l,m as o}from"./dock.js";import{H as M}from"./chunk-hash.js";import{C as E}from"./chunk-cpu.js";/**
  * @license lucide-react v0.546.0 - ISC
  *
  * This source code is licensed under the ISC license.

@@ -14,7 +14,7 @@
 import fs from 'fs';
 import path from 'path';
 import { performance } from 'perf_hooks';
-import { sanitizeAndOptimizeSvg } from '../../src/utils/forensicsAndProcessing';
+import { pathToFileURL } from 'url';
 import { checkXmlWellFormed, isValidViewBox, SVG_NS, XmlCheck } from './lib/xml-check';
 import {
   BENCH_DIR,
@@ -23,6 +23,7 @@ import {
   commonsQuery,
   ensureDir,
   environment,
+  launchChromium,
   loadPlaywright,
   mean,
   median,
@@ -178,6 +179,19 @@ function suspectCause(raw: string, err: string): string {
 async function main() {
   const env = environment();
   console.log('[env]', env);
+  // Modulo do otimizador: padrao = arvore de trabalho; SVG_OPTIMIZER_MODULE permite medir outra versao
+  // (ex.: extraida de um commit). BENCH_TAG separa os arquivos/chave de saida.
+  const optimizerPath = path.resolve(process.env.SVG_OPTIMIZER_MODULE || path.join(REPO_ROOT, 'src', 'utils', 'forensicsAndProcessing.ts'));
+  const tag = process.env.BENCH_TAG ? process.env.BENCH_TAG.replace(/[^\w.-]/g, '_') : '';
+  const { sanitizeAndOptimizeSvg } = (await import(pathToFileURL(optimizerPath).href)) as {
+    sanitizeAndOptimizeSvg: (raw: string) => { cleanSvg: string; reductionPercentage: number };
+  };
+  const optimizer = {
+    module: optimizerPath,
+    sourceSha256: sha256(fs.readFileSync(optimizerPath)),
+    label: process.env.SVG_OPTIMIZER_LABEL || 'arvore de trabalho no momento da execucao',
+  };
+  console.log('[optimizer]', optimizer);
   const { entries, stats } = await buildCorpus();
   console.log('[corpus]', stats, 'commons', entries.length);
   if (args.has('--download-only')) return;
@@ -197,10 +211,11 @@ async function main() {
   let browserInfo: Record<string, unknown> = { used: false, reason: args.has('--no-browser') ? '--no-browser' : 'Playwright nao encontrado' };
   if (pw) {
     try {
-      browser = await pw.chromium.launch({ headless: true });
+      const launched = await launchChromium(pw.chromium);
+      browser = launched.browser;
       page = await browser.newPage();
       await page.setContent('<!doctype html><title>svg check</title>');
-      browserInfo = { used: true, playwright: `${pw.version} (${pw.source})`, chromium: browser.version() };
+      browserInfo = { used: true, playwright: `${pw.version} (${pw.source})`, chromium: browser.version(), executable: launched.executable };
     } catch (e) {
       browserInfo = { used: false, reason: `Falha ao iniciar Chromium: ${(e as Error).message.split('\n')[0]}` };
       browser = null;
@@ -258,6 +273,15 @@ async function main() {
       row.rootAttrsLost = ROOT_ATTRS.filter((a) => inRoot[a] !== undefined && outRoot[a] === undefined);
       row.rootAttrsChanged = ROOT_ATTRS.filter((a) => inRoot[a] !== undefined && outRoot[a] !== undefined && inRoot[a] !== outRoot[a]);
       row.viewBoxAdded = inRoot.viewBox === undefined && outRoot.viewBox !== undefined;
+      if (row.viewBoxAdded) {
+        // O otimizador pega o primeiro width="N"/height="N" do documento inteiro (linhas 69-74), nao do root.
+        const vb = String(outRoot.viewBox).trim().split(/\s+/);
+        const rw = inRoot.width !== undefined ? parseFloat(inRoot.width) : NaN;
+        const rh = inRoot.height !== undefined ? parseFloat(inRoot.height) : NaN;
+        row.addedViewBox = outRoot.viewBox;
+        row.rootWidthHeight = [inRoot.width ?? null, inRoot.height ?? null];
+        row.addedViewBoxMatchesRoot = Number(vb[2]) === rw && Number(vb[3]) === rh;
+      }
     }
     row.outputViewBoxValid = isValidViewBox(outRoot?.viewBox);
     // Riscos semanticos (nao quebram XML): colapso de espacos em conteudo sensivel e ids removidos ainda referenciados
@@ -298,6 +322,7 @@ async function main() {
       outputValid: subset.filter((r) => r.outputValid).length,
       rootAttrLossFiles: subset.filter((r) => r.rootAttrsLost?.length).length,
       viewBoxAddedFiles: subset.filter((r) => r.viewBoxAdded).length,
+      viewBoxAddedMismatchRootFiles: subset.filter((r) => r.viewBoxAdded && !r.addedViewBoxMatchesRoot).length,
       outputWithValidViewBox: subset.filter((r) => r.outputViewBoxValid).length,
       semanticRiskFiles: subset.filter((r) => r.semanticRisks.length).length,
       passCA03PerFile: subset.filter((r) => r.passesCA03).length,
@@ -345,6 +370,7 @@ async function main() {
   const result = {
     criterion: 'CA-03: SVG passa no parser XML, tem viewBox valido e reducao de bytes >= 25% (SPEC.md:118)',
     environment: env,
+    optimizer,
     population: {
       commonsFiles: entries.length,
       repoFiles: rows.filter((r) => r.origin === 'repo').map((r) => r.name),
@@ -379,9 +405,10 @@ async function main() {
       pass: entries.length >= MIN_REQUIRED && all.reportedReductionPct.median >= 25 && all.brokenByOptimizer === 0,
     },
   };
-  mergeResults('CA-03', result);
-  fs.writeFileSync(path.join(BENCH_DIR, 'svg-optimize.json'), JSON.stringify(result, null, 2) + '\n');
-  fs.writeFileSync(path.join(BENCH_DIR, 'svg-optimize-files.json'), JSON.stringify(rows, null, 2) + '\n');
+  const suffix = tag ? `-${tag}` : '';
+  mergeResults(tag ? `CA-03${suffix}` : 'CA-03', result);
+  fs.writeFileSync(path.join(BENCH_DIR, `svg-optimize${suffix}.json`), JSON.stringify(result, null, 2) + '\n');
+  fs.writeFileSync(path.join(BENCH_DIR, `svg-optimize-files${suffix}.json`), JSON.stringify(rows, null, 2) + '\n');
   console.log('[resumo]', JSON.stringify({ all, causes, agreement }, null, 2));
 }
 
