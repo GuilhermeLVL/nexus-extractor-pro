@@ -168,13 +168,18 @@ function deduplicateMediaList(items: MediaItem[]): MediaItem[] {
           break;
 
         case 'NEXUS_UPDATE_MEDIA_THUMB':
-          if (data.id && data.src) {
-            setMediaList((prev) =>
-              prev.map((m) => (m.id === data.id ? { ...m, src: data.src, thumbSrc: data.src } : m))
-            );
-            setGlobalMediaList((prev) =>
-              prev.map((m) => (m.id === data.id ? { ...m, src: data.src, thumbSrc: data.src } : m))
-            );
+          if (data.id !== undefined && (data.src || data.thumbSrc)) {
+            // thumbSrc: imagem lazy carregou depois da varredura (so a miniatura muda, a src de alta
+            // resolucao continua). src: frame capturado de video (comportamento anterior).
+            const patch = (m: MediaItem): MediaItem => {
+              if (m.id !== data.id) return m;
+              if (data.thumbSrc) {
+                return { ...m, thumbSrc: data.thumbSrc, width: m.width || data.width, height: m.height || data.height };
+              }
+              return { ...m, src: data.src, thumbSrc: data.src };
+            };
+            setMediaList((prev) => prev.map(patch));
+            setGlobalMediaList((prev) => prev.map(patch));
           }
           break;
 

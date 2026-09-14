@@ -1,8 +1,9 @@
 /**
  * Nexus Extractor Pro — Sintetizador Executivo de Dossie v2
- * 
- * Gera o documento estruturado e o relatorio em Markdown com links canonicos e bullet points,
- * garantindo integridade e conformidade com a politica de Zero Alucinacao.
+ *
+ * Gera o documento estruturado e o relatorio em Markdown com links canonicos e bullet points.
+ * Cada data e correspondencia leva o rotulo da sua origem (src/services/dossier/dossierLabels.ts);
+ * o dossie nao se autocertifica.
  */
 
 import crypto from "crypto";
@@ -17,8 +18,10 @@ import {
   KnowledgeGraphEdge,
   UnverifiedLimitation,
   SortCriteria,
+  DateConfidenceLevel,
 } from "../../types/dossier";
 import { sortWebAppearances, sortTimelineEvents } from "./dossierRankingService";
+import { dateConfidenceLabel, matchTypeLabel, isExternalAppearance } from "./dossierLabels";
 
 export interface SynthesizeDossierParams {
   target: DossierV2Target;
@@ -28,10 +31,13 @@ export interface SynthesizeDossierParams {
     earliestDate?: string;
     sourceUrl?: string;
     proofMethod: string;
+    confidence?: DateConfidenceLevel;
   };
   sortCriteria?: SortCriteria;
   durationMs: number;
 }
+
+const ARCHIVE_LEVELS: DateConfidenceLevel[] = ["verified_archive", "archive_page_snapshot"];
 
 /**
  * Constrói o Grafo Relacional de Conexões a partir das aparições e do alvo.
@@ -100,14 +106,15 @@ function buildKnowledgeGraph(target: DossierV2Target, appearances: WebAppearance
 function generateMarkdownReport(
   target: DossierV2Target,
   origin: ProvenanceOrigin,
-  timeline: TimelineEvent[],
   appearances: WebAppearance[],
   unavailable: UnverifiedLimitation[]
 ): string {
   const lines: string[] = [];
+  const external = appearances.filter(isExternalAppearance);
+  const sourcePages = appearances.filter((a) => !isExternalAppearance(a));
 
   lines.push(`# Dossiê de Inteligência e Rastreabilidade Web`);
-  lines.push(`**Gerado em:** ${new Date().toISOString()} · **Auditoria:** Zero Alucinação Ativa\n`);
+  lines.push(`**Gerado em:** ${new Date().toISOString()} · **Fontes indisponíveis:** ${unavailable.length}\n`);
 
   lines.push(`## 1. Alvo Sob Investigação`);
   lines.push(`- **Tipo:** ${target.type.toUpperCase()}`);
@@ -117,9 +124,12 @@ function generateMarkdownReport(
   if (target.fingerprints.dimensions) {
     lines.push(`- **Dimensões:** ${target.fingerprints.dimensions.width}x${target.fingerprints.dimensions.height} px`);
   }
+  for (const page of sourcePages) {
+    lines.push(`- **Página de origem da captura:** [${page.url}](${page.url})`);
+  }
   lines.push("");
 
-  lines.push(`## 2. Origem e Prova Forense de Proveniência`);
+  lines.push(`## 2. Data mais antiga comprovada`);
   if (origin.earliestDetectedDate) {
     const formattedDate = new Date(origin.earliestDetectedDate).toLocaleDateString("pt-BR", {
       year: "numeric",
@@ -129,30 +139,28 @@ function generateMarkdownReport(
       minute: "2-digit",
       timeZone: "UTC",
     });
-    lines.push(`- **Primeira Ocorrência Verificada:** ${formattedDate} (UTC)`);
-    lines.push(`- **Nível de Certeza da Data:** \`${origin.dateConfidenceLevel}\``);
-    lines.push(`- **Método de Validação:** ${origin.verificationProof}`);
+    lines.push(`- **Data:** ${formattedDate} (UTC)`);
+    lines.push(`- **Tipo de evidência:** ${dateConfidenceLabel(origin.dateConfidenceLevel)}`);
+    lines.push(`- **Como foi obtida:** ${origin.verificationProof}`);
     if (origin.primarySourceUrl) {
-      lines.push(`- **Veículo / Fonte Primária:** [${origin.primarySourceUrl}](${origin.primarySourceUrl})`);
+      lines.push(`- **Fonte da data:** [${origin.primarySourceUrl}](${origin.primarySourceUrl})`);
     }
   } else {
-    lines.push(`- **Primeira Ocorrência:** *Data não indexada ou acervo histórico inacessível sem dados verificados.*`);
-    lines.push(`- **Observação:** O sistema não infere nem fabrica datas de origem sem comprovação documental.`);
+    lines.push(`- **Data:** nenhuma data comprovável nas fontes consultadas.`);
+    lines.push(`- **Observação:** a página de captura não é usada como origem do ativo.`);
   }
   lines.push("");
 
-  lines.push(`## 3. Linha do Tempo de Circulação e Aparições`);
-  if (timeline.length === 0 && appearances.length === 0) {
-    lines.push(`*Nenhuma aparição pública adicional foi localizada nos índices consultados.*`);
+  lines.push(`## 3. Aparições externas`);
+  if (external.length === 0) {
+    lines.push(`*Nenhuma aparição externa foi localizada nos provedores consultados.*`);
   } else {
-    for (const app of appearances) {
-      const dateStr = app.datePublished
-        ? new Date(app.datePublished).toISOString().split("T")[0]
-        : "Data não documentada";
+    for (const app of external) {
+      const dateStr = app.datePublished ? new Date(app.datePublished).toISOString().split("T")[0] : "Data não documentada";
       lines.push(`### ${app.order}. [${app.title}](${app.url})`);
       lines.push(`- **Plataforma / Domínio:** \`${app.domain}\``);
-      lines.push(`- **Data Detectada:** ${dateStr} (${app.dateConfidence})`);
-      lines.push(`- **Tipo de Correspondência:** \`${app.matchType}\` (Score de relevância: ${app.relevanceScore})`);
+      lines.push(`- **Data:** ${dateStr} (${dateConfidenceLabel(app.dateConfidence)})`);
+      lines.push(`- **Correspondência:** ${matchTypeLabel(app.matchType)} (relevância ${app.relevanceScore})`);
       if (app.author) lines.push(`- **Autor Declarado:** ${app.author}`);
       if (app.archiveSnapshotUrl) {
         lines.push(`- **Cópia Arquivada (Wayback):** [Snapshot Histórico](${app.archiveSnapshotUrl})`);
@@ -164,7 +172,6 @@ function generateMarkdownReport(
 
   if (unavailable.length > 0) {
     lines.push(`## 4. Limitações e Ferramentas Indisponíveis`);
-    lines.push(`*As seguintes consultas foram omitidas para impedir alucinação ou por falta de chave:*`);
     for (const lim of unavailable) {
       lines.push(`- **${lim.field}:** ${lim.reason}`);
     }
@@ -183,51 +190,49 @@ export function synthesizeNexusDossierV2(params: SynthesizeDossierParams): Nexus
   // 1. Aplica a ordenação selecionada
   const sortedAppearances = sortWebAppearances(appearances, sortCriteria);
 
-  // 2. Constrói a linha do tempo a partir das aparições verificadas
-  const timelineEvents: TimelineEvent[] = [];
-  let tOrder = 1;
+  // 2. Linha do tempo: a "origem" e o evento externo mais antigo por DATA, nao o primeiro da ordenacao
+  const dated = sortedAppearances.filter((app) => app.datePublished);
+  const earliestExternal = dated
+    .filter(isExternalAppearance)
+    .reduce<WebAppearance | undefined>(
+      (min, app) => (!min || new Date(app.datePublished!).getTime() < new Date(min.datePublished!).getTime() ? app : min),
+      undefined
+    );
 
-  for (const app of sortedAppearances) {
-    if (app.datePublished) {
-      timelineEvents.push({
-        order: tOrder++,
-        date: app.datePublished,
-        url: app.url,
-        platform: app.domain,
-        event: app.title,
-        description: app.summaryExcerpt,
-        sourceType: tOrder === 2 ? "origin" : "republication",
-        verificationProof:
-          app.dateConfidence === "verified_archive"
-            ? "Snapshot permanente do Internet Archive"
-            : `Metadados HTTP/Schema.org de ${app.domain}`,
-        origin: app.dateConfidence === "verified_archive" ? "archive-cdx" : "verified-source",
-      });
-    }
-  }
+  const timelineEvents: TimelineEvent[] = dated.map((app, idx) => ({
+    order: idx + 1,
+    date: app.datePublished!,
+    url: app.url,
+    platform: app.domain,
+    event: app.title,
+    description: app.summaryExcerpt,
+    sourceType: !isExternalAppearance(app) ? "current" : app === earliestExternal ? "origin" : "republication",
+    verificationProof: dateConfidenceLabel(app.dateConfidence),
+    origin: ARCHIVE_LEVELS.includes(app.dateConfidence) ? "archive-cdx" : "metadata",
+  }));
 
   const sortedTimeline = sortTimelineEvents(timelineEvents);
 
-  // 3. Determina a origem
+  // 3. Data mais antiga comprovada, com o nivel de evidencia real de onde ela veio
   let originProvenance: ProvenanceOrigin;
   if (provenanceProof?.earliestDate) {
     originProvenance = {
       earliestDetectedDate: provenanceProof.earliestDate,
-      dateConfidenceLevel: "verified_archive",
+      dateConfidenceLevel: provenanceProof.confidence || "indeterminate",
       primarySourceUrl: provenanceProof.sourceUrl,
       verificationProof: provenanceProof.proofMethod,
     };
-  } else if (sortedTimeline.length > 0 && sortedTimeline[0].date) {
+  } else if (earliestExternal) {
     originProvenance = {
-      earliestDetectedDate: sortedTimeline[0].date,
-      dateConfidenceLevel: "verified_metadata",
-      primarySourceUrl: sortedTimeline[0].url,
-      verificationProof: sortedTimeline[0].verificationProof,
+      earliestDetectedDate: earliestExternal.datePublished,
+      dateConfidenceLevel: earliestExternal.dateConfidence,
+      primarySourceUrl: earliestExternal.url,
+      verificationProof: dateConfidenceLabel(earliestExternal.dateConfidence),
     };
   } else {
     originProvenance = {
       dateConfidenceLevel: "indeterminate",
-      verificationProof: "Nenhuma data verificável disponível nas fontes raspadas",
+      verificationProof: "Nenhuma data comprovável nas fontes consultadas",
     };
   }
 
@@ -235,15 +240,10 @@ export function synthesizeNexusDossierV2(params: SynthesizeDossierParams): Nexus
   const knowledgeGraph = buildKnowledgeGraph(target, sortedAppearances);
 
   // 5. Relatório Executivo em Markdown
-  const markdownExecutiveReport = generateMarkdownReport(
-    target,
-    originProvenance,
-    sortedTimeline,
-    sortedAppearances,
-    unavailable
-  );
+  const markdownExecutiveReport = generateMarkdownReport(target, originProvenance, sortedAppearances, unavailable);
 
-  const highestRelevanceScore = sortedAppearances.reduce((max, a) => Math.max(max, a.relevanceScore), 0);
+  const external = sortedAppearances.filter(isExternalAppearance);
+  const highestRelevanceScore = external.reduce((max, a) => Math.max(max, a.relevanceScore), 0);
   const earliestYear = originProvenance.earliestDetectedDate
     ? new Date(originProvenance.earliestDetectedDate).getUTCFullYear()
     : undefined;
@@ -260,10 +260,10 @@ export function synthesizeNexusDossierV2(params: SynthesizeDossierParams): Nexus
     unverifiedOrUnavailable: unavailable,
     markdownExecutiveReport,
     stats: {
-      totalAppearancesFound: sortedAppearances.length,
+      totalAppearancesFound: external.length,
       earliestAppearanceYear: earliestYear,
       highestRelevanceScore,
-      auditStatus: unavailable.length === 0 ? "clean_zero_hallucination" : "partial_unverified",
+      auditStatus: unavailable.length === 0 ? "all_sources_queried" : "partial_unverified",
       durationMs,
     },
   };

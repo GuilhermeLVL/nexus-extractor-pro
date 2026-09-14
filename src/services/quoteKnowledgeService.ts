@@ -168,10 +168,12 @@ async function fetchWikiquoteApi(query: string, lang: 'pt' | 'en' = 'pt'): Promi
         results.push({
           id: `wq-${lang}-${item.pageid}`,
           text: snippetClean,
-          author: item.title,
-          work: `Wikiquote (${lang.toUpperCase()})`,
-          year: 'Registro Histórico',
-          context: 'Filosofia / Literatura',
+          // A busca devolve a PAGINA onde o trecho aparece (tema ou autor), nao o autor da citacao.
+          // Antes o titulo da pagina virava autor ("Malicia", "Deus") (B10).
+          author: 'Autor não identificado',
+          work: `Wikiquote (${lang.toUpperCase()}), página "${item.title}"`,
+          year: 's.d.',
+          context: `Trecho encontrado na página "${item.title}"; confira a autoria na fonte`,
           wikiquoteUrl: `https://${lang}.wikiquote.org/?curid=${item.pageid}`,
           tags: [item.title.toLowerCase(), 'wikiquote'],
         });

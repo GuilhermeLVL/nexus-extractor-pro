@@ -183,13 +183,18 @@ export interface CapturedPagePayload {
 export type TargetMediaType = "image" | "text" | "video" | "profile" | "webpage";
 
 export type DateConfidenceLevel =
-  | "verified_archive"    // Wayback Machine / Internet Archive CDX
-  | "verified_metadata"   // Schema.org, OpenGraph ou HTTP Last-Modified
-  | "serp_estimate"       // Snippet de buscador com data de indexacao
-  | "indeterminate";      // Nao verificada / privada / desconhecida
+  | "verified_archive"         // Captura do PROPRIO ativo no Internet Archive (o arquivo existia nesta data)
+  | "archive_page_snapshot"    // Captura da PAGINA no Internet Archive (nao prova que o ativo ja estava nela)
+  | "declared_metadata"        // Data de publicacao declarada pela pagina (Schema.org datePublished, article:published_time)
+  | "server_reported_modified" // HTTP Last-Modified / og:updated_time: modificacao, nao publicacao
+  | "verified_metadata"        // Legado: metadado de pagina sem distincao de origem
+  | "serp_estimate"            // Snippet de buscador com data de indexacao
+  | "indeterminate";           // Nao verificada / privada / desconhecida
 
 export type AppearanceMatchType =
-  | "exact_image"
+  | "source_page"     // Pagina onde a midia foi capturada: contexto, nao aparicao externa
+  | "full_match"      // Buscador reporta correspondencia total (pode ser copia redimensionada)
+  | "exact_image"     // Reservado a hash identico confirmado
   | "partial_crop"
   | "visually_similar"
   | "exact_quote"
@@ -293,7 +298,8 @@ export interface NexusDossierV2 {
     totalAppearancesFound: number;
     earliestAppearanceYear?: number;
     highestRelevanceScore: number;
-    auditStatus: "clean_zero_hallucination" | "partial_unverified";
+    // Diz so se todas as fontes configuradas responderam; nao certifica ausencia de erro
+    auditStatus: "all_sources_queried" | "partial_unverified";
     durationMs: number;
   };
 }

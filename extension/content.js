@@ -30,6 +30,75 @@
   let idCounter = 0;
   let sniperHoverEl = null;
 
+  // Raizes de varredura: documento, shadow roots (abertos e fechados, via chrome.dom) e iframes da
+  // mesma origem. Antes so o light DOM do documento era varrido: midias do Reddit e do Mercado Livre
+  // em shadow DOM e embeds em iframes about:blank ficavam de fora (audit/reports/17 §5).
+  const MAX_SCAN_ROOTS = 400;
+
+  function shadowRootOf(el) {
+    if (el.shadowRoot) return el.shadowRoot;
+    if (el.localName && el.localName.includes('-')) {
+      try {
+        return (chrome.dom && chrome.dom.openOrClosedShadowRoot && chrome.dom.openOrClosedShadowRoot(el)) || null;
+      } catch {
+        return null;
+      }
+    }
+    return null;
+  }
+
+  function collectScanRoots() {
+    const roots = [document];
+    for (let i = 0; i < roots.length && roots.length < MAX_SCAN_ROOTS; i++) {
+      const rootNode = roots[i];
+      const doc = rootNode.ownerDocument || rootNode;
+      let walker;
+      try {
+        walker = doc.createTreeWalker(rootNode, NodeFilter.SHOW_ELEMENT);
+      } catch {
+        continue;
+      }
+      let node = walker.nextNode();
+      while (node && roots.length < MAX_SCAN_ROOTS) {
+        // Interface propria da extensao (dock, Lens, HUD) nao entra na varredura
+        if (!(node.id && node.id.startsWith('nexus'))) {
+          const sr = shadowRootOf(node);
+          if (sr) roots.push(sr);
+          if (node.localName === 'iframe') {
+            try {
+              const frameDoc = node.contentDocument;
+              if (frameDoc && frameDoc.documentElement) roots.push(frameDoc);
+            } catch {
+              // iframe de outra origem: limitacao declarada
+            }
+          }
+        }
+        node = walker.nextNode();
+      }
+    }
+    return roots;
+  }
+
+  function queryAllDeep(selector, roots) {
+    const out = [];
+    for (const rootNode of roots) {
+      try {
+        rootNode.querySelectorAll(selector).forEach((el) => out.push(el));
+      } catch {}
+    }
+    return out;
+  }
+
+  function findByNexusId(elementId) {
+    if (!elementId) return null;
+    const selector = `[data-nexus-id="${CSS.escape(elementId)}"]`;
+    for (const rootNode of collectScanRoots()) {
+      const el = rootNode.querySelector(selector);
+      if (el) return el;
+    }
+    return null;
+  }
+
   // 1. Focus Mode Backdrop Overlay (Created lazily)
   const focusOverlay = document.createElement('div');
   focusOverlay.id = 'nexus-focus-overlay';
@@ -393,22 +462,13 @@
         return { src: loaded && looksLikeImageUrl(loaded) ? loaded : '', thumbSrc: '' };
       }
 
-      // Upgrades especializados (aplicados so a src; a miniatura continua sendo a imagem carregada)
-      try {
-        const host = new URL(src).hostname;
-        if (host === 'pbs.twimg.com' && src.includes('/media/')) {
-          src = src.includes('?') ? src.replace(/name=[a-zA-Z0-9]+/, 'name=orig') : `${src}?name=orig`;
-        }
-        // Somente preview.redd.it exato (external-preview.redd.it nao tem equivalente em i.redd.it)
-        if (host === 'preview.redd.it') {
-          src = src.replace('://preview.redd.it', '://i.redd.it').split('?')[0];
-        }
-        if (/(^|\.)pinimg\.com$/.test(host)) {
-          src = src.replace(/\/(?:236x|474x|736x)\//, '/originals/');
-        }
-      } catch {}
-
-      return { src, thumbSrc: loaded && loaded !== src ? loaded : '' };
+      // Upgrades de alta resolucao (extension/mediaUrlRules.js) aplicados so a src. A miniatura e a
+      // imagem que a pagina carregou; se ainda nao carregou (lazy), usa a URL original como reserva.
+      const upgraded = self.NexusMediaUrlRules ? self.NexusMediaUrlRules.upgradeImageUrl(src) : { src, original: '' };
+      src = upgraded.src;
+      if (loaded && loaded !== src) return { src, thumbSrc: loaded, thumbIsFallback: false };
+      if (upgraded.original) return { src, thumbSrc: upgraded.original, thumbIsFallback: true };
+      return { src, thumbSrc: '', thumbIsFallback: false };
     }
 
     function resolveBestImageSrc(el) {
@@ -526,10 +586,28 @@
       }
     }
 
-    // A. Scan <img> elements
-    document.querySelectorAll('img').forEach((img) => {
-      const { src, thumbSrc } = resolveImageSources(img);
-      if (!src || src.startsWith('data:image/svg+xml;base64,PHN2Zy') || mediaCache.has(src)) return;
+    const scanRoots = collectScanRoots();
+
+    // A. Scan <img> elements (documento, shadow DOM e iframes da mesma origem)
+    queryAllDeep('img', scanRoots).forEach((img) => {
+      const { src, thumbSrc, thumbIsFallback } = resolveImageSources(img);
+      if (!src || src.startsWith('data:image/svg+xml;base64,PHN2Zy')) return;
+      if (mediaCache.has(src)) {
+        // Imagem escaneada antes de carregar (lazy): quando a pagina a carrega, a miniatura passa a
+        // ser a imagem carregada. Antes o cache nunca era atualizado e o tile ficava quebrado.
+        const existing = mediaCache.get(src);
+        const loadedNow = img.complete && img.naturalWidth > 0;
+        if (loadedNow && thumbSrc && !thumbIsFallback && (!existing.thumbSrc || existing.thumbIsFallback) && existing.thumbSrc !== thumbSrc) {
+          existing.thumbSrc = thumbSrc;
+          existing.thumbIsFallback = false;
+          if (!existing.width || !existing.height) {
+            existing.width = img.naturalWidth;
+            existing.height = img.naturalHeight;
+          }
+          postToDock('NEXUS_UPDATE_MEDIA_THUMB', { id: existing.id, thumbSrc, width: existing.width, height: existing.height });
+        }
+        return;
+      }
 
       // Dimensoes reais. Antes: largura 0 virava 300 e pixels de rastreamento nao carregados entravam na grade.
       const w = img.naturalWidth || img.width || img.clientWidth || 0;
@@ -548,13 +626,15 @@
       const context = resolveElementContext(img);
       const isGif = src.includes('.gif') || src.toLowerCase().endsWith('.gif');
       const item = {
-        id: idCounter,
+        id: idCounter++,
         src,
-        // Imagem efetivamente carregada pela pagina: usada como miniatura no dock
+        // Imagem carregada pela pagina (ou URL original enquanto nao carrega): miniatura no dock
         thumbSrc: thumbSrc || undefined,
+        thumbIsFallback,
         type: isGif ? 'gif' : 'img',
-        title: context?.caption || img.alt || img.title || document.title || 'Imagem da Página',
-        // Sem legenda/alt/title a imagem herda o titulo da pagina: o dossie precisa saber disso
+        // Sem legenda/alt/title o titulo fica vazio: herdar o titulo da pagina fazia a busca, os
+        // dorks e o dossie casarem com a pagina, nao com a imagem (B2). A pagina segue em sourceTitle.
+        title: context?.caption || img.alt || img.title || '',
         titleFromPage: !(context?.caption || img.alt || img.title),
         alt: img.alt || '',
         width: w || undefined,
@@ -601,7 +681,7 @@
           const elementId = cv.getAttribute('data-nexus-id');
 
           const item = {
-            id: idCounter,
+            id: idCounter++,
             src: dataUrl,
             type: 'img',
             title: cv.title || cv.id || `Canvas Capture (${w}×${h})`,
@@ -780,7 +860,7 @@
       });
     } else {
       // Non-YouTube video scanning (Twitter/X, Instagram, TikTok, Facebook, general web)
-      document.querySelectorAll('video').forEach((vid) => {
+      queryAllDeep('video', scanRoots).forEach((vid) => {
         let rawSrc = vid.currentSrc || vid.src || vid.getAttribute('src');
         if (!rawSrc) {
           const source = vid.querySelector('source');
@@ -842,7 +922,8 @@
         const item = {
           id: idCounter++,
           src: finalSrc,
-          thumbSrc: thumbUrl || finalSrc,
+          // Arquivo de video nao serve de miniatura em <img> (antes .mp4 virava tile quebrado)
+          thumbSrc: thumbUrl || (/\.(mp4|webm|mov|m4v)(\?|#|$)/i.test(finalSrc) ? '' : finalSrc),
           videoUrl: hasDirectHttp ? finalSrc : postPermalink,
           postUrl: postPermalink,
           type: 'video',
@@ -877,8 +958,8 @@
     }
 
     // D. Scan Background Images & Picture tags
-    document.querySelectorAll('div, section, a, figure, span').forEach((el) => {
-      const bg = window.getComputedStyle(el).backgroundImage;
+    queryAllDeep('div, section, a, figure, span', scanRoots).forEach((el) => {
+      const bg = (el.ownerDocument.defaultView || window).getComputedStyle(el).backgroundImage;
       if (bg && bg.startsWith('url(') && !bg.includes('none')) {
         const match = bg.match(/url\(["']?([^"']+)["']?\)/);
         if (match && match[1]) {
@@ -897,7 +978,7 @@
           const elementId = el.getAttribute('data-nexus-id');
 
           const item = {
-            id: idCounter,
+            id: idCounter++,
             src,
             type: src.includes('.gif') ? 'gif' : 'img',
             title: el.title || el.innerText?.slice(0, 30) || 'Background Media',
@@ -913,6 +994,38 @@
       }
     });
 
+    // D2. <image> dentro de SVG (ex.: midias e avatares do X)
+    queryAllDeep('svg image', scanRoots).forEach((el) => {
+      const href = el.getAttribute('href') || el.getAttribute('xlink:href') || '';
+      if (!href || href.startsWith('data:')) return;
+      const src = toAbsolute(href);
+      if (!looksLikeImageUrl(src) || mediaCache.has(src)) return;
+      const box = el.getBoundingClientRect();
+      const w = Math.round(box.width);
+      const h = Math.round(box.height);
+      if (w < 25 || h < 25) return;
+      if (!el.getAttribute('data-nexus-id')) {
+        el.setAttribute('data-nexus-id', `nexus-media-${idCounter++}`);
+      }
+      const item = {
+        id: idCounter++,
+        src,
+        type: 'img',
+        title: el.closest('svg')?.getAttribute('aria-label') || '',
+        titleFromPage: false,
+        alt: '',
+        width: w,
+        height: h,
+        elementId: el.getAttribute('data-nexus-id'),
+        originTag: 'svg-image',
+        sourceDomain: window.location.hostname,
+        sourceUrl: window.location.href,
+        sourceTitle: document.title,
+      };
+      mediaCache.set(src, item);
+      newItems.push(item);
+    });
+
     // E. Scan Parent <a> tags linking directly to videos
     document.querySelectorAll('a[href]').forEach((link) => {
       const href = link.href.toLowerCase();
@@ -923,7 +1036,7 @@
             link.setAttribute('data-nexus-id', `nexus-media-${idCounter++}`);
           }
           const item = {
-            id: idCounter,
+            id: idCounter++,
             src: abs,
             type: 'video',
             title: link.title || link.innerText?.slice(0, 40) || 'Vídeo Link',
@@ -1078,7 +1191,7 @@
     }
 
     function locateTarget() {
-      let target = elementId ? document.querySelector(`[data-nexus-id="${elementId}"]`) : null;
+      let target = elementId ? findByNexusId(elementId) : null;
       if (!target && src) {
         target = document.querySelector(`img[src*="${src}"], video[src*="${src}"]`);
       }
@@ -1180,7 +1293,7 @@
 
   // 6b. Picture-in-Picture & Synchronized Video Player
   function triggerPiP(elementId) {
-    let target = elementId ? document.querySelector(`[data-nexus-id="${elementId}"]`) : null;
+    let target = elementId ? findByNexusId(elementId) : null;
     if (!target) {
       target = document.querySelector('video');
     }
@@ -1199,7 +1312,7 @@
   }
 
   function syncPlayVideo(elementId) {
-    let target = elementId ? document.querySelector(`[data-nexus-id="${elementId}"]`) : null;
+    let target = elementId ? findByNexusId(elementId) : null;
     if (!target) {
       target = document.querySelector('video');
     }
@@ -2106,6 +2219,12 @@
       e.preventDefault();
       ensureInitialized();
       toggleDock();
+    }
+    // Ctrl/Cmd+K com o dock aberto abre a paleta mesmo com o foco na pagina (antes so funcionava
+    // com o foco dentro do iframe do dock)
+    if ((e.ctrlKey || e.metaKey) && (e.key === 'k' || e.key === 'K') && isDockOpen && !isExtensionDisabled) {
+      e.preventDefault();
+      postToDock('NEXUS_OPEN_COMMAND_PALETTE', {});
     }
   });
 

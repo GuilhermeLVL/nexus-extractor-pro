@@ -17,6 +17,7 @@ import { trackAppearancesAcrossWeb } from "./src/services/dossier/reverseIntelli
 import { synthesizeNexusDossierV2 } from "./src/services/dossier/dossierSynthesizer";
 import { sortWebAppearances } from "./src/services/dossier/dossierRankingService";
 import { SortCriteria, DossierV2Target, WebAppearance } from "./src/types/dossier";
+import { createGuardedFetch } from "./src/services/security/urlGuard";
 
 // .env.local tem prioridade (README orienta usar .env.local); .env continua aceito.
 dotenv.config({ path: [".env.local", ".env"] });
@@ -24,6 +25,11 @@ dotenv.config({ path: [".env.local", ".env"] });
 const PORT = Number(process.env.PORT) || 3008;
 const GEMINI_MODEL = process.env.GEMINI_MODEL || "gemini-2.5-flash";
 const BROWSER_UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36";
+// Escuta so na maquina local por padrao: rotas que buscam URLs nao podem ficar expostas na rede
+const HOST = process.env.HOST || "127.0.0.1";
+// Toda URL vinda do cliente passa por aqui: bloqueia rede privada/loopback/metadados de nuvem (SSRF)
+const guardedFetch = createGuardedFetch(fetch);
+const MAX_PROXY_BYTES = 50 * 1024 * 1024;
 
 // Helper: Detect media format from URL
 export const detectMediaFormat = (url: string): 'image' | 'video' | 'gif' | 'svg' | 'canvas' => {
@@ -83,7 +89,7 @@ async function loadImageBytes(imageUrl: string): Promise<{ buffer: Buffer; mimeT
   }
   if (imageUrl.startsWith("http://") || imageUrl.startsWith("https://")) {
     try {
-      const resp = await fetch(imageUrl, { headers: { "User-Agent": BROWSER_UA }, signal: AbortSignal.timeout(8000) });
+      const resp = await guardedFetch(imageUrl, { headers: { "User-Agent": BROWSER_UA }, signal: AbortSignal.timeout(8000) });
       if (!resp.ok) return { error: `Download da imagem falhou: HTTP ${resp.status}` };
       const mime = (resp.headers.get("content-type") || "application/octet-stream").split(";")[0];
       return { mimeType: mime, buffer: Buffer.from(await resp.arrayBuffer()) };
@@ -142,16 +148,31 @@ async function startServer() {
     }
 
     try {
-      const response = await fetch(mediaUrl, { headers: { "User-Agent": BROWSER_UA } });
+      const response = await guardedFetch(mediaUrl, { headers: { "User-Agent": BROWSER_UA }, signal: AbortSignal.timeout(15000) });
       if (!response.ok) {
         return res.status(response.status).json({ error: `Falha ao buscar midia remota: ${response.statusText}` });
       }
-      res.setHeader("Content-Type", response.headers.get("content-type") || "application/octet-stream");
+      // Proxy so de midia: HTML/JS remoto servido pela origem local viraria XSS
+      const contentType = (response.headers.get("content-type") || "").split(";")[0].trim().toLowerCase();
+      if (!/^(image|video|audio)\//.test(contentType) && !/mpegurl|mp2t|octet-stream/.test(contentType)) {
+        return res.status(415).json({ error: `Tipo de conteudo nao e midia (${contentType || "desconhecido"})` });
+      }
+      const declaredLength = Number(response.headers.get("content-length") || 0);
+      if (declaredLength > MAX_PROXY_BYTES) {
+        return res.status(413).json({ error: "Midia maior que o limite do proxy (50 MB)" });
+      }
+      const body = Buffer.from(await response.arrayBuffer());
+      if (body.length > MAX_PROXY_BYTES) {
+        return res.status(413).json({ error: "Midia maior que o limite do proxy (50 MB)" });
+      }
+      res.setHeader("Content-Type", contentType || "application/octet-stream");
+      res.setHeader("X-Content-Type-Options", "nosniff");
       res.setHeader("Cache-Control", "public, max-age=3600");
-      res.setHeader("Access-Control-Allow-Origin", "*");
-      res.send(Buffer.from(await response.arrayBuffer()));
+      // Bytes binarios de midia (tipo restrito acima + nosniff): nao ha HTML para escapar
+      res.end(body);
     } catch (error: any) {
-      res.status(502).json({ error: error.message || "Falha no proxy de midia" });
+      const status = error?.code === "UNSAFE_URL" ? 400 : 502;
+      res.status(status).json({ error: error.message || "Falha no proxy de midia" });
     }
   });
 
@@ -372,7 +393,7 @@ ${text.slice(0, MAX_TEXT)}
     if (isReddit) {
       try {
         const jsonUrl = targetUrl.split("?")[0].replace(/\/$/, "") + ".json?limit=15";
-        const resp = await fetch(jsonUrl, {
+        const resp = await guardedFetch(jsonUrl, {
           headers: { "User-Agent": "NexusExtractorOSINT/2.0", Accept: "application/json" },
           signal: AbortSignal.timeout(7000),
         });
@@ -414,7 +435,7 @@ ${text.slice(0, MAX_TEXT)}
     }
 
     try {
-      const resp = await fetch(targetUrl, {
+      const resp = await guardedFetch(targetUrl, {
         headers: { "User-Agent": BROWSER_UA, Accept: "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8" },
         signal: AbortSignal.timeout(7000),
       });
@@ -713,10 +734,10 @@ Responda somente JSON:
     }
 
     const allKnownUrls: string[] = [];
-    if (sourceUrl) allKnownUrls.push(sourceUrl);
+    if (typeof sourceUrl === "string" && sourceUrl) allKnownUrls.push(sourceUrl);
     if (Array.isArray(knownUrls)) {
-      for (const u of knownUrls) {
-        if (u && !allKnownUrls.includes(u)) allKnownUrls.push(u);
+      for (const u of knownUrls.slice(0, 10)) {
+        if (typeof u === "string" && u && !allKnownUrls.includes(u)) allKnownUrls.push(u);
       }
     }
 
@@ -733,7 +754,7 @@ Responda somente JSON:
         knownUrls: allKnownUrls,
         googleVisionKey: process.env.GOOGLE_VISION_API_KEY,
         serpApiKey: process.env.SERPAPI_KEY,
-        fetchFn: fetch,
+        fetchFn: guardedFetch,
       }
     );
 
@@ -807,9 +828,9 @@ Responda somente JSON:
     });
   }
 
-  app.listen(PORT, "0.0.0.0", () => {
+  app.listen(PORT, HOST, () => {
     const aiState = isConfiguredKey(process.env.GEMINI_API_KEY) ? `IA ativa (${GEMINI_MODEL})` : "IA DESATIVADA: GEMINI_API_KEY ausente";
-    console.log(`Nexus Extractor Pro server running at http://0.0.0.0:${PORT} — ${aiState}`);
+    console.log(`Nexus Extractor Pro server running at http://${HOST}:${PORT} — ${aiState}`);
   });
 }
 

@@ -1,9 +1,15 @@
 /**
  * Nexus Extractor Pro — Motor de Busca Reversa e Rastreamento Web de Ativos
- * 
+ *
  * Orquestra adaptadores de busca reversa para localizar aparições de imagens, textos e vídeos na internet.
  * Garantia estrita: Sem dados fabricados. Se nenhum provedor encontrar resultados ou se chaves
  * não estiverem configuradas, relata ausência em unverifiedOrUnavailable.
+ *
+ * Rotulos (audit/reports/17 §6, audit/research/01 §3-4):
+ * - a pagina de captura e "source_page" (contexto), nunca aparicao encontrada;
+ * - Vision fullMatchingImages inclui copias redimensionadas: "full_match", nao "exact_image";
+ * - Wayback da PAGINA nao prova a data do ativo ("archive_page_snapshot"); so a captura da URL
+ *   do proprio ativo vira "verified_archive".
  */
 
 import crypto from "crypto";
@@ -14,7 +20,7 @@ import {
   UnverifiedLimitation,
 } from "../../types/dossier";
 import { queryEarliestArchiveSnapshot } from "./waybackArchiveService";
-import { scrapeForensicSource, ForensicScrapedSource } from "./forensicSourceScraper";
+import { scrapeForensicSource } from "./forensicSourceScraper";
 
 export interface ReverseSearchTarget {
   type: "image" | "text" | "video";
@@ -25,15 +31,35 @@ export interface ReverseSearchTarget {
   sourceContextUrl?: string;
 }
 
+export interface ProvenanceProof {
+  earliestDate?: string;
+  sourceUrl?: string;
+  proofMethod: string;
+  confidence: DateConfidenceLevel;
+}
+
 export interface ReverseTrackingResult {
   appearances: WebAppearance[];
   unavailable: UnverifiedLimitation[];
-  provenanceProof?: {
-    earliestDate?: string;
-    sourceUrl?: string;
-    proofMethod: string;
-  };
+  provenanceProof?: ProvenanceProof;
 }
+
+type Candidate = { url: string; title: string; matchType: AppearanceMatchType };
+
+const PROOF_METHOD: Partial<Record<DateConfidenceLevel, (source: string) => string>> = {
+  verified_archive: (s) => `Captura do próprio arquivo no Internet Archive (${s})`,
+  archive_page_snapshot: (s) => `Captura da página no Internet Archive (${s}); não prova que o ativo já estava na página`,
+  declared_metadata: (s) => `Data de publicação declarada pela página (${s})`,
+  server_reported_modified: (s) => `Última modificação informada pelo servidor (${s}); não é data de publicação`,
+};
+
+const RELEVANCE_BY_MATCH: Partial<Record<AppearanceMatchType, number>> = {
+  exact_image: 0.95,
+  full_match: 0.9,
+  partial_crop: 0.8,
+  visually_similar: 0.65,
+  source_page: 0,
+};
 
 /**
  * Consulta a API do Google Cloud Vision Web Detection se configurada.
@@ -42,7 +68,7 @@ async function queryGoogleVisionWebDetection(
   imageBuffer?: Buffer,
   apiKey?: string,
   fetchFn: typeof fetch = fetch
-): Promise<{ appearances: Array<{ url: string; title: string; matchType: AppearanceMatchType }>; error?: string }> {
+): Promise<{ appearances: Candidate[]; error?: string }> {
   if (!apiKey || !imageBuffer) {
     return { appearances: [], error: "Google Vision API Key nao configurada" };
   }
@@ -73,29 +99,29 @@ async function queryGoogleVisionWebDetection(
     const webDetection = json?.responses?.[0]?.webDetection;
     if (!webDetection) return { appearances: [] };
 
-    const list: Array<{ url: string; title: string; matchType: AppearanceMatchType }> = [];
+    const list: Candidate[] = [];
 
-    // Paginas que contem imagens correspondentes
+    // Paginas que contem a imagem (total ou parcialmente)
     if (Array.isArray(webDetection.pagesWithMatchingImages)) {
       for (const page of webDetection.pagesWithMatchingImages) {
         if (page.url) {
           list.push({
             url: page.url,
             title: page.pageTitle || new URL(page.url).hostname,
-            matchType: page.fullMatchingImages?.length ? "exact_image" : "partial_crop",
+            matchType: page.fullMatchingImages?.length ? "full_match" : "partial_crop",
           });
         }
       }
     }
 
-    // Imagens correspondentes completas com URL de pagina
+    // Arquivos de imagem com correspondencia total (URL do arquivo, nao de pagina)
     if (Array.isArray(webDetection.fullMatchingImages)) {
       for (const item of webDetection.fullMatchingImages) {
         if (item.url && !list.some((x) => x.url === item.url)) {
           list.push({
             url: item.url,
-            title: "Imagem Original / Correspondência Total",
-            matchType: "exact_image",
+            title: "Arquivo de imagem com correspondência total (Vision)",
+            matchType: "full_match",
           });
         }
       }
@@ -114,7 +140,7 @@ async function querySerpLens(
   imageUrl?: string,
   apiKey?: string,
   fetchFn: typeof fetch = fetch
-): Promise<{ appearances: Array<{ url: string; title: string; matchType: AppearanceMatchType }>; error?: string }> {
+): Promise<{ appearances: Candidate[]; error?: string }> {
   if (!apiKey || !imageUrl || !/^https?:\/\//i.test(imageUrl)) {
     return { appearances: [], error: "SERP/Lens API Key ou URL pública ausente" };
   }
@@ -127,7 +153,7 @@ async function querySerpLens(
 
     const data: any = await resp.json();
     const visualMatches = data?.visual_matches || [];
-    const list: Array<{ url: string; title: string; matchType: AppearanceMatchType }> = [];
+    const list: Candidate[] = [];
 
     for (const item of visualMatches.slice(0, 10)) {
       if (item.link) {
@@ -159,13 +185,14 @@ export async function trackAppearancesAcrossWeb(
 ): Promise<ReverseTrackingResult> {
   const fetchFn = options.fetchFn || fetch;
   const unavailable: UnverifiedLimitation[] = [];
-  const candidateUrlMap = new Map<string, { title: string; matchType: AppearanceMatchType }>();
+  const candidates = new Map<string, Candidate>();
 
-  // 1. URLs conhecidas fornecidas previamente (ex: página de onde foi extraído)
+  // 1. Paginas de onde a midia foi capturada: contexto, nao aparicao encontrada
   if (Array.isArray(options.knownUrls)) {
     for (const u of options.knownUrls) {
-      if (u && /^https?:\/\//i.test(u.trim())) {
-        candidateUrlMap.set(u.trim(), { title: "Fonte primária informada", matchType: "exact_image" });
+      const url = typeof u === "string" ? u.trim() : "";
+      if (url && /^https?:\/\//i.test(url)) {
+        candidates.set(url, { url, title: "Página de origem da captura", matchType: "source_page" });
       }
     }
   }
@@ -178,16 +205,11 @@ export async function trackAppearancesAcrossWeb(
         unavailable.push({ field: "google_vision", reason: visionResult.error });
       } else {
         for (const app of visionResult.appearances) {
-          if (!candidateUrlMap.has(app.url)) {
-            candidateUrlMap.set(app.url, { title: app.title, matchType: app.matchType });
-          }
+          if (!candidates.has(app.url)) candidates.set(app.url, app);
         }
       }
     } else {
-      unavailable.push({
-        field: "google_vision",
-        reason: "GOOGLE_VISION_API_KEY nao configurada em .env.local",
-      });
+      unavailable.push({ field: "google_vision", reason: "GOOGLE_VISION_API_KEY nao configurada em .env.local" });
     }
   }
 
@@ -199,104 +221,99 @@ export async function trackAppearancesAcrossWeb(
         unavailable.push({ field: "google_lens", reason: lensResult.error });
       } else {
         for (const app of lensResult.appearances) {
-          if (!candidateUrlMap.has(app.url)) {
-            candidateUrlMap.set(app.url, { title: app.title, matchType: app.matchType });
-          }
+          if (!candidates.has(app.url)) candidates.set(app.url, app);
         }
       }
     } else {
-      unavailable.push({
-        field: "google_lens",
-        reason: "SERPAPI_KEY nao configurada em .env.local",
-      });
+      unavailable.push({ field: "google_lens", reason: "SERPAPI_KEY nao configurada em .env.local" });
     }
   }
 
-  // 4. Se nenhuma busca externa retornou (ou chaves nao configuradas), usamos as URLs conhecidas
-  const targetUrls = Array.from(candidateUrlMap.keys()).slice(0, 10);
-
-  // 5. Enriquecimento Forense de cada URL encontrada
+  const targets = Array.from(candidates.values()).slice(0, 10);
   const appearances: WebAppearance[] = [];
-  let earliestDate: string | undefined = undefined;
-  let earliestSourceUrl: string | undefined = undefined;
-  let earliestProofMethod = "Nenhuma fonte histórica confirmada";
+  let proof: ProvenanceProof | undefined;
 
-  for (let i = 0; i < targetUrls.length; i++) {
-    const url = targetUrls[i];
-    const initialMeta = candidateUrlMap.get(url)!;
+  const considerProof = (date: string | undefined, sourceUrl: string, confidence: DateConfidenceLevel, source: string) => {
+    if (!date) return;
+    if (!proof?.earliestDate || new Date(date).getTime() < new Date(proof.earliestDate).getTime()) {
+      const method = PROOF_METHOD[confidence];
+      proof = {
+        earliestDate: date,
+        sourceUrl,
+        confidence,
+        proofMethod: method ? method(source) : source,
+      };
+    }
+  };
 
-    // A) Raspagem forense de metadados reais
-    const scraped = await scrapeForensicSource(url, fetchFn, 6000);
+  // 4. Captura do PROPRIO ativo no Internet Archive: unica data que prova existencia do arquivo
+  if (target.imageUrl && /^https?:\/\//i.test(target.imageUrl)) {
+    const assetArchive = await queryEarliestArchiveSnapshot(target.imageUrl, fetchFn, 5000);
+    if (assetArchive.hasSnapshot && assetArchive.earliestRecord) {
+      considerProof(
+        assetArchive.earliestRecord.timestamp,
+        target.imageUrl,
+        "verified_archive",
+        assetArchive.earliestRecord.archiveSnapshotUrl
+      );
+    } else if (assetArchive.error) {
+      unavailable.push({ field: "wayback_asset", reason: `Internet Archive (URL do ativo): ${assetArchive.error}` });
+    }
+  }
 
-    // B) Consulta ao Internet Archive para verificação histórica
-    const archiveResult = await queryEarliestArchiveSnapshot(url, fetchFn, 5000);
+  // 5. Enriquecimento forense de cada URL
+  for (let i = 0; i < targets.length; i++) {
+    const candidate = targets[i];
+    const scraped = await scrapeForensicSource(candidate.url, fetchFn, 6000);
+    const archiveResult = await queryEarliestArchiveSnapshot(candidate.url, fetchFn, 5000);
 
     let effectiveDate = scraped.publishedAt;
     let effectiveConfidence: DateConfidenceLevel = scraped.dateConfidence;
-    let archiveSnapshotUrl: string | undefined = undefined;
+    let dateSource = scraped.dateSource || candidate.url;
+    let archiveSnapshotUrl: string | undefined;
 
     if (archiveResult.hasSnapshot && archiveResult.earliestRecord) {
       archiveSnapshotUrl = archiveResult.earliestRecord.archiveSnapshotUrl;
       const archiveDate = archiveResult.earliestRecord.timestamp;
-      // Se a data do arquivo for anterior à data extraída ou se a página não tiver data, o arquivo prevalece
-      if (!effectiveDate || new Date(archiveDate).getTime() < new Date(effectiveDate).getTime()) {
-        effectiveDate = archiveDate;
-        effectiveConfidence = "verified_archive";
+      // Sem data declarada, a captura da pagina e a unica data; rotulada como captura da PAGINA
+      if (!effectiveDate || effectiveConfidence === "server_reported_modified") {
+        if (!effectiveDate || new Date(archiveDate).getTime() < new Date(effectiveDate).getTime()) {
+          effectiveDate = archiveDate;
+          effectiveConfidence = "archive_page_snapshot";
+          dateSource = archiveSnapshotUrl;
+        }
       }
     }
 
-    // Calcula relevância inicial baseada no tipo de correspondência e integridade da página
-    let relevanceScore = 0.5;
-    if (initialMeta.matchType === "exact_image") relevanceScore = 0.95;
-    else if (initialMeta.matchType === "partial_crop") relevanceScore = 0.8;
-    else if (initialMeta.matchType === "visually_similar") relevanceScore = 0.65;
-
-    if (scraped.status === "scraped") relevanceScore = Math.min(1.0, relevanceScore + 0.05);
+    let relevanceScore = RELEVANCE_BY_MATCH[candidate.matchType] ?? 0.5;
+    if (candidate.matchType !== "source_page" && scraped.status === "scraped") {
+      relevanceScore = Math.min(1.0, relevanceScore + 0.05);
+    }
 
     const domain = scraped.domain || "web";
-
-    const appearance: WebAppearance = {
+    appearances.push({
       id: `app-${crypto.randomBytes(4).toString("hex")}`,
       order: i + 1,
-      url,
-      title: scraped.title || initialMeta.title || domain,
+      url: candidate.url,
+      title: scraped.title || candidate.title || domain,
       domain,
       datePublished: effectiveDate,
       dateConfidence: effectiveConfidence,
       platform: domain,
-      matchType: initialMeta.matchType,
+      matchType: candidate.matchType,
       relevanceScore: Math.round(relevanceScore * 100) / 100,
       summaryExcerpt: scraped.mainTextExcerpt ? scraped.mainTextExcerpt.slice(0, 300) : "Sem resumo disponivel",
       author: scraped.author,
       verifiedStatus: scraped.httpStatus === 200 ? "accessible_200" : scraped.status === "failed" ? "failed" : "unverified",
       httpStatus: scraped.httpStatus,
       archiveSnapshotUrl,
-    };
+    });
 
-    appearances.push(appearance);
-
-    // Atualiza a primeira data detectada
-    if (effectiveDate) {
-      if (!earliestDate || new Date(effectiveDate).getTime() < new Date(earliestDate).getTime()) {
-        earliestDate = effectiveDate;
-        earliestSourceUrl = url;
-        earliestProofMethod =
-          effectiveConfidence === "verified_archive"
-            ? `Registro imutável no Internet Archive (${archiveSnapshotUrl})`
-            : `Metadados forenses verificados em ${scraped.dateSource || url}`;
-      }
+    // A pagina de captura nao entra no calculo de "data mais antiga" do ativo
+    if (candidate.matchType !== "source_page") {
+      considerProof(effectiveDate, candidate.url, effectiveConfidence, dateSource);
     }
   }
 
-  return {
-    appearances,
-    unavailable,
-    provenanceProof: earliestDate
-      ? {
-          earliestDate,
-          sourceUrl: earliestSourceUrl,
-          proofMethod: earliestProofMethod,
-        }
-      : undefined,
-  };
+  return { appearances, unavailable, provenanceProof: proof };
 }

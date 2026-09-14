@@ -48,6 +48,7 @@
       ],
       "js": [
         "jszip.min.js",
+        "mediaUrlRules.js",
         "content.js"
       ],
       "css": [

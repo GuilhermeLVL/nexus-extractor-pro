@@ -10,7 +10,8 @@
 
 import assert from "node:assert";
 import { parseCdxTimestamp, queryEarliestArchiveSnapshot } from "../src/services/dossier/waybackArchiveService";
-import { normalizeIsoDate, ForensicScrapedSource } from "../src/services/dossier/forensicSourceScraper";
+import { normalizeIsoDate, scrapeForensicSource } from "../src/services/dossier/forensicSourceScraper";
+import { trackAppearancesAcrossWeb } from "../src/services/dossier/reverseIntelligenceEngine";
 import { sortWebAppearances, sortTimelineEvents } from "../src/services/dossier/dossierRankingService";
 import { synthesizeNexusDossierV2 } from "../src/services/dossier/dossierSynthesizer";
 import { WebAppearance, DossierV2Target } from "../src/types/dossier";
@@ -183,7 +184,74 @@ async function runTests() {
     console.log("      OK: Dossie v2 sintetizado com Grafo de Conhecimento e relatorio em Markdown.");
   }
 
-  console.log("\nTodos os testes da Engine de Dossie v2 passaram com sucesso (5/5)!\n");
+  // Teste 6: Rotulos honestos sem chaves de busca reversa (audit/reports/17 §6, D2-1 a D2-7)
+  {
+    console.log("  [6] Validando rotulos da pagina de captura e das datas");
+    const pageUrl = "https://blog.example.org/post-com-foto";
+    const assetUrl = "https://cdn.example.org/foto.jpg";
+    const html =
+      "<html><head><title>Post com foto</title></head><body><p>Um paragrafo de conteudo com mais de quarenta caracteres para o excerto.</p></body></html>";
+    const pageResponse = () =>
+      ({
+        ok: true,
+        status: 200,
+        headers: new Headers({ "last-modified": "Tue, 10 Mar 2020 10:00:00 GMT", "content-type": "text/html" }),
+        text: async () => html,
+      }) as any;
+
+    const mockFetch = (async (url: string) => {
+      if (url.startsWith("https://web.archive.org/cdx")) {
+        const isAsset = url.includes(encodeURIComponent(assetUrl));
+        const rows = isAsset
+          ? [["timestamp"]]
+          : [["timestamp", "original", "mimetype", "statuscode", "digest"], ["20160101000000", pageUrl, "text/html", "200", "X"]];
+        return { ok: true, status: 200, json: async () => rows } as any;
+      }
+      return pageResponse();
+    }) as unknown as typeof fetch;
+
+    const scraped = await scrapeForensicSource(pageUrl, (async () => pageResponse()) as unknown as typeof fetch);
+    assert.strictEqual(scraped.dateConfidence, "server_reported_modified", "Last-Modified nao e data de publicacao");
+
+    const tracking = await trackAppearancesAcrossWeb({ type: "image", imageUrl: assetUrl }, { knownUrls: [pageUrl], fetchFn: mockFetch });
+    assert.strictEqual(tracking.appearances.length, 1);
+    assert.strictEqual(tracking.appearances[0].matchType, "source_page", "pagina de captura nao e correspondencia");
+    assert.strictEqual(tracking.appearances[0].relevanceScore, 0);
+    assert.strictEqual(tracking.appearances[0].dateConfidence, "archive_page_snapshot", "Wayback da pagina rotulado como captura da pagina");
+    assert.strictEqual(tracking.provenanceProof, undefined, "pagina de captura nao define a data mais antiga do ativo");
+    assert.ok(tracking.unavailable.some((u) => u.field === "google_lens"));
+
+    const honest = synthesizeNexusDossierV2({
+      target: { type: "image", primaryUrl: assetUrl, fingerprints: {} },
+      appearances: tracking.appearances,
+      unavailable: tracking.unavailable,
+      provenanceProof: tracking.provenanceProof,
+      durationMs: 10,
+    });
+    assert.strictEqual(honest.stats.totalAppearancesFound, 0, "zero aparicoes externas sem chaves");
+    assert.strictEqual(honest.originProvenance.dateConfidenceLevel, "indeterminate");
+    assert.strictEqual(honest.stats.auditStatus, "partial_unverified");
+    assert.ok(!/zero alucina/i.test(honest.markdownExecutiveReport), "relatorio nao se autocertifica");
+    assert.ok(honest.markdownExecutiveReport.includes("Página de origem da captura"));
+    assert.ok(honest.timelineOfAppearances.every((e) => e.sourceType !== "origin"), "pagina de captura nao vira origem na linha do tempo");
+
+    const assetArchived = (async (url: string) => {
+      if (url.startsWith("https://web.archive.org/cdx") && url.includes(encodeURIComponent(assetUrl))) {
+        return {
+          ok: true,
+          status: 200,
+          json: async () => [["timestamp", "original"], ["20120505000000", assetUrl]],
+        } as any;
+      }
+      return mockFetch(url);
+    }) as unknown as typeof fetch;
+    const withAsset = await trackAppearancesAcrossWeb({ type: "image", imageUrl: assetUrl }, { knownUrls: [pageUrl], fetchFn: assetArchived });
+    assert.strictEqual(withAsset.provenanceProof?.confidence, "verified_archive", "captura da URL do proprio ativo e a unica verified_archive");
+    assert.strictEqual(withAsset.provenanceProof?.earliestDate, "2012-05-05T00:00:00.000Z");
+    console.log("      OK: pagina de captura, Last-Modified e Wayback rotulados pela origem real.");
+  }
+
+  console.log("\nTodos os testes da Engine de Dossie v2 passaram com sucesso (6/6)!\n");
 }
 
 runTests().catch((err) => {

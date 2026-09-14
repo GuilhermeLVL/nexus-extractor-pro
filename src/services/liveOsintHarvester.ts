@@ -39,6 +39,8 @@ export interface WikipediaKnowledge {
   extract: string;
   url: string;
   language: 'pt' | 'en';
+  /** false quando o artigo e o primeiro resultado da busca sem o titulo corresponder a consulta */
+  titleMatch?: boolean;
 }
 
 /** Lancado quando nenhuma instancia da Wikipedia respondeu (erro de rede, nao "sem resultado"). */
@@ -147,6 +149,8 @@ export async function queryWikipediaKnowledge(
   const headers = { 'User-Agent': 'NexusExtractorPro/8 (pesquisa OSINT local)' };
   const errors: string[] = [];
   let anyResponded = false;
+  let rateLimited = false;
+  const RATE_LIMIT_MESSAGE = 'Wikipedia limitou as consultas (HTTP 429). Tente novamente em alguns segundos.';
 
   for (const lang of ['pt', 'en'] as const) {
     try {
@@ -154,6 +158,7 @@ export async function queryWikipediaKnowledge(
       const searchUrl = `https://${lang}.wikipedia.org/w/api.php?action=query&list=search&srsearch=${encodeURIComponent(query)}&utf8=&format=json&srlimit=3&origin=*`;
       const searchResp = await fetchImpl(searchUrl, { headers, signal: AbortSignal.timeout(5000) });
       if (!searchResp.ok) {
+        if (searchResp.status === 429) rateLimited = true;
         errors.push(`${lang}: HTTP ${searchResp.status}`);
         continue;
       }
@@ -169,6 +174,8 @@ export async function queryWikipediaKnowledge(
       const summaryUrl = `https://${lang}.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(topMatch.title)}`;
       const summaryResp = await fetchImpl(summaryUrl, { headers, signal: AbortSignal.timeout(5000) });
       if (!summaryResp.ok) {
+        // Artigo encontrado mas o resumo foi limitado: nao e "nenhum artigo" (B9)
+        if (summaryResp.status === 429) throw new KnowledgeLookupError(RATE_LIMIT_MESSAGE);
         errors.push(`${lang} summary: HTTP ${summaryResp.status}`);
         continue;
       }
@@ -182,12 +189,17 @@ export async function queryWikipediaKnowledge(
         extract: summary.extract || String(topMatch.snippet || '').replace(/<[^>]+>/g, ''),
         url: summary.content_urls?.desktop?.page || `https://${lang}.wikipedia.org/wiki/${encodeURIComponent(summary.title)}`,
         language: lang,
+        titleMatch: titleMatchesKeywords(summary.title, query),
       };
     } catch (err: any) {
+      if (err instanceof KnowledgeLookupError) throw err;
       errors.push(`${lang}: ${err?.message || String(err)}`);
     }
   }
 
+  if (!anyResponded && rateLimited) {
+    throw new KnowledgeLookupError(RATE_LIMIT_MESSAGE);
+  }
   if (!anyResponded) {
     throw new KnowledgeLookupError(`Wikipedia inacessivel (${errors.join('; ') || 'sem resposta'})`);
   }

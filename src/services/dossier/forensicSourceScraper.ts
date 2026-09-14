@@ -246,7 +246,13 @@ export async function scrapeForensicSource(
 
     let publishedAt = schemaDate.date || metaDate.date || lastModIso;
     let dateSource = schemaDate.source || metaDate.source || (lastModIso ? "HTTP Last-Modified Header" : undefined);
-    let dateConfidence: DateConfidenceLevel = publishedAt ? "verified_metadata" : "indeterminate";
+    // Last-Modified e og:updated_time indicam modificacao (RFC 9110), nao publicacao
+    const isModificationDate = !schemaDate.date && (!metaDate.date || /updated_time/i.test(metaDate.source || ""));
+    let dateConfidence: DateConfidenceLevel = !publishedAt
+      ? "indeterminate"
+      : isModificationDate
+        ? "server_reported_modified"
+        : "declared_metadata";
 
     // 4. Paragrafos de conteudo
     const paragraphs: string[] = [];

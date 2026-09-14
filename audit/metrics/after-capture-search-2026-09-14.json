@@ -1,0 +1,57 @@
+{
+  "measuredAt": "2026-09-14",
+  "baseline": "audit/metrics/baseline-2026-09-14.json",
+  "changes": ["capture-coverage (C1-C5)", "search-reliability (B1-B10)"],
+  "environment": "Chromium 1234 headless (Playwright) com a extensao desempacotada; mesmos scripts do baseline",
+  "captureCoverage": {
+    "script": "tests/e2e/analysis/coverage/coverage.mjs",
+    "matchBySite": {
+      "mercadolivre": { "before": 0.793, "after": 1.0, "note": "shadow DOM agora varrido (6 perdas -> 0)" },
+      "x-nasa": { "before": 0.875, "after": 1.0, "note": "<image> em SVG agora capturado" },
+      "imgur": { "before": 0.8, "after": 0.857, "note": "restam 4 iframes de anuncio e 1 background multicamada" },
+      "g1": { "before": 0.226, "after": 0.276, "note": "17 perdas sao iframes de anuncio de outra origem (limitacao declarada)" },
+      "amazon-br": { "before": 1.0, "after": 1.0 },
+      "reddit-earthporn-top": { "before": 1.0, "after": 1.0 },
+      "tumblr-trending": { "before": 1.0, "after": 1.0 },
+      "9gag": { "before": 0.5, "after": 0.5, "note": "2 perdas sao iframes de anuncio de outra origem" },
+      "instagram-nasa": { "before": 0.75, "after": 0.75, "note": "4 canvas: fora do nucleo" }
+    },
+    "invalidThisRun": { "reddit-brasil": "You've been blocked (headless)", "reddit-pics": "You've been blocked (headless)" },
+    "remainingMissesByReason": {
+      "cross-origin-iframe-ad": 19,
+      "same-origin-iframe-ad (sandbox/about:blank sem acesso)": 6,
+      "canvas": 4,
+      "pseudo-element-background": 2,
+      "other": 2
+    }
+  },
+  "dockDisplay": {
+    "script": "tests/e2e/analysis/coverage/dockgrid.mjs",
+    "metric": "miniaturas carregadas / tiles de imagem renderizados",
+    "before": { "reddit-pics": "31 exibidas de 105 capturadas, 63 tiles 'Nao carregou' (audit/reports/16)" },
+    "after": {
+      "reddit-brasil": { "imgTiles": 68, "loaded": 68, "fallbackTiles": 0 },
+      "reddit-earthporn-top": { "imgTiles": 42, "loaded": 42, "fallbackTiles": 0 },
+      "unsplash": { "imgTiles": 50, "loaded": 50, "fallbackTiles": 0 },
+      "tumblr-trending": { "imgTiles": 23, "loaded": 23, "fallbackTiles": 0 },
+      "9gag": { "imgTiles": 32, "loaded": 32, "fallbackTiles": 0 },
+      "imgur": { "imgTiles": 28, "loaded": 28, "videoTiles": 32, "fallbackTiles": 0 },
+      "x-nasa": { "imgTiles": 9, "loaded": 9, "fallbackTiles": 0 },
+      "instagram-nasa": { "imgTiles": 31, "loaded": 31, "fallbackTiles": 0 },
+      "mercadolivre": { "imgTiles": 177, "loaded": 177, "videoTiles": 35, "fallbackTiles": 0 },
+      "youtube-watch": { "imgTiles": 63, "loaded": 63, "fallbackTiles": 0 },
+      "artstation": { "imgTiles": 207, "loaded": 207, "fallbackTiles": 0 }
+    },
+    "displayRate": 1.0,
+    "sites": 11,
+    "hiddenByMinSizeNowCounted": { "reddit-brasil": 92, "artstation": 113, "unsplash": 43, "tumblr-trending": 32 },
+    "caveat": "reddit-pics bloqueou o Chromium sem janela nesta rodada (1 item capturado); nao conta como medicao"
+  },
+  "searchFixture": {
+    "script": "tests/media-search.test.ts",
+    "passed": 16,
+    "total": 16,
+    "covers": ["B2 titulo herdado", "B3 formato por MIME e sinonimos", "B4 SVG x GIF"]
+  },
+  "unitTests": { "passed": 305, "failed": 0, "tsc": 0 }
+}

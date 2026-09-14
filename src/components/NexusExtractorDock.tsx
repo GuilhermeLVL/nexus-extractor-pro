@@ -11,6 +11,7 @@ import {
 } from 'lucide-react';
 import type Hls from 'hls.js';
 import { fingerprintImage, hammingDistanceHex } from '../utils/imageFingerprint';
+import { matchesMediaQuery, matchesTypeFilter, mediaKind } from '../utils/mediaSearch';
 
 // Code-splitting: bibliotecas pesadas e modais so sao baixados quando usados.
 // hls.js (~1,4 MB nao minificado) so carrega ao reproduzir um stream .m3u8;
@@ -23,6 +24,9 @@ const NexusUnifiedDossierModal = React.lazy(() =>
 );
 const UnifiedInspectorSheet = React.lazy(() =>
   import('./UnifiedInspectorSheet').then((m) => ({ default: m.UnifiedInspectorSheet }))
+);
+const KnowledgeQuotesModal = React.lazy(() =>
+  import('./KnowledgeQuotesModal').then((m) => ({ default: m.KnowledgeQuotesModal }))
 );
 const CommandPaletteModal = React.lazy(() =>
   import('./CommandPaletteModal').then((m) => ({ default: m.CommandPaletteModal }))
@@ -460,6 +464,11 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
   if (activeInspectorItem) inspectorEverOpenedRef.current = true;
   const commandPaletteEverOpenedRef = useRef<boolean>(false);
   if (isCommandPaletteOpen) commandPaletteEverOpenedRef.current = true;
+  // Busca de citacoes: antes o modal nunca era renderizado e os atalhos abriam o inspector (B1)
+  const [isQuotesOpen, setIsQuotesOpen] = useState<boolean>(false);
+  const [quotesMedia, setQuotesMedia] = useState<MediaItem | null>(null);
+  const quotesEverOpenedRef = useRef<boolean>(false);
+  if (isQuotesOpen) quotesEverOpenedRef.current = true;
   const [dedupNotification, setDedupNotification] = useState<string | null>(null);
 
   useEffect(() => {
@@ -477,8 +486,20 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
         setIsSearchOpen(false);
       }
     };
+    // Ctrl/Cmd+K pressionado com o foco na pagina: o content.js repassa ao dock (B7)
+    const handleHostMessage = (event: MessageEvent) => {
+      // So a janela que embute o dock (content.js) pode abrir a paleta
+      if (event.source !== window.parent || window.parent === window) return;
+      if (event.data?.type === 'NEXUS_OPEN_COMMAND_PALETTE') {
+        setIsCommandPaletteOpen(true);
+      }
+    };
     window.addEventListener('keydown', handleGlobalKeyDown);
-    return () => window.removeEventListener('keydown', handleGlobalKeyDown);
+    window.addEventListener('message', handleHostMessage);
+    return () => {
+      window.removeEventListener('keydown', handleGlobalKeyDown);
+      window.removeEventListener('message', handleHostMessage);
+    };
   }, []);
 
   // Escuta captura de citações via extensão (postMessage) e eventos customizados
@@ -692,7 +713,7 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
 
   // Multi-dimensional Filtering
   const baseFilteredList = mediaList.filter((m) => {
-    if (currentFilter !== 'all' && m.type !== currentFilter) return false;
+    if (!matchesTypeFilter(m, currentFilter)) return false;
     if (m.width && m.height && (m.width < config.minSize || m.height < config.minSize)) return false;
 
     // Resolução / Qualidade (4K, Full HD, HD, Ícone)
@@ -726,36 +747,29 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
     return true;
   });
 
-  const searchFilteredList = searchQuery.trim() 
-    ? baseFilteredList.filter(m => {
-        const q = searchQuery.trim().toLowerCase();
-        const tags = m.aiAnalysis?.tags?.join(' ').toLowerCase() || '';
-        const caption = m.aiAnalysis?.caption?.toLowerCase() || '';
-        const alt = m.alt?.toLowerCase() || '';
-        const title = m.title?.toLowerCase() || '';
-        // Formato: tipo de mídia, extensão do arquivo e MIME
-        const type = (m.type || '').toLowerCase();
-        const srcPath = (m.src || '').split(/[?#]/)[0].toLowerCase();
-        const extMatch = srcPath.startsWith('data:')
-          ? srcPath.match(/^data:[a-z]+\/([a-z0-9.+-]+)/)
-          : srcPath.match(/\.([a-z0-9]{2,5})$/);
-        const ext = extMatch ? extMatch[1] : '';
-        const mime = (m.mimeType || '').toLowerCase();
-        // Resolução: dimensões exatas e faixa (4k, fhd, hd, standard, icon)
-        const dims = m.width && m.height ? `${m.width}x${m.height}` : '';
-        const tier = m.width && m.height ? detectResolutionTier(m.width, m.height) : '';
-        return (
-          tags.includes(q) ||
-          caption.includes(q) ||
-          alt.includes(q) ||
-          title.includes(q) ||
-          type === q ||
-          (ext !== '' && (ext === q || `.${ext}` === q)) ||
-          (mime !== '' && mime.includes(q)) ||
-          (dims !== '' && dims.includes(q.replace(/\s*[×x*]\s*/g, 'x'))) ||
-          (tier !== '' && tier === q)
-        );
-      })
+  const hasPaletteData = mediaList.some((m) => (m.aiAnalysis?.palette || []).length > 0);
+
+  // Itens escondidos por filtros: sempre visivel ao usuario (antes o minSize 80 ocultava sem aviso,
+  // ex.: 89 de 166 midias no r/brasil, audit/reports/16).
+  const hiddenByFilters = mediaList.length - baseFilteredList.length;
+  const hiddenBySize = mediaList.filter(
+    (m) => m.width && m.height && (m.width < config.minSize || m.height < config.minSize)
+  ).length;
+  const clearAllFilters = () => {
+    setCurrentFilter('all');
+    setResolutionFilter('all');
+    setAspectFilter('all');
+    setOnlyTransparentFilter(false);
+    setDominantHueFilter(null);
+    setConfig((prev) => ({ ...prev, minSize: 0 }));
+    setCurrentPage(1);
+  };
+
+  const searchFilteredList = searchQuery.trim()
+    ? baseFilteredList.filter((m) =>
+        // Texto, formato (extensao/MIME/sinonimos), tipo e resolucao: src/utils/mediaSearch.ts
+        matchesMediaQuery(m, searchQuery, { tier: m.width && m.height ? detectResolutionTier(m.width, m.height) : '' })
+      )
     : baseFilteredList;
 
   // Ordenação inteligente
@@ -892,9 +906,10 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
   // Counts
   const counts = {
     all: mediaList.length,
-    img: mediaList.filter((m) => m.type === 'img').length,
-    gif: mediaList.filter((m) => m.type === 'gif').length,
-    video: mediaList.filter((m) => m.type === 'video').length,
+    img: mediaList.filter((m) => mediaKind(m) === 'img').length,
+    gif: mediaList.filter((m) => mediaKind(m) === 'gif').length,
+    svg: mediaList.filter((m) => mediaKind(m) === 'svg').length,
+    video: mediaList.filter((m) => mediaKind(m) === 'video').length,
   };
 
   // Toggle selection
@@ -1172,7 +1187,8 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
             { id: 'all', label: 'Todas', count: counts.all },
             { id: 'video', label: 'Vídeos', count: counts.video },
             { id: 'img', label: 'Imagens', count: counts.img },
-            { id: 'gif', label: 'SVGs', count: counts.gif },
+            { id: 'gif', label: 'GIFs', count: counts.gif },
+            { id: 'svg', label: 'SVGs', count: counts.svg },
           ].map((tab) => (
             <button
               key={tab.id}
@@ -1201,7 +1217,8 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
             <option value="all" className="bg-zinc-900">Todas ({counts.all})</option>
             <option value="video" className="bg-zinc-900">Vídeos ({counts.video})</option>
             <option value="img" className="bg-zinc-900">Imagens ({counts.img})</option>
-            <option value="gif" className="bg-zinc-900">SVGs ({counts.gif})</option>
+            <option value="gif" className="bg-zinc-900">GIFs ({counts.gif})</option>
+            <option value="svg" className="bg-zinc-900">SVGs ({counts.svg})</option>
           </select>
           <ChevronDown className="w-3 h-3 text-zinc-400 absolute right-1.5 pointer-events-none" />
         </div>
@@ -1238,23 +1255,28 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
           </button>
 
 
+          {/* Paleta e modos de visualizacao ficam visiveis em qualquer largura: antes sumiam abaixo de
+              840/780 px e o dock abre com 640 px, deixando a paleta e a tabela inalcancaveis (B7) */}
           <button
             onClick={() => setIsCommandPaletteOpen(true)}
-            className="hidden min-[840px]:flex px-2 py-1 rounded-lg bg-zinc-900 hover:bg-zinc-800 border border-white/10 text-zinc-300 hover:text-white text-[10px] font-mono items-center gap-1 transition-all cursor-pointer shrink-0"
-            title="Paleta de Comandos (⌘K)"
+            className="flex px-1.5 py-1 rounded-lg bg-zinc-900 hover:bg-zinc-800 border border-white/10 text-zinc-300 hover:text-white text-[10px] font-mono items-center gap-1 transition-all cursor-pointer shrink-0"
+            title="Paleta de Comandos (Ctrl+K)"
+            aria-label="Abrir paleta de comandos (Ctrl+K)"
           >
             <Terminal className="w-3 h-3 text-zinc-300" />
-            <span>⌘K</span>
+            <span className="hidden min-[560px]:inline">Ctrl K</span>
           </button>
 
           {/* View mode switcher */}
-          <div className="hidden min-[780px]:flex items-center bg-zinc-900/90 p-0.5 rounded-lg border border-white/5 shrink-0">
+          <div className="flex items-center bg-zinc-900/90 p-0.5 rounded-lg border border-white/5 shrink-0" role="group" aria-label="Modo de visualização">
             <button
               onClick={() => setViewMode('gallery')}
               className={`p-1 rounded-md transition-all cursor-pointer ${
                 viewMode === 'gallery' ? 'bg-white text-black font-semibold' : 'text-zinc-400 hover:text-zinc-200'
               }`}
               title="Visualização em Grade"
+              aria-label="Visualização em grade"
+              aria-pressed={viewMode === 'gallery'}
             >
               <LayoutGrid className="w-3 h-3" />
             </button>
@@ -1264,8 +1286,21 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
                 viewMode === 'feed' ? 'bg-white text-black font-semibold' : 'text-zinc-400 hover:text-zinc-200'
               }`}
               title="Visualização em Feed"
+              aria-label="Visualização em feed"
+              aria-pressed={viewMode === 'feed'}
             >
               <Smartphone className="w-3 h-3" />
+            </button>
+            <button
+              onClick={() => setViewMode('table')}
+              className={`p-1 rounded-md transition-all cursor-pointer ${
+                viewMode === 'table' ? 'bg-white text-black font-semibold' : 'text-zinc-400 hover:text-zinc-200'
+              }`}
+              title="Visualização em Tabela (busca reversa por linha)"
+              aria-label="Visualização em tabela"
+              aria-pressed={viewMode === 'table'}
+            >
+              <Table className="w-3 h-3" />
             </button>
           </div>
 
@@ -1279,18 +1314,12 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
             <Settings className="w-3.5 h-3.5" />
           </button>
 
+          {/* "Minimizar" chamava o mesmo onClose de "Fechar": botao duplicado removido */}
           <button
             onClick={onClose}
             className="p-1.5 rounded-lg text-zinc-400 hover:text-white hover:bg-zinc-800/80 border border-transparent transition-all cursor-pointer shrink-0"
-            title="Minimizar"
-          >
-            <Minus className="w-3.5 h-3.5" />
-          </button>
-
-          <button
-            onClick={onClose}
-            className="p-1.5 rounded-lg text-zinc-400 hover:text-white hover:bg-zinc-800/80 border border-transparent transition-all cursor-pointer shrink-0"
-            title="Fechar"
+            title="Fechar (Alt+X reabre)"
+            aria-label="Fechar dock"
           >
             <X className="w-3.5 h-3.5" />
           </button>
@@ -1367,7 +1396,11 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
             {/* Chromatic Palette Filter */}
             <div className="flex items-center gap-1.5">
               <span className="text-[10px] uppercase font-bold text-zinc-500 tracking-wider">Cor Dominante:</span>
-              <div className="flex items-center gap-1">
+              {/* A cor vem da paleta da analise de IA; sem nenhuma analise o filtro esvaziaria a grade (B8) */}
+              {!hasPaletteData && (
+                <span className="text-[10px] text-zinc-500">requer análise de IA em pelo menos uma mídia</span>
+              )}
+              <div className={`flex items-center gap-1 ${hasPaletteData ? '' : 'hidden'}`}>
                 {[
                   { hue: 'red', color: '#ef4444', label: 'Vermelhos' },
                   { hue: 'orange', color: '#f97316', label: 'Laranjas' },
@@ -1504,6 +1537,25 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
 
       {/* 3. Media Viewer: Mode 1 (Galeria Grid) or Mode 2 (Feed Snap) */}
       <div className="relative flex-1 min-h-0 overflow-hidden flex flex-col">
+        {hiddenByFilters > 0 && (
+          <div
+            className="shrink-0 mx-3.5 mt-2 px-3 py-1.5 rounded-lg border border-neutral-800 bg-neutral-900 flex items-center justify-between gap-2 text-[11px] text-neutral-300"
+            role="status"
+            data-testid="hidden-by-filters"
+          >
+            <span>
+              {hiddenByFilters} {hiddenByFilters === 1 ? 'mídia oculta' : 'mídias ocultas'} pelos filtros
+              {hiddenBySize > 0 ? ` (${hiddenBySize} menores que ${config.minSize}px)` : ''}
+            </span>
+            <button
+              type="button"
+              onClick={clearAllFilters}
+              className="shrink-0 px-2 py-0.5 rounded-md border border-neutral-700 text-neutral-100 hover:bg-neutral-800"
+            >
+              Mostrar todas
+            </button>
+          </div>
+        )}
         {viewMode === 'gallery' ? (
           /* MODO GALERIA: Grid Zoomável com Hover Actions e Paginação */
           <div className="flex-1 min-h-0 flex flex-col">
@@ -1511,8 +1563,12 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
               {filteredList.length === 0 ? (
                 <div className="h-64 flex flex-col items-center justify-center text-center text-neutral-500 p-6">
                   <Scan className="w-8 h-8 mb-3 opacity-50" />
-                  <p className="font-medium text-sm text-neutral-400">Nenhuma mídia encontrada com o filtro atual</p>
-                  <p className="text-xs mt-1">Clique em "Scan" ou role a página para extrair mais itens.</p>
+                  <p className="font-medium text-sm text-neutral-400">
+                    {hiddenByFilters > 0 ? 'Todas as mídias capturadas estão ocultas pelos filtros' : 'Nenhuma mídia encontrada com o filtro atual'}
+                  </p>
+                  <p className="text-xs mt-1">
+                    {hiddenByFilters > 0 ? 'Use "Mostrar todas" acima para limpar os filtros.' : 'Clique em "Scan" ou role a página para extrair mais itens.'}
+                  </p>
                 </div>
               ) : (
                 <div
@@ -1541,7 +1597,16 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
                           (item.isProtectedStream || item.src.includes('ytimg.com') || item.thumbSrc || !item.src.match(/\.(mp4|webm|mov|m4v)(\?.*)?$/i)) ? (
                             <div className="w-full h-full relative group/yt bg-neutral-950 flex items-center justify-center overflow-hidden">
                               {/* Playlist .m3u8 nao e imagem: sem miniatura, mostra o tile de stream direto */}
-                              {(item.thumbSrc || (item.src && !/\.m3u8(\?|#|$)/i.test(item.src))) ? (
+                              {/* Arquivo de video sem miniatura: primeiro quadro via <video>, nunca <img> */}
+                              {!item.thumbSrc && /\.(mp4|webm|mov|m4v)(\?|#|$)/i.test(item.src) ? (
+                                <video
+                                  src={item.src}
+                                  muted
+                                  playsInline
+                                  preload="metadata"
+                                  className="w-full h-full object-cover"
+                                />
+                              ) : (item.thumbSrc || (item.src && !/\.m3u8(\?|#|$)/i.test(item.src))) ? (
                                 <img
                                   src={item.thumbSrc || item.src}
                                   alt={item.title || 'Vídeo Extraído'}
@@ -2178,7 +2243,9 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
                 ) : (
                   <>
                     <span className="w-2 h-2 rounded-full bg-zinc-400" />
-                    <span className="text-zinc-300 text-[11px]">{filteredList.length} mídias encontradas</span>
+                    <span className="text-zinc-300 text-[11px]">
+                      {filteredList.length} mídias encontradas{hiddenByFilters > 0 ? ` · ${hiddenByFilters} ocultas` : ''}
+                    </span>
                   </>
                 )}
               </div>
@@ -2825,7 +2892,8 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
               onAnalyzeAI={handleAnalyzeAI}
               onTriggerPiP={onTriggerPiP}
               onOpenKnowledgeModal={() => {
-                onWorkspaceChange('researcher');
+                setQuotesMedia(activeInspectorItem);
+                setIsQuotesOpen(true);
               }}
             />
           </React.Suspense>
@@ -2844,9 +2912,20 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
               onFilterType={(type) => handleFilterChange(type)}
               onDeduplicatePHash={handleDeduplicatePHash}
               onOpenKnowledgeModal={() => {
-                onWorkspaceChange('researcher');
-                if (mediaList && mediaList.length > 0) setActiveInspectorItem(mediaList[0]);
+                setQuotesMedia(null);
+                setIsQuotesOpen(true);
               }}
+            />
+          </React.Suspense>
+        )}
+
+        {/* 9. Busca de citacoes (Wikiquote / Wikidata) */}
+        {quotesEverOpenedRef.current && (
+          <React.Suspense fallback={isQuotesOpen ? <DockLazyLoading /> : null}>
+            <KnowledgeQuotesModal
+              isOpen={isQuotesOpen}
+              onClose={() => setIsQuotesOpen(false)}
+              associatedMedia={quotesMedia}
             />
           </React.Suspense>
         )}

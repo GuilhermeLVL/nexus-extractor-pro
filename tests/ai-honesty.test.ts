@@ -291,6 +291,15 @@ async function run() {
     assert(strict === null && summaryCalls === 0, 'dossie automatico: nenhum artigo correspondente -> null');
     const loose = await queryWikipediaKnowledge('EarthPorn paisagem montanha', unrelatedFetch);
     assert(loose?.entityName === 'Lista de não teístas', 'consulta manual continua devolvendo o primeiro resultado');
+    assert(loose?.titleMatch === false, 'consulta manual sinaliza que o titulo do artigo nao corresponde a consulta (B5)');
+    const limitedFetch = (async () => jsonResponse(429, {})) as unknown as typeof fetch;
+    let limitedMessage = '';
+    try {
+      await queryWikipediaKnowledge('Brasil', limitedFetch);
+    } catch (err: any) {
+      limitedMessage = String(err?.message || err);
+    }
+    assert(/429/.test(limitedMessage), 'HTTP 429 reportado como limite de taxa, nao como "nenhum artigo" (B9)');
   }
   {
     const d = buildEvidenceDossier(

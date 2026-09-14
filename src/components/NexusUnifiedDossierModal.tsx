@@ -11,6 +11,7 @@ import { MediaItem, NexusOriginDossier } from '../types';
 import { NexusDossierV2, SortCriteria } from '../types/dossier';
 import { apiUrl, readApiError } from '../services/apiBase';
 import { fingerprintImage, ImageFingerprint } from '../utils/imageFingerprint';
+import { dateConfidenceLabel, matchTypeLabel, isExternalAppearance } from '../services/dossier/dossierLabels';
 import {
   buildEvidenceDossier,
   extractCleanSearchKeywords,
@@ -139,22 +140,41 @@ export const NexusUnifiedDossierModal: React.FC<NexusUnifiedDossierModalProps> =
     const q = (customQuery || wikiSearchQuery || dossier?.entityName || effectiveTitle).trim();
     if (!q) return;
     setSearchingWiki(true);
+    // Resultado anterior nao pode ficar na tela como se fosse desta consulta (B6)
+    setWikiSearchResult(null);
+    const report = (result: any, via: string) => {
+      setWikiSearchResult(result ? { ...result, via } : null);
+      if (!result) showToast(`Nenhum artigo da Wikipedia para "${q}".`);
+      else if (result.titleMatch === false) showToast(`Primeiro resultado da busca: "${result.entityName}" (título não corresponde à consulta).`);
+      else showToast(`Artigo encontrado: ${result.entityName}`);
+    };
     try {
-      const res = await fetch(apiUrl('/api/osint/search-knowledge'), {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ query: q }),
-      });
-      if (!res.ok) {
+      let res: Response | null = null;
+      try {
+        res = await fetch(apiUrl('/api/osint/search-knowledge'), {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ query: q }),
+        });
+      } catch {
+        res = null;
+      }
+      if (res && res.ok) {
+        const data = await res.json();
+        report(data.result, 'servidor');
+        return;
+      }
+      if (res && res.status !== 502) {
         const err = await readApiError(res);
         showToast(`Consulta falhou: ${err.message}`, true);
         return;
       }
-      const data = await res.json();
-      setWikiSearchResult(data.result);
-      showToast(data.result ? `Artigo encontrado: ${data.result.entityName}` : `Nenhum artigo da Wikipedia para "${q}".`);
+      // Servidor offline (ou sem acesso a Wikipedia): consulta direta do navegador (API com origin=*)
+      const result = await queryWikipediaKnowledge(q);
+      report(result, 'navegador');
     } catch (err: any) {
-      showToast(`Servidor Nexus inacessivel (${err?.message || 'rede'}).`, true);
+      const reason = err instanceof KnowledgeLookupError ? err.message : `falha de rede (${err?.message || 'desconhecida'})`;
+      showToast(`Consulta falhou: ${reason}`, true);
     } finally {
       setSearchingWiki(false);
     }
@@ -184,7 +204,12 @@ export const NexusUnifiedDossierModal: React.FC<NexusUnifiedDossierModalProps> =
       const data = await res.json();
       if (data.dossier) {
         setDossierV2(data.dossier);
-        showToast(`Rastreamento concluido: ${data.dossier.stats.totalAppearancesFound} aparicoes indexadas.`);
+        const found = data.dossier.stats.totalAppearancesFound;
+        showToast(
+          found > 0
+            ? `Rastreamento concluido: ${found} ${found === 1 ? 'aparicao externa' : 'aparicoes externas'}.`
+            : 'Rastreamento concluido: nenhuma aparicao externa encontrada nas fontes disponiveis.'
+        );
       }
     } catch (err: any) {
       showToast(`Erro ao consultar motor de rastreamento: ${err?.message || err}`, true);
@@ -758,15 +783,18 @@ export const NexusUnifiedDossierModal: React.FC<NexusUnifiedDossierModalProps> =
                         <div className="p-3.5 rounded-xl bg-black/40 border border-sky-500/20 space-y-2">
                           <div className="flex items-center justify-between text-xs">
                             <span className="font-bold text-white flex items-center gap-1.5">
-                              <Archive className="w-3.5 h-3.5 text-sky-400" /> Origem Forense Documentada
+                              <Archive className="w-3.5 h-3.5 text-sky-400" /> Data mais antiga comprovada
                             </span>
-                            <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-sky-950 text-sky-300 border border-sky-800">
-                              {dossierV2.originProvenance.dateConfidenceLevel}
+                            <span
+                              className="text-[10px] px-2 py-0.5 rounded bg-sky-950 text-sky-300 border border-sky-800"
+                              data-testid="v2-origin-confidence"
+                            >
+                              {dateConfidenceLabel(dossierV2.originProvenance.dateConfidenceLevel)}
                             </span>
                           </div>
                           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
                             <div>
-                              <span className="text-zinc-400 text-[11px] block">Primeira Ocorrência Detectada:</span>
+                              <span className="text-zinc-400 text-[11px] block">Data:</span>
                               <span className="font-semibold text-white">
                                 {dossierV2.originProvenance.earliestDetectedDate
                                   ? new Date(dossierV2.originProvenance.earliestDetectedDate).toLocaleDateString('pt-BR', {
@@ -776,11 +804,11 @@ export const NexusUnifiedDossierModal: React.FC<NexusUnifiedDossierModalProps> =
                                       hour: '2-digit',
                                       minute: '2-digit',
                                     })
-                                  : 'Não documentada publicamente'}
+                                  : 'Nenhuma data comprovável'}
                               </span>
                             </div>
                             <div>
-                              <span className="text-zinc-400 text-[11px] block">Método de Validação:</span>
+                              <span className="text-zinc-400 text-[11px] block">Como foi obtida:</span>
                               <span className="text-zinc-200 text-[11px]">
                                 {dossierV2.originProvenance.verificationProof}
                               </span>
@@ -788,7 +816,7 @@ export const NexusUnifiedDossierModal: React.FC<NexusUnifiedDossierModalProps> =
                           </div>
                           {dossierV2.originProvenance.primarySourceUrl && (
                             <div className="pt-1.5 border-t border-white/5 text-xs flex items-center gap-1.5">
-                              <span className="text-zinc-400 text-[11px]">Fonte original:</span>
+                              <span className="text-zinc-400 text-[11px]">Fonte da data:</span>
                               <a
                                 href={dossierV2.originProvenance.primarySourceUrl}
                                 target="_blank"
@@ -836,7 +864,8 @@ export const NexusUnifiedDossierModal: React.FC<NexusUnifiedDossierModalProps> =
                         {/* Lista de Aparições Verificadas */}
                         <div className="space-y-2">
                           <span className="text-[10px] font-mono uppercase tracking-wider text-zinc-400">
-                            Aparições Públicas Rastreadas ({dossierV2.webAppearances.length})
+                            Aparições externas ({dossierV2.webAppearances.filter(isExternalAppearance).length})
+                            {dossierV2.webAppearances.some((a) => !isExternalAppearance(a)) ? ' + página de origem da captura' : ''}
                           </span>
 
                           {dossierV2.webAppearances.length === 0 ? (
@@ -865,12 +894,18 @@ export const NexusUnifiedDossierModal: React.FC<NexusUnifiedDossierModalProps> =
                                       </a>
                                     </div>
                                     <div className="flex items-center gap-1.5 shrink-0">
-                                      <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-zinc-800 text-zinc-300">
-                                        {app.matchType}
+                                      <span
+                                        className="text-[10px] px-1.5 py-0.5 rounded bg-zinc-800 text-zinc-300"
+                                        data-testid="v2-match-type"
+                                        data-match-type={app.matchType}
+                                      >
+                                        {matchTypeLabel(app.matchType)}
                                       </span>
-                                      <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-sky-950 text-sky-300">
-                                        Score: {(app.relevanceScore * 100).toFixed(0)}%
-                                      </span>
+                                      {isExternalAppearance(app) && (
+                                        <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-sky-950 text-sky-300">
+                                          Relevância: {(app.relevanceScore * 100).toFixed(0)}%
+                                        </span>
+                                      )}
                                     </div>
                                   </div>
 
@@ -878,7 +913,7 @@ export const NexusUnifiedDossierModal: React.FC<NexusUnifiedDossierModalProps> =
                                     <span>Domínio: <strong className="text-zinc-200">{app.domain}</strong></span>
                                     {app.datePublished && (
                                       <span>
-                                        Data: <strong className="text-zinc-200">{new Date(app.datePublished).toISOString().split('T')[0]}</strong> ({app.dateConfidence})
+                                        Data: <strong className="text-zinc-200">{new Date(app.datePublished).toISOString().split('T')[0]}</strong> ({dateConfidenceLabel(app.dateConfidence)})
                                       </span>
                                     )}
                                     {app.author && (
@@ -911,7 +946,7 @@ export const NexusUnifiedDossierModal: React.FC<NexusUnifiedDossierModalProps> =
                         {dossierV2.unverifiedOrUnavailable.length > 0 && (
                           <div className="p-3 rounded-lg bg-zinc-950 border border-zinc-800 space-y-1 text-xs">
                             <span className="text-[10px] font-mono uppercase tracking-wider text-amber-400 block font-bold">
-                              Transparência de Rastreamento (Zero Alucinação)
+                              Fontes indisponíveis nesta consulta
                             </span>
                             <ul className="space-y-0.5 text-[11px] text-zinc-400">
                               {dossierV2.unverifiedOrUnavailable.map((lim, idx) => (
@@ -964,7 +999,15 @@ export const NexusUnifiedDossierModal: React.FC<NexusUnifiedDossierModalProps> =
                             Abrir artigo <ArrowUpRight className="w-3 h-3" />
                           </a>
                         </div>
+                        {wikiSearchResult.titleMatch === false && (
+                          <p className="text-[11px] text-amber-300" data-testid="wiki-title-mismatch">
+                            Primeiro resultado da busca da Wikipedia; o título não corresponde aos termos consultados.
+                          </p>
+                        )}
                         <p className="text-xs text-zinc-300 leading-relaxed">{wikiSearchResult.extract || wikiSearchResult.description}</p>
+                        {wikiSearchResult.via === 'navegador' && (
+                          <p className="text-[10px] text-zinc-500">Consultado direto do navegador (servidor Nexus offline).</p>
+                        )}
                       </div>
                     )}
                   </div>
