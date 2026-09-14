@@ -155,13 +155,13 @@ export const AssetTreatmentsModal: React.FC<AssetTreatmentsModalProps> = ({
         {/* Header */}
         <div className="px-5 py-4 bg-neutral-950 border-b border-neutral-800 flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-cyan-500 to-indigo-600 flex items-center justify-center text-white shadow-lg shadow-cyan-500/20">
+            <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-zinc-200 to-zinc-300 flex items-center justify-center text-white shadow-lg shadow-zinc-200/20">
               <Wand2 className="w-5 h-5" />
             </div>
             <div>
               <div className="flex items-center gap-2">
                 <h3 className="text-sm font-bold text-white">Estúdio de Tratamento & Asset Pro</h3>
-                <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-cyan-950 text-cyan-400 border border-cyan-800/60">
+                <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-zinc-950 text-zinc-300 border border-zinc-800/60">
                   Client-Side Instant
                 </span>
               </div>
@@ -182,7 +182,7 @@ export const AssetTreatmentsModal: React.FC<AssetTreatmentsModalProps> = ({
             onClick={() => setActiveTab('cutout')}
             className={`px-3 py-2 text-xs font-semibold rounded-t-lg transition-colors flex items-center gap-2 cursor-pointer border-b-2 ${
               activeTab === 'cutout'
-                ? 'text-cyan-400 border-cyan-400 bg-neutral-900'
+                ? 'text-zinc-300 border-zinc-300 bg-neutral-900'
                 : 'text-neutral-400 border-transparent hover:text-white hover:bg-neutral-800/40'
             }`}
           >
@@ -194,7 +194,7 @@ export const AssetTreatmentsModal: React.FC<AssetTreatmentsModalProps> = ({
             onClick={() => setActiveTab('favicon')}
             className={`px-3 py-2 text-xs font-semibold rounded-t-lg transition-colors flex items-center gap-2 cursor-pointer border-b-2 ${
               activeTab === 'favicon'
-                ? 'text-cyan-400 border-cyan-400 bg-neutral-900'
+                ? 'text-zinc-300 border-zinc-300 bg-neutral-900'
                 : 'text-neutral-400 border-transparent hover:text-white hover:bg-neutral-800/40'
             }`}
           >
@@ -230,7 +230,7 @@ export const AssetTreatmentsModal: React.FC<AssetTreatmentsModalProps> = ({
         {/* Modal Body */}
         <div className="p-5 overflow-y-auto flex-1 text-neutral-300">
           {errorMsg && (
-            <div className="mb-4 p-3 rounded-xl bg-rose-950/50 border border-rose-800/50 text-rose-300 text-xs flex items-center gap-2">
+            <div className="mb-4 p-3 rounded-xl bg-zinc-950/50 border border-zinc-800/50 text-zinc-200 text-xs flex items-center gap-2">
               <AlertCircle className="w-4 h-4 shrink-0" />
               <span>{errorMsg}</span>
             </div>
@@ -251,12 +251,12 @@ export const AssetTreatmentsModal: React.FC<AssetTreatmentsModalProps> = ({
                 {/* Processed Transparent Cutout */}
                 <div className="flex flex-col gap-1.5">
                   <div className="flex items-center justify-between">
-                    <span className="text-[11px] font-bold text-cyan-400 uppercase tracking-wider flex items-center gap-1">
+                    <span className="text-[11px] font-bold text-zinc-300 uppercase tracking-wider flex items-center gap-1">
                       <Sparkles className="w-3 h-3" />
                       PNG Transparente
                     </span>
                     {isProcessing && (
-                      <span className="text-[10px] text-cyan-400 animate-pulse font-mono">Processando...</span>
+                      <span className="text-[10px] text-zinc-300 animate-pulse font-mono">Processando...</span>
                     )}
                   </div>
                   <div 
@@ -282,7 +282,7 @@ export const AssetTreatmentsModal: React.FC<AssetTreatmentsModalProps> = ({
               <div className="p-3.5 rounded-xl bg-neutral-950 border border-neutral-800 space-y-3">
                 <div className="flex items-center justify-between text-xs">
                   <span className="font-semibold text-neutral-300">Tolerância do Fundo:</span>
-                  <span className="font-mono text-cyan-400 font-bold">{cutoutTolerance}</span>
+                  <span className="font-mono text-zinc-300 font-bold">{cutoutTolerance}</span>
                 </div>
                 <input 
                   type="range"
@@ -294,7 +294,7 @@ export const AssetTreatmentsModal: React.FC<AssetTreatmentsModalProps> = ({
                     setCutoutTolerance(val);
                     handleProcessCutout(val, cutoutBgType);
                   }}
-                  className="w-full accent-cyan-400 cursor-pointer h-1.5 bg-neutral-800 rounded-lg"
+                  className="w-full accent-zinc-300 cursor-pointer h-1.5 bg-neutral-800 rounded-lg"
                 />
 
                 <div className="flex items-center justify-between gap-3 pt-1 border-t border-neutral-800/80">
@@ -327,7 +327,7 @@ export const AssetTreatmentsModal: React.FC<AssetTreatmentsModalProps> = ({
                   {processedCutoutUrl && (
                     <button
                       onClick={() => triggerDownload(processedCutoutUrl, `nexus_cutout_${item.id}.png`)}
-                      className="px-3.5 py-1.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-neutral-950 font-bold text-xs flex items-center gap-1.5 shadow-lg shadow-cyan-500/20 cursor-pointer transition-transform active:scale-95"
+                      className="px-3.5 py-1.5 rounded-xl bg-zinc-200 hover:bg-zinc-300 text-neutral-950 font-bold text-xs flex items-center gap-1.5 shadow-lg shadow-zinc-200/20 cursor-pointer transition-transform active:scale-95"
                     >
                       <Download className="w-3.5 h-3.5" />
                       <span>Baixar PNG Recortado</span>
@@ -350,7 +350,7 @@ export const AssetTreatmentsModal: React.FC<AssetTreatmentsModalProps> = ({
                   <button
                     onClick={handleDownloadFaviconZip}
                     disabled={isProcessing}
-                    className="px-3 py-1.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-neutral-950 font-bold text-xs flex items-center gap-1.5 shadow-lg shadow-cyan-500/20 cursor-pointer transition-transform active:scale-95"
+                    className="px-3 py-1.5 rounded-xl bg-zinc-200 hover:bg-zinc-300 text-neutral-950 font-bold text-xs flex items-center gap-1.5 shadow-lg shadow-zinc-200/20 cursor-pointer transition-transform active:scale-95"
                   >
                     <FileArchive className="w-3.5 h-3.5" />
                     <span>Baixar Pacote ZIP Completo</span>
@@ -368,7 +368,7 @@ export const AssetTreatmentsModal: React.FC<AssetTreatmentsModalProps> = ({
                       <div className="text-xs font-bold text-white truncate">{fav.name}</div>
                       <div className="text-[10px] text-neutral-400 font-mono">{fav.size}x{fav.size} px</div>
                     </div>
-                    <button
+                    <button aria-label="Baixar este tamanho"
                       onClick={() => triggerDownload(fav.dataUrl, fav.name)}
                       className="p-1.5 rounded-lg bg-neutral-800 hover:bg-neutral-700 text-neutral-300 hover:text-white transition-colors cursor-pointer"
                       title="Baixar este tamanho"
@@ -436,13 +436,13 @@ export const AssetTreatmentsModal: React.FC<AssetTreatmentsModalProps> = ({
 
                 <div className="p-3.5 rounded-xl bg-neutral-950 border border-neutral-800">
                   <div className="text-[10px] uppercase font-bold text-neutral-500 tracking-wider mb-1">Aspect Ratio</div>
-                  <div className="text-base font-bold text-cyan-400 capitalize">{aspectCategory}</div>
+                  <div className="text-base font-bold text-zinc-300 capitalize">{aspectCategory}</div>
                   <div className="text-[11px] text-neutral-400 mt-1">Proporção {displayRatio}:1</div>
                 </div>
 
                 <div className="p-3.5 rounded-xl bg-neutral-950 border border-neutral-800">
                   <div className="text-[10px] uppercase font-bold text-neutral-500 tracking-wider mb-1">Densidade de Display</div>
-                  <div className="text-base font-bold text-sky-400">
+                  <div className="text-base font-bold text-zinc-300">
                     {resolutionTier === '4k' ? '3x Ultra Retina' : resolutionTier === 'fhd' ? '2x Retina HD' : '1x Standard Web'}
                   </div>
                   <div className="text-[11px] text-neutral-400 mt-1">Adequado para telas de alta densidade</div>
@@ -462,7 +462,7 @@ export const AssetTreatmentsModal: React.FC<AssetTreatmentsModalProps> = ({
                   </div>
                   <div className="flex items-center justify-between py-1 border-b border-neutral-900">
                     <span className="text-neutral-400">Domínio de Origem:</span>
-                    <span className="font-mono text-cyan-400">{item.sourceDomain || 'Detectado localmente'}</span>
+                    <span className="font-mono text-zinc-300">{item.sourceDomain || 'Detectado localmente'}</span>
                   </div>
                   <div className="flex items-center justify-between py-1 border-b border-neutral-900">
                     <span className="text-neutral-400">Estimativa de Economia em WebP:</span>

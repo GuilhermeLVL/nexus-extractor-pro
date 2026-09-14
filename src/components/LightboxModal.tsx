@@ -554,7 +554,7 @@ export const LightboxModal: React.FC<LightboxModalProps> = ({
           <div className="px-3 py-1 rounded-full bg-white/10 border border-white/10 text-xs text-zinc-200 font-mono">
             {currentIndex + 1} de {items.length}
           </div>
-          <div className="px-2.5 py-0.5 rounded-full bg-indigo-500/15 border border-indigo-500/30 text-[10px] uppercase font-mono font-bold tracking-wider text-indigo-300">
+          <div className="px-2.5 py-0.5 rounded-full bg-zinc-200/15 border border-zinc-200/30 text-[10px] uppercase font-mono font-bold tracking-wider text-zinc-200">
             {item.type === 'video' ? 'VÍDEO' : item.type === 'gif' ? 'GIF' : (item.src.includes('.svg') || item.type === 'svg') ? 'SVG' : 'IMG'}
           </div>
           {item.width && item.height && (
@@ -583,7 +583,7 @@ export const LightboxModal: React.FC<LightboxModalProps> = ({
               className="px-3 py-1.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-zinc-300 hover:text-white border border-white/10 text-xs font-medium flex items-center gap-1.5 transition-all cursor-pointer active:scale-95"
               title="Espiar e destacar elemento original na página"
             >
-              <Target className="w-3.5 h-3.5 text-indigo-400" />
+              <Target className="w-3.5 h-3.5 text-zinc-300" />
               <span className="hidden sm:inline">Espiar no Site</span>
             </button>
           )}
@@ -598,7 +598,7 @@ export const LightboxModal: React.FC<LightboxModalProps> = ({
             <ExternalLink className="w-3.5 h-3.5 text-zinc-300" />
           </a>
 
-          <button
+          <button aria-label="Fechar (ESC)"
             onClick={onClose}
             className="w-8 h-8 rounded-xl bg-zinc-900 hover:bg-red-950/50 text-zinc-400 hover:text-red-400 flex items-center justify-center transition-all border border-white/10 cursor-pointer"
             title="Fechar (ESC)"
@@ -612,7 +612,7 @@ export const LightboxModal: React.FC<LightboxModalProps> = ({
       <div className="relative flex-1 w-full flex items-center justify-center px-4 py-2 overflow-hidden">
         {/* Navigation Left */}
         {items.length > 1 && (
-          <button
+          <button aria-label="Mídia Anterior (Seta Esquerda)"
             onClick={() => onNavigate(-1)}
             className="absolute left-4 sm:left-8 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-black/60 hover:bg-black/90 border border-white/20 text-white flex items-center justify-center transition-all hover:scale-110 z-20 shadow-2xl"
             title="Mídia Anterior (Seta Esquerda)"
@@ -623,7 +623,7 @@ export const LightboxModal: React.FC<LightboxModalProps> = ({
 
         {/* Navigation Right */}
         {items.length > 1 && (
-          <button
+          <button aria-label="Próxima Mídia (Seta Direita)"
             onClick={() => onNavigate(1)}
             className="absolute right-4 sm:right-8 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-black/60 hover:bg-black/90 border border-white/20 text-white flex items-center justify-center transition-all hover:scale-110 z-20 shadow-2xl"
             title="Próxima Mídia (Seta Direita)"
@@ -688,7 +688,7 @@ export const LightboxModal: React.FC<LightboxModalProps> = ({
                     {/* Interactive Play Controls on Poster */}
                     <div className="relative z-10 flex flex-col items-center text-center p-6 max-w-md">
                       {/* Big Play Button */}
-                      <button
+                      <button aria-label="Reproduzir agora em Janela Flutuante (Picture-in-Picture)"
                         onClick={() => {
                           if (item.elementId && onTriggerPiP) {
                             onTriggerPiP(item.elementId);
@@ -698,13 +698,13 @@ export const LightboxModal: React.FC<LightboxModalProps> = ({
                             window.open(item.postUrl || item.videoUrl, '_blank');
                           }
                         }}
-                        className="w-16 h-16 rounded-full bg-cyan-500 hover:bg-cyan-400 text-neutral-950 flex items-center justify-center shadow-[0_0_35px_rgba(0,210,255,0.6)] transform hover:scale-110 active:scale-95 transition-all cursor-pointer mb-4"
+                        className="w-16 h-16 rounded-full bg-zinc-200 hover:bg-zinc-300 text-neutral-950 flex items-center justify-center shadow-[0_0_35px_rgba(0,210,255,0.6)] transform hover:scale-110 active:scale-95 transition-all cursor-pointer mb-4"
                         title="Reproduzir agora em Janela Flutuante (Picture-in-Picture)"
                       >
                         <Play className="w-8 h-8 fill-current ml-1" />
                       </button>
 
-                      <span className="text-[10px] font-mono font-bold px-2.5 py-0.5 rounded-full bg-cyan-950/90 text-cyan-300 border border-cyan-700/60 mb-2">
+                      <span className="text-[10px] font-mono font-bold px-2.5 py-0.5 rounded-full bg-zinc-950/90 text-zinc-200 border border-zinc-700/60 mb-2">
                         {item.sourceDomain || 'Rede Social'} • Transmissão Nativa
                       </span>
 
@@ -720,7 +720,7 @@ export const LightboxModal: React.FC<LightboxModalProps> = ({
                         {onTriggerPiP && item.elementId && (
                           <button
                             onClick={() => onTriggerPiP(item.elementId)}
-                            className="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-neutral-950 font-bold text-xs flex items-center justify-center gap-1.5 shadow-lg shadow-cyan-950/40 cursor-pointer active:scale-95 transition-all"
+                            className="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-zinc-200 to-zinc-300 hover:from-zinc-300 hover:to-zinc-200 text-neutral-950 font-bold text-xs flex items-center justify-center gap-1.5 shadow-lg shadow-zinc-950/40 cursor-pointer active:scale-95 transition-all"
                             title="Destacar em janela nativa Picture-in-Picture com áudio e controles"
                           >
                             <Maximize2 className="w-3.5 h-3.5" />
@@ -733,7 +733,7 @@ export const LightboxModal: React.FC<LightboxModalProps> = ({
                             className="w-full py-2.5 px-4 rounded-xl bg-neutral-800/90 hover:bg-neutral-700 text-white font-semibold text-xs border border-neutral-700 flex items-center justify-center gap-1.5 cursor-pointer active:scale-95 transition-all"
                             title="Rolar até o player original da página e tocar"
                           >
-                            <Target className="w-3.5 h-3.5 text-cyan-400" />
+                            <Target className="w-3.5 h-3.5 text-zinc-300" />
                             <span>Sincronizar no Site</span>
                           </button>
                         )}
@@ -744,7 +744,7 @@ export const LightboxModal: React.FC<LightboxModalProps> = ({
                           href={item.postUrl || item.videoUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="mt-3 text-[11px] text-neutral-400 hover:text-cyan-300 flex items-center gap-1 transition-colors"
+                          className="mt-3 text-[11px] text-neutral-400 hover:text-zinc-200 flex items-center gap-1 transition-colors"
                         >
                           <span>Abrir post original no site</span>
                           <ExternalLink className="w-3 h-3" />
@@ -774,7 +774,7 @@ export const LightboxModal: React.FC<LightboxModalProps> = ({
                     {showUnmutePrompt && (
                       <button
                         onClick={handleUnmuteExplicitly}
-                        className="absolute top-4 left-1/2 -translate-x-1/2 z-20 flex items-center gap-2 px-4 py-2 rounded-full bg-cyan-500 hover:bg-cyan-400 text-neutral-950 font-bold text-xs shadow-xl shadow-cyan-950/60 animate-bounce cursor-pointer transition-transform active:scale-95"
+                        className="absolute top-4 left-1/2 -translate-x-1/2 z-20 flex items-center gap-2 px-4 py-2 rounded-full bg-zinc-200 hover:bg-zinc-300 text-neutral-950 font-bold text-xs shadow-xl shadow-zinc-950/60 motion-safe:animate-pulse cursor-pointer transition-transform active:scale-95"
                       >
                         <Volume2 className="w-4 h-4" />
                         <span>Clique para Ativar o Som</span>
@@ -792,7 +792,7 @@ export const LightboxModal: React.FC<LightboxModalProps> = ({
             })()
           ) : imgError ? (
             <div className="p-8 rounded-2xl bg-neutral-900/90 border border-neutral-800 text-center max-w-md shadow-2xl">
-              <AlertTriangle className="w-12 h-12 text-cyan-400 mx-auto mb-3" />
+              <AlertTriangle className="w-12 h-12 text-zinc-300 mx-auto mb-3" />
               <h4 className="text-sm font-bold text-white mb-1">Imagem Protegida por CDN</h4>
               <p className="text-xs text-neutral-400 leading-relaxed mb-4">
                 O CDN exige token de sessão direto. Você pode abrir o link canônico ou salvar a mídia.
@@ -802,7 +802,7 @@ export const LightboxModal: React.FC<LightboxModalProps> = ({
                   href={item.src}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex-1 py-2 rounded-lg bg-cyan-500 hover:bg-cyan-400 text-black font-bold text-xs flex items-center justify-center gap-1.5 transition-all"
+                  className="flex-1 py-2 rounded-lg bg-zinc-200 hover:bg-zinc-300 text-black font-bold text-xs flex items-center justify-center gap-1.5 transition-all"
                 >
                   <ExternalLink className="w-3.5 h-3.5" />
                   <span>Abrir Imagem</span>
@@ -828,7 +828,7 @@ export const LightboxModal: React.FC<LightboxModalProps> = ({
                     }}
                     className={`px-2.5 py-1 rounded-lg text-xs font-bold flex items-center gap-1.5 transition-all cursor-pointer ${
                       isLoupeActive
-                        ? 'bg-cyan-500 text-black shadow-[0_0_15px_rgba(0,210,255,0.5)]'
+                        ? 'bg-zinc-200 text-black shadow-[0_0_15px_rgba(0,210,255,0.5)]'
                         : 'text-neutral-300 hover:text-white hover:bg-neutral-800'
                     }`}
                     title="Ativar/Desativar Lente de Inspeção Pixel-a-Pixel (Magnifier)"
@@ -844,7 +844,7 @@ export const LightboxModal: React.FC<LightboxModalProps> = ({
                           key={z}
                           onClick={() => setLoupeZoom(z)}
                           className={`px-1.5 py-0.5 rounded text-[10px] font-mono font-bold transition-colors cursor-pointer ${
-                            loupeZoom === z ? 'bg-cyan-500/30 text-cyan-300 border border-cyan-500/50' : 'text-neutral-400 hover:text-white'
+                            loupeZoom === z ? 'bg-zinc-200/30 text-zinc-200 border border-zinc-200/50' : 'text-neutral-400 hover:text-white'
                           }`}
                         >
                           {z}x
@@ -870,7 +870,7 @@ export const LightboxModal: React.FC<LightboxModalProps> = ({
                 <button
                   onClick={() => setIsNegative(!isNegative)}
                   className={`px-2 py-1 rounded-xl text-xs font-semibold flex items-center gap-1.5 transition-all cursor-pointer ${
-                    isNegative ? 'bg-purple-500/30 text-purple-300 border border-purple-500/50' : 'text-neutral-400 hover:text-white hover:bg-neutral-800'
+                    isNegative ? 'bg-zinc-200/30 text-zinc-200 border border-zinc-200/50' : 'text-neutral-400 hover:text-white hover:bg-neutral-800'
                   }`}
                   title="Inversão Negativa (revelar marcas d'água sutis e artefatos)"
                 >
@@ -906,7 +906,7 @@ export const LightboxModal: React.FC<LightboxModalProps> = ({
                 {(isNegative || isEdgeSharpen || isMirrored || isGrayscale || isLoupeActive) && (
                   <button
                     onClick={resetForensics}
-                    className="px-2 py-1 rounded-xl text-xs font-medium text-neutral-400 hover:text-rose-300 hover:bg-rose-950/40 transition-colors cursor-pointer"
+                    className="px-2 py-1 rounded-xl text-xs font-medium text-neutral-400 hover:text-zinc-200 hover:bg-zinc-950/40 transition-colors cursor-pointer"
                     title="Restaurar visualização original"
                   >
                     Resetar

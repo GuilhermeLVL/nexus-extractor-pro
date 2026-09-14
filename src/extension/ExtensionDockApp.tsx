@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useCallback, useRef, lazy, Suspense } from 'react';
 import { MediaItem } from '../types';
 import { NexusExtractorDock } from '../components/NexusExtractorDock';
+import { hostTargetOrigin } from './hostMessaging';
 
 // Code-splitting: modais e paineis que nao aparecem no primeiro render viram chunks
 // separados, carregados sob demanda na primeira abertura.
@@ -18,14 +19,14 @@ const NexusUnifiedDossierModal = lazy(() =>
 );
 
 const PanelLoading: React.FC = () => (
-  <div className="p-6 text-xs text-[#94a3b8]" role="status" aria-live="polite">
+  <div className="p-6 text-xs text-[#a1a1aa]" role="status" aria-live="polite">
     Carregando...
   </div>
 );
 
 const OverlayLoading: React.FC = () => (
   <div
-    className="fixed bottom-4 left-1/2 -translate-x-1/2 z-[9999] px-3 py-1.5 rounded-md bg-[#0f172a]/90 border border-[#1e293b] text-[11px] text-[#94a3b8] pointer-events-none"
+    className="fixed bottom-4 left-1/2 -translate-x-1/2 z-[9999] px-3 py-1.5 rounded-md bg-[#09090b]/90 border border-[#27272a] text-[11px] text-[#a1a1aa] pointer-events-none"
     role="status"
     aria-live="polite"
   >
@@ -76,7 +77,7 @@ export const ExtensionDockApp: React.FC = () => {
   const postToHost = useCallback((msg: any) => {
     try {
       if (window.parent && window.parent !== window) {
-        window.parent.postMessage(msg, '*');
+        window.parent.postMessage(msg, hostTargetOrigin());
       }
     } catch {
       // Ignored if not inside iframe
@@ -340,16 +341,16 @@ function deduplicateMediaList(items: MediaItem[]): MediaItem[] {
   const currentList = isGlobalHub ? (globalMediaList.length > 0 ? globalMediaList : mediaList) : mediaList;
 
   return (
-    <div className="w-full h-full bg-[#0a0c10] overflow-hidden select-none font-sans flex flex-col">
+    <div className="w-full h-full bg-[#09090b] overflow-hidden select-none font-sans flex flex-col">
       {/* Seletor Superior de Modo da Extensao */}
-      <div className="h-8 bg-[#07090e] border-b border-[#1e293b] px-3 flex items-center justify-between text-[11px] shrink-0">
+      <div className="h-8 bg-[#09090b] border-b border-[#27272a] px-3 flex items-center justify-between text-[11px] shrink-0">
         <div className="flex space-x-1">
           <button
             onClick={() => setActiveView('extractor')}
             className={`px-2.5 py-1 rounded transition text-[10px] font-medium ${
               activeView === 'extractor'
-                ? 'bg-[#1e293b] text-white font-semibold'
-                : 'text-[#94a3b8] hover:text-white'
+                ? 'bg-[#27272a] text-white font-semibold'
+                : 'text-[#a1a1aa] hover:text-white'
             }`}
           >
             Extrator de Midias
@@ -358,8 +359,8 @@ function deduplicateMediaList(items: MediaItem[]): MediaItem[] {
             onClick={() => setActiveView('dossier')}
             className={`px-2.5 py-1 rounded transition text-[10px] font-medium ${
               activeView === 'dossier'
-                ? 'bg-[#1e293b] text-[#38bdf8] font-semibold border border-[#38bdf8]/40'
-                : 'text-[#94a3b8] hover:text-white'
+                ? 'bg-[#27272a] text-[#fafafa] font-semibold border border-[#fafafa]/40'
+                : 'text-[#a1a1aa] hover:text-white'
             }`}
           >
             Dossie de Investigacao
@@ -368,7 +369,7 @@ function deduplicateMediaList(items: MediaItem[]): MediaItem[] {
 
         <button
           onClick={handleClose}
-          className="text-[#94a3b8] hover:text-white text-xs px-1"
+          className="text-[#a1a1aa] hover:text-white text-xs px-1"
           title="Fechar painel"
         >
           ×
@@ -387,7 +388,7 @@ function deduplicateMediaList(items: MediaItem[]): MediaItem[] {
             />
           </Suspense>
         ) : isStandaloneSidePanel ? (
-          <div className="p-6 text-xs text-[#94a3b8] leading-relaxed">
+          <div className="p-6 text-xs text-[#a1a1aa] leading-relaxed">
             No painel lateral do Chrome a extracao de midias nao tem acesso a pagina. Use o dock na propria pagina
             (atalho Alt+X). O Dossie de Investigacao funciona aqui normalmente.
           </div>

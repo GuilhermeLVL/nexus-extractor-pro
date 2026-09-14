@@ -187,11 +187,14 @@ export const UnifiedInspectorSheet: React.FC<UnifiedInspectorSheetProps> = ({
     }
   };
 
-  const midjourneyPrompt = item.aiAnalysis?.imageToPrompt?.midjourney || 
-    `Cinematic professional capture of ${item.title || 'subject'}, volumetric studio rim lighting, 8k resolution, photorealistic, color graded --ar 16:9 --v 6.0 --style raw`;
+  // Prompts so existem com analise de IA. Antes, sem IA, um texto fixo ("8k, volumetric...")
+  // aparecia como se fosse o prompt reverso da imagem.
+  const midjourneyPrompt = item.aiAnalysis?.imageToPrompt?.midjourney || '';
+  const fluxPrompt = item.aiAnalysis?.imageToPrompt?.flux || '';
+  const PROMPT_UNAVAILABLE = 'Indisponível: rode a análise de IA desta mídia para gerar o prompt reverso.';
 
-  const fluxPrompt = item.aiAnalysis?.imageToPrompt?.flux || 
-    `A hyper-detailed, aesthetically striking render of ${item.title || 'subject'}. Sharp textures, deep atmospheric depth, cinematic lighting, 8k mastery.`;
+  // Legenda LoRA com dados reais: descricao da propria midia + tags da IA (sem tags inventadas)
+  const loraCaption = [item.alt || item.title, ...(item.aiAnalysis?.tags || [])].filter(Boolean).join(', ');
 
   return (
     <div className="fixed inset-y-0 right-0 w-full sm:w-[480px] bg-neutral-950/95 border-l border-white/10 shadow-2xl z-[75] backdrop-blur-2xl flex flex-col font-sans transition-all transform animate-in slide-in-from-right duration-200">
@@ -408,14 +411,15 @@ export const UnifiedInspectorSheet: React.FC<UnifiedInspectorSheetProps> = ({
                 </h5>
                 <button
                   onClick={() => handleCopy(midjourneyPrompt, 'mj')}
-                  className="text-[10px] text-zinc-400 hover:text-white hover:underline flex items-center gap-1"
+                  disabled={!midjourneyPrompt}
+                  className="text-[10px] text-zinc-400 hover:text-white hover:underline flex items-center gap-1 disabled:opacity-40 disabled:pointer-events-none"
                 >
                   {copiedKey === 'mj' ? <Check className="w-3 h-3 text-white" /> : <Copy className="w-3 h-3" />}
                   <span>{copiedKey === 'mj' ? 'Copiado!' : 'Copiar'}</span>
                 </button>
               </div>
               <p className="text-[11px] font-mono text-neutral-300 bg-black/60 p-2.5 rounded-lg border border-white/5 max-h-24 overflow-y-auto leading-relaxed">
-                {midjourneyPrompt}
+                {midjourneyPrompt || <span className="font-sans text-neutral-500">{PROMPT_UNAVAILABLE}</span>}
               </p>
             </div>
 
@@ -427,14 +431,15 @@ export const UnifiedInspectorSheet: React.FC<UnifiedInspectorSheetProps> = ({
                 </h5>
                 <button
                   onClick={() => handleCopy(fluxPrompt, 'flux')}
-                  className="text-[10px] text-zinc-400 hover:text-white hover:underline flex items-center gap-1"
+                  disabled={!fluxPrompt}
+                  className="text-[10px] text-zinc-400 hover:text-white hover:underline flex items-center gap-1 disabled:opacity-40 disabled:pointer-events-none"
                 >
                   {copiedKey === 'flux' ? <Check className="w-3 h-3 text-white" /> : <Copy className="w-3 h-3" />}
                   <span>{copiedKey === 'flux' ? 'Copiado!' : 'Copiar'}</span>
                 </button>
               </div>
               <p className="text-[11px] font-mono text-neutral-300 bg-black/60 p-2.5 rounded-lg border border-white/5 max-h-24 overflow-y-auto leading-relaxed">
-                {fluxPrompt}
+                {fluxPrompt || <span className="font-sans text-neutral-500">{PROMPT_UNAVAILABLE}</span>}
               </p>
             </div>
           </div>
@@ -513,12 +518,15 @@ export const UnifiedInspectorSheet: React.FC<UnifiedInspectorSheetProps> = ({
                 <span>Dataset LoRA (.txt pareado)</span>
               </h5>
               <p className="text-[11px] text-neutral-400">
-                Gere o arquivo `.txt` de legenda descritiva pareado com a imagem para treino:
+                {item.aiAnalysis?.tags?.length
+                  ? 'Legenda com a descrição da mídia e as tags da análise de IA:'
+                  : 'Sem análise de IA: a legenda usa só a descrição da própria mídia (alt/título).'}
               </p>
               <button
+                disabled={!loraCaption}
+                title={loraCaption ? loraCaption : 'Mídia sem descrição e sem tags de IA'}
                 onClick={() => {
-                  const txtContent = `${item.title || 'subject'}, ${item.aiAnalysis?.tags?.join(', ') || 'photograph, high quality, 8k'}`;
-                  const blob = new Blob([txtContent], { type: 'text/plain' });
+                  const blob = new Blob([loraCaption], { type: 'text/plain' });
                   const link = document.createElement('a');
                   link.href = URL.createObjectURL(blob);
                   link.download = `${item.title || 'asset'}.txt`;

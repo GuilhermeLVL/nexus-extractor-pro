@@ -145,7 +145,7 @@ export const KnowledgeQuotesModal: React.FC<KnowledgeQuotesModalProps> = ({
             </div>
           </div>
 
-          <button
+          <button aria-label="Fechar modal"
             onClick={onClose}
             className="p-1.5 rounded-lg hover:bg-slate-800 text-slate-400 hover:text-white transition-colors cursor-pointer"
             title="Fechar modal"
@@ -211,7 +211,7 @@ export const KnowledgeQuotesModal: React.FC<KnowledgeQuotesModalProps> = ({
                 </span>
 
                 {searchError && (
-                  <div role="alert" className="p-2.5 rounded-lg bg-rose-950/40 border border-rose-800/60 text-[11px] text-rose-200 leading-relaxed">
+                  <div role="alert" className="p-2.5 rounded-lg bg-zinc-950/40 border border-zinc-800/60 text-[11px] text-zinc-200 leading-relaxed">
                     {searchError}
                     {quotesList.length > 0 && ' Exibindo apenas correspondências do acervo local.'}
                   </div>
@@ -355,7 +355,7 @@ export const KnowledgeQuotesModal: React.FC<KnowledgeQuotesModalProps> = ({
             <div className="space-y-4">
               <div className="p-3.5 rounded-xl bg-slate-900/50 border border-slate-800 space-y-1">
                 <h4 className="text-xs font-bold text-white flex items-center gap-2">
-                  <Layers className="w-4 h-4 text-cyan-400" />
+                  <Layers className="w-4 h-4 text-zinc-300" />
                   <span>Motor de Paralelos Filosóficos & Semântica Comparada</span>
                 </h4>
                 <p className="text-[11px] text-slate-400">
@@ -365,10 +365,10 @@ export const KnowledgeQuotesModal: React.FC<KnowledgeQuotesModalProps> = ({
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 {conceptParallels.map((parallel, pIdx) => (
-                  <div key={pIdx} className="p-4 rounded-xl bg-slate-900/70 border border-slate-800 space-y-2.5 hover:border-cyan-500/40 transition-colors">
+                  <div key={pIdx} className="p-4 rounded-xl bg-slate-900/70 border border-slate-800 space-y-2.5 hover:border-zinc-200/40 transition-colors">
                     <div className="flex items-center justify-between gap-2">
-                      <span className="text-xs font-bold text-cyan-300 truncate">{parallel.concept}</span>
-                      <span className="text-[10px] px-2 py-0.5 rounded-full bg-cyan-500/20 text-cyan-300 border border-cyan-500/30 font-mono font-bold shrink-0">
+                      <span className="text-xs font-bold text-zinc-200 truncate">{parallel.concept}</span>
+                      <span className="text-[10px] px-2 py-0.5 rounded-full bg-zinc-200/20 text-zinc-200 border border-zinc-200/30 font-mono font-bold shrink-0">
                         {parallel.similarityScore}% afinidade
                       </span>
                     </div>
@@ -493,7 +493,7 @@ export const KnowledgeQuotesModal: React.FC<KnowledgeQuotesModalProps> = ({
                   <div className="p-3.5 rounded-xl bg-slate-900/70 border border-slate-800 flex items-center justify-between gap-3">
                     <div className="space-y-1 flex-1 min-w-0">
                       <div className="flex items-center gap-2">
-                        <span className="text-[10px] font-bold text-cyan-400 uppercase tracking-wider">CSL-JSON (Zotero / Mendeley)</span>
+                        <span className="text-[10px] font-bold text-zinc-300 uppercase tracking-wider">CSL-JSON (Zotero / Mendeley)</span>
                         <span className="text-[9px] text-slate-500">Interoperabilidade CSL</span>
                       </div>
                       <pre className="text-[11px] font-mono text-slate-300 bg-black/50 p-2 rounded border border-slate-800/80 overflow-x-auto max-h-24">
@@ -504,7 +504,7 @@ export const KnowledgeQuotesModal: React.FC<KnowledgeQuotesModalProps> = ({
                       onClick={() => handleCopy(citations.cslJson || '', 'csl-json')}
                       className="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold flex items-center gap-1.5 shrink-0 transition-colors cursor-pointer self-start mt-2"
                     >
-                      {copiedKey === 'csl-json' ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5 text-cyan-400" />}
+                      {copiedKey === 'csl-json' ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5 text-zinc-300" />}
                       <span>{copiedKey === 'csl-json' ? 'Copiado' : 'Copiar CSL-JSON'}</span>
                     </button>
                   </div>

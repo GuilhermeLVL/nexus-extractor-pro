@@ -169,7 +169,7 @@ export const ArtStudioModal: React.FC<ArtStudioModalProps> = ({ item, isOpen, on
                 <div>
                   <label className="text-xs text-neutral-300 block mb-2">Cor do Pincel</label>
                   <div className="flex flex-wrap gap-2">
-                    {['#ef4444', '#f97316', '#f59e0b', '#10b981', '#3b82f6', '#8b5cf6', '#ffffff', '#000000'].map(c => (
+                    {['#ef4444', '#f97316', '#f59e0b', '#10b981', '#d4d4d8', '#8b5cf6', '#ffffff', '#000000'].map(c => (
                       <button
                         key={c}
                         onClick={() => setColor(c)}

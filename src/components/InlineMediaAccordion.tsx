@@ -4,6 +4,7 @@ import {
   Tv, ChevronRight, X, ExternalLink, Image as ImageIcon, Video as VideoIcon, CheckCircle2, Crop
 } from 'lucide-react';
 import { MediaItem } from '../types';
+import { hostTargetOrigin } from '../extension/hostMessaging';
 
 interface InlineMediaAccordionProps {
   media: {
@@ -99,8 +100,8 @@ export const InlineMediaAccordion: React.FC<InlineMediaAccordionProps> = ({
           if (onTriggerLens) {
             onTriggerLens(media.src);
           } else if (typeof window !== 'undefined') {
-            window.postMessage({ type: 'NEXUS_ACTIVATE_LENS_ON_MEDIA', mediaUrl: media.src }, '*');
-            window.parent?.postMessage({ type: 'NEXUS_ACTIVATE_LENS_ON_MEDIA', mediaUrl: media.src }, '*');
+            window.postMessage({ type: 'NEXUS_ACTIVATE_LENS_ON_MEDIA', mediaUrl: media.src }, window.location.origin);
+            window.parent?.postMessage({ type: 'NEXUS_ACTIVATE_LENS_ON_MEDIA', mediaUrl: media.src }, hostTargetOrigin());
           }
           return;
         }
@@ -252,7 +253,7 @@ export const InlineMediaAccordion: React.FC<InlineMediaAccordionProps> = ({
         // Minimalist Trigger Badge (compact, non-intrusive, draggable)
         <button
           onMouseDown={handleBadgeMouseDown}
-          className="group relative flex items-center justify-center w-8 h-8 rounded-full shadow-lg backdrop-blur-md transition-all duration-200 transform hover:scale-110 active:scale-95 bg-neutral-900/65 hover:bg-neutral-900 text-cyan-400 border border-cyan-500/40 hover:border-cyan-400 hover:shadow-cyan-500/40 hover:shadow-lg opacity-70 hover:opacity-100 cursor-pointer"
+          className="group relative flex items-center justify-center w-8 h-8 rounded-full shadow-lg backdrop-blur-md transition-all duration-200 transform hover:scale-110 active:scale-95 bg-neutral-900/65 hover:bg-neutral-900 text-zinc-300 border border-zinc-200/40 hover:border-zinc-300 hover:shadow-zinc-200/40 hover:shadow-lg opacity-70 hover:opacity-100 cursor-pointer"
           title="Opções Nexus Extractor (Arraste para reposicionar • Alt+Clique para Nexus Lens)"
           aria-label="Nexus Extractor Inline Menu"
         >
@@ -265,7 +266,7 @@ export const InlineMediaAccordion: React.FC<InlineMediaAccordionProps> = ({
               strokeWidth="2.5"
               strokeLinecap="round"
               strokeLinejoin="round"
-              className="w-full h-full text-cyan-400 group-hover:text-cyan-300 transition-colors animate-pulse"
+              className="w-full h-full text-zinc-300 group-hover:text-zinc-200 transition-colors animate-pulse"
             >
               <polygon points="12 2 15 9 22 12 15 15 12 22 9 15 2 12 9 9 12 2" fill="currentColor" fillOpacity="0.25" />
             </svg>
@@ -275,10 +276,10 @@ export const InlineMediaAccordion: React.FC<InlineMediaAccordionProps> = ({
         </button>
       ) : (
         // Expanded Accordion Action Bar (sleek horizontal glassmorphic pill)
-        <div className={`flex items-center gap-1.5 p-1 rounded-full shadow-2xl backdrop-blur-xl border transition-all duration-300 animate-in fade-in zoom-in-95 bg-neutral-950/94 border-cyan-500/50 shadow-cyan-950/50 text-white ${position.x !== undefined && position.x < 140 ? 'origin-left' : 'origin-right'}`}>
+        <div className={`flex items-center gap-1.5 p-1 rounded-full shadow-2xl backdrop-blur-xl border transition-all duration-300 animate-in fade-in zoom-in-95 bg-neutral-950/94 border-zinc-200/50 shadow-zinc-950/50 text-white ${position.x !== undefined && position.x < 140 ? 'origin-left' : 'origin-right'}`}>
           {/* Nexus Brand Mini Dot */}
-          <div className="flex items-center gap-1.5 px-2.5 py-1 text-[11px] font-bold text-cyan-400 border-r border-neutral-800">
-            <svg viewBox="0 0 24 24" fill="currentColor" className="w-3 h-3 text-cyan-400">
+          <div className="flex items-center gap-1.5 px-2.5 py-1 text-[11px] font-bold text-zinc-300 border-r border-neutral-800">
+            <svg viewBox="0 0 24 24" fill="currentColor" className="w-3 h-3 text-zinc-300">
               <polygon points="12 2 15 9 22 12 15 15 12 22 9 15 2 12 9 9 12 2" />
             </svg>
             <span className="hidden sm:inline font-mono text-[10px] tracking-wider text-neutral-300">NEXUS</span>
@@ -290,7 +291,7 @@ export const InlineMediaAccordion: React.FC<InlineMediaAccordionProps> = ({
             className={`flex items-center gap-1 px-2.5 py-1.5 rounded-full text-xs font-semibold transition-all duration-200 ${
               downloadSuccess
                 ? 'bg-emerald-500 text-white'
-                : 'hover:bg-cyan-500/20 text-neutral-200 hover:text-cyan-300'
+                : 'hover:bg-zinc-200/20 text-neutral-200 hover:text-zinc-200'
             }`}
             title={media.type === 'video' ? 'Baixar vídeo direto (ou capturar frame)' : 'Baixar imagem em resolução máxima'}
           >
@@ -301,7 +302,7 @@ export const InlineMediaAccordion: React.FC<InlineMediaAccordionProps> = ({
               </>
             ) : (
               <>
-                <Download className="w-3.5 h-3.5 text-cyan-400" />
+                <Download className="w-3.5 h-3.5 text-zinc-300" />
                 <span className="text-[11px]">Salvar</span>
               </>
             )}
@@ -314,34 +315,34 @@ export const InlineMediaAccordion: React.FC<InlineMediaAccordionProps> = ({
               if (onTriggerLens) {
                 onTriggerLens(media.src);
               } else if (typeof window !== 'undefined') {
-                window.postMessage({ type: 'NEXUS_ACTIVATE_LENS_ON_MEDIA', mediaUrl: media.src }, '*');
-                window.parent?.postMessage({ type: 'NEXUS_ACTIVATE_LENS_ON_MEDIA', mediaUrl: media.src }, '*');
+                window.postMessage({ type: 'NEXUS_ACTIVATE_LENS_ON_MEDIA', mediaUrl: media.src }, window.location.origin);
+                window.parent?.postMessage({ type: 'NEXUS_ACTIVATE_LENS_ON_MEDIA', mediaUrl: media.src }, hostTargetOrigin());
               }
             }}
-            className="flex items-center gap-1 px-2.5 py-1.5 rounded-full text-xs font-semibold hover:bg-cyan-500/20 text-cyan-300 hover:text-cyan-200 transition-all duration-200 border border-cyan-500/30"
+            className="flex items-center gap-1 px-2.5 py-1.5 rounded-full text-xs font-semibold hover:bg-zinc-200/20 text-zinc-200 hover:text-zinc-200 transition-all duration-200 border border-zinc-200/30"
             title="Inspecionar com Nexus Lens (Recorte preciso e Dossiê de Origem)"
           >
-            <Crop className="w-3.5 h-3.5 text-cyan-400" />
+            <Crop className="w-3.5 h-3.5 text-zinc-300" />
             <span className="text-[11px]">Nexus Lens</span>
           </button>
 
           {/* Action 2: Busca na Web / Reversa */}
           <button
             onClick={handleReverseSearch}
-            className="flex items-center gap-1 px-2.5 py-1.5 rounded-full text-xs font-semibold hover:bg-neutral-800/80 text-neutral-200 hover:text-cyan-300 transition-all duration-200"
+            className="flex items-center gap-1 px-2.5 py-1.5 rounded-full text-xs font-semibold hover:bg-neutral-800/80 text-neutral-200 hover:text-zinc-200 transition-all duration-200"
             title="Buscar na Web / Busca Reversa (Google Lens, TinEye, PimEyes)"
           >
-            <Search className="w-3.5 h-3.5 text-sky-400" />
+            <Search className="w-3.5 h-3.5 text-zinc-300" />
             <span className="text-[11px] hidden md:inline">Busca Web</span>
           </button>
 
           {/* Action 3: Análise IA Gemini */}
           <button
             onClick={handleAI}
-            className="flex items-center gap-1 px-2.5 py-1.5 rounded-full text-xs font-semibold hover:bg-purple-500/20 text-neutral-200 hover:text-purple-300 transition-all duration-200"
+            className="flex items-center gap-1 px-2.5 py-1.5 rounded-full text-xs font-semibold hover:bg-zinc-200/20 text-neutral-200 hover:text-zinc-200 transition-all duration-200"
             title="Análise Multimodal Gemini & Prompt Generator (Midjourney / Flux)"
           >
-            <Sparkles className="w-3.5 h-3.5 text-purple-400" />
+            <Sparkles className="w-3.5 h-3.5 text-zinc-300" />
             <span className="text-[11px] hidden md:inline">Análise IA</span>
           </button>
 
@@ -356,7 +357,7 @@ export const InlineMediaAccordion: React.FC<InlineMediaAccordionProps> = ({
           </button>
 
           {/* Action 5: Lightbox Fullscreen */}
-          <button
+          <button aria-label="Abrir em Tela Cheia (Lightbox Cinema)"
             onClick={handleLightbox}
             className="flex items-center justify-center w-7 h-7 rounded-full hover:bg-neutral-800 text-neutral-300 hover:text-white transition-all duration-200"
             title="Abrir em Tela Cheia (Lightbox Cinema)"
@@ -366,9 +367,9 @@ export const InlineMediaAccordion: React.FC<InlineMediaAccordionProps> = ({
 
           {/* Action 6: PiP (apenas se for vídeo) */}
           {media.type === 'video' && (
-            <button
+            <button aria-label="Mini Player Picture-in-Picture"
               onClick={handlePiP}
-              className="flex items-center justify-center w-7 h-7 rounded-full hover:bg-neutral-800 text-neutral-300 hover:text-cyan-400 transition-all duration-200"
+              className="flex items-center justify-center w-7 h-7 rounded-full hover:bg-neutral-800 text-neutral-300 hover:text-zinc-300 transition-all duration-200"
               title="Mini Player Picture-in-Picture"
             >
               <Tv className="w-3.5 h-3.5" />
@@ -389,7 +390,7 @@ export const InlineMediaAccordion: React.FC<InlineMediaAccordionProps> = ({
           </button>
 
           {/* Close / Collapse Accordion */}
-          <button
+          <button aria-label="Recolher opções"
             onClick={() => setIsExpanded(false)}
             className="flex items-center justify-center w-6 h-6 ml-0.5 rounded-full hover:bg-neutral-800 text-neutral-400 hover:text-white transition-colors"
             title="Recolher opções"

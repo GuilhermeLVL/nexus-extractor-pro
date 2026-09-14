@@ -184,13 +184,13 @@ export const ArtConverterModal: React.FC<ArtConverterModalProps> = ({ item, isOp
         {/* Header */}
         <div className="px-5 py-3.5 bg-neutral-950 border-b border-neutral-800 flex items-center justify-between">
           <div className="flex items-center gap-2.5">
-            <div className="w-7 h-7 rounded-lg bg-pink-500/15 border border-pink-500/30 flex items-center justify-center text-pink-400">
+            <div className="w-7 h-7 rounded-lg bg-zinc-200/15 border border-zinc-200/30 flex items-center justify-center text-zinc-300">
               <Palette className="w-4 h-4" />
             </div>
             <div>
               <h3 className="text-sm font-bold text-white flex items-center gap-2">
                 <span>Otimizador & Conversor de Ativos</span>
-                <span className="text-[10px] font-mono px-1.5 py-0.2 rounded bg-neutral-800 text-pink-400">
+                <span className="text-[10px] font-mono px-1.5 py-0.2 rounded bg-neutral-800 text-zinc-300">
                   Artista & Designer
                 </span>
               </h3>
@@ -211,7 +211,7 @@ export const ArtConverterModal: React.FC<ArtConverterModalProps> = ({ item, isOp
           <div className="flex flex-col items-center justify-center bg-neutral-950 rounded-xl border border-neutral-800 p-4 relative overflow-hidden min-h-[260px]">
             {isProcessing ? (
               <div className="flex flex-col items-center gap-2 text-neutral-400">
-                <RefreshCw className="w-6 h-6 animate-spin text-pink-400" />
+                <RefreshCw className="w-6 h-6 animate-spin text-zinc-300" />
                 <span className="text-xs">Processando imagem em tempo real...</span>
               </div>
             ) : convertedDataUrl ? (
@@ -230,7 +230,7 @@ export const ArtConverterModal: React.FC<ArtConverterModalProps> = ({ item, isOp
                 Tamanho Estimado: <strong className="text-emerald-400">{estimatedSize}</strong>
               </span>
               <span className="text-neutral-400">
-                Proporção: <strong className="text-pink-400">{aspectRatio} ({scale}x)</strong>
+                Proporção: <strong className="text-zinc-300">{aspectRatio} ({scale}x)</strong>
               </span>
             </div>
           </div>
@@ -251,7 +251,7 @@ export const ArtConverterModal: React.FC<ArtConverterModalProps> = ({ item, isOp
                     onClick={() => setTargetFormat(fmt.id as any)}
                     className={`p-2 rounded-xl border flex flex-col items-center transition-all ${
                       targetFormat === fmt.id
-                        ? 'bg-pink-950/40 border-pink-500 text-pink-300 shadow-sm'
+                        ? 'bg-zinc-950/40 border-zinc-200 text-zinc-200 shadow-sm'
                         : 'bg-neutral-950/60 border-neutral-800 text-neutral-400 hover:text-white hover:border-neutral-700'
                     }`}
                   >
@@ -266,7 +266,7 @@ export const ArtConverterModal: React.FC<ArtConverterModalProps> = ({ item, isOp
             <div className="space-y-1.5">
               <div className="flex items-center justify-between">
                 <label className="text-[11px] font-bold text-neutral-300 uppercase flex items-center gap-1.5">
-                  <Crop className="w-3.5 h-3.5 text-pink-400" />
+                  <Crop className="w-3.5 h-3.5 text-zinc-300" />
                   <span>Proporção & Recorte (Smart Crop)</span>
                 </label>
               </div>
@@ -296,7 +296,7 @@ export const ArtConverterModal: React.FC<ArtConverterModalProps> = ({ item, isOp
             {/* Scale Multiplier */}
             <div className="space-y-1.5">
               <label className="text-[11px] font-bold text-neutral-300 uppercase flex items-center gap-1.5">
-                <Maximize className="w-3.5 h-3.5 text-cyan-400" />
+                <Maximize className="w-3.5 h-3.5 text-zinc-300" />
                 <span>Escala de Exportação</span>
               </label>
               <div className="grid grid-cols-3 gap-2 text-center">
@@ -310,7 +310,7 @@ export const ArtConverterModal: React.FC<ArtConverterModalProps> = ({ item, isOp
                     onClick={() => setScale(s.val)}
                     className={`py-1.5 rounded-lg border text-xs font-semibold transition-all ${
                       scale === s.val
-                        ? 'bg-cyan-500 text-neutral-950 font-bold border-cyan-400 shadow-sm'
+                        ? 'bg-zinc-200 text-neutral-950 font-bold border-zinc-300 shadow-sm'
                         : 'bg-neutral-950 border-neutral-800 text-neutral-400 hover:text-white'
                     }`}
                   >
@@ -325,7 +325,7 @@ export const ArtConverterModal: React.FC<ArtConverterModalProps> = ({ item, isOp
               <div className="p-3 rounded-xl bg-neutral-950 border border-neutral-800 space-y-1.5">
                 <div className="flex justify-between items-center text-[11px]">
                   <span className="font-bold text-neutral-300">Qualidade da Compressão</span>
-                  <span className="font-mono text-pink-400">{Math.round(quality * 100)}%</span>
+                  <span className="font-mono text-zinc-300">{Math.round(quality * 100)}%</span>
                 </div>
                 <input
                   type="range"
@@ -334,7 +334,7 @@ export const ArtConverterModal: React.FC<ArtConverterModalProps> = ({ item, isOp
                   step="0.05"
                   value={quality}
                   onChange={(e) => setQuality(Number(e.target.value))}
-                  className="w-full accent-pink-500 cursor-pointer h-1.5 bg-neutral-800 rounded-full appearance-none"
+                  className="w-full accent-zinc-200 cursor-pointer h-1.5 bg-neutral-800 rounded-full appearance-none"
                 />
               </div>
             )}
@@ -342,7 +342,7 @@ export const ArtConverterModal: React.FC<ArtConverterModalProps> = ({ item, isOp
             {/* Color Palette Extraction */}
             <div className="space-y-1.5">
               <label className="text-[11px] font-bold text-neutral-300 uppercase flex items-center gap-1.5">
-                <Palette className="w-3.5 h-3.5 text-pink-400" />
+                <Palette className="w-3.5 h-3.5 text-zinc-300" />
                 <span>Paleta Dominante HEX (1 Clique para Copiar)</span>
               </label>
               <div className="flex items-center gap-2 bg-neutral-950 p-2 rounded-xl border border-neutral-800">
@@ -379,7 +379,7 @@ export const ArtConverterModal: React.FC<ArtConverterModalProps> = ({ item, isOp
             </button>
             <button
               onClick={handleDownloadConverted}
-              className="px-5 py-2 rounded-xl bg-gradient-to-r from-pink-500 to-rose-500 hover:from-pink-400 hover:to-rose-400 text-white font-bold text-xs flex items-center gap-1.5 shadow-lg shadow-pink-950/40 transition-all active:scale-95 cursor-pointer"
+              className="px-5 py-2 rounded-xl bg-gradient-to-r from-zinc-200 to-zinc-200 hover:from-zinc-300 hover:to-zinc-300 text-white font-bold text-xs flex items-center gap-1.5 shadow-lg shadow-zinc-950/40 transition-all active:scale-95 cursor-pointer"
             >
               <Download className="w-4 h-4" />
               <span>Baixar Arquivo Otimizado</span>

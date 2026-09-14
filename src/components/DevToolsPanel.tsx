@@ -230,7 +230,7 @@ with open("asset_${item.id}.${item.type === 'video' ? 'mp4' : 'jpg'}", "wb") as 
                     <span>{copiedKey === 'css' ? 'Copiado!' : 'Copiar'}</span>
                   </button>
                 </div>
-                <pre className="p-3 font-mono text-[11px] text-cyan-300/90 overflow-x-auto leading-relaxed">
+                <pre className="p-3 font-mono text-[11px] text-zinc-200/90 overflow-x-auto leading-relaxed">
                   {cssBackgroundSnippet}
                 </pre>
               </div>
@@ -312,7 +312,7 @@ with open("asset_${item.id}.${item.type === 'video' ? 'mp4' : 'jpg'}", "wb") as 
                     <span>{copiedKey === 'js_fetch' ? 'Copiado!' : 'Copiar'}</span>
                   </button>
                 </div>
-                <pre className="p-3 font-mono text-[11px] text-blue-300/90 overflow-x-auto leading-relaxed">
+                <pre className="p-3 font-mono text-[11px] text-zinc-200/90 overflow-x-auto leading-relaxed">
                   {jsFetchSnippet}
                 </pre>
               </div>
@@ -329,7 +329,7 @@ with open("asset_${item.id}.${item.type === 'video' ? 'mp4' : 'jpg'}", "wb") as 
                     <span>{copiedKey === 'axios' ? 'Copiado!' : 'Copiar'}</span>
                   </button>
                 </div>
-                <pre className="p-3 font-mono text-[11px] text-cyan-300/90 overflow-x-auto leading-relaxed">
+                <pre className="p-3 font-mono text-[11px] text-zinc-200/90 overflow-x-auto leading-relaxed">
                   {axiosSnippet}
                 </pre>
               </div>
@@ -383,7 +383,7 @@ with open("asset_${item.id}.${item.type === 'video' ? 'mp4' : 'jpg'}", "wb") as 
 
                 <div className="p-3 rounded-xl bg-neutral-950 border border-neutral-800">
                   <span className="text-[10px] text-neutral-500 uppercase font-mono">Aspect Ratio</span>
-                  <p className="text-sm font-bold font-mono text-cyan-400 mt-0.5">
+                  <p className="text-sm font-bold font-mono text-zinc-300 mt-0.5">
                     {simplifiedAspect} ({aspectRatio}:1)
                   </p>
                 </div>

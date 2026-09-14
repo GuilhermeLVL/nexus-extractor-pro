@@ -35,14 +35,14 @@ export const CommandPaletteModal: React.FC<CommandPaletteModalProps> = ({
     {
       id: 'ws-user',
       title: 'Mudar para Perfil: Usuário (Download & Feeds)',
-      icon: <Download className="w-4 h-4 text-cyan-400" />,
+      icon: <Download className="w-4 h-4 text-zinc-300" />,
       category: 'Perfis de Trabalho',
       run: () => onSelectWorkspace('user'),
     },
     {
       id: 'ws-artist',
       title: 'Mudar para Perfil: Artista (Paletas & Prompts IA)',
-      icon: <Palette className="w-4 h-4 text-rose-400" />,
+      icon: <Palette className="w-4 h-4 text-zinc-300" />,
       category: 'Perfis de Trabalho',
       run: () => onSelectWorkspace('artist'),
     },
@@ -63,14 +63,14 @@ export const CommandPaletteModal: React.FC<CommandPaletteModalProps> = ({
     {
       id: 'batch-zip',
       title: 'Baixar Todos os Selecionados como Arquivo .ZIP',
-      icon: <Download className="w-4 h-4 text-cyan-300" />,
+      icon: <Download className="w-4 h-4 text-zinc-200" />,
       category: 'Ações em Lote',
       run: onBatchZipDownload,
     },
     {
       id: 'dedup-phash',
       title: 'Deduplicar Galeria Automaticamente (pHash Perceptual)',
-      icon: <Sparkles className="w-4 h-4 text-cyan-400" />,
+      icon: <Sparkles className="w-4 h-4 text-zinc-300" />,
       category: 'Inteligência Visual',
       run: () => onDeduplicatePHash && onDeduplicatePHash(),
     },
@@ -84,7 +84,7 @@ export const CommandPaletteModal: React.FC<CommandPaletteModalProps> = ({
     {
       id: 'toggle-mining',
       title: isMining ? 'Pausar Mineração Contínua (Deep Mining)' : 'Iniciar Mineração Contínua (Deep Mining)',
-      icon: <Layers className="w-4 h-4 text-blue-400" />,
+      icon: <Layers className="w-4 h-4 text-zinc-300" />,
       category: 'Captura Web',
       run: onToggleMining,
     },
@@ -191,7 +191,7 @@ export const CommandPaletteModal: React.FC<CommandPaletteModalProps> = ({
                   onMouseEnter={() => setSelectedIndex(idx)}
                   className={`flex items-center justify-between p-2.5 rounded-xl cursor-pointer transition-all ${
                     isSel 
-                      ? 'bg-cyan-500/20 text-white border border-cyan-500/40 shadow-sm' 
+                      ? 'bg-zinc-200/20 text-white border border-zinc-200/40 shadow-sm' 
                       : 'text-neutral-300 hover:bg-white/5 border border-transparent'
                   }`}
                 >
@@ -204,7 +204,7 @@ export const CommandPaletteModal: React.FC<CommandPaletteModalProps> = ({
                       <span className="text-[10px] font-mono text-neutral-400">{item.category}</span>
                     </div>
                   </div>
-                  {isSel && <ArrowRight className="w-3.5 h-3.5 text-cyan-400" />}
+                  {isSel && <ArrowRight className="w-3.5 h-3.5 text-zinc-300" />}
                 </div>
               );
             })

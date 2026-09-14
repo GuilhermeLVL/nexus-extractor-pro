@@ -133,7 +133,7 @@
     z-index: 2147483647 !important;
     border-radius: 16px !important;
     box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.88), 0 0 0 1px rgba(255, 255, 255, 0.14) !important;
-    background: #0a0c10 !important;
+    background: #09090b !important;
     display: none !important;
     flex-direction: column !important;
     overflow: hidden !important;
@@ -176,7 +176,7 @@
     height: 18px !important;
     cursor: se-resize !important;
     z-index: 2147483648 !important;
-    background: linear-gradient(135deg, transparent 50%, rgba(0, 210, 255, 0.8) 50%) !important;
+    background: linear-gradient(135deg, transparent 50%, rgba(250, 250, 250, 0.8) 50%) !important;
     border-bottom-right-radius: 14px !important;
   `;
   container.appendChild(resizeGrip);
@@ -191,7 +191,7 @@
     height: 18px !important;
     cursor: sw-resize !important;
     z-index: 2147483648 !important;
-    background: linear-gradient(225deg, transparent 50%, rgba(0, 210, 255, 0.8) 50%) !important;
+    background: linear-gradient(225deg, transparent 50%, rgba(250, 250, 250, 0.8) 50%) !important;
     border-bottom-left-radius: 14px !important;
   `;
   container.appendChild(resizeGripLeft);
@@ -262,8 +262,8 @@
     pointer-events: auto !important;
     z-index: 2147483645 !important;
     background: rgba(10, 12, 16, 0.95) !important;
-    border: 1px solid #00d2ff !important;
-    box-shadow: 0 8px 30px rgba(0, 210, 255, 0.35), 0 4px 12px rgba(0,0,0,0.8) !important;
+    border: 1px solid #fafafa !important;
+    box-shadow: 0 8px 30px rgba(250, 250, 250, 0.35), 0 4px 12px rgba(0,0,0,0.8) !important;
     border-radius: 8px !important;
     padding: 6px 10px !important;
     color: #fff !important;
@@ -274,8 +274,8 @@
     user-select: none !important;
   `;
   sniperCard.innerHTML = `
-    <span id="nexus-sniper-res" style="font-family:monospace; color:#00d2ff; font-weight:700;">4K</span>
-    <button id="nexus-sniper-capture-btn" style="background:#00d2ff; color:#000; border:none; padding:4px 8px; border-radius:4px; font-size:10px; font-weight:800; cursor:pointer; display:flex; align-items:center; gap:4px;">
+    <span id="nexus-sniper-res" style="font-family:monospace; color:#fafafa; font-weight:700;">4K</span>
+    <button id="nexus-sniper-capture-btn" style="background:#fafafa; color:#000; border:none; padding:4px 8px; border-radius:4px; font-size:10px; font-weight:800; cursor:pointer; display:flex; align-items:center; gap:4px;">
       CAPTURAR
     </button>
   `;
@@ -1234,9 +1234,9 @@
     const origShadow = target.style.boxShadow;
     const origZIndex = target.style.zIndex;
 
-    target.style.outline = '4px solid #00d2ff';
+    target.style.outline = '4px solid #fafafa';
     target.style.outlineOffset = '4px';
-    target.style.boxShadow = '0 0 35px #00d2ff, 0 0 70px rgba(0, 210, 255, 0.7)';
+    target.style.boxShadow = '0 0 35px #fafafa, 0 0 70px rgba(250, 250, 250, 0.7)';
     target.style.transition = 'outline 0.3s ease, box-shadow 0.3s ease';
 
     // 3. Dynamic Frame-by-Frame Tracking Beacon HUD
@@ -1410,7 +1410,7 @@
       captureBtn.style.background = '#00ff88';
       captureBtn.innerText = 'SALVO';
       setTimeout(() => {
-        captureBtn.style.background = '#00d2ff';
+        captureBtn.style.background = '#fafafa';
         captureBtn.innerText = 'CAPTURAR';
       }, 1500);
     });
@@ -1470,8 +1470,8 @@
       gap: 5px !important;
       padding: 4px 8px !important;
       background: rgba(10, 12, 16, 0.92) !important;
-      border: 1px solid rgba(0, 210, 255, 0.4) !important;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.8), 0 0 15px rgba(0, 210, 255, 0.2) !important;
+      border: 1px solid rgba(250, 250, 250, 0.4) !important;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.8), 0 0 15px rgba(250, 250, 250, 0.2) !important;
       border-radius: 10px !important;
       backdrop-filter: blur(12px) !important;
       -webkit-backdrop-filter: blur(12px) !important;
@@ -2356,7 +2356,7 @@
       // 1b. Nexus Lens (Recorte & Dossiê Visual)
       const lensBtn = document.createElement('button');
       lensBtn.className = 'nexus-inline-act-btn';
-      lensBtn.style.color = '#38bdf8';
+      lensBtn.style.color = '#fafafa';
       lensBtn.title = 'Inspecionar com Nexus Lens (Recorte & Dossiê)';
       lensBtn.innerHTML = `
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/><line x1="21.17" y1="8" x2="12" y2="8"/><line x1="3.95" y1="6.06" x2="8.54" y2="14"/><line x1="10.88" y1="21.94" x2="15.46" y2="14"/></svg>
@@ -2590,12 +2590,12 @@
       .nexus-lens-hint {
         position: fixed; top: 16px; left: 50%; transform: translateX(-50%);
         background: rgba(15, 23, 42, 0.95); border: 1px solid rgba(6, 182, 212, 0.5);
-        color: #f1f5f9; padding: 8px 18px; border-radius: 9999px;
+        color: #f4f4f5; padding: 8px 18px; border-radius: 9999px;
         font-size: 12px; font-weight: 600; display: flex; align-items: center; gap: 10px;
         box-shadow: 0 10px 30px rgba(0,0,0,0.6); backdrop-filter: blur(12px);
         z-index: 2147483647; pointer-events: auto; user-select: none;
       }
-      .nexus-lens-hint-dot { width: 8px; height: 8px; border-radius: 50%; background: #22d3ee; animation: pulse 1.5s infinite; }
+      .nexus-lens-hint-dot { width: 8px; height: 8px; border-radius: 50%; background: #fafafa; animation: pulse 1.5s infinite; }
       @keyframes pulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.5; transform: scale(0.85); } }
       .nexus-lens-box {
         position: absolute; border: 1.5px solid rgba(255, 255, 255, 0.85);
@@ -2604,7 +2604,7 @@
         transition: border-color 0.15s ease;
       }
       .nexus-lens-box.is-resizing {
-        border-color: #00d2ff;
+        border-color: #fafafa;
       }
       .nexus-lens-move-surface {
         position: absolute; inset: 12px; cursor: move; z-index: 10; background: transparent;
@@ -2637,9 +2637,9 @@
 
       .nexus-lens-actions {
         position: absolute; left: 50%; transform: translateX(-50%); bottom: -58px;
-        background: rgba(10, 14, 23, 0.96); border: 1px solid rgba(0, 210, 255, 0.35);
+        background: rgba(10, 14, 23, 0.96); border: 1px solid rgba(250, 250, 250, 0.35);
         padding: 5px 8px; border-radius: 9999px; display: flex; align-items: center; gap: 6px;
-        box-shadow: 0 14px 40px rgba(0,0,0,0.8), 0 0 20px rgba(0, 210, 255, 0.15);
+        box-shadow: 0 14px 40px rgba(0,0,0,0.8), 0 0 20px rgba(250, 250, 250, 0.15);
         backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); white-space: nowrap;
         z-index: 2147483647; pointer-events: auto !important; user-select: none;
         animation: nexusPillFade 0.18s cubic-bezier(0.16, 1, 0.3, 1);
@@ -2653,7 +2653,7 @@
       }
       .nexus-btn {
         background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.12);
-        color: #f1f5f9; padding: 6px 12px; border-radius: 9999px; font-size: 11.5px;
+        color: #f4f4f5; padding: 6px 12px; border-radius: 9999px; font-size: 11.5px;
         font-weight: 600; cursor: pointer; display: flex; align-items: center; gap: 6px;
         transition: all 0.15s ease; pointer-events: auto !important;
       }
@@ -2663,12 +2663,12 @@
       }
       .nexus-btn svg { width: 13.5px; height: 13.5px; flex-shrink: 0; }
       .nexus-btn-primary {
-        background: linear-gradient(135deg, #00d2ff, #3b82f6); border: none; color: #020617;
-        font-weight: 700; box-shadow: 0 4px 14px rgba(0, 210, 255, 0.4);
+        background: linear-gradient(135deg, #fafafa, #d4d4d8); border: none; color: #09090b;
+        font-weight: 700; box-shadow: 0 4px 14px rgba(250, 250, 250, 0.4);
       }
       .nexus-btn-primary:hover {
         filter: brightness(1.1); transform: translateY(-1px);
-        box-shadow: 0 6px 18px rgba(0, 210, 255, 0.55); color: #000;
+        box-shadow: 0 6px 18px rgba(250, 250, 250, 0.55); color: #000;
       }
       .nexus-btn-icon {
         width: 28px; height: 28px; padding: 0; display: flex; align-items: center; justify-content: center;
@@ -2676,15 +2676,15 @@
       }
       .nexus-side-panel {
         position: fixed; top: 0; right: 0; width: 440px; max-width: 95vw; height: 100vh;
-        background: rgba(10, 14, 23, 0.98); border-left: 1px solid rgba(0, 210, 255, 0.25);
+        background: rgba(10, 14, 23, 0.98); border-left: 1px solid rgba(250, 250, 250, 0.25);
         box-shadow: -20px 0 60px rgba(0,0,0,0.85); backdrop-filter: blur(24px);
         display: flex; flex-direction: column; z-index: 2147483647; pointer-events: auto;
-        color: #f1f5f9; animation: nexusSlideIn 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+        color: #f4f4f5; animation: nexusSlideIn 0.28s cubic-bezier(0.16, 1, 0.3, 1);
       }
       @keyframes nexusSlideIn { from { transform: translateX(100%); } to { transform: translateX(0); } }
       .nexus-toast {
         position: fixed; top: 68px; left: 50%; transform: translateX(-50%);
-        background: #0ea5e9; color: #fff; padding: 7px 18px; border-radius: 8px;
+        background: #fafafa; color: #09090b; padding: 7px 18px; border-radius: 8px;
         font-size: 12px; font-weight: 700; z-index: 2147483647; box-shadow: 0 8px 25px rgba(0,0,0,0.5);
         display: flex; align-items: center; gap: 8px;
       }
@@ -2741,7 +2741,7 @@
     hint.innerHTML = `
       <span class="nexus-lens-hint-dot"></span>
       <span>Nexus Lens: Arraste para recortar imagem ou vídeo</span>
-      <span style="font-size: 11px; opacity: 0.8; margin-left: 6px; color: #94a3b8;">(<kbd style="background:rgba(255,255,255,0.2);padding:1px 5px;border-radius:4px;color:#fff;">Esc</kbd> ou <strong>Botão Direito</strong> para sair)</span>
+      <span style="font-size: 11px; opacity: 0.8; margin-left: 6px; color: #a1a1aa;">(<kbd style="background:rgba(255,255,255,0.2);padding:1px 5px;border-radius:4px;color:#fff;">Esc</kbd> ou <strong>Botão Direito</strong> para sair)</span>
       <button id="nexus-lens-exit-btn" style="background: rgba(255,255,255,0.1); border: none; color: #fff; cursor: pointer; font-size: 11px; margin-left: 8px; padding: 3px 8px; border-radius: 6px; font-family: monospace;" title="Sair do Nexus Lens">ESC</button>
     `;
     overlay.appendChild(hint);
@@ -3150,17 +3150,17 @@
     panel.className = 'nexus-side-panel';
     panel.innerHTML = `
       <!-- Panel Header -->
-      <div style="padding: 16px; border-bottom: 1px solid rgba(0, 210, 255, 0.2); display: flex; align-items: center; justify-content: space-between; background: rgba(0,0,0,0.4);">
+      <div style="padding: 16px; border-bottom: 1px solid rgba(250, 250, 250, 0.2); display: flex; align-items: center; justify-content: space-between; background: rgba(0,0,0,0.4);">
         <div style="display: flex; align-items: center; gap: 10px;">
-          <div style="width: 34px; height: 34px; border-radius: 9px; background: linear-gradient(135deg, #00d2ff, #3b82f6); display: flex; align-items: center; justify-content: center; color: #020617; box-shadow: 0 4px 14px rgba(0, 210, 255, 0.35);">
+          <div style="width: 34px; height: 34px; border-radius: 9px; background: linear-gradient(135deg, #fafafa, #d4d4d8); display: flex; align-items: center; justify-content: center; color: #09090b; box-shadow: 0 4px 14px rgba(250, 250, 250, 0.35);">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
           </div>
           <div>
             <div style="font-size: 13.5px; font-weight: 700; color: #fff; letter-spacing: -0.01em;">Nexus Lens OSINT</div>
-            <div style="font-size: 10.5px; color: #94a3b8;">Dossiê de Origem e Linha do Tempo</div>
+            <div style="font-size: 10.5px; color: #a1a1aa;">Dossiê de Origem e Linha do Tempo</div>
           </div>
         </div>
-        <button id="nexus-panel-close" style="background: transparent; border: none; color: #94a3b8; font-size: 18px; cursor: pointer; padding: 4px 8px; border-radius: 6px; display: flex; align-items: center; justify-content: center;" title="Fechar Painel">
+        <button id="nexus-panel-close" style="background: transparent; border: none; color: #a1a1aa; font-size: 18px; cursor: pointer; padding: 4px 8px; border-radius: 6px; display: flex; align-items: center; justify-content: center;" title="Fechar Painel">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
         </button>
       </div>
@@ -3169,21 +3169,21 @@
       <div style="flex: 1; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 14px;" id="nexus-panel-content">
         <!-- Media Snapshot Preview Card -->
         <div style="padding: 12px; border-radius: 12px; background: rgba(15, 23, 42, 0.6); border: 1px solid rgba(255,255,255,0.08); display: flex; gap: 12px; align-items: center;">
-          <img src="${escapeHtml(dataUrl || '')}" style="width: 72px; height: 72px; object-fit: cover; border-radius: 8px; border: 1px solid rgba(0, 210, 255, 0.3);" />
+          <img src="${escapeHtml(dataUrl || '')}" style="width: 72px; height: 72px; object-fit: cover; border-radius: 8px; border: 1px solid rgba(250, 250, 250, 0.3);" />
           <div>
-            <div style="font-size: 10px; font-family: monospace; background: rgba(0, 210, 255, 0.15); color: #38bdf8; display: inline-block; padding: 2px 7px; border-radius: 4px; margin-bottom: 4px; border: 1px solid rgba(0, 210, 255, 0.3); font-weight: 600;">${escapeHtml(dims)}</div>
-            <div style="font-size: 12.5px; font-weight: 700; color: #f1f5f9;">Recorte de Tela Inspecionado</div>
-            <div style="font-size: 11px; color: #94a3b8;">Captura local da região selecionada</div>
+            <div style="font-size: 10px; font-family: monospace; background: rgba(250, 250, 250, 0.15); color: #fafafa; display: inline-block; padding: 2px 7px; border-radius: 4px; margin-bottom: 4px; border: 1px solid rgba(250, 250, 250, 0.3); font-weight: 600;">${escapeHtml(dims)}</div>
+            <div style="font-size: 12.5px; font-weight: 700; color: #f4f4f5;">Recorte de Tela Inspecionado</div>
+            <div style="font-size: 11px; color: #a1a1aa;">Captura local da região selecionada</div>
           </div>
         </div>
 
         <!-- Investigation Results Container -->
-        <div id="nexus-dossier-body" style="padding: 30px 0; text-align: center; color: #94a3b8; font-size: 12px;">
+        <div id="nexus-dossier-body" style="padding: 30px 0; text-align: center; color: #a1a1aa; font-size: 12px;">
           <div style="display: flex; justify-content: center; margin-bottom: 12px;">
-            <svg class="nexus-spinner" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#00d2ff" stroke-width="2.5" stroke-linecap="round"><path d="M21 12a9 9 0 1 1-6.219-8.56"/></svg>
+            <svg class="nexus-spinner" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fafafa" stroke-width="2.5" stroke-linecap="round"><path d="M21 12a9 9 0 1 1-6.219-8.56"/></svg>
           </div>
-          <div style="font-weight: 600; color: #e2e8f0; font-size: 13px;">Investigando proveniência e histórico...</div>
-          <div style="font-size: 11px; color: #64748b; margin-top: 4px;">Consultando o servidor Nexus local (localhost:3008)</div>
+          <div style="font-weight: 600; color: #e4e4e7; font-size: 13px;">Investigando proveniência e histórico...</div>
+          <div style="font-size: 11px; color: #71717a; margin-top: 4px;">Consultando o servidor Nexus local (localhost:3008)</div>
         </div>
       </div>
 
@@ -3193,7 +3193,7 @@
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
           <span id="nexus-copy-text">Copiar Dossiê</span>
         </button>
-        <button id="nexus-done-btn" style="padding: 9px 20px; border-radius: 8px; background: #1e293b; color: #f1f5f9; font-size: 12px; font-weight: 600; border: 1px solid rgba(255,255,255,0.1); cursor: pointer;">Concluir</button>
+        <button id="nexus-done-btn" style="padding: 9px 20px; border-radius: 8px; background: #27272a; color: #f4f4f5; font-size: 12px; font-weight: 600; border: 1px solid rgba(255,255,255,0.1); cursor: pointer;">Concluir</button>
       </div>
     `;
 
@@ -3264,7 +3264,7 @@
           <div style="font-size: 10px; font-weight: 700; color: #fca5a5; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 6px;">Investigação indisponível</div>
           <div style="font-size: 12.5px; color: #fee2e2; line-height: 1.45; margin-bottom: 6px;">${escapeHtml(reason)}</div>
           <div style="font-size: 10px; font-family: monospace; color: #f87171;">Código: ${escapeHtml(code)}${response?.status ? ` · HTTP ${escapeHtml(response.status)}` : ''}</div>
-          <div style="font-size: 11px; color: #cbd5e1; margin-top: 8px; line-height: 1.4;">Nenhum dado foi gerado localmente. Somente as dimensões do recorte (${escapeHtml(dims)}) são conhecidas.</div>
+          <div style="font-size: 11px; color: #d4d4d8; margin-top: 8px; line-height: 1.4;">Nenhum dado foi gerado localmente. Somente as dimensões do recorte (${escapeHtml(dims)}) são conhecidas.</div>
         </div>
         ${renderReverseSearchSection(reverseLinks)}
       `;
@@ -3292,14 +3292,14 @@
         .filter((l) => l.url);
 
     const entitySection = (dossierData.entityName || dossierData.contextSummary || dossierData.category) ? `
-      <div style="padding: 14px; border-radius: 12px; background: rgba(0, 210, 255, 0.06); border: 1px solid rgba(0, 210, 255, 0.35); margin-bottom: 12px;">
+      <div style="padding: 14px; border-radius: 12px; background: rgba(250, 250, 250, 0.06); border: 1px solid rgba(250, 250, 250, 0.35); margin-bottom: 12px;">
         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; gap: 8px;">
-          <span style="font-size: 10px; font-weight: 700; color: #38bdf8; text-transform: uppercase; letter-spacing: 0.04em;">Entidade</span>
-          ${dossierData.category ? `<span style="font-size: 9.5px; padding: 2px 7px; border-radius: 4px; background: rgba(0, 210, 255, 0.15); color: #7dd3fc;">${escapeHtml(dossierData.category)}</span>` : ''}
+          <span style="font-size: 10px; font-weight: 700; color: #fafafa; text-transform: uppercase; letter-spacing: 0.04em;">Entidade</span>
+          ${dossierData.category ? `<span style="font-size: 9.5px; padding: 2px 7px; border-radius: 4px; background: rgba(250, 250, 250, 0.15); color: #fafafa;">${escapeHtml(dossierData.category)}</span>` : ''}
         </div>
         ${dossierData.entityName ? `<div style="font-size: 14px; font-weight: 700; color: #ffffff; margin-bottom: 6px; line-height: 1.3;">${escapeHtml(dossierData.entityName)}</div>` : ''}
-        ${dossierData.contextSummary ? `<div style="font-size: 11.5px; color: #cbd5e1; line-height: 1.45;">${escapeHtml(dossierData.contextSummary)}</div>` : ''}
-        ${dossierData.primarySourceEstimate ? `<div style="font-size: 10.5px; color: #94a3b8; margin-top: 6px;">Fonte: ${escapeHtml(dossierData.primarySourceEstimate)}</div>` : ''}
+        ${dossierData.contextSummary ? `<div style="font-size: 11.5px; color: #d4d4d8; line-height: 1.45;">${escapeHtml(dossierData.contextSummary)}</div>` : ''}
+        ${dossierData.primarySourceEstimate ? `<div style="font-size: 10.5px; color: #a1a1aa; margin-top: 6px;">Fonte: ${escapeHtml(dossierData.primarySourceEstimate)}</div>` : ''}
       </div>` : '';
 
     const timelineSection = timeline.length > 0 ? `
@@ -3311,16 +3311,16 @@
         <div style="display: flex; flex-direction: column; gap: 8px;">
           ${timeline.map((t) => {
             const item = t && typeof t === 'object' ? t : {};
-            const dot = item.sourceType === 'original' ? '#10b981' : item.sourceType === 'viral' ? '#f59e0b' : '#00d2ff';
+            const dot = item.sourceType === 'original' ? '#10b981' : item.sourceType === 'viral' ? '#f59e0b' : '#fafafa';
             const link = safeHttpUrl(item.url || item.sourceUrl);
             return `
             <div style="display: flex; gap: 8px; font-size: 11px; line-height: 1.4;">
               <div style="width: 6px; height: 6px; border-radius: 50%; background: ${dot}; margin-top: 5px; flex-shrink: 0;"></div>
               <div>
-                ${item.period ? `<strong style="color: #f1f5f9;">${escapeHtml(item.period)}:</strong> ` : ''}
-                ${item.event ? `<span style="color: #e2e8f0;">${escapeHtml(item.event)}</span>` : ''}
-                ${item.description ? ` — <span style="color: #94a3b8;">${escapeHtml(item.description)}</span>` : ''}
-                ${link ? ` <a href="${escapeHtml(link)}" target="_blank" rel="noopener noreferrer" style="color: #7dd3fc;">fonte</a>` : ''}
+                ${item.period ? `<strong style="color: #f4f4f5;">${escapeHtml(item.period)}:</strong> ` : ''}
+                ${item.event ? `<span style="color: #e4e4e7;">${escapeHtml(item.event)}</span>` : ''}
+                ${item.description ? ` — <span style="color: #a1a1aa;">${escapeHtml(item.description)}</span>` : ''}
+                ${link ? ` <a href="${escapeHtml(link)}" target="_blank" rel="noopener noreferrer" style="color: #fafafa;">fonte</a>` : ''}
               </div>
             </div>`;
           }).join('')}
@@ -3329,16 +3329,16 @@
 
     const footprintSection = footprint.length > 0 ? `
       <div style="padding: 14px; border-radius: 12px; background: rgba(15, 23, 42, 0.6); border: 1px solid rgba(255,255,255,0.07); margin-bottom: 12px;">
-        <div style="font-size: 11px; font-weight: 700; color: #38bdf8; margin-bottom: 8px;">Presença em Plataformas</div>
+        <div style="font-size: 11px; font-weight: 700; color: #fafafa; margin-bottom: 8px;">Presença em Plataformas</div>
         <div style="display: flex; flex-direction: column; gap: 6px;">
           ${footprint.map((f) => {
             const item = f && typeof f === 'object' ? f : {};
             const link = safeHttpUrl(item.queryUrl || item.url);
             const label = escapeHtml(item.platform || 'Plataforma');
             return `
-            <div style="font-size: 11px; color: #e2e8f0; line-height: 1.4;">
-              ${link ? `<a href="${escapeHtml(link)}" target="_blank" rel="noopener noreferrer" style="color: #7dd3fc; font-weight: 600;">${label}</a>` : `<strong>${label}</strong>`}
-              ${item.notes ? ` — <span style="color: #94a3b8;">${escapeHtml(item.notes)}</span>` : ''}
+            <div style="font-size: 11px; color: #e4e4e7; line-height: 1.4;">
+              ${link ? `<a href="${escapeHtml(link)}" target="_blank" rel="noopener noreferrer" style="color: #fafafa; font-weight: 600;">${label}</a>` : `<strong>${label}</strong>`}
+              ${item.notes ? ` — <span style="color: #a1a1aa;">${escapeHtml(item.notes)}</span>` : ''}
             </div>`;
           }).join('')}
         </div>
@@ -3355,9 +3355,9 @@
             const link = safeHttpUrl(item.url || item.sourceUrl);
             const who = [item.author, item.platform].filter(Boolean).map(escapeHtml).join(' · ');
             return `
-            <div style="font-size: 11px; color: #e2e8f0; line-height: 1.4; border-left: 2px solid rgba(165, 180, 252, 0.4); padding-left: 8px;">
+            <div style="font-size: 11px; color: #e4e4e7; line-height: 1.4; border-left: 2px solid rgba(165, 180, 252, 0.4); padding-left: 8px;">
               <div>${escapeHtml(text)}</div>
-              ${who || link ? `<div style="font-size: 10px; color: #94a3b8; margin-top: 2px;">${who}${link ? ` <a href="${escapeHtml(link)}" target="_blank" rel="noopener noreferrer" style="color: #7dd3fc;">origem</a>` : ''}</div>` : ''}
+              ${who || link ? `<div style="font-size: 10px; color: #a1a1aa; margin-top: 2px;">${who}${link ? ` <a href="${escapeHtml(link)}" target="_blank" rel="noopener noreferrer" style="color: #fafafa;">origem</a>` : ''}</div>` : ''}
             </div>`;
           }).join('')}
         </div>
@@ -3366,7 +3366,7 @@
     const forensicRows = forensic
       ? Object.entries(forensic)
         .filter(([, v]) => v !== null && v !== undefined && v !== '' && (typeof v !== 'object' || (Array.isArray(v) && v.length > 0)))
-        .map(([k, v]) => `<div style="display: flex; justify-content: space-between; gap: 8px; font-size: 10.5px;"><span style="color: #94a3b8;">${escapeHtml(k)}</span><span style="color: #e2e8f0; font-family: monospace; text-align: right; word-break: break-all;">${escapeHtml(Array.isArray(v) ? v.join(', ') : v)}</span></div>`)
+        .map(([k, v]) => `<div style="display: flex; justify-content: space-between; gap: 8px; font-size: 10.5px;"><span style="color: #a1a1aa;">${escapeHtml(k)}</span><span style="color: #e4e4e7; font-family: monospace; text-align: right; word-break: break-all;">${escapeHtml(Array.isArray(v) ? v.join(', ') : v)}</span></div>`)
       : [];
     const forensicSection = forensicRows.length > 0 ? `
       <div style="padding: 14px; border-radius: 12px; background: rgba(15, 23, 42, 0.6); border: 1px solid rgba(255,255,255,0.07); margin-bottom: 12px;">
@@ -3384,13 +3384,13 @@
 
     const hasAnyContent = entitySection || timelineSection || footprintSection || commentsSection || forensicSection;
     const aiBadge = `
-      <div style="font-size: 10px; color: #64748b; margin-bottom: 10px;">
+      <div style="font-size: 10px; color: #71717a; margin-bottom: 10px;">
         ${dossierData.aiUsed === true ? 'Análise com modelo de IA habilitada no servidor.' : dossierData.aiUsed === false ? 'Nenhum modelo de IA foi usado nesta resposta.' : ''}
       </div>`;
 
     bodyEl.innerHTML = `
       ${aiBadge}
-      ${hasAnyContent ? '' : `<div style="padding: 12px 14px; border-radius: 12px; background: rgba(15, 23, 42, 0.6); border: 1px solid rgba(255,255,255,0.07); margin-bottom: 12px; font-size: 11.5px; color: #cbd5e1;">O servidor não retornou dados identificáveis para esta imagem.</div>`}
+      ${hasAnyContent ? '' : `<div style="padding: 12px 14px; border-radius: 12px; background: rgba(15, 23, 42, 0.6); border: 1px solid rgba(255,255,255,0.07); margin-bottom: 12px; font-size: 11.5px; color: #d4d4d8;">O servidor não retornou dados identificáveis para esta imagem.</div>`}
       ${entitySection}
       ${timelineSection}
       ${footprintSection}
@@ -3449,24 +3449,24 @@
 
   // Envio do arquivo (funciona tambem para recortes data:, que nao tem URL publica)
   const UPLOAD_SEARCH_BUTTON = `
-      <button data-nexus-upload-search style="margin-top: 8px; width: 100%; padding: 8px 10px; border-radius: 8px; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.18); color: #f1f5f9; font-size: 10.5px; font-weight: 600; cursor: pointer;">
+      <button data-nexus-upload-search style="margin-top: 8px; width: 100%; padding: 8px 10px; border-radius: 8px; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.18); color: #f4f4f5; font-size: 10.5px; font-weight: 600; cursor: pointer;">
         Enviar arquivo para TinEye, Baidu e Lenso (upload automático)
       </button>`;
 
   function renderReverseSearchSection(links) {
     if (!Array.isArray(links) || links.length === 0) {
       return `
-      <div style="padding: 12px 14px; border-radius: 12px; background: rgba(15, 23, 42, 0.6); border: 1px solid rgba(255,255,255,0.07); font-size: 10.5px; color: #94a3b8; line-height: 1.4;">
+      <div style="padding: 12px 14px; border-radius: 12px; background: rgba(15, 23, 42, 0.6); border: 1px solid rgba(255,255,255,0.07); font-size: 10.5px; color: #a1a1aa; line-height: 1.4;">
         Busca reversa por URL indisponível: o recorte é uma imagem local (data:), sem endereço público. Use o envio por upload.
         ${UPLOAD_SEARCH_BUTTON}
       </div>`;
     }
     return `
       <div style="padding: 14px; border-radius: 12px; background: rgba(15, 23, 42, 0.6); border: 1px solid rgba(255,255,255,0.07);">
-        <div style="font-size: 11px; font-weight: 700; color: #38bdf8; margin-bottom: 8px;">Busca Reversa Direta</div>
+        <div style="font-size: 11px; font-weight: 700; color: #fafafa; margin-bottom: 8px;">Busca Reversa Direta</div>
         <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 6px;">
           ${links.map((l) => `
-          <a href="${escapeHtml(l.url)}" target="_blank" rel="noopener noreferrer" style="padding: 7px 10px; border-radius: 7px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); color: #e2e8f0; font-size: 10.5px; font-weight: 600; text-decoration: none;">${escapeHtml(l.label)}</a>`).join('')}
+          <a href="${escapeHtml(l.url)}" target="_blank" rel="noopener noreferrer" style="padding: 7px 10px; border-radius: 7px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); color: #e4e4e7; font-size: 10.5px; font-weight: 600; text-decoration: none;">${escapeHtml(l.label)}</a>`).join('')}
         </div>
         ${UPLOAD_SEARCH_BUTTON}
       </div>`;
@@ -3829,7 +3829,7 @@
             position: fixed !important;
             top: ${Math.max(10, rect.top - 38)}px !important;
             left: ${Math.max(10, rect.left + rect.width / 2 - 70)}px !important;
-            background: linear-gradient(135deg, #1e1b4b, #0f172a) !important;
+            background: linear-gradient(135deg, #1e1b4b, #09090b) !important;
             color: #fbbf24 !important;
             border: 1px solid rgba(251, 191, 36, 0.4) !important;
             padding: 5px 12px !important;

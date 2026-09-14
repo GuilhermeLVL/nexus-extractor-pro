@@ -587,7 +587,7 @@ export const LiveSimulator: React.FC = () => {
 
             {/* Ações da Janela */}
             <div className="flex items-center gap-2">
-              <button
+              <button aria-label="Recarregar Página"
                 onClick={() => {
                   if (viewportRef.current) viewportRef.current.scrollTo({ top: 0, behavior: 'smooth' });
                   scanSimulatedPage();
@@ -807,7 +807,7 @@ export const LiveSimulator: React.FC = () => {
                               <span className="hidden sm:inline">Dossiê</span>
                             </button>
 
-                            <button
+                            <button aria-label="Recorte Nexus Lens (Alt + S)"
                               onClick={(e) => {
                                 e.stopPropagation();
                                 setLensOpen(true);
@@ -818,7 +818,7 @@ export const LiveSimulator: React.FC = () => {
                               <Crop className="w-3.5 h-3.5" />
                             </button>
 
-                            <button
+                            <button aria-label="Baixar Mídia Individual"
                               onClick={(e) => {
                                 e.stopPropagation();
                                 handleDownloadSingle({

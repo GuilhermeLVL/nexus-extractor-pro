@@ -70,7 +70,7 @@ export const NexusLensOverlay: React.FC<NexusLensOverlayProps> = ({
       if (!ctx) return null;
 
       // Dark neutral fallback fill
-      ctx.fillStyle = '#0f172a';
+      ctx.fillStyle = '#09090b';
       ctx.fillRect(0, 0, canvas.width, canvas.height);
 
       let foundIntersectingMedia = false;
@@ -131,12 +131,12 @@ export const NexusLensOverlay: React.FC<NexusLensOverlayProps> = ({
 
       // If no direct intersecting element was cleanly rendered, draw a crisp placeholder with coords
       if (!foundIntersectingMedia) {
-        ctx.fillStyle = '#1e293b';
+        ctx.fillStyle = '#27272a';
         ctx.fillRect(0, 0, canvas.width, canvas.height);
-        ctx.fillStyle = '#38bdf8';
+        ctx.fillStyle = '#fafafa';
         ctx.font = 'bold 13px sans-serif';
         ctx.fillText('Nexus Lens Snippet', 12, 24);
-        ctx.fillStyle = '#94a3b8';
+        ctx.fillStyle = '#a1a1aa';
         ctx.font = '11px monospace';
         ctx.fillText(`${Math.round(box.width)}x${Math.round(box.height)}px`, 12, 42);
       }
@@ -374,10 +374,10 @@ export const NexusLensOverlay: React.FC<NexusLensOverlayProps> = ({
       <div className="absolute inset-0 bg-slate-950/60 backdrop-blur-[1px] transition-opacity" />
 
       {/* Top instruction bar */}
-      <div className="absolute top-4 left-1/2 -translate-x-1/2 z-10 flex items-center gap-3 px-4 py-2 rounded-full bg-slate-900/90 border border-cyan-500/40 text-xs font-medium text-slate-200 shadow-2xl backdrop-blur-md animate-in fade-in slide-in-from-top-2">
-        <div className="w-2 h-2 rounded-full bg-cyan-400 animate-pulse" />
+      <div className="absolute top-4 left-1/2 -translate-x-1/2 z-10 flex items-center gap-3 px-4 py-2 rounded-full bg-slate-900/90 border border-zinc-200/40 text-xs font-medium text-slate-200 shadow-2xl backdrop-blur-md animate-in fade-in slide-in-from-top-2">
+        <div className="w-2 h-2 rounded-full bg-zinc-300 animate-pulse" />
         <span>Arraste para recortar • Ajuste pelas laterais ou mova a seleção • <kbd className="bg-white/20 px-1.5 py-0.5 rounded text-[10px] text-white">Esc</kbd> para sair</span>
-        <button 
+        <button aria-label="Fechar (ESC ou Botão Direito)" 
           onClick={onClose}
           className="ml-2 p-1 hover:bg-white/10 rounded-full text-slate-400 hover:text-white transition-colors"
           title="Fechar (ESC ou Botão Direito)"
@@ -388,7 +388,7 @@ export const NexusLensOverlay: React.FC<NexusLensOverlayProps> = ({
 
       {/* Toast Notification */}
       {toastMessage && (
-        <div className="absolute top-16 left-1/2 -translate-x-1/2 z-20 flex items-center gap-2 px-4 py-2 rounded-lg bg-sky-500 text-white text-xs font-semibold shadow-xl backdrop-blur-md animate-in fade-in duration-200">
+        <div className="absolute top-16 left-1/2 -translate-x-1/2 z-20 flex items-center gap-2 px-4 py-2 rounded-lg bg-zinc-200 text-white text-xs font-semibold shadow-xl backdrop-blur-md animate-in fade-in duration-200">
           <Check className="w-4 h-4" />
           <span>{toastMessage}</span>
         </div>
@@ -417,7 +417,7 @@ export const NexusLensOverlay: React.FC<NexusLensOverlayProps> = ({
           />
 
           {/* Glowing boundary */}
-          <div className="absolute inset-0 border border-cyan-400/80 rounded-xl" />
+          <div className="absolute inset-0 border border-zinc-300/80 rounded-xl" />
 
           {/* 4 Interactive Corner Resize Handles */}
           <div 
@@ -477,7 +477,7 @@ export const NexusLensOverlay: React.FC<NexusLensOverlayProps> = ({
               onClick={(e) => e.stopPropagation()}
               className={`absolute left-1/2 -translate-x-1/2 ${
                 isNearBottom ? '-top-14' : '-bottom-14'
-              } flex items-center gap-1.5 p-1.5 rounded-full bg-slate-900/95 border border-cyan-500/40 shadow-2xl backdrop-blur-md animate-in zoom-in-95 duration-150 text-slate-200 z-30 whitespace-nowrap`}
+              } flex items-center gap-1.5 p-1.5 rounded-full bg-slate-900/95 border border-zinc-200/40 shadow-2xl backdrop-blur-md animate-in zoom-in-95 duration-150 text-slate-200 z-30 whitespace-nowrap`}
             >
               {/* Copy as Image Button */}
               <button
@@ -485,7 +485,7 @@ export const NexusLensOverlay: React.FC<NexusLensOverlayProps> = ({
                 className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/10 hover:bg-white/20 active:scale-95 text-xs font-semibold text-white transition-all"
                 title="Copiar imagem recortada"
               >
-                {copied ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5 text-cyan-300" />}
+                {copied ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5 text-zinc-200" />}
                 <span>{copied ? 'Copiado' : 'Copiar'}</span>
               </button>
 
@@ -502,7 +502,7 @@ export const NexusLensOverlay: React.FC<NexusLensOverlayProps> = ({
               {/* Launch Origin Dossier (OSINT + AI) */}
               <button
                 onClick={handleLaunchDossier}
-                className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 active:scale-95 text-xs font-bold text-white shadow-lg shadow-cyan-500/25 transition-all"
+                className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-gradient-to-r from-zinc-200 to-zinc-300 hover:from-zinc-300 hover:to-zinc-200 active:scale-95 text-xs font-bold text-white shadow-lg shadow-zinc-200/25 transition-all"
                 title="Abrir Dossiê de Origem e Linha do Tempo (OSINT + IA)"
               >
                 <Sparkles className="w-3.5 h-3.5 text-yellow-300 animate-pulse" />
@@ -515,14 +515,14 @@ export const NexusLensOverlay: React.FC<NexusLensOverlayProps> = ({
                 className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/10 hover:bg-white/20 active:scale-95 text-xs font-semibold text-slate-200 hover:text-white transition-all"
                 title="Buscar no Google Lens Web (Ctrl+V para colar)"
               >
-                <Search className="w-3.5 h-3.5 text-sky-400" />
+                <Search className="w-3.5 h-3.5 text-zinc-300" />
                 <span>Lens</span>
               </button>
 
               {/* Cancel / Close */}
-              <button
+              <button aria-label="Limpar seleção"
                 onClick={() => setSelection(null)}
-                className="p-1.5 hover:bg-rose-500/20 rounded-full text-slate-400 hover:text-rose-300 transition-colors"
+                className="p-1.5 hover:bg-zinc-200/20 rounded-full text-slate-400 hover:text-zinc-200 transition-colors"
                 title="Limpar seleção"
               >
                 <X className="w-3.5 h-3.5" />

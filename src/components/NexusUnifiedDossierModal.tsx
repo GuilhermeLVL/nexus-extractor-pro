@@ -761,7 +761,7 @@ export const NexusUnifiedDossierModal: React.FC<NexusUnifiedDossierModalProps> =
                     <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-white/10 pb-3">
                       <div>
                         <span className="text-xs font-bold text-white flex items-center gap-1.5">
-                          <Activity className="w-4 h-4 text-sky-400" /> Rastreamento de Aparições & Proveniência Web
+                          <Activity className="w-4 h-4 text-zinc-300" /> Rastreamento de Aparições & Proveniência Web
                         </span>
                         <p className="text-[11px] text-zinc-400 mt-0.5">
                           Busca reversa multi-fonte, histórico no Internet Archive CDX e ordenação cronológica estrita.
@@ -770,7 +770,7 @@ export const NexusUnifiedDossierModal: React.FC<NexusUnifiedDossierModalProps> =
                       <button
                         onClick={() => handleTrackAppearances()}
                         disabled={trackingWeb}
-                        className="px-3 py-1.5 rounded-lg bg-sky-500 hover:bg-sky-400 text-black font-bold text-xs flex items-center gap-1.5 disabled:opacity-50 cursor-pointer self-start sm:self-auto transition-colors"
+                        className="px-3 py-1.5 rounded-lg bg-zinc-200 hover:bg-zinc-300 text-black font-bold text-xs flex items-center gap-1.5 disabled:opacity-50 cursor-pointer self-start sm:self-auto transition-colors"
                       >
                         {trackingWeb ? <RefreshCw className="w-3.5 h-3.5 animate-spin" /> : <Search className="w-3.5 h-3.5" />}
                         <span>{trackingWeb ? 'Rastreando fontes...' : 'Rastrear Aparições'}</span>
@@ -780,13 +780,13 @@ export const NexusUnifiedDossierModal: React.FC<NexusUnifiedDossierModalProps> =
                     {dossierV2 ? (
                       <div className="space-y-4 animate-in fade-in duration-200">
                         {/* Origem e Prova Forense */}
-                        <div className="p-3.5 rounded-xl bg-black/40 border border-sky-500/20 space-y-2">
+                        <div className="p-3.5 rounded-xl bg-black/40 border border-zinc-200/20 space-y-2">
                           <div className="flex items-center justify-between text-xs">
                             <span className="font-bold text-white flex items-center gap-1.5">
-                              <Archive className="w-3.5 h-3.5 text-sky-400" /> Data mais antiga comprovada
+                              <Archive className="w-3.5 h-3.5 text-zinc-300" /> Data mais antiga comprovada
                             </span>
                             <span
-                              className="text-[10px] px-2 py-0.5 rounded bg-sky-950 text-sky-300 border border-sky-800"
+                              className="text-[10px] px-2 py-0.5 rounded bg-zinc-950 text-zinc-200 border border-zinc-800"
                               data-testid="v2-origin-confidence"
                             >
                               {dateConfidenceLabel(dossierV2.originProvenance.dateConfidenceLevel)}
@@ -821,7 +821,7 @@ export const NexusUnifiedDossierModal: React.FC<NexusUnifiedDossierModalProps> =
                                 href={dossierV2.originProvenance.primarySourceUrl}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="text-sky-400 hover:underline flex items-center gap-1 truncate"
+                                className="text-zinc-300 hover:underline flex items-center gap-1 truncate"
                               >
                                 {dossierV2.originProvenance.primarySourceUrl} <ArrowUpRight className="w-3 h-3 shrink-0" />
                               </a>
@@ -888,7 +888,7 @@ export const NexusUnifiedDossierModal: React.FC<NexusUnifiedDossierModalProps> =
                                         href={app.url}
                                         target="_blank"
                                         rel="noopener noreferrer"
-                                        className="font-bold text-white hover:text-sky-300 hover:underline truncate flex items-center gap-1"
+                                        className="font-bold text-white hover:text-zinc-200 hover:underline truncate flex items-center gap-1"
                                       >
                                         {app.title} <ArrowUpRight className="w-3 h-3 shrink-0" />
                                       </a>
@@ -902,7 +902,7 @@ export const NexusUnifiedDossierModal: React.FC<NexusUnifiedDossierModalProps> =
                                         {matchTypeLabel(app.matchType)}
                                       </span>
                                       {isExternalAppearance(app) && (
-                                        <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-sky-950 text-sky-300">
+                                        <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-zinc-950 text-zinc-200">
                                           Relevância: {(app.relevanceScore * 100).toFixed(0)}%
                                         </span>
                                       )}
