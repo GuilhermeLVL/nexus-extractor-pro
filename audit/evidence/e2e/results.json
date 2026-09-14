@@ -1,0 +1,100 @@
+{
+  "runAt": "2026-09-14T05:38:56.317Z",
+  "server": {
+    "status": "ok",
+    "version": "8.3.0",
+    "timestamp": "2026-09-14T05:38:08.761Z",
+    "aiEnabled": false,
+    "model": "gemini-2.5-flash"
+  },
+  "results": [
+    {
+      "site": "wikipedia",
+      "url": "https://pt.wikipedia.org/wiki/Biblioteca_Nacional_do_Brasil",
+      "steps": {
+        "httpStatus": 200,
+        "finalUrl": "https://pt.wikipedia.org/wiki/Biblioteca_Nacional_do_Brasil",
+        "pageTitle": "Biblioteca Nacional do Brasil – Wikipédia, a enciclopédia livre",
+        "tabId": 504301995,
+        "dockInjected": true,
+        "badgeMediaCount": "30",
+        "captureToast": "Conteudo capturado com sucesso (105 paragrafos).",
+        "captureOk": true,
+        "capturePreview": "Biblioteca Nacional, também chamada de Biblioteca Nacional do Brasil,[2] cujo nome oficial institucional é Fundação Biblioteca Nacional, é a depositária do patrimônio bibliográfico e documental do Bra",
+        "captureIsPanelText": false,
+        "summaryToast": "Falha ao resumir: Nenhuma IA disponivel para \"summarize\". Local: unavailable. Servidor: sem GEMINI_API_KEY.",
+        "summaryCounter": "RESUMOS PRODUZIDOS (0)",
+        "summaryHonest": true
+      },
+      "errors": []
+    },
+    {
+      "site": "reddit",
+      "url": "https://www.reddit.com/r/EarthPorn/",
+      "steps": {
+        "httpStatus": 200,
+        "finalUrl": "https://www.reddit.com/r/EarthPorn/?solution=75f6811ced85211f75f6811ced85211f&js_challenge=1&jsc_token=7afd7253fec22262ff1c52b1703fe9ec9e5cae7ea3fb94a4ebed37a74e003a57&jsc_orig_r=",
+        "pageTitle": "",
+        "tabId": 504301997,
+        "dockInjected": true,
+        "badgeMediaCount": "1",
+        "captureToast": "Conteudo capturado com sucesso (1 paragrafos).",
+        "captureOk": true,
+        "capturePreview": "Titulo do Topico: Pagina sem titulo...",
+        "captureIsPanelText": false,
+        "summaryToast": "Falha ao resumir: Nenhuma IA disponivel para \"summarize\". Local: unavailable. Servidor: sem GEMINI_API_KEY.",
+        "summaryCounter": "RESUMOS PRODUZIDOS (0)",
+        "summaryHonest": true
+      },
+      "errors": []
+    },
+    {
+      "site": "youtube",
+      "url": "https://www.youtube.com/watch?v=jNQXAC9IVRw",
+      "steps": {
+        "httpStatus": 200,
+        "finalUrl": "https://www.youtube.com/watch?v=jNQXAC9IVRw",
+        "pageTitle": "Me at the zoo - YouTube",
+        "tabId": 504301999,
+        "dockInjected": true,
+        "badgeMediaCount": "25",
+        "captureToast": "Conteudo capturado com sucesso (5 paragrafos).",
+        "captureOk": true,
+        "capturePreview": "Titulo do Video: Me at the zoo Canal: jawed Transmissao / Data: 23 de abr. de 2005 Reprodutor 1: Resolucao 320x240 Descricao: Microplastics are accumulating in human brains at an alarming ratehttps://",
+        "captureIsPanelText": false,
+        "summaryToast": "Falha ao resumir: Nenhuma IA disponivel para \"summarize\". Local: unavailable. Servidor: sem GEMINI_API_KEY.",
+        "summaryCounter": "RESUMOS PRODUZIDOS (0)",
+        "summaryHonest": true
+      },
+      "errors": []
+    },
+    {
+      "site": "x",
+      "url": "https://x.com/NASA",
+      "steps": {},
+      "errors": [
+        "Excecao: page.goto: net::ERR_HTTP_RESPONSE_CODE_FAILURE at https://x.com/NASA\nCall log:\n\u001b[2m  - navigating to \"https://x.com/NASA\", waiting until \"domcontentloaded\"\u001b[22m\n"
+      ]
+    },
+    {
+      "site": "pinterest",
+      "url": "https://br.pinterest.com/ideas/",
+      "steps": {
+        "httpStatus": 200,
+        "finalUrl": "https://br.pinterest.com/ideas/",
+        "pageTitle": "Explore o melhor do Pinterest",
+        "tabId": 504302003,
+        "dockInjected": true,
+        "badgeMediaCount": "18",
+        "captureToast": "Conteudo capturado com sucesso (1 paragrafos).",
+        "captureOk": true,
+        "capturePreview": "Explore o melhor do Pinterest...",
+        "captureIsPanelText": false,
+        "summaryToast": "Falha ao resumir: Nenhuma IA disponivel para \"summarize\". Local: unavailable. Servidor: sem GEMINI_API_KEY.",
+        "summaryCounter": "RESUMOS PRODUZIDOS (0)",
+        "summaryHonest": true
+      },
+      "errors": []
+    }
+  ]
+}
