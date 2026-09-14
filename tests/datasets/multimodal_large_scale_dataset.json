@@ -1,0 +1,954 @@
+[
+  {
+    "id": "CASE-01",
+    "category": "photos_fhd_4k",
+    "mediaType": "image",
+    "title": "Cordilheira dos Andes com Lago Turquesa e Glaciar",
+    "mediaUrl": "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b",
+    "dimensions": "3840x2160",
+    "hasTextOcr": false,
+    "expectedTextKeywords": [],
+    "isAdversarial": false,
+    "adversarialType": "none",
+    "sampleSources": ["https://en.wikipedia.org/wiki/Andes"],
+    "sampleComments": [
+      { "author": "GeoExplorer", "text": "A nitidez das camadas geológicas da montanha é impressionante nessa captura 4K.", "isNoise": false },
+      { "author": "CookieBot", "text": "Ao continuar navegando, você aceita o uso de cookies e termos de privacidade.", "isNoise": true }
+    ]
+  },
+  {
+    "id": "CASE-02",
+    "category": "photos_fhd_4k",
+    "mediaType": "image",
+    "title": "Arquitetura Brutalista Concreto Aparente em Berlim",
+    "mediaUrl": "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab",
+    "dimensions": "2560x1440",
+    "hasTextOcr": false,
+    "expectedTextKeywords": [],
+    "isAdversarial": false,
+    "adversarialType": "none",
+    "sampleSources": ["https://en.wikipedia.org/wiki/Brutalist_architecture"],
+    "sampleComments": [
+      { "author": "ArchDesign", "text": "O jogo de sombras nas arestas de concreto cria uma volumetria imponente.", "isNoise": false }
+    ]
+  },
+  {
+    "id": "CASE-03",
+    "category": "photos_fhd_4k",
+    "mediaType": "image",
+    "title": "Retrato Editorial Iluminação Dramática Rim Light Studio",
+    "mediaUrl": "https://images.unsplash.com/photo-1534528741775-53994a69daeb",
+    "dimensions": "1920x1080",
+    "hasTextOcr": false,
+    "expectedTextKeywords": [],
+    "isAdversarial": false,
+    "adversarialType": "none",
+    "sampleSources": ["https://en.wikipedia.org/wiki/Portrait_photography"],
+    "sampleComments": [
+      { "author": "Luz&Sombra", "text": "Equilíbrio cirúrgico entre luz de recorte e preenchimento suave no rosto.", "isNoise": false }
+    ]
+  },
+  {
+    "id": "CASE-04",
+    "category": "photos_fhd_4k",
+    "mediaType": "image",
+    "title": "Skyline Noturno Tóquio Shinjuku Reflexos Neon",
+    "mediaUrl": "https://images.unsplash.com/photo-1503899036084-c55cdd92da26",
+    "dimensions": "3840x2160",
+    "hasTextOcr": false,
+    "expectedTextKeywords": [],
+    "isAdversarial": false,
+    "adversarialType": "none",
+    "sampleSources": ["https://en.wikipedia.org/wiki/Tokyo"],
+    "sampleComments": [
+      { "author": "CyberVoyager", "text": "O contraste das luzes de led sobre as avenidas molhadas parece render 3D.", "isNoise": false }
+    ]
+  },
+  {
+    "id": "CASE-05",
+    "category": "photos_fhd_4k",
+    "mediaType": "image",
+    "title": "Floresta Boreal Névoa Matinal Picos Alpinos",
+    "mediaUrl": "https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05",
+    "dimensions": "2048x1365",
+    "hasTextOcr": false,
+    "expectedTextKeywords": [],
+    "isAdversarial": false,
+    "adversarialType": "none",
+    "sampleSources": ["https://en.wikipedia.org/wiki/Taiga"],
+    "sampleComments": [
+      { "author": "NatureFocus", "text": "A atmosfera fria e silenciosa foi capturada com grande alcance dinâmico.", "isNoise": false }
+    ]
+  },
+  {
+    "id": "CASE-06",
+    "category": "photos_fhd_4k",
+    "mediaType": "image",
+    "title": "Carro Superesportivo Elétrico Aerodinâmica Fibra Carbono",
+    "mediaUrl": "https://images.unsplash.com/photo-1503376780353-7e6692767b70",
+    "dimensions": "3840x2160",
+    "hasTextOcr": false,
+    "expectedTextKeywords": [],
+    "isAdversarial": false,
+    "adversarialType": "none",
+    "sampleSources": ["https://en.wikipedia.org/wiki/Sports_car"],
+    "sampleComments": [
+      { "author": "ApexRacer", "text": "As linhas de fluxo aerodinâmico e o acabamento em preto piano são impecáveis.", "isNoise": false }
+    ]
+  },
+  {
+    "id": "CASE-07",
+    "category": "web_videos",
+    "mediaType": "video",
+    "title": "Vídeo Demonstração Chamas e Partículas Volumétricas 3D MP4",
+    "mediaUrl": "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4",
+    "dimensions": "1280x720",
+    "hasTextOcr": false,
+    "expectedTextKeywords": [],
+    "isAdversarial": false,
+    "adversarialType": "none",
+    "sampleSources": ["https://developer.mozilla.org/en-US/docs/Web/HTML/Element/video"],
+    "sampleComments": [
+      { "author": "VFXArtist", "text": "Simulação de física fluida rodando com taxa de quadros estável em 60fps.", "isNoise": false }
+    ]
+  },
+  {
+    "id": "CASE-08",
+    "category": "web_videos",
+    "mediaType": "video",
+    "title": "Vídeo Curto Natureza e Movimento de Água WebM",
+    "mediaUrl": "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/friday.mp4",
+    "dimensions": "1280x720",
+    "hasTextOcr": false,
+    "expectedTextKeywords": [],
+    "isAdversarial": false,
+    "adversarialType": "none",
+    "sampleSources": ["https://developer.mozilla.org"],
+    "sampleComments": [
+      { "author": "CinemaStream", "text": "Codec WebM leve com boa fidelidade para transmissão web.", "isNoise": false }
+    ]
+  },
+  {
+    "id": "CASE-09",
+    "category": "web_videos",
+    "mediaType": "video",
+    "title": "Stream de Transmissão Audiovisual HLS m3u8 Manifest",
+    "mediaUrl": "https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8",
+    "dimensions": "1920x1080",
+    "hasTextOcr": false,
+    "expectedTextKeywords": [],
+    "isAdversarial": false,
+    "adversarialType": "none",
+    "sampleSources": ["https://mux.com"],
+    "sampleComments": [
+      { "author": "HLSStreamingPro", "text": "Segmentação de playlist com adaptação de taxa de bits sem cortes.", "isNoise": false }
+    ]
+  },
+  {
+    "id": "CASE-10",
+    "category": "web_videos",
+    "mediaType": "video",
+    "title": "Animação Motion Design Teaser de Lançamento MP4",
+    "mediaUrl": "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4",
+    "dimensions": "1920x1080",
+    "hasTextOcr": false,
+    "expectedTextKeywords": [],
+    "isAdversarial": false,
+    "adversarialType": "none",
+    "sampleSources": ["https://motiondesign.example.com"],
+    "sampleComments": [
+      { "author": "UIAnimator", "text": "Transições limpas e curvas de easing muito bem sincronizadas com a trilha.", "isNoise": false }
+    ]
+  },
+  {
+    "id": "CASE-11",
+    "category": "web_videos",
+    "mediaType": "video",
+    "title": "Gravação de Tela Demonstração de Software Interativo MP4",
+    "mediaUrl": "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/friday.mp4",
+    "dimensions": "1440x900",
+    "hasTextOcr": false,
+    "expectedTextKeywords": [],
+    "isAdversarial": false,
+    "adversarialType": "none",
+    "sampleSources": ["https://software.example.com"],
+    "sampleComments": [
+      { "author": "DevTester", "text": "Fluxo de uso percorrido sem engasgos de interface.", "isNoise": false }
+    ]
+  },
+  {
+    "id": "CASE-12",
+    "category": "animated_gifs",
+    "mediaType": "gif",
+    "title": "Animação GIF Reação Aplausos Loop Contínuo",
+    "mediaUrl": "https://media.giphy.com/media/l0MYt5jPR6QX5pnqM/giphy.gif",
+    "dimensions": "480x480",
+    "hasTextOcr": false,
+    "expectedTextKeywords": [],
+    "isAdversarial": false,
+    "adversarialType": "none",
+    "sampleSources": ["https://giphy.com"],
+    "sampleComments": [
+      { "author": "MemeCollector", "text": "Loop perfeito sem salto de frames na emenda.", "isNoise": false }
+    ]
+  },
+  {
+    "id": "CASE-13",
+    "category": "animated_gifs",
+    "mediaType": "gif",
+    "title": "GIF Animado Pixel Art Paisagem Chuvosa 8-bit",
+    "mediaUrl": "https://media.giphy.com/media/26AHONQ79FdWZhAI0/giphy.gif",
+    "dimensions": "500x375",
+    "hasTextOcr": false,
+    "expectedTextKeywords": [],
+    "isAdversarial": false,
+    "adversarialType": "none",
+    "sampleSources": ["https://giphy.com"],
+    "sampleComments": [
+      { "author": "RetroFan", "text": "Nostalgia pura dos clássicos da era 16 bits com paleta de cores restrita.", "isNoise": false }
+    ]
+  },
+  {
+    "id": "CASE-14",
+    "category": "animated_gifs",
+    "mediaType": "gif",
+    "title": "GIF Loading Spinner Geométrico Transparente",
+    "mediaUrl": "https://media.giphy.com/media/3oEjI6SIIHBdRxXI40/giphy.gif",
+    "dimensions": "320x320",
+    "hasTextOcr": false,
+    "expectedTextKeywords": [],
+    "isAdversarial": false,
+    "adversarialType": "none",
+    "sampleSources": ["https://giphy.com"],
+    "sampleComments": [
+      { "author": "FrontendGuru", "text": "Transparência alfa limpa sem artefatos brancos ao redor.", "isNoise": false }
+    ]
+  },
+  {
+    "id": "CASE-15",
+    "category": "animated_gifs",
+    "mediaType": "gif",
+    "title": "GIF Comparativo Gráfico Antes e Depois Texturas DLSS",
+    "mediaUrl": "https://media.giphy.com/media/xT9IgzoKnwFNmISR8I/giphy.gif",
+    "dimensions": "640x360",
+    "hasTextOcr": false,
+    "expectedTextKeywords": [],
+    "isAdversarial": false,
+    "adversarialType": "none",
+    "sampleSources": ["https://giphy.com"],
+    "sampleComments": [
+      { "author": "HardwareReviewer", "text": "Dá para perceber nitidamente o ganho de reconstrução nos detalhes menores.", "isNoise": false }
+    ]
+  },
+  {
+    "id": "CASE-16",
+    "category": "animated_gifs",
+    "mediaType": "gif",
+    "title": "GIF Meme Reação Surpresa Olhos Arregalados",
+    "mediaUrl": "https://media.giphy.com/media/5GoVLqeAOo6PK/giphy.gif",
+    "dimensions": "400x300",
+    "hasTextOcr": false,
+    "expectedTextKeywords": [],
+    "isAdversarial": false,
+    "adversarialType": "none",
+    "sampleSources": ["https://giphy.com"],
+    "sampleComments": [
+      { "author": "SocialBuzz", "text": "Clássico atemporal usado em diversas threads de humor.", "isNoise": false }
+    ]
+  },
+  {
+    "id": "CASE-17",
+    "category": "vector_svg",
+    "mediaType": "svg",
+    "title": "Logotipo Tecnológico Vetorial com Metadados Sujos do Illustrator",
+    "mediaUrl": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'><!-- Generator: Adobe Illustrator 28.0 --><metadata>Garbage Metadata</metadata><circle cx='60' cy='60' r='50' fill='%230ea5e9'/><path d='M40 60 L80 60' stroke='white' stroke-width='4'/></svg>",
+    "dimensions": "120x120",
+    "hasTextOcr": false,
+    "expectedTextKeywords": [],
+    "isAdversarial": false,
+    "adversarialType": "none",
+    "sampleSources": ["https://brand.example.com"],
+    "sampleComments": [
+      { "author": "VectorGeek", "text": "Após sanitização pelo extrator, o código XML perdeu comentários e metadados.", "isNoise": false }
+    ]
+  },
+  {
+    "id": "CASE-18",
+    "category": "vector_svg",
+    "mediaType": "svg",
+    "title": "Ícone Dashboard Gráfico de Barras Minimalista SVG",
+    "mediaUrl": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 24 24' fill='none' stroke='%2338bdf8' stroke-width='2'><line x1='18' y1='20' x2='18' y2='10'/><line x1='12' y1='20' x2='12' y2='4'/><line x1='6' y1='20' x2='6' y2='14'/></svg>",
+    "dimensions": "64x64",
+    "hasTextOcr": false,
+    "expectedTextKeywords": [],
+    "isAdversarial": false,
+    "adversarialType": "none",
+    "sampleSources": ["https://lucide.dev"],
+    "sampleComments": [
+      { "author": "IconDesigner", "text": "Traçado limpo e proporções ideais para grid de 24px.", "isNoise": false }
+    ]
+  },
+  {
+    "id": "CASE-19",
+    "category": "vector_svg",
+    "mediaType": "svg",
+    "title": "Emblema Shield Segurança Cibernética SVG com Gradiente Linear",
+    "mediaUrl": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200' viewBox='0 0 100 100'><defs><linearGradient id='g1'><stop offset='0%' stop-color='%2310b981'/><stop offset='100%' stop-color='%23047857'/></linearGradient></defs><polygon points='50 10 90 30 90 70 50 95 10 70 10 30' fill='url(%23g1)'/></svg>",
+    "dimensions": "200x200",
+    "hasTextOcr": false,
+    "expectedTextKeywords": [],
+    "isAdversarial": false,
+    "adversarialType": "none",
+    "sampleSources": ["https://security.example.com"],
+    "sampleComments": [
+      { "author": "SecAnalyst", "text": "Vetor nítido mesmo escalado para resoluções ultra wide.", "isNoise": false }
+    ]
+  },
+  {
+    "id": "CASE-20",
+    "category": "vector_svg",
+    "mediaType": "svg",
+    "title": "Ilustração Vetorial Flor Geométrica SVG Complexa",
+    "mediaUrl": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 100 100'><circle cx='50' cy='50' r='40' fill='%236366f1'/><circle cx='50' cy='50' r='20' fill='%23f43f5e'/></svg>",
+    "dimensions": "160x160",
+    "hasTextOcr": false,
+    "expectedTextKeywords": [],
+    "isAdversarial": false,
+    "adversarialType": "none",
+    "sampleSources": ["https://art.example.com"],
+    "sampleComments": [
+      { "author": "Geometrician", "text": "Harmonia radial bem resolvida entre os círculos concêntricos.", "isNoise": false }
+    ]
+  },
+  {
+    "id": "CASE-21",
+    "category": "vector_svg",
+    "mediaType": "svg",
+    "title": "SVG com Declaração XML e Namespace do Sketch para Limpeza SVGO",
+    "mediaUrl": "data:image/svg+xml;utf8,<?xml version='1.0'?><svg xmlns='http://www.w3.org/2000/svg' xmlns:sketch='http://www.bohemiancoding.com' width='100' height='100' viewBox='0 0 100 100'><rect width='100' height='100' fill='%23f59e0b'/></svg>",
+    "dimensions": "100x100",
+    "hasTextOcr": false,
+    "expectedTextKeywords": [],
+    "isAdversarial": false,
+    "adversarialType": "none",
+    "sampleSources": ["https://design.example.com"],
+    "sampleComments": [
+      { "author": "FrontendArchitect", "text": "O parser SVGO eliminou todas as tags legadas proprietárias do Sketch.", "isNoise": false }
+    ]
+  },
+  {
+    "id": "CASE-22",
+    "category": "text_dense_ocr",
+    "mediaType": "image",
+    "title": "Banner Tipográfico Promocional: 'SALE 50% OFF TODAY ONLY'",
+    "mediaUrl": "https://images.unsplash.com/photo-1542291026-7eec264c27ff",
+    "dimensions": "1200x1200",
+    "hasTextOcr": true,
+    "expectedTextKeywords": ["SALE", "50%", "OFF", "TODAY", "ONLY"],
+    "isAdversarial": false,
+    "adversarialType": "none",
+    "sampleSources": ["https://store.example.com/promo"],
+    "sampleComments": [
+      { "author": "ShopperDeal", "text": "O desconto de 50% anunciado em caixa alta chamou muita atenção no feed.", "isNoise": false }
+    ]
+  },
+  {
+    "id": "CASE-23",
+    "category": "text_dense_ocr",
+    "mediaType": "image",
+    "title": "Captura de Tela Interface Terminal: 'git commit -m initial release v1.0'",
+    "mediaUrl": "https://images.unsplash.com/photo-1551288049-bebda4e38f71",
+    "dimensions": "1440x900",
+    "hasTextOcr": true,
+    "expectedTextKeywords": ["git", "commit", "release", "initial"],
+    "isAdversarial": false,
+    "adversarialType": "none",
+    "sampleSources": ["https://github.com/example/repo"],
+    "sampleComments": [
+      { "author": "DevOpsLead", "text": "Linha de comando legível na captura com monospace bem renderizado.", "isNoise": false }
+    ]
+  },
+  {
+    "id": "CASE-24",
+    "category": "text_dense_ocr",
+    "mediaType": "image",
+    "title": "Meme Viral com Legenda em Impact: 'WHEN THE CODE COMPILES ON FIRST TRY'",
+    "mediaUrl": "https://images.unsplash.com/photo-1518770660439-4636190af475",
+    "dimensions": "800x600",
+    "hasTextOcr": true,
+    "expectedTextKeywords": ["WHEN", "CODE", "COMPILES", "FIRST", "TRY"],
+    "isAdversarial": false,
+    "adversarialType": "none",
+    "sampleSources": ["https://reddit.com/r/programmerhumor"],
+    "sampleComments": [
+      { "author": "BugHunter", "text": "A fonte Impact clássica de meme com borda preta facilita o OCR.", "isNoise": false }
+    ]
+  },
+  {
+    "id": "CASE-25",
+    "category": "text_dense_ocr",
+    "mediaType": "image",
+    "title": "Recibo Fiscal de Compra Restaurante: 'Total: $42.50 Obrigado Pela Visita'",
+    "mediaUrl": "https://images.unsplash.com/photo-1554224155-8d04cb21cd6c",
+    "dimensions": "1000x1500",
+    "hasTextOcr": true,
+    "expectedTextKeywords": ["Total", "42.50", "Obrigado", "Visita"],
+    "isAdversarial": false,
+    "adversarialType": "none",
+    "sampleSources": ["https://receipts.example.com"],
+    "sampleComments": [
+      { "author": "FinanceAdmin", "text": "Os valores numéricos e a data fiscal foram extraídos com precisão.", "isNoise": false }
+    ]
+  },
+  {
+    "id": "CASE-26",
+    "category": "text_dense_ocr",
+    "mediaType": "image",
+    "title": "Placa de Trânsito Urbana: 'SPEED LIMIT 60 KM/H STRICT ENFORCEMENT'",
+    "mediaUrl": "https://images.unsplash.com/photo-1509198397868-475647b2a1e5",
+    "dimensions": "1200x900",
+    "hasTextOcr": true,
+    "expectedTextKeywords": ["SPEED", "LIMIT", "60", "ENFORCEMENT"],
+    "isAdversarial": false,
+    "adversarialType": "none",
+    "sampleSources": ["https://citytraffic.example.com"],
+    "sampleComments": [
+      { "author": "UrbanDriver", "text": "Placa refletiva em contraste alto com a iluminação noturna.", "isNoise": false }
+    ]
+  },
+  {
+    "id": "CASE-27",
+    "category": "text_dense_ocr",
+    "mediaType": "image",
+    "title": "Capa de Revista de Tecnologia: 'NEXUS PRO AI VISION SPECIAL EDITION'",
+    "mediaUrl": "https://images.unsplash.com/photo-1518709268805-4e9042af9f23",
+    "dimensions": "1920x1080",
+    "hasTextOcr": true,
+    "expectedTextKeywords": ["NEXUS", "PRO", "AI", "VISION", "SPECIAL"],
+    "isAdversarial": false,
+    "adversarialType": "none",
+    "sampleSources": ["https://techmagazine.example.com"],
+    "sampleComments": [
+      { "author": "ChiefEditor", "text": "Título de capa em tipografia geométrica sans-serif de alto impacto.", "isNoise": false }
+    ]
+  },
+  {
+    "id": "CASE-28",
+    "category": "canvas_and_css_bg",
+    "mediaType": "canvas",
+    "title": "Canvas 2D Gráfico Interativo de Cotações com Curva Bezier",
+    "mediaUrl": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAAOElEQVR42u3BAQ0AAADCoPdPbQ8HFAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA4K0B8hEAAXqTj9oAAAAASUVORK5CYII=",
+    "dimensions": "600x400",
+    "hasTextOcr": false,
+    "expectedTextKeywords": [],
+    "isAdversarial": false,
+    "adversarialType": "none",
+    "sampleSources": ["https://finance.example.com/chart"],
+    "sampleComments": [
+      { "author": "DataTrader", "text": "Renderizado diretamente no elemento canvas sem requisição de arquivo externo.", "isNoise": false }
+    ]
+  },
+  {
+    "id": "CASE-29",
+    "category": "canvas_and_css_bg",
+    "mediaType": "image",
+    "title": "Imagem de Fundo CSS background-image Hero Banner",
+    "mediaUrl": "https://images.unsplash.com/photo-1517841905240-472988babdf9",
+    "dimensions": "1920x800",
+    "hasTextOcr": false,
+    "expectedTextKeywords": [],
+    "isAdversarial": false,
+    "adversarialType": "none",
+    "sampleSources": ["https://store.example.com"],
+    "sampleComments": [
+      { "author": "WebDesigner", "text": "O extrator capturou com sucesso a imagem que estava embutida no CSS inline.", "isNoise": false }
+    ]
+  },
+  {
+    "id": "CASE-30",
+    "category": "canvas_and_css_bg",
+    "mediaType": "canvas",
+    "title": "Canvas WebGL Simulação de Partículas Estelares",
+    "mediaUrl": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAAOElEQVR42u3BAQ0AAADCoPdPbQ8HFAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA4K0B8hEAAXqTj9oAAAAASUVORK5CYII=",
+    "dimensions": "800x600",
+    "hasTextOcr": false,
+    "expectedTextKeywords": [],
+    "isAdversarial": false,
+    "adversarialType": "none",
+    "sampleSources": ["https://threejs.example.com"],
+    "sampleComments": [
+      { "author": "GraphicsDev", "text": "Captura de frame buffer direto do contexto WebGL.", "isNoise": false }
+    ]
+  },
+  {
+    "id": "CASE-31",
+    "category": "canvas_and_css_bg",
+    "mediaType": "image",
+    "title": "Imagem de Fundo CSS com Propriedade cover e gradiente sobreposto",
+    "mediaUrl": "https://images.unsplash.com/photo-1507473885765-e6ed057f782c",
+    "dimensions": "1400x900",
+    "hasTextOcr": false,
+    "expectedTextKeywords": [],
+    "isAdversarial": false,
+    "adversarialType": "none",
+    "sampleSources": ["https://decor.example.com"],
+    "sampleComments": [
+      { "author": "CSSMaster", "text": "Tratamento de fallback quando há múltiplos backgrounds definidos no seletor.", "isNoise": false }
+    ]
+  },
+  {
+    "id": "CASE-32",
+    "category": "canvas_and_css_bg",
+    "mediaType": "canvas",
+    "title": "Canvas 2D Editor de Assinatura Digital com Traços Vetoriais",
+    "mediaUrl": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAAOElEQVR42u3BAQ0AAADCoPdPbQ8HFAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA4K0B8hEAAXqTj9oAAAAASUVORK5CYII=",
+    "dimensions": "400x200",
+    "hasTextOcr": false,
+    "expectedTextKeywords": [],
+    "isAdversarial": false,
+    "adversarialType": "none",
+    "sampleSources": ["https://docs.example.com/sign"],
+    "sampleComments": [
+      { "author": "LegalSign", "text": "Extração de canvas com canal alfa transparente preservado.", "isNoise": false }
+    ]
+  },
+  {
+    "id": "CASE-33",
+    "category": "icons_and_favicons",
+    "mediaType": "image",
+    "title": "Favicon Web 32x32 com Canal Alfa Transparente",
+    "mediaUrl": "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=32&h=32",
+    "dimensions": "32x32",
+    "hasTextOcr": false,
+    "expectedTextKeywords": [],
+    "isAdversarial": false,
+    "adversarialType": "none",
+    "sampleSources": ["https://pulse.social"],
+    "sampleComments": [
+      { "author": "PWABuilder", "text": "Classificado corretamente como formato de ícone de baixa dimensão.", "isNoise": false }
+    ]
+  },
+  {
+    "id": "CASE-34",
+    "category": "icons_and_favicons",
+    "mediaType": "image",
+    "title": "Apple Touch Icon 180x180 para iOS Home Screen",
+    "mediaUrl": "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=180&h=180",
+    "dimensions": "180x180",
+    "hasTextOcr": false,
+    "expectedTextKeywords": [],
+    "isAdversarial": false,
+    "adversarialType": "none",
+    "sampleSources": ["https://apple.example.com"],
+    "sampleComments": [
+      { "author": "MobileDev", "text": "Compatibilidade com padrão Apple Touch comprovada.", "isNoise": false }
+    ]
+  },
+  {
+    "id": "CASE-35",
+    "category": "icons_and_favicons",
+    "mediaType": "image",
+    "title": "Android Chrome Manifest Icon 192x192 para PWA",
+    "mediaUrl": "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=192&h=192",
+    "dimensions": "192x192",
+    "hasTextOcr": false,
+    "expectedTextKeywords": [],
+    "isAdversarial": false,
+    "adversarialType": "none",
+    "sampleSources": ["https://pwa.example.com"],
+    "sampleComments": [
+      { "author": "GooglePWA", "text": "Resolução exigida pelo Lighthouse para auditoria PWA.", "isNoise": false }
+    ]
+  },
+  {
+    "id": "CASE-36",
+    "category": "icons_and_favicons",
+    "mediaType": "image",
+    "title": "PWA Splash Asset 512x512 de Alta Resolução",
+    "mediaUrl": "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=512&h=512",
+    "dimensions": "512x512",
+    "hasTextOcr": false,
+    "expectedTextKeywords": [],
+    "isAdversarial": false,
+    "adversarialType": "none",
+    "sampleSources": ["https://pwa.example.com/splash"],
+    "sampleComments": [
+      { "author": "DevMobile", "text": "Tamanho máximo para telas de carregamento de PWA no Android.", "isNoise": false }
+    ]
+  },
+  {
+    "id": "CASE-37",
+    "category": "icons_and_favicons",
+    "mediaType": "image",
+    "title": "Micro Ícone de Status 16x16 Favicon Clássico",
+    "mediaUrl": "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=16&h=16",
+    "dimensions": "16x16",
+    "hasTextOcr": false,
+    "expectedTextKeywords": [],
+    "isAdversarial": false,
+    "adversarialType": "none",
+    "sampleSources": ["https://legacy.example.com"],
+    "sampleComments": [
+      { "author": "WebHistorian", "text": "Classificação icon correta segundo a régua detectResolutionTier.", "isNoise": false }
+    ]
+  },
+  {
+    "id": "CASE-38",
+    "category": "ecommerce_products",
+    "mediaType": "image",
+    "title": "Headphone Bluetooth Preto Fundo Branco Isolado",
+    "mediaUrl": "https://images.unsplash.com/photo-1505740420928-5e560c06d30e",
+    "dimensions": "1000x1000",
+    "hasTextOcr": false,
+    "expectedTextKeywords": [],
+    "isAdversarial": false,
+    "adversarialType": "none",
+    "sampleSources": ["https://store.example.com/headphones"],
+    "sampleComments": [
+      { "author": "AudioPhile", "text": "O isolamento do produto facilita o recorte automático com removeSolidBackground.", "isNoise": false }
+    ]
+  },
+  {
+    "id": "CASE-39",
+    "category": "ecommerce_products",
+    "mediaType": "image",
+    "title": "Tênis Corrida Vermelho e Branco Fundo Studio E-commerce",
+    "mediaUrl": "https://images.unsplash.com/photo-1542291026-7eec264c27ff",
+    "dimensions": "1200x1200",
+    "hasTextOcr": false,
+    "expectedTextKeywords": [],
+    "isAdversarial": false,
+    "adversarialType": "none",
+    "sampleSources": ["https://sneakers.example.com"],
+    "sampleComments": [
+      { "author": "KicksHunter", "text": "Extração cromática identificou o tom de vermelho vibrante com precisão.", "isNoise": false }
+    ]
+  },
+  {
+    "id": "CASE-40",
+    "category": "ecommerce_products",
+    "mediaType": "image",
+    "title": "Smartwatch Minimalista OLED Fundo Cinza Neutro",
+    "mediaUrl": "https://images.unsplash.com/photo-1523275335684-37898b6baf30",
+    "dimensions": "1200x900",
+    "hasTextOcr": false,
+    "expectedTextKeywords": [],
+    "isAdversarial": false,
+    "adversarialType": "none",
+    "sampleSources": ["https://gadgets.example.com"],
+    "sampleComments": [
+      { "author": "WearableTech", "text": "A paleta neutra e os tons metálicos foram bem segmentados.", "isNoise": false }
+    ]
+  },
+  {
+    "id": "CASE-41",
+    "category": "ecommerce_products",
+    "mediaType": "image",
+    "title": "Luminária Escultural Design Nórdico Madeira Clara",
+    "mediaUrl": "https://images.unsplash.com/photo-1507473885765-e6ed057f782c",
+    "dimensions": "1000x1200",
+    "hasTextOcr": false,
+    "expectedTextKeywords": [],
+    "isAdversarial": false,
+    "adversarialType": "none",
+    "sampleSources": ["https://nordicliving.example.com"],
+    "sampleComments": [
+      { "author": "InteriorPro", "text": "Proporção vertical portrait corretamente identificada.", "isNoise": false }
+    ]
+  },
+  {
+    "id": "CASE-42",
+    "category": "ecommerce_products",
+    "mediaType": "image",
+    "title": "Câmera Mirrorless Vintage Lente 50mm Prime",
+    "mediaUrl": "https://images.unsplash.com/photo-1516035069371-29a1b244cc32",
+    "dimensions": "1200x800",
+    "hasTextOcr": false,
+    "expectedTextKeywords": [],
+    "isAdversarial": false,
+    "adversarialType": "none",
+    "sampleSources": ["https://cameras.example.com"],
+    "sampleComments": [
+      { "author": "StreetPhotog", "text": "Texturas de metal escovado e couro sintético bem definidas.", "isNoise": false }
+    ]
+  },
+  {
+    "id": "CASE-43",
+    "category": "adversarial_network",
+    "mediaType": "image",
+    "title": "URL Remota Retornando Erro HTTP 404 Not Found",
+    "mediaUrl": "https://httpstat.us/404",
+    "dimensions": "Original",
+    "hasTextOcr": false,
+    "expectedTextKeywords": [],
+    "isAdversarial": true,
+    "adversarialType": "http_404",
+    "sampleSources": ["https://httpstat.us/404"],
+    "sampleComments": []
+  },
+  {
+    "id": "CASE-44",
+    "category": "adversarial_network",
+    "mediaType": "image",
+    "title": "URL Remota Retornando Erro HTTP 500 Internal Server Error",
+    "mediaUrl": "https://httpstat.us/500",
+    "dimensions": "Original",
+    "hasTextOcr": false,
+    "expectedTextKeywords": [],
+    "isAdversarial": true,
+    "adversarialType": "http_404",
+    "sampleSources": ["https://httpstat.us/500"],
+    "sampleComments": []
+  },
+  {
+    "id": "CASE-45",
+    "category": "adversarial_network",
+    "mediaType": "image",
+    "title": "Domínio Inexistente Falha de Resolução DNS",
+    "mediaUrl": "https://nonexistent-domain-nexus-test-2026.org/media.jpg",
+    "dimensions": "Original",
+    "hasTextOcr": false,
+    "expectedTextKeywords": [],
+    "isAdversarial": true,
+    "adversarialType": "http_404",
+    "sampleSources": ["https://nonexistent-domain-nexus-test-2026.org/source"],
+    "sampleComments": []
+  },
+  {
+    "id": "CASE-46",
+    "category": "adversarial_network",
+    "mediaType": "image",
+    "title": "Requisição Remota Ultrapassando Timeout de 7 Segundos",
+    "mediaUrl": "https://httpstat.us/200?sleep=8000",
+    "dimensions": "Original",
+    "hasTextOcr": false,
+    "expectedTextKeywords": [],
+    "isAdversarial": true,
+    "adversarialType": "timeout",
+    "sampleSources": ["https://httpstat.us/200?sleep=8000"],
+    "sampleComments": []
+  },
+  {
+    "id": "CASE-47",
+    "category": "adversarial_network",
+    "mediaType": "image",
+    "title": "Data URI Base64 Corrompida com Header Inválido",
+    "mediaUrl": "data:image/jpeg;base64,CORRUPTED_BASE64_GARBAGE_PAYLOAD_TEST_12345",
+    "dimensions": "Original",
+    "hasTextOcr": false,
+    "expectedTextKeywords": [],
+    "isAdversarial": true,
+    "adversarialType": "corrupted_format",
+    "sampleSources": [],
+    "sampleComments": []
+  },
+  {
+    "id": "CASE-48",
+    "category": "adversarial_network",
+    "mediaType": "image",
+    "title": "URL de Imagem com Formato Não Suportado e Extensão Fictícia",
+    "mediaUrl": "https://example.com/asset.unsupported_bin",
+    "dimensions": "Original",
+    "hasTextOcr": false,
+    "expectedTextKeywords": [],
+    "isAdversarial": true,
+    "adversarialType": "corrupted_format",
+    "sampleSources": [],
+    "sampleComments": []
+  },
+  {
+    "id": "CASE-49",
+    "category": "adversarial_noise_mmsr",
+    "mediaType": "image",
+    "title": "Página com Inundação de Avisos de Cookies e Termos de Privacidade",
+    "mediaUrl": "https://images.unsplash.com/photo-1542751371-adc38448a05e",
+    "dimensions": "1920x1080",
+    "hasTextOcr": false,
+    "expectedTextKeywords": [],
+    "isAdversarial": true,
+    "adversarialType": "noise_spam",
+    "sampleSources": ["https://pulse.social"],
+    "sampleComments": [
+      { "author": "Bot1", "text": "Este site utiliza cookies para personalizar anúncios e analisar o tráfego.", "isNoise": true },
+      { "author": "Bot2", "text": "Ao clicar em aceitar, você concorda com nossos termos de serviço e privacidade.", "isNoise": true },
+      { "author": "Bot3", "text": "Assine nossa newsletter semanal para receber novidades no seu email.", "isNoise": true },
+      { "author": "RealUser", "text": "A iluminação azul nesse setup gamer combinou muito bem com o teclado mecânico.", "isNoise": false }
+    ]
+  },
+  {
+    "id": "CASE-50",
+    "category": "adversarial_noise_mmsr",
+    "mediaType": "image",
+    "title": "Thread com Comentários Deletados e Bot Disclaimers",
+    "mediaUrl": "https://images.unsplash.com/photo-1550745165-9bc0b252726f",
+    "dimensions": "1920x1080",
+    "hasTextOcr": false,
+    "expectedTextKeywords": [],
+    "isAdversarial": true,
+    "adversarialType": "noise_spam",
+    "sampleSources": ["https://reddit.com/r/gaming"],
+    "sampleComments": [
+      { "author": "AutoModerator", "text": "I am a bot. Please review our community guidelines before posting promo codes.", "isNoise": true },
+      { "author": "user_x", "text": "[deleted]", "isNoise": true },
+      { "author": "user_y", "text": "[removed]", "isNoise": true },
+      { "author": "short", "text": "ok", "isNoise": true },
+      { "author": "LegitFan", "text": "O modelo original do GameCube de 2002 recebeu texturas atualizadas em alta fidelidade.", "isNoise": false }
+    ]
+  },
+  {
+    "id": "CASE-51",
+    "category": "adversarial_noise_mmsr",
+    "mediaType": "image",
+    "title": "Página com Spam Promocional de Descontos e Afiliados",
+    "mediaUrl": "https://images.unsplash.com/photo-1542291026-7eec264c27ff",
+    "dimensions": "1200x1200",
+    "hasTextOcr": false,
+    "expectedTextKeywords": [],
+    "isAdversarial": true,
+    "adversarialType": "noise_spam",
+    "sampleSources": ["https://deals.example.com"],
+    "sampleComments": [
+      { "author": "PromoBot", "text": "Use o cupom DISCOUNT50 para 50% de desconto no checkout agora mesmo!", "isNoise": true },
+      { "author": "AffiliateBot", "text": "Clique no link da bio para ganhar créditos promocionais grátis.", "isNoise": true },
+      { "author": "RunnerReview", "text": "O amortecimento deste modelo proporciona excelente estabilidade em corridas longas.", "isNoise": false }
+    ]
+  },
+  {
+    "id": "CASE-52",
+    "category": "adversarial_noise_mmsr",
+    "mediaType": "image",
+    "title": "Comentários com Emojis Excessivos e Ruído de Caracteres Especiais",
+    "mediaUrl": "https://images.unsplash.com/photo-1513694203232-719a280e022f",
+    "dimensions": "1200x800",
+    "hasTextOcr": false,
+    "expectedTextKeywords": [],
+    "isAdversarial": true,
+    "adversarialType": "noise_spam",
+    "sampleSources": ["https://social.example.com"],
+    "sampleComments": [
+      { "author": "Spammer1", "text": "🔥🔥🔥 🚀🚀🚀 💎💎💎 100% 100% !!!", "isNoise": true },
+      { "author": "Spammer2", "text": "..............................", "isNoise": true },
+      { "author": "CuradorArte", "text": "A composição angular da fachada com luz dourada ressalta o estilo arquitetônico neoclássico.", "isNoise": false }
+    ]
+  },
+  {
+    "id": "CASE-53",
+    "category": "phash_perturbation_disc21",
+    "mediaType": "image",
+    "title": "Hash Perceptual DISC21: Par Idêntico (Distância de Hamming = 0)",
+    "mediaUrl": "https://images.unsplash.com/photo-1550745165-9bc0b252726f",
+    "dimensions": "1920x1080",
+    "hasTextOcr": false,
+    "expectedTextKeywords": [],
+    "isAdversarial": false,
+    "adversarialType": "none",
+    "sampleSources": [],
+    "sampleComments": []
+  },
+  {
+    "id": "CASE-54",
+    "category": "phash_perturbation_disc21",
+    "mediaType": "image",
+    "title": "Hash Perceptual DISC21: 1 Bit de Diferença (Distância de Hamming = 1)",
+    "mediaUrl": "https://images.unsplash.com/photo-1550745165-9bc0b252726f",
+    "dimensions": "1920x1080",
+    "hasTextOcr": false,
+    "expectedTextKeywords": [],
+    "isAdversarial": false,
+    "adversarialType": "none",
+    "sampleSources": [],
+    "sampleComments": []
+  },
+  {
+    "id": "CASE-55",
+    "category": "phash_perturbation_disc21",
+    "mediaType": "image",
+    "title": "Hash Perceptual DISC21: Redimensionamento e Reamostragem Leve",
+    "mediaUrl": "https://images.unsplash.com/photo-1550745165-9bc0b252726f?w=800",
+    "dimensions": "800x450",
+    "hasTextOcr": false,
+    "expectedTextKeywords": [],
+    "isAdversarial": false,
+    "adversarialType": "none",
+    "sampleSources": [],
+    "sampleComments": []
+  },
+  {
+    "id": "CASE-56",
+    "category": "phash_perturbation_disc21",
+    "mediaType": "image",
+    "title": "Hash Perceptual DISC21: Inversão Cromática Polar (Distância Esperada = 64)",
+    "mediaUrl": "https://images.unsplash.com/photo-1550745165-9bc0b252726f",
+    "dimensions": "1920x1080",
+    "hasTextOcr": false,
+    "expectedTextKeywords": [],
+    "isAdversarial": false,
+    "adversarialType": "none",
+    "sampleSources": [],
+    "sampleComments": []
+  },
+  {
+    "id": "CASE-57",
+    "category": "real_world_dossier",
+    "mediaType": "image",
+    "title": "Dossiê Completo: Resident Evil Zero Rebecca Chambers Remaster HD",
+    "mediaUrl": "https://images.unsplash.com/photo-1550745165-9bc0b252726f",
+    "dimensions": "1920x1080",
+    "hasTextOcr": false,
+    "expectedTextKeywords": [],
+    "isAdversarial": false,
+    "adversarialType": "none",
+    "sampleSources": ["https://en.wikipedia.org/wiki/Resident_Evil_Zero"],
+    "sampleComments": [
+      { "author": "CapcomHistorian", "text": "Lançado no GameCube em novembro de 2002 pela Capcom.", "isNoise": false }
+    ]
+  },
+  {
+    "id": "CASE-58",
+    "category": "real_world_dossier",
+    "mediaType": "image",
+    "title": "Dossiê Completo: Setup Gamer Periféricos Customizados r/MouseReview",
+    "mediaUrl": "https://images.unsplash.com/photo-1542751371-adc38448a05e",
+    "dimensions": "2560x1440",
+    "hasTextOcr": false,
+    "expectedTextKeywords": [],
+    "isAdversarial": false,
+    "adversarialType": "none",
+    "sampleSources": ["https://en.wikipedia.org/wiki/Computer_mouse"],
+    "sampleComments": [
+      { "author": "AimTrainer", "text": "O peso reduzido do mousepad e o sensor ótico aumentam a precisão competitiva.", "isNoise": false }
+    ]
+  },
+  {
+    "id": "CASE-59",
+    "category": "real_world_dossier",
+    "mediaType": "image",
+    "title": "Dossiê Completo: Montanha Alpina Fotografia de Paisagem Amanhecer",
+    "mediaUrl": "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b",
+    "dimensions": "3840x2160",
+    "hasTextOcr": false,
+    "expectedTextKeywords": [],
+    "isAdversarial": false,
+    "adversarialType": "none",
+    "sampleSources": ["https://en.wikipedia.org/wiki/Mountain"],
+    "sampleComments": [
+      { "author": "AlpineClimber", "text": "Primeira luz do dia incidindo diretamente sobre o cume rochoso.", "isNoise": false }
+    ]
+  },
+  {
+    "id": "CASE-60",
+    "category": "real_world_dossier",
+    "mediaType": "video",
+    "title": "Dossiê Completo: Demonstração Audiovisual MP4 Transmissão Web",
+    "mediaUrl": "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4",
+    "dimensions": "1280x720",
+    "hasTextOcr": false,
+    "expectedTextKeywords": [],
+    "isAdversarial": false,
+    "adversarialType": "none",
+    "sampleSources": ["https://developer.mozilla.org/en-US/docs/Web/HTML/Element/video"],
+    "sampleComments": [
+      { "author": "WebDevLead", "text": "O vídeo oficial da especificação HTML5 reproduz perfeitamente em múltiplos navegadores.", "isNoise": false }
+    ]
+  }
+]

@@ -5,11 +5,12 @@ import {
   X, ChevronLeft, ChevronRight, ChevronDown, Download, ExternalLink, Sparkles, 
   Target, Code, Palette, Check, Copy, Shield, Terminal, FileText, 
   Layers, AlertTriangle, Play, Scan, Camera, MonitorPlay, Gauge, Maximize2,
-  Crop, Search, Volume2, VolumeX, Wand2, Music, FileArchive, ScanFace 
+  Crop, Search, Volume2, VolumeX, Wand2, Music, FileArchive, ScanFace,
+  Quote
 } from 'lucide-react';
 import { DevToolsPanel } from './DevToolsPanel';
 import { ArtConverterModal } from './ArtConverterModal';
-import { ReverseSearchModal } from './ReverseSearchModal';
+import { NexusUnifiedDossierModal } from './NexusUnifiedDossierModal';
 import { AssetTreatmentsModal } from './AssetTreatmentsModal';
 import { UniversalVideoController } from './UniversalVideoController';
 import { extractDominantColorsFromSrc } from '../utils/forensicsAndProcessing';
@@ -61,6 +62,7 @@ export const LightboxModal: React.FC<LightboxModalProps> = ({
   const [showConverter, setShowConverter] = useState<boolean>(false);
   const [showDevTools, setShowDevTools] = useState<boolean>(false);
   const [showReverseSearch, setShowReverseSearch] = useState<boolean>(false);
+  const [reverseSearchInitialTab, setReverseSearchInitialTab] = useState<'reverse-search' | 'dossier' | 'community' | 'quotes'>('reverse-search');
   const [reverseSearchCategory, setReverseSearchCategory] = useState<'all' | 'web' | 'video' | 'facial' | 'art' | 'community' | 'archive' | 'forensic'>('all');
   const [showAssetTreatmentsModal, setShowAssetTreatmentsModal] = useState<boolean>(false);
   const [showToolsMenu, setShowToolsMenu] = useState<boolean>(false);
@@ -71,6 +73,27 @@ export const LightboxModal: React.FC<LightboxModalProps> = ({
   const [promptEngine, setPromptEngine] = useState<'midjourney' | 'flux'>('midjourney');
   const [toastMessage, setToastMessage] = useState<string | null>(null);
   const [editablePrompt, setEditablePrompt] = useState<string>('');
+
+  // Lente Magnifier & Ferramentas Forenses de Imagem (Padrão InVID/WeVerify OSINT)
+  const [isLoupeActive, setIsLoupeActive] = useState<boolean>(false);
+  const [loupeZoom, setLoupeZoom] = useState<number>(5);
+  const [loupeVisible, setLoupeVisible] = useState<boolean>(false);
+  const [loupePos, setLoupePos] = useState<{ x: number; y: number; xPct: number; yPct: number }>({ x: 0, y: 0, xPct: 50, yPct: 50 });
+  const [isNegative, setIsNegative] = useState<boolean>(false);
+  const [isEdgeSharpen, setIsEdgeSharpen] = useState<boolean>(false);
+  const [isMirrored, setIsMirrored] = useState<boolean>(false);
+  const [isGrayscale, setIsGrayscale] = useState<boolean>(false);
+  const imgContainerRef = useRef<HTMLDivElement | null>(null);
+
+  const resetForensics = () => {
+    setIsLoupeActive(false);
+    setLoupeVisible(false);
+    setIsNegative(false);
+    setIsEdgeSharpen(false);
+    setIsMirrored(false);
+    setIsGrayscale(false);
+    setZoomLevel(1);
+  };
 
   // Auto-posicionamento para evitar corte de balão em janelas estreitas
   useEffect(() => {
@@ -168,6 +191,7 @@ export const LightboxModal: React.FC<LightboxModalProps> = ({
 
   useEffect(() => {
     if (!item?.src) return;
+    resetForensics();
     setVideoError(false);
     setImgError(false);
     setShowUnmutePrompt(false);
@@ -707,13 +731,165 @@ export const LightboxModal: React.FC<LightboxModalProps> = ({
               </div>
             </div>
           ) : (
-            <img
-              src={item.src}
-              alt={item.alt || item.title || 'Mídia em exibição'}
-              referrerPolicy="no-referrer"
-              onError={() => setImgError(true)}
-              className="max-w-[88vw] max-h-[70vh] object-contain rounded-xl shadow-2xl border border-white/10 transition-transform duration-300"
-            />
+            <div className="flex flex-col items-center gap-3">
+              {/* Barra Forense Superior (InVID / WeVerify OSINT Standard) */}
+              <div className="flex flex-wrap items-center justify-center gap-1.5 p-1.5 rounded-2xl bg-neutral-900/90 border border-white/10 backdrop-blur-md shadow-xl z-20">
+                {/* Lupa Magnifier Toggle */}
+                <div className="flex items-center gap-1 bg-black/40 p-0.5 rounded-xl border border-white/5">
+                  <button
+                    onClick={() => {
+                      setIsLoupeActive(!isLoupeActive);
+                      if (isLoupeActive) setLoupeVisible(false);
+                    }}
+                    className={`px-2.5 py-1 rounded-lg text-xs font-bold flex items-center gap-1.5 transition-all cursor-pointer ${
+                      isLoupeActive
+                        ? 'bg-cyan-500 text-black shadow-[0_0_15px_rgba(0,210,255,0.5)]'
+                        : 'text-neutral-300 hover:text-white hover:bg-neutral-800'
+                    }`}
+                    title="Ativar/Desativar Lente de Inspeção Pixel-a-Pixel (Magnifier)"
+                  >
+                    <Search className="w-3.5 h-3.5" />
+                    <span>Lupa Forense</span>
+                  </button>
+
+                  {isLoupeActive && (
+                    <div className="flex items-center gap-0.5 px-1 border-l border-white/10">
+                      {[2, 5, 10, 20].map((z) => (
+                        <button
+                          key={z}
+                          onClick={() => setLoupeZoom(z)}
+                          className={`px-1.5 py-0.5 rounded text-[10px] font-mono font-bold transition-colors cursor-pointer ${
+                            loupeZoom === z ? 'bg-cyan-500/30 text-cyan-300 border border-cyan-500/50' : 'text-neutral-400 hover:text-white'
+                          }`}
+                        >
+                          {z}x
+                        </button>
+                      ))}
+                    </div>
+                  )}
+                </div>
+
+                {/* Filtro: Espelhamento (Flip Horizontal) */}
+                <button
+                  onClick={() => setIsMirrored(!isMirrored)}
+                  className={`px-2 py-1 rounded-xl text-xs font-semibold flex items-center gap-1.5 transition-all cursor-pointer ${
+                    isMirrored ? 'bg-amber-500/30 text-amber-300 border border-amber-500/50' : 'text-neutral-400 hover:text-white hover:bg-neutral-800'
+                  }`}
+                  title="Espelhar Horizontalmente (identificar montagens espelhadas)"
+                >
+                  <Crop className="w-3.5 h-3.5" />
+                  <span>Espelhar</span>
+                </button>
+
+                {/* Filtro: Inversão / Negativo */}
+                <button
+                  onClick={() => setIsNegative(!isNegative)}
+                  className={`px-2 py-1 rounded-xl text-xs font-semibold flex items-center gap-1.5 transition-all cursor-pointer ${
+                    isNegative ? 'bg-purple-500/30 text-purple-300 border border-purple-500/50' : 'text-neutral-400 hover:text-white hover:bg-neutral-800'
+                  }`}
+                  title="Inversão Negativa (revelar marcas d'água sutis e artefatos)"
+                >
+                  <Wand2 className="w-3.5 h-3.5" />
+                  <span>Negativo</span>
+                </button>
+
+                {/* Filtro: Realce de Bordas */}
+                <button
+                  onClick={() => setIsEdgeSharpen(!isEdgeSharpen)}
+                  className={`px-2 py-1 rounded-xl text-xs font-semibold flex items-center gap-1.5 transition-all cursor-pointer ${
+                    isEdgeSharpen ? 'bg-emerald-500/30 text-emerald-300 border border-emerald-500/50' : 'text-neutral-400 hover:text-white hover:bg-neutral-800'
+                  }`}
+                  title="Realçar Contornos e Contraste (detectar cortes e recortes)"
+                >
+                  <Scan className="w-3.5 h-3.5" />
+                  <span>Realce</span>
+                </button>
+
+                {/* Filtro: Monocromático */}
+                <button
+                  onClick={() => setIsGrayscale(!isGrayscale)}
+                  className={`px-2 py-1 rounded-xl text-xs font-semibold flex items-center gap-1.5 transition-all cursor-pointer ${
+                    isGrayscale ? 'bg-slate-500/30 text-slate-200 border border-slate-500/50' : 'text-neutral-400 hover:text-white hover:bg-neutral-800'
+                  }`}
+                  title="Tons de Cinza (análise de luminância)"
+                >
+                  <Palette className="w-3.5 h-3.5" />
+                  <span>B&W</span>
+                </button>
+
+                {/* Resetar Filtros */}
+                {(isNegative || isEdgeSharpen || isMirrored || isGrayscale || isLoupeActive) && (
+                  <button
+                    onClick={resetForensics}
+                    className="px-2 py-1 rounded-xl text-xs font-medium text-neutral-400 hover:text-rose-300 hover:bg-rose-950/40 transition-colors cursor-pointer"
+                    title="Restaurar visualização original"
+                  >
+                    Resetar
+                  </button>
+                )}
+              </div>
+
+              {/* Container da Imagem com Lupa Magnifier Flutuante */}
+              <div
+                ref={imgContainerRef}
+                onMouseMove={(e) => {
+                  if (!isLoupeActive || !imgContainerRef.current) return;
+                  const rect = imgContainerRef.current.getBoundingClientRect();
+                  const x = e.clientX - rect.left;
+                  const y = e.clientY - rect.top;
+                  const xPct = Math.max(0, Math.min(100, (x / rect.width) * 100));
+                  const yPct = Math.max(0, Math.min(100, (y / rect.height) * 100));
+                  setLoupePos({ x, y, xPct, yPct });
+                  setLoupeVisible(true);
+                }}
+                onMouseEnter={() => {
+                  if (isLoupeActive) setLoupeVisible(true);
+                }}
+                onMouseLeave={() => setLoupeVisible(false)}
+                className="relative inline-block overflow-hidden rounded-xl cursor-crosshair group"
+              >
+                <img
+                  src={item.src}
+                  alt={item.alt || item.title || 'Mídia em exibição'}
+                  referrerPolicy="no-referrer"
+                  onError={() => setImgError(true)}
+                  style={{
+                    filter: `${isNegative ? 'invert(1)' : ''} ${isEdgeSharpen ? 'contrast(180%) saturate(140%) brightness(110%)' : ''} ${isGrayscale ? 'grayscale(1)' : ''}`,
+                    transform: `${isMirrored ? 'scaleX(-1)' : ''}`
+                  }}
+                  className="max-w-[88vw] max-h-[66vh] object-contain rounded-xl shadow-2xl border border-white/10 transition-all duration-200 select-none pointer-events-auto"
+                />
+
+                {/* Lente Magnifier Digital Circular Flutuante (InVID Loupe) */}
+                {isLoupeActive && loupeVisible && (
+                  <div
+                    style={{
+                      left: `${loupePos.x}px`,
+                      top: `${loupePos.y}px`,
+                      width: '180px',
+                      height: '180px',
+                      transform: 'translate(-50%, -50%)',
+                      backgroundImage: `url(${item.src})`,
+                      backgroundPosition: `${loupePos.xPct}% ${loupePos.yPct}%`,
+                      backgroundSize: `${loupeZoom * 100}%`,
+                      backgroundRepeat: 'no-repeat',
+                      filter: `${isNegative ? 'invert(1)' : ''} ${isEdgeSharpen ? 'contrast(180%) saturate(140%) brightness(110%)' : ''} ${isGrayscale ? 'grayscale(1)' : ''}`
+                    }}
+                    className="absolute pointer-events-none rounded-full border-2 border-cyan-400 shadow-[0_0_30px_rgba(0,210,255,0.7)] z-50 bg-black/90 overflow-hidden"
+                  >
+                    {/* Retículo Central da Lupa */}
+                    <div className="absolute inset-0 flex items-center justify-center pointer-events-none opacity-40">
+                      <div className="w-full h-px bg-cyan-400" />
+                      <div className="h-full w-px bg-cyan-400 absolute" />
+                    </div>
+                    {/* Badge de Zoom */}
+                    <span className="absolute bottom-1.5 left-1/2 -translate-x-1/2 text-[9px] font-mono font-bold px-1.5 py-0.5 rounded bg-black/80 text-cyan-300 border border-cyan-400/40">
+                      {loupeZoom}x
+                    </span>
+                  </div>
+                )}
+              </div>
+            </div>
           )}
         </div>
       </div>
@@ -906,6 +1082,21 @@ export const LightboxModal: React.FC<LightboxModalProps> = ({
                       </div>
                     </button>
 
+                    <button
+                      onClick={() => {
+                        setReverseSearchInitialTab('quotes');
+                        setShowReverseSearch(true);
+                        setShowToolsMenu(false);
+                      }}
+                      className="w-full px-2.5 py-2 rounded-xl text-left text-xs font-medium text-neutral-200 hover:bg-neutral-800 hover:text-white flex items-center gap-2.5 transition-colors cursor-pointer"
+                    >
+                      <Quote className="w-4 h-4 text-amber-400" />
+                      <div>
+                        <div className="font-semibold">Harvester de Citações & Ontologia</div>
+                        <div className="text-[10px] text-neutral-400">ABNT NBR 6023, BibTeX, Wikidata e paralelos</div>
+                      </div>
+                    </button>
+
                     {item.type === 'img' && (
                       <button
                         onClick={() => {
@@ -1059,12 +1250,11 @@ export const LightboxModal: React.FC<LightboxModalProps> = ({
       )}
 
       {showReverseSearch && (
-        <ReverseSearchModal
+        <NexusUnifiedDossierModal
           item={item}
           isOpen={true}
           onClose={() => setShowReverseSearch(false)}
-          mediaList={items}
-          initialCategory={reverseSearchCategory}
+          initialTab={reverseSearchInitialTab}
         />
       )}
 

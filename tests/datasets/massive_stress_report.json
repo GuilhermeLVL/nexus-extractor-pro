@@ -1,0 +1,61 @@
+{
+  "timestamp": "2026-09-13T23:20:32.567Z",
+  "scale": {
+    "totalCases": 2500,
+    "passedCases": 2500,
+    "failedCases": 0,
+    "successRatePct": 100,
+    "throughputCasesPerSecond": 27074,
+    "totalExecutionTimeMs": 92.34
+  },
+  "latencyDistributionMs": {
+    "min": 0.0006,
+    "max": 2.2899,
+    "mean": 0.0358,
+    "p50": 0.0073,
+    "p90": 0.0288,
+    "p95": 0.0432,
+    "p99": 1.1086,
+    "p99_9": 2.0296
+  },
+  "memoryProfileMb": {
+    "heapUsed": 24.28,
+    "heapTotal": 36.03,
+    "rss": 81.41
+  },
+  "categoryBreakdown": {
+    "quote_academic": {
+      "total": 1500,
+      "passed": 1500,
+      "failed": 0,
+      "successRatePct": 100,
+      "meanLatencyMs": 0.0128,
+      "p95LatencyMs": 0.0179
+    },
+    "media_forensic": {
+      "total": 500,
+      "passed": 500,
+      "failed": 0,
+      "successRatePct": 100,
+      "meanLatencyMs": 0.0011,
+      "p95LatencyMs": 0.0014
+    },
+    "semantic_ontology": {
+      "total": 300,
+      "passed": 300,
+      "failed": 0,
+      "successRatePct": 100,
+      "meanLatencyMs": 0.0368,
+      "p95LatencyMs": 0.0745
+    },
+    "adversarial_stress": {
+      "total": 200,
+      "passed": 200,
+      "failed": 0,
+      "successRatePct": 100,
+      "meanLatencyMs": 0.2934,
+      "p95LatencyMs": 1.4309
+    }
+  },
+  "failuresSample": []
+}

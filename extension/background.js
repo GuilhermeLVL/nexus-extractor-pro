@@ -446,3 +446,46 @@ if (chrome.contextMenus) {
   });
 }
 
+// 6. Offscreen Document Manager para compactação assíncrona JSZip (RNF-01 / RF-USR-02)
+async function ensureOffscreenDocument() {
+  if (!chrome.offscreen) return false;
+  try {
+    if (chrome.runtime.getContexts) {
+      const existingContexts = await chrome.runtime.getContexts({
+        contextTypes: ['OFFSCREEN_DOCUMENT'],
+      });
+      if (existingContexts.length > 0) return true;
+    }
+
+    await chrome.offscreen.createDocument({
+      url: 'offscreen.html',
+      reasons: ['BLOBS'],
+      justification: 'Compactação de lotes de mídias sem interferir na renderização de tela (RNF-01)',
+    });
+    return true;
+  } catch (err) {
+    console.warn('[Offscreen] Documento já ativo ou não suportado:', err);
+    return true;
+  }
+}
+
+chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
+  if (message.action === 'OFFSCREEN_ZIP_REQUEST') {
+    ensureOffscreenDocument().then((ready) => {
+      if (!ready) {
+        sendResponse({ success: false, error: 'Offscreen não inicializado.' });
+        return;
+      }
+      chrome.runtime.sendMessage({
+        target: 'offscreen',
+        action: 'CREATE_BATCH_ZIP',
+        items: message.items,
+        zipName: message.zipName
+      }, (res) => {
+        sendResponse(res);
+      });
+    });
+    return true; // async
+  }
+});
+

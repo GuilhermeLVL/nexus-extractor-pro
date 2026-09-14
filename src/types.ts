@@ -213,10 +213,40 @@ export interface AudienceProfile {
   demographicContext: string;
 }
 
+export interface ImageVectorData {
+  pHash: string;
+  hammingBaseline?: number;
+  aspectRatio: string;
+  dimensions?: { width: number; height: number };
+  colorPalette: string[];
+  dominantHue?: string;
+  featureVectorSummary?: string;
+}
+
+export interface AiAnalysisData {
+  success: boolean;
+  source: string;
+  caption: string;
+  category: string;
+  tags: string[];
+  palette: string[];
+  detectedObjects: string[];
+  detectedText?: string[];
+  mediaFormat?: 'image' | 'video' | 'gif' | 'svg' | 'canvas';
+  imageToPrompt: {
+    midjourney: string;
+    flux: string;
+  };
+  latencyMs?: number;
+  trace?: any;
+}
+
 export interface NexusOriginDossier {
   entityName: string;
   contextSummary: string;
   category: string;
+  mediaFormat?: 'image' | 'video' | 'gif' | 'svg' | 'canvas';
+  detectedText?: string[];
   earliestDateEstimate?: string;
   primarySourceEstimate?: string;
   provenanceTimeline: {
@@ -240,6 +270,7 @@ export interface NexusOriginDossier {
   audienceProfiles?: AudienceProfile[];
   curatedComments?: AnalyzedComment[];
   scrapedSources?: ScrapedSourceData[];
+  imageVector?: ImageVectorData;
   forensicMetadata: {
     aspectRatio: string;
     dimensions: string;
@@ -254,5 +285,61 @@ export interface NexusOriginDossier {
     yandex: string;
     bingVisual: string;
   };
+}
+
+export interface QuoteItem {
+  id: string;
+  text: string;
+  author: string;
+  work?: string;
+  year?: string;
+  context?: string;
+  tags?: string[];
+  language?: string;
+  wikiquoteUrl?: string;
+}
+
+export interface PhilosopherProfile {
+  id: string;
+  name: string;
+  era?: string;
+  movements?: string[];
+  description?: string;
+  birthYear?: string;
+  deathYear?: string;
+  canonicalWorks?: string[];
+  contemporaries?: string[];
+  image?: string;
+  wikidataId?: string;
+}
+
+export interface ConceptParallel {
+  concept: string;
+  authors: string[];
+  summary: string;
+  movement: string;
+  similarityScore: number;
+}
+
+export interface CitationExport {
+  abnt: string;
+  apa: string;
+  chicago: string;
+  bibtex: string;
+  markdown: string;
+  cslJson?: string;
+}
+
+
+export interface TelemetryMetric {
+  id: string;
+  timestamp: number;
+  endpoint: string;
+  latencyMs: number;
+  tokensInput?: number;
+  tokensOutput?: number;
+  success: boolean;
+  error?: string;
+  feedback?: 'positive' | 'negative';
 }
 

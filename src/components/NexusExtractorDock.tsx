@@ -7,7 +7,8 @@ import {
   Code, Terminal, Database, Palette, Maximize2, Minimize2, Minus,
   Table, PanelRight, LayoutGrid, Activity, ShieldCheck,
   ChevronLeft, ChevronRight, ChevronsLeft, ChevronsRight, ChevronDown,
-  Globe, Play, Pause, Crop, Wrench, Search, Shield, Wand2, Music, ArrowUpDown, Filter, ScanFace
+  Globe, Play, Pause, Crop, Wrench, Search, Shield, Wand2, Music, ArrowUpDown, Filter, ScanFace,
+  Quote, BookOpen
 } from 'lucide-react';
 import JSZip from 'jszip';
 import Hls from 'hls.js';
@@ -15,11 +16,12 @@ import { ArtStudioModal } from './ArtStudioModal';
 import { SearchModule } from './SearchModule';
 import { DevToolsPanel } from './DevToolsPanel';
 import { ArtConverterModal } from './ArtConverterModal';
-import { ReverseSearchModal } from './ReverseSearchModal';
+import { NexusUnifiedDossierModal } from './NexusUnifiedDossierModal';
 import { AssetTreatmentsModal } from './AssetTreatmentsModal';
 import { UnifiedInspectorSheet } from './UnifiedInspectorSheet';
 import { CommandPaletteModal } from './CommandPaletteModal';
 import { UniversalVideoController } from './UniversalVideoController';
+import { KnowledgeQuotesModal } from './KnowledgeQuotesModal';
 import { 
   detectResolutionTier, 
   detectAspectCategory, 
@@ -338,6 +340,8 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
   const [reverseSearchInitialCategory, setReverseSearchInitialCategory] = useState<'all' | 'web' | 'video' | 'facial' | 'art' | 'community' | 'archive' | 'forensic'>('all');
   const [activeAssetTreatmentsMedia, setActiveAssetTreatmentsMedia] = useState<MediaItem | null>(null);
   const [showDevExportMenu, setShowDevExportMenu] = useState<boolean>(false);
+  const [isKnowledgeModalOpen, setIsKnowledgeModalOpen] = useState<boolean>(false);
+  const [knowledgeInitialText, setKnowledgeInitialText] = useState<string>('');
 
   // Advanced Filters & Sorting States
   const [showAdvancedFilters, setShowAdvancedFilters] = useState<boolean>(false);
@@ -425,6 +429,19 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
     };
     window.addEventListener('keydown', handleGlobalKeyDown);
     return () => window.removeEventListener('keydown', handleGlobalKeyDown);
+  }, []);
+
+  // Escuta captura de citações via extensão (postMessage) e eventos customizados
+  useEffect(() => {
+    const handleQuoteMessage = (event: MessageEvent) => {
+      if (event.data && event.data.type === 'NEXUS_CAPTURE_QUOTE') {
+        const text = event.data.text || '';
+        setKnowledgeInitialText(text);
+        setIsKnowledgeModalOpen(true);
+      }
+    };
+    window.addEventListener('message', handleQuoteMessage);
+    return () => window.removeEventListener('message', handleQuoteMessage);
   }, []);
 
   // Deduplicação Inteligente por pHash (Padrão Visual)
@@ -1650,6 +1667,20 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
                               </button>
                             )}
 
+                            {workspace === 'researcher' && (
+                              <button
+                                onClick={() => {
+                                  const text = item.contextualData?.caption || item.contextualData?.parentCommentText || item.title || '';
+                                  setKnowledgeInitialText(text);
+                                  setIsKnowledgeModalOpen(true);
+                                }}
+                                className="p-1.5 rounded hover:bg-neutral-800 text-amber-400 hover:text-amber-300"
+                                title="Harvester de Citações & Paralelos Conceituais (Wikiquote/Wikidata)"
+                              >
+                                <Quote className="w-3.5 h-3.5" />
+                              </button>
+                            )}
+
                             {item.type === 'img' && (
                               <button
                                 onClick={() => {
@@ -1881,6 +1912,21 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
                         title="Busca Reversa com Google Lens"
                       >
                         <Target className="w-4 h-4" />
+                      </button>
+                    )}
+
+                    {workspace === 'researcher' && (
+                      <button
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          const text = item.contextualData?.caption || item.contextualData?.parentCommentText || item.title || '';
+                          setKnowledgeInitialText(text);
+                          setIsKnowledgeModalOpen(true);
+                        }}
+                        className="w-9 h-9 rounded-full bg-neutral-900/80 hover:bg-neutral-800 border border-neutral-700 text-amber-400 flex items-center justify-center shadow-sm transition-transform hover:scale-105"
+                        title="Harvester de Citações & Conhecimento Filosófico"
+                      >
+                        <Quote className="w-4 h-4" />
                       </button>
                     )}
 
@@ -2578,12 +2624,11 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
 
         {/* 10. Multi-Engine Reverse Search & Forensic Dossier Modal */}
         {activeReverseSearchMedia && (
-          <ReverseSearchModal
+          <NexusUnifiedDossierModal
             item={activeReverseSearchMedia}
             isOpen={true}
             onClose={() => setActiveReverseSearchMedia(null)}
-            mediaList={mediaList}
-            initialCategory={reverseSearchInitialCategory}
+            initialTab="reverse-search"
           />
         )}
 
@@ -2606,6 +2651,10 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
           onDownload={handleDirectDownload}
           onAnalyzeAI={handleAnalyzeAI}
           onTriggerPiP={onTriggerPiP}
+          onOpenKnowledgeModal={(text) => {
+            setKnowledgeInitialText(text || '');
+            setIsKnowledgeModalOpen(true);
+          }}
         />
 
         {/* 13. Command Palette Modal (⌘K / Ctrl+K) */}
@@ -2618,6 +2667,18 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
           isMining={isMining}
           onFilterType={(type) => handleFilterChange(type)}
           onDeduplicatePHash={handleDeduplicatePHash}
+          onOpenKnowledgeModal={() => {
+            setKnowledgeInitialText('');
+            setIsKnowledgeModalOpen(true);
+          }}
+        />
+
+        {/* 14. Knowledge Quotes & Semantic Ontology Modal */}
+        <KnowledgeQuotesModal
+          isOpen={isKnowledgeModalOpen}
+          onClose={() => setIsKnowledgeModalOpen(false)}
+          initialQuoteText={knowledgeInitialText}
+          associatedMedia={activeInspectorItem || (mediaList && mediaList.length > 0 ? mediaList[0] : null)}
         />
 
         {/* Visual Resize Grips for Non-Embedded (Desktop / Web Simulator) */}

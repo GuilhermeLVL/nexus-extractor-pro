@@ -448,5 +448,74 @@ export const SIMULATED_WEBSITES: SimulatedWebsite[] = [
         hiddenComments: [],
       }
     ]
+  },
+  {
+    id: 'chronos-forensic',
+    name: 'Chronos Dispatch (OSINT & Perícia Forense)',
+    category: 'Perícia Óptica & Investigação',
+    iconName: 'ShieldCheck',
+    description: 'Portal de jornalismo investigativo com imagens de satélite 4K, diagramas científicos e citações para análise com Lupa 20x e laudo SHA-256.',
+    posts: [
+      {
+        id: 'osint-1',
+        author: {
+          name: 'Dra. Elena Vasquez',
+          handle: '@elena_forensics',
+          avatar: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=150&auto=format&fit=crop&q=80',
+        },
+        timeAgo: 'Investigação Especial',
+        caption: 'Laudo Pericial #804: Análise por satélite multiespectral de anomalias térmicas em cratera vulcânica. Use a Lupa Forense em 10x ou 20x para examinar fissuras de magma e micro-relevo.',
+        media: [
+          {
+            type: 'img',
+            src: 'https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=1600&auto=format&fit=crop&q=90',
+            alt: 'Fotografia de satélite da Terra com luzes noturnas e atmosfera azul em alta resolução',
+            width: 1600,
+            height: 900,
+          },
+          {
+            type: 'img',
+            src: 'https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?w=1600&auto=format&fit=crop&q=90',
+            alt: 'Módulo orbital da estação espacial com detalhes de painéis solares para zoom forense',
+            width: 1600,
+            height: 1067,
+          },
+        ],
+        likes: 1950,
+        commentsCount: 68,
+        commentsHidden: true,
+        hiddenComments: [
+          {
+            author: 'Prof. Arthur Sterling',
+            avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&auto=format&fit=crop&q=80',
+            text: 'Dados fascinantes! Acabei de extrair a citação em CSL-JSON para o Zotero do laboratório.',
+          },
+        ],
+      },
+      {
+        id: 'academic-2',
+        author: {
+          name: 'Instituto de Bioengenharia Quântica',
+          handle: '@quantum_bio',
+          avatar: 'https://images.unsplash.com/photo-1532094349884-543bc11b234d?w=150&auto=format&fit=crop&q=80',
+        },
+        timeAgo: 'Publicação Científica',
+        caption: 'Artigo: Visualização cristalográfica de nano-estruturas proteicas sintetizadas em gravidade zero. DOI: 10.1038/s41586-026-0892-x.',
+        media: [
+          {
+            type: 'img',
+            src: 'https://images.unsplash.com/photo-1507668077129-56e32842fceb?w=1400&auto=format&fit=crop&q=85',
+            alt: 'Estrutura geométrica molecular com iluminação refratada em alta definição',
+            width: 1400,
+            height: 933,
+          },
+        ],
+        likes: 3120,
+        commentsCount: 94,
+        commentsHidden: true,
+        hiddenComments: [],
+      }
+    ]
   }
 ];
+

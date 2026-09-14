@@ -1,0 +1,255 @@
+[
+  {
+    "id": "ACAD-001",
+    "category": "academic",
+    "title": "Citação clássica com autor único e ano",
+    "input": {
+      "author": "Friedrich Nietzsche",
+      "work": "Assim Falou Zaratustra",
+      "quote": "O homem é uma corda estendida entre o animal e o além-do-homem: uma corda sobre o abismo.",
+      "year": 1883,
+      "publisher": "Ernst Schmeitzner",
+      "city": "Chemnitz",
+      "url": "https://gutenberg.org/ebooks/1998"
+    },
+    "expected": {
+      "abntAuthor": "NIETZSCHE, Friedrich",
+      "hasQuotes": true,
+      "bibtexType": "book"
+    }
+  },
+  {
+    "id": "ACAD-002",
+    "category": "academic",
+    "title": "Citação sem data de publicação (s.d.)",
+    "input": {
+      "author": "Heráclito de Éfeso",
+      "work": "Fragmentos",
+      "quote": "Nenhum homem pode banhar-se duas vezes no mesmo rio.",
+      "publisher": "Edição Canônica",
+      "url": "https://perseus.tufts.edu/heraclitus"
+    },
+    "expected": {
+      "abntAuthor": "HERÁCLITO DE ÉFESO",
+      "fallbackDate": "[s.d.]",
+      "bibtexType": "book"
+    }
+  },
+  {
+    "id": "ACAD-003",
+    "category": "academic",
+    "title": "Dois autores co-autoria",
+    "input": {
+      "author": "Gilles Deleuze, Félix Guattari",
+      "work": "Mil Platôs: Capitalismo e Esquizofrenia",
+      "quote": "Um rizoma não começa nem conclui, ele se encontra sempre no meio.",
+      "year": 1980,
+      "publisher": "Minuit",
+      "city": "Paris",
+      "url": "https://leseditionsdeminuit.fr"
+    },
+    "expected": {
+      "abntAuthor": "DELEUZE, Gilles; GUATTARI, Félix",
+      "apaAuthor": "Deleuze, G., & Guattari, F.",
+      "bibtexType": "book"
+    }
+  },
+  {
+    "id": "ACAD-004",
+    "category": "academic",
+    "title": "Autor institucional/governamental",
+    "input": {
+      "author": "ORGANIZAÇÃO MUNDIAL DA SAÚDE",
+      "work": "Relatório Global de Saúde Digital",
+      "quote": "A interoperabilidade dos sistemas de informação é pilar de soberania.",
+      "year": 2023,
+      "publisher": "OMS",
+      "city": "Genebra",
+      "url": "https://who.int/digital-health"
+    },
+    "expected": {
+      "abntAuthor": "ORGANIZAÇÃO MUNDIAL DA SAÚDE",
+      "bibtexType": "misc"
+    }
+  },
+  {
+    "id": "ACAD-005",
+    "category": "academic",
+    "title": "Artigo de periódico com DOI complexo",
+    "input": {
+      "author": "Alan Turing",
+      "work": "Computing Machinery and Intelligence",
+      "quote": "Can machines think?",
+      "year": 1950,
+      "publisher": "Mind, Oxford University Press",
+      "doi": "10.1093/mind/LIX.236.433",
+      "url": "https://doi.org/10.1093/mind/LIX.236.433"
+    },
+    "expected": {
+      "abntAuthor": "TURING, Alan",
+      "hasDoi": true,
+      "bibtexType": "article"
+    }
+  },
+  {
+    "id": "PHIL-001",
+    "category": "philosophical",
+    "title": "Conexão ontológica de Nietzsche",
+    "input": {
+      "author": "Friedrich Nietzsche",
+      "text": "O conceito de além-do-homem e a transvaloração dos valores diante do niilismo europeu e o eterno retorno."
+    },
+    "expected": {
+      "mainConcepts": ["niilismo", "além-do-homem", "eterno retorno"],
+      "expectedParallels": ["Arthur Schopenhauer", "Søren Kierkegaard"]
+    }
+  },
+  {
+    "id": "PHIL-002",
+    "category": "philosophical",
+    "title": "Conexão ontológica de Platão",
+    "input": {
+      "author": "Platão",
+      "text": "A alegoria da caverna, o mundo das ideias perfeitas e a dialética ascendente da alma."
+    },
+    "expected": {
+      "mainConcepts": ["mundo das ideias", "caverna", "dialética"],
+      "expectedParallels": ["Aristóteles", "Sócrates"]
+    }
+  },
+  {
+    "id": "PHIL-003",
+    "category": "philosophical",
+    "title": "Conexão ontológica de Baruch Spinoza",
+    "input": {
+      "author": "Baruch Spinoza",
+      "text": "Deus sive Natura, a substância única infinita e os afetos que potencializam a potência de agir do conatus."
+    },
+    "expected": {
+      "mainConcepts": ["deus sive natura", "substância", "conatus"],
+      "expectedParallels": ["René Descartes", "Gottfried Wilhelm Leibniz"]
+    }
+  },
+  {
+    "id": "PHIL-004",
+    "category": "philosophical",
+    "title": "Conexão existencialista de Sartre e Simone de Beauvoir",
+    "input": {
+      "author": "Jean-Paul Sartre",
+      "text": "A existência precede a essência, a condenação à liberdade e a angústia da responsabilidade ontológica."
+    },
+    "expected": {
+      "mainConcepts": ["existência precede a essência", "liberdade", "angústia"],
+      "expectedParallels": ["Simone de Beauvoir", "Albert Camus"]
+    }
+  },
+  {
+    "id": "PHIL-005",
+    "category": "philosophical",
+    "title": "Conexão pós-estruturalista de Michel Foucault",
+    "input": {
+      "author": "Michel Foucault",
+      "text": "Biopolítica, microfísica do poder, dispositivos de vigilância panóptica e arqueologia do saber."
+    },
+    "expected": {
+      "mainConcepts": ["biopolítica", "poder", "panóptico"],
+      "expectedParallels": ["Gilles Deleuze", "Jacques Derrida"]
+    }
+  },
+  {
+    "id": "FORENSIC-001",
+    "category": "forensic",
+    "title": "Imagem sem metadados EXIF (WebP convertida)",
+    "input": {
+      "filename": "frame_sample_clean.webp",
+      "width": 1920,
+      "height": 1080,
+      "hasExif": false,
+      "filesizeBytes": 204800
+    },
+    "expected": {
+      "aspectRatio": "16:9",
+      "exifRiskFlag": true,
+      "canGenerateReverseUrls": true
+    }
+  },
+  {
+    "id": "FORENSIC-002",
+    "category": "forensic",
+    "title": "Imagem vertical 9:16 (Shorts/TikTok) com compressão alta",
+    "input": {
+      "filename": "tiktok_capture_artifact.jpg",
+      "width": 1080,
+      "height": 1920,
+      "hasExif": false,
+      "compressionRatio": 0.85
+    },
+    "expected": {
+      "aspectRatio": "9:16",
+      "isVerticalVideo": true,
+      "engines": ["Google Lens", "TinEye", "Bing", "Yandex"]
+    }
+  },
+  {
+    "id": "FORENSIC-003",
+    "category": "forensic",
+    "title": "Captura panorâmica ultrawide 21:9",
+    "input": {
+      "filename": "cinema_still.png",
+      "width": 2560,
+      "height": 1080,
+      "hasExif": true,
+      "cameraMake": "Sony A7SIII"
+    },
+    "expected": {
+      "aspectRatio": "21:9",
+      "isAnamorphic": true,
+      "hasCameraMetadata": true
+    }
+  },
+  {
+    "id": "STRESS-001",
+    "category": "stress",
+    "title": "Texto massivo com 55.000 caracteres (Capítulo de tese)",
+    "input": {
+      "author": "Immanuel Kant",
+      "textRepeatCount": 350,
+      "baseParagraph": "O imperativo categórico prescreve uma ação como objetivamente necessária por si mesma, sem relação com qualquer outra finalidade transcendental na Crítica da Razão Pura e Crítica da Razão Prática. "
+    },
+    "expected": {
+      "maxLatencyMs": 300,
+      "expectedExtractedAuthor": "Immanuel Kant",
+      "noMemoryLeak": true
+    }
+  },
+  {
+    "id": "STRESS-002",
+    "category": "stress",
+    "title": "Entrada com injeção de emojis, caracteres especiais e pontuações estranhas",
+    "input": {
+      "author": "Arthur Schopenhauer",
+      "quote": "🔥⚡ O mundo é minha representação! 💥✨ A vontade cega governa tudo... #filosofia [[[teste]]] ??? !!!",
+      "work": "O Mundo como Vontade e Representação",
+      "year": 1818
+    },
+    "expected": {
+      "cleanQuote": "O mundo é minha representação! A vontade cega governa tudo...",
+      "validCitationOutput": true
+    }
+  },
+  {
+    "id": "STRESS-003",
+    "category": "stress",
+    "title": "Tentativa de injeção de comando/escape HTML nos metadados",
+    "input": {
+      "author": "<script>alert('xss')</script> René Descartes",
+      "work": "Discurso do Método & <img src=x onerror=alert(1)>",
+      "quote": "Penso, logo existo. -- DROP TABLE citations;",
+      "year": 1637
+    },
+    "expected": {
+      "sanitized": true,
+      "noScriptTagInMarkdown": true
+    }
+  }
+]

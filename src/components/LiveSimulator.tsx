@@ -7,11 +7,11 @@ import { ArtStudioModal } from './ArtStudioModal';
 import { AiAnalysisModal } from './AiAnalysisModal';
 import { InlineMediaAccordion } from './InlineMediaAccordion';
 import { NexusLensOverlay } from './NexusLensOverlay';
-import { NexusOriginDossierPanel } from './NexusOriginDossierPanel';
+import { NexusUnifiedDossierModal } from './NexusUnifiedDossierModal';
 import { 
-  Globe, RotateCw, Shield, Layers, ChevronRight, MessageSquare, 
-  Heart, Share2, Play, ExternalLink, Sparkles, SlidersHorizontal, 
-  CheckCircle2, ArrowDown, Eye, Maximize2, Crop, Compass
+  RotateCw, Shield, Layers, Play, CheckCircle2, 
+  ArrowDown, Eye, Crop, Target, RotateCcw, SlidersHorizontal, 
+  Terminal, Sparkles, ChevronDown, ChevronUp, FileText, Check 
 } from 'lucide-react';
 
 import { useTheme } from '../context/ThemeContext';
@@ -28,6 +28,9 @@ export const LiveSimulator: React.FC = () => {
   const [isFocusMode, setIsFocusMode] = useState<boolean>(false);
   const [isSniperMode, setIsSniperMode] = useState<boolean>(false);
   const [highlightedElementId, setHighlightedElementId] = useState<string | null>(null);
+  const [activePreset, setActivePreset] = useState<'default' | 'forensic' | 'dev' | 'bulk'>('default');
+  const [showControlDetails, setShowControlDetails] = useState<boolean>(false);
+  const [actionNotice, setActionNotice] = useState<string | null>(null);
   
   // Workspace State
   const [workspace, setWorkspace] = useState<'user' | 'artist' | 'dev' | 'researcher'>('user');
@@ -54,10 +57,16 @@ export const LiveSimulator: React.FC = () => {
   const [dossierOpen, setDossierOpen] = useState<boolean>(false);
   const [dossierTarget, setDossierTarget] = useState<{ url: string; dims: string } | null>(null);
 
+  const showNotification = (msg: string) => {
+    setActionNotice(msg);
+    setTimeout(() => setActionNotice(null), 3500);
+  };
+
   const handleLaunchDossier = (croppedDataUrl: string, dims: string) => {
     setDossierTarget({ url: croppedDataUrl, dims });
     setDossierOpen(true);
     setLensOpen(false);
+    showNotification('Recorte capturado e laudo probatório gerado.');
   };
 
   const handleOpenItemDossier = (item: MediaItem) => {
@@ -237,14 +246,13 @@ export const LiveSimulator: React.FC = () => {
       src,
       type,
       id,
-      x: rect.right - 140, // Positioning slightly left of the right edge
+      x: rect.right - 140,
       y: rect.top + 10,
     });
   };
 
   const handleMediaLeave = () => {
     if (isSniperMode && sniperStatus === 'idle') {
-      // Small timeout to allow moving mouse to tooltip
       setTimeout(() => setSniperTarget(null), 100);
     }
   };
@@ -253,10 +261,10 @@ export const LiveSimulator: React.FC = () => {
     if (!sniperTarget) return;
     setSniperStatus('captured');
     
-    // Simulate finding the media
     const item = mediaList.find(m => m.elementId === sniperTarget.id);
     if (item) {
       handleDownloadSingle(item);
+      showNotification(`Mídia ${item.id} capturada com sucesso.`);
     }
     
     setTimeout(() => {
@@ -272,17 +280,17 @@ export const LiveSimulator: React.FC = () => {
       return;
     }
 
-    // Auto-pause Auto-Miner if active so simulator viewport stops scrolling down!
     if (isMining) {
       setIsMining(false);
     }
 
-    setIsFocusMode(false); // Turn off dim if active
+    setIsFocusMode(false);
 
     const el = document.getElementById(elementId);
     if (el && viewportRef.current) {
       el.scrollIntoView({ behavior: 'smooth', block: 'center' });
       setHighlightedElementId(elementId);
+      showNotification('Rastreado até a coordenada de origem no DOM.');
       setTimeout(() => {
         setHighlightedElementId(null);
       }, 3200);
@@ -346,82 +354,237 @@ export const LiveSimulator: React.FC = () => {
     a.download = `nexus_${item.id}_${item.type}`;
     a.target = '_blank';
     a.click();
+    showNotification(`Download iniciado: nexus_${item.id}`);
+  };
+
+  // Reset entire simulator state
+  const handleResetSimulator = () => {
+    setIsMining(false);
+    setIsSniperMode(false);
+    setIsFocusMode(false);
+    setExpandedComments({});
+    setActivePreset('default');
+    if (viewportRef.current) {
+      viewportRef.current.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    scanSimulatedPage();
+    showNotification('Laboratório restaurado aos valores e estado iniciais.');
+  };
+
+  // Apply Presets
+  const handleApplyPreset = (preset: 'default' | 'forensic' | 'dev' | 'bulk') => {
+    setActivePreset(preset);
+    if (preset === 'forensic') {
+      setActiveSiteIndex(5); // Chronos Forensic
+      setWorkspace('researcher');
+      showNotification('Preset ativado: Investigação Forense e Metabusca.');
+    } else if (preset === 'dev') {
+      setActiveSiteIndex(3); // Art Concept / SVG
+      setWorkspace('dev');
+      showNotification('Preset ativado: Otimização Vetorial e Tailwind v4.');
+    } else if (preset === 'bulk') {
+      setActiveSiteIndex(1); // Ecommerce catalog
+      setWorkspace('user');
+      setIsMining(true);
+      showNotification('Preset ativado: Mineração Contínua e Lote ZIP.');
+    } else {
+      setWorkspace('user');
+      handleResetSimulator();
+    }
   };
 
   return (
-    <section id="simulator" className={`py-24 border-y transition-colors duration-300 ${
-      isDark ? 'bg-neutral-950 border-neutral-800' : 'bg-neutral-50 border-neutral-200'
-    }`}>
+    <section 
+      id="simulator" 
+      className={`py-28 border-b transition-colors duration-200 ${
+        isDark ? 'bg-neutral-950 border-neutral-850 text-neutral-100' : 'bg-white border-neutral-200 text-neutral-900'
+      }`}
+    >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Section Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
+        {/* NÍVEL 1: NAVEGAÇÃO & HEADER DA ESTAÇÃO DE TRABALHO */}
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8">
           <div>
-            <div className={`flex items-center gap-2 font-bold text-xs uppercase tracking-wider mb-2 ${
-              isDark ? 'text-neutral-400' : 'text-neutral-500'
+            <div className={`inline-block px-3 py-1 text-xs font-mono tracking-wider uppercase border rounded-md mb-3 ${
+              isDark 
+                ? 'bg-neutral-900 border-neutral-800 text-neutral-400' 
+                : 'bg-neutral-100 border-neutral-300 text-neutral-600'
             }`}>
-              <Sparkles className="w-4 h-4" />
-              <span>Playground Interativo</span>
+              Ambiente de Experimentação Controlada
             </div>
+
             <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-tight">
-              Simulador da Extensão
+              Laboratório do Extrator
             </h2>
+
             <p className={`text-sm mt-2 max-w-2xl leading-relaxed ${
               isDark ? 'text-neutral-400' : 'text-neutral-600'
             }`}>
-              Teste o robô funcionando em tempo real. Alterne entre cenários de páginas reais, ative o Auto-Miner, experimente o botão "Espiar" para ver o salto até o post original, e teste o modo Feed!
+              Teste todas as ferramentas em 6 cenários web realistas. Realize varreduras, acione a Lupa Forense de 20x, gere laudos SHA-256 e teste o salto geométrico de origem.
             </p>
           </div>
 
-          {/* Scenario Picker */}
-          <div className={`flex items-center gap-1.5 p-1.5 rounded-lg border ${
-            isDark ? 'bg-neutral-900 border-neutral-800' : 'bg-white border-neutral-200'
+          {/* Seletor de Cenários Web */}
+          <div className={`flex flex-wrap items-center gap-1.5 p-1.5 rounded-xl border max-w-full overflow-x-auto ${
+            isDark ? 'bg-neutral-900/60 border-neutral-800' : 'bg-neutral-100 border-neutral-200'
           }`}>
             {SIMULATED_WEBSITES.map((site, index) => (
               <button
                 key={site.id}
                 onClick={() => setActiveSiteIndex(index)}
-                className={`px-4 py-2 rounded text-xs font-bold flex items-center gap-2 transition-all ${
+                className={`px-3 py-2 rounded-lg text-xs font-mono font-medium flex items-center gap-1.5 transition-all shrink-0 ${
                   activeSiteIndex === index
-                    ? isDark ? 'bg-neutral-800 text-white shadow-sm' : 'bg-neutral-100 text-neutral-900 shadow-sm'
-                    : isDark ? 'text-neutral-500 hover:text-neutral-300' : 'text-neutral-500 hover:text-neutral-700'
+                    ? isDark ? 'bg-neutral-800 text-white border border-neutral-700 shadow-sm' : 'bg-white text-black border border-neutral-300 shadow-sm'
+                    : isDark ? 'text-neutral-400 hover:text-neutral-200' : 'text-neutral-600 hover:text-neutral-900'
                 }`}
               >
-                <span>{site.name.split(' ')[0]}</span>
-                <span className="hidden sm:inline text-[10px] font-normal opacity-80">({site.category.split('&')[0]})</span>
+                <span>Cenário 0{index + 1}: {site.name.split(' ')[0]}</span>
               </button>
             ))}
           </div>
         </div>
 
-        {/* Mock Browser Container */}
+        {/* NÍVEL 3 (Painel de Controle Superior): Presets, Ferramentas & Reset */}
+        <div className={`mb-6 p-4 rounded-xl border flex flex-col gap-4 text-xs font-mono transition-all ${
+          isDark ? 'bg-neutral-900/40 border-neutral-800' : 'bg-neutral-50 border-neutral-200'
+        }`}>
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            {/* Presets Rápidos */}
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="text-neutral-500 font-medium">Presets:</span>
+              {(['default', 'forensic', 'dev', 'bulk'] as const).map((p) => (
+                <button
+                  key={p}
+                  onClick={() => handleApplyPreset(p)}
+                  className={`px-2.5 py-1.5 rounded-lg border transition-all ${
+                    activePreset === p
+                      ? isDark 
+                        ? 'bg-neutral-800 text-white border-neutral-600 font-bold' 
+                        : 'bg-white text-black border-neutral-400 font-bold'
+                      : isDark 
+                        ? 'bg-neutral-950/40 border-neutral-800 text-neutral-400 hover:text-neutral-200' 
+                        : 'bg-white border-neutral-200 text-neutral-600 hover:text-neutral-900'
+                  }`}
+                >
+                  {p === 'default' && 'Padrão'}
+                  {p === 'forensic' && 'Perícia Forense'}
+                  {p === 'dev' && 'Design & Dev'}
+                  {p === 'bulk' && 'Mineração Contínua'}
+                </button>
+              ))}
+            </div>
+
+            {/* Ações e Ferramentas Imediatas */}
+            <div className="flex flex-wrap items-center gap-2">
+              <button
+                onClick={() => {
+                  if (mediaList.length > 0) openLightbox(mediaList[0]);
+                }}
+                className={`px-3 py-1.5 rounded-lg border flex items-center gap-1.5 transition-all ${
+                  isDark ? 'bg-neutral-950 border-neutral-800 text-neutral-200 hover:border-neutral-700' : 'bg-white border-neutral-300 text-neutral-800 hover:border-neutral-400'
+                }`}
+                title="Abre a primeira mídia na Lupa Óptica com zoom de até 20x"
+              >
+                <Eye className="w-3.5 h-3.5" />
+                <span>Lupa 20x</span>
+              </button>
+
+              <button
+                onClick={() => {
+                  if (mediaList.length > 0) handleOpenItemDossier(mediaList[0]);
+                }}
+                className={`px-3 py-1.5 rounded-lg border flex items-center gap-1.5 transition-all ${
+                  isDark ? 'bg-neutral-950 border-neutral-800 text-neutral-200 hover:border-neutral-700' : 'bg-white border-neutral-300 text-neutral-800 hover:border-neutral-400'
+                }`}
+                title="Gera laudo probatório SHA-256 e metabusca reversa"
+              >
+                <Shield className="w-3.5 h-3.5" />
+                <span>Dossiê SHA-256</span>
+              </button>
+
+              <button
+                onClick={() => setIsSniperMode(!isSniperMode)}
+                className={`px-3 py-1.5 rounded-lg border flex items-center gap-1.5 transition-all ${
+                  isSniperMode
+                    ? isDark ? 'bg-white text-black border-white' : 'bg-black text-white border-black'
+                    : isDark ? 'bg-neutral-950 border-neutral-800 text-neutral-400 hover:text-white' : 'bg-white border-neutral-300 text-neutral-700 hover:text-black'
+                }`}
+                title="Captura automática ao repousar o cursor sobre mídias"
+              >
+                <Target className="w-3.5 h-3.5" />
+                <span>{isSniperMode ? 'Sniper Ativo' : 'Modo Sniper'}</span>
+              </button>
+
+              <button
+                onClick={() => setIsMining(!isMining)}
+                className={`px-3 py-1.5 rounded-lg border flex items-center gap-1.5 transition-all ${
+                  isMining
+                    ? isDark ? 'bg-white text-black border-white' : 'bg-black text-white border-black'
+                    : isDark ? 'bg-neutral-950 border-neutral-800 text-neutral-400 hover:text-white' : 'bg-white border-neutral-300 text-neutral-700 hover:text-black'
+                }`}
+                title="Simula a rolagem automática e expansão de nós ocultos"
+              >
+                <RotateCw className={`w-3.5 h-3.5 ${isMining ? 'animate-spin' : ''}`} />
+                <span>{isMining ? 'Minerando DOM...' : 'Deep Miner'}</span>
+              </button>
+
+              <button
+                onClick={handleResetSimulator}
+                className={`px-3 py-1.5 rounded-lg border flex items-center gap-1.5 transition-all text-neutral-500 hover:text-neutral-900 dark:hover:text-white ${
+                  isDark ? 'bg-neutral-950 border-neutral-800' : 'bg-white border-neutral-300'
+                }`}
+                title="Restaurar o estado original da página simulada"
+              >
+                <RotateCcw className="w-3.5 h-3.5" />
+                <span>Resetar</span>
+              </button>
+            </div>
+          </div>
+
+          {/* Feedback de Estado / Notificação */}
+          {actionNotice && (
+            <div className={`py-1.5 px-3 rounded-md border flex items-center justify-between text-[11px] ${
+              isDark ? 'bg-neutral-950 border-neutral-800 text-neutral-300' : 'bg-white border-neutral-300 text-neutral-800'
+            }`}>
+              <div className="flex items-center gap-2">
+                <Check className="w-3.5 h-3.5" />
+                <span>{actionNotice}</span>
+              </div>
+              <span className="text-neutral-500">Ação computada</span>
+            </div>
+          )}
+        </div>
+
+        {/* NÍVEL 2: ÁREA PRINCIPAL DE TRABALHO (WORKSPACE) */}
         <div className={`relative rounded-xl overflow-hidden border shadow-sm transition-colors ${
           isDark ? 'border-neutral-800 bg-neutral-900' : 'border-neutral-200 bg-white'
         }`}>
-          {/* Simulated Browser Chrome Topbar */}
+          {/* Barra Superior do Navegador Simulado */}
           <div className={`px-4 py-3 border-b flex items-center justify-between gap-4 select-none ${
             isDark ? 'bg-neutral-950 border-neutral-800' : 'bg-neutral-50 border-neutral-200'
           }`}>
-            {/* Window control dots */}
             <div className="flex items-center gap-2">
-              <span className="w-3 h-3 rounded-full bg-neutral-300 dark:bg-neutral-700 block" />
-              <span className="w-3 h-3 rounded-full bg-neutral-300 dark:bg-neutral-700 block" />
-              <span className="w-3 h-3 rounded-full bg-neutral-300 dark:bg-neutral-700 block" />
+              <span className="w-2.5 h-2.5 rounded-full bg-neutral-400 dark:bg-neutral-700 block" />
+              <span className="w-2.5 h-2.5 rounded-full bg-neutral-400 dark:bg-neutral-700 block" />
+              <span className="w-2.5 h-2.5 rounded-full bg-neutral-400 dark:bg-neutral-700 block" />
             </div>
 
-            {/* Address bar */}
-            <div className={`flex-1 max-w-xl border rounded-md px-3 py-1.5 flex items-center gap-2 text-xs ${
+            {/* Barra de Endereço */}
+            <div className={`flex-1 max-w-xl border rounded-md px-3 py-1.5 flex items-center gap-2 text-xs font-mono ${
               isDark ? 'bg-neutral-900 border-neutral-800 text-neutral-400' : 'bg-white border-neutral-200 text-neutral-500'
             }`}>
-              <Shield className={`w-3.5 h-3.5 shrink-0 ${isDark ? 'text-neutral-500' : 'text-neutral-400'}`} />
+              <Shield className="w-3.5 h-3.5 shrink-0 text-neutral-500" />
               <span>https://</span>
-              <span className={`font-medium truncate ${isDark ? 'text-neutral-300' : 'text-neutral-700'}`}>
+              <span className={`font-medium truncate ${isDark ? 'text-neutral-200' : 'text-neutral-800'}`}>
                 {activeSite.id === 'social' && 'pulse-social.app/explore'}
                 {activeSite.id === 'ecommerce' && 'aurastudio.com/shop/audio-gear'}
                 {activeSite.id === 'portfolio' && 'vortexvisuals.gallery/horizons'}
+                {activeSite.id === 'art-concept' && 'canvas-art.io/concept/sci-fi-3d'}
+                {activeSite.id === 'news-portal' && 'techtribune.news/hardware/neuromorphic-chips'}
+                {activeSite.id === 'chronos-forensic' && 'chronos-dispatch.org/investigation/satellite-804'}
               </span>
             </div>
 
-            {/* Quick Actions */}
+            {/* Ações da Janela */}
             <div className="flex items-center gap-2">
               <button
                 onClick={() => {
@@ -436,59 +599,59 @@ export const LiveSimulator: React.FC = () => {
                 <RotateCw className="w-4 h-4" />
               </button>
 
-              {/* Dual View Modes Toggles */}
-              <div className="flex items-center gap-1.5 border-l border-neutral-700/50 pl-2">
+              {/* Alternadores de Modo */}
+              <div className="flex items-center gap-1.5 border-l border-neutral-300 dark:border-neutral-800 pl-2">
                 <button
                   onClick={() => setDockOpen(!dockOpen)}
-                  className={`px-2.5 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1.5 border transition-all ${
+                  className={`px-2.5 py-1.5 rounded-md text-xs font-mono font-medium flex items-center gap-1.5 border transition-all ${
                     dockOpen
-                      ? isDark ? 'bg-cyan-950/60 border-cyan-500/50 text-cyan-400 shadow-sm' : 'bg-cyan-50 border-cyan-300 text-cyan-800'
-                      : isDark ? 'bg-transparent border-neutral-800 text-neutral-400 hover:bg-neutral-800' : 'bg-transparent border-neutral-200 text-neutral-600 hover:bg-neutral-100'
+                      ? isDark ? 'bg-white text-black border-white' : 'bg-black text-white border-black'
+                      : isDark ? 'bg-transparent border-neutral-800 text-neutral-400 hover:bg-neutral-800' : 'bg-transparent border-neutral-300 text-neutral-600 hover:bg-neutral-100'
                   }`}
-                  title="Modo 1: Abrir / Ocultar Painel Flutuante (Dock Extractor)"
+                  title="Abrir ou ocultar painel flutuante de extração (Atalho: D)"
                 >
                   <Layers className="w-3.5 h-3.5" />
-                  <span>Dock Lateral</span>
+                  <span>Dock</span>
                 </button>
 
                 <button
                   onClick={() => setInlineBadgesOpen(!inlineBadgesOpen)}
-                  className={`px-2.5 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1.5 border transition-all ${
+                  className={`px-2.5 py-1.5 rounded-md text-xs font-mono font-medium flex items-center gap-1.5 border transition-all ${
                     inlineBadgesOpen
-                      ? isDark ? 'bg-purple-950/60 border-purple-500/50 text-purple-400 shadow-sm' : 'bg-purple-50 border-purple-300 text-purple-800'
-                      : isDark ? 'bg-transparent border-neutral-800 text-neutral-400 hover:bg-neutral-800' : 'bg-transparent border-neutral-200 text-neutral-600 hover:bg-neutral-100'
+                      ? isDark ? 'bg-white text-black border-white' : 'bg-black text-white border-black'
+                      : isDark ? 'bg-transparent border-neutral-800 text-neutral-400 hover:bg-neutral-800' : 'bg-transparent border-neutral-300 text-neutral-600 hover:bg-neutral-100'
                   }`}
-                  title="Modo 2: Injetar Botões Minimalistas Inline nas Mídias (Acordeão no Feed)"
+                  title="Injetar botões de inspeção inline nas mídias do feed"
                 >
                   <Sparkles className="w-3.5 h-3.5" />
-                  <span>Botões Inline (Feed)</span>
+                  <span>Botões Inline</span>
                 </button>
 
                 <button
                   onClick={() => setLensOpen(!lensOpen)}
-                  className={`px-3 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1.5 border transition-all ${
+                  className={`px-2.5 py-1.5 rounded-md text-xs font-mono font-medium flex items-center gap-1.5 border transition-all ${
                     lensOpen
-                      ? 'bg-gradient-to-r from-cyan-500 to-indigo-600 text-white border-transparent shadow-md shadow-cyan-500/20'
-                      : isDark ? 'bg-indigo-950/50 border-indigo-500/40 text-indigo-300 hover:bg-indigo-900/60' : 'bg-indigo-50 border-indigo-200 text-indigo-700 hover:bg-indigo-100'
+                      ? isDark ? 'bg-white text-black border-white' : 'bg-black text-white border-black'
+                      : isDark ? 'bg-neutral-900 border-neutral-800 text-neutral-300 hover:bg-neutral-800' : 'bg-white border-neutral-300 text-neutral-700 hover:bg-neutral-100'
                   }`}
-                  title="Nexus Lens: Ferramenta de Seleção e Recorte na Tela (Atalho: Alt + S)"
+                  title="Nexus Lens: Seleção de recorte na tela (Atalho: Alt + S)"
                 >
-                  <Crop className="w-3.5 h-3.5 text-cyan-400" />
-                  <span>Nexus Lens</span>
-                  <span className="text-[9px] px-1 py-0.2 rounded bg-black/30 font-mono opacity-80">Alt+S</span>
+                  <Crop className="w-3.5 h-3.5" />
+                  <span>Lens</span>
+                  <span className="text-[9px] px-1 py-0.2 rounded bg-neutral-200 dark:bg-neutral-800 font-mono">Alt+S</span>
                 </button>
               </div>
             </div>
           </div>
 
-          {/* Webpage Content Body + Floating Dock Container */}
-          <div className={`relative h-[620px] overflow-hidden ${
+          {/* Corpo do Navegador + Dock Flutuante */}
+          <div className={`relative h-[640px] overflow-hidden ${
             isDark ? 'bg-neutral-950' : 'bg-neutral-100'
           }`}>
             {/* Focus Mode Dimmer Backdrop */}
             {isFocusMode && (
               <div 
-                className="absolute inset-0 bg-neutral-950/80 z-30 transition-opacity duration-300"
+                className="absolute inset-0 bg-neutral-950/80 z-30 transition-opacity duration-200"
                 onClick={() => setIsFocusMode(false)}
               />
             )}
@@ -496,38 +659,39 @@ export const LiveSimulator: React.FC = () => {
             {/* Sniper Hover Tooltip Overlay */}
             {isSniperMode && sniperTarget && (
               <div 
-                className={`fixed z-40 px-3 py-1.5 rounded-lg text-xs font-bold shadow-xl cursor-pointer flex items-center gap-1.5 transition-all transform ${
-                  sniperStatus === 'captured' ? 'bg-emerald-600 text-white scale-105' : 'bg-cyan-500 hover:bg-cyan-400 text-neutral-950 hover:scale-105'
+                className={`fixed z-40 px-3 py-1.5 rounded-lg text-xs font-mono font-bold shadow-xl cursor-pointer flex items-center gap-1.5 transition-all ${
+                  sniperStatus === 'captured' 
+                    ? 'bg-white text-black' 
+                    : isDark ? 'bg-white text-black' : 'bg-black text-white'
                 }`}
                 style={{ top: sniperTarget.y, left: sniperTarget.x }}
-                onMouseEnter={() => {}} // Keep active
                 onClick={handleSniperCapture}
               >
                 {sniperStatus === 'captured' ? (
                   <>
                     <CheckCircle2 className="w-3.5 h-3.5" />
-                    Capturado!
+                    <span>Capturado!</span>
                   </>
                 ) : (
                   <>
                     <ArrowDown className="w-3.5 h-3.5" />
-                    Capturar Mídia
+                    <span>Capturar Mídia</span>
                   </>
                 )}
               </div>
             )}
 
-            {/* Simulated Website Scrollable Viewport */}
+            {/* Viewport de Conteúdo do Site Simulado */}
             <div
               ref={viewportRef}
               className="h-full overflow-y-auto p-4 sm:p-8 space-y-8 scroll-smooth"
             >
-              {/* Site Header Banner */}
+              {/* Banner de cabeçalho do site */}
               <div className={`p-6 rounded-xl border flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 ${
                 isDark ? 'bg-neutral-900 border-neutral-800' : 'bg-white border-neutral-200'
               }`}>
                 <div>
-                  <h3 className="text-xl font-bold flex items-center gap-2">
+                  <h3 className="text-xl font-bold font-display flex items-center gap-2">
                     <span>{activeSite.name}</span>
                   </h3>
                   <p className={`text-xs mt-1 ${isDark ? 'text-neutral-400' : 'text-neutral-500'}`}>
@@ -541,29 +705,29 @@ export const LiveSimulator: React.FC = () => {
                         viewportRef.current.scrollBy({ top: 400, behavior: 'smooth' });
                       }
                     }}
-                    className={`px-3 py-1.5 rounded-md text-xs flex items-center gap-1 border ${
+                    className={`px-3 py-1.5 rounded-md text-xs font-mono flex items-center gap-1.5 border ${
                       isDark ? 'bg-neutral-800 border-neutral-700 text-neutral-300 hover:bg-neutral-700' : 'bg-neutral-50 border-neutral-200 text-neutral-600 hover:bg-neutral-100'
                     }`}
                   >
                     <ArrowDown className="w-3.5 h-3.5" />
-                    Rolar Conteúdo
+                    <span>Rolar Feed</span>
                   </button>
                 </div>
               </div>
 
-              {/* Feed Posts */}
+              {/* Feed de Postagens */}
               <div className="max-w-2xl mx-auto space-y-6">
                 {activeSite.posts.map((post) => (
                   <article
                     key={post.id}
                     id={`post-container-${post.id}`}
-                    className={`rounded-xl border p-5 transition-all duration-300 ${
+                    className={`rounded-xl border p-5 transition-all duration-200 ${
                       highlightedElementId?.includes(post.id)
-                        ? isDark ? 'border-neutral-400 ring-2 ring-neutral-400/50' : 'border-neutral-500 ring-2 ring-neutral-500/50'
+                        ? isDark ? 'border-white ring-2 ring-white/50' : 'border-black ring-2 ring-black/50'
                         : isDark ? 'bg-neutral-900 border-neutral-800 hover:border-neutral-700' : 'bg-white border-neutral-200 hover:border-neutral-300'
                     }`}
                   >
-                    {/* Author row */}
+                    {/* Linha do Autor */}
                     <div className="flex items-center justify-between mb-4">
                       <div className="flex items-center gap-3">
                         <img
@@ -581,22 +745,22 @@ export const LiveSimulator: React.FC = () => {
                       </div>
                     </div>
 
-                    {/* Caption */}
+                    {/* Texto da Postagem */}
                     <p className={`text-sm mb-4 leading-relaxed ${isDark ? 'text-neutral-300' : 'text-neutral-700'}`}>
                       {post.caption}
                     </p>
 
-                    {/* Media Items */}
+                    {/* Mídias da Postagem */}
                     <div className="space-y-3 mb-4">
                       {post.media.map((m, mIdx) => (
                         <div
                           key={mIdx}
                           id={`media-${post.id}-${mIdx + 1}`}
-                          className={`relative rounded-lg overflow-hidden border transition-all duration-300 ${
+                          className={`relative rounded-lg overflow-hidden border transition-all duration-200 group ${
                             isDark ? 'bg-neutral-950 border-neutral-800' : 'bg-neutral-100 border-neutral-200'
                           } ${
                             highlightedElementId === `media-${post.id}-${mIdx + 1}`
-                              ? isDark ? 'ring-2 ring-neutral-400' : 'ring-2 ring-neutral-500'
+                              ? isDark ? 'ring-2 ring-white' : 'ring-2 ring-black'
                               : ''
                           }`}
                         >
@@ -619,89 +783,109 @@ export const LiveSimulator: React.FC = () => {
                               onMouseLeave={handleMediaLeave}
                             />
                           )}
-                          {/* In-Page Minimalist Accordion Badge */}
+
+                          {/* Quick Actions Hover Pill em Preto e Branco */}
+                          <div className="absolute top-2.5 right-2.5 opacity-0 group-hover:opacity-100 transition-all duration-150 z-10 flex items-center gap-1 p-1 rounded-lg bg-black/90 backdrop-blur-md border border-neutral-700 shadow-xl">
+                            <button
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                handleOpenItemDossier({
+                                  id: (mIdx + 1) * 1000 + (parseInt(post.id.replace(/\D/g, '')) || 1),
+                                  elementId: `media-${post.id}-${mIdx + 1}`,
+                                  src: m.src,
+                                  type: m.type,
+                                  width: m.width || 800,
+                                  height: m.height || 600,
+                                  sizeEstimate: '1.2 MB',
+                                });
+                              }}
+                              className="p-1.5 rounded text-neutral-300 hover:text-white hover:bg-neutral-800 transition-colors flex items-center gap-1 text-[11px] font-mono"
+                              title="Investigar Origem & Dossiê"
+                            >
+                              <Shield className="w-3.5 h-3.5" />
+                              <span className="hidden sm:inline">Dossiê</span>
+                            </button>
+
+                            <button
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                setLensOpen(true);
+                              }}
+                              className="p-1.5 rounded text-neutral-300 hover:text-white hover:bg-neutral-800 transition-colors"
+                              title="Recorte Nexus Lens (Alt + S)"
+                            >
+                              <Crop className="w-3.5 h-3.5" />
+                            </button>
+
+                            <button
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                handleDownloadSingle({
+                                  id: (mIdx + 1) * 1000 + (parseInt(post.id.replace(/\D/g, '')) || 1),
+                                  elementId: `media-${post.id}-${mIdx + 1}`,
+                                  src: m.src,
+                                  type: m.type,
+                                });
+                              }}
+                              className="p-1.5 rounded text-neutral-300 hover:text-white hover:bg-neutral-800 transition-colors"
+                              title="Baixar Mídia Individual"
+                            >
+                              <ArrowDown className="w-3.5 h-3.5" />
+                            </button>
+                          </div>
+
+                          {/* Acordeão Inline se ativado */}
                           {inlineBadgesOpen && (
                             <InlineMediaAccordion
                               media={m}
                               postContext={{
                                 authorName: post.author.name,
-                                authorHandle: post.author.handle,
                                 caption: post.caption,
-                                timeAgo: post.timeAgo,
                                 elementId: `media-${post.id}-${mIdx + 1}`,
                               }}
-                              onDownload={(item) => handleDownloadSingle(item)}
+                              onDownload={handleDownloadSingle}
                               onReverseSearch={handleOpenItemDossier}
                               onAnalyzeAI={(item) => setActiveAiMedia(item)}
                               onOpenArtStudio={(item) => setActiveArtMedia(item)}
                               onOpenLightbox={(item) => openLightbox(item)}
-                              onTriggerPiP={handleTriggerPiP}
                               isDark={isDark}
                             />
                           )}
-
-                          <span className={`absolute bottom-2 right-2 px-2 py-0.5 rounded text-[10px] uppercase font-bold backdrop-blur-md border ${
-                            isDark ? 'bg-neutral-950/60 text-neutral-300 border-neutral-800' : 'bg-white/80 text-neutral-700 border-neutral-200'
-                          }`}>
-                            {m.type} · {m.width}x{m.height}
-                          </span>
                         </div>
                       ))}
                     </div>
 
-                    {/* Engagement bar */}
-                    <div className={`flex items-center justify-between text-xs pt-3 border-t ${
-                      isDark ? 'text-neutral-400 border-neutral-800' : 'text-neutral-500 border-neutral-200'
-                    }`}>
-                      <div className="flex items-center gap-4">
-                        <span className="flex items-center gap-1 cursor-pointer hover:opacity-80">
-                          <Heart className="w-4 h-4" /> {post.likes}
-                        </span>
-                        <span className="flex items-center gap-1 cursor-pointer hover:opacity-80">
-                          <MessageSquare className="w-4 h-4" /> {post.commentsCount}
-                        </span>
-                      </div>
-                      <span className="flex items-center gap-1 cursor-pointer hover:opacity-80">
-                        <Share2 className="w-4 h-4" /> Compartilhar
-                      </span>
-                    </div>
-
-                    {/* Hidden Comments Section */}
+                    {/* Rodapé do Post com Comentários / Deep Miner */}
                     {post.hiddenComments && post.hiddenComments.length > 0 && (
-                      <div className={`mt-4 pt-3 border-t ${isDark ? 'border-neutral-800' : 'border-neutral-200'}`}>
-                        {!expandedComments[post.id] ? (
-                          <button
-                            role="button"
-                            onClick={() => {
-                              handleToggleComments(post.id);
-                              setTimeout(scanSimulatedPage, 200);
-                            }}
-                            className={`w-full py-2 px-3 rounded-lg font-semibold text-xs border flex items-center justify-center gap-1.5 transition-colors ${
-                              isDark ? 'bg-neutral-950 border-neutral-800 text-neutral-400 hover:bg-neutral-800' : 'bg-neutral-50 border-neutral-200 text-neutral-600 hover:bg-neutral-100'
-                            }`}
-                          >
-                            <span>Ver mais comentários ({post.hiddenComments.length} ocultos)</span>
-                            <ChevronRight className="w-3.5 h-3.5" />
-                          </button>
-                        ) : (
-                          <div className="space-y-3 pt-2">
-                            <div className={`flex items-center justify-between text-[11px] mb-2 ${
-                              isDark ? 'text-neutral-500' : 'text-neutral-400'
-                            }`}>
-                              <span>Comentários expandidos</span>
-                              <button
-                                onClick={() => handleToggleComments(post.id)}
-                                className="hover:opacity-80"
-                              >
-                                Ocultar
-                              </button>
-                            </div>
+                      <div className="pt-2 border-t border-neutral-200 dark:border-neutral-800">
+                        <button
+                          onClick={() => handleToggleComments(post.id)}
+                          className={`text-xs font-mono flex items-center gap-1.5 transition-colors ${
+                            expandedComments[post.id]
+                              ? 'text-neutral-900 dark:text-white font-bold'
+                              : 'text-neutral-500 hover:text-neutral-800 dark:hover:text-neutral-300'
+                          }`}
+                        >
+                          <span>
+                            {expandedComments[post.id] 
+                              ? 'Ocultar comentários' 
+                              : `Ver ${post.commentsCount || post.hiddenComments.length} respostas ocultas (Deep Miner)`}
+                          </span>
+                          {expandedComments[post.id] ? (
+                            <ChevronUp className="w-3.5 h-3.5" />
+                          ) : (
+                            <ChevronDown className="w-3.5 h-3.5" />
+                          )}
+                        </button>
 
+                        {/* Comentários Expandidos com Mídias Ocultas */}
+                        {expandedComments[post.id] && (
+                          <div className="mt-4 space-y-3 pl-3 border-l-2 border-neutral-300 dark:border-neutral-800">
                             {post.hiddenComments.map((comment, cIdx) => (
                               <div
                                 key={cIdx}
-                                className={`flex items-start gap-2.5 p-3 rounded-lg border ${
-                                  isDark ? 'bg-neutral-950 border-neutral-800' : 'bg-neutral-50 border-neutral-200'
+                                className={`p-3 rounded-lg border text-xs flex items-start gap-3 ${
+                                  isDark ? 'bg-neutral-950/60 border-neutral-800' : 'bg-neutral-50 border-neutral-200'
                                 }`}
                               >
                                 <img
@@ -722,7 +906,7 @@ export const LiveSimulator: React.FC = () => {
                                         isDark ? 'border-neutral-800' : 'border-neutral-200'
                                       } ${
                                         highlightedElementId === `comment-gif-${post.id}`
-                                          ? isDark ? 'ring-2 ring-neutral-400' : 'ring-2 ring-neutral-500'
+                                          ? isDark ? 'ring-2 ring-white' : 'ring-2 ring-black'
                                           : ''
                                       }`}
                                     >
@@ -731,22 +915,6 @@ export const LiveSimulator: React.FC = () => {
                                         alt="GIF de resposta"
                                         className="w-full h-auto object-cover"
                                       />
-                                      {inlineBadgesOpen && (
-                                        <InlineMediaAccordion
-                                          media={{ src: comment.gifUrl, type: 'img', alt: 'GIF de comentário' }}
-                                          postContext={{
-                                            authorName: comment.author,
-                                            caption: comment.text,
-                                            elementId: `comment-gif-${post.id}`,
-                                          }}
-                                          onDownload={(item) => handleDownloadSingle(item)}
-                                          onReverseSearch={handleOpenItemDossier}
-                                          onAnalyzeAI={(item) => setActiveAiMedia(item)}
-                                          onOpenArtStudio={(item) => setActiveArtMedia(item)}
-                                          onOpenLightbox={(item) => openLightbox(item)}
-                                          isDark={isDark}
-                                        />
-                                      )}
                                     </div>
                                   )}
                                 </div>
@@ -761,7 +929,7 @@ export const LiveSimulator: React.FC = () => {
               </div>
             </div>
 
-            {/* The Real Draggable Nexus Extractor Dock Component */}
+            {/* O Real Dock Draggable do Nexus Extractor */}
             <NexusExtractorDock
               mediaList={mediaList}
               isOpen={dockOpen}
@@ -782,7 +950,7 @@ export const LiveSimulator: React.FC = () => {
               onSyncPlay={handleSyncPlay}
             />
 
-            {/* Nexus Lens Screen Snip Tool Overlay */}
+            {/* Ferramenta de Seleção e Recorte Nexus Lens */}
             <NexusLensOverlay
               isOpen={lensOpen}
               containerRef={viewportRef}
@@ -817,7 +985,6 @@ export const LiveSimulator: React.FC = () => {
           />
         )}
 
-
         {/* AI Vision Multimodal Analysis Modal */}
         {activeAiMedia && (
           <AiAnalysisModal
@@ -827,8 +994,8 @@ export const LiveSimulator: React.FC = () => {
           />
         )}
 
-        {/* Nexus Origin Dossier Side Panel */}
-        <NexusOriginDossierPanel
+        {/* Nexus Unified Dossier & Reverse Search Modal */}
+        <NexusUnifiedDossierModal
           isOpen={dossierOpen}
           croppedImageUrl={dossierTarget?.url || null}
           dimensions={dossierTarget?.dims}
@@ -838,7 +1005,6 @@ export const LiveSimulator: React.FC = () => {
             setDossierTarget(null);
           }}
         />
-
       </div>
     </section>
   );

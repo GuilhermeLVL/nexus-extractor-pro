@@ -130,6 +130,41 @@ async function runAllTests() {
   assert(detectColorHue('#050505') === 'dark', '#050505 mapeado como Escuro/Preto');
   assert(detectColorHue('#ffffff') === 'light', '#ffffff mapeado como Claro/Branco');
 
+  // TEST 9: Motor Semântico TF-IDF & Paralelos Conceituais (Spec: conceptual-parallel-engine)
+  console.log('\n[9/10] Testando Motor Semântico TF-IDF e Paralelos Conceituais...');
+  const { extractKeywords, findConceptParallels, generateCitations } = await import('../src/utils/semanticSimilarity');
+  const samplePhrase = "A brevidade e o fluxo do tempo determinam a sabedoria da vida e a urgência da virtude moral";
+  const keywords = extractKeywords(samplePhrase);
+  assert(Array.isArray(keywords) && keywords.length > 0, `Palavras-chave extraídas com sucesso: [${keywords.join(', ')}]`);
+  assert(!keywords.includes('e') && !keywords.includes('do') && !keywords.includes('da'), 'Stopwords filtradas rigorosamente pelo TF-IDF');
+
+  const senecaQuote = {
+    id: 'test-q1',
+    text: 'A sorte é o que acontece quando a preparação encontra a oportunidade.',
+    author: 'Sêneca',
+    work: 'Epístolas Morais a Lucílio',
+    year: 'c. 65 d.C.',
+    context: 'Estoicismo Romano',
+    wikiquoteUrl: 'https://pt.wikiquote.org/wiki/S%C3%AAneca'
+  };
+  const parallels = findConceptParallels(senecaQuote);
+  assert(Array.isArray(parallels) && parallels.length > 0, `Paralelos encontrados: ${parallels.length}`);
+  assert(parallels[0].similarityScore >= 70, `Score de similaridade válido (${parallels[0].similarityScore}%)`);
+  assert(parallels[0].authors.length > 0, `Autores correlatos mapeados: ${parallels[0].authors.join(', ')}`);
+
+  // TEST 10: Formatador Acadêmico ABNT, APA, Chicago, BibTeX e Markdown (Spec: academic-citation-export)
+  console.log('\n[10/10] Testando Gerador de Citações Acadêmicas (ABNT NBR 6023 / APA / BibTeX / Markdown)...');
+  const citations = generateCitations(senecaQuote, 'https://pt.wikiquote.org/wiki/S%C3%AAneca', 'Epístolas Morais a Lucílio');
+  assert(citations.abnt.includes('SÊNECA') && citations.abnt.includes('Epístolas Morais a Lucílio') && citations.abnt.includes('Acesso em:'), 'ABNT NBR 6023 sintaticamente válida com autor em caixa alta e data de acesso');
+  assert(citations.apa.includes('Sênega') || citations.apa.includes('SÊNECA') || citations.apa.includes('Retirado de'), 'APA 7th edition contém menção à fonte e ano');
+  assert(citations.chicago.includes('Sêneca') && citations.chicago.includes('acessado em'), 'Chicago Manual of Style formatado com aspas e título');
+  assert(citations.bibtex.startsWith('@misc{') && citations.bibtex.includes('author') && citations.bibtex.includes('title'), 'BibTeX formatado como entry válida para LaTeX');
+  assert(citations.markdown.includes('> "') && citations.markdown.includes('[[Sêneca]]'), 'Nota Markdown contém citação indentada e WikiLink [[Autor]] para Obsidian/Notion');
+
+  const { getPhilosopherProfile } = await import('../src/services/wikidataService');
+  const profile = await getPhilosopherProfile('Sêneca');
+  assert(profile !== null && profile.wikidataId === 'Q2054', 'Perfil ontológico de Sêneca resolvido via Wikidata (Q2054)');
+
   console.log('\n========================================================');
   console.log(`📊 RESULTADO FINAL: ${passed} PASSOU | ${failed} FALHOU`);
   console.log('========================================================\n');

@@ -833,3 +833,37 @@ export function getArchiveTodayUrl(url: string): string {
   return `https://archive.today/newest/${encodeURIComponent(url)}`;
 }
 
+// ----------------------------------------------------
+// 10. PESQUISA REVERSA MULTI-MOTOR & PROPORÇÃO FORENSE
+// ----------------------------------------------------
+
+export function generateReverseSearchUrls(imageUrl: string) {
+  const encoded = encodeURIComponent(imageUrl);
+  return {
+    googleLens: `https://lens.google.com/uploadbyurl?url=${encoded}`,
+    tineye: `https://tineye.com/search?url=${encoded}&sort=crawl_date&order=asc`,
+    bing: `https://www.bing.com/images/searchbyimage?cbir=sbi&imgurl=${encoded}`,
+    yandex: `https://yandex.com/images/search?rpt=imageview&url=${encoded}`
+  };
+}
+
+export function getAspectRatioCategory(width: number, height: number): string {
+  if (!width || !height) return 'Indefinido';
+  const ratio = width / height;
+
+  if (Math.abs(ratio - 16 / 9) <= 0.05) return '16:9';
+  if (Math.abs(ratio - 9 / 16) <= 0.05) return '9:16';
+  if (Math.abs(ratio - 21 / 9) <= 0.1 || Math.abs(ratio - 64 / 27) <= 0.1) return '21:9';
+  if (Math.abs(ratio - 4 / 3) <= 0.05) return '4:3';
+  if (Math.abs(ratio - 3 / 4) <= 0.05) return '3:4';
+  if (Math.abs(ratio - 4 / 5) <= 0.05) return '4:5';
+  if (Math.abs(ratio - 1) <= 0.05) return '1:1';
+  if (Math.abs(ratio - 16 / 10) <= 0.05) return '16:10';
+  if (Math.abs(ratio - 17 / 9) <= 0.05) return '17:9';
+  if (Math.abs(ratio - 1.91) <= 0.05) return '1.91:1';
+  if (Math.abs(ratio - 2.40) <= 0.08) return '2.40:1';
+
+  return ratio > 1.2 ? 'Widescreen Personalizado' : ratio < 0.8 ? 'Vertical Personalizado' : 'Quadrado Personalizado';
+}
+
+

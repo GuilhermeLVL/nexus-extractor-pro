@@ -1,0 +1,885 @@
+{
+  "timestamp": "2026-09-13T23:03:41.980Z",
+  "totalTests": 120,
+  "passedTests": 120,
+  "failedTests": 0,
+  "successRate": 100,
+  "latency": {
+    "minMs": 0.0011,
+    "maxMs": 3.7748,
+    "meanMs": 0.2275,
+    "p50Ms": 0.0247,
+    "p90Ms": 0.281,
+    "p95Ms": 1.895,
+    "p99Ms": 2.9481
+  },
+  "memoryUsageMb": {
+    "heapUsed": 10.55,
+    "heapTotal": 16.98,
+    "rss": 64.72
+  },
+  "categoryMetrics": {
+    "academic": {
+      "total": 30,
+      "passed": 30,
+      "meanLatencyMs": 0.0742
+    },
+    "philosophical": {
+      "total": 30,
+      "passed": 30,
+      "meanLatencyMs": 0.067
+    },
+    "forensic": {
+      "total": 30,
+      "passed": 30,
+      "meanLatencyMs": 0.0056
+    },
+    "stress": {
+      "total": 30,
+      "passed": 30,
+      "meanLatencyMs": 0.7631
+    }
+  },
+  "results": [
+    {
+      "id": "ACAD-001",
+      "category": "academic",
+      "name": "Citação acadêmica para Platão",
+      "durationMs": 1.6296,
+      "passed": true
+    },
+    {
+      "id": "ACAD-002",
+      "category": "academic",
+      "name": "Citação acadêmica para Aristóteles",
+      "durationMs": 0.091,
+      "passed": true
+    },
+    {
+      "id": "ACAD-003",
+      "category": "academic",
+      "name": "Citação acadêmica para Friedrich Nietzsche",
+      "durationMs": 0.0395,
+      "passed": true
+    },
+    {
+      "id": "ACAD-004",
+      "category": "academic",
+      "name": "Citação acadêmica para René Descartes",
+      "durationMs": 0.0246,
+      "passed": true
+    },
+    {
+      "id": "ACAD-005",
+      "category": "academic",
+      "name": "Citação acadêmica para Baruch Spinoza",
+      "durationMs": 0.0162,
+      "passed": true
+    },
+    {
+      "id": "ACAD-006",
+      "category": "academic",
+      "name": "Citação acadêmica para Immanuel Kant",
+      "durationMs": 0.0153,
+      "passed": true
+    },
+    {
+      "id": "ACAD-007",
+      "category": "academic",
+      "name": "Citação acadêmica para Arthur Schopenhauer",
+      "durationMs": 0.0133,
+      "passed": true
+    },
+    {
+      "id": "ACAD-008",
+      "category": "academic",
+      "name": "Citação acadêmica para Søren Kierkegaard",
+      "durationMs": 0.0131,
+      "passed": true
+    },
+    {
+      "id": "ACAD-009",
+      "category": "academic",
+      "name": "Citação acadêmica para Jean-Paul Sartre",
+      "durationMs": 0.0352,
+      "passed": true
+    },
+    {
+      "id": "ACAD-010",
+      "category": "academic",
+      "name": "Citação acadêmica para Simone de Beauvoir",
+      "durationMs": 0.0478,
+      "passed": true
+    },
+    {
+      "id": "ACAD-011",
+      "category": "academic",
+      "name": "Citação acadêmica para Albert Camus",
+      "durationMs": 0.0323,
+      "passed": true
+    },
+    {
+      "id": "ACAD-012",
+      "category": "academic",
+      "name": "Citação acadêmica para Michel Foucault",
+      "durationMs": 0.0154,
+      "passed": true
+    },
+    {
+      "id": "ACAD-013",
+      "category": "academic",
+      "name": "Citação acadêmica para Gilles Deleuze, Félix Guattari",
+      "durationMs": 0.0872,
+      "passed": true
+    },
+    {
+      "id": "ACAD-014",
+      "category": "academic",
+      "name": "Citação acadêmica para Hannah Arendt",
+      "durationMs": 0.0129,
+      "passed": true
+    },
+    {
+      "id": "ACAD-015",
+      "category": "academic",
+      "name": "Citação acadêmica para Ludwig Wittgenstein",
+      "durationMs": 0.0106,
+      "passed": true
+    },
+    {
+      "id": "ACAD-016",
+      "category": "academic",
+      "name": "Citação acadêmica para Heráclito de Éfeso",
+      "durationMs": 0.016,
+      "passed": true
+    },
+    {
+      "id": "ACAD-017",
+      "category": "academic",
+      "name": "Citação acadêmica para Parmênides de Eleia",
+      "durationMs": 0.0101,
+      "passed": true
+    },
+    {
+      "id": "ACAD-018",
+      "category": "academic",
+      "name": "Citação acadêmica para Epicuro",
+      "durationMs": 0.0106,
+      "passed": true
+    },
+    {
+      "id": "ACAD-019",
+      "category": "academic",
+      "name": "Citação acadêmica para Sêneca",
+      "durationMs": 0.0091,
+      "passed": true
+    },
+    {
+      "id": "ACAD-020",
+      "category": "academic",
+      "name": "Citação acadêmica para Epicteto",
+      "durationMs": 0.0076,
+      "passed": true
+    },
+    {
+      "id": "ACAD-021",
+      "category": "academic",
+      "name": "Citação acadêmica para Marco Aurélio",
+      "durationMs": 0.0105,
+      "passed": true
+    },
+    {
+      "id": "ACAD-022",
+      "category": "academic",
+      "name": "Citação acadêmica para Nicolau Maquiavel",
+      "durationMs": 0.0089,
+      "passed": true
+    },
+    {
+      "id": "ACAD-023",
+      "category": "academic",
+      "name": "Citação acadêmica para Thomas Hobbes",
+      "durationMs": 0.0085,
+      "passed": true
+    },
+    {
+      "id": "ACAD-024",
+      "category": "academic",
+      "name": "Citação acadêmica para John Locke",
+      "durationMs": 0.0094,
+      "passed": true
+    },
+    {
+      "id": "ACAD-025",
+      "category": "academic",
+      "name": "Citação acadêmica para David Hume",
+      "durationMs": 0.0084,
+      "passed": true
+    },
+    {
+      "id": "ACAD-026",
+      "category": "academic",
+      "name": "Citação acadêmica para Jean-Jacques Rousseau",
+      "durationMs": 0.0083,
+      "passed": true
+    },
+    {
+      "id": "ACAD-027",
+      "category": "academic",
+      "name": "Citação acadêmica para Georg Wilhelm Friedrich Hegel",
+      "durationMs": 0.0107,
+      "passed": true
+    },
+    {
+      "id": "ACAD-028",
+      "category": "academic",
+      "name": "Citação acadêmica para Karl Marx",
+      "durationMs": 0.0084,
+      "passed": true
+    },
+    {
+      "id": "ACAD-029",
+      "category": "academic",
+      "name": "Citação acadêmica para Martin Heidegger",
+      "durationMs": 0.0081,
+      "passed": true
+    },
+    {
+      "id": "ACAD-030",
+      "category": "academic",
+      "name": "Citação acadêmica para Jacques Derrida",
+      "durationMs": 0.0084,
+      "passed": true
+    },
+    {
+      "id": "PHIL-001",
+      "category": "philosophical",
+      "name": "Paralelo conceitual para Friedrich Nietzsche",
+      "durationMs": 0.4336,
+      "passed": true
+    },
+    {
+      "id": "PHIL-002",
+      "category": "philosophical",
+      "name": "Paralelo conceitual para Sêneca",
+      "durationMs": 0.0532,
+      "passed": true
+    },
+    {
+      "id": "PHIL-003",
+      "category": "philosophical",
+      "name": "Paralelo conceitual para Albert Camus",
+      "durationMs": 0.0552,
+      "passed": true
+    },
+    {
+      "id": "PHIL-004",
+      "category": "philosophical",
+      "name": "Paralelo conceitual para Jean-Paul Sartre",
+      "durationMs": 0.0418,
+      "passed": true
+    },
+    {
+      "id": "PHIL-005",
+      "category": "philosophical",
+      "name": "Paralelo conceitual para Platão",
+      "durationMs": 0.0408,
+      "passed": true
+    },
+    {
+      "id": "PHIL-006",
+      "category": "philosophical",
+      "name": "Paralelo conceitual para Aristóteles",
+      "durationMs": 0.044,
+      "passed": true
+    },
+    {
+      "id": "PHIL-007",
+      "category": "philosophical",
+      "name": "Paralelo conceitual para Baruch Spinoza",
+      "durationMs": 0.0337,
+      "passed": true
+    },
+    {
+      "id": "PHIL-008",
+      "category": "philosophical",
+      "name": "Paralelo conceitual para Immanuel Kant",
+      "durationMs": 0.0422,
+      "passed": true
+    },
+    {
+      "id": "PHIL-009",
+      "category": "philosophical",
+      "name": "Paralelo conceitual para Arthur Schopenhauer",
+      "durationMs": 0.0291,
+      "passed": true
+    },
+    {
+      "id": "PHIL-010",
+      "category": "philosophical",
+      "name": "Paralelo conceitual para Michel Foucault",
+      "durationMs": 0.0285,
+      "passed": true
+    },
+    {
+      "id": "PHIL-011",
+      "category": "philosophical",
+      "name": "Paralelo conceitual para Gilles Deleuze",
+      "durationMs": 0.036,
+      "passed": true
+    },
+    {
+      "id": "PHIL-012",
+      "category": "philosophical",
+      "name": "Paralelo conceitual para Simone de Beauvoir",
+      "durationMs": 0.0325,
+      "passed": true
+    },
+    {
+      "id": "PHIL-013",
+      "category": "philosophical",
+      "name": "Paralelo conceitual para Hannah Arendt",
+      "durationMs": 0.0515,
+      "passed": true
+    },
+    {
+      "id": "PHIL-014",
+      "category": "philosophical",
+      "name": "Paralelo conceitual para Ludwig Wittgenstein",
+      "durationMs": 0.0386,
+      "passed": true
+    },
+    {
+      "id": "PHIL-015",
+      "category": "philosophical",
+      "name": "Paralelo conceitual para Martin Heidegger",
+      "durationMs": 0.125,
+      "passed": true
+    },
+    {
+      "id": "PHIL-016",
+      "category": "philosophical",
+      "name": "Paralelo conceitual para Heráclito",
+      "durationMs": 0.0904,
+      "passed": true
+    },
+    {
+      "id": "PHIL-017",
+      "category": "philosophical",
+      "name": "Paralelo conceitual para Parmênides",
+      "durationMs": 0.264,
+      "passed": true
+    },
+    {
+      "id": "PHIL-018",
+      "category": "philosophical",
+      "name": "Paralelo conceitual para Epicuro",
+      "durationMs": 0.0781,
+      "passed": true
+    },
+    {
+      "id": "PHIL-019",
+      "category": "philosophical",
+      "name": "Paralelo conceitual para Marco Aurélio",
+      "durationMs": 0.05,
+      "passed": true
+    },
+    {
+      "id": "PHIL-020",
+      "category": "philosophical",
+      "name": "Paralelo conceitual para Epicteto",
+      "durationMs": 0.0549,
+      "passed": true
+    },
+    {
+      "id": "PHIL-021",
+      "category": "philosophical",
+      "name": "Paralelo conceitual para Maquiavel",
+      "durationMs": 0.0411,
+      "passed": true
+    },
+    {
+      "id": "PHIL-022",
+      "category": "philosophical",
+      "name": "Paralelo conceitual para Hobbes",
+      "durationMs": 0.0332,
+      "passed": true
+    },
+    {
+      "id": "PHIL-023",
+      "category": "philosophical",
+      "name": "Paralelo conceitual para Locke",
+      "durationMs": 0.0534,
+      "passed": true
+    },
+    {
+      "id": "PHIL-024",
+      "category": "philosophical",
+      "name": "Paralelo conceitual para Hume",
+      "durationMs": 0.0301,
+      "passed": true
+    },
+    {
+      "id": "PHIL-025",
+      "category": "philosophical",
+      "name": "Paralelo conceitual para Rousseau",
+      "durationMs": 0.0359,
+      "passed": true
+    },
+    {
+      "id": "PHIL-026",
+      "category": "philosophical",
+      "name": "Paralelo conceitual para Hegel",
+      "durationMs": 0.0682,
+      "passed": true
+    },
+    {
+      "id": "PHIL-027",
+      "category": "philosophical",
+      "name": "Paralelo conceitual para Marx",
+      "durationMs": 0.0308,
+      "passed": true
+    },
+    {
+      "id": "PHIL-028",
+      "category": "philosophical",
+      "name": "Paralelo conceitual para Derrida",
+      "durationMs": 0.0251,
+      "passed": true
+    },
+    {
+      "id": "PHIL-029",
+      "category": "philosophical",
+      "name": "Paralelo conceitual para Cioran",
+      "durationMs": 0.0257,
+      "passed": true
+    },
+    {
+      "id": "PHIL-030",
+      "category": "philosophical",
+      "name": "Paralelo conceitual para Laozi",
+      "durationMs": 0.0427,
+      "passed": true
+    },
+    {
+      "id": "FORENSIC-001",
+      "category": "forensic",
+      "name": "Inspeção forense 1920x1080 (16:9)",
+      "durationMs": 0.1035,
+      "passed": true
+    },
+    {
+      "id": "FORENSIC-002",
+      "category": "forensic",
+      "name": "Inspeção forense 3840x2160 (16:9)",
+      "durationMs": 0.0037,
+      "passed": true
+    },
+    {
+      "id": "FORENSIC-003",
+      "category": "forensic",
+      "name": "Inspeção forense 1280x720 (16:9)",
+      "durationMs": 0.0028,
+      "passed": true
+    },
+    {
+      "id": "FORENSIC-004",
+      "category": "forensic",
+      "name": "Inspeção forense 1080x1920 (9:16)",
+      "durationMs": 0.0023,
+      "passed": true
+    },
+    {
+      "id": "FORENSIC-005",
+      "category": "forensic",
+      "name": "Inspeção forense 720x1280 (9:16)",
+      "durationMs": 0.0023,
+      "passed": true
+    },
+    {
+      "id": "FORENSIC-006",
+      "category": "forensic",
+      "name": "Inspeção forense 2560x1080 (21:9)",
+      "durationMs": 0.0023,
+      "passed": true
+    },
+    {
+      "id": "FORENSIC-007",
+      "category": "forensic",
+      "name": "Inspeção forense 3440x1440 (21:9)",
+      "durationMs": 0.0022,
+      "passed": true
+    },
+    {
+      "id": "FORENSIC-008",
+      "category": "forensic",
+      "name": "Inspeção forense 800x600 (4:3)",
+      "durationMs": 0.0025,
+      "passed": true
+    },
+    {
+      "id": "FORENSIC-009",
+      "category": "forensic",
+      "name": "Inspeção forense 1024x768 (4:3)",
+      "durationMs": 0.0041,
+      "passed": true
+    },
+    {
+      "id": "FORENSIC-010",
+      "category": "forensic",
+      "name": "Inspeção forense 1000x1000 (1:1)",
+      "durationMs": 0.0054,
+      "passed": true
+    },
+    {
+      "id": "FORENSIC-011",
+      "category": "forensic",
+      "name": "Inspeção forense 500x500 (1:1)",
+      "durationMs": 0.0034,
+      "passed": true
+    },
+    {
+      "id": "FORENSIC-012",
+      "category": "forensic",
+      "name": "Inspeção forense 1600x1200 (4:3)",
+      "durationMs": 0.0019,
+      "passed": true
+    },
+    {
+      "id": "FORENSIC-013",
+      "category": "forensic",
+      "name": "Inspeção forense 2048x1536 (4:3)",
+      "durationMs": 0.0016,
+      "passed": true
+    },
+    {
+      "id": "FORENSIC-014",
+      "category": "forensic",
+      "name": "Inspeção forense 1920x1200 (16:10)",
+      "durationMs": 0.0021,
+      "passed": true
+    },
+    {
+      "id": "FORENSIC-015",
+      "category": "forensic",
+      "name": "Inspeção forense 2880x1800 (16:10)",
+      "durationMs": 0.0019,
+      "passed": true
+    },
+    {
+      "id": "FORENSIC-016",
+      "category": "forensic",
+      "name": "Inspeção forense 1920x800 (21:9)",
+      "durationMs": 0.0013,
+      "passed": true
+    },
+    {
+      "id": "FORENSIC-017",
+      "category": "forensic",
+      "name": "Inspeção forense 1080x1080 (1:1)",
+      "durationMs": 0.002,
+      "passed": true
+    },
+    {
+      "id": "FORENSIC-018",
+      "category": "forensic",
+      "name": "Inspeção forense 600x800 (3:4)",
+      "durationMs": 0.0015,
+      "passed": true
+    },
+    {
+      "id": "FORENSIC-019",
+      "category": "forensic",
+      "name": "Inspeção forense 1200x1600 (3:4)",
+      "durationMs": 0.0014,
+      "passed": true
+    },
+    {
+      "id": "FORENSIC-020",
+      "category": "forensic",
+      "name": "Inspeção forense 1920x1080 (16:9)",
+      "durationMs": 0.0012,
+      "passed": true
+    },
+    {
+      "id": "FORENSIC-021",
+      "category": "forensic",
+      "name": "Inspeção forense 1440x2560 (9:16)",
+      "durationMs": 0.002,
+      "passed": true
+    },
+    {
+      "id": "FORENSIC-022",
+      "category": "forensic",
+      "name": "Inspeção forense 512x512 (1:1)",
+      "durationMs": 0.0027,
+      "passed": true
+    },
+    {
+      "id": "FORENSIC-023",
+      "category": "forensic",
+      "name": "Inspeção forense 1920x1081 (16:9)",
+      "durationMs": 0.0013,
+      "passed": true
+    },
+    {
+      "id": "FORENSIC-024",
+      "category": "forensic",
+      "name": "Inspeção forense 1081x1920 (9:16)",
+      "durationMs": 0.0013,
+      "passed": true
+    },
+    {
+      "id": "FORENSIC-025",
+      "category": "forensic",
+      "name": "Inspeção forense 2561x1080 (21:9)",
+      "durationMs": 0.0011,
+      "passed": true
+    },
+    {
+      "id": "FORENSIC-026",
+      "category": "forensic",
+      "name": "Inspeção forense 4096x2160 (17:9)",
+      "durationMs": 0.0014,
+      "passed": true
+    },
+    {
+      "id": "FORENSIC-027",
+      "category": "forensic",
+      "name": "Inspeção forense 2048x1080 (17:9)",
+      "durationMs": 0.0013,
+      "passed": true
+    },
+    {
+      "id": "FORENSIC-028",
+      "category": "forensic",
+      "name": "Inspeção forense 1200x630 (17:9)",
+      "durationMs": 0.0013,
+      "passed": true
+    },
+    {
+      "id": "FORENSIC-029",
+      "category": "forensic",
+      "name": "Inspeção forense 1080x1350 (4:5)",
+      "durationMs": 0.0013,
+      "passed": true
+    },
+    {
+      "id": "FORENSIC-030",
+      "category": "forensic",
+      "name": "Inspeção forense 800x1000 (4:5)",
+      "durationMs": 0.0038,
+      "passed": true
+    },
+    {
+      "id": "STRESS-001",
+      "category": "stress",
+      "name": "Estresse texto massivo (20100 caracteres)",
+      "durationMs": 0.9637,
+      "passed": true
+    },
+    {
+      "id": "STRESS-002",
+      "category": "stress",
+      "name": "Estresse texto massivo (23450 caracteres)",
+      "durationMs": 1.9351,
+      "passed": true
+    },
+    {
+      "id": "STRESS-003",
+      "category": "stress",
+      "name": "Estresse texto massivo (26800 caracteres)",
+      "durationMs": 1.6276,
+      "passed": true
+    },
+    {
+      "id": "STRESS-004",
+      "category": "stress",
+      "name": "Estresse texto massivo (30150 caracteres)",
+      "durationMs": 1.7522,
+      "passed": true
+    },
+    {
+      "id": "STRESS-005",
+      "category": "stress",
+      "name": "Estresse texto massivo (33500 caracteres)",
+      "durationMs": 2.2102,
+      "passed": true
+    },
+    {
+      "id": "STRESS-006",
+      "category": "stress",
+      "name": "Estresse texto massivo (36850 caracteres)",
+      "durationMs": 2.2972,
+      "passed": true
+    },
+    {
+      "id": "STRESS-007",
+      "category": "stress",
+      "name": "Estresse texto massivo (40200 caracteres)",
+      "durationMs": 1.8929,
+      "passed": true
+    },
+    {
+      "id": "STRESS-008",
+      "category": "stress",
+      "name": "Estresse texto massivo (43550 caracteres)",
+      "durationMs": 2.7017,
+      "passed": true
+    },
+    {
+      "id": "STRESS-009",
+      "category": "stress",
+      "name": "Estresse texto massivo (46900 caracteres)",
+      "durationMs": 3.0059,
+      "passed": true
+    },
+    {
+      "id": "STRESS-010",
+      "category": "stress",
+      "name": "Estresse texto massivo (50250 caracteres)",
+      "durationMs": 3.7748,
+      "passed": true
+    },
+    {
+      "id": "STRESS-011",
+      "category": "stress",
+      "name": "Injeção de caracteres adversariais e Unicode exótico (Caso 1)",
+      "durationMs": 0.1677,
+      "passed": true
+    },
+    {
+      "id": "STRESS-012",
+      "category": "stress",
+      "name": "Injeção de caracteres adversariais e Unicode exótico (Caso 2)",
+      "durationMs": 0.0382,
+      "passed": true
+    },
+    {
+      "id": "STRESS-013",
+      "category": "stress",
+      "name": "Injeção de caracteres adversariais e Unicode exótico (Caso 3)",
+      "durationMs": 0.0584,
+      "passed": true
+    },
+    {
+      "id": "STRESS-014",
+      "category": "stress",
+      "name": "Injeção de caracteres adversariais e Unicode exótico (Caso 4)",
+      "durationMs": 0.0441,
+      "passed": true
+    },
+    {
+      "id": "STRESS-015",
+      "category": "stress",
+      "name": "Injeção de caracteres adversariais e Unicode exótico (Caso 5)",
+      "durationMs": 0.0309,
+      "passed": true
+    },
+    {
+      "id": "STRESS-016",
+      "category": "stress",
+      "name": "Injeção de caracteres adversariais e Unicode exótico (Caso 6)",
+      "durationMs": 0.0275,
+      "passed": true
+    },
+    {
+      "id": "STRESS-017",
+      "category": "stress",
+      "name": "Injeção de caracteres adversariais e Unicode exótico (Caso 7)",
+      "durationMs": 0.0263,
+      "passed": true
+    },
+    {
+      "id": "STRESS-018",
+      "category": "stress",
+      "name": "Injeção de caracteres adversariais e Unicode exótico (Caso 8)",
+      "durationMs": 0.0857,
+      "passed": true
+    },
+    {
+      "id": "STRESS-019",
+      "category": "stress",
+      "name": "Injeção de caracteres adversariais e Unicode exótico (Caso 9)",
+      "durationMs": 0.0425,
+      "passed": true
+    },
+    {
+      "id": "STRESS-020",
+      "category": "stress",
+      "name": "Injeção de caracteres adversariais e Unicode exótico (Caso 10)",
+      "durationMs": 0.035,
+      "passed": true
+    },
+    {
+      "id": "STRESS-021",
+      "category": "stress",
+      "name": "Sanitização de payloads injetados e metadados malformados (Caso 1)",
+      "durationMs": 0.061,
+      "passed": true
+    },
+    {
+      "id": "STRESS-022",
+      "category": "stress",
+      "name": "Sanitização de payloads injetados e metadados malformados (Caso 2)",
+      "durationMs": 0.0249,
+      "passed": true
+    },
+    {
+      "id": "STRESS-023",
+      "category": "stress",
+      "name": "Sanitização de payloads injetados e metadados malformados (Caso 3)",
+      "durationMs": 0.0197,
+      "passed": true
+    },
+    {
+      "id": "STRESS-024",
+      "category": "stress",
+      "name": "Sanitização de payloads injetados e metadados malformados (Caso 4)",
+      "durationMs": 0.0181,
+      "passed": true
+    },
+    {
+      "id": "STRESS-025",
+      "category": "stress",
+      "name": "Sanitização de payloads injetados e metadados malformados (Caso 5)",
+      "durationMs": 0.0173,
+      "passed": true
+    },
+    {
+      "id": "STRESS-026",
+      "category": "stress",
+      "name": "Sanitização de payloads injetados e metadados malformados (Caso 6)",
+      "durationMs": 0.0082,
+      "passed": true
+    },
+    {
+      "id": "STRESS-027",
+      "category": "stress",
+      "name": "Sanitização de payloads injetados e metadados malformados (Caso 7)",
+      "durationMs": 0.0069,
+      "passed": true
+    },
+    {
+      "id": "STRESS-028",
+      "category": "stress",
+      "name": "Sanitização de payloads injetados e metadados malformados (Caso 8)",
+      "durationMs": 0.0066,
+      "passed": true
+    },
+    {
+      "id": "STRESS-029",
+      "category": "stress",
+      "name": "Sanitização de payloads injetados e metadados malformados (Caso 9)",
+      "durationMs": 0.0066,
+      "passed": true
+    },
+    {
+      "id": "STRESS-030",
+      "category": "stress",
+      "name": "Sanitização de payloads injetados e metadados malformados (Caso 10)",
+      "durationMs": 0.0064,
+      "passed": true
+    }
+  ]
+}

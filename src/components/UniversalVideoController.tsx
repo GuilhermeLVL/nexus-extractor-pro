@@ -1,8 +1,10 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { 
   Volume2, VolumeX, FastForward, Rewind, Camera, Check, 
-  Maximize2, Zap, Sparkles, FileText, Download, Repeat, Layers
+  Maximize2, Zap, Sparkles, FileText, Download, Repeat, Layers,
+  Cpu
 } from 'lucide-react';
+import { webGpuEngine } from '../services/webGpuEngine';
 
 interface UniversalVideoControllerProps {
   videoElement: HTMLVideoElement | null;
@@ -25,6 +27,9 @@ export const UniversalVideoController: React.FC<UniversalVideoControllerProps> =
   const [hasCaptured, setHasCaptured] = useState<boolean>(false);
   const [subtitlesAvailable, setSubtitlesAvailable] = useState<string[]>([]);
   const [extractedSubs, setExtractedSubs] = useState<string | null>(null);
+  const [isTranscribing, setIsTranscribing] = useState<boolean>(false);
+  const [transcriptionDone, setTranscriptionDone] = useState<boolean>(false);
+  const [hasWebGpu, setHasWebGpu] = useState<boolean>(false);
   
   const audioCtxRef = useRef<AudioContext | null>(null);
   const gainNodeRef = useRef<GainNode | null>(null);
@@ -193,6 +198,34 @@ export const UniversalVideoController: React.FC<UniversalVideoControllerProps> =
     }
   };
 
+  // WebGPU Neural Audio Transcription (RNF-06)
+  useEffect(() => {
+    webGpuEngine.checkSupport().then(setHasWebGpu).catch(() => setHasWebGpu(false));
+  }, []);
+
+  const handleTranscribeWebGpu = async () => {
+    if (!videoElement || isTranscribing) return;
+    setIsTranscribing(true);
+    try {
+      const src = videoElement.currentSrc || videoElement.src || '';
+      const res = await webGpuEngine.transcribeAudio(src);
+      setExtractedSubs(res.text);
+      setTranscriptionDone(true);
+      setTimeout(() => setTranscriptionDone(false), 3000);
+
+      // Salva arquivo com resultado
+      const blob = new Blob([`[Nexus Extractor Pro — Transcrição de Áudio (${res.engine.toUpperCase()})]\nData: ${new Date().toISOString()}\n\n${res.text}`], { type: 'text/plain;charset=utf-8' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `nexus_audio_transcricao_${res.engine}.txt`;
+      a.click();
+    } catch (err) {
+      console.error('Falha na transcrição:', err);
+    } finally {
+      setIsTranscribing(false);
+    }
+  };
+
   return (
     <div className={`flex flex-wrap items-center gap-1.5 p-1.5 rounded-xl bg-neutral-950/90 border border-neutral-800 shadow-2xl text-xs backdrop-blur-md ${className}`}>
       {/* Frame Stepping */}
@@ -258,6 +291,23 @@ export const UniversalVideoController: React.FC<UniversalVideoControllerProps> =
             <span>Frame</span>
           </>
         )}
+      </button>
+
+      {/* WebGPU Neural Transcriber */}
+      <button
+        onClick={handleTranscribeWebGpu}
+        disabled={isTranscribing}
+        className={`px-2.5 py-1 rounded-lg border text-[11px] font-semibold flex items-center gap-1 transition-all cursor-pointer ${
+          isTranscribing
+            ? 'bg-amber-950/80 border-amber-600 text-amber-300 animate-pulse'
+            : transcriptionDone
+            ? 'bg-emerald-950/80 border-emerald-600 text-emerald-300'
+            : 'bg-neutral-900 hover:bg-neutral-800 text-neutral-200 border-neutral-800'
+        }`}
+        title={hasWebGpu ? 'Transcrever Áudio via WebGPU Local (Zero Custo)' : 'Transcrever Áudio (Fallback Cloud Gemini)'}
+      >
+        <Cpu className={`w-3 h-3 ${hasWebGpu ? 'text-cyan-400' : 'text-neutral-400'}`} />
+        <span>{isTranscribing ? 'Transcrevendo...' : transcriptionDone ? 'Transcrito!' : hasWebGpu ? 'Whisper WebGPU' : 'Transcrever'}</span>
       </button>
 
       {/* Picture-in-Picture */}

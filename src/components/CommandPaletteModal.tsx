@@ -1,7 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import { 
   Command, Search, Layers, Download, Palette, Code, 
-  Shield, Sparkles, Filter, X, ArrowRight, CheckCircle2 
+  Shield, Sparkles, Filter, X, ArrowRight, CheckCircle2,
+  BookOpen, Quote
 } from 'lucide-react';
 
 interface CommandPaletteModalProps {
@@ -13,6 +14,7 @@ interface CommandPaletteModalProps {
   isMining: boolean;
   onFilterType: (type: string) => void;
   onDeduplicatePHash?: () => void;
+  onOpenKnowledgeModal?: () => void;
 }
 
 export const CommandPaletteModal: React.FC<CommandPaletteModalProps> = ({
@@ -24,6 +26,7 @@ export const CommandPaletteModal: React.FC<CommandPaletteModalProps> = ({
   isMining,
   onFilterType,
   onDeduplicatePHash,
+  onOpenKnowledgeModal,
 }) => {
   const [query, setQuery] = useState('');
   const [selectedIndex, setSelectedIndex] = useState(0);
@@ -70,6 +73,13 @@ export const CommandPaletteModal: React.FC<CommandPaletteModalProps> = ({
       icon: <Sparkles className="w-4 h-4 text-cyan-400" />,
       category: 'Inteligência Visual',
       run: () => onDeduplicatePHash && onDeduplicatePHash(),
+    },
+    {
+      id: 'open-knowledge',
+      title: 'Descobrir Citações & Pensadores (ABNT / Wikiquote / Wikidata)',
+      icon: <BookOpen className="w-4 h-4 text-amber-400" />,
+      category: 'Inteligência Semântica',
+      run: () => onOpenKnowledgeModal && onOpenKnowledgeModal(),
     },
     {
       id: 'toggle-mining',

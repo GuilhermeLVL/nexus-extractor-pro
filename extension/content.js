@@ -3097,6 +3097,87 @@
     });
   }
 
+  // Harvester de Citações: Captura de Seleção de Texto e Envio com 1-Clique (Spec: quote-semantic-discovery)
+  (function setupQuoteSelectionCapture() {
+    let quoteBtn = null;
+
+    function removeQuoteBtn() {
+      if (quoteBtn) {
+        quoteBtn.remove();
+        quoteBtn = null;
+      }
+    }
+
+    document.addEventListener('mouseup', (e) => {
+      if (isExtensionPaused || isExtensionDisabled) return;
+      if (container && container.contains(e.target)) return;
+
+      const selection = window.getSelection();
+      const text = selection ? selection.toString().trim() : '';
+
+      if (text.length > 20) {
+        removeQuoteBtn();
+
+        try {
+          const range = selection.getRangeAt(0);
+          const rect = range.getBoundingClientRect();
+
+          quoteBtn = document.createElement('button');
+          quoteBtn.id = 'nexus-quote-capture-badge';
+          quoteBtn.style.cssText = `
+            position: fixed !important;
+            top: ${Math.max(10, rect.top - 38)}px !important;
+            left: ${Math.max(10, rect.left + rect.width / 2 - 70)}px !important;
+            background: linear-gradient(135deg, #1e1b4b, #0f172a) !important;
+            color: #fbbf24 !important;
+            border: 1px solid rgba(251, 191, 36, 0.4) !important;
+            padding: 5px 12px !important;
+            border-radius: 20px !important;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+            font-size: 11px !important;
+            font-weight: 700 !important;
+            z-index: 2147483646 !important;
+            cursor: pointer !important;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.5) !important;
+            display: flex !important;
+            align-items: center !important;
+            gap: 6px !important;
+            transition: transform 0.15s ease, background 0.15s ease !important;
+          `;
+          quoteBtn.innerHTML = '<span>📜</span><span>Citar com Nexus</span>';
+
+          quoteBtn.addEventListener('mouseenter', () => {
+            quoteBtn.style.transform = 'scale(1.05)';
+          });
+          quoteBtn.addEventListener('mouseleave', () => {
+            quoteBtn.style.transform = 'scale(1)';
+          });
+
+          quoteBtn.addEventListener('mousedown', (evt) => {
+            evt.stopPropagation();
+            evt.preventDefault();
+            toggleDock(true);
+            postToDock('NEXUS_CAPTURE_QUOTE', { text });
+            removeQuoteBtn();
+          });
+
+          document.body.appendChild(quoteBtn);
+        } catch (err) {
+          console.warn('[Nexus Extractor] Error creating quote badge:', err);
+        }
+      } else {
+        removeQuoteBtn();
+      }
+    });
+
+    document.addEventListener('selectionchange', () => {
+      const selection = window.getSelection();
+      if (!selection || !selection.toString().trim()) {
+        removeQuoteBtn();
+      }
+    });
+  })();
+
   // Automated OSINT Search Input Injector for services requiring direct file upload (PimEyes, FaceCheck, TinEye, Lenso, Baidu)
   (function setupAutoSearchInjector() {
     const hostname = window.location.hostname;

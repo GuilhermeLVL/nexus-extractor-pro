@@ -1,36 +1,40 @@
 # Design: Image Reverse Intelligence & Deep Dossier Pipeline
 
-## Architecture Overview
-
-O pipeline é composto por quatro estágios fundamentais:
+## Architecture Overview & 5-Stage Pipeline
 
 ```
 [Imagem / Snip / Recorte]
            │
            ▼
-[Estágio 1: Descoberta de Fontes / Reverse Search Engine Links & Auto-Discovery]
-  ├── Motores de Terceiros: Google Lens, TinEye, Yandex, Bing Visual
+[Estágio 1: Impressão Digital & Vetorização (/api/dossier/vectorize)]
+  ├── Cálculo de Hash Perceptual (pHash 64-bit) com tolerância Hamming ≤ 5 (Benchmark DISC21)
+  ├── Extração de Proporção, Dimensões e Paleta Cromática Dominante
+  └── Impressão Digital de Identificação Rápida
+           │
+           ▼
+[Estágio 2: Descoberta de Fontes / Reverse Search Engine Links & Auto-Discovery]
+  ├── Motores de Terceiros: Google Lens, TinEye (MatchEngine), Yandex, Bing Visual
   └── Ingestão de URLs das Páginas (Colar URLs ou Coleta Automatizada)
            │
            ▼
-[Estágio 2: Web Scraping & Ingestão de Páginas (/api/dossier/scrape-sources)]
-  ├── Headers de Navegador & Sanitização HTML
-  ├── Extração de Artigo Principal (Readability / Título / Data / Autor)
-  └── Extração de Árvore de Comentários & Reações (Reddit / Blogs / Fóruns)
+[Estágio 3: Web Scraping & Ingestão de Páginas (/api/dossier/scrape-sources)]
+  ├── Headers de Navegador & Sanitização HTML (Eliminação de scripts/cookies/ads)
+  ├── Extração de Artigo Principal (Readability / Título / Data UTC / Autor)
+  └── Extração de Árvore de Comentários & Reações (Reddit JSON API / Blogs / Fóruns)
            │
            ▼
-[Estágio 3: Ranqueamento Semântico & Embeddings (/api/dossier/analyze-rank)]
-  ├── Filtragem de Ruído (Disclaimers, Bot Spam, Comentários Vagos)
-  ├── Ranqueamento por Alinhamento Temático com o Assunto da Imagem
-  └── Clusterização por Categorias de Opinião e Sentimento
+[Estágio 4: Ranqueamento Semântico & Filtragem de Ruído (/api/dossier/generate)]
+  ├── Filtragem de Ruído (Disclaimers de bots, spam comercial, mensagens deletadas)
+  ├── Ranqueamento por Alinhamento Temático com o Assunto da Imagem (Score 0-100)
+  └── Clusterização por Categorias de Opinião e Sentimento (M-MSR / NewsCLIPpings)
            │
            ▼
-[Estágio 4: Síntese e Formatação do Dossiê de Inteligência (/api/dossier/generate)]
+[Estágio 5: Síntese e Formatação do Dossiê de Inteligência (/api/dossier/generate)]
   ├── Identificação Canônica da Entidade & Origem Histórica
-  ├── Linha do Tempo de Proveniência (Timeline de Disseminação)
+  ├── Linha do Tempo de Proveniência (NIST MFC-Prov: origem, remaster, viralização)
   ├── Análise Crítica dos Comentários e Citações Relevantes
   ├── Perfil do Público Consumidor (Comunidades & Nichos)
-  └── Exportação Estruturada (Markdown Executivo, JSON, Cópia 1-Click)
+  └── Exportação Estruturada (Markdown Executivo com Bullet Points, JSON, Cópia 1-Click)
 ```
 
 ## Backend Services & Endpoints (`server.ts`)

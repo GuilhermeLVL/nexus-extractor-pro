@@ -4,7 +4,8 @@ import {
   X, Copy, Check, Sparkles, Download, Code, Layers, 
   Search, Shield, FileText, Crop, Terminal, Palette, 
   ExternalLink, Maximize2, Share2, Eye, Cpu,
-  MessageSquare, User, Calendar, Compass, Archive
+  MessageSquare, User, Calendar, Compass, Archive,
+  Quote, BookOpen
 } from 'lucide-react';
 import { 
   calculateSHA256, 
@@ -25,6 +26,7 @@ interface UnifiedInspectorSheetProps {
   onDownload: (item: MediaItem) => void;
   onAnalyzeAI?: (item: MediaItem) => void;
   onTriggerPiP?: (elementId?: string) => void;
+  onOpenKnowledgeModal?: (quoteText?: string) => void;
 }
 
 export const UnifiedInspectorSheet: React.FC<UnifiedInspectorSheetProps> = ({
@@ -36,6 +38,7 @@ export const UnifiedInspectorSheet: React.FC<UnifiedInspectorSheetProps> = ({
   onDownload,
   onAnalyzeAI,
   onTriggerPiP,
+  onOpenKnowledgeModal,
 }) => {
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
   const [sha256, setSha256] = useState<string>('Calculando...');
@@ -646,6 +649,34 @@ export const UnifiedInspectorSheet: React.FC<UnifiedInspectorSheetProps> = ({
               >
                 <Copy className="w-3.5 h-3.5" />
                 <span>{copiedKey === 'dossier' ? 'Dossiê Copiado com Sucesso!' : 'Copiar Dossiê Completo'}</span>
+              </button>
+            </div>
+
+            {/* 6. Conhecimento Semântico & Citações Ontológicas */}
+            <div className="p-3 rounded-xl bg-gradient-to-br from-amber-950/40 via-neutral-900 to-neutral-900 border border-amber-500/30 space-y-2">
+              <div className="flex items-center justify-between">
+                <h5 className="text-xs font-bold text-white flex items-center gap-1.5">
+                  <BookOpen className="w-3.5 h-3.5 text-amber-400" />
+                  <span>Citações & Conhecimento Ontológico</span>
+                </h5>
+                <span className="text-[9px] font-mono text-amber-400 bg-amber-950/60 px-1.5 py-0.5 rounded border border-amber-800">
+                  ABNT / APA / BibTeX
+                </span>
+              </div>
+              <p className="text-[11px] text-neutral-400">
+                Resolva pensadores canônicos via Wikidata, mapeie paralelos conceituais e gere citações acadêmicas prontas:
+              </p>
+              <button
+                onClick={() => {
+                  const candidateText = item.contextualData?.caption || item.contextualData?.parentCommentText || item.title || '';
+                  if (onOpenKnowledgeModal) {
+                    onOpenKnowledgeModal(candidateText);
+                  }
+                }}
+                className="w-full py-2 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 text-xs font-semibold border border-amber-500/40 flex items-center justify-center gap-2 transition-all cursor-pointer shadow-sm"
+              >
+                <Quote className="w-3.5 h-3.5" />
+                <span>Abrir Harvester de Citações & Paralelos</span>
               </button>
             </div>
           </div>

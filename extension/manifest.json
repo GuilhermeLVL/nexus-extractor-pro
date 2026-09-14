@@ -10,7 +10,8 @@
     "downloads",
     "storage",
     "webRequest",
-    "contextMenus"
+    "contextMenus",
+    "offscreen"
   ],
   "commands": {
     "trigger_nexus_lens": {
