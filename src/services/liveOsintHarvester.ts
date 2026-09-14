@@ -150,7 +150,8 @@ export async function queryWikipediaKnowledge(
 
   for (const lang of ['pt', 'en'] as const) {
     try {
-      const searchUrl = `https://${lang}.wikipedia.org/w/api.php?action=query&list=search&srsearch=${encodeURIComponent(query)}&utf8=&format=json&srlimit=3`;
+      // origin=* habilita CORS: a mesma consulta roda no navegador quando o servidor esta offline
+      const searchUrl = `https://${lang}.wikipedia.org/w/api.php?action=query&list=search&srsearch=${encodeURIComponent(query)}&utf8=&format=json&srlimit=3&origin=*`;
       const searchResp = await fetchImpl(searchUrl, { headers, signal: AbortSignal.timeout(5000) });
       if (!searchResp.ok) {
         errors.push(`${lang}: HTTP ${searchResp.status}`);

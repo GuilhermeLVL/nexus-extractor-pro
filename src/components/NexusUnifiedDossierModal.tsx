@@ -10,6 +10,12 @@ import {
 import { MediaItem, NexusOriginDossier } from '../types';
 import { apiUrl, readApiError } from '../services/apiBase';
 import { fingerprintImage, ImageFingerprint } from '../utils/imageFingerprint';
+import {
+  buildEvidenceDossier,
+  extractCleanSearchKeywords,
+  queryWikipediaKnowledge,
+  KnowledgeLookupError,
+} from '../services/liveOsintHarvester';
 
 type DossierTab = 'reverse-search' | 'dossier' | 'community';
 
@@ -87,6 +93,8 @@ export const NexusUnifiedDossierModal: React.FC<NexusUnifiedDossierModalProps> =
   // Impressao digital calculada no navegador sobre os pixels/bytes reais
   const [fingerprint, setFingerprint] = useState<ImageFingerprint | null>(null);
   const [fingerprintError, setFingerprintError] = useState<string | null>(null);
+  // Motivo quando o dossie foi montado no navegador por falta do servidor
+  const [offlineReason, setOfflineReason] = useState<string | null>(null);
   // Busca reversa por upload (somente dentro da extensao, via background)
   const [uploadSearchState, setUploadSearchState] = useState<{ busy: boolean; message?: string; isError?: boolean }>({ busy: false });
 
@@ -188,6 +196,7 @@ export const NexusUnifiedDossierModal: React.FC<NexusUnifiedDossierModalProps> =
     let isMounted = true;
     setLoading(true);
     setLoadError(null);
+    setOfflineReason(null);
     setCopiedMarkdown(false);
 
     const fetchDossier = async () => {
@@ -211,11 +220,45 @@ export const NexusUnifiedDossierModal: React.FC<NexusUnifiedDossierModalProps> =
         setWikiSearchQuery(data.knowledge?.entityName || data.entityName || '');
       } catch (e: any) {
         if (!isMounted) return;
-        setDossier(null);
-        setLoadError({
-          message: `Servidor Nexus inacessivel em ${apiUrl('') || window.location.origin} (${e?.message || 'erro de rede'}). Rode "npm run dev".`,
-          code: 'SERVER_OFFLINE',
-        });
+        // Servidor offline: monta o dossie de evidencias no proprio navegador (Wikipedia + contexto da pagina).
+        // Raspagem de fontes e IA ficam indisponiveis e isso e declarado.
+        const serverReason = `Servidor Nexus inacessivel em ${apiUrl('') || window.location.origin} (${e?.message || 'erro de rede'}). Rode "npm run dev" para raspagem de fontes e IA.`;
+        try {
+          const keywords = extractCleanSearchKeywords(effectiveTitle || item?.sourceTitle, targetUrl, item?.sourceDomain);
+          let wiki = null;
+          let wikiError: string | undefined;
+          try {
+            wiki = await queryWikipediaKnowledge(keywords, fetch, { requireTitleMatch: true });
+          } catch (wikiErr: any) {
+            wikiError = wikiErr instanceof KnowledgeLookupError ? wikiErr.message : String(wikiErr?.message || wikiErr);
+          }
+          if (!isMounted) return;
+          const local = buildEvidenceDossier(
+            {
+              imageUrl: targetUrl,
+              title: effectiveTitle || item?.sourceTitle,
+              dimensions: effectiveDims,
+              sourceUrl: item?.sourceUrl,
+              postUrl: item?.postUrl,
+              sourceDomain: item?.sourceDomain,
+              contextualData: item?.contextualData,
+              titleIsPageTitle: !contextTitle && item?.titleFromPage === true,
+              imageFetchError: 'Calculado no navegador (ver Busca Reversa)',
+            },
+            { wiki, wikiError, keywords }
+          );
+          local.source = `browser-offline:${local.source}`;
+          local.unavailable = [
+            { field: 'server', reason: serverReason },
+            ...local.unavailable.filter((u: { field: string }) => u.field !== 'sha256'),
+          ];
+          setDossier(local);
+          setOfflineReason(serverReason);
+          setWikiSearchQuery(local.knowledge?.entityName || local.entityName || '');
+        } catch (localErr: any) {
+          setDossier(null);
+          setLoadError({ message: `${serverReason} Modo offline tambem falhou: ${localErr?.message || localErr}`, code: 'SERVER_OFFLINE' });
+        }
       } finally {
         if (isMounted) setLoading(false);
       }
@@ -480,23 +523,26 @@ export const NexusUnifiedDossierModal: React.FC<NexusUnifiedDossierModalProps> =
             </div>
           </div>
 
-          <div className="flex p-1 rounded-xl bg-zinc-900/90 border border-white/10 gap-1 text-xs w-full sm:w-auto" role="tablist">
+          {/* No dock da extensao (~640 px) os rotulos longos estouravam: rolagem horizontal e rotulo curto */}
+          <div className="flex p-1 rounded-xl bg-zinc-900/90 border border-white/10 gap-1 text-xs w-full sm:w-auto max-w-full overflow-x-auto shrink-0" role="tablist">
             {([
-              ['reverse-search', 'Busca Reversa', Search],
-              ['dossier', 'Dossie & Proveniencia', Compass],
-              ['community', 'Comentarios', MessageSquare],
-            ] as const).map(([key, label, Icon]) => (
+              ['reverse-search', 'Busca Reversa', 'Busca', Search],
+              ['dossier', 'Dossie & Proveniencia', 'Dossie', Compass],
+              ['community', 'Comentarios', 'Coment.', MessageSquare],
+            ] as const).map(([key, label, shortLabel, Icon]) => (
               <button
                 key={key}
                 role="tab"
                 aria-selected={activeTab === key}
                 onClick={() => setActiveTab(key)}
-                className={`flex-1 sm:flex-initial py-1.5 px-3 rounded-lg font-semibold flex items-center justify-center gap-1.5 transition-all cursor-pointer ${
+                title={label}
+                className={`flex-1 sm:flex-initial py-1.5 px-3 rounded-lg font-semibold flex items-center justify-center gap-1.5 whitespace-nowrap transition-all cursor-pointer ${
                   activeTab === key ? 'bg-white text-black' : 'text-zinc-400 hover:text-white'
                 }`}
               >
-                <Icon className="w-3.5 h-3.5" />
-                <span>{label}</span>
+                <Icon className="w-3.5 h-3.5 shrink-0" />
+                <span className="hidden lg:inline">{label}</span>
+                <span className="lg:hidden">{shortLabel}</span>
                 {key === 'community' && comments.length > 0 && (
                   <span className={`text-[9px] px-1.5 rounded-full font-bold font-mono ${activeTab === key ? 'bg-black text-white' : 'bg-zinc-800 text-zinc-300'}`}>
                     {comments.length}
@@ -536,6 +582,21 @@ export const NexusUnifiedDossierModal: React.FC<NexusUnifiedDossierModalProps> =
 
           {!loading && dossier && (
             <>
+              {offlineReason && (
+                <div className="p-3 rounded-lg bg-amber-950/40 border border-amber-500/40 text-xs text-amber-100 flex items-start gap-2" data-testid="dossier-offline">
+                  <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5" />
+                  <div className="flex-1">
+                    <div className="font-semibold">Modo offline: dossie montado no navegador</div>
+                    <div className="text-amber-100/80 mt-0.5">{offlineReason}</div>
+                  </div>
+                  <button
+                    onClick={() => setReloadNonce((n) => n + 1)}
+                    className="px-2 py-1 rounded bg-white/10 hover:bg-white/20 text-[11px] font-semibold shrink-0 cursor-pointer"
+                  >
+                    Tentar servidor
+                  </button>
+                </div>
+              )}
               {dossier.aiError && (
                 <div className="p-3 rounded-lg bg-amber-950/40 border border-amber-500/40 text-xs text-amber-100 flex items-start gap-2">
                   <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5" />

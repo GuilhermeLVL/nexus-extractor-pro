@@ -1,0 +1,26 @@
+{
+  "runAt": "2026-09-14T15:22:54.344Z",
+  "serverOnline": false,
+  "results": {
+    "wikipedia": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/Biblioteca_nacional_rio_janeiro.jpg/330px-Biblioteca_nacional_rio_janeiro.jpg?utm_source=pt.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+      "offlineBanner": true,
+      "errorBlock": 0,
+      "entity": "Biblioteca Nacional do Brasil",
+      "basis": "Artigo da Wikipedia (pt) cujo titulo corresponde aos termos \"Biblioteca Nacional do Brasil\" — nao confirmado visualmente. Os termos vieram d",
+      "phash": "94c8bcd34191cfe3",
+      "reverseLinks": 2,
+      "uploadButtonEnabled": true
+    },
+    "youtube": {
+      "src": "https://i.ytimg.com/vi/cl5ed06qTGY/hqdefault.jpg?sqp=-oaymwEnCNACELwBSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLACPEvxfCuyy-Vy7jajy1vp6tQPlQ",
+      "offlineBanner": true,
+      "errorBlock": 0,
+      "entity": "Me at the zoo",
+      "basis": "Artigo da Wikipedia (pt) cujo titulo corresponde aos termos \"Me at the zoo\" — nao confirmado visualmente. Os termos vieram do titulo da PAGI",
+      "phash": "e4d2cbcccc1d198d",
+      "reverseLinks": 2,
+      "uploadButtonEnabled": true
+    }
+  }
+}
