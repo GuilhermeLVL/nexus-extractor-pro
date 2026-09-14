@@ -315,81 +315,104 @@
     }
 
     // Helper to resolve the highest resolution source
+    // URL parece imagem? Rejeita paginas, scripts, streams e hosts de rastreamento.
+    // Antes: qualquer data-url/data-full virava "imagem" (muitas vezes o link do post) e quebrava no dock.
+    const NON_IMAGE_PATH_RE = /\.(html?|php|aspx?|jsp|m3u8|mpd|mp4|webm|mov|json|js|css|xml|txt)(\?|#|$)/i;
+    const TRACKING_HOST_RE = /(^|\.)(bat\.bing\.com|doubleclick\.net|google-analytics\.com|googletagmanager\.com|googlesyndication\.com|analytics\.yahoo\.com|rlcdn\.com|360yield\.com|adkernel\.com|adnxs\.com|scorecardresearch\.com|quantserve\.com|criteo\.(com|net)|taboola\.com|outbrain\.com|pubmatic\.com|rubiconproject\.com|casalemedia\.com|demdex\.net|everesttech\.net|t\.co|px\.ads\.linkedin\.com)$/i;
+    function looksLikeImageUrl(url) {
+      if (!url || /^javascript:/i.test(url)) return false;
+      if (url.startsWith('data:image/') || url.startsWith('blob:')) return true;
+      try {
+        const u = new URL(url);
+        if (!/^https?:$/.test(u.protocol)) return false;
+        if (TRACKING_HOST_RE.test(u.hostname)) return false;
+        if (u.hostname === 'www.facebook.com' && u.pathname === '/tr') return false;
+        if (NON_IMAGE_PATH_RE.test(u.pathname)) return false;
+        if (u.href.split('#')[0] === window.location.href.split('#')[0]) return false;
+        return true; // CDNs de imagem frequentemente servem sem extensao
+      } catch {
+        return false;
+      }
+    }
+
+    // srcset com descritores: URLs podem conter virgulas (ex.: Cloudinary "c_fill,w_700,h_540").
+    // Antes: split(',') cortava essas URLs em pedacos invalidos.
+    function bestFromSrcset(srcset) {
+      if (!srcset) return '';
+      const entries = [];
+      const re = /(\S+)\s+(\d+(?:\.\d+)?)([wx])\s*(?:,|$)/g;
+      let m;
+      while ((m = re.exec(srcset)) !== null) {
+        const url = m[1].replace(/^,+/, '');
+        entries.push({ url, score: m[3] === 'x' ? parseFloat(m[2]) * 1000 : parseFloat(m[2]) });
+      }
+      if (entries.length === 0) {
+        const single = srcset.split(/,\s+/).map((s) => s.trim().split(/\s+/)[0]).filter(Boolean);
+        return single[single.length - 1] || '';
+      }
+      entries.sort((a, b) => b.score - a.score);
+      return entries[0].url;
+    }
+
+    /**
+     * Retorna { src, thumbSrc }:
+     * - thumbSrc: a imagem que a pagina REALMENTE carregou (garante miniatura no dock);
+     * - src: melhor versao inferida (atributos de alta resolucao, srcset, link direto, upgrades).
+     * Antes so havia src, e quando a versao inferida nao existia a miniatura quebrava.
+     */
+    function resolveImageSources(el) {
+      const isSpacer = (u) => !u || u.startsWith('data:image/gif;base64,R0lGODlhAQABA') || /spacer\.gif|blank\.gif|pixel\.gif|1x1\./i.test(u);
+      const loadedRaw = el.currentSrc || el.src || '';
+      const loaded = !isSpacer(loadedRaw) && el.complete && el.naturalWidth > 0 ? toAbsolute(loadedRaw) : '';
+
+      const candidates = [
+        el.getAttribute('data-original'),
+        el.getAttribute('data-highres'),
+        el.getAttribute('data-full'),
+        el.getAttribute('data-zoom-src'),
+        el.getAttribute('data-orig'),
+        bestFromSrcset(el.getAttribute('srcset') || el.getAttribute('data-srcset') || ''),
+        el.getAttribute('data-src'),
+        el.getAttribute('data-lazy-src'),
+        el.getAttribute('data-lazy'),
+        el.getAttribute('data-echo'),
+        el.getAttribute('data-url'),
+        el.getAttribute('data-thumb_url'),
+      ]
+        .filter((c) => c && !isSpacer(c))
+        .map((c) => toAbsolute(c))
+        .filter((c) => looksLikeImageUrl(c));
+
+      const parentLink = el.closest('a');
+      if (parentLink?.href && /\.(jpe?g|png|webp|gif|avif)(\?.*)?$/i.test(parentLink.href)) {
+        candidates.push(toAbsolute(parentLink.href));
+      }
+
+      let src = candidates[0] || loaded || (!isSpacer(loadedRaw) ? toAbsolute(loadedRaw) : '');
+      if (!src || !looksLikeImageUrl(src)) {
+        return { src: loaded && looksLikeImageUrl(loaded) ? loaded : '', thumbSrc: '' };
+      }
+
+      // Upgrades especializados (aplicados so a src; a miniatura continua sendo a imagem carregada)
+      try {
+        const host = new URL(src).hostname;
+        if (host === 'pbs.twimg.com' && src.includes('/media/')) {
+          src = src.includes('?') ? src.replace(/name=[a-zA-Z0-9]+/, 'name=orig') : `${src}?name=orig`;
+        }
+        // Somente preview.redd.it exato (external-preview.redd.it nao tem equivalente em i.redd.it)
+        if (host === 'preview.redd.it') {
+          src = src.replace('://preview.redd.it', '://i.redd.it').split('?')[0];
+        }
+        if (/(^|\.)pinimg\.com$/.test(host)) {
+          src = src.replace(/\/(?:236x|474x|736x)\//, '/originals/');
+        }
+      } catch {}
+
+      return { src, thumbSrc: loaded && loaded !== src ? loaded : '' };
+    }
+
     function resolveBestImageSrc(el) {
-      let resolved = '';
-
-      // 1. High-res attributes
-      const highResAttr = 
-        el.getAttribute('data-original') ||
-        el.getAttribute('data-highres') ||
-        el.getAttribute('data-src') ||
-        el.getAttribute('data-full') ||
-        el.getAttribute('data-lazy-src') ||
-        el.getAttribute('data-lazy') ||
-        el.getAttribute('data-echo') ||
-        el.getAttribute('data-url') ||
-        el.getAttribute('data-orig') ||
-        el.getAttribute('data-thumb_url') ||
-        el.getAttribute('data-zoom-src');
-
-      if (highResAttr) {
-        resolved = toAbsolute(highResAttr);
-      }
-
-      // 2. Srcset
-      if (!resolved) {
-        const srcset = el.getAttribute('srcset') || el.srcset;
-        if (srcset) {
-          const parts = srcset.split(',').map((s) => s.trim().split(' '));
-          if (parts.length > 0) {
-            const candidate = parts[parts.length - 1][0];
-            if (candidate) resolved = toAbsolute(candidate);
-          }
-        }
-      }
-
-      // 3. Parent <a> tag with direct image link
-      if (!resolved) {
-        const parentLink = el.closest('a');
-        if (parentLink && parentLink.href) {
-          const href = parentLink.href.toLowerCase();
-          if (href.match(/\.(jpg|jpeg|png|webp|gif|avif)(\?.*)?$/)) {
-            resolved = toAbsolute(parentLink.href);
-          }
-        }
-      }
-
-      // 4. Standard src / currentSrc
-      if (!resolved) {
-        const current = el.currentSrc || el.src;
-        if (current && !current.startsWith('data:image/gif;base64,R0lGODlhAQABA') && !current.includes('spacer.gif') && !current.includes('blank.gif')) {
-          resolved = toAbsolute(current);
-        }
-      }
-
-      if (!resolved) return '';
-
-      // 5. Upgrades especializados para redes sociais reais
-      // Twitter / X: Upgrade para versao original
-      if (resolved.includes('pbs.twimg.com/media/')) {
-        if (resolved.includes('?')) {
-          resolved = resolved.replace(/name=[a-zA-Z0-9]+/, 'name=orig');
-        } else {
-          resolved = `${resolved}?name=orig`;
-        }
-      }
-
-      // Reddit: Upgrade de preview comprimida para i.redd.it original
-      if (resolved.includes('preview.redd.it/')) {
-        resolved = resolved.replace('preview.redd.it', 'i.redd.it').split('?')[0];
-      }
-
-      // Pinterest: Upgrade de miniatura 236x/474x para originals
-      if (resolved.includes('pinimg.com/')) {
-        resolved = resolved.replace(/\/(?:236x|474x|736x)\//, '/originals/');
-      }
-
-      return resolved;
+      return resolveImageSources(el).src;
     }
 
     // Helper to extract rich contextual metadata surrounding any media element in the DOM
@@ -505,12 +528,17 @@
 
     // A. Scan <img> elements
     document.querySelectorAll('img').forEach((img) => {
-      const src = resolveBestImageSrc(img);
+      const { src, thumbSrc } = resolveImageSources(img);
       if (!src || src.startsWith('data:image/svg+xml;base64,PHN2Zy') || mediaCache.has(src)) return;
 
-      const w = img.naturalWidth || img.clientWidth || 300;
-      const h = img.naturalHeight || img.clientHeight || 200;
-      if (w < 25 && h < 25) return; // Skip tiny icons/spacers
+      // Dimensoes reais. Antes: largura 0 virava 300 e pixels de rastreamento nao carregados entravam na grade.
+      const w = img.naturalWidth || img.width || img.clientWidth || 0;
+      const h = img.naturalHeight || img.height || img.clientHeight || 0;
+      const lazyPending = img.naturalWidth === 0 && Boolean(
+        img.getAttribute('data-src') || img.getAttribute('data-lazy-src') || img.getAttribute('srcset') || img.getAttribute('data-srcset') || img.loading === 'lazy'
+      );
+      if (w === 0 && h === 0 && !lazyPending) return;
+      if (w > 0 && h > 0 && w < 25 && h < 25) return; // Skip tiny icons/spacers
 
       if (!img.getAttribute('data-nexus-id')) {
         img.setAttribute('data-nexus-id', `nexus-media-${idCounter++}`);
@@ -522,13 +550,15 @@
       const item = {
         id: idCounter,
         src,
+        // Imagem efetivamente carregada pela pagina: usada como miniatura no dock
+        thumbSrc: thumbSrc || undefined,
         type: isGif ? 'gif' : 'img',
         title: context?.caption || img.alt || img.title || document.title || 'Imagem da Página',
         // Sem legenda/alt/title a imagem herda o titulo da pagina: o dossie precisa saber disso
         titleFromPage: !(context?.caption || img.alt || img.title),
         alt: img.alt || '',
-        width: w,
-        height: h,
+        width: w || undefined,
+        height: h || undefined,
         elementId,
         originTag: 'img',
         postUrl: context?.parentPostUrl || '',
@@ -3541,8 +3571,18 @@
         }
       }
 
-      if (!associated && !mediaCache.has(`stream:${msg.url}`)) {
-        const isHls = msg.type === 'hls' || msg.url.includes('.m3u8');
+      const isHlsStream = msg.type === 'hls' || msg.url.includes('.m3u8');
+      // Variantes do mesmo video (mobile.m3u8, sd.m3u8, hd.m3u8, hlsv4_*.m3u8) viram UM item por diretorio.
+      // Antes: cada variante virava um tile separado (Estadao: dezenas de tiles quebrados).
+      let streamKey = `stream:${msg.url}`;
+      if (isHlsStream) {
+        try {
+          const uo = new URL(msg.url);
+          streamKey = `stream-dir:${uo.origin}${uo.pathname.replace(/[^/]*$/, '')}`;
+        } catch {}
+      }
+      if (!associated && !mediaCache.has(streamKey)) {
+        const isHls = isHlsStream;
         const item = {
           id: idCounter++,
           src: msg.url,
@@ -3551,16 +3591,17 @@
           postUrl: window.location.href,
           type: 'video',
           title: isHls
-            ? `Stream HLS (${new URL(msg.url).pathname.split('/').pop() || 'live'})`
+            ? `Stream HLS (${new URL(msg.url).pathname.split('/').slice(-2, -1)[0] || new URL(msg.url).pathname.split('/').pop() || 'live'})`
             : `Vídeo da Rede (${new URL(msg.url).pathname.split('/').pop() || 'stream'})`,
           alt: 'Fluxo de Vídeo Detectado na Rede',
-          width: 1280,
-          height: 720,
+          // Dimensoes desconhecidas ate reproduzir (antes: 1280x720 inventado)
+          width: undefined,
+          height: undefined,
           elementId: '',
           originTag: isHls ? 'hls_stream' : 'network_video',
           isProtectedStream: false,
         };
-        mediaCache.set(`stream:${msg.url}`, item);
+        mediaCache.set(streamKey, item);
         postToDock('NEXUS_APPEND_MEDIA', { newItems: [item] });
       }
     }

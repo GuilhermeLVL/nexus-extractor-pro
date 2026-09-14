@@ -839,6 +839,56 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
     }
   };
 
+  // Miniatura que falhou no iframe da extensao: 1) tenta a outra URL (carregada x alta resolucao),
+  // 2) busca pelo service worker da extensao (sem CORS/CORP da pagina), 3) so entao mostra o motivo.
+  // Antes: desistia no primeiro erro e exibia "IMG LxA" sem explicacao.
+  const handleThumbError = (e: React.SyntheticEvent<HTMLImageElement>, item: MediaItem) => {
+    const img = e.currentTarget;
+    const stage = img.dataset.nexusRetry || '0';
+    const current = img.getAttribute('src') || '';
+    const showFallback = (reason: string) => {
+      img.style.display = 'none';
+      const parent = img.parentElement;
+      if (parent && !parent.querySelector('.img-fallback-tile')) {
+        const fallback = document.createElement('div');
+        fallback.className = 'img-fallback-tile w-full h-full flex flex-col items-center justify-center p-2 text-center bg-neutral-950/90 text-neutral-400';
+        const label = document.createElement('span');
+        label.style.cssText = 'font-size:10px;font-weight:bold;color:#fff;text-transform:uppercase;';
+        label.textContent = 'Nao carregou';
+        const detail = document.createElement('span');
+        detail.style.cssText = 'font-size:9px;opacity:.75;margin-top:2px;max-width:92%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;';
+        detail.textContent = reason;
+        detail.title = `${reason}\n${item.thumbSrc || item.src}`;
+        fallback.append(label, detail);
+        parent.appendChild(fallback);
+      }
+    };
+
+    const alternative = [item.thumbSrc, item.src].find((u) => u && u !== current && !/\.m3u8(\?|#|$)/i.test(u));
+    if (stage === '0' && alternative) {
+      img.dataset.nexusRetry = '1';
+      img.src = alternative;
+      return;
+    }
+
+    const runtime = (globalThis as any).chrome?.runtime;
+    const target = [item.thumbSrc, item.src].find((u) => u && /^https?:/i.test(u));
+    if (stage !== '2' && target && runtime?.id && runtime.sendMessage) {
+      img.dataset.nexusRetry = '2';
+      runtime.sendMessage({ action: 'proxyFetchMedia', url: target }, (res: any) => {
+        const dataUrl = String(res?.dataUrl || '');
+        if (runtime.lastError || !res?.success || !dataUrl.startsWith('data:image/')) {
+          showFallback(res?.error ? `bloqueada: ${res.error}` : !res?.success ? 'bloqueada pelo site' : 'conteudo nao e imagem');
+          return;
+        }
+        img.src = dataUrl;
+        img.style.display = '';
+      });
+      return;
+    }
+    showFallback(stage === '2' ? 'arquivo invalido' : 'bloqueada ou indisponivel');
+  };
+
   // Counts
   const counts = {
     all: mediaList.length,
@@ -924,7 +974,12 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
                 blob = await res.blob();
               } else {
                 const directRes = await fetch(item.src);
-                blob = await directRes.blob();
+                if (!directRes.ok && item.thumbSrc && item.thumbSrc !== item.src) {
+                  // Versao de alta resolucao inferida nao existe (ex.: i.redd.it): usa a imagem exibida na pagina
+                  blob = await (await fetch(item.thumbSrc)).blob();
+                } else {
+                  blob = await directRes.blob();
+                }
               }
             }
             targetFolder.file(name, blob);
@@ -1485,7 +1540,8 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
                         {item.type === 'video' ? (
                           (item.isProtectedStream || item.src.includes('ytimg.com') || item.thumbSrc || !item.src.match(/\.(mp4|webm|mov|m4v)(\?.*)?$/i)) ? (
                             <div className="w-full h-full relative group/yt bg-neutral-950 flex items-center justify-center overflow-hidden">
-                              {(item.thumbSrc || item.src) ? (
+                              {/* Playlist .m3u8 nao e imagem: sem miniatura, mostra o tile de stream direto */}
+                              {(item.thumbSrc || (item.src && !/\.m3u8(\?|#|$)/i.test(item.src))) ? (
                                 <img
                                   src={item.thumbSrc || item.src}
                                   alt={item.title || 'Vídeo Extraído'}
@@ -1504,7 +1560,9 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
                                 />
                               ) : (
                                 <div className="absolute inset-0 flex flex-col items-center justify-center p-3 text-center bg-gradient-to-b from-neutral-900 to-neutral-950 text-neutral-300">
-                                  <span className="text-[10px] font-bold text-white uppercase font-mono">VÍDEO</span>
+                                  <span className="text-[10px] font-bold text-white uppercase font-mono">
+                                    {/\.m3u8(\?|#|$)/i.test(item.src) ? 'STREAM HLS' : 'VÍDEO'}
+                                  </span>
                                   <span className="text-[10px] text-neutral-400 mt-1 max-w-[90%] truncate">{item.title || 'Mídia da Página'}</span>
                                 </div>
                               )}
@@ -1535,28 +1593,18 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
                           )
                         ) : (
                           <img
-                            src={item.src}
+                            src={item.thumbSrc || item.src}
                             alt={item.alt || ''}
                             loading="lazy"
                             referrerPolicy="no-referrer"
-                            onError={(e) => {
-                              const target = e.currentTarget;
-                              target.style.display = 'none';
-                              const parent = target.parentElement;
-                              if (parent && !parent.querySelector('.img-fallback-tile')) {
-                                const fallback = document.createElement('div');
-                                fallback.className = 'img-fallback-tile w-full h-full flex flex-col items-center justify-center p-2 text-center bg-neutral-950/90 text-neutral-400';
-                                fallback.innerHTML = `<span style="font-size:10px; font-weight:bold; color:#ffffff; text-transform:uppercase;">${item.type || 'IMG'}</span><span style="font-size:9px; opacity:0.7; margin-top:2px;">${item.width ? item.width + 'x' + item.height : 'Protegido'}</span>`;
-                                parent.appendChild(fallback);
-                              }
-                            }}
+                            onError={(e) => handleThumbError(e, item)}
                             className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                           />
                         )}
 
                         {/* Top-Left: Type or Domain Chip */}
                         <div className="absolute top-2.5 left-2.5 z-10 px-2 py-0.5 rounded-full bg-black/60 backdrop-blur-md border border-white/10 text-[9px] font-mono font-medium text-zinc-300 uppercase tracking-wider shadow-sm flex items-center gap-1">
-                          {item.type === 'video' ? 'MP4' : item.type === 'gif' ? 'GIF' : (item.src.includes('.svg') || item.type === 'svg') ? 'SVG' : 'IMG'}
+                          {item.type === 'video' ? (/\.m3u8(\?|#|$)/i.test(item.src) ? 'HLS' : 'MP4') : item.type === 'gif' ? 'GIF' : (item.src.includes('.svg') || item.type === 'svg') ? 'SVG' : 'IMG'}
                         </div>
 
                         {/* Top-Right: Circular Checkbox Pill & Quick Wand Action */}

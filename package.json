@@ -15,6 +15,7 @@
     "bench:svg-integrity": "node tests/e2e/svg-integrity-benchmark.mjs",
     "bench:phash": "node tests/e2e/phash-benchmark.mjs 1000",
     "test:e2e": "node tests/e2e/extension-real-sites.mjs",
+    "test:e2e-thumbs": "node tests/e2e/dock-thumbnails-fixture.mjs",
     "eval:ai": "npx tsx scripts/eval-ai-pipeline.ts",
     "eval:stats": "npx tsx scripts/eval-dossier-statistical.ts",
     "eval:audit": "npx tsx scripts/eval-comprehensive-audit.ts",
