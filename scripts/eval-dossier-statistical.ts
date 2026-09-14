@@ -154,7 +154,8 @@ async function runStatisticalEvaluation() {
 
       if (vecResp.ok) {
         const vecData: any = await vecResp.json();
-        if (vecData.imageVector?.pHash && vecData.imageVector.pHash.length === 16) {
+        // pHash nao e calculado no servidor; mede-se a impressao digital real (SHA-256 dos bytes).
+        if (typeof vecData.sha256 === 'string' && /^[0-9a-f]{64}$/.test(vecData.sha256)) {
           validVectors++;
         }
       }

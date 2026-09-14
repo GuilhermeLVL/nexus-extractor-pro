@@ -241,10 +241,22 @@ export interface AiAnalysisData {
   trace?: any;
 }
 
+/** Origem de cada dado do dossie: evidencia coletada ou inferencia de modelo. */
+export type DossierDataOrigin = 'page-context' | 'scraped-source' | 'wikipedia' | 'ai-inference';
+
 export interface NexusOriginDossier {
+  success?: boolean;
+  /** true somente quando o Gemini respondeu de fato. */
+  aiUsed?: boolean;
+  aiModel?: string;
+  aiError?: string;
+  source?: string;
+  latencyMs?: number;
   entityName: string;
+  /** Como a entidade foi identificada (ex.: primeiro resultado da Wikipedia). */
+  entityBasis?: string;
   contextSummary: string;
-  category: string;
+  category?: string;
   mediaFormat?: 'image' | 'video' | 'gif' | 'svg' | 'canvas';
   detectedText?: string[];
   earliestDateEstimate?: string;
@@ -254,6 +266,7 @@ export interface NexusOriginDossier {
     event: string;
     description: string;
     sourceType?: 'original' | 'remaster' | 'viral' | 'current';
+    origin?: DossierDataOrigin;
   }[];
   crossPlatformFootprint: {
     platform: string;
@@ -266,20 +279,28 @@ export interface NexusOriginDossier {
     overallTone: string;
     summaryText: string;
     topicClusters: CommentTopicCluster[];
+    origin?: DossierDataOrigin;
   };
   audienceProfiles?: AudienceProfile[];
   curatedComments?: AnalyzedComment[];
   scrapedSources?: ScrapedSourceData[];
   imageVector?: ImageVectorData;
-  forensicMetadata: {
-    aspectRatio: string;
-    dimensions: string;
-    pHashEstimate: string;
-    verdict: string;
-    colorPalette: string[];
+  forensicMetadata?: {
+    aspectRatio?: string;
+    dimensions?: string;
+    sha256?: string;
+    mimeType?: string;
+    byteLength?: number;
+    pHashEstimate?: string;
+    verdict?: string;
+    colorPalette?: string[];
+    paletteOrigin?: 'ai-vision';
   };
+  knowledge?: { entityName: string; description: string; extract: string; url: string; language: 'pt' | 'en' };
+  /** Campos que nao puderam ser obtidos, com o motivo. */
+  unavailable?: { field: string; reason: string }[];
   markdownDossier: string;
-  directSearchLinks: {
+  directSearchLinks?: {
     googleLens: string;
     tineye: string;
     yandex: string;

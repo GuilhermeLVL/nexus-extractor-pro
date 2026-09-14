@@ -49,26 +49,60 @@ import {
   createBrowserAIProvider,
   BrowserAIProvider,
   BrowserAICapabilities,
+  RemoteFallbackProvider,
 } from '../../services/ai/BrowserAIProvider';
 
 export interface DossierSidePanelProps {
   onClose?: () => void;
   isStandalone?: boolean;
+  /** Texto enviado pelo menu de contexto ("selecao"); cada novo nonce gera nova captura. */
+  initialText?: string;
+  initialTextNonce?: number;
 }
 
 type TabKey = 'capture' | 'understand' | 'extract' | 'investigate' | 'dossier' | 'settings';
 
-export const DossierSidePanel: React.FC<DossierSidePanelProps> = ({ onClose, isStandalone }) => {
+const LOCAL_ONLY_STORAGE = 'nexus_dossier_local_only';
+
+const normalizeForMatch = (s: string) => s.toLowerCase().replace(/\s+/g, ' ').trim();
+
+/** Liga um trecho citado pela IA as evidencias literais capturadas. */
+export function findEvidenceIds(quote: string | undefined, evidence: Evidence[]): string[] {
+  const q = normalizeForMatch(quote || '');
+  if (q.length < 12) return [];
+  return evidence.filter((ev) => normalizeForMatch(ev.quote).includes(q)).map((ev) => ev.id);
+}
+
+export const DossierSidePanel: React.FC<DossierSidePanelProps> = ({ onClose, isStandalone, initialText, initialTextNonce }) => {
   const [activeTab, setActiveTab] = useState<TabKey>('capture');
   const [isProcessing, setIsProcessing] = useState<boolean>(false);
   const [processingStatus, setProcessingStatus] = useState<string>('');
   const [toastMessage, setToastMessage] = useState<string | null>(null);
 
-  // Provedor de IA e Capacidades
-  const [aiProvider] = useState<BrowserAIProvider>(() => createBrowserAIProvider('auto'));
+  // Provedor de IA: "somente local" nunca envia conteudo ao servidor.
+  const [privacyLocalOnly, setPrivacyLocalOnly] = useState<boolean>(() => {
+    try {
+      return localStorage.getItem(LOCAL_ONLY_STORAGE) === 'true';
+    } catch {
+      return false;
+    }
+  });
+  const aiProvider = useMemo<BrowserAIProvider>(
+    () => createBrowserAIProvider(privacyLocalOnly ? 'local-only' : 'auto'),
+    [privacyLocalOnly]
+  );
   const [capabilities, setCapabilities] = useState<BrowserAICapabilities | null>(null);
   const [aiAvailability, setAiAvailability] = useState<AIAvailability>('unavailable');
-  const [privacyLocalOnly, setPrivacyLocalOnly] = useState<boolean>(true);
+  const [localAvailability, setLocalAvailability] = useState<AIAvailability>('unsupported');
+  const [serverAvailability, setServerAvailability] = useState<AIAvailability>('unsupported');
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(LOCAL_ONLY_STORAGE, String(privacyLocalOnly));
+    } catch {
+      // armazenamento indisponivel
+    }
+  }, [privacyLocalOnly]);
 
   // Estado do Dossie Atual
   const [dossier, setDossier] = useState<Dossier>(() => {
@@ -107,14 +141,21 @@ export const DossierSidePanel: React.FC<DossierSidePanelProps> = ({ onClose, isS
     let isMounted = true;
     async function checkCaps() {
       try {
-        const caps = await aiProvider.getCapabilities();
-        const avail = await aiProvider.getAvailability('prompt');
+        const localProvider = createBrowserAIProvider('local-only');
+        const [caps, avail, localAvail, serverAvail] = await Promise.all([
+          aiProvider.getCapabilities(),
+          aiProvider.getAvailability('prompt'),
+          localProvider.getAvailability('prompt'),
+          privacyLocalOnly ? Promise.resolve<AIAvailability>('unsupported') : new RemoteFallbackProvider().getAvailability(),
+        ]);
         if (isMounted) {
           setCapabilities(caps);
           setAiAvailability(avail);
+          setLocalAvailability(localAvail);
+          setServerAvailability(serverAvail);
         }
       } catch {
-        if (isMounted) setAiAvailability('unavailable');
+        if (isMounted) setAiAvailability('error');
       }
     }
     checkCaps();
@@ -187,14 +228,31 @@ export const DossierSidePanel: React.FC<DossierSidePanelProps> = ({ onClose, isS
         } catch {}
       }
 
-      // 3. Fallback local para testes e landing page
+      // 3. Captura do proprio documento somente fora da extensao (web app).
+      //    Dentro da extensao isso capturaria o texto do painel, nao da pagina.
+      const inExtension = typeof window !== 'undefined' && window.location.protocol === 'chrome-extension:';
       if (!payload) {
+        if (inExtension) {
+          showToast('Nao foi possivel capturar a aba ativa. Recarregue a pagina (o script da extensao pode nao estar carregado) e tente de novo.');
+          return;
+        }
         payload = await captureCurrentPage(method);
       }
 
+      await ingestPayload(payload, method);
+    } catch (err: any) {
+      showToast(`Falha na captura: ${err.message || 'Erro desconhecido'}`);
+    } finally {
+      setIsProcessing(false);
+      setProcessingStatus('');
+    }
+  };
+
+  // Registra a captura como Source + Evidences no dossie
+  const ingestPayload = async (payload: CapturedPagePayload, method: CaptureMethod) => {
+    {
       if (!payload.content || payload.content.length < 15) {
         showToast('Nenhum texto util identificado na pagina ou selecao.');
-        setIsProcessing(false);
         return;
       }
 
@@ -237,13 +295,33 @@ export const DossierSidePanel: React.FC<DossierSidePanelProps> = ({ onClose, isS
 
       showToast(`Conteudo capturado com sucesso (${payload.cleanParagraphs.length} paragrafos).`);
       setActiveTab('understand');
-    } catch (err: any) {
-      showToast(`Falha na captura: ${err.message || 'Erro desconhecido'}`);
-    } finally {
-      setIsProcessing(false);
-      setProcessingStatus('');
     }
   };
+
+  // Texto recebido do menu de contexto vira uma captura do tipo "selecao"
+  useEffect(() => {
+    const text = (initialText || '').trim();
+    if (!text) return;
+    const paragraphs = text.split(/\n{2,}|\r\n\r\n/).map((p) => p.trim()).filter(Boolean);
+    ingestPayload(
+      {
+        title: text.length > 60 ? `${text.slice(0, 60)}...` : text,
+        domain: 'selecao',
+        url: '',
+        content: text,
+        cleanParagraphs: paragraphs.length > 0 ? paragraphs : [text],
+        headings: [],
+        links: [],
+        tables: [],
+        images: [],
+        sourceQuality: 'unknown',
+        captureMethod: 'selection',
+        capturedAt: new Date().toISOString(),
+      },
+      'selection'
+    ).catch((err) => showToast(`Falha ao registrar selecao: ${err?.message || err}`));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [initialText, initialTextNonce]);
 
   // Gerar resumo no nivel escolhido
   const handleGenerateSummary = async () => {
@@ -336,51 +414,50 @@ ${currentCapture.content.slice(0, 10000)}
         },
       };
 
-      let parsed: any;
-      try {
-        parsed = await aiProvider.prompt(
-          {
-            systemPrompt: 'Voce e um analista documental estrito. Nao use emojis. Retorne apenas JSON valido.',
-            prompt: promptText,
-          },
-          schema
-        );
-      } catch {
-        // Heuristica local defensiva se modelo falhar
-        parsed = {
-          entities: [
-            { name: currentCapture.author || currentCapture.domain, type: 'organization', mentionsCount: 1 },
-          ],
-          claims: [
-            {
-              text: currentCapture.cleanParagraphs[0] || 'Afirmacao extraida da fonte.',
-              origin: 'source',
-              confidence: 0.95,
-              quote: currentCapture.cleanParagraphs[0] || '',
-            },
-          ],
-        };
-      }
+      // Sem fallback inventado: se a IA falhar, o erro chega ao usuario.
+      const parsed: any = await aiProvider.prompt(
+        {
+          systemPrompt: 'Voce e um analista documental estrito. Nao use emojis. Retorne apenas JSON valido.',
+          prompt: promptText,
+        },
+        schema
+      );
 
-      const activeSourceId = dossier.sources[dossier.sources.length - 1]?.id || 'src_0';
+      const activeSource = dossier.sources[dossier.sources.length - 1];
+      const sourceEvidence = dossier.evidence.filter((ev) => !activeSource || ev.sourceId === activeSource.id);
+      const validEntityTypes: Entity['type'][] = ['person', 'organization', 'location', 'date', 'technology', 'product', 'value'];
 
-      const newClaims: Claim[] = (parsed.claims || []).map((c: any, idx: number) => ({
-        id: `clm_${Date.now()}_${idx}`,
-        text: c.text,
-        sourceIds: [activeSourceId],
-        evidenceIds: [],
-        origin: c.origin === 'inference' ? 'inference' : 'source',
-        confidence: typeof c.confidence === 'number' ? c.confidence : 0.85,
-        verificationStatus: 'supported',
-      }));
+      const newClaims: Claim[] = (Array.isArray(parsed?.claims) ? parsed.claims : [])
+        .filter((c: any) => typeof c?.text === 'string' && c.text.trim())
+        .map((c: any, idx: number) => {
+          const evidenceIds = findEvidenceIds(c.quote, sourceEvidence);
+          return {
+            id: `clm_${Date.now()}_${idx}`,
+            text: c.text,
+            sourceIds: activeSource ? [activeSource.id] : [],
+            evidenceIds,
+            origin: c.origin === 'inference' ? 'inference' : 'source',
+            // Confianca declarada pelo modelo; 0 quando ausente.
+            confidence: typeof c.confidence === 'number' ? Math.max(0, Math.min(1, c.confidence)) : 0,
+            // "supported" somente quando o trecho citado existe literalmente na captura.
+            verificationStatus: evidenceIds.length > 0 ? 'supported' : 'unverified',
+          } as Claim;
+        });
 
-      const newEntities: Entity[] = (parsed.entities || []).map((e: any, idx: number) => ({
-        id: `ent_${Date.now()}_${idx}`,
-        name: e.name,
-        type: e.type || 'organization',
-        evidenceIds: [],
-        mentionsCount: e.mentionsCount || 1,
-      }));
+      const newEntities: Entity[] = (Array.isArray(parsed?.entities) ? parsed.entities : [])
+        .filter((e: any) => typeof e?.name === 'string' && e.name.trim())
+        .map((e: any, idx: number) => {
+          const evidenceIds = sourceEvidence
+            .filter((ev) => normalizeForMatch(ev.quote).includes(normalizeForMatch(e.name)))
+            .map((ev) => ev.id);
+          return {
+            id: `ent_${Date.now()}_${idx}`,
+            name: e.name,
+            type: validEntityTypes.includes(e.type) ? e.type : 'organization',
+            evidenceIds,
+            mentionsCount: evidenceIds.length,
+          } as Entity;
+        });
 
       setDossier((prev) => ({
         ...prev,
@@ -484,10 +561,10 @@ ${currentCapture.content.slice(0, 10000)}
     }
 
     if (dossier.claims.length > 0) {
-      lines.push('## Afirmacoes e Fatos Verificados');
+      lines.push('## Afirmacoes Extraidas');
       dossier.claims.forEach((c) => {
         lines.push(`- **[${c.origin.toUpperCase()}]** ${c.text}`);
-        lines.push(`  - Status: ${c.verificationStatus} | Confianca: ${(c.confidence * 100).toFixed(0)}%`);
+        lines.push(`  - Status: ${c.verificationStatus} | Evidencias: ${c.evidenceIds.length} | Confianca declarada pelo modelo: ${(c.confidence * 100).toFixed(0)}%`);
       });
       lines.push('');
     }
@@ -575,9 +652,11 @@ ${currentCapture.content.slice(0, 10000)}
                 ? 'bg-[#78350f] text-[#fcd34d] border-[#d97706]'
                 : 'bg-[#1e293b] text-[#94a3b8] border-[#334155]'
             }`}
-            title="Disponibilidade da IA on-device"
+            title={`IA local: ${localAvailability} | Servidor: ${privacyLocalOnly ? 'desativado (somente local)' : serverAvailability}`}
           >
-            {aiAvailability === 'available' ? 'IA Local Pronta' : aiAvailability === 'downloadable' ? 'IA Baixavel' : 'Modo Remoto / Manual'}
+            {aiAvailability === 'available'
+              ? localAvailability === 'available' ? 'IA local pronta' : 'IA via servidor'
+              : localAvailability === 'downloadable' ? 'IA local baixavel' : 'IA indisponivel'}
           </span>
 
           {onClose && (
@@ -987,7 +1066,10 @@ ${currentCapture.content.slice(0, 10000)}
                     <span className="px-1.5 py-0.5 rounded bg-[#1e293b] text-[#38bdf8] uppercase">
                       Origem: {claim.origin === 'source' ? 'Extraido da Fonte' : 'Inferido pela IA'}
                     </span>
-                    <span className="text-[#34d399]">Confianca: {(claim.confidence * 100).toFixed(0)}%</span>
+                    <span className={claim.verificationStatus === 'supported' ? 'text-[#34d399]' : 'text-[#fbbf24]'}>
+                      {claim.verificationStatus === 'supported' ? 'Trecho localizado na fonte' : 'Sem trecho correspondente'}
+                      {' • '}Confianca do modelo: {(claim.confidence * 100).toFixed(0)}%
+                    </span>
                   </div>
                   <div className="text-xs text-white leading-relaxed font-sans">{claim.text}</div>
                 </div>
@@ -1022,8 +1104,10 @@ ${currentCapture.content.slice(0, 10000)}
 
               <div className="flex items-center justify-between pt-1">
                 <div>
-                  <div className="text-xs font-semibold text-white">Privacidade Local-First</div>
-                  <div className="text-[10px] text-[#94a3b8]">Processar exclusivamente no hardware deste dispositivo</div>
+                  <div className="text-xs font-semibold text-white">Somente IA local</div>
+                  <div className="text-[10px] text-[#94a3b8]">
+                    Nunca envia o conteudo capturado ao servidor Nexus. Sem Built-in AI no navegador, resumo, extracao e perguntas ficam indisponiveis.
+                  </div>
                 </div>
                 <input
                   type="checkbox"
@@ -1059,6 +1143,22 @@ ${currentCapture.content.slice(0, 10000)}
                   <span className="text-[#94a3b8]">Navegador Microsoft Edge:</span>
                   <span className={capabilities?.isEdge ? 'text-[#38bdf8]' : 'text-[#94a3b8]'}>
                     {capabilities?.isEdge ? 'Sim (Edge)' : 'Nao (Chromium/Chrome)'}
+                  </span>
+                </div>
+                <div className="flex justify-between">
+                  <span className="text-[#94a3b8]">Modelo local (LanguageModel):</span>
+                  <span className={localAvailability === 'available' ? 'text-[#34d399]' : 'text-[#fbbf24]'}>{localAvailability}</span>
+                </div>
+                <div className="flex justify-between">
+                  <span className="text-[#94a3b8]">Servidor Nexus (Gemini):</span>
+                  <span className={serverAvailability === 'available' ? 'text-[#34d399]' : 'text-[#fbbf24]'}>
+                    {privacyLocalOnly
+                      ? 'desativado'
+                      : serverAvailability === 'unavailable'
+                        ? 'sem GEMINI_API_KEY'
+                        : serverAvailability === 'error'
+                          ? 'inacessivel'
+                          : serverAvailability}
                   </span>
                 </div>
               </div>

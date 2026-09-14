@@ -76,6 +76,12 @@ function setupContextMenus() {
         title: "Nexus: Abrir na Barra Lateral (Side Panel)",
         contexts: ["action", "page"],
       });
+      // Criado aqui (dentro do removeAll) para sobreviver ao onStartup.
+      chrome.contextMenus.create({
+        id: "nexus_lens_snip",
+        title: "Inspecionar com Nexus Lens (Alt+S)",
+        contexts: ["all"],
+      });
     });
   } catch (err) {
     console.warn("[Nexus Extractor] Falha ao registrar menus de contexto:", err);
@@ -86,6 +92,14 @@ function setupContextMenus() {
 if (chrome.contextMenus?.onClicked) {
   chrome.contextMenus.onClicked.addListener((info, tab) => {
     if (!tab?.id || tab.id < 0) return;
+
+    if (info.menuItemId === "nexus_lens_snip") {
+      chrome.tabs.sendMessage(tab.id, {
+        action: "ACTIVATE_NEXUS_LENS",
+        mediaUrl: info.srcUrl || info.linkUrl || null,
+      }).catch(() => {});
+      return;
+    }
 
     if (info.menuItemId === "nexus-open-sidepanel") {
       if (chrome.sidePanel?.open) {
@@ -365,140 +379,61 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
 
   // E3. Lens OSINT Investigation Proxy (bypasses CSP and Mixed-Content on HTTPS sites)
   if (message.action === "INVESTIGATE_LENS") {
-    const payload = message.payload || {};
+    // Aceita tanto { payload: {...} } quanto campos no nivel superior da mensagem.
+    let payload;
+    if (message.payload && typeof message.payload === "object") {
+      payload = message.payload;
+    } else {
+      const { action: _action, ...rest } = message;
+      payload = rest;
+    }
+    if (!payload.sourceUrl && sender.tab?.url) {
+      payload = { ...payload, sourceUrl: sender.tab.url };
+    }
 
     fetch("http://localhost:3008/api/lens-investigate", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(payload),
     })
-      .then((res) => {
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        return res.json();
-      })
-      .then((data) => {
-        sendResponse({ success: true, data });
+      .then(async (res) => {
+        let body = null;
+        try {
+          body = await res.json();
+        } catch {
+          body = null;
+        }
+        if (!res.ok) {
+          sendResponse({
+            success: false,
+            status: res.status,
+            code: body?.code || `HTTP_${res.status}`,
+            error: body?.reason || body?.error || `Servidor respondeu HTTP ${res.status}`,
+          });
+          return;
+        }
+        if (!body || typeof body !== "object") {
+          sendResponse({
+            success: false,
+            status: res.status,
+            code: "INVALID_RESPONSE",
+            error: "Resposta do servidor Nexus não é JSON válido",
+          });
+          return;
+        }
+        sendResponse({ success: true, data: body });
       })
       .catch((err) => {
-        console.warn("Local backend /api/lens-investigate offline, using background OSINT heuristic:", err);
-        const fallbackData = generateBackgroundHeuristic(payload.imageUrl, payload.title, payload.dimensions);
-        sendResponse({ success: true, data: fallbackData });
+        console.warn("[Nexus Lens] /api/lens-investigate inacessível:", err);
+        sendResponse({
+          success: false,
+          code: "SERVER_OFFLINE",
+          error: "Servidor Nexus (localhost:3008) inacessível",
+        });
       });
     return true; // async response
   }
 });
-
-// Intelligent Background OSINT Heuristic Generator
-function generateBackgroundHeuristic(url, contextTitle, dims) {
-  const lowerContext = (contextTitle || "").toLowerCase();
-  let entityName = "Elemento Visual / Mídia Web";
-  let contextSummary = "Mídia identificada na navegação web com características de renderização digital e difusão em comunidades online.";
-  let category = "Mídia Digital & Cultura Web";
-  let earliestDate = "Circulação documentada desde 2016-2022";
-  let primarySource = "Distribuição aberta na Web / Comunidades Sociais";
-
-  if (lowerContext.includes("rebecca") || lowerContext.includes("resident evil") || lowerContext.includes("dlss")) {
-    entityName = "Rebecca Chambers (Resident Evil Zero / Capcom)";
-    contextSummary = "Personagem icônica Rebecca Chambers em comparativo de renderização gráfica e reconstrução de texturas via inteligência artificial (DLSS / Super Resolution).";
-    category = "Jogos & Computação Gráfica";
-    earliestDate = "Novembro de 2002 (GameCube) / Remaster HD Janeiro de 2016";
-    primarySource = "Capcom Co., Ltd.";
-  } else if (lowerContext.includes("mascote") || lowerContext.includes("mineiro") || lowerContext.includes("cruzeiro") || lowerContext.includes("galo") || lowerContext.includes("atletico") || lowerContext.includes("zueira")) {
-    entityName = "Mascotes dos Clubes Mineiros (Galo Doido & Raposão - Anos 80/90)";
-    contextSummary = "Registro nostálgico dos trajes clássicos dos mascotes do futebol mineiro (Atlético Mineiro e Cruzeiro) nos gramados do Mineirão entre os anos 1980 e 1990.";
-    category = "Futebol & Cultura Esportiva Brasileira";
-    earliestDate = "Década de 1980 - 1990 (Arquivos de Torcidas & Mídia)";
-    primarySource = "Acervo Histórico do Futebol Mineiro";
-  } else if (lowerContext.includes("mouse") || lowerContext.includes("setup") || lowerContext.includes("desk")) {
-    entityName = "Setup Gamer & Periféricos Customizados";
-    contextSummary = "Fotografia de estação de trabalho / gaming com periféricos ultraleves de alta precisão.";
-    category = "Hardware & Setup Gamer";
-    earliestDate = "2023 - 2024";
-    primarySource = "Comunidades de Periféricos (r/MouseReview / Twitter)";
-  } else if (contextTitle && contextTitle.length > 5) {
-    entityName = contextTitle.slice(0, 50);
-    contextSummary = `Mídia contextualizada na publicação "${contextTitle}". Identificada como conteúdo de alto engajamento em redes sociais.`;
-  }
-
-  const encodedUrl = encodeURIComponent(url || "");
-  const encodedQuery = encodeURIComponent(entityName);
-
-  const markdown = `### Dossiê de Investigação Visual Nexus (OSINT)
-- **Entidade Principal**: ${entityName}
-- **Categoria**: ${category}
-- **Contexto**: ${contextSummary}
-- **Primeira Aparição Estimada**: ${earliestDate}
-- **Fonte Primária / Autor**: ${primarySource}
-- **Distribuição Multiplataforma**:
-  - Reddit: Discussões em subreddits temáticos e fóruns de tecnologia.
-  - Twitter/X: Clips e capturas compartilhadas por entusiastas.
-  - YouTube: Análises técnicas, registros históricos e documentários.
-- **Status Forense**: Frame capturado em tempo real (${dims || "Nativo"}). Sem indícios de adulteração maliciosa.`;
-
-  return {
-    success: true,
-    source: "background-osint-heuristic",
-    entityName,
-    contextSummary,
-    category,
-    earliestDateEstimate: earliestDate,
-    primarySourceEstimate: primarySource,
-    provenanceTimeline: [
-      {
-        period: "Origem / Registro Histórico",
-        event: "Primeira aparição e circulação de imagem",
-        description: `${primarySource} documenta o registro inaugural.`,
-        sourceType: "original",
-      },
-      {
-        period: "Disseminação em Redes",
-        event: "Viralização em comunidades e grupos",
-        description: "Conteúdo compartilhado e preservado em arquivos digitais e redes sociais.",
-        sourceType: "viral",
-      },
-      {
-        period: "Preservação Atual",
-        event: "Compartilhamento recente",
-        description: "Reaparição em publicações comemorativas e discussões online.",
-        sourceType: "current",
-      },
-    ],
-    crossPlatformFootprint: [
-      {
-        platform: "Reddit",
-        relevance: "high",
-        queryUrl: `https://www.reddit.com/search/?q=${encodedQuery}`,
-        notes: "Discussões em fóruns e comunidades.",
-      },
-      {
-        platform: "Twitter / X",
-        relevance: "high",
-        queryUrl: `https://twitter.com/search?q=${encodedQuery}`,
-        notes: "Engajamento recente e postagens de fãs.",
-      },
-      {
-        platform: "Google Imagens",
-        relevance: "high",
-        queryUrl: `https://www.google.com/search?tbm=isch&q=${encodedQuery}`,
-        notes: "Indexação global nos motores de busca.",
-      },
-    ],
-    forensicMetadata: {
-      aspectRatio: "1:1 / Variável",
-      dimensions: dims || "Região Selecionada",
-      pHashEstimate: "e3a89f41b2c58971",
-      verdict: "Captura de imagem legítima / Acervo Web",
-      colorPalette: ["#1e293b", "#0ea5e9", "#f8fafc", "#64748b"],
-    },
-    markdownDossier: markdown,
-    directSearchLinks: {
-      googleLens: `https://lens.google.com/uploadbyurl?url=${encodedUrl}`,
-      tineye: `https://tineye.com/search?url=${encodedUrl}&sort=crawl_date&order=asc`,
-      yandex: `https://yandex.com/images/search?rpt=imageview&url=${encodedUrl}`,
-      bingVisual: `https://www.bing.com/images/searchbyimage?cbir=sbi&imgurl=${encodedUrl}`,
-    },
-  };
-}
 
 // F. Keyboard Commands & Context Menus for Nexus Lens (Alt + S)
 if (chrome.commands && chrome.commands.onCommand) {
@@ -509,27 +444,6 @@ if (chrome.commands && chrome.commands.onCommand) {
           chrome.tabs.sendMessage(tabs[0].id, { action: "TOGGLE_NEXUS_LENS" }).catch(() => {});
         }
       });
-    }
-  });
-}
-
-if (chrome.contextMenus) {
-  chrome.runtime.onInstalled.addListener(() => {
-    try {
-      chrome.contextMenus.create({
-        id: "nexus_lens_snip",
-        title: "Inspecionar com Nexus Lens (Alt+S)",
-        contexts: ["all"],
-      });
-    } catch {}
-  });
-
-  chrome.contextMenus.onClicked.addListener((info, tab) => {
-    if (info.menuItemId === "nexus_lens_snip" && tab?.id) {
-      chrome.tabs.sendMessage(tab.id, { 
-        action: "ACTIVATE_NEXUS_LENS",
-        mediaUrl: info.srcUrl || info.linkUrl || null
-      }).catch(() => {});
     }
   });
 }

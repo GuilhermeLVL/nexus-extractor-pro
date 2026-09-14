@@ -14,8 +14,8 @@
  * Regra estrita: Zero emojis.
  */
 
-import { extractFromSpecializedPlatform } from '../src/services/capture/socialAndMediaPlatformAdapters';
-import { extractMainContentFromDoc } from '../src/services/capture/pageContentExtractor';
+import { extractFromSpecializedPlatform, matchesHost } from '../src/services/capture/socialAndMediaPlatformAdapters';
+import { extractMainContentFromDoc, extractPageMetadata } from '../src/services/capture/pageContentExtractor';
 
 // Mock minimalista de elemento DOM com suporte aos seletores necessarios
 class MockElement {
@@ -47,8 +47,18 @@ class MockElement {
     if (name === 'href') this.href = val;
   }
 
+  public parent: MockElement | null = null;
+
   appendChild(child: MockElement): void {
+    child.parent = this;
     this.children.push(child);
+  }
+
+  remove(): void {
+    if (this.parent) {
+      this.parent.children = this.parent.children.filter((c) => c !== this);
+      this.parent = null;
+    }
   }
 
   querySelector(selector: string): MockElement | null {
@@ -153,10 +163,13 @@ class MockDocument {
   }
 }
 
+let passCount = 0;
+
 function assert(condition: boolean, message: string) {
   if (!condition) {
     throw new Error(`[FALHA] ${message}`);
   }
+  passCount++;
   console.log(`  [PASS] ${message}`);
 }
 
@@ -335,8 +348,59 @@ async function runRealPlatformTests() {
   assert(fullExtracted.cleanParagraphs.length > 0, 'Integracao com extractMainContentFromDoc retornou paragrafos limpos');
   assert(fullExtracted.images.length > 0, 'Integracao retornou midias extraidas');
 
+  // [8] Correspondencia exata de dominio (sem falso positivo por substring)
+  console.log('\n[8] Testando correspondencia exata de hostname...');
+  assert(matchesHost('x.com', 'x.com') === true, 'matchesHost: x.com casa com x.com');
+  assert(matchesHost('sub.x.com', 'x.com') === true, 'matchesHost: sub.x.com casa com x.com');
+  assert(matchesHost('mobile.twitter.com', 'twitter.com') === true, 'matchesHost: mobile.twitter.com casa com twitter.com');
+  assert(matchesHost('dropbox.com', 'x.com') === false, 'matchesHost: dropbox.com NAO casa com x.com');
+  assert(matchesHost('www.netflix.com', 'x.com') === false, 'matchesHost: netflix.com NAO casa com x.com');
+  assert(matchesHost('xbox.com', 'x.com') === false, 'matchesHost: xbox.com NAO casa com x.com');
+  assert(matchesHost('notfb.com', 'fb.com') === false, 'matchesHost: notfb.com NAO casa com fb.com');
+
+  for (const falseUrl of ['https://www.dropbox.com/s/abc/file', 'https://www.xbox.com/pt-BR', 'https://www.netflix.com/browse']) {
+    const r = extractFromSpecializedPlatform(twitterDoc as unknown as Document, falseUrl);
+    assert(r === null || r.platformName !== 'X (Twitter)', `${new URL(falseUrl).hostname} nao e tratado como X`);
+  }
+  for (const xUrl of ['https://x.com/a/status/1', 'https://sub.x.com/a/status/1', 'https://twitter.com/a/status/1']) {
+    const r = extractFromSpecializedPlatform(twitterDoc as unknown as Document, xUrl);
+    assert(r?.platformName === 'X (Twitter)', `${new URL(xUrl).hostname} e tratado como X`);
+  }
+
+  // [9] Pagina de artigo com <video> preserva os paragrafos do artigo
+  console.log('\n[9] Testando artigo com <video> embutido...');
+  const articleDoc = new MockDocument('Reportagem sobre preservacao digital');
+  articleDoc.documentElement.setAttribute('lang', 'en-US');
+  const articleEl = new MockElement('article');
+  const articleH1 = new MockElement('h1', {}, 'Reportagem sobre preservacao digital');
+  const articleP1 = new MockElement('p', {}, 'Primeiro paragrafo do artigo com conteudo textual suficiente para ser capturado.');
+  const articleP2 = new MockElement('p', {}, 'Segundo paragrafo do artigo descrevendo a metodologia de coleta de evidencias.');
+  const articleVideo = new MockElement('video', { poster: 'https://cdn.example.com/poster.jpg', src: 'https://cdn.example.com/clip.mp4' });
+  articleEl.appendChild(articleH1);
+  articleEl.appendChild(articleP1);
+  articleEl.appendChild(articleVideo);
+  articleEl.appendChild(articleP2);
+  articleDoc.body.appendChild(articleEl);
+
+  const articleUrl = 'https://news.example.com/2026/09/reportagem';
+  assert(extractFromSpecializedPlatform(articleDoc as unknown as Document, articleUrl) === null, 'Artigo generico com <video> nao e roteado para adaptador especializado');
+  const articleExtracted = extractMainContentFromDoc(articleDoc as unknown as Document, articleUrl);
+  assert(articleExtracted.cleanParagraphs.some((p) => p.startsWith('Primeiro paragrafo do artigo')), 'Primeiro paragrafo do artigo preservado');
+  assert(articleExtracted.cleanParagraphs.some((p) => p.startsWith('Segundo paragrafo do artigo')), 'Segundo paragrafo do artigo preservado');
+  const articleMeta = extractPageMetadata(articleDoc as unknown as Document, articleUrl);
+  assert(articleMeta.language === 'en', 'Idioma detectado de <html lang> (sem forcar pt)');
+  assert(articleMeta.title === 'Reportagem sobre preservacao digital', 'Titulo real preservado');
+
+  // [10] X sem tweets retorna null (extracao generica assume)
+  console.log('\n[10] Testando X sem tweets...');
+  const emptyXDoc = new MockDocument('X');
+  emptyXDoc.body.appendChild(new MockElement('div', {}, 'Carregando...'));
+  assert(extractFromSpecializedPlatform(emptyXDoc as unknown as Document, 'https://x.com/home') === null, 'Adaptador do X retorna null sem tweets');
+  const noLangMeta = extractPageMetadata(emptyXDoc as unknown as Document, 'https://x.com/home');
+  assert(noLangMeta.language === undefined, 'Sem <html lang>, idioma fica indefinido');
+
   console.log('\n========================================================');
-  console.log('TODOS OS 21 CRITERIOS DE PLATAFORMAS REAIS PASSARAM (100%)');
+  console.log(`TODOS OS ${passCount} CRITERIOS DE PLATAFORMAS REAIS PASSARAM`);
   console.log('========================================================\n');
 }
 

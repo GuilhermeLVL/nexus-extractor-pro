@@ -30,6 +30,7 @@ export const UniversalVideoController: React.FC<UniversalVideoControllerProps> =
   const [isTranscribing, setIsTranscribing] = useState<boolean>(false);
   const [transcriptionDone, setTranscriptionDone] = useState<boolean>(false);
   const [hasWebGpu, setHasWebGpu] = useState<boolean>(false);
+  const [transcriptionError, setTranscriptionError] = useState<string | null>(null);
   
   const audioCtxRef = useRef<AudioContext | null>(null);
   const gainNodeRef = useRef<GainNode | null>(null);
@@ -203,9 +204,12 @@ export const UniversalVideoController: React.FC<UniversalVideoControllerProps> =
     webGpuEngine.checkSupport().then(setHasWebGpu).catch(() => setHasWebGpu(false));
   }, []);
 
+  const transcriptionAvailable = webGpuEngine.transcriptionImplemented;
+
   const handleTranscribeWebGpu = async () => {
-    if (!videoElement || isTranscribing) return;
+    if (!videoElement || isTranscribing || !transcriptionAvailable) return;
     setIsTranscribing(true);
+    setTranscriptionError(null);
     try {
       const src = videoElement.currentSrc || videoElement.src || '';
       const res = await webGpuEngine.transcribeAudio(src);
@@ -220,6 +224,8 @@ export const UniversalVideoController: React.FC<UniversalVideoControllerProps> =
       a.download = `nexus_audio_transcricao_${res.engine}.txt`;
       a.click();
     } catch (err) {
+      const message = err instanceof Error ? err.message : 'Falha na transcrição.';
+      setTranscriptionError(message);
       console.error('Falha na transcrição:', err);
     } finally {
       setIsTranscribing(false);
@@ -296,18 +302,25 @@ export const UniversalVideoController: React.FC<UniversalVideoControllerProps> =
       {/* WebGPU Neural Transcriber */}
       <button
         onClick={handleTranscribeWebGpu}
-        disabled={isTranscribing}
-        className={`px-2.5 py-1 rounded-lg border text-[11px] font-semibold flex items-center gap-1 transition-all cursor-pointer ${
-          isTranscribing
-            ? 'bg-zinc-800 border-white/40 text-white animate-pulse'
+        disabled={isTranscribing || !transcriptionAvailable}
+        aria-disabled={isTranscribing || !transcriptionAvailable}
+        className={`px-2.5 py-1 rounded-lg border text-[11px] font-semibold flex items-center gap-1 transition-all ${
+          !transcriptionAvailable
+            ? 'bg-neutral-900 text-neutral-500 border-neutral-800 cursor-not-allowed opacity-60'
+            : isTranscribing
+            ? 'bg-zinc-800 border-white/40 text-white animate-pulse cursor-pointer'
             : transcriptionDone
-            ? 'bg-white text-black font-semibold'
-            : 'bg-neutral-900 hover:bg-neutral-800 text-neutral-200 border-neutral-800'
+            ? 'bg-white text-black font-semibold cursor-pointer'
+            : 'bg-neutral-900 hover:bg-neutral-800 text-neutral-200 border-neutral-800 cursor-pointer'
         }`}
-        title={hasWebGpu ? 'Transcrever Áudio via WebGPU Local (Zero Custo)' : 'Transcrever Áudio (Fallback Cloud Gemini)'}
+        title={
+          !transcriptionAvailable
+            ? `Não implementado: transcrição local (Whisper WebGPU) ainda não existe${hasWebGpu ? '' : ' (WebGPU também não detectado neste navegador)'}`
+            : transcriptionError || 'Transcrever áudio localmente via WebGPU'
+        }
       >
         <Cpu className="w-3 h-3 text-zinc-300" />
-        <span>{isTranscribing ? 'Transcrevendo...' : transcriptionDone ? 'Transcrito!' : hasWebGpu ? 'Whisper WebGPU' : 'Transcrever'}</span>
+        <span>{!transcriptionAvailable ? 'Transcrever (não implementado)' : isTranscribing ? 'Transcrevendo...' : transcriptionDone ? 'Transcrito!' : transcriptionError ? 'Falha na transcrição' : 'Transcrever'}</span>
       </button>
 
       {/* Picture-in-Picture */}

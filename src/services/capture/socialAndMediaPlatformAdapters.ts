@@ -26,7 +26,24 @@ export interface PlatformExtractedData {
 }
 
 /**
- * Tenta extrair conteudo especializado de plataformas conhecidas
+ * Correspondencia exata de dominio: o hostname e o proprio dominio ou um subdominio dele.
+ * Evita falsos positivos de substring (ex.: 'x.com' em dropbox.com, netflix.com, xbox.com).
+ * Espelhado em extension/content.js (matchesHost) — manter em sincronia.
+ */
+export function matchesHost(hostname: string, domain: string): boolean {
+  const h = (hostname || '').toLowerCase().replace(/\.$/, '');
+  const d = (domain || '').toLowerCase();
+  if (!h || !d) return false;
+  return h === d || h.endsWith(`.${d}`);
+}
+
+/**
+ * Tenta extrair conteudo especializado de plataformas conhecidas.
+ * Retorna null quando o dominio nao e reconhecido OU quando o adaptador nao encontrou
+ * conteudo significativo, para que a extracao generica seja executada.
+ *
+ * Paginas genericas com <video> NAO sao roteadas aqui: use extractGenericStreamingData
+ * apenas como complemento quando o texto principal for escasso (ver pageContentExtractor.ts).
  */
 export function extractFromSpecializedPlatform(doc: Document = document, url: string = ''): PlatformExtractedData | null {
   const currentUrl = url || (typeof window !== 'undefined' ? window.location.href : '');
@@ -38,48 +55,43 @@ export function extractFromSpecializedPlatform(doc: Document = document, url: st
   }
 
   // 1. X / Twitter
-  if (hostname.includes('twitter.com') || hostname.includes('x.com')) {
+  if (matchesHost(hostname, 'twitter.com') || matchesHost(hostname, 'x.com')) {
     return extractTwitterData(doc, currentUrl);
   }
 
   // 2. YouTube
-  if (hostname.includes('youtube.com') || hostname.includes('youtu.be')) {
+  if (matchesHost(hostname, 'youtube.com') || matchesHost(hostname, 'youtu.be')) {
     return extractYouTubeData(doc, currentUrl);
   }
 
   // 3. Reddit
-  if (hostname.includes('reddit.com')) {
+  if (matchesHost(hostname, 'reddit.com')) {
     return extractRedditData(doc, currentUrl);
   }
 
   // 4. Instagram
-  if (hostname.includes('instagram.com')) {
+  if (matchesHost(hostname, 'instagram.com')) {
     return extractInstagramData(doc, currentUrl);
   }
 
   // 5. Facebook
-  if (hostname.includes('facebook.com') || hostname.includes('fb.watch') || hostname.includes('fb.com')) {
+  if (matchesHost(hostname, 'facebook.com') || matchesHost(hostname, 'fb.watch') || matchesHost(hostname, 'fb.com')) {
     return extractFacebookData(doc, currentUrl);
   }
 
-  // 6. Pinterest
-  if (hostname.includes('pinterest.com')) {
+  // 6. Pinterest (inclui dominios regionais como pinterest.com.br / br.pinterest.com)
+  if (matchesHost(hostname, 'pinterest.com') || /(^|\.)pinterest\.[a-z.]+$/.test(hostname)) {
     return extractPinterestData(doc, currentUrl);
   }
 
   // 7. Plataformas de Streaming Adulto (Pornhub, etc.)
-  if (hostname.includes('pornhub.com')) {
+  if (matchesHost(hostname, 'pornhub.com')) {
     return extractPornhubData(doc, currentUrl);
   }
 
   // 8. OnlyFans
-  if (hostname.includes('onlyfans.com')) {
+  if (matchesHost(hostname, 'onlyfans.com')) {
     return extractOnlyFansData(doc, currentUrl);
-  }
-
-  // 9. Generic Media / Video Streaming Page (HTML5 video tags with blob or streams)
-  if (doc.querySelector('video') || doc.querySelector('[data-video-player]')) {
-    return extractGenericStreamingData(doc, currentUrl);
   }
 
   return null;
@@ -88,7 +100,7 @@ export function extractFromSpecializedPlatform(doc: Document = document, url: st
 /**
  * Extrator especializado para X / Twitter
  */
-function extractTwitterData(doc: Document, url: string): PlatformExtractedData {
+function extractTwitterData(doc: Document, url: string): PlatformExtractedData | null {
   const tweets = Array.from(doc.querySelectorAll('article[data-testid="tweet"]'));
   const paragraphs: string[] = [];
   const mediaUrls: Array<{ src: string; type: 'img' | 'video'; alt?: string }> = [];
@@ -131,7 +143,12 @@ function extractTwitterData(doc: Document, url: string): PlatformExtractedData {
     }
   });
 
-  const title = mainTweetText ? `Publicacao no X: "${mainTweetText.slice(0, 80)}..."` : 'Publicacao no X (Twitter)';
+  // Sem nenhum tweet com texto: deixar a extracao generica agir
+  if (paragraphs.length === 0) {
+    return null;
+  }
+
+  const title = mainTweetText ? `Publicacao no X: "${mainTweetText.slice(0, 80)}..."` : (doc.title || '').trim();
 
   return {
     isPlatformMatched: true,
@@ -150,10 +167,11 @@ function extractTwitterData(doc: Document, url: string): PlatformExtractedData {
 /**
  * Extrator especializado para YouTube
  */
-function extractYouTubeData(doc: Document, url: string): PlatformExtractedData {
+function extractYouTubeData(doc: Document, url: string): PlatformExtractedData | null {
   // Titulo
   const titleEl = doc.querySelector('h1.ytd-watch-metadata yt-formatted-string, #title h1, h1.title');
-  const title = titleEl?.textContent?.trim() || doc.title.replace(' - YouTube', '').trim() || 'Video do YouTube';
+  const realTitle = titleEl?.textContent?.trim() || '';
+  const title = realTitle || (doc.title || '').replace(/ - YouTube$/, '').trim();
 
   // Canal / Autor
   const channelEl = doc.querySelector('#channel-name a, #owner #text a, ytd-channel-name a');
@@ -166,6 +184,11 @@ function extractYouTubeData(doc: Document, url: string): PlatformExtractedData {
   // Visualizacoes e Data
   const infoEl = doc.querySelector('#info-strings yt-formatted-string, #metadata-line');
   const infoText = infoEl?.textContent?.trim() || '';
+
+  // Nenhum elemento real do player/metadados encontrado (ex.: home, busca, layout alterado)
+  if (!realTitle && !author && !rawDesc && !infoText) {
+    return null;
+  }
 
   // Thumbnail em resolucao maxima
   const mediaUrls: Array<{ src: string; type: 'img' | 'video'; alt?: string }> = [];
@@ -187,7 +210,7 @@ function extractYouTubeData(doc: Document, url: string): PlatformExtractedData {
   }
 
   const paragraphs: string[] = [];
-  paragraphs.push(`Titulo do Video: ${title}`);
+  if (title) paragraphs.push(`Titulo do Video: ${title}`);
   if (author) paragraphs.push(`Canal: ${author}`);
   if (infoText) paragraphs.push(`Informacoes de Transmissao: ${infoText}`);
   if (rawDesc) {
@@ -215,9 +238,10 @@ function extractYouTubeData(doc: Document, url: string): PlatformExtractedData {
 /**
  * Extrator especializado para Reddit
  */
-function extractRedditData(doc: Document, url: string): PlatformExtractedData {
+function extractRedditData(doc: Document, url: string): PlatformExtractedData | null {
   const postTitleEl = doc.querySelector('h1[slot="title"], h1, [data-testid="post-title"]');
-  const title = postTitleEl?.textContent?.trim() || doc.title || 'Discussao do Reddit';
+  const realTitle = postTitleEl?.textContent?.trim() || '';
+  const title = realTitle || (doc.title || '').trim();
 
   const authorEl = doc.querySelector('a[href*="/user/"], [author]');
   const author = authorEl?.textContent?.trim() || undefined;
@@ -226,7 +250,7 @@ function extractRedditData(doc: Document, url: string): PlatformExtractedData {
   const bodyText = postBodyEl?.textContent?.trim() || '';
 
   const paragraphs: string[] = [];
-  paragraphs.push(`Titulo do Topico: ${title}`);
+  if (realTitle) paragraphs.push(`Titulo do Topico: ${realTitle}`);
   if (bodyText) paragraphs.push(`Conteudo do Post: ${bodyText}`);
 
   // Comentarios mais votados
@@ -249,6 +273,10 @@ function extractRedditData(doc: Document, url: string): PlatformExtractedData {
     mediaUrls.push({ src, type: 'img', alt: 'Imagem do Reddit' });
   });
 
+  if (paragraphs.length === 0) {
+    return null;
+  }
+
   return {
     isPlatformMatched: true,
     platformName: 'Reddit',
@@ -265,7 +293,7 @@ function extractRedditData(doc: Document, url: string): PlatformExtractedData {
 /**
  * Extrator especializado para Instagram
  */
-function extractInstagramData(doc: Document, url: string): PlatformExtractedData {
+function extractInstagramData(doc: Document, url: string): PlatformExtractedData | null {
   // Fura o overlay transparente ._aagw comum no Instagram
   const mediaUrls: Array<{ src: string; type: 'img' | 'video'; alt?: string }> = [];
   doc.querySelectorAll('img[src*="cdninstagram.com"], img[src*="fbcdn.net"]').forEach((img) => {
@@ -277,21 +305,24 @@ function extractInstagramData(doc: Document, url: string): PlatformExtractedData
 
   // Legenda do Post
   const captionEl = doc.querySelector('h1, span._aacl, [role="dialog"] ul li span');
-  const caption = captionEl?.textContent?.trim() || doc.title || 'Publicacao no Instagram';
+  const caption = captionEl?.textContent?.trim() || '';
 
   // Autor
   const authorEl = doc.querySelector('header h2, header a, a[class*="username"]');
   const author = authorEl?.textContent?.trim() || undefined;
 
-  const paragraphs: string[] = [
-    `Publicacao de: ${author || 'Perfil do Instagram'}`,
-    `Legenda: ${caption}`,
-  ];
+  if (!caption && !author) {
+    return null;
+  }
+
+  const paragraphs: string[] = [];
+  if (author) paragraphs.push(`Publicacao de: ${author}`);
+  if (caption) paragraphs.push(`Legenda: ${caption}`);
 
   return {
     isPlatformMatched: true,
     platformName: 'Instagram',
-    title: `Post do Instagram por ${author || 'Criador'}`,
+    title: author ? `Post do Instagram por ${author}` : (doc.title || '').trim(),
     author,
     content: paragraphs.join('\n\n'),
     cleanParagraphs: paragraphs,
@@ -304,7 +335,7 @@ function extractInstagramData(doc: Document, url: string): PlatformExtractedData
 /**
  * Extrator especializado para Pinterest
  */
-function extractPinterestData(doc: Document, url: string): PlatformExtractedData {
+function extractPinterestData(doc: Document, url: string): PlatformExtractedData | null {
   const mediaUrls: Array<{ src: string; type: 'img' | 'video'; alt?: string }> = [];
   doc.querySelectorAll('img[src*="pinimg.com"]').forEach((img) => {
     let src = (img as HTMLImageElement).src;
@@ -314,12 +345,18 @@ function extractPinterestData(doc: Document, url: string): PlatformExtractedData
   });
 
   const titleEl = doc.querySelector('h1, [data-test-id="pin-title"]');
-  const title = titleEl?.textContent?.trim() || doc.title || 'Pin do Pinterest';
+  const realTitle = titleEl?.textContent?.trim() || '';
+  const title = realTitle || (doc.title || '').trim();
 
   const descEl = doc.querySelector('[data-test-id="pin-description"], [data-test-id="rich-pin-description"]');
   const desc = descEl?.textContent?.trim() || '';
 
-  const paragraphs = [title, desc].filter(Boolean);
+  const paragraphs = [realTitle, desc].filter(Boolean);
+
+  // Pins sao majoritariamente visuais: aceitar midia sem texto, mas nao retornar vazio
+  if (paragraphs.length === 0 && mediaUrls.length === 0) {
+    return null;
+  }
 
   return {
     isPlatformMatched: true,
@@ -336,7 +373,7 @@ function extractPinterestData(doc: Document, url: string): PlatformExtractedData
 /**
  * Extrator especializado para Facebook
  */
-function extractFacebookData(doc: Document, url: string): PlatformExtractedData {
+function extractFacebookData(doc: Document, url: string): PlatformExtractedData | null {
   const feedPosts = Array.from(doc.querySelectorAll('[role="feed"] [role="article"], div[data-pagelet*="FeedUnit"], div[role="article"]'));
   const paragraphs: string[] = [];
   const mediaUrls: Array<{ src: string; type: 'img' | 'video'; alt?: string }> = [];
@@ -382,15 +419,19 @@ function extractFacebookData(doc: Document, url: string): PlatformExtractedData 
     });
   });
 
-  const title = mainAuthor ? `Publicacoes do Facebook de ${mainAuthor}` : doc.title || 'Feed do Facebook';
+  if (paragraphs.length === 0) {
+    return null;
+  }
+
+  const title = mainAuthor ? `Publicacoes do Facebook de ${mainAuthor}` : (doc.title || '').trim();
 
   return {
     isPlatformMatched: true,
     platformName: 'Facebook',
     title,
     author: mainAuthor || undefined,
-    content: paragraphs.join('\n\n') || doc.title,
-    cleanParagraphs: paragraphs.length > 0 ? paragraphs : [doc.title],
+    content: paragraphs.join('\n\n'),
+    cleanParagraphs: paragraphs,
     headings: [title, 'Publicacoes'],
     mediaUrls,
     links: [{ text: 'Facebook', url }],
@@ -400,9 +441,10 @@ function extractFacebookData(doc: Document, url: string): PlatformExtractedData 
 /**
  * Extrator especializado para plataformas adultas / streaming (Pornhub, etc.)
  */
-function extractPornhubData(doc: Document, url: string): PlatformExtractedData {
+function extractPornhubData(doc: Document, url: string): PlatformExtractedData | null {
   const titleEl = doc.querySelector('h1.inlineFree, h1.title, .title-container h1, .video-wrapper h1');
-  const title = titleEl?.textContent?.trim() || doc.title.replace(' - Pornhub.com', '').trim() || 'Video de Streaming';
+  const realTitle = titleEl?.textContent?.trim() || '';
+  const title = realTitle || (doc.title || '').replace(/ - Pornhub\.com$/, '').trim();
 
   const authorEl = doc.querySelector('.usernameWrap a, a.bolded, .userInfo a, .author a');
   const author = authorEl?.textContent?.trim() || undefined;
@@ -454,8 +496,12 @@ function extractPornhubData(doc: Document, url: string): PlatformExtractedData {
     }
   }
 
+  if (!realTitle && !author && categories.length === 0 && mediaUrls.length === 0) {
+    return null;
+  }
+
   const paragraphs: string[] = [
-    `Titulo: ${title}`,
+    title ? `Titulo: ${title}` : '',
     author ? `Criador / Canal: ${author}` : '',
     views ? `Visualizacoes: ${views}` : '',
     rating ? `Aprovacao: ${rating}` : '',
@@ -478,14 +524,15 @@ function extractPornhubData(doc: Document, url: string): PlatformExtractedData {
 /**
  * Extrator especializado para OnlyFans
  */
-function extractOnlyFansData(doc: Document, url: string): PlatformExtractedData {
+function extractOnlyFansData(doc: Document, url: string): PlatformExtractedData | null {
   const nameEl = doc.querySelector('.b-profile__name, .b-username, h1, .g-user-name');
-  const name = nameEl?.textContent?.trim() || 'Perfil OnlyFans';
+  const name = nameEl?.textContent?.trim() || '';
 
   const bioEl = doc.querySelector('.b-profile__text, .b-user-info__text, .profile-description');
   const bio = bioEl?.textContent?.trim() || '';
 
-  const paragraphs: string[] = [`Perfil: ${name}`];
+  const paragraphs: string[] = [];
+  if (name) paragraphs.push(`Perfil: ${name}`);
   if (bio) paragraphs.push(`Biografia: ${bio}`);
 
   // Posts do feed
@@ -506,28 +553,35 @@ function extractOnlyFansData(doc: Document, url: string): PlatformExtractedData 
     }
   });
 
+  if (paragraphs.length === 0) {
+    return null;
+  }
+
   return {
     isPlatformMatched: true,
     platformName: 'OnlyFans',
-    title: `Perfil OnlyFans: ${name}`,
-    author: name,
+    title: name ? `Perfil OnlyFans: ${name}` : (doc.title || '').trim(),
+    author: name || undefined,
     content: paragraphs.join('\n\n'),
     cleanParagraphs: paragraphs,
-    headings: [name, 'Publicacoes'],
+    headings: [name, 'Publicacoes'].filter(Boolean),
     mediaUrls,
     links: [{ text: 'OnlyFans', url }],
   };
 }
 
 /**
- * Extrator generico para paginas com reprodutores de video e streams
+ * Extrator generico para paginas com reprodutores de video e streams.
+ * Nao e chamado por extractFromSpecializedPlatform: deve ser usado apenas como
+ * complemento/fallback quando a extracao generica do conteudo principal for escassa.
+ * Espelhado no fallback de reprodutor de extension/content.js (extractHostPageForDossier).
  */
-function extractGenericStreamingData(doc: Document, url: string): PlatformExtractedData {
+export function extractGenericStreamingData(doc: Document, url: string): PlatformExtractedData {
   const h1El = doc.querySelector('h1, h2');
-  const title = h1El?.textContent?.trim() || doc.title || 'Pagina de Video e Midia';
+  const title = h1El?.textContent?.trim() || (doc.title || '').trim();
 
   const mediaUrls: Array<{ src: string; type: 'img' | 'video'; alt?: string }> = [];
-  const paragraphs: string[] = [`Titulo: ${title}`];
+  const paragraphs: string[] = title ? [`Titulo: ${title}`] : [];
 
   doc.querySelectorAll('video').forEach((vid, idx) => {
     const poster = vid.poster || '';
@@ -535,10 +589,12 @@ function extractGenericStreamingData(doc: Document, url: string): PlatformExtrac
     if (poster && !poster.startsWith('data:') && !poster.startsWith('blob:')) {
       mediaUrls.push({ src: poster, type: 'img', alt: `Poster do Video ${idx + 1}` });
     }
-    if (src) {
+    if (src && !src.startsWith('blob:')) {
       mediaUrls.push({ src, type: 'video', alt: `Stream do Video ${idx + 1}` });
     }
-    paragraphs.push(`Reprodutor ${idx + 1}: Resolucao ${vid.videoWidth || 'auto'}x${vid.videoHeight || 'auto'}`);
+    if (vid.videoWidth && vid.videoHeight) {
+      paragraphs.push(`Reprodutor ${idx + 1}: Resolucao ${vid.videoWidth}x${vid.videoHeight}`);
+    }
   });
 
   // Metadados da pagina

@@ -149,7 +149,9 @@ async function fetchWikiquoteApi(query: string, lang: 'pt' | 'en' = 'pt'): Promi
       }
     });
 
-    if (!res.ok) return [];
+    if (!res.ok) {
+      throw new Error(`Wikiquote respondeu HTTP ${res.status}`);
+    }
     const data = await res.json();
     const searchResults = data?.query?.search || [];
 
@@ -179,12 +181,27 @@ async function fetchWikiquoteApi(query: string, lang: 'pt' | 'en' = 'pt'): Promi
     return results;
   } catch (err) {
     console.warn('[Wikiquote] Falha ao consultar API MediaWiki:', err);
-    return [];
+    const detail = err instanceof Error ? err.message : String(err);
+    throw new QuoteSearchError(`Não foi possível consultar a Wikiquote (${detail}).`);
+  }
+}
+
+/** Erro de rede/servidor ao consultar fontes remotas de citações. */
+export class QuoteSearchError extends Error {
+  /** Resultados locais que ainda puderam ser encontrados antes da falha remota. */
+  partialResults: QuoteItem[];
+
+  constructor(message: string, partialResults: QuoteItem[] = []) {
+    super(message);
+    this.name = 'QuoteSearchError';
+    this.partialResults = partialResults;
   }
 }
 
 /**
- * Pesquisa citações combinando banco canônico e Wikiquote
+ * Pesquisa citações combinando banco canônico e Wikiquote.
+ * Retorna [] quando nada corresponde (não devolve o acervo como se fosse resultado).
+ * Lança QuoteSearchError (com partialResults locais) se a consulta remota falhar.
  */
 export async function searchQuotes(query: string): Promise<QuoteItem[]> {
   if (!query || query.trim().length === 0) {
@@ -207,20 +224,22 @@ export async function searchQuotes(query: string): Promise<QuoteItem[]> {
     return localMatches;
   }
 
+  let remoteMatches: QuoteItem[];
   try {
-    const remoteMatches = await fetchWikiquoteApi(query, 'pt');
-    const combined = [...localMatches];
-
-    for (const remote of remoteMatches) {
-      if (!combined.some(c => c.author.toLowerCase() === remote.author.toLowerCase())) {
-        combined.push(remote);
-      }
-    }
-
-    return combined.length > 0 ? combined : CANONICAL_QUOTES_DATABASE.slice(0, 6);
-  } catch {
-    return localMatches.length > 0 ? localMatches : CANONICAL_QUOTES_DATABASE.slice(0, 6);
+    remoteMatches = await fetchWikiquoteApi(query, 'pt');
+  } catch (err) {
+    const message = err instanceof Error ? err.message : 'Falha ao consultar a Wikiquote.';
+    throw new QuoteSearchError(message, localMatches);
   }
+
+  const combined = [...localMatches];
+  for (const remote of remoteMatches) {
+    if (!combined.some(c => c.author.toLowerCase() === remote.author.toLowerCase())) {
+      combined.push(remote);
+    }
+  }
+
+  return combined;
 }
 
 /**

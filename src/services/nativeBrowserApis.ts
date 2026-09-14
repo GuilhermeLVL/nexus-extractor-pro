@@ -8,35 +8,14 @@
  * 4. File System Access API (Exportação em lote direta para diretório do sistema)
  */
 
-// Tipagens estendidas para APIs experimentais do Chromium
+import { getBuiltInAIGlobals, normalizeAvailability } from './ai/BrowserAIProvider';
+
+// Tipagens estendidas para APIs experimentais do Chromium.
+// Built-in AI (LanguageModel, Summarizer...) e acessada via getBuiltInAIGlobals.
 declare global {
   interface Window {
     EyeDropper?: new () => {
       open: (options?: { signal?: AbortSignal }) => Promise<{ sRGBHex: string }>;
-    };
-    ai?: {
-      languageModel?: {
-        capabilities: () => Promise<{ available: 'readily' | 'after-download' | 'no' }>;
-        create: (options?: Record<string, unknown>) => Promise<{
-          prompt: (text: string) => Promise<string>;
-          promptStreaming?: (text: string) => AsyncIterable<string>;
-          destroy: () => void;
-        }>;
-      };
-      summarizer?: {
-        capabilities: () => Promise<{ available: 'readily' | 'after-download' | 'no' }>;
-        create: (options?: Record<string, unknown>) => Promise<{
-          summarize: (text: string) => Promise<string>;
-          destroy: () => void;
-        }>;
-      };
-      translator?: {
-        capabilities: () => Promise<{ available: 'readily' | 'after-download' | 'no' }>;
-        create: (options: { sourceLanguage: string; targetLanguage: string }) => Promise<{
-          translate: (text: string) => Promise<string>;
-          destroy: () => void;
-        }>;
-      };
     };
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     SpeechRecognition?: any;
@@ -66,10 +45,16 @@ export async function detectNativeCapabilities(): Promise<NativeCapabilities> {
   const hasWebGpu = typeof navigator !== 'undefined' && 'gpu' in navigator;
 
   let hasGeminiNano = false;
-  if (typeof window !== 'undefined' && window.ai?.languageModel?.capabilities) {
+  if (typeof window !== 'undefined') {
+    const { LanguageModel, legacy } = getBuiltInAIGlobals(window);
     try {
-      const caps = await window.ai.languageModel.capabilities();
-      hasGeminiNano = caps.available === 'readily' || caps.available === 'after-download';
+      const raw = LanguageModel?.availability
+        ? await LanguageModel.availability()
+        : legacy?.languageModel?.capabilities
+          ? (await legacy.languageModel.capabilities())?.available
+          : undefined;
+      const avail = normalizeAvailability(raw);
+      hasGeminiNano = avail === 'available' || avail === 'downloadable' || avail === 'downloading';
     } catch {
       hasGeminiNano = false;
     }
@@ -112,13 +97,17 @@ export async function pickScreenColor(): Promise<string | null> {
  * Executa tarefas de prompt e raciocínio localmente a custo zero de nuvem
  */
 export async function promptOnDeviceAi(promptText: string, systemInstruction?: string): Promise<string | null> {
-  if (typeof window === 'undefined' || !window.ai?.languageModel?.create) {
+  if (typeof window === 'undefined') return null;
+  const { LanguageModel } = getBuiltInAIGlobals(window);
+  if (!LanguageModel?.create) {
     return null;
   }
 
   try {
-    const session = await window.ai.languageModel.create({
-      systemPrompt: systemInstruction || 'Você é um assistente pericial de análise visual e extração de mídias.'
+    const session = await LanguageModel.create({
+      initialPrompts: [
+        { role: 'system', content: systemInstruction || 'Você é um assistente pericial de análise visual e extração de mídias.' },
+      ],
     });
     const result = await session.prompt(promptText);
     session.destroy();

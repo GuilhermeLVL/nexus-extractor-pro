@@ -10,6 +10,9 @@ import {
 import { UnifiedInspectorSheet } from './UnifiedInspectorSheet';
 import { NexusUnifiedDossierModal } from './NexusUnifiedDossierModal';
 import { ArtStudioModal } from './ArtStudioModal';
+import { ArtConverterModal } from './ArtConverterModal';
+import { DevToolsPanel } from './DevToolsPanel';
+import { AssetTreatmentsModal } from './AssetTreatmentsModal';
 import { UniversalVideoController } from './UniversalVideoController';
 import { extractDominantColorsFromSrc } from '../utils/forensicsAndProcessing';
 
@@ -59,6 +62,9 @@ export const LightboxModal: React.FC<LightboxModalProps> = ({
   const [capturedFrameSuccess, setCapturedFrameSuccess] = useState<boolean>(false);
   const [inspectorWorkspace, setInspectorWorkspace] = useState<'user' | 'artist' | 'dev' | 'researcher' | null>(null);
   const [showArtStudio, setShowArtStudio] = useState<boolean>(false);
+  const [showConverter, setShowConverter] = useState<boolean>(false);
+  const [showDevTools, setShowDevTools] = useState<boolean>(false);
+  const [showAssetTreatmentsModal, setShowAssetTreatmentsModal] = useState<boolean>(false);
   const [showReverseSearch, setShowReverseSearch] = useState<boolean>(false);
   const [reverseSearchInitialTab, setReverseSearchInitialTab] = useState<'reverse-search' | 'dossier' | 'community'>('reverse-search');
   const [reverseSearchCategory, setReverseSearchCategory] = useState<'all' | 'web' | 'video' | 'facial' | 'art' | 'community' | 'archive' | 'forensic'>('all');
@@ -138,6 +144,13 @@ export const LightboxModal: React.FC<LightboxModalProps> = ({
   const [showUnmutePrompt, setShowUnmutePrompt] = useState<boolean>(false);
 
   const videoRef = useRef<HTMLVideoElement | null>(null);
+  // Callback ref com estado: garante que o UniversalVideoController receba o elemento
+  // assim que o <video> for montado (videoRef.current durante o render ainda e null).
+  const [videoElement, setVideoElement] = useState<HTMLVideoElement | null>(null);
+  const attachVideoRef = useCallback((el: HTMLVideoElement | null) => {
+    videoRef.current = el;
+    setVideoElement(el);
+  }, []);
 
   const handleCopyImageOrUrl = async () => {
     if (!item?.src) return;
@@ -173,13 +186,8 @@ export const LightboxModal: React.FC<LightboxModalProps> = ({
       const hex = hashArray.map((b) => b.toString(16).padStart(2, '0')).join('');
       setSha256Hash(hex);
     } catch {
-      // Fallback deterministic digest based on URL string
-      let h = 0x811c9dc5;
-      for (let i = 0; i < src.length; i++) {
-        h ^= src.charCodeAt(i);
-        h = Math.imul(h, 0x01000193);
-      }
-      setSha256Hash(`sha256_mock_${Math.abs(h).toString(16).padStart(16, '0')}${Date.now().toString(16).slice(-8)}`);
+      // Sem acesso aos bytes (CORS/rede): nao ha hash real a exibir.
+      setSha256Hash('Hash indisponível (mídia bloqueada por CORS ou rede)');
     }
   }, []);
 
@@ -330,6 +338,18 @@ export const LightboxModal: React.FC<LightboxModalProps> = ({
           setShowArtStudio(false);
           return;
         }
+        if (showConverter) {
+          setShowConverter(false);
+          return;
+        }
+        if (showDevTools) {
+          setShowDevTools(false);
+          return;
+        }
+        if (showAssetTreatmentsModal) {
+          setShowAssetTreatmentsModal(false);
+          return;
+        }
         if (inspectorWorkspace) {
           setInspectorWorkspace(null);
           return;
@@ -348,7 +368,7 @@ export const LightboxModal: React.FC<LightboxModalProps> = ({
 
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [isOpen, onNavigate, onClose]);
+  }, [isOpen, onNavigate, onClose, showArtStudio, showConverter, showDevTools, showAssetTreatmentsModal, inspectorWorkspace, showReverseSearch, showToolsMenu]);
 
   // Extração Cromática Real e Resiliente de Paleta Dominante
   useEffect(() => {
@@ -671,7 +691,7 @@ export const LightboxModal: React.FC<LightboxModalProps> = ({
                 <div className="flex flex-col items-center gap-2">
                   <div className="relative group">
                     <video
-                      ref={videoRef}
+                      ref={attachVideoRef}
                       src={item.src.includes('.m3u8') ? undefined : item.src}
                       controls
                       autoPlay
@@ -696,7 +716,7 @@ export const LightboxModal: React.FC<LightboxModalProps> = ({
 
                   {/* Language Reactor Style Video HUD Controller */}
                   <UniversalVideoController
-                    videoElement={videoRef.current}
+                    videoElement={videoElement}
                     className="max-w-[88vw] mt-1"
                   />
                 </div>
@@ -932,7 +952,7 @@ export const LightboxModal: React.FC<LightboxModalProps> = ({
             {/* Direct Quick Action: Tratativas Pro (Image) / Extrair Áudio (Video) */}
             {item.type === 'img' && (
               <button
-                onClick={() => setInspectorWorkspace('artist')}
+                onClick={() => setShowAssetTreatmentsModal(true)}
                 className="px-3 py-2 rounded-xl bg-neutral-900 hover:bg-neutral-800 border border-white/15 text-zinc-200 hover:text-white font-semibold text-xs flex items-center gap-1.5 transition-all hover:scale-105 active:scale-95 cursor-pointer shadow-sm"
                 title="Remover fundo transparente (Magic Cutout), gerar kit de favicons e dark mode"
               >
@@ -988,7 +1008,7 @@ export const LightboxModal: React.FC<LightboxModalProps> = ({
                     {item.type === 'img' && (
                       <button
                         onClick={() => {
-                          setInspectorWorkspace('artist');
+                          setShowConverter(true);
                           setShowToolsMenu(false);
                         }}
                         className="w-full px-2.5 py-2 rounded-xl text-left text-xs font-medium text-neutral-200 hover:bg-neutral-800 hover:text-white flex items-center gap-2.5 transition-colors cursor-pointer"
@@ -1047,7 +1067,7 @@ export const LightboxModal: React.FC<LightboxModalProps> = ({
                     {item.type === 'img' && (
                       <button
                         onClick={() => {
-                          setInspectorWorkspace('artist');
+                          setShowAssetTreatmentsModal(true);
                           setShowToolsMenu(false);
                         }}
                         className="w-full px-2.5 py-2 rounded-xl text-left text-xs font-medium text-neutral-200 hover:bg-neutral-800 hover:text-white flex items-center gap-2.5 transition-colors cursor-pointer"
@@ -1084,7 +1104,7 @@ export const LightboxModal: React.FC<LightboxModalProps> = ({
                     </div>
                     <button
                       onClick={() => {
-                        setInspectorWorkspace('dev');
+                        setShowDevTools(true);
                         setShowToolsMenu(false);
                       }}
                       className="w-full px-2.5 py-2 rounded-xl text-left text-xs font-medium text-neutral-200 hover:bg-neutral-800 hover:text-white flex items-center gap-2.5 transition-colors cursor-pointer"
@@ -1093,6 +1113,20 @@ export const LightboxModal: React.FC<LightboxModalProps> = ({
                       <div>
                         <div className="font-semibold">Painel DevTools Completo</div>
                         <div className="text-[10px] text-neutral-400">Picture tag, CSS, Base64, fetch code</div>
+                      </div>
+                    </button>
+
+                    <button
+                      onClick={() => {
+                        setInspectorWorkspace(item.type === 'img' ? 'artist' : 'dev');
+                        setShowToolsMenu(false);
+                      }}
+                      className="w-full px-2.5 py-2 rounded-xl text-left text-xs font-medium text-neutral-200 hover:bg-neutral-800 hover:text-white flex items-center gap-2.5 transition-colors cursor-pointer"
+                    >
+                      <Layers className="w-4 h-4 text-zinc-300" />
+                      <div>
+                        <div className="font-semibold">Inspetor Unificado</div>
+                        <div className="text-[10px] text-neutral-400">Workspaces Usuário, Artista, Dev e Pesquisa</div>
                       </div>
                     </button>
 
@@ -1197,6 +1231,30 @@ export const LightboxModal: React.FC<LightboxModalProps> = ({
           isOpen={true}
           onClose={() => setShowReverseSearch(false)}
           initialTab={reverseSearchInitialTab}
+        />
+      )}
+
+      {showConverter && (
+        <ArtConverterModal
+          item={item}
+          isOpen={true}
+          onClose={() => setShowConverter(false)}
+        />
+      )}
+
+      {showDevTools && (
+        <DevToolsPanel
+          item={item}
+          isOpen={true}
+          onClose={() => setShowDevTools(false)}
+        />
+      )}
+
+      {showAssetTreatmentsModal && (
+        <AssetTreatmentsModal
+          item={item}
+          isOpen={true}
+          onClose={() => setShowAssetTreatmentsModal(false)}
         />
       )}
 

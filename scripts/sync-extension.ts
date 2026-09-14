@@ -1,14 +1,20 @@
+/**
+ * Sincroniza artefatos auxiliares da extensao Chrome (pasta `extension/`).
+ *
+ * `extension/` e a fonte da verdade da extensao. Este script NAO compila o dock
+ * (isso e feito por `vite build --config vite.extension.config.ts`, que o script
+ * `build:extension` executa antes) e NAO sobrescreve popup/estilos/README.
+ *
+ * Responsabilidades:
+ *  1. Copiar node_modules/jszip/dist/jszip.min.js para extension/jszip.min.js.
+ *  2. Gerar icones PNG reais (16/48/128) a partir do desenho de icons/icon128.svg,
+ *     com um encoder PNG minimo (zlib + CRC32) e anti-aliasing por supersampling.
+ *  3. Avisar se arquivos referenciados pelo manifest estiverem ausentes.
+ */
 import fs from 'fs';
 import path from 'path';
+import zlib from 'zlib';
 import { fileURLToPath } from 'url';
-import { 
-  EXTENSION_MANIFEST, 
-  EXTENSION_BACKGROUND_JS, 
-  EXTENSION_CONTENT_JS, 
-  EXTENSION_POPUP_HTML, 
-  EXTENSION_POPUP_JS, 
-  EXTENSION_STYLES_CSS 
-} from '../src/data/extensionCode.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -16,81 +22,173 @@ const rootDir = path.resolve(__dirname, '..');
 const extensionDir = path.join(rootDir, 'extension');
 const iconsDir = path.join(extensionDir, 'icons');
 
-// 1. Ensure target directories exist
-if (!fs.existsSync(extensionDir)) {
-  fs.mkdirSync(extensionDir, { recursive: true });
-}
-if (!fs.existsSync(iconsDir)) {
-  fs.mkdirSync(iconsDir, { recursive: true });
-}
+fs.mkdirSync(iconsDir, { recursive: true });
 
-import { execSync } from 'child_process';
-
-// 2. Build the React extension dock using Vite
-try {
-  console.log('[Nexus Extractor] Compilando React Dock da Extensao via Vite...');
-  execSync('npx vite build --config vite.extension.config.ts', { cwd: rootDir, stdio: 'inherit' });
-} catch (err) {
-  console.error('[Nexus Extractor] Erro ao compilar extensao via Vite:', err);
-}
-
-// Write popup files
-fs.writeFileSync(path.join(extensionDir, 'popup.html'), EXTENSION_POPUP_HTML, 'utf-8');
-fs.writeFileSync(path.join(extensionDir, 'popup.js'), EXTENSION_POPUP_JS, 'utf-8');
-fs.writeFileSync(path.join(extensionDir, 'styles.css'), EXTENSION_STYLES_CSS, 'utf-8');
-
-// Copy JSZip bundle
+// ---------------------------------------------------------------------------
+// 1. JSZip
+// ---------------------------------------------------------------------------
 const jszipSource = path.join(rootDir, 'node_modules', 'jszip', 'dist', 'jszip.min.js');
 if (fs.existsSync(jszipSource)) {
   fs.copyFileSync(jszipSource, path.join(extensionDir, 'jszip.min.js'));
+  console.log('[sync-extension] jszip.min.js copiado.');
+} else {
+  console.warn('[sync-extension] AVISO: node_modules/jszip/dist/jszip.min.js nao encontrado.');
 }
 
-// 3. Write icons (SVG and valid PNG fallback)
-const iconSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
-  <rect width="128" height="128" rx="28" fill="#09090b"/>
-  <rect x="2" y="2" width="124" height="124" rx="26" fill="none" stroke="#27272a" stroke-width="2"/>
-  <path d="M40 48L64 34L88 48V80L64 94L40 80Z" fill="#ffffff"/>
-  <circle cx="64" cy="64" r="10" fill="#09090b"/>
-</svg>`;
+// ---------------------------------------------------------------------------
+// 2. PNG encoder minimo
+// ---------------------------------------------------------------------------
+const CRC_TABLE: Uint32Array = (() => {
+  const table = new Uint32Array(256);
+  for (let n = 0; n < 256; n++) {
+    let c = n;
+    for (let k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1;
+    table[n] = c >>> 0;
+  }
+  return table;
+})();
 
-fs.writeFileSync(path.join(iconsDir, 'icon16.svg'), iconSvg, 'utf-8');
-fs.writeFileSync(path.join(iconsDir, 'icon48.svg'), iconSvg, 'utf-8');
-fs.writeFileSync(path.join(iconsDir, 'icon128.svg'), iconSvg, 'utf-8');
+function crc32(buf: Buffer): number {
+  let c = 0xffffffff;
+  for (let i = 0; i < buf.length; i++) c = CRC_TABLE[(c ^ buf[i]) & 0xff] ^ (c >>> 8);
+  return (c ^ 0xffffffff) >>> 0;
+}
 
-// 1x1 valid PNG data buffer for standard Chrome manifest icons
-const validPngBase64 = "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==";
-const pngBuffer = Buffer.from(validPngBase64, 'base64');
-fs.writeFileSync(path.join(iconsDir, 'icon16.png'), pngBuffer);
-fs.writeFileSync(path.join(iconsDir, 'icon48.png'), pngBuffer);
-fs.writeFileSync(path.join(iconsDir, 'icon128.png'), pngBuffer);
+function pngChunk(type: string, data: Buffer): Buffer {
+  const len = Buffer.alloc(4);
+  len.writeUInt32BE(data.length, 0);
+  const typeAndData = Buffer.concat([Buffer.from(type, 'ascii'), data]);
+  const crc = Buffer.alloc(4);
+  crc.writeUInt32BE(crc32(typeAndData), 0);
+  return Buffer.concat([len, typeAndData, crc]);
+}
 
-// 4. Write README.md with direct installation guide
-const readmeContent = `# Nexus Extractor Pro — Extensao Chrome Manifest V3 (Unpacked)
-Versao: 8.2.0
-Status: Pronta para Carregamento Local
+/** Codifica pixels RGBA (8 bits por canal) como PNG. */
+function encodePng(width: number, height: number, rgba: Uint8Array): Buffer {
+  const signature = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
+  const ihdr = Buffer.alloc(13);
+  ihdr.writeUInt32BE(width, 0);
+  ihdr.writeUInt32BE(height, 4);
+  ihdr[8] = 8; // bit depth
+  ihdr[9] = 6; // color type RGBA
+  ihdr[10] = 0; // compression
+  ihdr[11] = 0; // filter
+  ihdr[12] = 0; // interlace
+  const stride = width * 4;
+  const raw = Buffer.alloc((stride + 1) * height);
+  for (let y = 0; y < height; y++) {
+    raw[y * (stride + 1)] = 0; // filtro None
+    Buffer.from(rgba.buffer, rgba.byteOffset + y * stride, stride).copy(raw, y * (stride + 1) + 1);
+  }
+  return Buffer.concat([
+    signature,
+    pngChunk('IHDR', ihdr),
+    pngChunk('IDAT', zlib.deflateSync(raw, { level: 9 })),
+    pngChunk('IEND', Buffer.alloc(0)),
+  ]);
+}
 
-## Como Carregar Esta Extensao no Chrome / Edge / Brave em 30 Segundos:
+// ---------------------------------------------------------------------------
+// 3. Desenho do icone (espelha extension/icons/icon128.svg, viewBox 0 0 128 128)
+//    rect rx=28 #09090b; borda #27272a (x=2 w=124 rx=26 stroke 2);
+//    hexagono branco; circulo central #09090b r=10.
+// ---------------------------------------------------------------------------
+type RGB = readonly [number, number, number];
+const BG: RGB = [0x09, 0x09, 0x0b];
+const BORDER: RGB = [0x27, 0x27, 0x2a];
+const WHITE: RGB = [0xff, 0xff, 0xff];
 
-1. Abra seu navegador baseado em Chromium (Google Chrome, Brave, Microsoft Edge ou Opera).
-2. Na barra de enderecos, digite:
-   \`chrome://extensions\` (ou \`edge://extensions\` no Edge) e pressione Enter.
-3. No canto superior direito, ATIVE a opcao: **"Modo do desenvolvedor"** (Developer mode).
-4. No canto superior esquerdo, clique no botao: **"Carregar sem compactacao"** (Load unpacked).
-5. Selecione EXATAMENTE esta pasta:
-   \`${extensionDir}\`
-6. Pronto! O icone do **Nexus Extractor Pro** aparecera na barra de ferramentas de extensoes do seu navegador.
+function inRoundRect(x: number, y: number, x0: number, y0: number, x1: number, y1: number, r: number): boolean {
+  if (x < x0 || x > x1 || y < y0 || y > y1) return false;
+  const cx = Math.min(Math.max(x, x0 + r), x1 - r);
+  const cy = Math.min(Math.max(y, y0 + r), y1 - r);
+  const dx = x - cx;
+  const dy = y - cy;
+  return dx * dx + dy * dy <= r * r;
+}
 
----
+const HEXAGON: ReadonlyArray<readonly [number, number]> = [
+  [40, 48], [64, 34], [88, 48], [88, 80], [64, 94], [40, 80],
+];
 
-## Como Usar nos Sites:
-- **Extrair Midias da Pagina:** Clique no icone da extensao ou pressione o atalho **Alt + X** em qualquer pagina da web (Instagram, Pinterest, ArtStation, e-commerces, etc.).
-- **Modo Sniper (Quick-Capture):** Passe o mouse sobre qualquer imagem ou video segurando **Alt** para inspecionar e capturar na resolucao maxima instantaneamente.
-- **Deep Miner de Feeds:** Ative a mineracao continua para rolar automaticamente a pagina e capturar centenas de midias e metadados.
-- **Nexus Lens (Recorte Preciso):** Use **Alt + S** para selecionar qualquer regiao retangular da tela e gerar o dossie de investigacao OSINT.
-- **Download em Lote:** Selecione tudo e baixe em um unico arquivo .ZIP compacto gerado na memoria.
-`;
+function inConvexPolygon(x: number, y: number, pts: ReadonlyArray<readonly [number, number]>): boolean {
+  let sign = 0;
+  for (let i = 0; i < pts.length; i++) {
+    const [ax, ay] = pts[i];
+    const [bx, by] = pts[(i + 1) % pts.length];
+    const cross = (bx - ax) * (y - ay) - (by - ay) * (x - ax);
+    if (cross !== 0) {
+      const s = cross > 0 ? 1 : -1;
+      if (sign === 0) sign = s;
+      else if (s !== sign) return false;
+    }
+  }
+  return true;
+}
 
-fs.writeFileSync(path.join(extensionDir, 'README.md'), readmeContent, 'utf-8');
+/** Cor do icone em coordenadas do viewBox, ou null se transparente. */
+function sampleIcon(x: number, y: number): RGB | null {
+  if (!inRoundRect(x, y, 0, 0, 128, 128, 28)) return null;
+  let color: RGB = BG;
+  if (inRoundRect(x, y, 1, 1, 127, 127, 27) && !inRoundRect(x, y, 3, 3, 125, 125, 25)) color = BORDER;
+  if (inConvexPolygon(x, y, HEXAGON)) color = WHITE;
+  const dx = x - 64;
+  const dy = y - 64;
+  if (dx * dx + dy * dy <= 100) color = BG;
+  return color;
+}
 
-console.log('[Nexus Extractor] Extensao Chrome Manifest V3 sincronizada com sucesso em: ' + extensionDir);
+function renderIcon(size: number): Uint8Array {
+  const ss = size <= 16 ? 8 : 4; // supersampling por eixo
+  const scale = 128 / size;
+  const out = new Uint8Array(size * size * 4);
+  for (let py = 0; py < size; py++) {
+    for (let px = 0; px < size; px++) {
+      let r = 0, g = 0, b = 0, covered = 0;
+      for (let sy = 0; sy < ss; sy++) {
+        for (let sx = 0; sx < ss; sx++) {
+          const c = sampleIcon((px + (sx + 0.5) / ss) * scale, (py + (sy + 0.5) / ss) * scale);
+          if (c) {
+            r += c[0]; g += c[1]; b += c[2];
+            covered++;
+          }
+        }
+      }
+      const i = (py * size + px) * 4;
+      if (covered > 0) {
+        out[i] = Math.round(r / covered);
+        out[i + 1] = Math.round(g / covered);
+        out[i + 2] = Math.round(b / covered);
+        out[i + 3] = Math.round((covered / (ss * ss)) * 255);
+      }
+    }
+  }
+  return out;
+}
 
+for (const size of [16, 48, 128]) {
+  const file = path.join(iconsDir, `icon${size}.png`);
+  const png = encodePng(size, size, renderIcon(size));
+  fs.writeFileSync(file, png);
+  const check = fs.readFileSync(file);
+  console.log(
+    `[sync-extension] icons/icon${size}.png: ${check.length} bytes, IHDR ${check.readUInt32BE(16)}x${check.readUInt32BE(20)}`,
+  );
+}
+
+// ---------------------------------------------------------------------------
+// 4. Verificacao dos arquivos referenciados pelo manifest
+// ---------------------------------------------------------------------------
+const required = [
+  'manifest.json', 'background.js', 'content.js', 'jszip.min.js', 'styles.css',
+  'popup.html', 'popup.js', 'dock.html', 'offscreen.html', 'offscreen.js',
+  'assets/dock.js', 'assets/dock.css',
+];
+const missing = required.filter((f) => !fs.existsSync(path.join(extensionDir, f)));
+if (missing.length > 0) {
+  console.warn(`[sync-extension] AVISO: arquivos ausentes em extension/: ${missing.join(', ')}`);
+  console.warn('[sync-extension] Rode "npm run build:extension" para gerar o dock.');
+  process.exitCode = 1;
+} else {
+  console.log('[sync-extension] extension/ completa e pronta para "Carregar sem compactacao".');
+}

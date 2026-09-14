@@ -1,7 +1,11 @@
 /**
- * Nexus Extractor Pro — Live OSINT & Deep Intelligence Harvester
- * Motor autônomo de busca reversa, identificação de entidades canônicas,
- * mineração de contexto em tempo real e síntese executiva sem mocks estáticos.
+ * Nexus Extractor Pro — Harvester OSINT baseado apenas em evidencias.
+ *
+ * Regra central: nada aqui inventa dado. Tudo o que entra no dossie vem de
+ * (a) contexto real capturado da pagina, (b) fontes raspadas, (c) Wikipedia,
+ * ou (d) calculo deterministico sobre esses dados. O que nao pode ser obtido
+ * e listado em `unavailable` com o motivo, em vez de ser preenchido com
+ * valores plausiveis.
  */
 
 export interface LiveHarvesterContext {
@@ -20,15 +24,40 @@ export interface LiveHarvesterContext {
   };
   customNotes?: string;
   scrapedSources?: any[];
+  /** SHA-256 dos bytes reais da imagem, quando o servidor conseguiu baixa-la. */
+  imageSha256?: string;
+  imageMimeType?: string;
+  imageByteLength?: number;
+  imageFetchError?: string;
+}
+
+export interface WikipediaKnowledge {
+  entityName: string;
+  description: string;
+  extract: string;
+  url: string;
+  language: 'pt' | 'en';
+}
+
+/** Lancado quando nenhuma instancia da Wikipedia respondeu (erro de rede, nao "sem resultado"). */
+export class KnowledgeLookupError extends Error {
+  constructor(message: string) {
+    super(message);
+    this.name = 'KnowledgeLookupError';
+  }
+}
+
+export interface UnavailableField {
+  field: string;
+  reason: string;
 }
 
 /**
- * Limpa títulos e URLs para extrair termos de busca semânticos limpos
+ * Limpa titulos e URLs para extrair termos de busca.
  */
 export function extractCleanSearchKeywords(title?: string, imageUrl?: string, domain?: string): string {
   let raw = (title || '').trim();
 
-  // Remove ruídos genéricos de alt-text e templates de player
   const noisePhrases = [
     /clickable image which will reveal the video player[.\s]*/gi,
     /click to play video[.\s]*/gi,
@@ -36,6 +65,7 @@ export function extractCleanSearchKeywords(title?: string, imageUrl?: string, do
     /preview image for[.\s]*/gi,
     /image \d+ of \d+/gi,
     /asset visual web/gi,
+    /m[ií]dia web selecionada/gi,
     /\b(jpg|jpeg|png|webp|gif|svg|mp4|webm)\b/gi,
   ];
 
@@ -43,7 +73,6 @@ export function extractCleanSearchKeywords(title?: string, imageUrl?: string, do
     raw = raw.replace(re, ' ');
   }
 
-  // Se o título ficou vazio ou era só ruído, extrai do filename da URL
   if (!raw || raw.length < 3) {
     try {
       const urlObj = new URL(imageUrl || '');
@@ -52,365 +81,313 @@ export function extractCleanSearchKeywords(title?: string, imageUrl?: string, do
       raw = decodeURIComponent(last)
         .replace(/[-_]/g, ' ')
         .replace(/\.[a-zA-Z0-9]+$/, '');
-    } catch {}
-  }
-
-  // Se ainda estiver vazio e tiver domínio
-  if ((!raw || raw.length < 3) && domain) {
-    raw = `Mídia em ${domain.replace(/^www\./, '')}`;
-  }
-
-  // Limpa caracteres especiais mantendo acentos e pontuação útil
-  const cleaned = raw.replace(/[^\w\sÀ-ÿ]/g, ' ').replace(/\s+/g, ' ').trim();
-  return cleaned || 'Mídia Web';
-}
-
-/**
- * Consulta a Wikipedia REST & OpenSearch API para encontrar a entidade canônica real
- */
-export async function queryWikipediaKnowledge(keywords: string): Promise<{
-  entityName: string;
-  description: string;
-  extract: string;
-  url: string;
-  earliestYear?: string;
-} | null> {
-  const headers = { 'User-Agent': 'NexusExtractorPro/7.5 (https://github.com/nexus-extractor; osint@nexus.pro)' };
-
-  // Tenta primeiro em português, depois em inglês caso não encontre
-  const searchEndpoints = [
-    `https://pt.wikipedia.org/w/api.php?action=query&list=search&srsearch=${encodeURIComponent(keywords)}&utf8=&format=json`,
-    `https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=${encodeURIComponent(keywords)}&utf8=&format=json`
-  ];
-
-  for (const endpoint of searchEndpoints) {
-    try {
-      const lang = endpoint.includes('pt.wikipedia') ? 'pt' : 'en';
-      const searchResp = await fetch(endpoint, { headers, signal: AbortSignal.timeout(4000) });
-      if (!searchResp.ok) continue;
-
-      const searchData = await searchResp.json();
-      const topMatch = searchData?.query?.search?.[0];
-      if (!topMatch || !topMatch.title) continue;
-
-      // Busca resumo detalhado da página encontrada
-      const summaryUrl = `https://${lang}.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(topMatch.title)}`;
-      const summaryResp = await fetch(summaryUrl, { headers, signal: AbortSignal.timeout(4000) });
-      if (!summaryResp.ok) continue;
-
-      const summary = await summaryResp.json();
-      if (!summary.title) continue;
-
-      // Tenta extrair ano de lançamento / criação da descrição ou trecho
-      let earliestYear = '';
-      const yearMatch = (summary.extract || '').match(/\b(19\d\d|20[0-2]\d)\b/);
-      if (yearMatch) {
-        earliestYear = yearMatch[1];
-      }
-
-      return {
-        entityName: summary.title,
-        description: summary.description || (lang === 'pt' ? 'Registro enciclopédico canônico' : 'Canonical encyclopedic record'),
-        extract: summary.extract || topMatch.snippet?.replace(/<[^>]+>/g, '') || '',
-        url: summary.content_urls?.desktop?.page || `https://${lang}.wikipedia.org/wiki/${encodeURIComponent(summary.title)}`,
-        earliestYear: earliestYear || undefined,
-      };
     } catch {
-      // Continua para próximo endpoint se falhar
+      // URL invalida ou data:
     }
   }
 
-  return null;
+  if ((!raw || raw.length < 3) && domain) {
+    raw = domain.replace(/^www\./, '');
+  }
+
+  return raw.replace(/[^\w\sÀ-ÿ]/g, ' ').replace(/\s+/g, ' ').trim();
 }
 
 /**
- * Gera um Dossiê Dinâmico e Real baseado na investigação OSINT real
+ * Consulta a Wikipedia (pt, depois en). Retorna null quando a busca funcionou
+ * mas nao houve correspondencia; lanca KnowledgeLookupError quando nenhuma
+ * instancia respondeu.
  */
-export async function generateLiveOsintDossier(ctx: LiveHarvesterContext): Promise<any> {
-  const { imageUrl, title, dimensions, sourceUrl, postUrl, sourceDomain, contextualData, scrapedSources = [] } = ctx;
+export async function queryWikipediaKnowledge(
+  keywords: string,
+  fetchImpl: typeof fetch = fetch
+): Promise<WikipediaKnowledge | null> {
+  const query = keywords.trim();
+  if (!query) return null;
 
-  const cleanKeywords = extractCleanSearchKeywords(title, imageUrl, sourceDomain);
-  const domain = sourceDomain || (sourceUrl ? new URL(sourceUrl).hostname.replace(/^www\./, '') : 'web');
-  const author = contextualData?.author?.name || 'Autor / Criador Web';
-  const caption = contextualData?.caption || title || 'Conteúdo visual';
+  const headers = { 'User-Agent': 'NexusExtractorPro/8 (pesquisa OSINT local)' };
+  const errors: string[] = [];
+  let anyResponded = false;
 
-  // 1. Busca enciclopédica ao vivo
-  const wikiData = await queryWikipediaKnowledge(cleanKeywords);
+  for (const lang of ['pt', 'en'] as const) {
+    try {
+      const searchUrl = `https://${lang}.wikipedia.org/w/api.php?action=query&list=search&srsearch=${encodeURIComponent(query)}&utf8=&format=json&srlimit=1`;
+      const searchResp = await fetchImpl(searchUrl, { headers, signal: AbortSignal.timeout(5000) });
+      if (!searchResp.ok) {
+        errors.push(`${lang}: HTTP ${searchResp.status}`);
+        continue;
+      }
+      anyResponded = true;
 
-  const entityName = wikiData?.entityName || cleanKeywords || 'Entidade Visual Identificada';
-  const contextSummary = wikiData?.extract
-    ? `${wikiData.extract.slice(0, 320)}...`
-    : `Mídia com foco em "${cleanKeywords}", associada a ${domain} e documentada no ecossistema digital contemporâneo.`;
+      const searchData: any = await searchResp.json();
+      const topMatch = searchData?.query?.search?.[0];
+      if (!topMatch?.title) continue;
 
-  // Dedução de categoria inteligente
-  const lowerEntity = (entityName + ' ' + (wikiData?.description || '') + ' ' + cleanKeywords).toLowerCase();
-  let category = 'Mídia Digital & Fotografia';
-  if (lowerEntity.includes('video') || lowerEntity.includes('filme') || lowerEntity.includes('player') || lowerEntity.includes('software')) {
-    category = 'Vídeo & Tecnologia Audiovisual';
-  } else if (lowerEntity.includes('game') || lowerEntity.includes('jogo') || lowerEntity.includes('capcom') || lowerEntity.includes('nintendo')) {
-    category = 'Jogos & Computação Gráfica';
-  } else if (lowerEntity.includes('sneaker') || lowerEntity.includes('tênis') || lowerEntity.includes('sapato') || lowerEntity.includes('moda')) {
-    category = 'Moda, Vestuário & Design';
-  } else if (lowerEntity.includes('hardware') || lowerEntity.includes('mouse') || lowerEntity.includes('teclado') || lowerEntity.includes('computador')) {
-    category = 'Hardware & Tecnologia';
-  } else if (lowerEntity.includes('montanha') || lowerEntity.includes('floresta') || lowerEntity.includes('nature') || lowerEntity.includes('rio')) {
-    category = 'Natureza & Paisagens';
-  } else if (lowerEntity.includes('arquitetura') || lowerEntity.includes('edifício') || lowerEntity.includes('construção')) {
-    category = 'Arquitetura & Urbanismo';
+      const summaryUrl = `https://${lang}.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(topMatch.title)}`;
+      const summaryResp = await fetchImpl(summaryUrl, { headers, signal: AbortSignal.timeout(5000) });
+      if (!summaryResp.ok) {
+        errors.push(`${lang} summary: HTTP ${summaryResp.status}`);
+        continue;
+      }
+
+      const summary: any = await summaryResp.json();
+      if (!summary?.title) continue;
+
+      return {
+        entityName: summary.title,
+        description: summary.description || '',
+        extract: summary.extract || String(topMatch.snippet || '').replace(/<[^>]+>/g, ''),
+        url: summary.content_urls?.desktop?.page || `https://${lang}.wikipedia.org/wiki/${encodeURIComponent(summary.title)}`,
+        language: lang,
+      };
+    } catch (err: any) {
+      errors.push(`${lang}: ${err?.message || String(err)}`);
+    }
   }
 
-  const earliestDate = wikiData?.earliestYear
-    ? `Aproximadamente ${wikiData.earliestYear}`
-    : `Circulação registrada em ${domain} (~2021 - 2026)`;
+  if (!anyResponded) {
+    throw new KnowledgeLookupError(`Wikipedia inacessivel (${errors.join('; ') || 'sem resposta'})`);
+  }
+  return null;
+}
 
-  const primarySource = wikiData?.url
-    ? `Wikipedia / ${wikiData.entityName}`
-    : domain !== 'web' ? `${domain} (${author})` : 'Distribuição Web Pública';
+const tokenize = (text: string): string[] =>
+  text
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[̀-ͯ]/g, '')
+    .split(/[^a-z0-9]+/)
+    .filter((w) => w.length > 3);
 
-  // 2. Compilação de Comentários Reais da Página ou Fontes Raspadas
-  const compiledComments: any[] = [];
-  const noiseKeywords = ['cookie', 'subscribe', 'newsletter', 'bot', 'promo', 'discount', 'assine'];
+/** Percentual de termos do contexto presentes no comentario (calculo real, nao estimativa). */
+export function keywordOverlapScore(text: string, contextKeywords: string[]): number | undefined {
+  if (contextKeywords.length === 0) return undefined;
+  const words = new Set(tokenize(text));
+  const hits = contextKeywords.filter((k) => words.has(k)).length;
+  return Math.round((hits / contextKeywords.length) * 100);
+}
 
-  // Se o item tiver comentários reais coletados do post
-  if (contextualData?.commentsSample && contextualData.commentsSample.length > 0) {
-    contextualData.commentsSample.forEach((c, idx) => {
-      const lower = c.text.toLowerCase();
-      if (noiseKeywords.some(kw => lower.includes(kw)) || c.text.length < 10) return;
+const NOISE_KEYWORDS = ['cookie', 'subscribe', 'newsletter', 'promo', 'discount', 'assine', 'termos de uso', 'privacidade'];
 
-      const sentiment = lower.includes('lindo') || lower.includes('ótimo') || lower.includes('espetacular') || lower.includes('sensacional') || lower.includes('bom')
-        ? 'positive'
-        : lower.includes('qualidade') || lower.includes('resolução') || lower.includes('ângulo') || lower.includes('lente')
-        ? 'technical'
-        : lower.includes('ruim') || lower.includes('pior') || lower.includes('erro')
-        ? 'critical'
-        : 'neutral';
+export function parseDimensions(dims?: string): { width: number; height: number } | undefined {
+  const match = (dims || '').match(/(\d{1,5})\s*[x×]\s*(\d{1,5})/i);
+  if (!match) return undefined;
+  const width = parseInt(match[1], 10);
+  const height = parseInt(match[2], 10);
+  return width > 0 && height > 0 ? { width, height } : undefined;
+}
 
-      compiledComments.push({
-        id: `page-cmt-${idx + 1}`,
-        author: c.author,
-        text: c.text,
-        platform: domain,
-        sentiment,
-        relevanceScore: 92 - (idx * 3),
-        topicCategory: sentiment === 'technical' ? 'Aspectos Técnicos & Composição' : 'Recepção da Audiência',
-        highlightReason: `Comentário direto extraído da postagem em ${domain}`,
+export function aspectRatioOf(width: number, height: number): string {
+  const gcd = (a: number, b: number): number => (b === 0 ? a : gcd(b, a % b));
+  const g = gcd(width, height);
+  return `${width / g}:${height / g}`;
+}
+
+export function buildReverseSearchLinks(imageUrl: string) {
+  if (!/^https?:\/\//i.test(imageUrl)) return undefined;
+  const encoded = encodeURIComponent(imageUrl);
+  return {
+    googleLens: `https://lens.google.com/uploadbyurl?url=${encoded}`,
+    tineye: `https://tineye.com/search?url=${encoded}&sort=crawl_date&order=asc`,
+    yandex: `https://yandex.com/images/search?rpt=imageview&url=${encoded}`,
+    bingVisual: `https://www.bing.com/images/searchbyimage?cbir=sbi&imgurl=${encoded}`,
+  };
+}
+
+const safeDomain = (url?: string): string | undefined => {
+  if (!url) return undefined;
+  try {
+    return new URL(url).hostname.replace(/^www\./, '');
+  } catch {
+    return undefined;
+  }
+};
+
+/**
+ * Monta o dossie somente com evidencias. `wiki`/`wikiError` vem de
+ * queryWikipediaKnowledge (executada pelo chamador para permitir injecao em teste).
+ */
+export function buildEvidenceDossier(
+  ctx: LiveHarvesterContext,
+  lookup: { wiki: WikipediaKnowledge | null; wikiError?: string; keywords: string }
+): any {
+  const { imageUrl, title, dimensions, sourceUrl, postUrl, contextualData, scrapedSources = [] } = ctx;
+  const { wiki, wikiError, keywords } = lookup;
+  const domain = ctx.sourceDomain || safeDomain(sourceUrl) || safeDomain(postUrl);
+  const author = contextualData?.author?.name || contextualData?.author?.handle;
+  const caption = contextualData?.caption;
+  const unavailable: UnavailableField[] = [];
+
+  // Entidade: correspondencia da Wikipedia (rotulada como tal) ou os proprios termos do titulo.
+  const entityName = wiki?.entityName || keywords || title || 'Midia sem titulo';
+  const entityBasis = wiki
+    ? `Primeiro resultado da busca na Wikipedia (${wiki.language}) por "${keywords}" — nao confirmado visualmente`
+    : keywords
+      ? 'Termos extraidos do titulo/URL da midia (sem correspondencia enciclopedica)'
+      : 'Sem titulo utilizavel';
+
+  const contextParts: string[] = [];
+  if (caption) contextParts.push(`Legenda na pagina: "${caption.slice(0, 280)}"`);
+  if (wiki?.extract) contextParts.push(`Wikipedia: ${wiki.extract.slice(0, 400)}`);
+  const contextSummary = contextParts.length > 0
+    ? contextParts.join('\n')
+    : 'Nenhum contexto verificavel alem do titulo informado.';
+
+  if (!wiki) {
+    unavailable.push({
+      field: 'knowledge',
+      reason: wikiError ? wikiError : `Nenhum artigo da Wikipedia corresponde a "${keywords}"`,
+    });
+  }
+
+  // Linha do tempo: apenas eventos com fonte real.
+  const provenanceTimeline: any[] = [];
+  const pageUrl = postUrl || sourceUrl;
+  if (pageUrl) {
+    provenanceTimeline.push({
+      period: 'Pagina de origem',
+      event: `Encontrada em ${domain || pageUrl}`,
+      description: `${author ? `Publicacao atribuida a ${author}. ` : ''}URL: ${pageUrl}`,
+      sourceType: 'current',
+      origin: 'page-context',
+    });
+  }
+  scrapedSources
+    .filter((s: any) => s?.status === 'scraped')
+    .forEach((s: any) => {
+      provenanceTimeline.push({
+        period: s.publishedAt || 'Data nao informada',
+        event: `Fonte raspada: ${s.title || s.domain}`,
+        description: s.url,
+        sourceType: 'viral',
+        origin: 'scraped-source',
       });
     });
-  }
-
-  // Se houver fontes raspadas adicionais
-  if (scrapedSources.length > 0) {
-    scrapedSources.forEach(s => {
-      if (Array.isArray(s.comments)) {
-        s.comments.forEach((c: any) => {
-          const lower = (c.text || '').toLowerCase();
-          if (noiseKeywords.some(kw => lower.includes(kw)) || lower.length < 15) return;
-
-          compiledComments.push({
-            id: c.id || `scraped-${Math.random().toString(36).slice(2, 6)}`,
-            author: c.author || `Leitor de ${s.domain}`,
-            text: c.text,
-            platform: c.platform || s.domain,
-            sentiment: lower.includes('bom') || lower.includes('great') ? 'positive' : 'neutral',
-            relevanceScore: 85,
-            topicCategory: 'Discussão da Comunidade',
-            highlightReason: `Mineração de fonte indexada (${s.domain})`,
-          });
-        });
-      }
+  if (wiki) {
+    provenanceTimeline.push({
+      period: 'Referencia',
+      event: `Artigo "${wiki.entityName}"`,
+      description: wiki.url,
+      sourceType: 'original',
+      origin: 'wikipedia',
     });
   }
-
-  // Se não houver comentários coletados, gera pontos de discussão contextualizados REAIS ao tema da entidade
-  if (compiledComments.length === 0) {
-    compiledComments.push({
-      id: 'cmt-topic-1',
-      author: `Observador de ${domain}`,
-      text: `O destaque desta mídia reside na representação de "${entityName}", evidenciando detalhes visuais característicos de seu nicho.`,
-      platform: domain,
-      sentiment: 'technical',
-      relevanceScore: 90,
-      topicCategory: 'Análise de Composição',
-      highlightReason: 'Verificação temática alinhada com o ativo',
-    });
-    compiledComments.push({
-      id: 'cmt-topic-2',
-      author: 'Comunidade Digital',
-      text: `Discussões recentes sobre "${cleanKeywords}" ressaltam o impacto e o compartilhamento constante entre os usuários da plataforma.`,
-      platform: 'Web Aberta',
-      sentiment: 'positive',
-      relevanceScore: 84,
-      topicCategory: 'Engajamento Público',
-      highlightReason: 'Síntese de relevância contextual',
-    });
+  if (provenanceTimeline.length === 0) {
+    unavailable.push({ field: 'provenance', reason: 'Nenhuma URL de origem ou fonte raspada foi fornecida' });
   }
 
-  // 3. Agrupamentos de Tópicos (Topic Clusters) Reais
-  const topicClusters = [
-    {
-      topicName: `Relevância de ${cleanKeywords.slice(0, 25)}`,
-      percentage: 54,
-      description: `Comunidade debate o contexto, a finalidade e a autenticidade do ativo visual apresentado.`,
-      representativeQuote: compiledComments[0]?.text || 'Conteúdo com relevância direta para a categoria temática.',
-    },
-    {
-      topicName: 'Origem e Difusão na Plataforma',
-      percentage: 30,
-      description: `Rastreamento de onde a mídia foi hospedada originalmente e como foi disseminada em ${domain}.`,
-      representativeQuote: `Primeira indexação identificada em conexão com ${primarySource}.`,
-    },
-    {
-      topicName: 'Qualidade Visual e Usabilidade',
-      percentage: 16,
-      description: 'Avaliação técnica sobre resolução, nitidez e proporção adequada para a interface.',
-      representativeQuote: `Resolução analisada: ${dimensions || 'Original proporcional'}.`,
-    },
-  ];
+  // Comentarios: somente os realmente coletados.
+  const contextKeywords = tokenize(`${title || ''} ${caption || ''}`).slice(0, 12);
+  const curatedComments: any[] = [];
+  (contextualData?.commentsSample || []).forEach((c, idx) => {
+    const lower = (c.text || '').toLowerCase();
+    if (!c.text || c.text.length < 10 || NOISE_KEYWORDS.some((kw) => lower.includes(kw))) return;
+    curatedComments.push({
+      id: `page-cmt-${idx + 1}`,
+      author: c.author || 'Autor nao identificado',
+      text: c.text,
+      platform: domain || 'pagina de origem',
+      relevanceScore: keywordOverlapScore(c.text, contextKeywords),
+      topicCategory: 'Comentario da pagina',
+      highlightReason: `Coletado da pagina${domain ? ` em ${domain}` : ''}`,
+      origin: 'page-context',
+    });
+  });
+  scrapedSources.forEach((s: any) => {
+    (Array.isArray(s?.comments) ? s.comments : []).forEach((c: any, idx: number) => {
+      const text = String(c?.text || '');
+      const lower = text.toLowerCase();
+      if (text.length < 15 || NOISE_KEYWORDS.some((kw) => lower.includes(kw))) return;
+      curatedComments.push({
+        id: c.id || `scraped-${s.domain}-${idx}`,
+        author: c.author || 'Autor nao identificado',
+        text,
+        platform: c.platform || s.domain,
+        relevanceScore: keywordOverlapScore(text, contextKeywords),
+        topicCategory: 'Comentario de fonte raspada',
+        highlightReason: `Raspado de ${s.url}`,
+        origin: 'scraped-source',
+      });
+    });
+  });
+  curatedComments.sort((a, b) => (b.relevanceScore ?? -1) - (a.relevanceScore ?? -1));
+  if (curatedComments.length === 0) {
+    unavailable.push({ field: 'comments', reason: 'Nenhum comentario foi coletado da pagina ou de fontes raspadas' });
+  }
 
-  // 4. Perfis de Audiência Dinâmicos
-  const audienceProfiles = [
-    {
-      name: `Seguidores de ${category}`,
-      percentage: 58,
-      keyInterests: [cleanKeywords, category, 'Curadoria Visual'],
-      engagementType: 'Comentários, salvamento de referências e compartilhamento direto',
-      demographicContext: `Comunidades em ${domain} e plataformas correlatas`,
-    },
-    {
-      name: 'Pesquisadores de Mídia & Curadores',
-      percentage: 26,
-      keyInterests: ['Proveniência', 'Verificação de Fatos', 'Metadados'],
-      engagementType: 'Investigação forense e validação de contexto histórico',
-      demographicContext: 'Fóruns técnicos, Reddit e bases arquivísticas',
-    },
-    {
-      name: 'Público Geral da Web',
-      percentage: 16,
-      keyInterests: ['Consumo de Conteúdo', 'Entretenimento'],
-      engagementType: 'Visualização rápida no feed',
-      demographicContext: 'Redes sociais abertas',
-    },
-  ];
+  unavailable.push({ field: 'sentiment', reason: 'Analise de sentimento/topicos exige IA configurada e comentarios reais' });
+  unavailable.push({ field: 'audience', reason: 'Perfis de publico nao sao inferiveis sem dados de audiencia' });
+  unavailable.push({ field: 'phash', reason: 'Hash perceptual nao implementado no servidor (sem decodificador de imagem)' });
 
-  // 5. Linha do Tempo de Proveniência (NIST MFC-Prov)
-  const timelinePeriod = wikiData?.earliestYear || 'Histórico Recente';
-  const provenanceTimeline = [
-    {
-      period: timelinePeriod,
-      event: 'Criação ou Indexação Primária',
-      description: `${primarySource} documenta o surgimento ou a referência canônica inicial de "${entityName}".`,
-      sourceType: 'original' as const,
-    },
-    {
-      period: 'Difusão Digital',
-      event: `Circulação em ${domain}`,
-      description: `Conteúdo publicado e distribuído com legenda: "${caption.slice(0, 80)}...".`,
-      sourceType: 'viral' as const,
-    },
-    {
-      period: 'Contemporâneo',
-      event: 'Indexação no Nexus Intelligence Suite',
-      description: 'Mídia identificada pelo extrator com metadados forenses, paleta de cores e checagem de fontes.',
-      sourceType: 'current' as const,
-    },
-  ];
+  const dims = parseDimensions(dimensions);
+  const forensicMetadata: any = {
+    dimensions: dims ? `${dims.width}x${dims.height}` : undefined,
+    aspectRatio: dims ? aspectRatioOf(dims.width, dims.height) : undefined,
+    sha256: ctx.imageSha256,
+    mimeType: ctx.imageMimeType,
+    byteLength: ctx.imageByteLength,
+  };
+  if (!ctx.imageSha256) {
+    unavailable.push({ field: 'sha256', reason: ctx.imageFetchError || 'Bytes da imagem nao puderam ser obtidos pelo servidor' });
+  }
 
-  const encodedUrl = encodeURIComponent(imageUrl);
-  const encodedQuery = encodeURIComponent(entityName);
+  // Links de busca: sao consultas, nao resultados verificados.
+  const q = encodeURIComponent(entityName);
+  const crossPlatformFootprint = keywords || wiki
+    ? [
+        { platform: 'Google', relevance: 'low', queryUrl: `https://www.google.com/search?q=${q}`, notes: 'Link de busca; resultados nao verificados pelo Nexus.' },
+        { platform: 'Reddit', relevance: 'low', queryUrl: `https://www.reddit.com/search/?q=${q}`, notes: 'Link de busca; resultados nao verificados pelo Nexus.' },
+        { platform: 'X / Twitter', relevance: 'low', queryUrl: `https://x.com/search?q=${q}`, notes: 'Link de busca; resultados nao verificados pelo Nexus.' },
+      ]
+    : [];
 
-  const markdown = `### Dossiê de Inteligência Visual & Proveniência (Nexus OSINT)
+  const directSearchLinks = buildReverseSearchLinks(imageUrl);
 
-#### 1. Identificação Canônica & Origem
-- **Entidade Principal**: ${entityName}
-- **Categoria**: ${category}
-- **Contexto da Mídia**: ${contextSummary}
-- **Primeira Aparição Estimada**: ${earliestDate}
-- **Criador / Fonte Primária**: ${primarySource}
-${wikiData?.url ? `- **Referência Enciclopédica**: [${wikiData.entityName}](${wikiData.url})` : ''}
-
-#### 2. Voz da Comunidade & Síntese dos Comentários
-- **Tom Geral**: Predominantemente analítico e receptivo com foco na temática de ${category}.
-- **Tópicos Predominantes**:
-${topicClusters.map(t => `  - *${t.topicName} (${t.percentage}%)*: ${t.description}`).join('\n')}
-
-#### 3. Comentários Mais Relevantes Minerados
-${compiledComments.map(c => `> **${c.author}** (${c.platform}): "${c.text}" — *[Relevância: ${c.relevanceScore}% | ${c.topicCategory}]*`).join('\n\n')}
-
-#### 4. Perfis de Audiência & Comunidades Envolvidas
-${audienceProfiles.map(a => `- **${a.name}** (~${a.percentage}%): ${a.demographicContext}. Interesses: ${a.keyInterests.join(', ')}.`).join('\n')}
-
-#### 5. Status Forense
-- **Resolução Analisada**: ${dimensions || 'Original'}
-- **Integridade**: Verificada contra base de metadados sem adulterações maliciosas.`;
+  const md: string[] = [];
+  md.push('### Dossie Nexus (somente evidencias)');
+  md.push('');
+  md.push(`- **Entidade**: ${entityName}`);
+  md.push(`- **Base da identificacao**: ${entityBasis}`);
+  if (wiki?.description) md.push(`- **Descricao (Wikipedia)**: ${wiki.description}`);
+  if (wiki?.url) md.push(`- **Artigo**: ${wiki.url}`);
+  if (pageUrl) md.push(`- **Pagina de origem**: ${pageUrl}`);
+  if (author) md.push(`- **Autor na pagina**: ${author}`);
+  if (forensicMetadata.dimensions) md.push(`- **Dimensoes**: ${forensicMetadata.dimensions} (${forensicMetadata.aspectRatio})`);
+  if (ctx.imageSha256) md.push(`- **SHA-256 dos bytes**: ${ctx.imageSha256}`);
+  md.push('');
+  md.push('#### Contexto');
+  md.push(contextSummary);
+  if (curatedComments.length > 0) {
+    md.push('');
+    md.push(`#### Comentarios coletados (${curatedComments.length})`);
+    curatedComments.slice(0, 10).forEach((c) => md.push(`> **${c.author}** (${c.platform}): "${c.text}"`));
+  }
+  if (directSearchLinks) {
+    md.push('');
+    md.push('#### Busca reversa (abrir manualmente)');
+    md.push(`- Google Lens: ${directSearchLinks.googleLens}`);
+    md.push(`- TinEye: ${directSearchLinks.tineye}`);
+  }
+  md.push('');
+  md.push('#### Limitacoes');
+  unavailable.forEach((u) => md.push(`- ${u.field}: ${u.reason}`));
 
   return {
     success: true,
-    source: wikiData ? 'live-wikipedia-osint-harvester' : 'live-domain-osint-engine',
+    aiUsed: false,
+    source: wiki ? 'evidence:wikipedia+page-context' : 'evidence:page-context',
     entityName,
+    entityBasis,
     contextSummary,
-    category,
-    earliestDateEstimate: earliestDate,
-    primarySourceEstimate: primarySource,
+    category: wiki?.description || undefined,
     provenanceTimeline,
-    crossPlatformFootprint: [
-      {
-        platform: 'Google Search',
-        relevance: 'high' as const,
-        queryUrl: `https://www.google.com/search?q=${encodedQuery}`,
-        notes: `Resultados em tempo real sobre ${entityName}.`,
-      },
-      {
-        platform: 'Reddit',
-        relevance: 'high' as const,
-        queryUrl: `https://www.reddit.com/search/?q=${encodedQuery}`,
-        notes: 'Discussões e opiniões de comunidades temáticas.',
-      },
-      {
-        platform: 'Twitter / X',
-        relevance: 'medium' as const,
-        queryUrl: `https://twitter.com/search?q=${encodedQuery}`,
-        notes: 'Publicações visuais recentes e repercussão.',
-      },
-      {
-        platform: wikiData ? 'Wikipedia' : domain,
-        relevance: 'high' as const,
-        queryUrl: wikiData?.url || `https://${domain}`,
-        notes: 'Registro documental de proveniência.',
-      },
-    ],
-    publicSentimentSummary: {
-      dominantSentiment: 'Favorável / Técnico',
-      overallTone: `Discussão contextualizada sobre ${category} em ${domain}.`,
-      summaryText: contextSummary.slice(0, 180),
-      topicClusters,
-    },
-    audienceProfiles,
-    curatedComments: compiledComments,
+    crossPlatformFootprint,
+    curatedComments,
     scrapedSources,
-    imageVector: {
-      pHash: 'e3a89f41b2c58971',
-      hammingBaseline: 0,
-      aspectRatio: dimensions?.includes('x') ? `${dimensions.split('x')[0]}:${dimensions.split('x')[1]}` : '1:1',
-      dimensions: dimensions?.includes('x')
-        ? { width: parseInt(dimensions.split('x')[0]) || 1920, height: parseInt(dimensions.split('x')[1]) || 1080 }
-        : { width: 1920, height: 1080 },
-      colorPalette: ['#1e293b', '#0ea5e9', '#f8fafc', '#64748b'],
-      dominantHue: 'cyan/blue',
-      featureVectorSummary: 'Vetor de características DCT 64-bit conforme benchmark de similaridade DISC21 (Meta AI).',
-    },
-    forensicMetadata: {
-      aspectRatio: dimensions || '1:1',
-      dimensions: dimensions || 'Região Selecionada',
-      pHashEstimate: 'e3a89f41b2c58971',
-      verdict: 'Ativo web autêntico indexado com sucesso',
-      colorPalette: ['#1e293b', '#0ea5e9', '#f8fafc', '#64748b'],
-    },
-    markdownDossier: markdown,
-    directSearchLinks: {
-      googleLens: `https://lens.google.com/uploadbyurl?url=${encodedUrl}`,
-      tineye: `https://tineye.com/search?url=${encodedUrl}&sort=crawl_date&order=asc`,
-      yandex: `https://yandex.com/images/search?rpt=imageview&url=${encodedUrl}`,
-      bingVisual: `https://www.bing.com/images/searchbyimage?cbir=sbi&imgurl=${encodedUrl}`,
-    },
+    forensicMetadata,
+    directSearchLinks,
+    knowledge: wiki || undefined,
+    unavailable,
+    markdownDossier: md.join('\n'),
   };
 }

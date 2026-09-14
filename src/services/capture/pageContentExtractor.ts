@@ -9,7 +9,19 @@
  */
 
 import { CapturedPagePayload, CaptureMethod } from '../../types/dossier';
-import { extractFromSpecializedPlatform } from './socialAndMediaPlatformAdapters';
+import { extractFromSpecializedPlatform, extractGenericStreamingData } from './socialAndMediaPlatformAdapters';
+
+/** Abaixo deste volume de texto o conteudo principal e considerado escasso. */
+const SPARSE_CONTENT_THRESHOLD = 200;
+
+function detectDocumentLanguage(doc: Document): string | undefined {
+  const htmlLang =
+    doc.documentElement?.getAttribute?.('lang') ||
+    doc.querySelector('meta[http-equiv="content-language"]')?.getAttribute('content') ||
+    '';
+  const primary = htmlLang.trim().split(/[-_]/)[0].toLowerCase();
+  return primary || undefined;
+}
 
 export interface ExtractionOptions {
   maxContentLength?: number;
@@ -61,24 +73,28 @@ export function extractPageMetadata(doc: Document = document, customUrl: string 
     domain = typeof window !== 'undefined' ? window.location.hostname : '';
   }
 
+  const language = detectDocumentLanguage(doc);
+
+  // 1. Titulo (generico, a partir de metadados reais da pagina)
+  const ogTitle = doc.querySelector('meta[property="og:title"]')?.getAttribute('content');
+  const twitterTitle = doc.querySelector('meta[name="twitter:title"]')?.getAttribute('content');
+  const h1Text = doc.querySelector('h1')?.textContent?.trim();
+  const genericTitle = ogTitle || twitterTitle || h1Text || doc.title || '';
+
   // Checar adaptador especializado primeiro para metadados de alta fidelidade
   const specialized = extractFromSpecializedPlatform(doc, url);
   if (specialized && specialized.isPlatformMatched) {
     return {
-      title: specialized.title,
+      title: specialized.title || genericTitle || 'Pagina sem titulo',
       author: specialized.author,
       publishedAt: specialized.publishedAt,
       domain,
       url,
-      language: 'pt',
+      language,
     };
   }
 
-  // 1. Titulo
-  const ogTitle = doc.querySelector('meta[property="og:title"]')?.getAttribute('content');
-  const twitterTitle = doc.querySelector('meta[name="twitter:title"]')?.getAttribute('content');
-  const h1Text = doc.querySelector('h1')?.textContent?.trim();
-  const title = ogTitle || twitterTitle || h1Text || doc.title || 'Pagina sem titulo';
+  const title = genericTitle || 'Pagina sem titulo';
 
   // 2. Autor
   const authorMeta = 
@@ -93,10 +109,6 @@ export function extractPageMetadata(doc: Document = document, customUrl: string 
     doc.querySelector('meta[name="pubdate"]')?.getAttribute('content') ||
     doc.querySelector('time[datetime]')?.getAttribute('datetime') ||
     doc.querySelector('time')?.textContent?.trim();
-
-  // 4. Idioma
-  const htmlLang = doc.documentElement.getAttribute('lang') || doc.querySelector('meta[http-equiv="content-language"]')?.getAttribute('content');
-  const language = htmlLang ? htmlLang.split('-')[0].toLowerCase() : 'pt';
 
   return {
     title,
@@ -237,7 +249,27 @@ export function extractMainContentFromDoc(doc: Document = document, customUrl: s
     }
   });
 
-  const content = cleanParagraphs.join('\n\n') || cleanRawText(targetElement.textContent || '');
+  let content = cleanParagraphs.join('\n\n') || cleanRawText(targetElement.textContent || '');
+
+  // 3. Complemento de reprodutor de video: somente quando o texto principal e escasso.
+  // Nunca substitui paragrafos reais do artigo.
+  if (content.length < SPARSE_CONTENT_THRESHOLD && (doc.querySelector('video') || doc.querySelector('[data-video-player]'))) {
+    const streaming = extractGenericStreamingData(doc, currentUrl);
+    streaming.cleanParagraphs.forEach((p) => {
+      if (!cleanParagraphs.includes(p)) cleanParagraphs.push(p);
+    });
+    streaming.mediaUrls.forEach((m) => {
+      if (m.type === 'img' && !images.some((i) => i.src === m.src)) {
+        images.push({ src: m.src, alt: m.alt });
+      }
+    });
+    streaming.headings.forEach((h) => {
+      if (h && !headings.includes(h)) headings.push(h);
+    });
+    if (cleanParagraphs.length > 0) {
+      content = cleanParagraphs.join('\n\n');
+    }
+  }
 
   return {
     content,

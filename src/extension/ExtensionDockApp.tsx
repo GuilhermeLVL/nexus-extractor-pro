@@ -4,9 +4,18 @@ import { NexusExtractorDock } from '../components/NexusExtractorDock';
 import { LightboxModal } from '../components/LightboxModal';
 import { ArtStudioModal } from '../components/ArtStudioModal';
 import { DossierSidePanel } from '../components/dossier/DossierSidePanel';
+import { NexusUnifiedDossierModal } from '../components/NexusUnifiedDossierModal';
+
+// No Side Panel do Chrome o dock nao esta dentro de um iframe da pagina,
+// entao nao ha content.js para sincronizar midias: abrimos direto no Dossie.
+const isStandaloneSidePanel = typeof window !== 'undefined' && window.parent === window;
 
 export const ExtensionDockApp: React.FC = () => {
-  const [activeView, setActiveView] = useState<'extractor' | 'dossier'>('extractor');
+  const [activeView, setActiveView] = useState<'extractor' | 'dossier'>(isStandaloneSidePanel ? 'dossier' : 'extractor');
+  // Imagem enviada pelo menu de contexto "Inspecionar Dossie" (abre o dossie de imagem).
+  const [dossierItem, setDossierItem] = useState<MediaItem | null>(null);
+  // Texto enviado pelo menu de contexto (vira captura "selecao" no painel de dossie).
+  const [selectedText, setSelectedText] = useState<{ text: string; nonce: number } | null>(null);
   const [mediaList, setMediaList] = useState<MediaItem[]>([]);
   const [isOpen, setIsOpen] = useState<boolean>(true);
   const [isMining, setIsMining] = useState<boolean>(false);
@@ -155,8 +164,12 @@ function deduplicateMediaList(items: MediaItem[]): MediaItem[] {
           break;
 
         case 'NEXUS_OPEN_DOSSIER_DIRECT':
-          setActiveView('dossier');
           setIsOpen(true);
+          if (data.item && typeof data.item === 'object' && (data.item.src || data.item.thumbSrc)) {
+            setDossierItem(data.item as MediaItem);
+          } else {
+            setActiveView('dossier');
+          }
           break;
 
         case 'NEXUS_OPEN_SIDEPANEL_DOSSIER':
@@ -165,7 +178,8 @@ function deduplicateMediaList(items: MediaItem[]): MediaItem[] {
           break;
 
         case 'NEXUS_SELECTED_TEXT':
-          if (data.text) {
+          if (typeof data.text === 'string' && data.text.trim()) {
+            setSelectedText({ text: data.text, nonce: Date.now() });
             setActiveView('dossier');
             setIsOpen(true);
           }
@@ -328,7 +342,17 @@ function deduplicateMediaList(items: MediaItem[]): MediaItem[] {
       {/* Conteudo Conforme Visualizacao Selecionada */}
       <div className="flex-1 overflow-hidden relative">
         {activeView === 'dossier' ? (
-          <DossierSidePanel onClose={handleClose} isStandalone={true} />
+          <DossierSidePanel
+            onClose={handleClose}
+            isStandalone={true}
+            initialText={selectedText?.text}
+            initialTextNonce={selectedText?.nonce}
+          />
+        ) : isStandaloneSidePanel ? (
+          <div className="p-6 text-xs text-[#94a3b8] leading-relaxed">
+            No painel lateral do Chrome a extracao de midias nao tem acesso a pagina. Use o dock na propria pagina
+            (atalho Alt+X). O Dossie de Investigacao funciona aqui normalmente.
+          </div>
         ) : (
           <NexusExtractorDock
             mediaList={currentList}
@@ -378,6 +402,16 @@ function deduplicateMediaList(items: MediaItem[]): MediaItem[] {
         onTriggerPiP={handleTriggerPiP}
         onSyncPlay={handleSyncPlay}
       />
+
+      {/* Dossie de imagem aberto pelo menu de contexto */}
+      {dossierItem && (
+        <NexusUnifiedDossierModal
+          isOpen={true}
+          item={dossierItem}
+          initialTab="dossier"
+          onClose={() => setDossierItem(null)}
+        />
+      )}
 
       {/* Art Studio Modal */}
       {activeArtMedia && (

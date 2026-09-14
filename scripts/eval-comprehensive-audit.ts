@@ -110,8 +110,9 @@ async function runComprehensiveAudit() {
 
       if (vecResp.ok) {
         const vecData = await vecResp.json();
-        if (vecData?.imageVector?.pHash && typeof vecData.imageVector.pHash === 'string') {
-          phashValid = vecData.imageVector.pHash.length >= 12;
+        // O servidor nao calcula pHash (retornava valor derivado da URL). Validamos o SHA-256 real dos bytes.
+        if (typeof vecData?.sha256 === 'string') {
+          phashValid = /^[0-9a-f]{64}$/.test(vecData.sha256);
         }
         if (vecData?.mediaFormat) {
           formatCorrect = vecData.mediaFormat === tc.mediaType || (tc.mediaType === 'canvas' && vecData.mediaFormat === 'image');

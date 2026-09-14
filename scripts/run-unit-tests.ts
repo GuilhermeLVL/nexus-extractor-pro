@@ -170,7 +170,7 @@ async function runAllTests() {
   // TEST 11: Renderização Sem Crash dos Componentes React Unificados
   console.log('\n[11/11] Testando Renderização dos Componentes React Unificados (Smoke Test)...');
   const mockMedia = {
-    id: 'test-smoke-1',
+    id: 1,
     type: 'img' as const,
     src: 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe',
     width: 1920,

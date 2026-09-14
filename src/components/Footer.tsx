@@ -135,7 +135,7 @@ export const Footer: React.FC<FooterProps> = ({ onScrollTo, onOpenExtensionModal
                 }`}
               >
                 <Terminal className="w-3.5 h-3.5" />
-                <span>Bookmarklet JS</span>
+                <span>Bookmarklet (não suportado)</span>
               </button>
             </div>
           </div>

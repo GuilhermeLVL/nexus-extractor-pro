@@ -1,9 +1,9 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef, useMemo } from 'react';
 import { MediaItem, ViewMode, MediaType, ExtractorConfig } from '../types';
 import { 
   Bot, Eye, Target, Scan, Settings, X, Download, ExternalLink, 
   Layers, Smartphone, CheckSquare, Square, Archive, FileText, 
-  Sparkles, ZoomIn, Sliders, RefreshCw, Volume2, VolumeX, Check, Copy,
+  Sparkles, ZoomIn, Sliders, RefreshCw, Volume2, VolumeX, Check, Copy, AlertTriangle,
   Code, Terminal, Database, Palette, Maximize2, Minimize2, Minus,
   Table, PanelRight, LayoutGrid, Activity, ShieldCheck,
   ChevronLeft, ChevronRight, ChevronsLeft, ChevronsRight, ChevronDown,
@@ -14,7 +14,7 @@ import Hls from 'hls.js';
 import { NexusUnifiedDossierModal } from './NexusUnifiedDossierModal';
 import { UnifiedInspectorSheet } from './UnifiedInspectorSheet';
 import { CommandPaletteModal } from './CommandPaletteModal';
-import { UniversalVideoController } from './UniversalVideoController';
+import { apiUrl, readApiError } from '../services/apiBase';
 import { 
   detectResolutionTier, 
   detectAspectCategory, 
@@ -290,7 +290,7 @@ const FeedVideoPlayer: React.FC<FeedVideoPlayerProps> = ({
 };
 
 export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
-  mediaList,
+  mediaList: rawMediaList,
   isOpen,
   onClose,
   onPeek,
@@ -366,6 +366,21 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
   const [copiedPrompt, setCopiedPrompt] = useState<'midjourney' | 'flux' | null>(null);
   const [copiedHex, setCopiedHex] = useState<string | null>(null);
   const [aiLoading, setAiLoading] = useState<boolean>(false);
+  // Resultado real da análise de IA por item (sem mutar props).
+  const [aiAnalysisById, setAiAnalysisById] = useState<Record<string, MediaItem['aiAnalysis']>>({});
+  const [aiSourceById, setAiSourceById] = useState<Record<string, string>>({});
+  const [aiError, setAiError] = useState<{ message: string; code?: string } | null>(null);
+  const mediaList = useMemo<MediaItem[]>(
+    () =>
+      rawMediaList.map((m) =>
+        aiAnalysisById[m.id] ? { ...m, aiAnalysis: aiAnalysisById[m.id] } : m
+      ),
+    [rawMediaList, aiAnalysisById]
+  );
+  const activeAiAnalysis = activeAiMedia
+    ? aiAnalysisById[activeAiMedia.id] ?? activeAiMedia.aiAnalysis
+    : undefined;
+  const activeAiSource = activeAiMedia ? aiSourceById[activeAiMedia.id] : undefined;
   const [isZipping, setIsZipping] = useState<boolean>(false);
   const [zipSuccess, setZipSuccess] = useState<boolean>(false);
 
@@ -639,12 +654,33 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
 
   const searchFilteredList = searchQuery.trim() 
     ? baseFilteredList.filter(m => {
-        const q = searchQuery.toLowerCase();
+        const q = searchQuery.trim().toLowerCase();
         const tags = m.aiAnalysis?.tags?.join(' ').toLowerCase() || '';
         const caption = m.aiAnalysis?.caption?.toLowerCase() || '';
         const alt = m.alt?.toLowerCase() || '';
         const title = m.title?.toLowerCase() || '';
-        return tags.includes(q) || caption.includes(q) || alt.includes(q) || title.includes(q);
+        // Formato: tipo de mídia, extensão do arquivo e MIME
+        const type = (m.type || '').toLowerCase();
+        const srcPath = (m.src || '').split(/[?#]/)[0].toLowerCase();
+        const extMatch = srcPath.startsWith('data:')
+          ? srcPath.match(/^data:[a-z]+\/([a-z0-9.+-]+)/)
+          : srcPath.match(/\.([a-z0-9]{2,5})$/);
+        const ext = extMatch ? extMatch[1] : '';
+        const mime = (m.mimeType || '').toLowerCase();
+        // Resolução: dimensões exatas e faixa (4k, fhd, hd, standard, icon)
+        const dims = m.width && m.height ? `${m.width}x${m.height}` : '';
+        const tier = m.width && m.height ? detectResolutionTier(m.width, m.height) : '';
+        return (
+          tags.includes(q) ||
+          caption.includes(q) ||
+          alt.includes(q) ||
+          title.includes(q) ||
+          type === q ||
+          (ext !== '' && (ext === q || `.${ext}` === q)) ||
+          (mime !== '' && mime.includes(q)) ||
+          (dims !== '' && dims.includes(q.replace(/\s*[×x*]\s*/g, 'x'))) ||
+          (tier !== '' && tier === q)
+        );
       })
     : baseFilteredList;
 
@@ -786,7 +822,7 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
               blob = await localRes.blob();
             } else {
               // Fetch proxy to avoid CORS in browser sandbox
-              const res = await fetch(`/api/proxy-media?url=${encodeURIComponent(item.src)}`);
+              const res = await fetch(apiUrl(`/api/proxy-media?url=${encodeURIComponent(item.src)}`));
               if (res.ok) {
                 blob = await res.blob();
               } else {
@@ -887,12 +923,11 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
     setAiLoading(true);
     setCopiedPrompt(null);
     setCopiedHex(null);
+    setAiError(null);
 
+    let res: Response;
     try {
-      const apiUrl = typeof window !== 'undefined' && window.location.origin.startsWith('chrome-extension://')
-        ? 'http://localhost:3000/api/ai-analyze'
-        : '/api/ai-analyze';
-      const res = await fetch(apiUrl, {
+      res = await fetch(apiUrl('/api/ai-analyze'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -900,32 +935,37 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
           title: item.title || item.alt || 'Imagem extraída',
         }),
       });
+    } catch {
+      setAiError({ message: 'Servidor Nexus inacessível. Verifique se o servidor local está em execução.' });
+      setAiLoading(false);
+      return;
+    }
 
-      if (res.ok) {
-        const data = await res.json();
-        item.aiAnalysis = {
-          tags: data.tags || ['fotografia', 'web', 'alta-resolução'],
-          caption: data.caption || 'Mídia extraída e catalogada pela Nexus AI',
-          category: data.category || 'Fotografia / Mídia Web',
-          palette: data.palette || ['#0ea5e9', '#1e293b', '#f8fafc', '#64748b'],
-          detectedObjects: data.detectedObjects || [],
-          imageToPrompt: data.imageToPrompt || {
-            midjourney: `Cinematic professional shot of ${item.title || "subject"}, ultra-detailed, photorealistic, 8k resolution --ar 16:9 --v 6.0`,
-            flux: `A high-fidelity aesthetically pleasing image of ${item.title || "subject"}, cinematic lighting, studio quality.`,
-          },
-        };
+    try {
+      if (!res.ok) {
+        const apiErr = await readApiError(res);
+        setAiError({ message: apiErr.message, code: apiErr.code });
+        return;
+      }
+      const data = await res.json();
+      if (!data || data.success === false) {
+        setAiError({ message: data?.reason || 'A análise de IA não retornou resultado.', code: data?.code });
+        return;
+      }
+      const analysis: NonNullable<MediaItem['aiAnalysis']> = {
+        tags: Array.isArray(data.tags) ? data.tags : [],
+        caption: typeof data.caption === 'string' ? data.caption : undefined,
+        category: typeof data.category === 'string' ? data.category : undefined,
+        palette: Array.isArray(data.palette) ? data.palette : undefined,
+        detectedObjects: Array.isArray(data.detectedObjects) ? data.detectedObjects : undefined,
+        imageToPrompt: data.imageToPrompt && typeof data.imageToPrompt === 'object' ? data.imageToPrompt : undefined,
+      };
+      setAiAnalysisById((prev) => ({ ...prev, [item.id]: analysis }));
+      if (typeof data.source === 'string' && data.source) {
+        setAiSourceById((prev) => ({ ...prev, [item.id]: data.source }));
       }
     } catch {
-      item.aiAnalysis = {
-        tags: ['alta-definição', 'web-asset', 'curadoria'],
-        caption: 'Mídia inspecionada pela Nexus',
-        category: 'Fotografia Digital',
-        palette: ['#00d2ff', '#1e293b', '#f8fafc'],
-        imageToPrompt: {
-          midjourney: `Cinematic professional shot of ${item.title || "subject"}, detailed composition --ar 16:9 --v 6.0`,
-          flux: `High quality capture of ${item.title || "subject"}, sharp details, balanced lighting.`,
-        },
-      };
+      setAiError({ message: 'Resposta inválida do servidor Nexus.' });
     } finally {
       setAiLoading(false);
     }
@@ -2385,9 +2425,11 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
                   <div>
                     <h3 className="text-sm font-bold text-white flex items-center gap-2">
                       Nexus Vision Multimodal
-                      <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-blue-900/40 text-blue-300 border border-blue-700/50">
-                        Gemini 2.5 Flash
-                      </span>
+                      {!aiLoading && !aiError && activeAiSource && (
+                        <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-blue-900/40 text-blue-300 border border-blue-700/50">
+                          {activeAiSource}
+                        </span>
+                      )}
                     </h3>
                   </div>
                 </div>
@@ -2410,6 +2452,22 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
                     Decodificando composição, paleta cromática e gerando engenharia reversa de prompts (Midjourney & Flux).
                   </p>
                 </div>
+              ) : aiError ? (
+                <div role="alert" className="py-12 flex flex-col items-center justify-center text-center">
+                  <AlertTriangle className="w-8 h-8 text-amber-400 mb-3" />
+                  <p className="text-sm font-semibold text-neutral-100">Análise de IA indisponível</p>
+                  <p className="text-xs text-neutral-300 mt-1.5 max-w-xs leading-relaxed">{aiError.message}</p>
+                  {aiError.code && (
+                    <p className="text-[10px] font-mono text-neutral-500 mt-2">Código: {aiError.code}</p>
+                  )}
+                  <button
+                    onClick={() => handleAnalyzeAI(activeAiMedia)}
+                    className="mt-4 px-3 py-1.5 rounded-lg bg-neutral-900 hover:bg-neutral-800 text-neutral-200 border border-neutral-700 text-xs font-medium flex items-center gap-1.5 transition-colors"
+                  >
+                    <RefreshCw className="w-3.5 h-3.5" />
+                    <span>Tentar novamente</span>
+                  </button>
+                </div>
               ) : (
                 <div className="space-y-4">
                   {/* Media Header Card */}
@@ -2422,22 +2480,22 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
                     <div className="min-w-0 flex-1">
                       <div className="flex items-center gap-2 mb-1">
                         <span className="text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded bg-blue-500/10 text-blue-400 border border-blue-500/20">
-                          {activeAiMedia.aiAnalysis?.category || 'Mídia Web'}
+                          {activeAiAnalysis?.category || 'Sem categoria'}
                         </span>
-                        {activeAiMedia.aiAnalysis?.detectedObjects && activeAiMedia.aiAnalysis.detectedObjects.length > 0 && (
+                        {activeAiAnalysis?.detectedObjects && activeAiAnalysis.detectedObjects.length > 0 && (
                           <span className="text-[10px] text-neutral-400 truncate">
-                            {activeAiMedia.aiAnalysis.detectedObjects.slice(0, 2).join(', ')}
+                            {activeAiAnalysis.detectedObjects.slice(0, 2).join(', ')}
                           </span>
                         )}
                       </div>
                       <h4 className="font-medium text-neutral-200 text-xs line-clamp-2 leading-relaxed">
-                        {activeAiMedia.aiAnalysis?.caption || 'Mídia catalogada pela Nexus AI'}
+                        {activeAiAnalysis?.caption || 'Nenhuma legenda retornada pela análise.'}
                       </h4>
                     </div>
                   </div>
 
                   {/* Interactive Palette */}
-                  {activeAiMedia.aiAnalysis?.palette && activeAiMedia.aiAnalysis.palette.length > 0 && (
+                  {activeAiAnalysis?.palette && activeAiAnalysis.palette.length > 0 && (
                     <div className="p-3 rounded-xl bg-neutral-900/60 border border-neutral-800/80">
                       <div className="flex items-center justify-between mb-2">
                         <h5 className="text-[11px] font-semibold text-neutral-300 flex items-center gap-1.5">
@@ -2451,7 +2509,7 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
                         )}
                       </div>
                       <div className="grid grid-cols-5 gap-2">
-                        {activeAiMedia.aiAnalysis.palette.map((color, i) => (
+                        {activeAiAnalysis.palette.map((color, i) => (
                           <button
                             key={i}
                             type="button"
@@ -2477,7 +2535,7 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
                   )}
 
                   {/* Image-to-Prompt Reverse Engineering */}
-                  {activeAiMedia.aiAnalysis?.imageToPrompt && (
+                  {activeAiAnalysis?.imageToPrompt && (
                     <div className="p-3 rounded-xl bg-neutral-900/60 border border-neutral-800/80 space-y-2.5">
                       <div className="flex items-center justify-between">
                         <div className="flex items-center gap-1.5">
@@ -2513,16 +2571,16 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
                       <div className="relative">
                         <div className="p-2.5 rounded-lg bg-neutral-950 border border-neutral-800 text-[11px] font-mono text-neutral-300 leading-relaxed max-h-24 overflow-y-auto custom-scrollbar select-all">
                           {selectedPromptTab === 'midjourney'
-                            ? activeAiMedia.aiAnalysis.imageToPrompt.midjourney
-                            : activeAiMedia.aiAnalysis.imageToPrompt.flux}
+                            ? activeAiAnalysis.imageToPrompt.midjourney
+                            : activeAiAnalysis.imageToPrompt.flux}
                         </div>
                         <button
                           type="button"
                           onClick={() => {
                             const promptText =
                               selectedPromptTab === 'midjourney'
-                                ? activeAiMedia.aiAnalysis?.imageToPrompt?.midjourney
-                                : activeAiMedia.aiAnalysis?.imageToPrompt?.flux;
+                                ? activeAiAnalysis?.imageToPrompt?.midjourney
+                                : activeAiAnalysis?.imageToPrompt?.flux;
                             if (promptText) {
                               navigator.clipboard.writeText(promptText);
                               setCopiedPrompt(selectedPromptTab);
@@ -2553,7 +2611,7 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
                       Tags Semânticas (Clique para Filtrar)
                     </h5>
                     <div className="flex flex-wrap gap-1.5 max-h-20 overflow-y-auto">
-                      {activeAiMedia.aiAnalysis?.tags?.map((tag, i) => (
+                      {activeAiAnalysis?.tags?.map((tag, i) => (
                         <button
                           key={i}
                           onClick={() => {

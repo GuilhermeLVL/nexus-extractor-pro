@@ -58,28 +58,18 @@ class WebGpuEngine {
     };
   }
 
+  /** Indica se a transcrição local está implementada (hoje: não). */
+  public readonly transcriptionImplemented = false;
+
   /**
-   * Status e transcrição via WebGPU / Web Audio API ou fallback em nuvem
+   * Transcrição local via Whisper/WebGPU.
+   * NÃO IMPLEMENTADA: não há modelo carregado. Lança erro em vez de devolver texto fictício.
    */
   public async transcribeAudio(
     _audioUrlOrBlob: string | Blob,
     _options: { language?: string; sampleRate?: number } = {}
   ): Promise<{ text: string; engine: 'webgpu' | 'cloud-fallback'; confidence: number }> {
-    const hasGpu = await this.checkSupport();
-
-    if (hasGpu) {
-      return {
-        text: 'Acelerador WebGPU ativo no dispositivo. Pronto para pipeline de computação vetorial local. Para transcrição de voz completa com LLM, configure sua chave Gemini API no painel.',
-        engine: 'webgpu',
-        confidence: 0.88,
-      };
-    }
-
-    return {
-      text: 'Hardware WebGPU não detectado neste navegador. Utilize o processamento multimodal via Gemini 2.0 Flash configurando sua chave API.',
-      engine: 'cloud-fallback',
-      confidence: 0.82,
-    };
+    throw new Error('Transcrição local (Whisper WebGPU) ainda não implementada.');
   }
 
   /**

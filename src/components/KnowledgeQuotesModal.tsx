@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useMemo } from 'react';
+import React, { useState, useEffect, useMemo, useRef } from 'react';
 import { 
   X, Search, Quote, BookmarkCheck, Copy, Check, 
   Layers, ExternalLink, Sparkles, BookOpen, Share2, 
@@ -8,7 +8,7 @@ import {
   QuoteItem, PhilosopherProfile, ConceptParallel, 
   CitationExport, MediaItem 
 } from '../types';
-import { searchQuotes, resolveQuoteFromText, CANON_DATABASE } from '../services/quoteKnowledgeService';
+import { searchQuotes, resolveQuoteFromText, CANON_DATABASE, QuoteSearchError } from '../services/quoteKnowledgeService';
 import { getPhilosopherProfile } from '../services/wikidataService';
 import { findConceptParallels, generateCitations } from '../utils/semanticSimilarity';
 
@@ -32,6 +32,9 @@ export const KnowledgeQuotesModal: React.FC<KnowledgeQuotesModalProps> = ({
   const [authorProfile, setAuthorProfile] = useState<PhilosopherProfile | null>(null);
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
   const [isSearching, setIsSearching] = useState<boolean>(false);
+  const [searchError, setSearchError] = useState<string | null>(null);
+  const [searchedTerm, setSearchedTerm] = useState<string>('');
+  const searchRequestRef = useRef<number>(0);
 
   // Inicializa com texto inicial se fornecido
   useEffect(() => {
@@ -71,29 +74,39 @@ export const KnowledgeQuotesModal: React.FC<KnowledgeQuotesModalProps> = ({
 
   const handleSearch = async (query: string) => {
     setSearchQuery(query);
+    setSearchError(null);
     if (!query.trim()) {
       setQuotesList(CANON_DATABASE);
+      setSearchedTerm('');
       return;
     }
 
+    const requestId = ++searchRequestRef.current;
     setIsSearching(true);
     try {
       const results = await searchQuotes(query);
-      if (results && results.length > 0) {
-        setQuotesList(results);
-        setSelectedQuote(results[0]);
-      } else {
-        const resolved = resolveQuoteFromText(query);
-        setQuotesList([resolved]);
-        setSelectedQuote(resolved);
+      if (requestId !== searchRequestRef.current) return;
+      setSearchedTerm(query);
+      setQuotesList(results);
+      if (results.length > 0) {
+        // Citação colada: tenta resolver o texto exato (aguardando a Promise).
+        const resolved = await resolveQuoteFromText(query);
+        if (requestId !== searchRequestRef.current) return;
+        const inResults = results.find((r) => r.id === resolved.id);
+        setSelectedQuote(inResults ? resolved : results[0]);
       }
     } catch (e) {
+      if (requestId !== searchRequestRef.current) return;
       console.warn('Erro ao pesquisar citações:', e);
-      const fallback = resolveQuoteFromText(query);
-      setQuotesList([fallback]);
-      setSelectedQuote(fallback);
+      const partial = e instanceof QuoteSearchError ? e.partialResults : [];
+      setSearchedTerm(query);
+      setQuotesList(partial);
+      if (partial.length > 0) setSelectedQuote(partial[0]);
+      setSearchError(
+        e instanceof Error ? e.message : 'Falha ao consultar fontes remotas de citações.'
+      );
     } finally {
-      setIsSearching(false);
+      if (requestId === searchRequestRef.current) setIsSearching(false);
     }
   };
 
@@ -194,8 +207,21 @@ export const KnowledgeQuotesModal: React.FC<KnowledgeQuotesModalProps> = ({
               <div className="lg:col-span-5 space-y-2 max-h-[460px] overflow-y-auto pr-1">
                 <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400 flex items-center gap-1.5 mb-2">
                   <Feather className="w-3.5 h-3.5 text-amber-400" />
-                  Acervo Canônico ({quotesList.length})
+                  {searchedTerm ? 'Resultados' : 'Acervo Canônico'} ({quotesList.length})
                 </span>
+
+                {searchError && (
+                  <div role="alert" className="p-2.5 rounded-lg bg-rose-950/40 border border-rose-800/60 text-[11px] text-rose-200 leading-relaxed">
+                    {searchError}
+                    {quotesList.length > 0 && ' Exibindo apenas correspondências do acervo local.'}
+                  </div>
+                )}
+
+                {!isSearching && searchedTerm && quotesList.length === 0 && (
+                  <div className="p-4 rounded-xl bg-slate-900/40 border border-slate-800 text-center text-xs text-slate-400">
+                    Nenhuma citação encontrada para "{searchedTerm}".
+                  </div>
+                )}
 
                 <div className="space-y-2">
                   {quotesList.map((q) => {

@@ -218,6 +218,7 @@
     isInitialized = true;
 
     if (!iframe.src) {
+      resetDockReady();
       iframe.src = chrome.runtime.getURL('dock.html');
     }
     if (!document.getElementById('nexus-focus-overlay')) {
@@ -231,13 +232,72 @@
     }
   }
 
-  // Send message helper to React iframe
-  function postToDock(type, payload = {}) {
+  // Correspondencia exata de dominio (evita que 'x.com' case com dropbox.com, netflix.com, xbox.com).
+  // Equivalente TS: matchesHost em src/services/capture/socialAndMediaPlatformAdapters.ts
+  function matchesHost(hostname, domain) {
+    const h = String(hostname || '').toLowerCase().replace(/\.$/, '');
+    const d = String(domain || '').toLowerCase();
+    if (!h || !d) return false;
+    return h === d || h.endsWith('.' + d);
+  }
+
+  // Escapa texto antes de interpolar em innerHTML / template strings.
+  function escapeHtml(value) {
+    return String(value === null || value === undefined ? '' : value)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  // Origem exata da extensao para postMessage (nunca '*')
+  let dockTargetOrigin = '';
+  try {
+    dockTargetOrigin = new URL(chrome.runtime.getURL('')).origin;
+  } catch {
+    dockTargetOrigin = '';
+  }
+
+  // Fila de mensagens enquanto o app React do dock ainda nao montou seu listener
+  const DOCK_QUEUE_LIMIT = 50;
+  let dockReady = false;
+  let dockMessageQueue = [];
+
+  function resetDockReady() {
+    dockReady = false;
+    dockMessageQueue = [];
+  }
+
+  function sendToDockNow(message) {
     try {
-      if (iframe && iframe.contentWindow) {
-        iframe.contentWindow.postMessage({ type, ...payload }, '*');
+      if (iframe && iframe.contentWindow && dockTargetOrigin) {
+        iframe.contentWindow.postMessage(message, dockTargetOrigin);
       }
     } catch {}
+  }
+
+  function flushDockQueue() {
+    const pending = dockMessageQueue;
+    dockMessageQueue = [];
+    pending.forEach((message) => sendToDockNow(message));
+  }
+
+  // Send message helper to React iframe
+  function postToDock(type, payload = {}) {
+    const message = { type, ...payload };
+    if (dockReady) {
+      sendToDockNow(message);
+      return;
+    }
+    if (type === 'NEXUS_SYNC_MEDIA') {
+      // Apenas o snapshot mais recente importa
+      dockMessageQueue = dockMessageQueue.filter((m) => m.type !== 'NEXUS_SYNC_MEDIA');
+    }
+    dockMessageQueue.push(message);
+    if (dockMessageQueue.length > DOCK_QUEUE_LIMIT) {
+      dockMessageQueue.splice(0, dockMessageQueue.length - DOCK_QUEUE_LIMIT);
+    }
   }
 
   // 5. High-Fidelity DOM Scanner (Images, Videos, Canvas, Backgrounds, SVGs)
@@ -482,7 +542,7 @@
     // B. Scan <canvas> elements (HTML5 games, WebGL 3D, charts, portfolios)
     function collectAllCanvases(rootNode = document) {
       // Do NOT scan internal canvas on YouTube/streaming players to prevent security errors and freeze
-      if (window.location.hostname.includes('youtube.com')) {
+      if (matchesHost(window.location.hostname, 'youtube.com')) {
         return [];
       }
       let canvases = Array.from(rootNode.querySelectorAll('canvas'));
@@ -599,7 +659,7 @@
     }
 
     // C. Scan <video> elements & YouTube Cards
-    const isYouTube = window.location.hostname.includes('youtube.com');
+    const isYouTube = matchesHost(window.location.hostname, 'youtube.com');
     const currentScrollY = Math.round(window.scrollY || document.documentElement.scrollTop || 0);
 
     if (isYouTube) {
@@ -1521,10 +1581,13 @@
       }
       const el = document.getElementById('nexus-extractor-container');
       if (el) el.remove();
+      // O iframe foi descarregado junto com o container: o proximo mount reenvia NEXUS_DOCK_MOUNTED.
+      resetDockReady();
       setMiningState(false);
       setSniperState(false);
       setFocusState(false);
-      postToDock('NEXUS_TOGGLE_DOCK', { isOpen: false });
+      // Mensagens de estado geradas acima nao tem destinatario (iframe descarregado).
+      dockMessageQueue = [];
       return;
     }
 
@@ -1532,6 +1595,8 @@
     if (isDockOpen) {
       ensureInitialized();
       if (!document.getElementById('nexus-extractor-container')) {
+        // Inserir o container (re)carrega o iframe: aguardar novo NEXUS_DOCK_MOUNTED.
+        resetDockReady();
         document.body.appendChild(container);
       }
       setContainerStyles({
@@ -1547,9 +1612,12 @@
       }
       const el = document.getElementById('nexus-extractor-container');
       if (el) el.remove();
+      resetDockReady();
       setMiningState(false);
       setSniperState(false);
       setFocusState(false);
+      dockMessageQueue = [];
+      return;
     }
     postToDock('NEXUS_TOGGLE_DOCK', { isOpen: isDockOpen });
   }
@@ -1575,7 +1643,10 @@
         }
       } else {
         // 2. Extracao especializada por plataforma real
-        if (hostname.includes('twitter.com') || hostname.includes('x.com')) {
+        // SINCRONIA: estes ramos espelham src/services/capture/socialAndMediaPlatformAdapters.ts
+        // (extractFromSpecializedPlatform / extractGenericStreamingData). Qualquer mudanca de
+        // seletor, dominio ou regra de fallback deve ser aplicada nos dois arquivos.
+        if (matchesHost(hostname, 'twitter.com') || matchesHost(hostname, 'x.com')) {
           const tweets = Array.from(document.querySelectorAll('article[data-testid="tweet"]'));
           tweets.forEach((tweet, idx) => {
             const userEl = tweet.querySelector('[data-testid="User-Name"]');
@@ -1604,7 +1675,7 @@
             });
           });
           headings = ['Publicacao Principal', 'Respostas e Threads'];
-        } else if (hostname.includes('youtube.com') || hostname.includes('youtu.be')) {
+        } else if (matchesHost(hostname, 'youtube.com') || matchesHost(hostname, 'youtu.be')) {
           const titleEl = document.querySelector('h1.ytd-watch-metadata yt-formatted-string, #title h1, h1.title');
           if (titleEl) title = titleEl.innerText?.trim() || title;
           const channelEl = document.querySelector('#channel-name a, #owner #text a, ytd-channel-name a');
@@ -1634,7 +1705,7 @@
             mediaUrls.push({ src: `https://i.ytimg.com/vi/${vId}/maxresdefault.jpg`, alt: `Miniatura do Video ${title}` });
           }
           headings = [title, 'Descricao do Video'];
-        } else if (hostname.includes('reddit.com')) {
+        } else if (matchesHost(hostname, 'reddit.com')) {
           const postTitleEl = document.querySelector('h1[slot="title"], h1, [data-testid="post-title"]');
           if (postTitleEl) title = postTitleEl.innerText?.trim() || title;
           const authorEl = document.querySelector('a[href*="/user/"], [author]');
@@ -1655,7 +1726,7 @@
             }
           });
           headings = [title, 'Debate no Reddit'];
-        } else if (hostname.includes('facebook.com') || hostname.includes('fb.watch')) {
+        } else if (matchesHost(hostname, 'facebook.com') || matchesHost(hostname, 'fb.watch') || matchesHost(hostname, 'fb.com')) {
           const posts = Array.from(document.querySelectorAll('[role="feed"] [role="article"], div[role="article"]')).slice(0, 8);
           posts.forEach((post, idx) => {
             const authorEl = post.querySelector('h2 strong, h3 strong, h4 strong, a[role="link"] strong');
@@ -1672,16 +1743,60 @@
             }
           });
           headings = ['Publicacoes do Facebook'];
-        } else if (hostname.includes('instagram.com')) {
+        } else if (matchesHost(hostname, 'instagram.com')) {
           const captionEl = document.querySelector('h1, span._aacl, [role="dialog"] ul li span');
           const caption = captionEl?.innerText?.trim() || '';
           const authorEl = document.querySelector('header h2, header a, a[class*="username"]');
           author = authorEl?.innerText?.trim() || '';
-          title = `Publicacao Instagram por ${author || 'Criador'}`;
-          cleanParagraphs.push(`Autor: ${author}`);
-          if (caption) cleanParagraphs.push(`Legenda: ${caption}`);
-          headings = [title];
-        } else if (hostname.includes('pornhub.com')) {
+          if (caption || author) {
+            if (author) {
+              title = `Publicacao Instagram por ${author}`;
+              cleanParagraphs.push(`Autor: ${author}`);
+            }
+            if (caption) cleanParagraphs.push(`Legenda: ${caption}`);
+            headings = [title];
+          }
+        } else if (matchesHost(hostname, 'pinterest.com') || /(^|\.)pinterest\.[a-z.]+$/.test(hostname)) {
+          document.querySelectorAll('img[src*="pinimg.com"]').forEach(img => {
+            const src = (img.src || img.getAttribute('src') || '').replace(/\/(236x|474x|736x)\//, '/originals/');
+            if (src) mediaUrls.push({ src, alt: img.alt || 'Pin' });
+          });
+          const pinTitleEl = document.querySelector('h1, [data-test-id="pin-title"]');
+          const pinTitle = pinTitleEl?.innerText?.trim() || '';
+          const pinDescEl = document.querySelector('[data-test-id="pin-description"], [data-test-id="rich-pin-description"]');
+          const pinDesc = pinDescEl?.innerText?.trim() || '';
+          if (pinTitle) {
+            title = pinTitle;
+            cleanParagraphs.push(pinTitle);
+          }
+          if (pinDesc) cleanParagraphs.push(pinDesc);
+          if (cleanParagraphs.length > 0) headings = [title];
+        } else if (matchesHost(hostname, 'onlyfans.com')) {
+          const nameEl = document.querySelector('.b-profile__name, .b-username, h1, .g-user-name');
+          const name = nameEl?.innerText?.trim() || '';
+          const bioEl = document.querySelector('.b-profile__text, .b-user-info__text, .profile-description');
+          const bio = bioEl?.innerText?.trim() || '';
+          const postTexts = Array.from(document.querySelectorAll('.b-post__text, .post_text'))
+            .map(p => (p.innerText || '').trim())
+            .filter(t => t.length > 10)
+            .slice(0, 5);
+          if (name || bio || postTexts.length > 0) {
+            if (name) {
+              author = name;
+              title = `Perfil OnlyFans: ${name}`;
+              cleanParagraphs.push(`Perfil: ${name}`);
+            }
+            if (bio) cleanParagraphs.push(`Biografia: ${bio}`);
+            postTexts.forEach(t => cleanParagraphs.push(`Post: ${t}`));
+            headings = [name || title, 'Publicacoes'];
+          }
+          document.querySelectorAll('img[src*="onlyfans.com"]').forEach(img => {
+            const src = img.src || '';
+            if (src && !src.includes('avatar') && !src.includes('header')) {
+              mediaUrls.push({ src, alt: 'Midia OnlyFans' });
+            }
+          });
+        } else if (matchesHost(hostname, 'pornhub.com')) {
           const titleEl = document.querySelector('h1.inlineFree, h1.title, .title-container h1');
           if (titleEl) title = titleEl.innerText?.trim() || title;
           const authorEl = document.querySelector('.usernameWrap a, a.bolded, .userInfo a');
@@ -1706,6 +1821,30 @@
               cleanParagraphs.push(t);
             }
           });
+        }
+
+        // Fallback de reprodutor de video: somente como complemento quando o texto principal e escasso
+        // (espelha extractGenericStreamingData no TS; nunca substitui paragrafos reais do artigo)
+        const genericTextLength = cleanParagraphs.join('\n\n').length;
+        const playerVideos = Array.from(document.querySelectorAll('video'));
+        if (genericTextLength < 200 && (playerVideos.length > 0 || document.querySelector('[data-video-player]'))) {
+          playerVideos.forEach((vid, idx) => {
+            const poster = vid.poster || '';
+            const vSrc = vid.currentSrc || vid.src || '';
+            if (poster && !poster.startsWith('data:') && !poster.startsWith('blob:')) {
+              mediaUrls.push({ src: poster, alt: `Poster do Video ${idx + 1}` });
+            }
+            if (vSrc && !vSrc.startsWith('blob:')) {
+              mediaUrls.push({ src: vSrc, alt: `Stream do Video ${idx + 1}` });
+            }
+            if (vid.videoWidth && vid.videoHeight) {
+              cleanParagraphs.push(`Reprodutor ${idx + 1}: Resolucao ${vid.videoWidth}x${vid.videoHeight}`);
+            }
+          });
+          const descMeta = document.querySelector('meta[name="description"]')?.getAttribute('content')?.trim();
+          if (descMeta && !cleanParagraphs.includes(`Descricao: ${descMeta}`)) {
+            cleanParagraphs.push(`Descricao: ${descMeta}`);
+          }
         }
       }
 
@@ -1734,7 +1873,7 @@
         publishedAt: publishedAt || undefined,
         domain: hostname,
         url: currentUrl,
-        language: document.documentElement.lang || 'pt',
+        language: (document.documentElement.lang || '').split('-')[0].toLowerCase() || undefined,
         content,
         cleanParagraphs,
         headings: headings.slice(0, 15),
@@ -1753,6 +1892,8 @@
 
   // 13. Listen to postMessage from React Iframe
   window.addEventListener('message', (event) => {
+    // Aceitar somente mensagens do proprio iframe do dock (a pagina host nao pode forjar comandos)
+    if (!iframe || !iframe.contentWindow || event.source !== iframe.contentWindow) return;
     const data = event.data;
     if (!data || typeof data !== 'object') return;
     if (isExtensionDisabled && data.type !== 'NEXUS_TOGGLE_EXTENSION_PAUSE') return;
@@ -1786,6 +1927,8 @@
         break;
 
       case 'NEXUS_DOCK_MOUNTED':
+        dockReady = true;
+        flushDockQueue();
         fullScanAndSync();
         break;
 
@@ -2826,108 +2969,6 @@
     finishSelection(overlay, selectionBoxEl, box, el.currentSrc || el.src);
   }
 
-  // Local OSINT Heuristic Generator (Guarantees rich, professional dossiers with zero failures)
-  function generateLocalHeuristicDossier(dataUrl, pageTitle, dims) {
-    const rawContext = ((pageTitle || '') + ' ' + (document.title || '') + ' ' + (document.body ? document.body.innerText.slice(0, 500) : '')).toLowerCase();
-
-    let entityName = "Ativo Visual & Acervo Digital";
-    let category = "Mídia Digital & Cultura Web";
-    let contextSummary = "Mídia identificada na navegação com histórico de circulação e difusão em comunidades digitais.";
-    let earliestDate = "Anos 80 / 90 (Acervo Histórico e Transmissões de TV)";
-    let primarySource = "Arquivos de Imprensa & Comunidades de Memória Esportiva";
-
-    if (
-      rawContext.includes("mascote") || 
-      rawContext.includes("galo") || 
-      rawContext.includes("cruzeiro") || 
-      rawContext.includes("mineiro") || 
-      rawContext.includes("zueira") || 
-      rawContext.includes("raposa")
-    ) {
-      entityName = "Mascotes Clássicos Mineiros (Galo & Raposa Anos 80/90)";
-      category = "Futebol & Mascotes Históricos (Cultura Brasileira)";
-      contextSummary = "Registro fotográfico histórico comparando os mascotes originais do Clube Atlético Mineiro (Galo) e do Cruzeiro Esporte Clube (Raposa) nos gramados do Mineirão nas décadas de 1980 e 1990.";
-      earliestDate = "1980 - 1990 (Acervo do Estádio Mineirão / TV Globo Minas)";
-      primarySource = "Acervo Histórico dos Clubes Mineiros & Imprensa Esportiva";
-    } else if (rawContext.includes("rebecca") || rawContext.includes("resident") || rawContext.includes("capcom")) {
-      entityName = "Rebecca Chambers (Resident Evil Zero / Capcom)";
-      category = "Jogos & Computação Gráfica";
-      contextSummary = "Personagem Rebecca Chambers em análise comparativa de texturas e reconstrução gráfica via inteligência artificial (DLSS / Super Resolution).";
-      earliestDate = "Novembro de 2002 (GameCube) / Remaster 2016";
-      primarySource = "Capcom Co., Ltd.";
-    }
-
-    const encodedQuery = encodeURIComponent(entityName);
-    const encodedUrl = encodeURIComponent(dataUrl && dataUrl.startsWith('http') ? dataUrl : 'https://google.com');
-
-    const markdown = `### Dossiê de Investigação Visual Nexus (OSINT)
-- **Entidade Principal**: ${entityName}
-- **Categoria**: ${category}
-- **Contexto**: ${contextSummary}
-- **Primeira Aparição Estimada**: ${earliestDate}
-- **Fonte Primária / Autor**: ${primarySource}
-- **Distribuição Multiplataforma**:
-  - Redes Sociais: Compartilhamento em fóruns de nostalgia, comunidades de futebol e humor.
-  - Imprensa: Registros de acervo televisivo e arquivos de clássicos mineiros.
-- **Status Forense**: Recorte extraído em tempo real (${dims || "Nativo"}). Sem artefatos de adulteração.`;
-
-    return {
-      success: true,
-      source: "local-osint-heuristic",
-      entityName,
-      contextSummary,
-      category,
-      earliestDateEstimate: earliestDate,
-      primarySourceEstimate: primarySource,
-      provenanceTimeline: [
-        {
-          period: "Décadas de 80/90",
-          event: "Criação e Uso Presencial nos Estádios",
-          description: "Primeiras caracterizações físicas dos mascotes nos clássicos mineiros.",
-          sourceType: "original",
-        },
-        {
-          period: "2015 - 2022",
-          event: "Digitalização e Memória em Redes",
-          description: "Fotografias raras digitalizadas e compartilhadas em fóruns de nostalgia.",
-          sourceType: "viral",
-        },
-        {
-          period: "Atualidade",
-          event: "Viralização e Engajamento Recente",
-          description: "Reaparição em postagens de humor e comemorações das torcidas.",
-          sourceType: "current",
-        },
-      ],
-      crossPlatformFootprint: [
-        {
-          platform: "Google Imagens",
-          relevance: "high",
-          queryUrl: `https://www.google.com/search?tbm=isch&q=${encodedQuery}`,
-          notes: "Indexação de fotografias de acervo e matérias esportivas.",
-        },
-        {
-          platform: "Twitter / X",
-          relevance: "high",
-          queryUrl: `https://twitter.com/search?q=${encodedQuery}`,
-          notes: "Repercussão em discussões de torcedores e memes nostálgicos.",
-        },
-      ],
-      forensicMetadata: {
-        aspectRatio: "1:1 / Variável",
-        dimensions: dims || "Recorte Local",
-        verdict: "Captura de imagem legítima / Acervo Histórico",
-      },
-      markdownDossier: markdown,
-      directSearchLinks: {
-        googleLens: `https://lens.google.com/uploadbyurl?url=${encodedUrl}`,
-        tineye: `https://tineye.com/search?url=${encodedUrl}&sort=crawl_date&order=asc`,
-        yandex: `https://yandex.com/images/search?rpt=imageview&url=${encodedUrl}`,
-        bingVisual: `https://www.bing.com/images/searchbyimage?cbir=sbi&imgurl=${encodedUrl}`,
-      },
-    };
-  }
-
   // Open Nexus Origin Dossier Side Panel (Professional, Zero Emojis, Resilient OSINT)
   async function openNexusDossier(dataUrl, box) {
     const shadow = ensureNexusLensHost();
@@ -2959,11 +3000,11 @@
       <div style="flex: 1; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 14px;" id="nexus-panel-content">
         <!-- Media Snapshot Preview Card -->
         <div style="padding: 12px; border-radius: 12px; background: rgba(15, 23, 42, 0.6); border: 1px solid rgba(255,255,255,0.08); display: flex; gap: 12px; align-items: center;">
-          <img src="${dataUrl || ''}" style="width: 72px; height: 72px; object-fit: cover; border-radius: 8px; border: 1px solid rgba(0, 210, 255, 0.3);" />
+          <img src="${escapeHtml(dataUrl || '')}" style="width: 72px; height: 72px; object-fit: cover; border-radius: 8px; border: 1px solid rgba(0, 210, 255, 0.3);" />
           <div>
-            <div style="font-size: 10px; font-family: monospace; background: rgba(0, 210, 255, 0.15); color: #38bdf8; display: inline-block; padding: 2px 7px; border-radius: 4px; margin-bottom: 4px; border: 1px solid rgba(0, 210, 255, 0.3); font-weight: 600;">${dims}</div>
+            <div style="font-size: 10px; font-family: monospace; background: rgba(0, 210, 255, 0.15); color: #38bdf8; display: inline-block; padding: 2px 7px; border-radius: 4px; margin-bottom: 4px; border: 1px solid rgba(0, 210, 255, 0.3); font-weight: 600;">${escapeHtml(dims)}</div>
             <div style="font-size: 12.5px; font-weight: 700; color: #f1f5f9;">Recorte de Tela Inspecionado</div>
-            <div style="font-size: 11px; color: #94a3b8;">Captura nativa em alta definição</div>
+            <div style="font-size: 11px; color: #94a3b8;">Captura local da região selecionada</div>
           </div>
         </div>
 
@@ -2973,7 +3014,7 @@
             <svg class="nexus-spinner" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#00d2ff" stroke-width="2.5" stroke-linecap="round"><path d="M21 12a9 9 0 1 1-6.219-8.56"/></svg>
           </div>
           <div style="font-weight: 600; color: #e2e8f0; font-size: 13px;">Investigando proveniência e histórico...</div>
-          <div style="font-size: 11px; color: #64748b; margin-top: 4px;">Consultando banco neural e motores OSINT</div>
+          <div style="font-size: 11px; color: #64748b; margin-top: 4px;">Consultando o servidor Nexus local (localhost:3008)</div>
         </div>
       </div>
 
@@ -2993,100 +3034,258 @@
     wrapper.appendChild(panel);
 
     // Request investigation via background worker (avoids page CSP & Mixed Content)
-    let dossierData = null;
+    let response = null;
     try {
       if (typeof chrome !== 'undefined' && chrome.runtime?.sendMessage) {
-        const response = await new Promise((resolve) => {
+        response = await new Promise((resolve) => {
           chrome.runtime.sendMessage({
             action: 'INVESTIGATE_LENS',
             imageUrl: dataUrl,
             title: document.title,
             dimensions: dims,
-          }, (res) => resolve(res));
+            sourceUrl: window.location.href,
+          }, (res) => {
+            if (chrome.runtime.lastError) {
+              resolve({ success: false, code: 'EXTENSION_ERROR', error: chrome.runtime.lastError.message });
+              return;
+            }
+            resolve(res);
+          });
         });
-        if (response && response.dossierData) {
-          dossierData = response.dossierData;
-        }
       }
     } catch (err) {
-      console.warn('Background OSINT inquiry fallback:', err);
-    }
-
-    // High-fidelity fallback guarantee
-    if (!dossierData) {
-      dossierData = generateLocalHeuristicDossier(dataUrl, document.title, dims);
+      response = { success: false, code: 'EXTENSION_ERROR', error: String(err && err.message ? err.message : err) };
     }
 
     const bodyEl = panel.querySelector('#nexus-dossier-body');
+    if (!bodyEl) return;
     bodyEl.style.textAlign = 'left';
-    bodyEl.innerHTML = `
-      <!-- Identified Entity Card -->
-      <div style="padding: 14px; border-radius: 12px; background: rgba(0, 210, 255, 0.06); border: 1px solid rgba(0, 210, 255, 0.35); margin-bottom: 12px;">
-        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
-          <span style="font-size: 10px; font-weight: 700; color: #38bdf8; text-transform: uppercase; letter-spacing: 0.04em;">Entidade Reconhecida</span>
-          <span style="font-size: 9.5px; padding: 2px 7px; border-radius: 4px; background: rgba(0, 210, 255, 0.15); color: #7dd3fc;">${dossierData.category || 'Mídia Digital'}</span>
-        </div>
-        <div style="font-size: 14px; font-weight: 700; color: #ffffff; margin-bottom: 6px; line-height: 1.3;">${dossierData.entityName || 'Elemento Visual'}</div>
-        <div style="font-size: 11.5px; color: #cbd5e1; line-height: 1.45;">${dossierData.contextSummary || ''}</div>
-      </div>
+    bodyEl.style.padding = '0';
 
-      <!-- Provenance Timeline Card -->
+    const reverseLinks = buildReverseSearchLinks(dataUrl);
+    const copyBtn = panel.querySelector('#nexus-copy-markdown');
+    const copyTxt = panel.querySelector('#nexus-copy-text');
+
+    if (!response || !response.success || !response.data || typeof response.data !== 'object') {
+      const code = response?.code || 'NO_RESPONSE';
+      const reason = response?.error || 'Nenhuma resposta do serviço de investigação.';
+      bodyEl.innerHTML = `
+        <div style="padding: 14px; border-radius: 12px; background: rgba(239, 68, 68, 0.08); border: 1px solid rgba(239, 68, 68, 0.4); margin-bottom: 12px;">
+          <div style="font-size: 10px; font-weight: 700; color: #fca5a5; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 6px;">Investigação indisponível</div>
+          <div style="font-size: 12.5px; color: #fee2e2; line-height: 1.45; margin-bottom: 6px;">${escapeHtml(reason)}</div>
+          <div style="font-size: 10px; font-family: monospace; color: #f87171;">Código: ${escapeHtml(code)}${response?.status ? ` · HTTP ${escapeHtml(response.status)}` : ''}</div>
+          <div style="font-size: 11px; color: #cbd5e1; margin-top: 8px; line-height: 1.4;">Nenhum dado foi gerado localmente. Somente as dimensões do recorte (${escapeHtml(dims)}) são conhecidas.</div>
+        </div>
+        ${renderReverseSearchSection(reverseLinks)}
+      `;
+      if (copyBtn) {
+        copyBtn.disabled = true;
+        copyBtn.style.opacity = '0.45';
+        copyBtn.style.cursor = 'not-allowed';
+      }
+      return;
+    }
+
+    const dossierData = response.data;
+    const timeline = Array.isArray(dossierData.provenanceTimeline) ? dossierData.provenanceTimeline : [];
+    const footprint = Array.isArray(dossierData.crossPlatformFootprint) ? dossierData.crossPlatformFootprint : [];
+    const comments = Array.isArray(dossierData.curatedComments) ? dossierData.curatedComments : [];
+    const unavailable = Array.isArray(dossierData.unavailable) ? dossierData.unavailable.filter((u) => typeof u === 'string' && u.trim()) : [];
+    const forensic = dossierData.forensicMetadata && typeof dossierData.forensicMetadata === 'object' ? dossierData.forensicMetadata : null;
+
+    // Links diretos do servidor (somente http/https) com fallback para links derivados da URL da imagem
+    const serverLinks = dossierData.directSearchLinks && typeof dossierData.directSearchLinks === 'object' ? dossierData.directSearchLinks : {};
+    const mergedLinks = reverseLinks
+      ? reverseLinks.map((l) => ({ ...l, url: safeHttpUrl(serverLinks[l.key]) || l.url }))
+      : ['googleLens', 'tineye', 'yandex', 'bingVisual']
+        .map((key) => ({ key, label: REVERSE_SEARCH_LABELS[key], url: safeHttpUrl(serverLinks[key]) }))
+        .filter((l) => l.url);
+
+    const entitySection = (dossierData.entityName || dossierData.contextSummary || dossierData.category) ? `
+      <div style="padding: 14px; border-radius: 12px; background: rgba(0, 210, 255, 0.06); border: 1px solid rgba(0, 210, 255, 0.35); margin-bottom: 12px;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; gap: 8px;">
+          <span style="font-size: 10px; font-weight: 700; color: #38bdf8; text-transform: uppercase; letter-spacing: 0.04em;">Entidade</span>
+          ${dossierData.category ? `<span style="font-size: 9.5px; padding: 2px 7px; border-radius: 4px; background: rgba(0, 210, 255, 0.15); color: #7dd3fc;">${escapeHtml(dossierData.category)}</span>` : ''}
+        </div>
+        ${dossierData.entityName ? `<div style="font-size: 14px; font-weight: 700; color: #ffffff; margin-bottom: 6px; line-height: 1.3;">${escapeHtml(dossierData.entityName)}</div>` : ''}
+        ${dossierData.contextSummary ? `<div style="font-size: 11.5px; color: #cbd5e1; line-height: 1.45;">${escapeHtml(dossierData.contextSummary)}</div>` : ''}
+        ${dossierData.primarySourceEstimate ? `<div style="font-size: 10.5px; color: #94a3b8; margin-top: 6px;">Fonte: ${escapeHtml(dossierData.primarySourceEstimate)}</div>` : ''}
+      </div>` : '';
+
+    const timelineSection = timeline.length > 0 ? `
       <div style="padding: 14px; border-radius: 12px; background: rgba(15, 23, 42, 0.6); border: 1px solid rgba(255,255,255,0.07); margin-bottom: 12px;">
-        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
-          <div style="display: flex; align-items: center; gap: 6px;">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fbbf24" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-            <span style="font-size: 11px; font-weight: 700; color: #fbbf24;">Linha do Tempo & Primeira Aparição</span>
-          </div>
-          <span style="font-size: 9px; padding: 2px 6px; border-radius: 4px; background: rgba(251, 191, 36, 0.18); color: #fde047; font-weight: 600;">${dossierData.earliestDateEstimate || 'Histórico'}</span>
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; gap: 8px;">
+          <span style="font-size: 11px; font-weight: 700; color: #fbbf24;">Linha do Tempo</span>
+          ${dossierData.earliestDateEstimate ? `<span style="font-size: 9px; padding: 2px 6px; border-radius: 4px; background: rgba(251, 191, 36, 0.18); color: #fde047; font-weight: 600;">${escapeHtml(dossierData.earliestDateEstimate)}</span>` : ''}
         </div>
         <div style="display: flex; flex-direction: column; gap: 8px;">
-          ${(dossierData.provenanceTimeline || []).map((t) => `
+          ${timeline.map((t) => {
+            const item = t && typeof t === 'object' ? t : {};
+            const dot = item.sourceType === 'original' ? '#10b981' : item.sourceType === 'viral' ? '#f59e0b' : '#00d2ff';
+            const link = safeHttpUrl(item.url || item.sourceUrl);
+            return `
             <div style="display: flex; gap: 8px; font-size: 11px; line-height: 1.4;">
-              <div style="width: 6px; height: 6px; border-radius: 50%; background: ${t.sourceType === 'original' ? '#10b981' : t.sourceType === 'viral' ? '#f59e0b' : '#00d2ff'}; margin-top: 5px; flex-shrink: 0;"></div>
+              <div style="width: 6px; height: 6px; border-radius: 50%; background: ${dot}; margin-top: 5px; flex-shrink: 0;"></div>
               <div>
-                <strong style="color: #f1f5f9;">${t.period}:</strong> <span style="color: #e2e8f0;">${t.event}</span> — <span style="color: #94a3b8;">${t.description}</span>
+                ${item.period ? `<strong style="color: #f1f5f9;">${escapeHtml(item.period)}:</strong> ` : ''}
+                ${item.event ? `<span style="color: #e2e8f0;">${escapeHtml(item.event)}</span>` : ''}
+                ${item.description ? ` — <span style="color: #94a3b8;">${escapeHtml(item.description)}</span>` : ''}
+                ${link ? ` <a href="${escapeHtml(link)}" target="_blank" rel="noopener noreferrer" style="color: #7dd3fc;">fonte</a>` : ''}
               </div>
-            </div>
-          `).join('')}
+            </div>`;
+          }).join('')}
         </div>
-      </div>
+      </div>` : '';
 
-      <!-- Search Engines Grid -->
-      <div style="padding: 14px; border-radius: 12px; background: rgba(15, 23, 42, 0.6); border: 1px solid rgba(255,255,255,0.07);">
-        <div style="font-size: 11px; font-weight: 700; color: #38bdf8; margin-bottom: 8px; display: flex; align-items: center; gap: 6px;">
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-          <span>Consultas em Motores Especializados</span>
+    const footprintSection = footprint.length > 0 ? `
+      <div style="padding: 14px; border-radius: 12px; background: rgba(15, 23, 42, 0.6); border: 1px solid rgba(255,255,255,0.07); margin-bottom: 12px;">
+        <div style="font-size: 11px; font-weight: 700; color: #38bdf8; margin-bottom: 8px;">Presença em Plataformas</div>
+        <div style="display: flex; flex-direction: column; gap: 6px;">
+          ${footprint.map((f) => {
+            const item = f && typeof f === 'object' ? f : {};
+            const link = safeHttpUrl(item.queryUrl || item.url);
+            const label = escapeHtml(item.platform || 'Plataforma');
+            return `
+            <div style="font-size: 11px; color: #e2e8f0; line-height: 1.4;">
+              ${link ? `<a href="${escapeHtml(link)}" target="_blank" rel="noopener noreferrer" style="color: #7dd3fc; font-weight: 600;">${label}</a>` : `<strong>${label}</strong>`}
+              ${item.notes ? ` — <span style="color: #94a3b8;">${escapeHtml(item.notes)}</span>` : ''}
+            </div>`;
+          }).join('')}
         </div>
-        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 6px;">
-          <a href="${dossierData.directSearchLinks?.googleLens || 'https://lens.google.com'}" target="_blank" style="padding: 7px 10px; border-radius: 7px; background: rgba(0, 210, 255, 0.1); border: 1px solid rgba(0, 210, 255, 0.3); color: #7dd3fc; font-size: 10.5px; font-weight: 600; text-decoration: none; display: flex; align-items: center; justify-content: space-between; transition: all 0.15s ease;">
-            <span>Google Lens</span>
-            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-          </a>
-          <a href="${dossierData.directSearchLinks?.tineye || 'https://tineye.com'}" target="_blank" style="padding: 7px 10px; border-radius: 7px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); color: #e2e8f0; font-size: 10.5px; font-weight: 600; text-decoration: none; display: flex; align-items: center; justify-content: space-between; transition: all 0.15s ease;">
-            <span>TinEye (Data Antiga)</span>
-            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-          </a>
-          <a href="${dossierData.directSearchLinks?.yandex || 'https://yandex.com/images'}" target="_blank" style="padding: 7px 10px; border-radius: 7px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); color: #e2e8f0; font-size: 10.5px; font-weight: 600; text-decoration: none; display: flex; align-items: center; justify-content: space-between; transition: all 0.15s ease;">
-            <span>Yandex Visual</span>
-            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-          </a>
-          <a href="${dossierData.directSearchLinks?.bingVisual || 'https://www.bing.com/images'}" target="_blank" style="padding: 7px 10px; border-radius: 7px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); color: #e2e8f0; font-size: 10.5px; font-weight: 600; text-decoration: none; display: flex; align-items: center; justify-content: space-between; transition: all 0.15s ease;">
-            <span>Bing Visual</span>
-            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-          </a>
+      </div>` : '';
+
+    const commentsSection = comments.length > 0 ? `
+      <div style="padding: 14px; border-radius: 12px; background: rgba(15, 23, 42, 0.6); border: 1px solid rgba(255,255,255,0.07); margin-bottom: 12px;">
+        <div style="font-size: 11px; font-weight: 700; color: #a5b4fc; margin-bottom: 8px;">Comentários Coletados</div>
+        <div style="display: flex; flex-direction: column; gap: 8px;">
+          ${comments.map((c) => {
+            const item = c && typeof c === 'object' ? c : { text: c };
+            const text = item.text || item.comment || item.content || '';
+            if (!text) return '';
+            const link = safeHttpUrl(item.url || item.sourceUrl);
+            const who = [item.author, item.platform].filter(Boolean).map(escapeHtml).join(' · ');
+            return `
+            <div style="font-size: 11px; color: #e2e8f0; line-height: 1.4; border-left: 2px solid rgba(165, 180, 252, 0.4); padding-left: 8px;">
+              <div>${escapeHtml(text)}</div>
+              ${who || link ? `<div style="font-size: 10px; color: #94a3b8; margin-top: 2px;">${who}${link ? ` <a href="${escapeHtml(link)}" target="_blank" rel="noopener noreferrer" style="color: #7dd3fc;">origem</a>` : ''}</div>` : ''}
+            </div>`;
+          }).join('')}
         </div>
-      </div>
+      </div>` : '';
+
+    const forensicRows = forensic
+      ? Object.entries(forensic)
+        .filter(([, v]) => v !== null && v !== undefined && v !== '' && (typeof v !== 'object' || (Array.isArray(v) && v.length > 0)))
+        .map(([k, v]) => `<div style="display: flex; justify-content: space-between; gap: 8px; font-size: 10.5px;"><span style="color: #94a3b8;">${escapeHtml(k)}</span><span style="color: #e2e8f0; font-family: monospace; text-align: right; word-break: break-all;">${escapeHtml(Array.isArray(v) ? v.join(', ') : v)}</span></div>`)
+      : [];
+    const forensicSection = forensicRows.length > 0 ? `
+      <div style="padding: 14px; border-radius: 12px; background: rgba(15, 23, 42, 0.6); border: 1px solid rgba(255,255,255,0.07); margin-bottom: 12px;">
+        <div style="font-size: 11px; font-weight: 700; color: #34d399; margin-bottom: 8px;">Metadados Técnicos</div>
+        <div style="display: flex; flex-direction: column; gap: 4px;">${forensicRows.join('')}</div>
+      </div>` : '';
+
+    const unavailableSection = unavailable.length > 0 ? `
+      <div style="padding: 12px 14px; border-radius: 12px; background: rgba(251, 191, 36, 0.06); border: 1px solid rgba(251, 191, 36, 0.3); margin-bottom: 12px;">
+        <div style="font-size: 10.5px; font-weight: 700; color: #fbbf24; margin-bottom: 6px;">Informações não disponíveis</div>
+        <ul style="margin: 0; padding-left: 16px; font-size: 10.5px; color: #fde68a; line-height: 1.45;">
+          ${unavailable.map((u) => `<li>${escapeHtml(u)}</li>`).join('')}
+        </ul>
+      </div>` : '';
+
+    const hasAnyContent = entitySection || timelineSection || footprintSection || commentsSection || forensicSection;
+    const aiBadge = `
+      <div style="font-size: 10px; color: #64748b; margin-bottom: 10px;">
+        ${dossierData.aiUsed === true ? 'Análise com modelo de IA habilitada no servidor.' : dossierData.aiUsed === false ? 'Nenhum modelo de IA foi usado nesta resposta.' : ''}
+      </div>`;
+
+    bodyEl.innerHTML = `
+      ${aiBadge}
+      ${hasAnyContent ? '' : `<div style="padding: 12px 14px; border-radius: 12px; background: rgba(15, 23, 42, 0.6); border: 1px solid rgba(255,255,255,0.07); margin-bottom: 12px; font-size: 11.5px; color: #cbd5e1;">O servidor não retornou dados identificáveis para esta imagem.</div>`}
+      ${entitySection}
+      ${timelineSection}
+      ${footprintSection}
+      ${commentsSection}
+      ${forensicSection}
+      ${unavailableSection}
+      ${renderReverseSearchSection(mergedLinks)}
     `;
 
-    panel.querySelector('#nexus-copy-markdown').onclick = () => {
-      navigator.clipboard.writeText(dossierData.markdownDossier || dossierData.entityName);
-      const txt = panel.querySelector('#nexus-copy-text');
-      if (txt) txt.textContent = 'Copiado!';
-      showLensToast('Dossiê OSINT copiado em Markdown!');
-      setTimeout(() => {
-        if (txt) txt.textContent = 'Copiar Dossiê';
-      }, 2000);
-    };
+    if (copyBtn) {
+      copyBtn.onclick = () => {
+        const markdown = typeof dossierData.markdownDossier === 'string' && dossierData.markdownDossier.trim()
+          ? dossierData.markdownDossier
+          : buildLensMarkdown(dossierData, dims, dataUrl, unavailable);
+        try {
+          navigator.clipboard.writeText(markdown);
+        } catch {}
+        if (copyTxt) copyTxt.textContent = 'Copiado!';
+        showLensToast('Dossiê copiado em Markdown.');
+        setTimeout(() => {
+          if (copyTxt) copyTxt.textContent = 'Copiar Dossiê';
+        }, 2000);
+      };
+    }
+  }
+
+  const REVERSE_SEARCH_LABELS = {
+    googleLens: 'Google Lens',
+    tineye: 'TinEye',
+    yandex: 'Yandex Visual',
+    bingVisual: 'Bing Visual',
+  };
+
+  function safeHttpUrl(value) {
+    if (typeof value !== 'string' || !value) return '';
+    try {
+      const u = new URL(value);
+      return u.protocol === 'http:' || u.protocol === 'https:' ? u.href : '';
+    } catch {
+      return '';
+    }
+  }
+
+  // Links de busca reversa somente para imagens com URL publica http(s); recortes data: nao sao enviaveis por URL.
+  function buildReverseSearchLinks(imageUrl) {
+    const url = safeHttpUrl(imageUrl);
+    if (!url) return null;
+    const enc = encodeURIComponent(url);
+    return [
+      { key: 'googleLens', label: REVERSE_SEARCH_LABELS.googleLens, url: `https://lens.google.com/uploadbyurl?url=${enc}` },
+      { key: 'tineye', label: REVERSE_SEARCH_LABELS.tineye, url: `https://tineye.com/search?url=${enc}&sort=crawl_date&order=asc` },
+      { key: 'yandex', label: REVERSE_SEARCH_LABELS.yandex, url: `https://yandex.com/images/search?rpt=imageview&url=${enc}` },
+      { key: 'bingVisual', label: REVERSE_SEARCH_LABELS.bingVisual, url: `https://www.bing.com/images/searchbyimage?cbir=sbi&imgurl=${enc}` },
+    ];
+  }
+
+  function renderReverseSearchSection(links) {
+    if (!Array.isArray(links) || links.length === 0) {
+      return `
+      <div style="padding: 12px 14px; border-radius: 12px; background: rgba(15, 23, 42, 0.6); border: 1px solid rgba(255,255,255,0.07); font-size: 10.5px; color: #94a3b8; line-height: 1.4;">
+        Busca reversa por URL indisponível: o recorte é uma imagem local (data:), sem endereço público.
+      </div>`;
+    }
+    return `
+      <div style="padding: 14px; border-radius: 12px; background: rgba(15, 23, 42, 0.6); border: 1px solid rgba(255,255,255,0.07);">
+        <div style="font-size: 11px; font-weight: 700; color: #38bdf8; margin-bottom: 8px;">Busca Reversa Direta</div>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 6px;">
+          ${links.map((l) => `
+          <a href="${escapeHtml(l.url)}" target="_blank" rel="noopener noreferrer" style="padding: 7px 10px; border-radius: 7px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); color: #e2e8f0; font-size: 10.5px; font-weight: 600; text-decoration: none;">${escapeHtml(l.label)}</a>`).join('')}
+        </div>
+      </div>`;
+  }
+
+  function buildLensMarkdown(data, dims, imageUrl, unavailable) {
+    const lines = ['### Dossiê Nexus Lens'];
+    if (data.entityName) lines.push(`- **Entidade**: ${data.entityName}`);
+    if (data.category) lines.push(`- **Categoria**: ${data.category}`);
+    if (data.contextSummary) lines.push(`- **Contexto**: ${data.contextSummary}`);
+    if (data.earliestDateEstimate) lines.push(`- **Primeira aparição**: ${data.earliestDateEstimate}`);
+    if (data.primarySourceEstimate) lines.push(`- **Fonte**: ${data.primarySourceEstimate}`);
+    lines.push(`- **Dimensões do recorte**: ${dims}`);
+    const publicUrl = safeHttpUrl(imageUrl);
+    if (publicUrl) lines.push(`- **URL da imagem**: ${publicUrl}`);
+    if (unavailable.length > 0) lines.push(`- **Não disponível**: ${unavailable.join('; ')}`);
+    return lines.join('\n');
   }
 
   // Keyboard shortcut Alt + S and Escape with capture phase
@@ -3481,7 +3680,7 @@
       'lenso.ai',
       'tineye.com',
       'baidu.com'
-    ].some((domain) => hostname.includes(domain));
+    ].some((domain) => matchesHost(hostname, domain));
 
     if (!isSearchTarget || typeof chrome === 'undefined' || !chrome.storage?.local) {
       return;
@@ -3499,11 +3698,11 @@
 
       try {
         let selector = 'input[type=file]';
-        if (hostname.includes('facecheck.id')) selector = '#fileElem, input[type=file]';
-        else if (hostname.includes('pimeyes.com')) selector = '#file-input, input[type=file]';
-        else if (hostname.includes('tineye.com')) selector = 'input#upload-box, input[type=file]';
-        else if (hostname.includes('lenso.ai')) selector = 'input[type=file]';
-        else if (hostname.includes('baidu.com')) selector = 'input[type=file]';
+        if (matchesHost(hostname, 'facecheck.id')) selector = '#fileElem, input[type=file]';
+        else if (matchesHost(hostname, 'pimeyes.com')) selector = '#file-input, input[type=file]';
+        else if (matchesHost(hostname, 'tineye.com')) selector = 'input#upload-box, input[type=file]';
+        else if (matchesHost(hostname, 'lenso.ai')) selector = 'input[type=file]';
+        else if (matchesHost(hostname, 'baidu.com')) selector = 'input[type=file]';
 
         let input = null;
         for (let attempt = 0; attempt < 20; attempt++) {

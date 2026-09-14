@@ -1,20 +1,31 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://ai.google.dev/static/site-assets/images/share-ais-513315318.png" />
-</div>
+# Nexus Extractor Pro
 
-# Run and deploy your AI Studio app
+Web app (React/Vite) + extensao Chrome MV3 (`extension/`) + servidor Express (`server.ts`, porta 3008).
 
-This contains everything you need to run your app locally.
+## Executar localmente
 
-View your app in AI Studio: https://ai.studio/apps/316a7f33-ae32-4e91-b0dc-c7035537f0ea
+Pre-requisito: Node.js.
 
-## Run Locally
+1. `npm install`
+2. Copie `.env.example` para `.env.local` e defina `GEMINI_API_KEY`.
+3. `npm run dev` — servidor + app em http://localhost:3008
+4. Verifique: `http://localhost:3008/api/health` deve mostrar `"aiEnabled": true`.
 
-**Prerequisites:**  Node.js
+Sem chave o app continua funcionando, mas:
+- `/api/ai-analyze` e `/api/ai/*` respondem **503 `AI_UNAVAILABLE`** (a UI mostra o motivo);
+- o dossie traz somente evidencias reais (Wikipedia, pagina de origem, fontes raspadas) e lista em `unavailable` o que nao foi possivel obter.
 
+Nenhuma rota devolve dados simulados quando a IA falha.
 
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+## Extensao
+
+1. `npm run build:extension`
+2. `chrome://extensions` → Modo do desenvolvedor → Carregar sem compactacao → pasta `extension/`
+3. Mantenha `npm run dev` rodando: a extensao chama `http://localhost:3008`.
+
+IA local do navegador (Chrome/Edge Built-in AI: `LanguageModel`, `Summarizer`, `Translator`, `LanguageDetector`) e usada quando disponivel; caso contrario o painel usa o servidor, se o modo "Local-First" estiver desligado.
+
+## Testes
+
+- `npm run lint` — TypeScript
+- `npm test` — testes unitarios e de integracao

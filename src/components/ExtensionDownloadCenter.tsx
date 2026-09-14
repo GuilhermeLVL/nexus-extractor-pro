@@ -1,11 +1,58 @@
-import React, { useState } from 'react';
-import { EXTENSION_FILES, ExtensionFileItem } from '../data/extensionCode';
-import { 
-  Download, Copy, Check, FileCode, FolderArchive, Terminal, 
-  Chrome, CheckCircle2, ArrowRight, ShieldCheck, Sparkles, RefreshCw
+import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import {
+  Copy, Check, FileCode, FolderArchive, Chrome, CheckCircle2, ShieldCheck, RefreshCw, AlertTriangle, Info,
 } from 'lucide-react';
 import JSZip from 'jszip';
 import { useTheme } from '../context/ThemeContext';
+
+/**
+ * Carregadores lazy dos arquivos reais da pasta `extension/` (fonte da verdade).
+ * Nada e baixado ate o usuario selecionar um arquivo ou pedir o ZIP.
+ */
+const TEXT_LOADERS = import.meta.glob<string>('/extension/**/*.{js,json,html,css,md}', {
+  query: '?raw',
+  import: 'default',
+});
+const BINARY_URL_LOADERS = import.meta.glob<string>('/extension/**/*.{png,svg}', {
+  query: '?url',
+  import: 'default',
+});
+
+const EXT_PREFIX = '/extension/';
+const MAX_PREVIEW_BYTES = 200 * 1024;
+
+const FILE_DESCRIPTIONS: Record<string, string> = {
+  'manifest.json': 'Manifesto MV3',
+  'background.js': 'Service worker',
+  'content.js': 'Content script',
+  'popup.html': 'Popup da ação',
+  'popup.js': 'Lógica do popup',
+  'styles.css': 'Estilos injetados',
+  'dock.html': 'Side panel (dock)',
+  'offscreen.html': 'Documento offscreen',
+  'offscreen.js': 'Lógica offscreen',
+  'jszip.min.js': 'Biblioteca JSZip',
+  'README.md': 'Instruções',
+};
+
+const toRelative = (key: string): string => key.slice(EXT_PREFIX.length);
+
+/** Ordena com manifest.json primeiro, arquivos da raiz antes de subpastas. */
+const sortPaths = (a: string, b: string): number => {
+  if (a === 'manifest.json') return -1;
+  if (b === 'manifest.json') return 1;
+  const depthA = a.split('/').length;
+  const depthB = b.split('/').length;
+  return depthA !== depthB ? depthA - depthB : a.localeCompare(b);
+};
+
+const formatBytes = (n: number): string =>
+  n >= 1024 * 1024 ? `${(n / (1024 * 1024)).toFixed(2)} MB` : `${(n / 1024).toFixed(1)} KB`;
+
+interface LoadedFile {
+  size: number;
+  content: string | null; // null quando acima do limite de preview
+}
 
 interface ExtensionDownloadCenterProps {
   id?: string;
@@ -15,76 +62,103 @@ export const ExtensionDownloadCenter: React.FC<ExtensionDownloadCenterProps> = (
   const { theme } = useTheme();
   const isDark = theme === 'dark';
 
-  const [activeFileIndex, setActiveFileIndex] = useState<number>(0);
+  const textFiles = useMemo<string[]>(() => Object.keys(TEXT_LOADERS).map(toRelative).sort(sortPaths), []);
+  const hasFiles = textFiles.length > 0;
+
+  const [activePath, setActivePath] = useState<string>(textFiles[0] ?? '');
+  const [loaded, setLoaded] = useState<Record<string, LoadedFile>>({});
+  const [loadError, setLoadError] = useState<string | null>(null);
   const [copied, setCopied] = useState<boolean>(false);
   const [isGeneratingZip, setIsGeneratingZip] = useState<boolean>(false);
   const [zipSuccess, setZipSuccess] = useState<boolean>(false);
+  const [zipError, setZipError] = useState<string | null>(null);
 
-  const activeFile: ExtensionFileItem = EXTENSION_FILES[activeFileIndex];
+  const activeFile: LoadedFile | undefined = loaded[activePath];
+
+  const loadText = useCallback(async (relPath: string): Promise<string> => {
+    const loader = TEXT_LOADERS[EXT_PREFIX + relPath];
+    if (!loader) throw new Error(`Arquivo não encontrado: ${relPath}`);
+    return loader();
+  }, []);
+
+  // Carrega o conteudo do arquivo selecionado sob demanda.
+  useEffect(() => {
+    if (!activePath || loaded[activePath]) return;
+    let cancelled = false;
+    setLoadError(null);
+    loadText(activePath)
+      .then((text) => {
+        if (cancelled) return;
+        const size = new Blob([text]).size;
+        setLoaded((prev) => ({
+          ...prev,
+          [activePath]: { size, content: size > MAX_PREVIEW_BYTES ? null : text },
+        }));
+      })
+      .catch((err: unknown) => {
+        if (!cancelled) setLoadError(err instanceof Error ? err.message : String(err));
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [activePath, loaded, loadText]);
 
   const handleCopyCode = () => {
+    if (!activeFile?.content) return;
     navigator.clipboard.writeText(activeFile.content);
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
   };
 
-  // Generate real unpacked extension ZIP
+  // Monta o ZIP a partir dos arquivos reais de extension/ (carregados apenas agora).
   const handleDownloadZip = async () => {
     setIsGeneratingZip(true);
+    setZipError(null);
     try {
       const zip = new JSZip();
+      let version = '';
 
-      // Add all extension source files
-      EXTENSION_FILES.forEach((f) => {
-        zip.file(f.filename, f.content);
-      });
+      await Promise.all(
+        Object.entries(TEXT_LOADERS).map(async ([key, loader]) => {
+          const rel = toRelative(key);
+          const text = await loader();
+          if (rel === 'manifest.json') {
+            try {
+              version = String(JSON.parse(text).version ?? '');
+            } catch {
+              // manifest invalido: segue sem versao no nome do arquivo
+            }
+          }
+          zip.file(rel, text);
+        }),
+      );
 
-      // Add icons placeholder svg and readme
-      const readmeContent = `# Nexus Extractor Pro — Extensão Chrome / Edge (Manifest V3)
-Versão: 6.5.0
+      await Promise.all(
+        Object.entries(BINARY_URL_LOADERS).map(async ([key, loader]) => {
+          const url = await loader();
+          const res = await fetch(url);
+          if (!res.ok) throw new Error(`Falha ao baixar ${toRelative(key)} (HTTP ${res.status})`);
+          zip.file(toRelative(key), await res.arrayBuffer());
+        }),
+      );
 
-## Como Instalar no Navegador em 3 Passos:
-1. Descompacte este arquivo ZIP em uma pasta do seu computador.
-2. Abra seu navegador (Chrome, Edge, Brave ou Opera) e digite na barra de endereços:
-   chrome://extensions
-3. Ative a chave no canto superior direito: "Modo do desenvolvedor" (Developer Mode).
-4. Clique no botão "Carregar sem compactação" (Load unpacked) e selecione esta pasta.
-5. Pronto! O ícone do Nexus Extractor Pro aparecerá na sua barra de extensões.
+      if (!zip.file('manifest.json')) {
+        throw new Error('manifest.json ausente em extension/. Rode "npm run build:extension".');
+      }
 
-## Atalhos:
-- Clique no ícone da extensão ou pressione Alt + X em qualquer página para abrir/fechar o dock flutuante.
-- Suporta: Galeria, Feed (TikTok Snap), Deep Miner, Espiar (Track Origin), e download em lote.
-`;
-      zip.file('README.md', readmeContent);
-
-      // Create an icons folder with a simple SVG icon
-      const iconFolder = zip.folder('icons') || zip;
-      const iconSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
-  <defs>
-    <linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#00d2ff"/>
-      <stop offset="100%" stop-color="#0077ff"/>
-    </linearGradient>
-  </defs>
-  <rect width="128" height="128" rx="28" fill="#0f121a"/>
-  <circle cx="64" cy="64" r="46" fill="url(#g)" opacity="0.2"/>
-  <path d="M40 48L64 34L88 48V80L64 94L40 80Z" fill="url(#g)"/>
-  <circle cx="64" cy="64" r="12" fill="#ffffff"/>
-</svg>`;
-      iconFolder.file('icon16.svg', iconSvg);
-      iconFolder.file('icon48.svg', iconSvg);
-      iconFolder.file('icon128.svg', iconSvg);
-
-      const blob = await zip.generateAsync({ type: 'blob' });
+      const blob = await zip.generateAsync({ type: 'blob', compression: 'DEFLATE' });
+      const href = URL.createObjectURL(blob);
       const a = document.createElement('a');
-      a.href = URL.createObjectURL(blob);
-      a.download = `nexus_extractor_pro_extension_v6.5.zip`;
+      a.href = href;
+      a.download = `nexus_extractor_pro_extension${version ? `_v${version}` : ''}.zip`;
       a.click();
+      setTimeout(() => URL.revokeObjectURL(href), 10000);
 
       setZipSuccess(true);
       setTimeout(() => setZipSuccess(false), 3500);
     } catch (err) {
       console.error('Falha ao gerar ZIP da extensão:', err);
+      setZipError(err instanceof Error ? err.message : String(err));
     } finally {
       setIsGeneratingZip(false);
     }
@@ -111,14 +185,25 @@ Versão: 6.5.0
           <p className={`text-lg leading-relaxed ${
             isDark ? 'text-neutral-400' : 'text-neutral-600'
           }`}>
-            Baixe o pacote empacotado da extensão, carregue no seu navegador e use com atalho global, sem bloqueio de CORS.
+            Baixe o pacote da extensão, carregue no seu navegador em modo desenvolvedor e use com atalho global.
           </p>
 
-          <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
+          <div className={`mt-8 mx-auto max-w-xl flex items-start gap-2 text-left text-xs leading-relaxed px-4 py-3 rounded-lg border ${
+            isDark ? 'bg-neutral-900 border-neutral-800 text-neutral-400' : 'bg-neutral-50 border-neutral-200 text-neutral-600'
+          }`}>
+            <Info className="w-4 h-4 shrink-0 mt-0.5" />
+            <span>
+              O ZIP é montado a partir da pasta <code className="font-mono">extension/</code> incluída neste site e reflete
+              o último <code className="font-mono">npm run build:extension</code> executado antes do build. Alterações
+              posteriores no código da extensão só aparecem após um novo build.
+            </span>
+          </div>
+
+          <div className="mt-6 flex flex-wrap items-center justify-center gap-4">
             <button
               onClick={handleDownloadZip}
-              disabled={isGeneratingZip}
-              className={`px-6 py-3.5 rounded-xl font-medium text-sm sm:text-base flex items-center gap-2.5 transition-all active:scale-95 ${
+              disabled={isGeneratingZip || !hasFiles}
+              className={`px-6 py-3.5 rounded-xl font-medium text-sm sm:text-base flex items-center gap-2.5 transition-all active:scale-95 disabled:opacity-60 ${
                 isDark
                   ? 'bg-white text-neutral-950 hover:bg-neutral-200'
                   : 'bg-neutral-950 text-white hover:bg-neutral-800'
@@ -142,136 +227,132 @@ Versão: 6.5.0
               )}
             </button>
           </div>
+
+          {zipError && (
+            <p className="mt-4 flex items-center justify-center gap-2 text-sm text-red-500">
+              <AlertTriangle className="w-4 h-4" />
+              <span>Não foi possível gerar o ZIP: {zipError}</span>
+            </p>
+          )}
+          {!hasFiles && (
+            <p className={`mt-4 text-sm ${isDark ? 'text-neutral-400' : 'text-neutral-600'}`}>
+              Nenhum arquivo encontrado em extension/. Rode "npm run build:extension" e gere o site novamente.
+            </p>
+          )}
         </div>
 
         {/* 3-Step Visual Installation Guide */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-16">
-          <div className={`p-8 rounded-2xl border transition-colors ${
-            isDark ? 'bg-neutral-900 border-neutral-800' : 'bg-neutral-50 border-neutral-200'
-          }`}>
-            <div className={`w-10 h-10 rounded-xl flex items-center justify-center font-bold text-lg mb-6 border ${
-              isDark ? 'bg-neutral-950 border-neutral-800 text-neutral-400' : 'bg-white border-neutral-200 text-neutral-600'
+          {[
+            { n: 1, title: 'Descompacte o ZIP', text: 'Extraia a pasta em qualquer diretório do seu PC.' },
+            { n: 2, title: 'Abra Extensões', text: 'No Chrome/Edge, acesse extensões e ative o "Modo do desenvolvedor".' },
+            { n: 3, title: 'Carregar Sem Compactação', text: 'Selecione a pasta descompactada que contém o manifest.json.' },
+          ].map((step) => (
+            <div key={step.n} className={`p-8 rounded-2xl border transition-colors ${
+              isDark ? 'bg-neutral-900 border-neutral-800' : 'bg-neutral-50 border-neutral-200'
             }`}>
-              1
+              <div className={`w-10 h-10 rounded-xl flex items-center justify-center font-bold text-lg mb-6 border ${
+                isDark ? 'bg-neutral-950 border-neutral-800 text-neutral-400' : 'bg-white border-neutral-200 text-neutral-600'
+              }`}>
+                {step.n}
+              </div>
+              <h3 className={`font-bold text-lg mb-3 ${isDark ? 'text-neutral-200' : 'text-neutral-800'}`}>
+                {step.title}
+              </h3>
+              <p className={`text-sm leading-relaxed ${isDark ? 'text-neutral-400' : 'text-neutral-600'}`}>
+                {step.text}
+              </p>
             </div>
-            <h3 className={`font-bold text-lg mb-3 ${isDark ? 'text-neutral-200' : 'text-neutral-800'}`}>
-              Descompacte o ZIP
-            </h3>
-            <p className={`text-sm leading-relaxed ${isDark ? 'text-neutral-400' : 'text-neutral-600'}`}>
-              Extraia a pasta em qualquer diretório do seu PC.
-            </p>
-          </div>
-
-          <div className={`p-8 rounded-2xl border transition-colors ${
-            isDark ? 'bg-neutral-900 border-neutral-800' : 'bg-neutral-50 border-neutral-200'
-          }`}>
-            <div className={`w-10 h-10 rounded-xl flex items-center justify-center font-bold text-lg mb-6 border ${
-              isDark ? 'bg-neutral-950 border-neutral-800 text-neutral-400' : 'bg-white border-neutral-200 text-neutral-600'
-            }`}>
-              2
-            </div>
-            <h3 className={`font-bold text-lg mb-3 ${isDark ? 'text-neutral-200' : 'text-neutral-800'}`}>
-              Abra Extensões
-            </h3>
-            <p className={`text-sm leading-relaxed ${isDark ? 'text-neutral-400' : 'text-neutral-600'}`}>
-              No Chrome/Edge, acesse extensões e ative o "Modo de desenvolvedor".
-            </p>
-          </div>
-
-          <div className={`p-8 rounded-2xl border transition-colors ${
-            isDark ? 'bg-neutral-900 border-neutral-800' : 'bg-neutral-50 border-neutral-200'
-          }`}>
-            <div className={`w-10 h-10 rounded-xl flex items-center justify-center font-bold text-lg mb-6 border ${
-              isDark ? 'bg-neutral-950 border-neutral-800 text-neutral-400' : 'bg-white border-neutral-200 text-neutral-600'
-            }`}>
-              3
-            </div>
-            <h3 className={`font-bold text-lg mb-3 ${isDark ? 'text-neutral-200' : 'text-neutral-800'}`}>
-              Carregar Sem Compactação
-            </h3>
-            <p className={`text-sm leading-relaxed ${isDark ? 'text-neutral-400' : 'text-neutral-600'}`}>
-              Aponte para a pasta descompactada e a ferramenta já está ativa.
-            </p>
-          </div>
+          ))}
         </div>
 
-        {/* Interactive Code & Architecture Inspector */}
-        <div className={`rounded-xl border overflow-hidden shadow-sm transition-colors ${
-          isDark ? 'bg-neutral-950 border-neutral-800' : 'bg-white border-neutral-200'
-        }`}>
-          {/* File Selector Tabs Header */}
-          <div className={`px-4 py-3 border-b flex flex-wrap items-center justify-between gap-3 select-none ${
-            isDark ? 'bg-neutral-900 border-neutral-800' : 'bg-neutral-50 border-neutral-200'
+        {/* Code Inspector (arquivos reais de extension/) */}
+        {hasFiles && (
+          <div className={`rounded-xl border overflow-hidden shadow-sm transition-colors ${
+            isDark ? 'bg-neutral-950 border-neutral-800' : 'bg-white border-neutral-200'
           }`}>
-            <div className="flex items-center gap-2 overflow-x-auto py-1">
-              {EXTENSION_FILES.map((file, idx) => (
+            <div className={`px-4 py-3 border-b flex flex-wrap items-center justify-between gap-3 select-none ${
+              isDark ? 'bg-neutral-900 border-neutral-800' : 'bg-neutral-50 border-neutral-200'
+            }`}>
+              <div className="flex items-center gap-2 overflow-x-auto py-1">
+                {textFiles.map((file) => (
+                  <button
+                    key={file}
+                    onClick={() => setActivePath(file)}
+                    className={`px-3 py-1.5 rounded-lg text-xs font-mono font-medium flex items-center gap-2 transition-all shrink-0 ${
+                      activePath === file
+                        ? isDark
+                          ? 'bg-neutral-800 text-white'
+                          : 'bg-neutral-200 text-neutral-900'
+                        : isDark
+                          ? 'text-neutral-500 hover:text-neutral-300 hover:bg-neutral-800/50'
+                          : 'text-neutral-500 hover:text-neutral-700 hover:bg-neutral-100'
+                    }`}
+                  >
+                    <FileCode className="w-3.5 h-3.5" />
+                    <span>{file}</span>
+                  </button>
+                ))}
+              </div>
+
+              <div className="flex items-center gap-2">
+                <span className={`text-[11px] hidden sm:inline ${isDark ? 'text-neutral-500' : 'text-neutral-400'}`}>
+                  {FILE_DESCRIPTIONS[activePath] ?? ''}
+                  {activeFile ? ` · ${formatBytes(activeFile.size)}` : ''}
+                </span>
                 <button
-                  key={file.filename}
-                  onClick={() => setActiveFileIndex(idx)}
-                  className={`px-3 py-1.5 rounded-lg text-xs font-mono font-medium flex items-center gap-2 transition-all shrink-0 ${
-                    activeFileIndex === idx
-                      ? isDark 
-                        ? 'bg-neutral-800 text-white' 
-                        : 'bg-neutral-200 text-neutral-900'
-                      : isDark 
-                        ? 'text-neutral-500 hover:text-neutral-300 hover:bg-neutral-800/50' 
-                        : 'text-neutral-500 hover:text-neutral-700 hover:bg-neutral-100'
+                  onClick={handleCopyCode}
+                  disabled={!activeFile?.content}
+                  className={`px-3 py-1.5 rounded-md text-xs font-medium flex items-center gap-1.5 border transition-all disabled:opacity-50 ${
+                    isDark
+                      ? 'bg-neutral-800 border-neutral-700 text-neutral-300 hover:bg-neutral-700'
+                      : 'bg-white border-neutral-300 text-neutral-700 hover:bg-neutral-50'
                   }`}
                 >
-                  <FileCode className="w-3.5 h-3.5" />
-                  <span>{file.filename}</span>
+                  {copied ? (
+                    <>
+                      <Check className="w-3.5 h-3.5" />
+                      <span>Copiado</span>
+                    </>
+                  ) : (
+                    <>
+                      <Copy className="w-3.5 h-3.5" />
+                      <span>Copiar</span>
+                    </>
+                  )}
                 </button>
-              ))}
+              </div>
             </div>
 
-            <div className="flex items-center gap-2">
-              <span className={`text-[11px] hidden sm:inline ${
-                isDark ? 'text-neutral-500' : 'text-neutral-400'
-              }`}>
-                {activeFile.description}
-              </span>
-              <button
-                onClick={handleCopyCode}
-                className={`px-3 py-1.5 rounded-md text-xs font-medium flex items-center gap-1.5 border transition-all ${
-                  isDark 
-                    ? 'bg-neutral-800 border-neutral-700 text-neutral-300 hover:bg-neutral-700' 
-                    : 'bg-white border-neutral-300 text-neutral-700 hover:bg-neutral-50'
-                }`}
-              >
-                {copied ? (
-                  <>
-                    <Check className="w-3.5 h-3.5" />
-                    <span>Copiado</span>
-                  </>
-                ) : (
-                  <>
-                    <Copy className="w-3.5 h-3.5" />
-                    <span>Copiar</span>
-                  </>
-                )}
-              </button>
+            <div className={`p-4 sm:p-6 overflow-x-auto max-h-[460px] font-mono text-xs leading-relaxed ${
+              isDark ? 'bg-neutral-950 text-neutral-300' : 'bg-neutral-50 text-neutral-600'
+            }`}>
+              {loadError ? (
+                <p className="text-red-500">Erro ao carregar arquivo: {loadError}</p>
+              ) : !activeFile ? (
+                <p className={isDark ? 'text-neutral-500' : 'text-neutral-400'}>Carregando {activePath}...</p>
+              ) : activeFile.content === null ? (
+                <p className={isDark ? 'text-neutral-400' : 'text-neutral-500'}>
+                  {activePath} tem {formatBytes(activeFile.size)} (acima de {formatBytes(MAX_PREVIEW_BYTES)}); a
+                  visualização foi omitida. O arquivo está incluído no ZIP.
+                </p>
+              ) : (
+                <pre className="whitespace-pre">
+                  <code>{activeFile.content}</code>
+                </pre>
+              )}
+            </div>
+
+            <div className={`px-6 py-3 border-t flex items-center justify-between text-xs ${
+              isDark ? 'bg-neutral-900 border-neutral-800 text-neutral-400' : 'bg-white border-neutral-200 text-neutral-500'
+            }`}>
+              <div className="flex items-center gap-2">
+                <ShieldCheck className="w-4 h-4" />
+                <span>Arquivos lidos diretamente de extension/ ({textFiles.length} arquivos de texto).</span>
+              </div>
             </div>
           </div>
-
-          {/* Code Viewer */}
-          <div className={`p-4 sm:p-6 overflow-x-auto max-h-[460px] font-mono text-xs leading-relaxed ${
-            isDark ? 'bg-neutral-950 text-neutral-300' : 'bg-neutral-50 text-neutral-600'
-          }`}>
-            <pre className="whitespace-pre">
-              <code>{activeFile.content}</code>
-            </pre>
-          </div>
-
-          {/* Footer note */}
-          <div className={`px-6 py-3 border-t flex items-center justify-between text-xs ${
-            isDark ? 'bg-neutral-900 border-neutral-800 text-neutral-400' : 'bg-white border-neutral-200 text-neutral-500'
-          }`}>
-            <div className="flex items-center gap-2">
-              <ShieldCheck className="w-4 h-4" />
-              <span>Manifest V3 verificado.</span>
-            </div>
-          </div>
-        </div>
+        )}
       </div>
     </section>
   );

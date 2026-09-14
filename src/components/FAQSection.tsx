@@ -22,7 +22,7 @@ export const FAQSection: React.FC<FAQSectionProps> = ({ id = 'faq' }) => {
   const faqs = [
     {
       question: 'Como posso começar a usar o Nexus Extractor imediatamente?',
-      answer: 'Você pode começar de três maneiras: (1) Testando diretamente o Laboratório nesta página sem instalar nada; (2) Instalando a extensão Manifest V3 descompactada (.ZIP) no Google Chrome, Brave, Edge ou Opera; ou (3) Arrastando o Bookmarklet universal para a sua barra de favoritos para extrair mídias em qualquer navegador web desktop.',
+      answer: 'Você pode começar de duas maneiras: (1) Testando diretamente o Laboratório nesta página sem instalar nada; ou (2) Instalando a extensão Manifest V3 descompactada (.ZIP) no Google Chrome, Brave, Edge ou Opera. O modo bookmarklet não é suportado, pois a extração depende de APIs exclusivas de extensão.',
     },
     {
       question: 'É necessário criar conta ou fornecer dados pessoais para utilizar?',

@@ -27,7 +27,7 @@ export const HowItWorksSection: React.FC<HowItWorksSectionProps> = ({
       number: '01',
       title: 'Definição do Objetivo',
       subtitle: 'Navegação até a página anfitriã',
-      description: 'Abra qualquer website em seu navegador ou carregue o ambiente no simulador. O Nexus Extractor pode ser acionado por atalho de teclado (⌘K ou D), pelo botão de extensão ou pelo Bookmarklet universal.',
+      description: 'Abra qualquer website em seu navegador ou carregue o ambiente no simulador. O Nexus Extractor pode ser acionado por atalho de teclado (⌘K ou D), ou pelo botão da extensão.',
       icon: Compass,
       examplePreview: 'Atalho: ⌘K ou tecla D para alternar o Dock',
     },
