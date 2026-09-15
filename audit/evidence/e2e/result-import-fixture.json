@@ -1,5 +1,5 @@
 {
-  "runAt": "2026-09-15T15:48:27.175Z",
+  "runAt": "2026-09-15T16:18:04.472Z",
   "checks": [
     [
       "1 painel abre as 4 abas de busca",
@@ -45,7 +45,7 @@
     "buttonOnTineye": 1,
     "tineyeButtonText": "2 links enviados para Descobrir origem",
     "importedFromTineye": {
-      "at": 1789487273639,
+      "at": 1789489047935,
       "engine": "tineye",
       "label": "TinEye",
       "links": [
@@ -56,7 +56,7 @@
     },
     "yandexButtonText": "Nenhum link de outro site nesta página",
     "importsAfterYandex": 1,
-    "importSummary": "2 link(s) importado(s) do TinEye. Clique em Descobrir origem para incluir no dossiê. (2 no total)",
+    "importSummary": "2 links importados do TinEye. Clique em Descobrir origem para incluir no dossiê. (2 no total)",
     "sources": [
       {
         "source": "found_via_tineye",

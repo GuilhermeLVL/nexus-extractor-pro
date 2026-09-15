@@ -12,6 +12,9 @@ import { NexusDossierV2, SortCriteria } from '../types/dossier';
 import { apiUrl, readApiError } from '../services/apiBase';
 import { fingerprintImage, ImageFingerprint } from '../utils/imageFingerprint';
 import { DossierV2View } from './dossier/v2/DossierV2View';
+import { WebSearchActions } from './dossier/WebSearchActions';
+import { useImportedResults } from '../hooks/useImportedResults';
+import { MAX_IMPORTED_LINKS } from '../services/dossier/importedLinks';
 import { limitationLabel, limitationReasonForUser } from '../services/dossier/dossierLabels';
 import {
   buildEvidenceDossier,
@@ -108,6 +111,8 @@ export const NexusUnifiedDossierModal: React.FC<NexusUnifiedDossierModalProps> =
   const [dossierV2, setDossierV2] = useState<NexusDossierV2 | null>(null);
   const [trackingWeb, setTrackingWeb] = useState<boolean>(false);
   const [sortCriteria, setSortCriteria] = useState<SortCriteria>('chronological_asc');
+  // Links trazidos pelo usuario das paginas de resultado ("Importar para o Nexus"); entram no proximo "Descobrir origem"
+  const { importedLinks, importSummary } = useImportedResults();
 
   const showToast = (text: string, isError = false) => {
     setToast({ text, isError });
@@ -191,6 +196,8 @@ export const NexusUnifiedDossierModal: React.FC<NexusUnifiedDossierModalProps> =
           sourceUrl: item?.sourceUrl,
           knownUrls,
           sortCriteria: criteria,
+          // Mesmo formato do painel Investigar: { url, engine }, limite de 20
+          userProvidedUrls: importedLinks.slice(0, MAX_IMPORTED_LINKS),
         }),
       });
       if (!res.ok) {
@@ -629,6 +636,58 @@ export const NexusUnifiedDossierModal: React.FC<NexusUnifiedDossierModalProps> =
 
         {/* Body */}
         <div className="flex-1 overflow-y-auto p-5 space-y-5 custom-scrollbar">
+          {/* Buscar na web e Descobrir origem so dependem da imagem: disponiveis antes (e sem) o dossie gerado */}
+          {activeTab === 'reverse-search' && targetUrl && (
+            <div className="space-y-4">
+              <section className="p-4 rounded-xl bg-zinc-900/60 border border-white/10 space-y-3" aria-label="Buscar na web">
+                <WebSearchActions
+                  imageUrl={targetUrl}
+                  directLinks={dossier?.directSearchLinks}
+                  importedCount={importedLinks.length}
+                  importSummary={importSummary}
+                  onUploadSearch={handleUploadSearch}
+                  uploadState={uploadSearchState}
+                  canUploadSearch={canUploadSearch}
+                />
+              </section>
+
+              <section className="p-4 rounded-xl bg-gradient-to-b from-zinc-900/90 to-zinc-950 border border-white/20 space-y-4" aria-label="Descobrir origem">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-white/10 pb-3">
+                  <div>
+                    <span className="text-xs font-bold text-white flex items-center gap-1.5">
+                      <ScanSearch className="w-4 h-4 text-zinc-300" aria-hidden="true" /> Descobrir origem
+                    </span>
+                    <p className="text-[11px] text-zinc-400 mt-0.5">
+                      Procura onde a imagem aparece na web e a data mais antiga comprovada, inclusive no Internet Archive.
+                      {importedLinks.length > 0 && ` Inclui ${importedLinks.length} ${importedLinks.length === 1 ? 'link importado' : 'links importados'}.`}
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => handleTrackAppearances()}
+                    disabled={trackingWeb}
+                    data-testid="modal-track-origin"
+                    className="px-3 py-1.5 rounded-lg bg-zinc-200 hover:bg-zinc-300 text-black font-bold text-xs flex items-center gap-1.5 disabled:opacity-50 cursor-pointer self-start sm:self-auto transition-colors"
+                  >
+                    {trackingWeb ? <RefreshCw className="w-3.5 h-3.5 animate-spin" aria-hidden="true" /> : <ScanSearch className="w-3.5 h-3.5" aria-hidden="true" />}
+                    <span>{trackingWeb ? 'Procurando...' : 'Descobrir origem'}</span>
+                  </button>
+                </div>
+
+                {dossierV2 ? (
+                  <DossierV2View dossier={dossierV2} onCopied={handleV2Copied} />
+                ) : (
+                  <div className="p-4 text-center border border-dashed border-zinc-800 rounded-xl space-y-2">
+                    <Clock className="w-6 h-6 mx-auto text-zinc-600" aria-hidden="true" />
+                    <p className="text-xs text-zinc-400">
+                      Clique em "Descobrir origem" para ver onde esta imagem aparece na web, a primeira publicação comprovada e a linha do tempo.
+                    </p>
+                  </div>
+                )}
+              </section>
+            </div>
+          )}
+
           {loading && (
             <div className="py-16 flex flex-col items-center justify-center text-center space-y-3" role="status">
               <div className="w-12 h-12 rounded-full border-2 border-white/20 border-t-white animate-spin" aria-hidden="true" />
@@ -702,90 +761,6 @@ export const NexusUnifiedDossierModal: React.FC<NexusUnifiedDossierModalProps> =
               {/* ABA: BUSCAR NA WEB */}
               {activeTab === 'reverse-search' && (
                 <div className="space-y-4">
-                  <div className="p-4 rounded-xl bg-zinc-900/60 border border-white/10 space-y-3">
-                    <span className="text-xs font-bold text-white flex items-center gap-1.5">
-                      <Globe className="w-4 h-4" aria-hidden="true" /> Buscar na web
-                    </span>
-                    {dossier.directSearchLinks ? (
-                      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-2.5">
-                        {([
-                          ['Google Lens', dossier.directSearchLinks.googleLens, 'Reconhecimento geral'],
-                          ['TinEye', dossier.directSearchLinks.tineye, 'Ordena pela data em que encontrou'],
-                          ['Yandex', dossier.directSearchLinks.yandex, 'Imagens parecidas'],
-                          ['Bing', dossier.directSearchLinks.bingVisual, 'Produtos e páginas'],
-                        ] as const).map(([label, href, hint]) => (
-                          <a
-                            key={label}
-                            href={href}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="flex items-center justify-between p-3 rounded-xl bg-zinc-900/90 hover:bg-zinc-800 border border-white/10 hover:border-white/30 transition-all group"
-                          >
-                            <div className="space-y-0.5">
-                              <span className="text-xs font-semibold text-zinc-200 group-hover:text-white block">{label}</span>
-                              <span className="text-[10px] text-zinc-400">{hint}</span>
-                            </div>
-                            <ArrowUpRight className="w-4 h-4 text-zinc-500 group-hover:text-white" aria-hidden="true" />
-                          </a>
-                        ))}
-                      </div>
-                    ) : (
-                      <p className="text-xs text-zinc-400">
-                        Esta imagem não tem um endereço público (é um recorte ou está embutida na página). Use o envio de arquivo abaixo.
-                      </p>
-                    )}
-                    <div className="pt-2 border-t border-white/10 space-y-2">
-                      <button
-                        onClick={handleUploadSearch}
-                        disabled={!canUploadSearch || uploadSearchState.busy}
-                        className="w-full px-3 py-2 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-zinc-100 text-xs font-semibold disabled:opacity-50 cursor-pointer"
-                        title={canUploadSearch ? 'Abre TinEye, Baidu e Lenso e coloca o arquivo no campo de envio' : 'Disponível apenas na extensão'}
-                      >
-                        {uploadSearchState.busy ? 'Preparando envio...' : 'Enviar arquivo para TinEye, Baidu e Lenso'}
-                      </button>
-                      {!canUploadSearch && (
-                        <p className="text-[10px] text-zinc-500">O envio de arquivo só funciona na extensão instalada.</p>
-                      )}
-                      {uploadSearchState.message && !uploadSearchState.busy && (
-                        <p className={`text-[11px] ${uploadSearchState.isError ? 'text-red-300' : 'text-zinc-300'}`}>{uploadSearchState.message}</p>
-                      )}
-                    </div>
-                  </div>
-
-                  {/* MOTOR DE RASTREAMENTO E HISTORICO FORENSE (DOSSIE V2) */}
-                  <div className="p-4 rounded-xl bg-gradient-to-b from-zinc-900/90 to-zinc-950 border border-white/20 space-y-4">
-                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-white/10 pb-3">
-                      <div>
-                        <span className="text-xs font-bold text-white flex items-center gap-1.5">
-                          <ScanSearch className="w-4 h-4 text-zinc-300" aria-hidden="true" /> Descobrir origem
-                        </span>
-                        <p className="text-[11px] text-zinc-400 mt-0.5">
-                          Procura onde a imagem aparece na web e a data mais antiga comprovada, inclusive no Internet Archive.
-                        </p>
-                      </div>
-                      <button
-                        onClick={() => handleTrackAppearances()}
-                        disabled={trackingWeb}
-                        className="px-3 py-1.5 rounded-lg bg-zinc-200 hover:bg-zinc-300 text-black font-bold text-xs flex items-center gap-1.5 disabled:opacity-50 cursor-pointer self-start sm:self-auto transition-colors"
-                      >
-                        {trackingWeb ? <RefreshCw className="w-3.5 h-3.5 animate-spin" aria-hidden="true" /> : <ScanSearch className="w-3.5 h-3.5" aria-hidden="true" />}
-                        <span>{trackingWeb ? 'Procurando...' : 'Descobrir origem'}</span>
-                      </button>
-                    </div>
-
-                    {dossierV2 ? (
-                      <DossierV2View dossier={dossierV2} onCopied={handleV2Copied} />
-                    ) : null}
-                    {!dossierV2 && (
-                      <div className="p-4 text-center border border-dashed border-zinc-800 rounded-xl space-y-2">
-                        <Clock className="w-6 h-6 mx-auto text-zinc-600" aria-hidden="true" />
-                        <p className="text-xs text-zinc-400">
-                          Clique em "Descobrir origem" para ver onde esta imagem aparece na web, a primeira publicação comprovada e a linha do tempo.
-                        </p>
-                      </div>
-                    )}
-                  </div>
-
                   <div className="p-4 rounded-xl bg-zinc-900/60 border border-white/10 space-y-3">
                     <span className="text-xs font-bold text-white flex items-center gap-1.5">
                       <BookOpen className="w-4 h-4" aria-hidden="true" /> Consultar a Wikipedia
@@ -1034,12 +1009,17 @@ export const NexusUnifiedDossierModal: React.FC<NexusUnifiedDossierModalProps> =
                   )}
 
                   {dossierV2 && (
-                    <div className="p-4 rounded-xl bg-zinc-950/70 border border-zinc-800 space-y-2" data-testid="dossier-tab-v2">
-                      <span className="text-xs font-bold text-white flex items-center gap-1.5">
-                        <ScanSearch className="w-4 h-4 text-zinc-300" aria-hidden="true" /> Origem e aparições
-                      </span>
-                      <DossierV2View dossier={dossierV2} onCopied={handleV2Copied} compact />
-                    </div>
+                    <p className="text-xs text-zinc-400 flex items-center gap-1.5">
+                      <ScanSearch className="w-3.5 h-3.5 text-zinc-300 shrink-0" aria-hidden="true" />
+                      <button
+                        type="button"
+                        onClick={() => setActiveTab('reverse-search')}
+                        data-testid="dossier-tab-origin-link"
+                        className="text-zinc-200 hover:text-white underline underline-offset-2 cursor-pointer"
+                      >
+                        Ver origem e aparições
+                      </button>
+                    </p>
                   )}
 
                   {unavailable.length > 0 && (

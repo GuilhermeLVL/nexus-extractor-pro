@@ -2430,6 +2430,51 @@
     return Boolean(el.currentSrc || el.src || el.getAttribute('src'));
   }
 
+  // Item de midia para "Descobrir origem" a partir de um <img> ou <video> da pagina.
+  // Imagem: item ja varrido (mediaCache) ou um item minimo da pagina. Video: capa ou quadro atual como
+  // imagem investigada; null quando nenhum dos dois esta disponivel.
+  function buildOriginItemForElement(el) {
+    if (!el) return null;
+    const pageFields = {
+      title: document.title || 'Mídia da página',
+      titleFromPage: true,
+      sourceUrl: window.location.href,
+      sourceDomain: window.location.hostname,
+    };
+    if (el.tagName === 'VIDEO') {
+      const videoSrc = el.currentSrc || el.src || '';
+      let still = '';
+      try {
+        if (el.poster) still = new URL(el.poster, window.location.href).href;
+      } catch {}
+      if (!still && el.videoWidth > 0 && el.videoHeight > 0) {
+        try {
+          const canvas = document.createElement('canvas');
+          canvas.width = el.videoWidth;
+          canvas.height = el.videoHeight;
+          canvas.getContext('2d').drawImage(el, 0, 0, canvas.width, canvas.height);
+          // Lanca SecurityError em video de outra origem sem CORS
+          still = canvas.toDataURL('image/jpeg', 0.9);
+        } catch {
+          still = '';
+        }
+      }
+      if (!still) return null;
+      const cached = (videoSrc && mediaCache.get(videoSrc)) || null;
+      return {
+        ...(cached || { id: 'origin_' + Date.now(), ...pageFields }),
+        src: still,
+        thumbSrc: still,
+        videoUrl: (cached && cached.videoUrl) || (/^https?:\/\//i.test(videoSrc) ? videoSrc : undefined),
+        type: 'video',
+      };
+    }
+    const src = el.currentSrc || el.src || el.getAttribute('src') || '';
+    if (!src) return null;
+    const cached = mediaCache.get(src) || (el.src && mediaCache.get(el.src)) || null;
+    return cached || { id: 'origin_' + Date.now(), src, type: 'img', ...pageFields };
+  }
+
   function makeHoverAction(label, svgPath, onClick) {
     const btn = document.createElement('button');
     btn.type = 'button';
@@ -2527,8 +2572,24 @@
       showInlineToast(box, 'Download iniciado');
     }));
 
+    // Descobrir origem: abre o modal de investigacao do Painel Nexus na aba "Buscar na web" com esta midia
+    // (openspec/changes/ux-phase3-task-navigation, tarefa 2.1). Nenhuma busca comeca sem o clique do usuario.
     bar.appendChild(makeHoverAction('Descobrir origem', '<circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>', (el) => {
-      activateNexusLensOnElement(el);
+      const item = buildOriginItemForElement(el);
+      if (!item) {
+        // Video sem capa e sem quadro legivel: mantem o recorte sobre o elemento
+        activateNexusLensOnElement(el);
+        hideHoverToolbar(true);
+        return;
+      }
+      ensureInitialized();
+      toggleDock(true);
+      if (!isDockOpen) {
+        showInlineToast(box, 'O Painel Nexus está desligado nas preferências da extensão.');
+        return;
+      }
+      // postToDock enfileira ate NEXUS_DOCK_MOUNTED quando o painel acabou de ser montado
+      postToDock('NEXUS_OPEN_DOSSIER_DIRECT', { item, initialTab: 'reverse-search' });
       hideHoverToolbar(true);
     }));
 
@@ -3745,7 +3806,7 @@
         sourceUrl: window.location.href,
         sourceDomain: window.location.hostname
       };
-      postToDock('NEXUS_OPEN_DOSSIER_DIRECT', { item: targetItem });
+      postToDock('NEXUS_OPEN_DOSSIER_DIRECT', { item: targetItem, initialTab: 'reverse-search' });
       sendResponse({ success: true });
       return;
     }

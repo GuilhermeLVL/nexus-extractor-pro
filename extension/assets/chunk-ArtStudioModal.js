@@ -1,4 +1,4 @@
-import{c as w,m as D,r as n,j as t,h as $,X as R,D as U}from"./dock.js";import{T as B}from"./chunk-trash-2.js";/**
+import{c as w,i as D,r as n,j as t,f as $,X as R,D as U}from"./dock.js";import{T as B}from"./chunk-trash-2.js";/**
  * @license lucide-react v0.546.0 - ISC
  *
  * This source code is licensed under the ISC license.

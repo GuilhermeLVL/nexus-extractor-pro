@@ -13,7 +13,8 @@
   --color-nx-ink: #fafafa;
   --color-nx-ink-soft: #d4d4d8;
   --color-nx-ink-muted: #a1a1aa;
-  --color-nx-ink-subtle: #71717a;
+  /* #71717a dava 4,11:1 sobre nx-bg (abaixo do AA); #8a8a93 da ~5,8:1 e segue abaixo de ink-muted */
+  --color-nx-ink-subtle: #8a8a93;
   --color-nx-accent: #fafafa;
   --color-nx-danger: #f87171;
   --color-nx-danger-bg: #7f1d1d;

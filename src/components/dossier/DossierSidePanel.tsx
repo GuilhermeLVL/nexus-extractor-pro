@@ -11,7 +11,8 @@ import React, { useState, useEffect, useMemo } from 'react';
 import { hostTargetOrigin } from '../../extension/hostMessaging';
 import { apiUrl, readApiError } from '../../services/apiBase';
 import { DossierV2View } from './v2/DossierV2View';
-import { balanceImportedLinks, MAX_IMPORTED_LINKS } from '../../services/dossier/importedLinks';
+import { WebSearchActions } from './WebSearchActions';
+import { useImportedResults } from '../../hooks/useImportedResults';
 import type { NexusDossierV2 } from '../../types/dossier';
 import {
   aiAvailabilityLabel,
@@ -31,7 +32,6 @@ import {
   ClipboardList,
   Compass,
   ScanSearch,
-  Globe,
   Settings,
   Download,
   Copy,
@@ -70,6 +70,8 @@ export interface DossierSidePanelProps {
   /** Texto enviado pelo menu de contexto ("selecao"); cada novo nonce gera nova captura. */
   initialText?: string;
   initialTextNonce?: number;
+  /** Abas do painel (Mídias / Investigar), renderizadas à esquerda da única barra de cabeçalho. */
+  viewSwitcher?: React.ReactNode;
 }
 
 type TabKey = 'capture' | 'understand' | 'extract' | 'investigate' | 'dossier' | 'settings';
@@ -91,7 +93,7 @@ export function findEvidenceIds(quote: string | undefined, evidence: Evidence[])
   return evidence.filter((ev) => normalizeForMatch(ev.quote).includes(q)).map((ev) => ev.id);
 }
 
-export const DossierSidePanel: React.FC<DossierSidePanelProps> = ({ onClose, isStandalone, initialText, initialTextNonce }) => {
+export const DossierSidePanel: React.FC<DossierSidePanelProps> = ({ onClose, isStandalone, initialText, initialTextNonce, viewSwitcher }) => {
   const [activeTab, setActiveTab] = useState<TabKey>('capture');
   const [isProcessing, setIsProcessing] = useState<boolean>(false);
   const [processingStatus, setProcessingStatus] = useState<string>('');
@@ -156,37 +158,8 @@ export const DossierSidePanel: React.FC<DossierSidePanelProps> = ({ onClose, isS
   const [provenanceImageIndex, setProvenanceImageIndex] = useState<number>(-1);
   // Paginas achadas pelo usuario na busca manual (TinEye, Lens, Yandex, Bing), uma por linha
   const [userFoundUrls, setUserFoundUrls] = useState<string>('');
-  // Links importados das paginas de resultado dos buscadores (botao 'Nexus: importar resultados')
-  const [importedLinks, setImportedLinks] = useState<{ url: string; engine: string }[]>([]);
-  const importedLinksRef = React.useRef<{ url: string; engine: string }[]>([]);
-  const [importSummary, setImportSummary] = useState<string>('');
-  const [assistedSearchMessage, setAssistedSearchMessage] = useState<string>('');
-  const extensionApi = (globalThis as any).chrome;
-  const canAssistedSearch = Boolean(extensionApi?.runtime?.id && extensionApi?.runtime?.sendMessage && extensionApi?.storage?.onChanged);
-
-  useEffect(() => {
-    if (!canAssistedSearch) return;
-    const onChanged = (changes: any, area: string) => {
-      if (area !== 'local' || !changes?.nexus_imported_results?.newValue) return;
-      const latest = changes.nexus_imported_results.newValue[0];
-      if (!latest || !Array.isArray(latest.links)) return;
-      // Limite de 20 dividido entre buscadores (um de cada por vez): antes os 30 do TinEye tomavam o lugar dos 3 do Yandex
-      const merged = balanceImportedLinks([
-        ...importedLinksRef.current,
-        ...latest.links.map((u: string) => ({ url: u, engine: String(latest.engine) })),
-      ]);
-      importedLinksRef.current = merged;
-      setImportedLinks(merged);
-      const kept = merged.filter((l) => l.engine === String(latest.engine)).length;
-      setImportSummary(
-        kept < latest.links.length
-          ? `${latest.links.length} link(s) do ${latest.label}; ${kept} entram no dossiê (limite de ${MAX_IMPORTED_LINKS} dividido entre buscadores). Clique em Descobrir origem.`
-          : `${kept} link(s) importado(s) do ${latest.label}. Clique em Descobrir origem para incluir no dossiê.`
-      );
-    };
-    extensionApi.storage.onChanged.addListener(onChanged);
-    return () => extensionApi.storage.onChanged.removeListener(onChanged);
-  }, [canAssistedSearch]);
+  // Links importados das paginas de resultado dos buscadores (ouvinte unico em useImportedResults)
+  const { importedLinks, importSummary } = useImportedResults();
 
   const handleTrackProvenance = async () => {
     if (privacyLocalOnly || !currentCapture) return;
@@ -741,19 +714,26 @@ ${currentCapture.content.slice(0, 10000)}
   return (
     <div className="flex flex-col h-full w-full bg-nx-bg text-nx-ink-soft font-sans select-none border-l border-nx-surface-2">
       {/* Cabecalho Superior do Side Panel */}
-      <header className="px-4 py-3 bg-nx-bg border-b border-nx-surface-2 flex items-center justify-between">
-        <div className="flex items-center space-x-2">
-          <Compass className="w-5 h-5 text-nx-ink" aria-hidden="true" />
-          <div>
-            <h1 className="text-xs font-bold text-white">Investigar</h1>
-            <p className="text-[10px] text-nx-ink-muted">Resuma páginas e descubra a origem de imagens</p>
+      <header className={`${viewSwitcher ? 'px-2 py-1.5' : 'px-4 py-3'} bg-nx-bg border-b border-nx-surface-2 flex items-center justify-between gap-2 min-w-0`}>
+        {viewSwitcher ? (
+          <div className="flex items-center gap-2 min-w-0">
+            <div className="shrink-0">{viewSwitcher}</div>
+            <h1 className="sr-only">Investigar</h1>
           </div>
-        </div>
+        ) : (
+          <div className="flex items-center space-x-2 min-w-0">
+            <Compass className="w-5 h-5 text-nx-ink shrink-0" aria-hidden="true" />
+            <div className="min-w-0">
+              <h1 className="text-xs font-bold text-white">Investigar</h1>
+              <p className="text-[10px] text-nx-ink-muted truncate">Resuma páginas e descubra a origem de imagens</p>
+            </div>
+          </div>
+        )}
 
-        <div className="flex items-center space-x-1">
-          {/* Badge de Status da IA Local */}
+        <div className="flex items-center gap-1 min-w-0 shrink">
+          {/* Badge de Status da IA Local (so icone em larguras estreitas) */}
           <span
-            className={`px-2 py-0.5 text-[9px] rounded border inline-flex items-center gap-1 ${
+            className={`px-2 py-0.5 text-[9px] rounded border inline-flex items-center gap-1 min-w-0 max-w-full ${
               aiAvailability === 'available'
                 ? 'bg-nx-ok-bg text-nx-ok border-nx-ok'
                 : aiAvailability === 'downloadable'
@@ -762,18 +742,21 @@ ${currentCapture.content.slice(0, 10000)}
             }`}
             title={`IA local: ${aiAvailabilityLabel(localAvailability)} · Servidor: ${privacyLocalOnly ? 'desativado (somente IA local)' : aiAvailabilityLabel(serverAvailability)}`}
           >
-            <Sparkles className="w-2.5 h-2.5" aria-hidden="true" />
-            {aiAvailability === 'available'
-              ? localAvailability === 'available' ? 'IA local pronta' : 'IA via servidor'
-              : localAvailability === 'downloadable' ? 'IA local para baixar' : 'IA indisponível'}
+            <Sparkles className="w-2.5 h-2.5 shrink-0" aria-hidden="true" />
+            <span className="truncate max-[399px]:sr-only">
+              {aiAvailability === 'available'
+                ? localAvailability === 'available' ? 'IA local pronta' : 'IA via servidor'
+                : localAvailability === 'downloadable' ? 'IA local para baixar' : 'IA indisponível'}
+            </span>
           </span>
 
           {onClose && (
             <button
+              type="button"
               onClick={onClose}
-              className="p-1 hover:bg-nx-surface-2 text-nx-ink-muted hover:text-white rounded transition"
-              title="Fechar"
-              aria-label="Fechar"
+              className="p-1 hover:bg-nx-surface-2 text-nx-ink-muted hover:text-white rounded transition shrink-0"
+              title="Fechar painel"
+              aria-label="Fechar painel"
             >
               <X className="w-3.5 h-3.5" aria-hidden="true" />
             </button>
@@ -860,7 +843,7 @@ ${currentCapture.content.slice(0, 10000)}
       {toastMessage && (
         <div role="status" className="bg-nx-surface-2 text-nx-ink border-b border-nx-ink px-3 py-1.5 text-[11px] flex items-center justify-between animate-fadeIn">
           <span>{toastMessage}</span>
-          <button onClick={() => setToastMessage(null)} className="text-nx-ink-muted hover:text-white ml-2" aria-label="Fechar" title="Fechar">
+          <button onClick={() => setToastMessage(null)} className="text-nx-ink-muted hover:text-white ml-2" aria-label="Dispensar aviso" title="Dispensar aviso">
             <X className="w-3 h-3" aria-hidden="true" />
           </button>
         </div>
@@ -1152,36 +1135,18 @@ ${currentCapture.content.slice(0, 10000)}
                       ))}
                     </select>
                   </label>
-                  {canAssistedSearch && (
-                    <div className="space-y-1" data-testid="provenance-assisted-search">
-                      <button
-                        type="button"
-                        disabled={privacyLocalOnly || provenanceImageIndex < 0 || !/^https?:\/\//i.test(currentCapture.images[provenanceImageIndex]?.src || '')}
-                        onClick={() => {
-                          const src = currentCapture.images[provenanceImageIndex]?.src;
-                          extensionApi.runtime.sendMessage({ action: 'OPEN_ASSISTED_SEARCH', imageUrl: src }, (res: any) => {
-                            const err = extensionApi.runtime.lastError?.message || (!res?.success ? res?.error : '');
-                            setAssistedSearchMessage(
-                              err
-                                ? `Não foi possível abrir as buscas: ${err}`
-                                : 'Abertas 4 abas (Google Lens, TinEye, Yandex, Bing). Em cada resultado, clique em "Importar resultados".'
-                            );
-                          });
-                        }}
-                        className="w-full py-1.5 bg-zinc-900 hover:bg-zinc-800 text-zinc-100 border border-zinc-700 text-[11px] font-semibold rounded disabled:opacity-50 flex items-center justify-center gap-1"
-                      >
-                        <Globe className="w-3 h-3" aria-hidden="true" />
-                        <span>Buscar na web</span>
-                      </button>
-                      {provenanceImageIndex < 0 && <p className="text-[10px] text-zinc-500">Escolha uma imagem acima para buscar na web.</p>}
-                      {assistedSearchMessage && <p className="text-[10px] text-zinc-400">{assistedSearchMessage}</p>}
-                      {importSummary && (
-                        <p className="text-[10px] text-emerald-300" data-testid="provenance-import-summary">
-                          {importSummary} ({importedLinks.length} no total)
-                        </p>
-                      )}
-                    </div>
-                  )}
+                  <WebSearchActions
+                    imageUrl={provenanceImageIndex >= 0 ? currentCapture.images[provenanceImageIndex]?.src : undefined}
+                    disabledReason={
+                      privacyLocalOnly
+                        ? 'Desativado em "Somente IA local".'
+                        : provenanceImageIndex < 0
+                          ? 'Escolha uma imagem acima para buscar na web.'
+                          : undefined
+                    }
+                    importedCount={importedLinks.length}
+                    importSummary={importSummary}
+                  />
                   <label className="block text-[11px] text-zinc-400">
                     Páginas que você encontrou (opcional, uma por linha)
                     <textarea
@@ -1190,7 +1155,7 @@ ${currentCapture.content.slice(0, 10000)}
                       rows={2}
                       placeholder="https://... (ex.: resultados do TinEye ou do Google Lens)"
                       data-testid="provenance-user-urls"
-                      className="mt-1 w-full bg-zinc-900 border border-zinc-700 rounded px-2 py-1 text-[11px] text-zinc-100 placeholder:text-zinc-500"
+                      className="mt-1 w-full bg-zinc-900 border border-zinc-700 rounded px-2 py-1 text-[11px] text-zinc-100 placeholder:text-zinc-400"
                     />
                   </label>
                   <button

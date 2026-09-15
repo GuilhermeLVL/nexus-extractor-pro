@@ -82,7 +82,6 @@ export const LightboxModal: React.FC<LightboxModalProps> = ({
   const [showConverter, setShowConverter] = useState<boolean>(false);
   const [showDevTools, setShowDevTools] = useState<boolean>(false);
   const [showAssetTreatmentsModal, setShowAssetTreatmentsModal] = useState<boolean>(false);
-  const [reverseSearchCategory, setReverseSearchCategory] = useState<'all' | 'web' | 'video' | 'facial' | 'art' | 'community' | 'archive' | 'forensic'>('all');
   const [showToolsMenu, setShowToolsMenu] = useState<boolean>(false);
   const [toolsMenuAlign, setToolsMenuAlign] = useState<'left' | 'right'>('right');
   const toolsButtonRef = useRef<HTMLDivElement | null>(null);
@@ -962,7 +961,7 @@ export const LightboxModal: React.FC<LightboxModalProps> = ({
                   <button
                     key={i}
                     onClick={() => copyToClipboard(color, `hex-${i}`)}
-                    className="w-4 h-4 rounded-full border border-white/20 shadow-sm transition-transform hover:scale-125 relative group cursor-pointer"
+                    className="w-6 h-6 rounded-full border border-white/20 shadow-sm transition-transform hover:scale-110 relative group cursor-pointer"
                     style={{ backgroundColor: color }}
                     aria-label={`Copiar cor ${color}`}
                     title={`Copiar cor ${color}`}
@@ -1075,7 +1074,6 @@ export const LightboxModal: React.FC<LightboxModalProps> = ({
                     </div>
                     <button
                       onClick={() => {
-                        setReverseSearchCategory('all');
                         overlays.openDossier({ item, initialTab: 'reverse-search' });
                         setShowToolsMenu(false);
                       }}
@@ -1091,22 +1089,6 @@ export const LightboxModal: React.FC<LightboxModalProps> = ({
                         </div>
                       </div>
                     </button>
-
-                    {item.type === 'img' && (
-                      <button
-                        onClick={() => {
-                          setShowAssetTreatmentsModal(true);
-                          setShowToolsMenu(false);
-                        }}
-                        className="w-full px-2.5 py-2 rounded-xl text-left text-xs font-medium text-neutral-200 hover:bg-neutral-800 hover:text-white flex items-center gap-2.5 transition-colors cursor-pointer"
-                      >
-                        <Eraser className="w-4 h-4 text-zinc-300" />
-                        <div>
-                          <div className="font-semibold">Remover fundo</div>
-                          <div className="text-[10px] text-neutral-400">Fundo transparente, favicons e versão escura</div>
-                        </div>
-                      </button>
-                    )}
 
 
                     <div className="h-px bg-white/10 my-1" />

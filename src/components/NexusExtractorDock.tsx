@@ -1,12 +1,12 @@
 import React, { useState, useEffect, useRef, useMemo } from 'react';
 import { MediaItem, ViewMode, MediaType, ExtractorConfig } from '../types';
 import {
-  Settings, X, Download, ExternalLink, Layers, Square, SquareCheck,
+  Settings, X, Download, ExternalLink, SquareCheck,
   FileSpreadsheet, FileJson, Sparkles, SlidersHorizontal, RefreshCw, RotateCcw, LoaderCircle,
-  Volume2, VolumeX, Check, Copy, TriangleAlert, Code, Command, Palette, Maximize2,
+  Volume2, VolumeX, Check, Copy, TriangleAlert, Command, Palette,
   Table, Rows3, LayoutGrid, Activity, ShieldCheck,
-  ChevronLeft, ChevronRight, ChevronsLeft, ChevronsRight, ChevronDown, ChevronsDown,
-  Globe, Play, Search, ScanSearch, ArrowUpDown, Info, LocateFixed, Pencil, FileImage,
+  ChevronDown, ChevronsDown,
+  Play, Search, ScanSearch, ArrowUpDown, Info, LocateFixed, Pencil,
   CopyMinus, Ellipsis, MousePointerClick, PictureInPicture2, ImageOff
 } from 'lucide-react';
 import type Hls from 'hls.js';
@@ -57,23 +57,15 @@ interface NexusExtractorDockProps {
   isMining: boolean;
   onToggleMining: () => void;
   onOpenLightbox: (item: MediaItem) => void;
-  onFocusModeToggle: () => void;
-  isFocusMode: boolean;
   isSniperMode: boolean;
   onToggleSniperMode: () => void;
+  /** Perfil usado so para abrir os Detalhes da midia na aba certa; nao muda os botoes do painel. */
   workspace: 'user' | 'artist' | 'dev' | 'researcher';
   onWorkspaceChange: (ws: 'user' | 'artist' | 'dev' | 'researcher') => void;
   onOpenArtStudio: (item: MediaItem) => void;
   isEmbedded?: boolean;
-  onToggleMaximize?: () => void;
-  isMaximized?: boolean;
-  onPresetSize?: (preset: 'mini' | 'standard' | 'sidebar' | 'fullscreen') => void;
-  isGlobalHub?: boolean;
-  onToggleGlobalHub?: () => void;
-  globalCount?: number;
-  onClearGlobalFeed?: () => void;
-  isExtensionPaused?: boolean;
-  onTogglePause?: () => void;
+  /** Abas Mídias/Investigar, renderizadas a esquerda do cabecalho unico. */
+  viewSwitcher?: React.ReactNode;
 }
 
 const getYouTubeId = (url?: string) => {
@@ -349,23 +341,13 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
   isMining,
   onToggleMining,
   onOpenLightbox,
-  onFocusModeToggle,
-  isFocusMode,
   isSniperMode,
   onToggleSniperMode,
   workspace,
   onWorkspaceChange,
   onOpenArtStudio,
   isEmbedded = false,
-  onToggleMaximize,
-  isMaximized = false,
-  onPresetSize,
-  isGlobalHub = false,
-  onToggleGlobalHub,
-  globalCount = 0,
-  onClearGlobalFeed,
-  isExtensionPaused = false,
-  onTogglePause,
+  viewSwitcher,
 }) => {
   const [viewMode, setViewMode] = useState<ViewMode>('gallery');
   const [searchQuery, setSearchQuery] = useState<string>('');
@@ -376,7 +358,6 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
   const [selectedIds, setSelectedIds] = useState<Set<number>>(new Set());
   const [showSettings, setShowSettings] = useState<boolean>(false);
   const [settingsTab, setSettingsTab] = useState<'config' | 'diagnostic'>('config');
-  const [reverseSearchInitialCategory, setReverseSearchInitialCategory] = useState<'all' | 'web' | 'video' | 'facial' | 'art' | 'community' | 'archive' | 'forensic'>('all');
   const [showDevExportMenu, setShowDevExportMenu] = useState<boolean>(false);
 
   // Advanced Filters & Sorting States
@@ -402,12 +383,9 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
     }
   }, [showPowerMenu]);
 
-  // Pagination & Layout states (-1 por padrão para visualização contínua de todo o conteúdo)
-  const [currentPage, setCurrentPage] = useState<number>(1);
-  const [itemsPerPage, setItemsPerPage] = useState<number>(-1);
   const [minerPausedAlert, setMinerPausedAlert] = useState<boolean>(false);
-  const galleryScrollRef = useRef<HTMLDivElement>(null);
-  const tableScrollRef = useRef<HTMLDivElement>(null);
+  // Area rolavel unica (grade, tabela e lista), entre o cabecalho e o rodape
+  const gridScrollRef = useRef<HTMLDivElement>(null);
   const [showAiModal, setShowAiModal] = useState<boolean>(false);
   const [activeAiMedia, setActiveAiMedia] = useState<MediaItem | null>(null);
   const [selectedPromptTab, setSelectedPromptTab] = useState<'midjourney' | 'flux'>('midjourney');
@@ -478,7 +456,7 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
       item: target,
       workspace: ws,
       onWorkspaceChange,
-      onDownload: handleDirectDownload,
+      onDownload: handleDownloadOne,
       onAnalyzeAI: handleAnalyzeAI,
       onTriggerPiP,
       onOpenKnowledgeModal: () => {
@@ -486,6 +464,15 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
         setIsQuotesOpen(true);
       },
     });
+  // Detalhes da midia: imagens abrem na aba Criacao (como antes, onde fica a transparencia); demais no perfil atual
+  const openDetailsFor = (target: MediaItem) => {
+    const ws: typeof workspace = target.type === 'img' ? 'artist' : workspace;
+    if (ws !== workspace) onWorkspaceChange(ws);
+    openInspectorFor(target, ws);
+  };
+  // Botoes de acao do card: alvo minimo de 24x24 px e anel de foco visivel
+  const cardActionClass =
+    'w-6 h-6 shrink-0 rounded-md bg-black/70 hover:bg-white hover:text-black text-zinc-100 border border-white/20 backdrop-blur-md flex items-center justify-center cursor-pointer shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white';
   const [isCommandPaletteOpen, setIsCommandPaletteOpen] = useState<boolean>(false);
   // Sheets/modais lazy: montados a partir da primeira abertura e mantidos montados depois.
   const commandPaletteEverOpenedRef = useRef<boolean>(false);
@@ -535,6 +522,8 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
   // Escuta captura de citações via extensão (postMessage) e eventos customizados
   useEffect(() => {
     const handleQuoteMessage = (event: MessageEvent) => {
+      // So a janela que embute o dock (content.js) ou o proprio app podem pedir a captura
+      if (event.source !== window.parent && event.source !== window) return;
       if (event.data && event.data.type === 'NEXUS_CAPTURE_QUOTE') {
         onWorkspaceChange('researcher');
         if (mediaList && mediaList.length > 0) {
@@ -593,12 +582,84 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
     setTimeout(() => setDedupNotification(null), 7000);
   };
 
-  const handleDirectDownload = (mediaItem: MediaItem) => {
-    const a = document.createElement('a');
-    a.href = mediaItem.src;
-    a.download = `nexus_${mediaItem.id}`;
-    a.target = '_blank';
-    a.click();
+  /**
+   * Busca o arquivo real de uma midia: data:/blob: direto; senao proxy do servidor Nexus,
+   * depois a URL direta e, se a versao de alta resolucao nao existir, a miniatura exibida na pagina.
+   * Usado pelo ZIP e pelo "Baixar" de cada card.
+   */
+  const fetchMediaBlob = async (item: MediaItem): Promise<Blob> => {
+    let blob: Blob;
+    if (item.src.startsWith('data:') || item.src.startsWith('blob:')) {
+      const localRes = await fetch(item.src);
+      blob = await localRes.blob();
+    } else {
+      // Fetch proxy to avoid CORS in browser sandbox
+      const res = await fetch(apiUrl(`/api/proxy-media?url=${encodeURIComponent(item.src)}`)).catch(() => null);
+      if (res?.ok) {
+        blob = await res.blob();
+      } else {
+        const directRes = await fetch(item.src);
+        if (!directRes.ok && item.thumbSrc && item.thumbSrc !== item.src) {
+          // Versao de alta resolucao inferida nao existe (ex.: i.redd.it): usa a imagem exibida na pagina
+          const thumbRes = await fetch(item.thumbSrc);
+          if (!thumbRes.ok) throw new Error(`o site respondeu ${thumbRes.status}`);
+          blob = await thumbRes.blob();
+        } else {
+          if (!directRes.ok) throw new Error(`o site respondeu ${directRes.status}`);
+          blob = await directRes.blob();
+        }
+      }
+    }
+    if (!blob.size) throw new Error('arquivo vazio');
+    return blob;
+  };
+
+  // "Baixar" de uma midia: baixa na hora, sem selecao e sem abrir outra tela (HLS vira MP4 real)
+  const [downloadingIds, setDownloadingIds] = useState<Set<number>>(new Set());
+  const handleDownloadOne = async (item: MediaItem) => {
+    if (downloadingIds.has(item.id)) return;
+    setDownloadingIds((prev) => new Set(prev).add(item.id));
+    let conversionNote = '';
+    try {
+      let blob: Blob;
+      let ext = '';
+      const hlsSource = [item.videoUrl, item.src].find((u) => u && /\.m3u8(\?|#|$)/i.test(u));
+      if (hlsSource) {
+        showDockNotice('Convertendo o vídeo em MP4...', 'info');
+        const { convertHlsToMp4 } = await import('../utils/hlsToMp4');
+        blob = (await convertHlsToMp4(hlsSource)).blob;
+        ext = 'mp4';
+      } else {
+        blob = await fetchMediaBlob(item);
+        const conversionTarget = config.convertModernFormats === 'png' ? 'image/png' : config.convertModernFormats === 'jpeg' ? 'image/jpeg' : null;
+        if (conversionTarget && item.type !== 'video' && isConvertibleModernFormat(blob.type)) {
+          try {
+            blob = await convertBlobToFormat(blob, conversionTarget);
+          } catch (convErr: any) {
+            conversionNote = ` Ficou no formato original (a conversão falhou: ${convErr?.message || convErr}).`;
+          }
+        }
+        ext = extensionForMime(blob.type) || (item.type === 'video' ? 'mp4' : item.type === 'gif' ? 'gif' : '');
+      }
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `nexus_${item.id}${ext ? `.${ext}` : ''}`;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 60000);
+      showDockNotice(`Download iniciado.${conversionNote}`, conversionNote ? 'error' : 'ok');
+    } catch (err: any) {
+      showDockNotice(
+        `Não foi possível baixar esta mídia: ${err?.message || 'o site bloqueou o acesso'}. Tente abrir a mídia em uma nova aba.`,
+        'error'
+      );
+    } finally {
+      setDownloadingIds((prev) => {
+        const next = new Set(prev);
+        next.delete(item.id);
+        return next;
+      });
+    }
   };
 
   // Handle Dragging
@@ -792,7 +853,6 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
     setOnlyTransparentFilter(false);
     setDominantHueFilter(null);
     setConfig((prev) => ({ ...prev, minSize: 0 }));
-    setCurrentPage(1);
   };
 
   const searchFilteredList = searchQuery.trim()
@@ -828,42 +888,15 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
     (dominantHueFilter !== null ? 1 : 0) +
     (sortBy !== 'default' ? 1 : 0);
 
-  // Pagination calculations
-  const totalFiltered = filteredList.length;
-  const totalPages = itemsPerPage === -1 ? 1 : Math.max(1, Math.ceil(totalFiltered / itemsPerPage));
-  const safeCurrentPage = Math.min(Math.max(1, currentPage), totalPages);
-  const startIndex = itemsPerPage === -1 ? 0 : (safeCurrentPage - 1) * itemsPerPage;
-  const endIndex = itemsPerPage === -1 ? totalFiltered : Math.min(startIndex + itemsPerPage, totalFiltered);
-  const paginatedList = itemsPerPage === -1 ? filteredList : filteredList.slice(startIndex, endIndex);
-
-  // Auto-clamp page if filter or search narrows list
+  // Busca nova: volta ao topo da area rolavel
   useEffect(() => {
-    if (currentPage > totalPages) {
-      setCurrentPage(Math.max(1, totalPages));
-    }
-  }, [totalPages, currentPage]);
-
-  // Reset page when search changes
-  useEffect(() => {
-    setCurrentPage(1);
-    if (galleryScrollRef.current) galleryScrollRef.current.scrollTop = 0;
-    if (tableScrollRef.current) tableScrollRef.current.scrollTop = 0;
+    if (gridScrollRef.current) gridScrollRef.current.scrollTop = 0;
   }, [searchQuery]);
 
-  // Safe category filter change: ALWAYS resets to page 1 & scrolls to top
+  // Troca de tipo: volta ao topo da area rolavel
   const handleFilterChange = (filterType: string) => {
     setCurrentFilter(filterType);
-    setCurrentPage(1);
-    if (galleryScrollRef.current) galleryScrollRef.current.scrollTo({ top: 0, behavior: 'smooth' });
-    if (tableScrollRef.current) tableScrollRef.current.scrollTo({ top: 0, behavior: 'smooth' });
-  };
-
-  // Safe page change
-  const handlePageChange = (newPage: number) => {
-    const clamped = Math.min(Math.max(1, newPage), totalPages);
-    setCurrentPage(clamped);
-    if (galleryScrollRef.current) galleryScrollRef.current.scrollTo({ top: 0, behavior: 'smooth' });
-    if (tableScrollRef.current) tableScrollRef.current.scrollTo({ top: 0, behavior: 'smooth' });
+    if (gridScrollRef.current) gridScrollRef.current.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   // Safe Peek with Auto-Miner Pause: pauses continuous scrolling and recovers deep virtual scroll
@@ -1015,29 +1048,7 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
             continue;
           }
           try {
-            let blob: Blob;
-            if (item.src.startsWith('data:') || item.src.startsWith('blob:')) {
-              const localRes = await fetch(item.src);
-              blob = await localRes.blob();
-            } else {
-              // Fetch proxy to avoid CORS in browser sandbox
-              const res = await fetch(apiUrl(`/api/proxy-media?url=${encodeURIComponent(item.src)}`)).catch(() => null);
-              if (res?.ok) {
-                blob = await res.blob();
-              } else {
-                const directRes = await fetch(item.src);
-                if (!directRes.ok && item.thumbSrc && item.thumbSrc !== item.src) {
-                  // Versao de alta resolucao inferida nao existe (ex.: i.redd.it): usa a imagem exibida na pagina
-                  const thumbRes = await fetch(item.thumbSrc);
-                  if (!thumbRes.ok) throw new Error(`o site respondeu ${thumbRes.status}`);
-                  blob = await thumbRes.blob();
-                } else {
-                  if (!directRes.ok) throw new Error(`o site respondeu ${directRes.status}`);
-                  blob = await directRes.blob();
-                }
-              }
-            }
-            if (!blob.size) throw new Error('arquivo vazio');
+            const blob = await fetchMediaBlob(item);
             // RF-USR-03: WebP/AVIF convertidos para PNG/JPEG quando a opcao esta ativa
             let finalBlob = blob;
             if (conversionTarget && item.type !== 'video' && isConvertibleModernFormat(blob.type)) {
@@ -1241,25 +1252,62 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
           : 'max-w-[98vw] max-h-[96vh] rounded-xl shadow-2xl'
       }`}
     >
-      {/* 1. Raycast Floating Island Header (Clean Single Line, ~44px, Fully Responsive) */}
+      {/* 1. Cabecalho unico: abas do painel, rotinas ativas, tipo, busca, filtros, visualizacao,
+          configuracoes e um so Fechar. Em larguras estreitas os grupos quebram de linha (sem rolagem lateral). */}
       <div
+        data-testid="dock-header"
         onMouseDown={handleMouseDown}
-        className="px-2.5 sm:px-4 py-2 bg-neutral-950/90 backdrop-blur-xl border-b border-white/5 flex items-center justify-between select-none cursor-move shrink-0 gap-1.5 sm:gap-3"
+        className="px-2.5 py-1.5 bg-neutral-950/90 backdrop-blur-xl border-b border-white/5 flex flex-wrap items-center gap-x-2 gap-y-1.5 select-none cursor-move shrink-0"
       >
-        {/* Left: Minimalist Brand & Count */}
-        <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
-          <div className="w-6 h-6 rounded-lg bg-white text-black flex items-center justify-center font-bold shadow-xs">
-            <Layers className="w-3.5 h-3.5 text-black stroke-[2.5]" />
-          </div>
-          <div className="flex items-center gap-1.5">
-            <span className="font-semibold text-xs tracking-tight text-white hidden min-[580px]:inline">
-              Nexus
-            </span>
-            <span className="text-[10px] text-zinc-400 bg-zinc-900 border border-white/10 px-1.5 py-0.2 rounded-full font-mono">
-              {mediaList.length}
-            </span>
-          </div>
+        {/* Esquerda: abas Mídias/Investigar e total de mídias */}
+        <div className="flex items-center gap-1.5 min-w-0">
+          {viewSwitcher}
+          <span
+            className="hidden min-[420px]:inline text-[11px] text-zinc-400 bg-zinc-900 border border-white/10 px-1.5 rounded-full font-mono"
+            title="Mídias encontradas na página"
+          >
+            {mediaList.length}
+            <span className="sr-only"> mídias na página</span>
+          </span>
         </div>
+
+        {/* Rotinas ligadas: sempre visiveis, com Parar */}
+        {isMining && (
+          <div
+            data-testid="routine-chip"
+            role="status"
+            className="flex items-center gap-1.5 pl-2 pr-0.5 py-0.5 rounded-full bg-zinc-900 border border-white/15 text-[11px] text-zinc-200 shrink-0"
+          >
+            <ChevronsDown className="w-3 h-3 text-zinc-300" aria-hidden="true" />
+            <span>Rolando a página</span>
+            <button
+              type="button"
+              onClick={onToggleMining}
+              className="min-h-6 px-2 rounded-full bg-white hover:bg-zinc-200 text-black font-semibold cursor-pointer"
+            >
+              Parar
+            </button>
+          </div>
+        )}
+        {isSniperMode && (
+          <div
+            data-testid="routine-chip"
+            role="status"
+            className="flex items-center gap-1.5 pl-2 pr-0.5 py-0.5 rounded-full bg-zinc-900 border border-white/15 text-[11px] text-zinc-200 shrink-0"
+          >
+            <MousePointerClick className="w-3 h-3 text-zinc-300" aria-hidden="true" />
+            <span>Escolhendo na página</span>
+            <button
+              type="button"
+              onClick={onToggleSniperMode}
+              className="min-h-6 px-2 rounded-full bg-white hover:bg-zinc-200 text-black font-semibold cursor-pointer"
+            >
+              Parar
+            </button>
+          </div>
+        )}
+
+        <div className="ml-auto flex flex-wrap items-center justify-end gap-1">
 
         {/* Center: Segmented Pill Tabs (Desktop >= 700px) */}
         <div className="hidden min-[700px]:flex items-center bg-zinc-900/90 p-0.5 rounded-xl border border-white/10 text-[11px] font-medium">
@@ -1305,8 +1353,8 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
           <ChevronDown className="w-3 h-3 text-zinc-400 absolute right-1.5 pointer-events-none" />
         </div>
 
-        {/* Right: Actions, Filters, Window Controls (Always visible and anchored) */}
-        <div className="flex items-center gap-1 shrink-0">
+        {/* Direita: filtros, busca, comandos, visualizacao, configuracoes e Fechar */}
+        <div className="flex flex-wrap items-center justify-end gap-1">
           <button
             onClick={() => setShowAdvancedFilters(!showAdvancedFilters)}
             className={`p-1.5 rounded-lg border transition-all cursor-pointer relative shrink-0 ${
@@ -1355,7 +1403,7 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
           <div className="flex items-center bg-zinc-900/90 p-0.5 rounded-lg border border-white/5 shrink-0" role="group" aria-label="Modo de visualização">
             <button
               onClick={() => setViewMode('gallery')}
-              className={`p-1 rounded-md transition-all cursor-pointer ${
+              className={`p-1.5 rounded-md transition-all cursor-pointer ${
                 viewMode === 'gallery' ? 'bg-white text-black font-semibold' : 'text-zinc-400 hover:text-zinc-200'
               }`}
               title="Grade"
@@ -1366,7 +1414,7 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
             </button>
             <button
               onClick={() => setViewMode('feed')}
-              className={`p-1 rounded-md transition-all cursor-pointer ${
+              className={`p-1.5 rounded-md transition-all cursor-pointer ${
                 viewMode === 'feed' ? 'bg-white text-black font-semibold' : 'text-zinc-400 hover:text-zinc-200'
               }`}
               title="Lista"
@@ -1377,7 +1425,7 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
             </button>
             <button
               onClick={() => setViewMode('table')}
-              className={`p-1 rounded-md transition-all cursor-pointer ${
+              className={`p-1.5 rounded-md transition-all cursor-pointer ${
                 viewMode === 'table' ? 'bg-white text-black font-semibold' : 'text-zinc-400 hover:text-zinc-200'
               }`}
               title="Tabela"
@@ -1407,6 +1455,7 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
           >
             <X className="w-3.5 h-3.5" />
           </button>
+        </div>
         </div>
       </div>
 
@@ -1650,10 +1699,15 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
             </button>
           </div>
         )}
+        {/* Area rolavel unica entre o cabecalho e o rodape: o rodape nunca cobre cards */}
+        <div
+          ref={gridScrollRef}
+          data-testid="dock-grid"
+          className={`flex-1 min-h-0 ${viewMode === 'feed' ? 'overflow-hidden' : 'overflow-auto'}`}
+        >
         {viewMode === 'gallery' ? (
-          /* MODO GALERIA: Grid Zoomável com Hover Actions e Paginação */
-          <div className="flex-1 min-h-0 flex flex-col">
-            <div ref={galleryScrollRef} className="flex-1 overflow-y-auto p-3.5 space-y-2">
+          /* MODO GALERIA */
+            <div className="p-3.5">
               {filteredList.length === 0 ? (
                 <div className="h-64 flex flex-col items-center justify-center text-center text-neutral-500 p-6">
                   <ImageOff className="w-8 h-8 mb-3 opacity-50" />
@@ -1685,19 +1739,27 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
                     gap: '10px',
                   }}
                 >
-                  {paginatedList.map((item) => {
+                  {filteredList.map((item) => {
                     const isSelected = selectedIds.has(item.id);
+                    const cardLabel = item.title || 'mídia';
                     return (
                       <div
                         key={item.id}
+                        data-testid="media-card"
                         style={{ height: `${gridSize}px` }}
-                        className={`group relative rounded-2xl overflow-hidden border bg-zinc-900/80 transition-all duration-200 cursor-pointer hover:border-white/40 hover:shadow-xl hover:scale-[1.02] ${
+                        className={`group relative rounded-2xl overflow-hidden border bg-zinc-900/80 transition-all duration-200 hover:border-white/40 hover:shadow-xl focus-within:border-white/40 ${
                           isSelected
                             ? 'border-white ring-2 ring-white/60 shadow-lg'
                             : 'border-white/5'
                         }`}
-                        onClick={() => toggleSelect(item.id)}
-                        onDoubleClick={() => onOpenLightbox(item)}
+                        onMouseEnter={(e) => {
+                          const v = (e.currentTarget as HTMLElement).querySelector('video[data-hover-preview]') as HTMLVideoElement | null;
+                          v?.play().catch(() => {});
+                        }}
+                        onMouseLeave={(e) => {
+                          const v = (e.currentTarget as HTMLElement).querySelector('video[data-hover-preview]') as HTMLVideoElement | null;
+                          v?.pause();
+                        }}
                       >
                         {/* Media (Img / Video) */}
                         {item.type === 'video' ? (
@@ -1748,18 +1810,8 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
                                 loop
                                 playsInline
                                 preload="metadata"
+                                data-hover-preview=""
                                 className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                                onMouseOver={(e) => {
-                                  const v = e.target as HTMLVideoElement;
-                                  const playPromise = v.play();
-                                  if (playPromise !== undefined) {
-                                    playPromise.catch(() => {});
-                                  }
-                                }}
-                                onMouseOut={(e) => {
-                                  const v = e.target as HTMLVideoElement;
-                                  v.pause();
-                                }}
                               />
                             </div>
                           )
@@ -1774,50 +1826,70 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
                           />
                         )}
 
-                        {/* Top-Left: Type or Domain Chip */}
-                        <div className="absolute top-2.5 left-2.5 z-10 px-2 py-0.5 rounded-full bg-black/60 backdrop-blur-md border border-white/10 text-[9px] font-mono font-medium text-zinc-300 uppercase tracking-wider shadow-sm flex items-center gap-1">
+                        {/* Clique no card (fora da caixa e das acoes) ou Enter com o foco nele: tela cheia */}
+                        <button
+                          type="button"
+                          onClick={() => onOpenLightbox(item)}
+                          className="absolute inset-0 z-[5] w-full h-full cursor-pointer rounded-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-white"
+                          title="Ver em tela cheia"
+                          aria-label="Ver em tela cheia"
+                        />
+
+                        {/* Caixa de selecao sempre visivel: clicar nela so seleciona */}
+                        <label
+                          className="absolute top-1.5 left-1.5 z-20 w-6 h-6 rounded-md bg-black/60 border border-white/25 backdrop-blur-md flex items-center justify-center cursor-pointer hover:border-white/70"
+                          title={`Selecionar ${cardLabel}`}
+                        >
+                          <input
+                            type="checkbox"
+                            checked={isSelected}
+                            onChange={() => toggleSelect(item.id)}
+                            aria-label={`Selecionar ${cardLabel}`}
+                            className="w-3.5 h-3.5 accent-white cursor-pointer"
+                          />
+                        </label>
+
+                        {/* Tipo da midia: da lugar as acoes no hover/foco */}
+                        <div className="absolute top-2 right-2 z-10 px-2 py-0.5 rounded-full bg-black/60 backdrop-blur-md border border-white/10 text-[9px] font-mono font-medium text-zinc-300 uppercase tracking-wider shadow-sm flex items-center gap-1 pointer-events-none transition-opacity group-hover:opacity-0 group-focus-within:opacity-0">
                           {item.type === 'video' ? (/\.m3u8(\?|#|$)/i.test(item.src) ? 'HLS' : 'MP4') : item.type === 'gif' ? 'GIF' : (item.src.includes('.svg') || item.type === 'svg') ? 'SVG' : 'IMG'}
                         </div>
 
-                        {/* Top-Right: Circular Checkbox Pill & Quick Wand Action */}
-                        {item.type === 'img' && (
-                          <button aria-label="Detalhes da mídia"
-                            onClick={(e) => {
-                              e.stopPropagation();
-                              onWorkspaceChange('artist');
-                              openInspectorFor(item, 'artist');
-                            }}
-                            className="absolute top-2.5 right-10 w-6 h-6 rounded-full bg-black/60 hover:bg-white hover:text-black text-zinc-300 border border-white/20 backdrop-blur-md flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all z-20 cursor-pointer shadow-md"
-                            title="Detalhes da mídia"
-                          >
-                            <Info className="w-3 h-3" />
-                          </button>
-                        )}
-
-                        <button aria-label={isSelected ? "Desmarcar mídia" : "Selecionar mídia"}
-                          onClick={(e) => toggleSelect(item.id, e)}
-                          className={`absolute top-2.5 right-2.5 w-6 h-6 rounded-full flex items-center justify-center backdrop-blur-md transition-all duration-150 z-20 cursor-pointer ${
-                            isSelected
-                              ? 'bg-white border-2 border-white text-black shadow-md'
-                              : 'bg-black/50 border border-white/25 text-transparent opacity-0 group-hover:opacity-100 hover:border-white/70'
-                          }`}
-                          title={isSelected ? "Desmarcar mídia" : "Selecionar mídia"}
-                        >
-                          <Check className={`w-3.5 h-3.5 stroke-[3] ${isSelected ? 'text-black' : 'opacity-0'}`} />
-                        </button>
-
-                        {/* Center Hover Action (Preview / Lightbox) */}
-                        <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-200 z-10 pointer-events-none">
+                        {/* Acoes fixas do card, visiveis no hover e no foco (teclado) */}
+                        <div className="absolute top-1.5 right-1.5 z-20 flex items-center gap-1 opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-opacity">
                           <button
-                            onClick={(e) => {
-                              e.stopPropagation();
-                              onOpenLightbox(item);
-                            }}
-                            className="pointer-events-auto p-2.5 rounded-full bg-zinc-950/85 hover:bg-white text-white hover:text-black backdrop-blur-md border border-white/20 hover:border-white shadow-2xl transition-all duration-150 hover:scale-110 cursor-pointer flex items-center justify-center"
-                            title="Ver em tela cheia"
-                            aria-label="Ver em tela cheia"
+                            type="button"
+                            data-testid="card-download"
+                            onClick={() => handleDownloadOne(item)}
+                            aria-busy={downloadingIds.has(item.id)}
+                            className={cardActionClass}
+                            title="Baixar"
+                            aria-label="Baixar"
                           >
-                            <Maximize2 className="w-4 h-4" />
+                            {downloadingIds.has(item.id) ? (
+                              <LoaderCircle className="w-3.5 h-3.5 animate-spin" />
+                            ) : (
+                              <Download className="w-3.5 h-3.5" />
+                            )}
+                          </button>
+                          <button
+                            type="button"
+                            data-testid="card-origin"
+                            onClick={() => overlays.openDossier({ item, initialTab: 'reverse-search' })}
+                            className={cardActionClass}
+                            title="Descobrir origem"
+                            aria-label="Descobrir origem"
+                          >
+                            <ScanSearch className="w-3.5 h-3.5" />
+                          </button>
+                          <button
+                            type="button"
+                            data-testid="card-details"
+                            onClick={() => openDetailsFor(item)}
+                            className={cardActionClass}
+                            title="Detalhes da mídia"
+                            aria-label="Detalhes da mídia"
+                          >
+                            <Info className="w-3.5 h-3.5" />
                           </button>
                         </div>
 
@@ -1841,90 +1913,9 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
               </div>
             )}
             </div>
-
-            {/* Pagination Controls for Gallery */}
-            {totalPages > 1 && (
-              <div className="px-4 py-2 bg-neutral-950 border-t border-neutral-800 flex items-center justify-between shrink-0 text-xs text-neutral-400 select-none flex-wrap gap-2">
-                <div className="flex items-center gap-2">
-                  <span className="text-neutral-200 font-medium">
-                    {totalFiltered === 0 ? '0' : `${startIndex + 1}–${endIndex}`}
-                  </span>
-                  <span className="text-neutral-500 text-[11px]">de {totalFiltered} mídias</span>
-                </div>
-
-                <div className="flex items-center gap-1">
-                  <button aria-label="Primeira página"
-                    onClick={() => handlePageChange(1)}
-                    disabled={safeCurrentPage === 1}
-                    className="p-1 rounded hover:bg-neutral-800 text-neutral-400 hover:text-white disabled:opacity-30 disabled:pointer-events-none transition-colors"
-                    title="Primeira página"
-                  >
-                    <ChevronsLeft className="w-4 h-4" />
-                  </button>
-                  <button aria-label="Página anterior"
-                    onClick={() => handlePageChange(safeCurrentPage - 1)}
-                    disabled={safeCurrentPage === 1}
-                    className="p-1 rounded hover:bg-neutral-800 text-neutral-400 hover:text-white disabled:opacity-30 disabled:pointer-events-none transition-colors"
-                    title="Página anterior"
-                  >
-                    <ChevronLeft className="w-4 h-4" />
-                  </button>
-
-                  <div className="flex items-center gap-1 mx-1 font-mono text-[11px]">
-                    <span className="px-2 py-0.5 rounded bg-zinc-800 text-white border border-white/20 font-bold">
-                      {safeCurrentPage}
-                    </span>
-                    <span className="text-neutral-500">/</span>
-                    <span className="text-neutral-400">{totalPages}</span>
-                  </div>
-
-                  <button aria-label="Próxima página"
-                    onClick={() => handlePageChange(safeCurrentPage + 1)}
-                    disabled={safeCurrentPage === totalPages}
-                    className="p-1 rounded hover:bg-neutral-800 text-neutral-400 hover:text-white disabled:opacity-30 disabled:pointer-events-none transition-colors"
-                    title="Próxima página"
-                  >
-                    <ChevronRight className="w-4 h-4" />
-                  </button>
-                  <button aria-label="Última página"
-                    onClick={() => handlePageChange(totalPages)}
-                    disabled={safeCurrentPage === totalPages}
-                    className="p-1 rounded hover:bg-neutral-800 text-neutral-400 hover:text-white disabled:opacity-30 disabled:pointer-events-none transition-colors"
-                    title="Última página"
-                  >
-                    <ChevronsRight className="w-4 h-4" />
-                  </button>
-                </div>
-
-                <div className="flex items-center gap-1.5 text-[11px]">
-                  <span className="text-neutral-500 hidden sm:inline">Por página:</span>
-                  <div className="flex items-center bg-neutral-900 border border-neutral-800 rounded-md p-0.5">
-                    {[24, 36, 60, -1].map((n) => (
-                      <button
-                        key={n}
-                        onClick={() => {
-                          setItemsPerPage(n);
-                          setCurrentPage(1);
-                          if (galleryScrollRef.current) galleryScrollRef.current.scrollTop = 0;
-                        }}
-                        className={`px-1.5 py-0.5 rounded text-[10px] font-medium transition-colors ${
-                          itemsPerPage === n
-                            ? 'bg-neutral-700 text-white font-bold'
-                            : 'text-neutral-400 hover:text-neutral-200'
-                        }`}
-                      >
-                        {n === -1 ? 'Todas' : n}
-                      </button>
-                    ))}
-                  </div>
-                </div>
-              </div>
-            )}
-          </div>
         ) : viewMode === 'table' ? (
-          /* MODO TABELA: Planilha de Alta Densidade com Metadados & Ações e Paginação */
-          <div className="flex-1 min-h-0 flex flex-col">
-            <div ref={tableScrollRef} className="flex-1 overflow-y-auto p-3">
+          /* MODO TABELA */
+            <div className="p-3">
               <div className="rounded-xl border border-neutral-800 bg-neutral-900/60 overflow-hidden">
                 <table className="w-full text-left text-xs text-neutral-300">
                   <thead className="bg-neutral-950/80 border-b border-neutral-800 text-[11px] font-semibold text-neutral-400">
@@ -1942,7 +1933,7 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-neutral-800/60 font-mono text-[11px]">
-                    {paginatedList.map((item) => {
+                    {filteredList.map((item) => {
                     const isSelected = selectedIds.has(item.id);
                     return (
                       <tr 
@@ -1950,10 +1941,14 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
                         className={`hover:bg-neutral-800/40 transition-colors cursor-pointer ${isSelected ? 'bg-zinc-950/30' : ''}`}
                         onClick={() => onOpenLightbox(item)}
                       >
-                        <td className="p-3 text-center" onClick={(e) => toggleSelect(item.id, e)}>
-                          <button className="text-neutral-400 hover:text-white" aria-label={isSelected ? 'Desmarcar mídia' : 'Selecionar mídia'} title={isSelected ? 'Desmarcar mídia' : 'Selecionar mídia'}>
-                            {isSelected ? <SquareCheck className="w-4 h-4 text-zinc-300" /> : <Square className="w-4 h-4" />}
-                          </button>
+                        <td className="p-3 text-center" onClick={(e) => e.stopPropagation()}>
+                          <input
+                            type="checkbox"
+                            checked={isSelected}
+                            onChange={() => toggleSelect(item.id)}
+                            aria-label={`Selecionar ${item.title || 'mídia'}`}
+                            className="w-4 h-4 accent-white cursor-pointer align-middle"
+                          />
                         </td>
                         <td className="p-3">
                           <div className="w-10 h-10 rounded-md overflow-hidden bg-neutral-950 border border-neutral-800 shrink-0">
@@ -1981,67 +1976,31 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
                         </td>
                         <td className="p-3 text-right" onClick={(e) => e.stopPropagation()}>
                           <div className="flex items-center justify-end gap-1.5">
-                            {item.type === 'img' && (
-                              <button aria-label="Detalhes da mídia"
-                                onClick={() => {
-                                  onWorkspaceChange('artist');
-                                  openInspectorFor(item, 'artist');
-                                }}
-                                className="p-1.5 rounded hover:bg-neutral-800 text-zinc-300 hover:text-zinc-200"
-                                title="Detalhes da mídia"
-                              >
-                                <Info className="w-3.5 h-3.5" />
-                              </button>
-                            )}
-                            {workspace === 'artist' && item.type === 'img' && (
-                              <button aria-label="Converter e recortar"
-                                onClick={() => {
-                                  onWorkspaceChange('artist');
-                                  openInspectorFor(item, 'artist');
-                                }}
-                                className="p-1.5 rounded hover:bg-neutral-800 text-zinc-300 hover:text-zinc-200"
-                                title="Converter e recortar"
-                              >
-                                <FileImage className="w-3.5 h-3.5" />
-                              </button>
-                            )}
-                            {workspace === 'dev' && (
-                              <button aria-label="Código da mídia"
-                                onClick={() => {
-                                  onWorkspaceChange('dev');
-                                  openInspectorFor(item, 'dev');
-                                }}
-                                className="p-1.5 rounded hover:bg-neutral-800 text-zinc-300 hover:text-zinc-200"
-                                title="Código da mídia"
-                              >
-                                <Code className="w-3.5 h-3.5" />
-                              </button>
-                            )}
-                            {(workspace === 'researcher' || item.type === 'video' || item.type === 'hls' || item.type === 'img') && (
-                              <button aria-label="Descobrir origem"
-                                onClick={() => {
-                                  setReverseSearchInitialCategory('all');
-                                  overlays.openDossier({ item, initialTab: 'reverse-search' });
-                                }}
-                                className="p-1.5 rounded hover:bg-neutral-800 text-zinc-300 hover:text-zinc-200"
-                                title="Descobrir origem"
-                              >
-                                <ScanSearch className="w-3.5 h-3.5" />
-                              </button>
-                            )}
-
-                            {workspace === 'researcher' && (
-                              <button aria-label="Detalhes da mídia (Pesquisa)"
-                                onClick={() => {
-                                  onWorkspaceChange('researcher');
-                                  openInspectorFor(item, 'researcher');
-                                }}
-                                className="p-1.5 rounded hover:bg-neutral-800 text-amber-400 hover:text-amber-300"
-                                title="Detalhes da mídia (Pesquisa)"
-                              >
-                                <Info className="w-3.5 h-3.5" />
-                              </button>
-                            )}
+                            <button aria-label="Baixar"
+                              type="button"
+                              onClick={() => handleDownloadOne(item)}
+                              aria-busy={downloadingIds.has(item.id)}
+                              className="p-1.5 min-w-6 min-h-6 rounded hover:bg-neutral-800 text-neutral-300 hover:text-white"
+                              title="Baixar"
+                            >
+                              {downloadingIds.has(item.id) ? <LoaderCircle className="w-3.5 h-3.5 animate-spin" /> : <Download className="w-3.5 h-3.5" />}
+                            </button>
+                            <button aria-label="Descobrir origem"
+                              type="button"
+                              onClick={() => overlays.openDossier({ item, initialTab: 'reverse-search' })}
+                              className="p-1.5 min-w-6 min-h-6 rounded hover:bg-neutral-800 text-neutral-300 hover:text-white"
+                              title="Descobrir origem"
+                            >
+                              <ScanSearch className="w-3.5 h-3.5" />
+                            </button>
+                            <button aria-label="Detalhes da mídia"
+                              type="button"
+                              onClick={() => openDetailsFor(item)}
+                              className="p-1.5 min-w-6 min-h-6 rounded hover:bg-neutral-800 text-neutral-300 hover:text-white"
+                              title="Detalhes da mídia"
+                            >
+                              <Info className="w-3.5 h-3.5" />
+                            </button>
 
                             {item.elementId && (
                               <button aria-label="Mostrar na página" 
@@ -2052,19 +2011,6 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
                                 <LocateFixed className="w-3.5 h-3.5" />
                               </button>
                             )}
-                            <button aria-label="Baixar"
-                              onClick={() => {
-                                const a = document.createElement('a');
-                                a.href = item.src;
-                                a.download = `nexus_${item.id}`;
-                                a.target = '_blank';
-                                a.click();
-                              }}
-                              className="p-1.5 rounded hover:bg-neutral-800 text-neutral-400 hover:text-white"
-                              title="Baixar"
-                            >
-                              <Download className="w-3.5 h-3.5" />
-                            </button>
                           </div>
                         </td>
                       </tr>
@@ -2075,85 +2021,6 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
             </div>
           </div>
 
-          {/* Pagination Controls for Table */}
-          {totalPages > 1 && (
-            <div className="px-4 py-2 bg-neutral-950 border-t border-neutral-800 flex items-center justify-between shrink-0 text-xs text-neutral-400 select-none flex-wrap gap-2">
-              <div className="flex items-center gap-2">
-                <span className="text-neutral-200 font-medium">
-                  {totalFiltered === 0 ? '0' : `${startIndex + 1}–${endIndex}`}
-                </span>
-                <span className="text-neutral-500 text-[11px]">de {totalFiltered} mídias</span>
-              </div>
-
-              <div className="flex items-center gap-1">
-                <button aria-label="Primeira página"
-                  onClick={() => handlePageChange(1)}
-                  disabled={safeCurrentPage === 1}
-                  className="p-1 rounded hover:bg-neutral-800 text-neutral-400 hover:text-white disabled:opacity-30 disabled:pointer-events-none transition-colors"
-                  title="Primeira página"
-                >
-                  <ChevronsLeft className="w-4 h-4" />
-                </button>
-                <button aria-label="Página anterior"
-                  onClick={() => handlePageChange(safeCurrentPage - 1)}
-                  disabled={safeCurrentPage === 1}
-                  className="p-1 rounded hover:bg-neutral-800 text-neutral-400 hover:text-white disabled:opacity-30 disabled:pointer-events-none transition-colors"
-                  title="Página anterior"
-                >
-                  <ChevronLeft className="w-4 h-4" />
-                </button>
-
-                <div className="flex items-center gap-1 mx-1 font-mono text-[11px]">
-                  <span className="px-2 py-0.5 rounded bg-zinc-950 text-zinc-300 border border-zinc-800/60 font-bold">
-                    {safeCurrentPage}
-                  </span>
-                  <span className="text-neutral-500">/</span>
-                  <span className="text-neutral-400">{totalPages}</span>
-                </div>
-
-                <button aria-label="Próxima página"
-                  onClick={() => handlePageChange(safeCurrentPage + 1)}
-                  disabled={safeCurrentPage === totalPages}
-                  className="p-1 rounded hover:bg-neutral-800 text-neutral-400 hover:text-white disabled:opacity-30 disabled:pointer-events-none transition-colors"
-                  title="Próxima página"
-                >
-                  <ChevronRight className="w-4 h-4" />
-                </button>
-                <button aria-label="Última página"
-                  onClick={() => handlePageChange(totalPages)}
-                  disabled={safeCurrentPage === totalPages}
-                  className="p-1 rounded hover:bg-neutral-800 text-neutral-400 hover:text-white disabled:opacity-30 disabled:pointer-events-none transition-colors"
-                  title="Última página"
-                >
-                  <ChevronsRight className="w-4 h-4" />
-                </button>
-              </div>
-
-              <div className="flex items-center gap-1.5 text-[11px]">
-                <span className="text-neutral-500 hidden sm:inline">Por página:</span>
-                <div className="flex items-center bg-neutral-900 border border-neutral-800 rounded-md p-0.5">
-                  {[24, 36, 60, -1].map((n) => (
-                    <button
-                      key={n}
-                      onClick={() => {
-                        setItemsPerPage(n);
-                        setCurrentPage(1);
-                        if (tableScrollRef.current) tableScrollRef.current.scrollTop = 0;
-                      }}
-                      className={`px-1.5 py-0.5 rounded text-[10px] font-medium transition-colors ${
-                        itemsPerPage === n
-                          ? 'bg-neutral-700 text-white font-bold'
-                          : 'text-neutral-400 hover:text-neutral-200'
-                      }`}
-                    >
-                      {n === -1 ? 'Todas' : n}
-                    </button>
-                  ))}
-                </div>
-              </div>
-            </div>
-          )}
-        </div>
       ) : (
           /* MODO FEED: TikTok / Reels Vertical Snap-Scroll */
           <div className="h-full overflow-y-auto scroll-smooth snap-y snap-mandatory bg-black">
@@ -2205,87 +2072,60 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
 
                   {/* Feed Floating Controls overlay */}
                   <div className="absolute top-4 right-4 flex flex-col gap-2.5 z-20">
-                    <button
-                      onClick={() => toggleSelect(item.id)}
-                      className={`w-9 h-9 rounded-full flex items-center justify-center backdrop-blur-md border transition-colors ${
+                    {/* Acoes fixas (mesmas do card da grade), sem variar por perfil */}
+                    <label
+                      className={`w-9 h-9 rounded-full flex items-center justify-center backdrop-blur-md border cursor-pointer transition-colors ${
                         isSelected
-                          ? 'bg-zinc-300 text-white border-zinc-200 shadow-sm'
-                          : 'bg-neutral-900/80 text-white border-neutral-700 hover:bg-neutral-800'
+                          ? 'bg-zinc-800 border-zinc-200 shadow-sm'
+                          : 'bg-neutral-900/80 border-neutral-700 hover:bg-neutral-800'
                       }`}
-                      title={isSelected ? 'Desmarcar mídia' : 'Selecionar mídia'}
-                      aria-label={isSelected ? 'Desmarcar mídia' : 'Selecionar mídia'}
+                      title={`Selecionar ${item.title || 'mídia'}`}
                     >
-                      {isSelected ? <SquareCheck className="w-5 h-5 stroke-[2]" /> : <Square className="w-5 h-5" />}
+                      <input
+                        type="checkbox"
+                        checked={isSelected}
+                        onChange={() => toggleSelect(item.id)}
+                        aria-label={`Selecionar ${item.title || 'mídia'}`}
+                        className="w-4 h-4 accent-white cursor-pointer"
+                      />
+                    </label>
+
+                    <button aria-label="Baixar"
+                      type="button"
+                      onClick={() => handleDownloadOne(item)}
+                      aria-busy={downloadingIds.has(item.id)}
+                      className="w-9 h-9 rounded-full bg-white hover:bg-neutral-200 text-neutral-900 font-medium flex items-center justify-center shadow-sm transition-transform hover:scale-105"
+                      title="Baixar"
+                    >
+                      {downloadingIds.has(item.id) ? <LoaderCircle className="w-4 h-4 animate-spin" /> : <Download className="w-4 h-4" />}
                     </button>
 
-                    {workspace === 'user' && (
+                    <button aria-label="Descobrir origem"
+                      type="button"
+                      onClick={() => overlays.openDossier({ item, initialTab: 'reverse-search' })}
+                      className="w-9 h-9 rounded-full bg-neutral-900/80 hover:bg-neutral-800 border border-neutral-700 text-zinc-200 flex items-center justify-center shadow-sm transition-transform hover:scale-105"
+                      title="Descobrir origem"
+                    >
+                      <ScanSearch className="w-4 h-4" />
+                    </button>
+
+                    <button aria-label="Detalhes da mídia"
+                      type="button"
+                      onClick={() => openDetailsFor(item)}
+                      className="w-9 h-9 rounded-full bg-neutral-900/80 hover:bg-neutral-800 border border-neutral-700 text-zinc-200 flex items-center justify-center shadow-sm transition-transform hover:scale-105"
+                      title="Detalhes da mídia"
+                    >
+                      <Info className="w-4 h-4" />
+                    </button>
+
+                    {item.elementId && (
                       <button aria-label="Mostrar na página"
+                        type="button"
                         onClick={() => handleSafePeek(item)}
-                        className="w-9 h-9 rounded-full bg-white hover:bg-neutral-200 text-neutral-900 font-medium flex items-center justify-center shadow-sm transition-transform hover:scale-105"
+                        className="w-9 h-9 rounded-full bg-neutral-900/80 hover:bg-neutral-800 border border-neutral-700 text-zinc-200 flex items-center justify-center shadow-sm transition-transform hover:scale-105"
                         title="Mostrar na página"
                       >
                         <LocateFixed className="w-4 h-4" />
-                      </button>
-                    )}
-
-                    {workspace === 'artist' && item.type === 'img' && (
-                      <button aria-label="Editar imagem"
-                        onClick={(e) => { e.stopPropagation(); onOpenArtStudio(item); }}
-                        className="w-9 h-9 rounded-full bg-white hover:bg-neutral-200 text-neutral-900 font-medium flex items-center justify-center shadow-sm transition-transform hover:scale-105"
-                        title="Editar imagem"
-                      >
-                        <Pencil className="w-4 h-4" />
-                      </button>
-                    )}
-
-                    {workspace === 'dev' && (
-                      <button aria-label="Copiar dados (JSON)"
-                        onClick={(e) => { 
-                          e.stopPropagation(); 
-                          navigator.clipboard.writeText(JSON.stringify(item, null, 2));
-                          showDockNotice('Dados da mídia copiados.', 'ok');
-                        }}
-                        className="w-9 h-9 rounded-full bg-neutral-900/80 hover:bg-neutral-800 border border-neutral-700 text-yellow-400 flex items-center justify-center shadow-sm transition-transform hover:scale-105"
-                        title="Copiar dados (JSON)"
-                      >
-                        <Copy className="w-4 h-4" />
-                      </button>
-                    )}
-
-                    {workspace === 'researcher' && (
-                      <button aria-label="Buscar na web"
-                        onClick={(e) => { 
-                          e.stopPropagation(); 
-                          window.open(`https://lens.google.com/uploadbyurl?url=${encodeURIComponent(item.src)}`, '_blank');
-                        }}
-                        className="w-9 h-9 rounded-full bg-neutral-900/80 hover:bg-neutral-800 border border-neutral-700 text-zinc-300 flex items-center justify-center shadow-sm transition-transform hover:scale-105"
-                        title="Buscar na web"
-                      >
-                        <Globe className="w-4 h-4" />
-                      </button>
-                    )}
-
-                    {workspace === 'researcher' && (
-                      <button aria-label="Detalhes da mídia (Pesquisa)"
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          onWorkspaceChange('researcher');
-                          openInspectorFor(item, 'researcher');
-                        }}
-                        className="w-9 h-9 rounded-full bg-neutral-900/80 hover:bg-neutral-800 border border-neutral-700 text-amber-400 flex items-center justify-center shadow-sm transition-transform hover:scale-105"
-                        title="Detalhes da mídia (Pesquisa)"
-                      >
-                        <Info className="w-4 h-4" />
-                      </button>
-                    )}
-
-                    {(workspace === 'researcher' || workspace === 'user') && (
-                      <button aria-label="Analisar com IA"
-                        onClick={() => handleAnalyzeAI(item)}
-                        className="w-9 h-9 rounded-full bg-neutral-900/80 hover:bg-neutral-800 border border-neutral-700 text-neutral-300 flex items-center justify-center shadow-sm transition-transform hover:scale-105"
-                        title="Analisar com IA"
-                      >
-                        <Sparkles className="w-4 h-4" />
                       </button>
                     )}
 
@@ -2325,13 +2165,16 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
           </div>
         )}
 
-        {/* Aviso do dock: resultado de downloads, copias e varreduras (substitui as caixas nativas do navegador) */}
+        </div>
+
+        {/* Aviso do dock: resultado de downloads, copias e varreduras (substitui as caixas nativas do navegador).
+            Fica acima do rodape, dentro do layout: nunca sobre os cards. */}
         {dockNotice && (
           <div
             role={dockNotice.tone === 'error' ? 'alert' : 'status'}
             data-testid="dock-notice"
             data-tone={dockNotice.tone}
-            className={`absolute bottom-20 inset-x-3 z-40 rounded-xl border px-3 py-2 text-xs shadow-2xl backdrop-blur-xl ${
+            className={`shrink-0 mx-3 my-2 rounded-xl border px-3 py-2 text-xs shadow-lg ${
               dockNotice.tone === 'error'
                 ? 'bg-red-950/95 border-red-800 text-red-100'
                 : dockNotice.tone === 'ok'
@@ -2363,29 +2206,23 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
           </div>
         )}
 
-        {/* Raycast Floating Action Island (Docked at Bottom) */}
-        <div className="absolute bottom-3 inset-x-0 mx-3 z-30 pointer-events-none">
-          <div className="pointer-events-auto rounded-2xl bg-zinc-950/90 backdrop-blur-xl border border-white/10 shadow-2xl px-4 py-2.5 flex items-center justify-between gap-3 text-xs transition-all duration-200">
-            {/* Left: Counter & Quick Selection */}
-            <div className="flex items-center gap-2">
-              <div className="flex items-center gap-1.5 font-medium text-zinc-200">
-                {selectedIds.size > 0 ? (
-                  <>
-                    <span className="w-2 h-2 rounded-full bg-white shadow-[0_0_8px_rgba(255,255,255,0.8)]" />
-                    <span className="font-semibold text-white">{selectedIds.size}</span>
-                    <span className="text-zinc-400 text-[11px]">de {filteredList.length} selecionadas</span>
-                  </>
-                ) : (
-                  <>
-                    <span className="w-2 h-2 rounded-full bg-zinc-400" />
-                    <span className="text-zinc-300 text-[11px]">
-                      {filteredList.length} mídias encontradas{hiddenByFilters > 0 ? ` · ${hiddenByFilters} ocultas` : ''}
-                    </span>
-                  </>
-                )}
-              </div>
+        {/* Rodape fixo, fora da area rolavel: contador, selecao, Mais ações e Baixar */}
+        <div
+          data-testid="dock-footer"
+          className="shrink-0 border-t border-white/10 bg-zinc-950/95 px-3 py-2"
+        >
+          <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1.5 text-xs">
+            {/* Esquerda: contador "X de Y" e selecao rapida */}
+            <div className="flex items-center gap-2 min-w-0">
+              <span
+                data-testid="dock-count"
+                className="text-zinc-300 text-[11px] font-mono whitespace-nowrap"
+                title="Mídias exibidas de total encontradas na página"
+              >
+                {filteredList.length} de {mediaList.length}
+              </span>
 
-              <span className="text-zinc-600">•</span>
+              <span className="text-zinc-600" aria-hidden="true">•</span>
 
               {selectedIds.size > 0 ? (
                 <button

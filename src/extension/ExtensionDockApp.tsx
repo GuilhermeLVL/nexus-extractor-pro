@@ -2,7 +2,6 @@ import React, { useState, useEffect, useCallback, useRef, lazy, Suspense } from 
 import { MediaItem } from '../types';
 import { NexusExtractorDock } from '../components/NexusExtractorDock';
 import { hostTargetOrigin } from './hostMessaging';
-import { X } from 'lucide-react';
 
 // Code-splitting: modais e paineis que nao aparecem no primeiro render viram chunks
 // separados, carregados sob demanda na primeira abertura.
@@ -48,15 +47,9 @@ export const ExtensionDockApp: React.FC = () => {
   const [mediaList, setMediaList] = useState<MediaItem[]>([]);
   const [isOpen, setIsOpen] = useState<boolean>(true);
   const [isMining, setIsMining] = useState<boolean>(false);
-  const [isFocusMode, setIsFocusMode] = useState<boolean>(false);
   const [isSniperMode, setIsSniperMode] = useState<boolean>(false);
-  const [isExtensionPaused, setIsExtensionPaused] = useState<boolean>(false);
+  // Perfil usado apenas para abrir os Detalhes da midia na aba certa (Basico/Criacao/Codigo/Pesquisa)
   const [workspace, setWorkspace] = useState<'user' | 'artist' | 'dev' | 'researcher'>('user');
-  const [isMaximized, setIsMaximized] = useState<boolean>(false);
-
-  // Multitab Global Feed State
-  const [isGlobalHub, setIsGlobalHub] = useState<boolean>(false);
-  const [globalMediaList, setGlobalMediaList] = useState<MediaItem[]>([]);
 
   // Lightbox State
   const [lightboxOpen, setLightboxOpen] = useState<boolean>(false);
@@ -69,10 +62,6 @@ export const ExtensionDockApp: React.FC = () => {
 
   // Art Studio State
   const [activeArtMedia, setActiveArtMedia] = useState<MediaItem | null>(null);
-
-
-  // Host Page Info
-  const [pageInfo, setPageInfo] = useState<{ url: string; title: string }>({ url: '', title: '' });
 
   // PostMessage helper to host content.js
   const postToHost = useCallback((msg: any) => {
@@ -163,20 +152,11 @@ function deduplicateMediaList(items: MediaItem[]): MediaItem[] {
           if (Array.isArray(data.mediaList)) {
             setMediaList(deduplicateMediaList(data.mediaList));
           }
-          if (data.pageUrl || data.pageTitle) {
-            setPageInfo({ url: data.pageUrl || '', title: data.pageTitle || '' });
-          }
           break;
 
         case 'NEXUS_APPEND_MEDIA':
           if (Array.isArray(data.newItems) && data.newItems.length > 0) {
             setMediaList((prev) => deduplicateMediaList([...prev, ...data.newItems]));
-          }
-          break;
-
-        case 'NEXUS_GLOBAL_FEED_UPDATE':
-          if (Array.isArray(data.globalList)) {
-            setGlobalMediaList(deduplicateMediaList(data.globalList));
           }
           break;
 
@@ -198,13 +178,6 @@ function deduplicateMediaList(items: MediaItem[]): MediaItem[] {
               return { ...m, src: data.src, thumbSrc: data.src };
             };
             setMediaList((prev) => prev.map(patch));
-            setGlobalMediaList((prev) => prev.map(patch));
-          }
-          break;
-
-        case 'NEXUS_EXTENSION_PAUSE_STATE':
-          if (typeof data.isPaused === 'boolean') {
-            setIsExtensionPaused(data.isPaused);
           }
           break;
 
@@ -221,7 +194,9 @@ function deduplicateMediaList(items: MediaItem[]): MediaItem[] {
         case 'NEXUS_OPEN_DOSSIER_DIRECT':
           setIsOpen(true);
           if (data.item && typeof data.item === 'object' && (data.item.src || data.item.thumbSrc)) {
-            overlaysRef.current.openDossier({ item: data.item as MediaItem, initialTab: 'dossier' });
+            // "Descobrir origem" (botao sobre a midia e menu de contexto) abre direto na busca da imagem
+            const initialTab = data.initialTab === 'dossier' ? 'dossier' : 'reverse-search';
+            overlaysRef.current.openDossier({ item: data.item as MediaItem, initialTab });
           } else {
             setActiveView('dossier');
           }
@@ -244,9 +219,8 @@ function deduplicateMediaList(items: MediaItem[]): MediaItem[] {
 
     window.addEventListener('message', handleMessage);
 
-    // Announce ready to host page to request initial media scan & global feed status
+    // Announce ready to host page to request initial media scan
     postToHost({ type: 'NEXUS_DOCK_MOUNTED' });
-    postToHost({ type: 'NEXUS_GET_GLOBAL_FEED' });
 
     return () => {
       window.removeEventListener('message', handleMessage);
@@ -254,12 +228,6 @@ function deduplicateMediaList(items: MediaItem[]): MediaItem[] {
   }, [postToHost]);
 
   // Handlers communicating with host page
-  const handleTogglePause = () => {
-    const next = !isExtensionPaused;
-    setIsExtensionPaused(next);
-    postToHost({ type: 'NEXUS_TOGGLE_EXTENSION_PAUSE', isPaused: next });
-  };
-
   const handleScanNow = () => {
     postToHost({ type: 'NEXUS_SCAN_REQUEST' });
   };
@@ -276,12 +244,6 @@ function deduplicateMediaList(items: MediaItem[]): MediaItem[] {
     postToHost({ type: 'NEXUS_TOGGLE_SNIPER', isSniperMode: next });
   };
 
-  const handleFocusModeToggle = () => {
-    const next = !isFocusMode;
-    setIsFocusMode(next);
-    postToHost({ type: 'NEXUS_TOGGLE_FOCUS', isFocusMode: next });
-  };
-
   const handlePeek = (elementId?: string, src?: string, scrollOffset?: number) => {
     // Auto-pause Auto-Miner if active so the host page stops scrolling down while inspecting!
     if (isMining) {
@@ -295,17 +257,6 @@ function deduplicateMediaList(items: MediaItem[]): MediaItem[] {
       src: src || item?.src,
       scrollOffset: scrollOffset ?? item?.scrollOffset,
     });
-  };
-
-  const handleToggleMaximize = () => {
-    const next = !isMaximized;
-    setIsMaximized(next);
-    postToHost({ type: 'NEXUS_RESIZE_DOCK', preset: next ? 'fullscreen' : 'standard' });
-  };
-
-  const handlePresetSize = (preset: 'mini' | 'standard' | 'sidebar' | 'fullscreen') => {
-    setIsMaximized(preset === 'fullscreen');
-    postToHost({ type: 'NEXUS_RESIZE_DOCK', preset });
   };
 
   const handleTriggerPiP = (elementId?: string) => {
@@ -332,7 +283,7 @@ function deduplicateMediaList(items: MediaItem[]): MediaItem[] {
     if (mediaList.length === 0) return;
     const newIdx = (lightboxIndex + direction + mediaList.length) % mediaList.length;
     setLightboxIndex(newIdx);
-    setActiveLightboxItem(currentList[newIdx]);
+    setActiveLightboxItem(mediaList[newIdx]);
   };
 
   const handleDownloadSingle = (item: MediaItem) => {
@@ -343,62 +294,40 @@ function deduplicateMediaList(items: MediaItem[]): MediaItem[] {
     a.click();
   };
 
-  const handleToggleGlobalHub = () => {
-    const next = !isGlobalHub;
-    setIsGlobalHub(next);
-    if (next) {
-      postToHost({ type: 'NEXUS_GET_GLOBAL_FEED' });
-    }
-  };
-
-  const handleClearGlobalFeed = () => {
-    setGlobalMediaList([]);
-    postToHost({ type: 'NEXUS_CLEAR_GLOBAL_FEED' });
-  };
-
-  const currentList = isGlobalHub ? (globalMediaList.length > 0 ? globalMediaList : mediaList) : mediaList;
+  // Abas do painel: renderizadas dentro do cabecalho unico de cada tela (Midias ou Investigar)
+  const viewSwitcher: React.ReactNode = (
+    <div className="flex items-center gap-1 shrink-0" role="group" aria-label="Telas do painel">
+      <button
+        type="button"
+        onClick={() => setActiveView('extractor')}
+        aria-pressed={activeView === 'extractor'}
+        className={`px-2.5 py-1 rounded-md transition text-[11px] font-medium cursor-pointer ${
+          activeView === 'extractor'
+            ? 'bg-nx-surface-2 text-nx-ink font-semibold'
+            : 'text-nx-ink-muted hover:text-nx-ink'
+        }`}
+      >
+        Mídias
+      </button>
+      <button
+        type="button"
+        onClick={() => setActiveView('dossier')}
+        aria-pressed={activeView === 'dossier'}
+        className={`px-2.5 py-1 rounded-md transition text-[11px] font-medium cursor-pointer ${
+          activeView === 'dossier'
+            ? 'bg-nx-surface-2 text-nx-ink font-semibold'
+            : 'text-nx-ink-muted hover:text-nx-ink'
+        }`}
+      >
+        Investigar
+      </button>
+    </div>
+  );
 
   return (
     <div className="w-full h-full bg-nx-bg overflow-hidden select-none font-sans flex flex-col">
-      {/* Seletor Superior de Modo da Extensao */}
-      <div className="h-8 bg-nx-bg border-b border-nx-surface-2 px-3 flex items-center justify-between text-[11px] shrink-0">
-        <div className="flex space-x-1">
-          <button
-            onClick={() => setActiveView('extractor')}
-            aria-pressed={activeView === 'extractor'}
-            className={`px-2.5 py-1 rounded transition text-[10px] font-medium ${
-              activeView === 'extractor'
-                ? 'bg-nx-surface-2 text-white font-semibold'
-                : 'text-nx-ink-muted hover:text-white'
-            }`}
-          >
-            Mídias
-          </button>
-          <button
-            onClick={() => setActiveView('dossier')}
-            aria-pressed={activeView === 'dossier'}
-            className={`px-2.5 py-1 rounded transition text-[10px] font-medium ${
-              activeView === 'dossier'
-                ? 'bg-nx-surface-2 text-nx-ink font-semibold border border-nx-ink/40'
-                : 'text-nx-ink-muted hover:text-white'
-            }`}
-          >
-            Investigar
-          </button>
-        </div>
-
-        <button
-          onClick={handleClose}
-          className="text-nx-ink-muted hover:text-white text-xs px-1"
-          title="Fechar painel"
-          aria-label="Fechar painel"
-        >
-          <X className="w-3.5 h-3.5" />
-        </button>
-      </div>
-
-      {/* Conteudo Conforme Visualizacao Selecionada */}
-      <div className="flex-1 overflow-hidden relative">
+      {/* Conteudo conforme a tela selecionada; cada tela tem um cabecalho so, com as abas */}
+      <div className="flex-1 min-h-0 overflow-hidden relative flex flex-col">
         {activeView === 'dossier' ? (
           <Suspense fallback={<PanelLoading />}>
             <DossierSidePanel
@@ -406,16 +335,22 @@ function deduplicateMediaList(items: MediaItem[]): MediaItem[] {
               isStandalone={true}
               initialText={selectedText?.text}
               initialTextNonce={selectedText?.nonce}
+              viewSwitcher={viewSwitcher}
             />
           </Suspense>
         ) : isStandaloneSidePanel ? (
-          <div className="p-6 text-xs text-nx-ink-muted leading-relaxed">
-            No painel lateral do Chrome, a aba Mídias não tem acesso à página. Use o painel na própria página
-            (atalho Alt+X). A aba Investigar funciona aqui normalmente.
-          </div>
+          <>
+            <div className="h-9 bg-nx-bg border-b border-nx-surface-2 px-3 flex items-center shrink-0">
+              {viewSwitcher}
+            </div>
+            <div className="p-6 text-xs text-nx-ink-muted leading-relaxed">
+              No painel lateral do Chrome, a aba Mídias não tem acesso à página. Use o painel na própria página
+              (atalho Alt+X). A aba Investigar funciona aqui normalmente.
+            </div>
+          </>
         ) : (
           <NexusExtractorDock
-            mediaList={currentList}
+            mediaList={mediaList}
             isOpen={isOpen}
             onClose={handleClose}
             onPeek={handlePeek}
@@ -425,23 +360,13 @@ function deduplicateMediaList(items: MediaItem[]): MediaItem[] {
             isMining={isMining}
             onToggleMining={handleToggleMining}
             onOpenLightbox={openLightbox}
-            onFocusModeToggle={handleFocusModeToggle}
-            isFocusMode={isFocusMode}
             isSniperMode={isSniperMode}
             onToggleSniperMode={handleToggleSniper}
             workspace={workspace}
             onWorkspaceChange={setWorkspace}
             onOpenArtStudio={setActiveArtMedia}
             isEmbedded={true}
-            onToggleMaximize={handleToggleMaximize}
-            isMaximized={isMaximized}
-            onPresetSize={handlePresetSize}
-            isGlobalHub={isGlobalHub}
-            onToggleGlobalHub={handleToggleGlobalHub}
-            globalCount={globalMediaList.length}
-            onClearGlobalFeed={handleClearGlobalFeed}
-            isExtensionPaused={isExtensionPaused}
-            onTogglePause={handleTogglePause}
+            viewSwitcher={viewSwitcher}
           />
         )}
       </div>
@@ -451,7 +376,7 @@ function deduplicateMediaList(items: MediaItem[]): MediaItem[] {
         <Suspense fallback={lightboxOpen ? <OverlayLoading /> : null}>
           <LightboxModal
             item={activeLightboxItem}
-            items={currentList}
+            items={mediaList}
             currentIndex={lightboxIndex}
             isOpen={lightboxOpen}
             onClose={() => setLightboxOpen(false)}

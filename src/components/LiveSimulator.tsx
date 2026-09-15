@@ -945,8 +945,6 @@ export const LiveSimulator: React.FC = () => {
               isMining={isMining}
               onToggleMining={() => setIsMining(!isMining)}
               onOpenLightbox={openLightbox}
-              onFocusModeToggle={() => setIsFocusMode(!isFocusMode)}
-              isFocusMode={isFocusMode}
               isSniperMode={isSniperMode}
               onToggleSniperMode={() => setIsSniperMode(!isSniperMode)}
               workspace={workspace}

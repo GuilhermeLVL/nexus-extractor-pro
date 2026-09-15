@@ -1,5 +1,5 @@
 {
-  "runAt": "2026-09-15T15:47:41.192Z",
+  "runAt": "2026-09-15T16:17:15.430Z",
   "checks": [
     [
       "1 Sniper: Adicionar responde (Adicionado)",
@@ -40,7 +40,7 @@
     "provenanceError": "",
     "provenanceView": 1,
     "provenanceOriginConfidence": "Sem data comprovável",
-    "provenanceText": " Descobrir origemO que investigarTexto da página: Fixture Fluxos de InterfaceImagem 1: logo com transparencia (ícone/logo)Buscar na webPáginas que você encontrou (opcional, uma por linha)Descobrir origem Data mais antiga comprovadaSem data comprovávelNenhuma data comprovávelNenhuma data comprovável nas fontes consultadas Linha do tempo (0)Nenhuma fonte com data comprovável nas consultas feitas.0 aparição(ões) externa(s) em 0 site(s) + página de origem da capturaMais antigaMais recenteRelevânciaAgrupar por siteSomente outras fontesui-flows-fixture.test1 página(s)ui-flows-fixture.testPágina de o",
+    "provenanceText": " Descobrir origemO que investigarTexto da página: Fixture Fluxos de InterfaceImagem 1: logo com transparencia (ícone/logo)Buscar na webAbre a imagem no Google Lens, TinEye, Yandex e Bing, cada um em uma aba.Páginas que você encontrou (opcional, uma por linha)Descobrir origem Data mais antiga comprovadaSem data comprovávelNenhuma data comprovávelNenhuma data comprovável nas fontes consultadas Linha do tempo (0)Nenhuma fonte com data comprovável nas consultas feitas.0 aparição(ões) externa(s) em 0 site(s) + página de origem da capturaMais antigaMais recenteRelevânciaAgrupar por siteSomente outra",
     "userUrlsField": 1,
     "manualSearchLinks": [
       "https://lens.google.com/uploadbyurl?url=https%3A%2F%2Fui-flows-fixture.test%2Flogo-alpha.png",

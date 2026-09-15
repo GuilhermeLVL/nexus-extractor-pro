@@ -195,7 +195,7 @@ async function main() {
     ['3 importa so links externos visiveis, sem duplicata', links.length === 2 && links.includes('https://noticia.exemplo.test/materia') && links.includes('https://blog.exemplo.test/post')],
     ['3b registro com buscador tineye', importedFromTineye?.engine === 'tineye'],
     ['4 sem links externos: avisa e nao grava', /Nenhum link de outro site/.test(details.yandexButtonText || '') && details.importsAfterYandex === 1],
-    ['5 painel mostra o resumo da importacao', /2 link\(s\) importado\(s\) do TinEye/.test(details.importSummary)],
+    ['5 painel mostra o resumo da importacao', /2 links importados do TinEye/.test(details.importSummary)],
     ['5b dossie marca "Encontrada no TinEye pelo usuario"', details.sources.some((s) => s.source === 'found_via_tineye' && /TinEye pelo usu/.test(s.text || ''))],
   ];
   const passed = checks.filter(([, ok]) => ok).length;

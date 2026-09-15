@@ -1,0 +1,78 @@
+{
+  "runAt": "2026-09-15T16:29:25.669Z",
+  "checks": [
+    [
+      "0 pagina sem texto (menos de 15 caracteres)",
+      true
+    ],
+    [
+      "1 uma barra de cabecalho com um unico Fechar",
+      true
+    ],
+    [
+      "1b Investigar com um unico Fechar",
+      true
+    ],
+    [
+      "2 acoes do card visiveis com foco de teclado e selecao sempre visivel",
+      true
+    ],
+    [
+      "3 Baixar no card inicia o download sem abrir outra tela",
+      true
+    ],
+    [
+      "4 clique no card abre a tela cheia",
+      true
+    ],
+    [
+      "5 Descobrir origem no card: botao habilitado sem capturar texto",
+      true
+    ],
+    [
+      "6 links importados entram no pedido do modal",
+      true
+    ],
+    [
+      "7 ultima linha visivel acima do rodape e contador \"X de Y\"",
+      true
+    ],
+    [
+      "8 rotina ativa mostra \"Rolando a página\" com Parar",
+      true
+    ],
+    [
+      "9 botao sobre a midia abre a investigacao com a imagem",
+      true
+    ]
+  ],
+  "details": {
+    "pageTextLength": 0,
+    "headerCount": 1,
+    "closeButtonsMidias": 1,
+    "cardCount": 14,
+    "actionOpacityOnFocus": 1,
+    "checkboxVisible": true,
+    "downloadStarted": true,
+    "lightboxAfterDownload": false,
+    "lightboxOnCardClick": true,
+    "escapeClosesFullscreen": true,
+    "modalTrackVisible": true,
+    "modalTrackEnabled": true,
+    "modalImportSummary": "2 links importados do TinEye. Clique em Descobrir origem para incluir no dossiê. (2 no total)",
+    "trackBodies": 1,
+    "trackUserUrls": [
+      "https://noticia.exemplo.test/materia",
+      "https://blog.exemplo.test/post"
+    ],
+    "trackImageUrl": "https://ux-fase3.test/f1.png",
+    "lastCardBottom": 667,
+    "footerTop": 711,
+    "countText": "14 de 14",
+    "routineChipText": "Rolando a páginaParar",
+    "routineChipAfterStop": 0,
+    "closeButtonsInvestigar": 1,
+    "hoverOriginClicked": true,
+    "hoverOpensModal": true
+  }
+}
