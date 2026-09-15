@@ -181,7 +181,7 @@ for (const size of [16, 48, 128]) {
 // ---------------------------------------------------------------------------
 const required = [
   'manifest.json', 'background.js', 'content.js', 'jszip.min.js', 'styles.css',
-  'popup.html', 'popup.js', 'dock.html', 'mediaUrlRules.js',
+  'popup.html', 'popup.js', 'dock.html', 'mediaUrlRules.js', 'videoControls.js',
   'assets/dock.js', 'assets/dock.css',
 ];
 const missing = required.filter((f) => !fs.existsSync(path.join(extensionDir, f)));

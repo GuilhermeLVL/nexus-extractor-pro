@@ -47,6 +47,7 @@
       ],
       "js": [
         "mediaUrlRules.js",
+        "videoControls.js",
         "content.js"
       ],
       "css": [

@@ -1469,6 +1469,51 @@
   // 9. Universal Video HUD Controller (Language Reactor Tech for YouTube, Reddit, Social & Web Videos)
   let activeVideoHud = null;
   const videoAudioContextMap = new WeakMap();
+  // fps medido por requestVideoFrameCallback (extension/videoControls.js); sem medicao usa 30 declarados
+  const videoFpsMap = new WeakMap();
+  const VideoRules = self.NexusVideoControls;
+
+  function trackVideoFps(vid) {
+    if (videoFpsMap.has(vid) || typeof vid.requestVideoFrameCallback !== 'function' || !VideoRules) return;
+    videoFpsMap.set(vid, null);
+    let first = null;
+    const onFrame = (_now, meta) => {
+      if (!first) {
+        first = meta;
+      } else if (meta.presentedFrames - first.presentedFrames >= 10) {
+        const fps = VideoRules.fpsFromSamples(first, meta);
+        if (fps) {
+          videoFpsMap.set(vid, fps);
+          return;
+        }
+        first = meta;
+      }
+      vid.requestVideoFrameCallback(onFrame);
+    };
+    vid.requestVideoFrameCallback(onFrame);
+  }
+
+  // Quadro na resolucao nativa. Antes: limitado a 540 px, rotulado "4K" e em falha nao fazia nada.
+  function captureNativeFrame(vid) {
+    if (!vid.videoWidth || !vid.videoHeight || vid.readyState < 2) {
+      return Promise.resolve({ error: 'O video ainda nao tem quadro carregado.' });
+    }
+    const canvas = document.createElement('canvas');
+    canvas.width = vid.videoWidth;
+    canvas.height = vid.videoHeight;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return Promise.resolve({ error: 'Canvas indisponivel.' });
+    ctx.drawImage(vid, 0, 0, canvas.width, canvas.height);
+    return new Promise((resolve) => {
+      try {
+        canvas.toBlob((blob) => {
+          resolve(blob ? { blob, width: canvas.width, height: canvas.height } : { error: 'Falha ao gerar a imagem do quadro.' });
+        }, 'image/png');
+      } catch {
+        resolve({ error: 'Captura bloqueada pelo site (video de outra origem sem CORS).' });
+      }
+    });
+  }
 
   function attachUniversalVideoHUD(vid) {
     if (isExtensionDisabled || isExtensionPaused) return;
@@ -1519,29 +1564,46 @@
       transition: opacity 0.2s ease !important;
     `;
 
+    trackVideoFps(vid);
+    const boostCheck = VideoRules
+      ? VideoRules.canBoostAudio(vid.currentSrc || vid.src || '', window.location.origin, vid.getAttribute('crossorigin'))
+      : { ok: false, reason: 'Regras de video indisponiveis' };
+    const btnStyle = 'background:#18181b; color:#f4f4f5; border:1px solid rgba(255,255,255,0.15); border-radius:4px; padding:2px 6px; cursor:pointer; font-size:10px; font-weight:600;';
+
     hud.innerHTML = `
       <span style="font-weight:700; color:#ffffff; font-size:10px; margin-right:4px; font-family:monospace; letter-spacing:0.04em;">VIDEO</span>
-      <button id="nx-step-back" style="background:#18181b; color:#f4f4f5; border:1px solid rgba(255,255,255,0.15); border-radius:4px; padding:2px 6px; cursor:pointer; font-size:10px; font-weight:600;" title="Recuar 1 Frame Exato">&lt; 1f</button>
-      <button id="nx-step-fwd" style="background:#18181b; color:#f4f4f5; border:1px solid rgba(255,255,255,0.15); border-radius:4px; padding:2px 6px; cursor:pointer; font-size:10px; font-weight:600;" title="Avançar 1 Frame Exato">1f &gt;</button>
-      <button id="nx-speed" style="background:#18181b; color:#f4f4f5; border:1px solid rgba(255,255,255,0.15); border-radius:4px; padding:2px 6px; cursor:pointer; font-size:10px; font-weight:600;" title="Alternar Velocidade">${vid.playbackRate || 1}x</button>
-      <button id="nx-boost" style="background:#18181b; color:#f4f4f5; border:1px solid rgba(255,255,255,0.15); border-radius:4px; padding:2px 6px; cursor:pointer; font-size:10px; font-weight:600;" title="Audio Booster via Web Audio API (Até 300%)">VOL 100%</button>
-      <button id="nx-snap" style="background:#ffffff; color:#000000; border:none; border-radius:4px; padding:2px 8px; cursor:pointer; font-size:10px; font-weight:700;" title="Capturar Frame 4K sem UI">Frame</button>
-      <button id="nx-pip" style="background:#18181b; color:#f4f4f5; border:1px solid rgba(255,255,255,0.15); border-radius:4px; padding:2px 6px; cursor:pointer; font-size:10px; font-weight:600;" title="Janela PiP Flutuante">PiP</button>
-      <button id="nx-close" style="background:transparent; color:#a1a1aa; border:none; padding:2px 5px; cursor:pointer; font-size:11px;" title="Ocultar">×</button>
+      <button id="nx-step-back" style="${btnStyle}" title="Recuar 1 quadro" aria-label="Recuar 1 quadro">&lt; 1f</button>
+      <button id="nx-step-fwd" style="${btnStyle}" title="Avançar 1 quadro" aria-label="Avançar 1 quadro">1f &gt;</button>
+      <button id="nx-speed" style="${btnStyle}" title="Alternar velocidade" aria-label="Alternar velocidade">${vid.playbackRate || 1}x</button>
+      <button id="nx-boost" style="${btnStyle}${boostCheck.ok ? '' : ' opacity:0.45; cursor:not-allowed;'}" ${boostCheck.ok ? '' : 'disabled'} title="${escapeHtml(boostCheck.ok ? 'Aumentar volume via Web Audio (até 300%)' : boostCheck.reason)}" aria-label="${escapeHtml(boostCheck.ok ? 'Aumentar volume' : `Aumentar volume indisponível: ${boostCheck.reason}`)}">VOL 100%</button>
+      <button id="nx-snap" style="background:#ffffff; color:#000000; border:none; border-radius:4px; padding:2px 8px; cursor:pointer; font-size:10px; font-weight:700;" title="Capturar quadro na resolução nativa" aria-label="Capturar quadro na resolução nativa">Frame</button>
+      <button id="nx-pip" style="${btnStyle}" title="Picture-in-Picture" aria-label="Abrir em Picture-in-Picture">PiP</button>
+      <button id="nx-close" style="background:transparent; color:#a1a1aa; border:none; padding:2px 5px; cursor:pointer; font-size:11px;" title="Ocultar" aria-label="Ocultar controles do vídeo">×</button>
+      <span id="nx-status" role="status" aria-live="polite" style="font-size:10px; color:#a1a1aa; margin-left:4px;"></span>
     `;
 
     document.body.appendChild(hud);
     activeVideoHud = hud;
+    const statusEl = hud.querySelector('#nx-status');
+    const setStatus = (text) => {
+      if (statusEl) statusEl.textContent = text;
+    };
 
+    const stepFrames = (frames) => {
+      vid.pause();
+      const fps = videoFpsMap.get(vid) || (VideoRules ? VideoRules.DEFAULT_FPS : 30);
+      vid.currentTime = VideoRules
+        ? VideoRules.stepTime(vid.currentTime, frames, fps, vid.duration)
+        : Math.max(0, vid.currentTime + frames / fps);
+      setStatus(`${videoFpsMap.get(vid) ? `${fps} fps medidos` : '30 fps (nao medido)'}`);
+    };
     hud.querySelector('#nx-step-back').onclick = (e) => {
       e.stopPropagation();
-      vid.pause();
-      vid.currentTime = Math.max(0, vid.currentTime - (1 / 30));
+      stepFrames(-1);
     };
     hud.querySelector('#nx-step-fwd').onclick = (e) => {
       e.stopPropagation();
-      vid.pause();
-      vid.currentTime = Math.min(vid.duration || 0, vid.currentTime + (1 / 30));
+      stepFrames(1);
     };
     const speedBtn = hud.querySelector('#nx-speed');
     const speeds = [0.5, 0.75, 1.0, 1.25, 1.5, 2.0, 3.0];
@@ -1556,6 +1618,10 @@
     let currBoost = 1.0;
     boostBtn.onclick = (e) => {
       e.stopPropagation();
+      if (!boostCheck.ok) {
+        setStatus(boostCheck.reason);
+        return;
+      }
       try {
         let nodeData = videoAudioContextMap.get(vid);
         if (!nodeData) {
@@ -1581,13 +1647,19 @@
     };
     hud.querySelector('#nx-snap').onclick = (e) => {
       e.stopPropagation();
-      const frameData = captureVideoFrame(vid);
-      if (frameData) {
+      captureNativeFrame(vid).then((result) => {
+        if (result.error) {
+          setStatus(result.error);
+          return;
+        }
+        const url = URL.createObjectURL(result.blob);
         const a = document.createElement('a');
-        a.href = frameData;
-        a.download = `nexus_frame_${Date.now()}.png`;
+        a.href = url;
+        a.download = `nexus_frame_${result.width}x${result.height}_${Math.floor((vid.currentTime || 0) * 1000)}ms.png`;
         a.click();
-      }
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        setStatus(`Quadro ${result.width}x${result.height} salvo`);
+      });
     };
     hud.querySelector('#nx-pip').onclick = (e) => {
       e.stopPropagation();

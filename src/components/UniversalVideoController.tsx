@@ -1,10 +1,20 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { 
-  Volume2, VolumeX, FastForward, Rewind, Camera, Check, 
-  Maximize2, Zap, Sparkles, FileText, Download, Repeat, Layers,
-  Cpu
-} from 'lucide-react';
+import { Volume2, FastForward, Rewind, Camera, Check, Maximize2, Zap, FileText, Cpu, Repeat } from 'lucide-react';
 import { webGpuEngine } from '../services/webGpuEngine';
+// Regras compartilhadas com o HUD da pagina (fonte unica, testada em tests/video-controls.test.ts)
+import '../../extension/videoControls.js';
+
+interface VideoRules {
+  DEFAULT_FPS: number;
+  stepTime: (current: number, frames: number, fps: number, duration: number) => number;
+  canBoostAudio: (src: string, pageOrigin: string, crossOriginAttr: string | null) => { ok: boolean; reason?: string };
+  nextLoopTime: (current: number, a: number | null, b: number | null) => number | null;
+  fpsFromSamples: (
+    first: { presentedFrames: number; mediaTime: number },
+    last: { presentedFrames: number; mediaTime: number }
+  ) => number | null;
+}
+const rules = (globalThis as unknown as { NexusVideoControls: VideoRules }).NexusVideoControls;
 
 interface UniversalVideoControllerProps {
   videoElement: HTMLVideoElement | null;
@@ -13,38 +23,42 @@ interface UniversalVideoControllerProps {
   compact?: boolean;
 }
 
+type FrameMeta = { presentedFrames: number; mediaTime: number };
+type VideoWithFrameCallback = HTMLVideoElement & {
+  requestVideoFrameCallback?: (cb: (now: number, meta: FrameMeta) => void) => number;
+};
+
+const formatTime = (t: number | null) => (t === null ? '--' : `${t.toFixed(2)}s`);
+
 export const UniversalVideoController: React.FC<UniversalVideoControllerProps> = ({
   videoElement,
   onSnapshotTaken,
   className = '',
-  compact = false,
 }) => {
   const [playbackSpeed, setPlaybackSpeed] = useState<number>(1.0);
   const [audioBoost, setAudioBoost] = useState<number>(1.0); // 1.0x up to 3.0x (300%)
-  const [isLooping, setIsLooping] = useState<boolean>(false);
   const [loopA, setLoopA] = useState<number | null>(null);
   const [loopB, setLoopB] = useState<number | null>(null);
   const [hasCaptured, setHasCaptured] = useState<boolean>(false);
+  const [statusMessage, setStatusMessage] = useState<string>('');
+  const [measuredFps, setMeasuredFps] = useState<number | null>(null);
   const [subtitlesAvailable, setSubtitlesAvailable] = useState<string[]>([]);
-  const [extractedSubs, setExtractedSubs] = useState<string | null>(null);
-  const [isTranscribing, setIsTranscribing] = useState<boolean>(false);
-  const [transcriptionDone, setTranscriptionDone] = useState<boolean>(false);
   const [hasWebGpu, setHasWebGpu] = useState<boolean>(false);
-  const [transcriptionError, setTranscriptionError] = useState<string | null>(null);
-  
+
   const audioCtxRef = useRef<AudioContext | null>(null);
   const gainNodeRef = useRef<GainNode | null>(null);
-  const sourceNodeRef = useRef<MediaElementAudioSourceNode | null>(null);
 
-  // Setup Audio Booster via Web Audio API (Language Reactor pattern)
+  const boostCheck = videoElement
+    ? rules.canBoostAudio(videoElement.currentSrc || videoElement.src || '', window.location.origin, videoElement.getAttribute('crossorigin'))
+    : { ok: false, reason: 'Nenhum video carregado' };
+
   useEffect(() => {
     if (!videoElement) return;
-
-    // Listen for current speed
     setPlaybackSpeed(videoElement.playbackRate || 1.0);
-    setIsLooping(videoElement.loop || false);
+    setMeasuredFps(null);
+    setLoopA(null);
+    setLoopB(null);
 
-    // Detect track elements or captions
     if (videoElement.textTracks && videoElement.textTracks.length > 0) {
       const trackList: string[] = [];
       for (let i = 0; i < videoElement.textTracks.length; i++) {
@@ -54,21 +68,58 @@ export const UniversalVideoController: React.FC<UniversalVideoControllerProps> =
       setSubtitlesAvailable(trackList);
     }
 
+    // fps medido pelo navegador quando disponivel (antes: 30 fixo)
+    const vid = videoElement as VideoWithFrameCallback;
+    let cancelled = false;
+    if (typeof vid.requestVideoFrameCallback === 'function') {
+      let first: FrameMeta | null = null;
+      const onFrame = (_now: number, meta: FrameMeta) => {
+        if (cancelled) return;
+        if (!first) {
+          first = meta;
+        } else if (meta.presentedFrames - first.presentedFrames >= 10) {
+          const fps = rules.fpsFromSamples(first, meta);
+          if (fps) {
+            setMeasuredFps(fps);
+            return;
+          }
+          first = meta;
+        }
+        vid.requestVideoFrameCallback!(onFrame);
+      };
+      vid.requestVideoFrameCallback(onFrame);
+    }
+
     return () => {
-      // Cleanup AudioContext on unmount
+      cancelled = true;
       if (audioCtxRef.current && audioCtxRef.current.state !== 'closed') {
         try {
           audioCtxRef.current.close();
         } catch {}
       }
+      audioCtxRef.current = null;
+      gainNodeRef.current = null;
     };
   }, [videoElement]);
 
-  // Audio Booster Toggle / Adjust
+  // Loop A-B aplicado de verdade (antes o estado existia sem interface nem efeito)
+  useEffect(() => {
+    if (!videoElement || loopA === null || loopB === null) return;
+    const onTimeUpdate = () => {
+      const target = rules.nextLoopTime(videoElement.currentTime, loopA, loopB);
+      if (target !== null) videoElement.currentTime = target;
+    };
+    videoElement.addEventListener('timeupdate', onTimeUpdate);
+    return () => videoElement.removeEventListener('timeupdate', onTimeUpdate);
+  }, [videoElement, loopA, loopB]);
+
   const handleBoostChange = (newGain: number) => {
     if (!videoElement) return;
+    if (!boostCheck.ok) {
+      setStatusMessage(boostCheck.reason || 'Boost indisponivel');
+      return;
+    }
     setAudioBoost(newGain);
-
     try {
       if (!audioCtxRef.current) {
         const AudioCtx = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
@@ -77,34 +128,23 @@ export const UniversalVideoController: React.FC<UniversalVideoControllerProps> =
         const source = ctx.createMediaElementSource(videoElement);
         source.connect(gain);
         gain.connect(ctx.destination);
-
         audioCtxRef.current = ctx;
         gainNodeRef.current = gain;
-        sourceNodeRef.current = source;
       }
-
-      if (audioCtxRef.current.state === 'suspended') {
-        audioCtxRef.current.resume();
-      }
-
-      if (gainNodeRef.current) {
-        gainNodeRef.current.gain.value = newGain;
-      }
-    } catch (err) {
-      console.warn('AudioContext boost note:', err);
+      if (audioCtxRef.current.state === 'suspended') audioCtxRef.current.resume();
+      if (gainNodeRef.current) gainNodeRef.current.gain.value = newGain;
+    } catch (err: any) {
+      setStatusMessage(`Boost indisponivel: ${err?.message || err}`);
     }
   };
 
-  // Frame Stepping (-1 / +1 Frame)
   const handleStepFrame = (frames: number) => {
     if (!videoElement) return;
     videoElement.pause();
-    const fps = 30; // standard video fps baseline
-    const step = frames * (1 / fps);
-    videoElement.currentTime = Math.max(0, Math.min(videoElement.duration || 0, videoElement.currentTime + step));
+    const fps = measuredFps || rules.DEFAULT_FPS;
+    videoElement.currentTime = rules.stepTime(videoElement.currentTime, frames, fps, videoElement.duration);
   };
 
-  // Cycle Speed
   const handleCycleSpeed = () => {
     if (!videoElement) return;
     const speeds = [0.5, 0.75, 1.0, 1.25, 1.5, 2.0, 3.0];
@@ -114,53 +154,47 @@ export const UniversalVideoController: React.FC<UniversalVideoControllerProps> =
     setPlaybackSpeed(nextSpeed);
   };
 
-  // Capture Clean High-Res Frame (Snapshot)
+  // Quadro na resolucao nativa; motivo explicito quando o navegador bloqueia (antes: 1920x1080 inventado)
   const handleCaptureFrame = () => {
     if (!videoElement) return;
+    if (!videoElement.videoWidth || !videoElement.videoHeight || videoElement.readyState < 2) {
+      setStatusMessage('O video ainda nao tem quadro carregado.');
+      return;
+    }
+    const canvas = document.createElement('canvas');
+    canvas.width = videoElement.videoWidth;
+    canvas.height = videoElement.videoHeight;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+    ctx.drawImage(videoElement, 0, 0, canvas.width, canvas.height);
     try {
-      const canvas = document.createElement('canvas');
-      canvas.width = videoElement.videoWidth || 1920;
-      canvas.height = videoElement.videoHeight || 1080;
-      const ctx = canvas.getContext('2d');
-      if (!ctx) return;
-
-      ctx.drawImage(videoElement, 0, 0, canvas.width, canvas.height);
-      const dataUrl = canvas.toDataURL('image/png');
       canvas.toBlob((blob) => {
-        if (!blob) return;
-        if (onSnapshotTaken) {
-          onSnapshotTaken(blob, dataUrl);
-        } else {
-          // Direct download fallback
-          const a = document.createElement('a');
-          a.href = dataUrl;
-          a.download = `nexus_frame_${Math.floor(videoElement.currentTime * 1000)}ms.png`;
-          a.click();
+        if (!blob) {
+          setStatusMessage('Falha ao gerar a imagem do quadro.');
+          return;
         }
+        const url = URL.createObjectURL(blob);
+        if (onSnapshotTaken) {
+          onSnapshotTaken(blob, url);
+        } else {
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = `nexus_frame_${canvas.width}x${canvas.height}_${Math.floor(videoElement.currentTime * 1000)}ms.png`;
+          a.click();
+          setTimeout(() => URL.revokeObjectURL(url), 1000);
+        }
+        setStatusMessage(`Quadro ${canvas.width}x${canvas.height} capturado`);
         setHasCaptured(true);
         setTimeout(() => setHasCaptured(false), 2500);
       }, 'image/png');
-    } catch (err) {
-      console.error('Erro ao capturar frame do vídeo:', err);
+    } catch {
+      setStatusMessage('Captura bloqueada pelo site (video de outra origem sem CORS).');
     }
   };
 
-  // A-B Looper
-  const handleSetLoopPoint = (point: 'A' | 'B') => {
-    if (!videoElement) return;
-    const t = videoElement.currentTime;
-    if (point === 'A') {
-      setLoopA(t);
-    } else {
-      setLoopB(t);
-    }
-  };
-
-  // Subtitle / Transcript Scraper
   const handleExtractCaptions = () => {
     if (!videoElement || !videoElement.textTracks) return;
     let gatheredText = '';
-
     for (let i = 0; i < videoElement.textTracks.length; i++) {
       const track = videoElement.textTracks[i];
       gatheredText += `=== Trilha #${i + 1}: ${track.label || track.language || 'Legenda'} ===\n`;
@@ -172,74 +206,60 @@ export const UniversalVideoController: React.FC<UniversalVideoControllerProps> =
       }
       gatheredText += '\n';
     }
-
     if (gatheredText.trim().length > 0) {
-      setExtractedSubs(gatheredText);
-      const blob = new Blob([gatheredText], { type: 'text/plain;charset=utf-8' });
+      const url = URL.createObjectURL(new Blob([gatheredText], { type: 'text/plain;charset=utf-8' }));
       const a = document.createElement('a');
-      a.href = URL.createObjectURL(blob);
-      a.download = `video_transcricao_${Date.now()}.txt`;
+      a.href = url;
+      a.download = `video_legendas_${Date.now()}.txt`;
       a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
     } else {
-      alert('Nenhuma trilha de legenda nativa encontrada no elemento de vídeo.');
+      setStatusMessage('Nenhuma legenda carregada nas trilhas do video.');
     }
   };
 
-  // PiP toggle
   const handleTogglePiP = async () => {
     if (!videoElement) return;
     try {
-      if (document.pictureInPictureElement === videoElement) {
-        await document.exitPictureInPicture();
-      } else {
-        await videoElement.requestPictureInPicture();
-      }
-    } catch (err) {
-      console.warn('PiP error:', err);
+      if (document.pictureInPictureElement === videoElement) await document.exitPictureInPicture();
+      else await videoElement.requestPictureInPicture();
+    } catch (err: any) {
+      setStatusMessage(`PiP indisponivel: ${err?.message || err}`);
     }
   };
 
-  // WebGPU Neural Audio Transcription (RNF-06)
   useEffect(() => {
     webGpuEngine.checkSupport().then(setHasWebGpu).catch(() => setHasWebGpu(false));
   }, []);
 
-  const transcriptionAvailable = webGpuEngine.transcriptionImplemented;
-
-  const handleTranscribeWebGpu = async () => {
-    if (!videoElement || isTranscribing || !transcriptionAvailable) return;
-    setIsTranscribing(true);
-    setTranscriptionError(null);
-    try {
-      const src = videoElement.currentSrc || videoElement.src || '';
-      const res = await webGpuEngine.transcribeAudio(src);
-      setExtractedSubs(res.text);
-      setTranscriptionDone(true);
-      setTimeout(() => setTranscriptionDone(false), 3000);
-
-      // Salva arquivo com resultado
-      const blob = new Blob([`[Nexus Extractor Pro — Transcrição de Áudio (${res.engine.toUpperCase()})]\nData: ${new Date().toISOString()}\n\n${res.text}`], { type: 'text/plain;charset=utf-8' });
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(blob);
-      a.download = `nexus_audio_transcricao_${res.engine}.txt`;
-      a.click();
-    } catch (err) {
-      const message = err instanceof Error ? err.message : 'Falha na transcrição.';
-      setTranscriptionError(message);
-      console.error('Falha na transcrição:', err);
-    } finally {
-      setIsTranscribing(false);
+  // Atalhos com o foco no controlador (as dicas prometiam e nao existiam)
+  const handleKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
+    if (e.target instanceof HTMLSelectElement) return;
+    if (e.key === 'ArrowLeft') {
+      e.preventDefault();
+      handleStepFrame(-1);
+    } else if (e.key === 'ArrowRight') {
+      e.preventDefault();
+      handleStepFrame(1);
     }
   };
 
+  const loopActive = loopA !== null && loopB !== null && loopB > loopA;
+
   return (
-    <div className={`flex flex-wrap items-center gap-1.5 p-1.5 rounded-xl bg-neutral-950/90 border border-neutral-800 shadow-2xl text-xs backdrop-blur-md ${className}`}>
-      {/* Frame Stepping */}
+    <div
+      className={`flex flex-wrap items-center gap-1.5 p-1.5 rounded-xl bg-neutral-950/90 border border-neutral-800 shadow-2xl text-xs backdrop-blur-md ${className}`}
+      tabIndex={0}
+      onKeyDown={handleKeyDown}
+      aria-label="Controles do vídeo (← e → avançam quadro a quadro)"
+      data-testid="video-controller"
+    >
       <div className="flex items-center bg-neutral-900 rounded-lg p-0.5 border border-neutral-800">
         <button
           onClick={() => handleStepFrame(-1)}
-          className="px-2 py-1 hover:bg-neutral-800 text-neutral-300 hover:text-white rounded text-[11px] font-mono font-semibold transition-colors cursor-pointer flex items-center gap-1"
-          title="Recuar 1 Frame Exato (←)"
+          className="px-2 py-1 hover:bg-neutral-800 text-neutral-300 hover:text-white rounded text-[11px] font-mono font-semibold flex items-center gap-1"
+          title={`Recuar 1 quadro (←) · ${measuredFps ? `${measuredFps} fps medidos` : '30 fps (não medido)'}`}
+          aria-label="Recuar 1 quadro"
         >
           <Rewind className="w-3 h-3" />
           <span>-1f</span>
@@ -247,102 +267,122 @@ export const UniversalVideoController: React.FC<UniversalVideoControllerProps> =
         <div className="w-[1px] h-3 bg-neutral-800" />
         <button
           onClick={() => handleStepFrame(1)}
-          className="px-2 py-1 hover:bg-neutral-800 text-neutral-300 hover:text-white rounded text-[11px] font-mono font-semibold transition-colors cursor-pointer flex items-center gap-1"
-          title="Avançar 1 Frame Exato (→)"
+          className="px-2 py-1 hover:bg-neutral-800 text-neutral-300 hover:text-white rounded text-[11px] font-mono font-semibold flex items-center gap-1"
+          title={`Avançar 1 quadro (→) · ${measuredFps ? `${measuredFps} fps medidos` : '30 fps (não medido)'}`}
+          aria-label="Avançar 1 quadro"
         >
           <span>+1f</span>
           <FastForward className="w-3 h-3" />
         </button>
       </div>
 
-      {/* Speed Looper */}
       <button
         onClick={handleCycleSpeed}
-        className="px-2.5 py-1 rounded-lg bg-neutral-900 hover:bg-neutral-800 text-neutral-200 border border-neutral-800 text-[11px] font-mono font-bold flex items-center gap-1 transition-colors cursor-pointer"
-        title="Alternar Velocidade de Reprodução"
+        className="px-2.5 py-1 rounded-lg bg-neutral-900 hover:bg-neutral-800 text-neutral-200 border border-neutral-800 text-[11px] font-mono font-bold flex items-center gap-1"
+        title="Alternar velocidade de reprodução"
+        aria-label={`Velocidade ${playbackSpeed}x`}
       >
         <Zap className="w-3 h-3 text-zinc-300" />
         <span>{playbackSpeed}x</span>
       </button>
 
-      {/* Audio Booster 300% (Language Reactor Tech) */}
-      <div className="flex items-center gap-1 bg-neutral-900 rounded-lg px-2 py-1 border border-neutral-800" title="Audio Booster via Web Audio API (Até 300% de volume)">
-        <Volume2 className={`w-3.5 h-3.5 ${audioBoost > 1 ? 'text-white font-bold' : 'text-neutral-400'}`} />
+      <div
+        className={`flex items-center gap-1 bg-neutral-900 rounded-lg px-2 py-1 border border-neutral-800 ${boostCheck.ok ? '' : 'opacity-50'}`}
+        title={boostCheck.ok ? 'Aumentar volume via Web Audio (até 300%)' : boostCheck.reason}
+      >
+        <Volume2 className={`w-3.5 h-3.5 ${audioBoost > 1 ? 'text-white' : 'text-neutral-400'}`} />
         <select
           value={audioBoost}
+          disabled={!boostCheck.ok}
           onChange={(e) => handleBoostChange(parseFloat(e.target.value))}
-          className="bg-transparent text-neutral-200 text-[11px] font-mono font-semibold outline-none cursor-pointer"
+          className="bg-transparent text-neutral-200 text-[11px] font-mono font-semibold outline-none cursor-pointer disabled:cursor-not-allowed"
+          aria-label={boostCheck.ok ? 'Volume do áudio' : `Volume indisponível: ${boostCheck.reason}`}
         >
-          <option value="1.0" className="bg-neutral-900 text-white">100% (Normal)</option>
-          <option value="1.5" className="bg-neutral-900 text-white">150% (+Boost)</option>
-          <option value="2.0" className="bg-neutral-900 text-white">200% (Ultra)</option>
-          <option value="3.0" className="bg-neutral-900 text-white">300% (Max)</option>
+          <option value="1" className="bg-neutral-900 text-white">100%</option>
+          <option value="1.5" className="bg-neutral-900 text-white">150%</option>
+          <option value="2" className="bg-neutral-900 text-white">200%</option>
+          <option value="3" className="bg-neutral-900 text-white">300%</option>
         </select>
       </div>
 
-      {/* Frame Snapshot */}
       <button
         onClick={handleCaptureFrame}
-        className="px-2.5 py-1 rounded-lg bg-neutral-900 hover:bg-neutral-800 text-neutral-200 border border-neutral-800 text-[11px] font-semibold flex items-center gap-1 transition-colors cursor-pointer"
-        title="Capturar Frame em Alta Resolução (Snapshot Limpo)"
+        className="px-2.5 py-1 rounded-lg bg-neutral-900 hover:bg-neutral-800 text-neutral-200 border border-neutral-800 text-[11px] font-semibold flex items-center gap-1"
+        title="Capturar quadro na resolução nativa"
+        aria-label="Capturar quadro na resolução nativa"
       >
-        {hasCaptured ? (
-          <>
-            <Check className="w-3 h-3 text-white" />
-            <span className="text-white">Capturado!</span>
-          </>
-        ) : (
-          <>
-            <Camera className="w-3 h-3 text-zinc-300" />
-            <span>Frame</span>
-          </>
+        {hasCaptured ? <Check className="w-3 h-3 text-white" /> : <Camera className="w-3 h-3 text-zinc-300" />}
+        <span>{hasCaptured ? 'Capturado' : 'Frame'}</span>
+      </button>
+
+      <div className="flex items-center gap-0.5 bg-neutral-900 rounded-lg p-0.5 border border-neutral-800" role="group" aria-label="Loop A-B">
+        <Repeat className={`w-3 h-3 mx-1 ${loopActive ? 'text-white' : 'text-neutral-500'}`} aria-hidden="true" />
+        <button
+          onClick={() => videoElement && setLoopA(videoElement.currentTime)}
+          className="px-1.5 py-1 rounded text-[11px] font-mono text-neutral-300 hover:bg-neutral-800 hover:text-white"
+          title={`Marcar início do loop (A = ${formatTime(loopA)})`}
+          aria-label={`Marcar ponto A, atual ${formatTime(loopA)}`}
+        >
+          A
+        </button>
+        <button
+          onClick={() => videoElement && setLoopB(videoElement.currentTime)}
+          className="px-1.5 py-1 rounded text-[11px] font-mono text-neutral-300 hover:bg-neutral-800 hover:text-white"
+          title={`Marcar fim do loop (B = ${formatTime(loopB)})`}
+          aria-label={`Marcar ponto B, atual ${formatTime(loopB)}`}
+        >
+          B
+        </button>
+        {(loopA !== null || loopB !== null) && (
+          <button
+            onClick={() => {
+              setLoopA(null);
+              setLoopB(null);
+            }}
+            className="px-1.5 py-1 rounded text-[10px] text-neutral-400 hover:bg-neutral-800 hover:text-white"
+            aria-label="Limpar loop A-B"
+          >
+            limpar
+          </button>
         )}
-      </button>
+      </div>
 
-      {/* WebGPU Neural Transcriber */}
       <button
-        onClick={handleTranscribeWebGpu}
-        disabled={isTranscribing || !transcriptionAvailable}
-        aria-disabled={isTranscribing || !transcriptionAvailable}
-        className={`px-2.5 py-1 rounded-lg border text-[11px] font-semibold flex items-center gap-1 transition-all ${
-          !transcriptionAvailable
-            ? 'bg-neutral-900 text-neutral-500 border-neutral-800 cursor-not-allowed opacity-60'
-            : isTranscribing
-            ? 'bg-zinc-800 border-white/40 text-white animate-pulse cursor-pointer'
-            : transcriptionDone
-            ? 'bg-white text-black font-semibold cursor-pointer'
-            : 'bg-neutral-900 hover:bg-neutral-800 text-neutral-200 border-neutral-800 cursor-pointer'
-        }`}
-        title={
-          !transcriptionAvailable
-            ? `Não implementado: transcrição local (Whisper WebGPU) ainda não existe${hasWebGpu ? '' : ' (WebGPU também não detectado neste navegador)'}`
-            : transcriptionError || 'Transcrever áudio localmente via WebGPU'
-        }
+        disabled
+        aria-disabled
+        className="px-2.5 py-1 rounded-lg border text-[11px] font-semibold flex items-center gap-1 bg-neutral-900 text-neutral-500 border-neutral-800 cursor-not-allowed opacity-60"
+        title={`Não implementado: transcrição local (Whisper WebGPU) está fora do escopo atual${hasWebGpu ? '' : ' (WebGPU também não detectado)'}`}
       >
-        <Cpu className="w-3 h-3 text-zinc-300" />
-        <span>{!transcriptionAvailable ? 'Transcrever (não implementado)' : isTranscribing ? 'Transcrevendo...' : transcriptionDone ? 'Transcrito!' : transcriptionError ? 'Falha na transcrição' : 'Transcrever'}</span>
+        <Cpu className="w-3 h-3 text-zinc-500" />
+        <span>Transcrever (não implementado)</span>
       </button>
 
-      {/* Picture-in-Picture */}
       <button
         onClick={handleTogglePiP}
-        className="px-2 py-1 rounded-lg bg-neutral-900 hover:bg-neutral-800 text-neutral-300 hover:text-white border border-neutral-800 text-[11px] font-semibold flex items-center gap-1 transition-colors cursor-pointer"
-        title="Destacar em Janela PiP Flutuante"
+        className="px-2 py-1 rounded-lg bg-neutral-900 hover:bg-neutral-800 text-neutral-300 hover:text-white border border-neutral-800 text-[11px] font-semibold flex items-center gap-1"
+        title="Picture-in-Picture"
+        aria-label="Abrir em Picture-in-Picture"
       >
         <Maximize2 className="w-3 h-3 text-zinc-300" />
         <span className="hidden sm:inline">PiP</span>
       </button>
 
-      {/* Caption Extractor if tracks available */}
       {subtitlesAvailable.length > 0 && (
         <button
           onClick={handleExtractCaptions}
-          className="px-2 py-1 rounded-lg bg-neutral-900 hover:bg-neutral-800 text-neutral-200 border border-neutral-800 text-[11px] font-semibold flex items-center gap-1 transition-colors cursor-pointer"
-          title="Exportar Transcrição / Legenda (WebVTT/SRT)"
+          className="px-2 py-1 rounded-lg bg-neutral-900 hover:bg-neutral-800 text-neutral-200 border border-neutral-800 text-[11px] font-semibold flex items-center gap-1"
+          title="Exportar legendas carregadas"
+          aria-label={`Exportar legendas (${subtitlesAvailable.length} trilhas)`}
         >
           <FileText className="w-3 h-3 text-zinc-300" />
           <span>Legendas ({subtitlesAvailable.length})</span>
         </button>
+      )}
+
+      {statusMessage && (
+        <span className="text-[10px] text-neutral-400" role="status" aria-live="polite" data-testid="video-controller-status">
+          {statusMessage}
+        </span>
       )}
     </div>
   );
