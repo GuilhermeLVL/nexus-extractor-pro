@@ -22,7 +22,7 @@ export const FAQSection: React.FC<FAQSectionProps> = ({ id = 'faq' }) => {
   const faqs = [
     {
       question: 'Como posso começar a usar o Nexus Extractor imediatamente?',
-      answer: 'Você pode começar de duas maneiras: (1) Testando diretamente o Laboratório nesta página sem instalar nada; ou (2) Instalando a extensão Manifest V3 descompactada (.ZIP) no Google Chrome, Brave, Edge ou Opera. O modo bookmarklet não é suportado, pois a extração depende de APIs exclusivas de extensão.',
+      answer: 'Você pode começar de duas maneiras: (1) Experimentando o Laboratório desta página, uma demonstração com páginas fictícias; ou (2) Instalando a extensão Manifest V3 descompactada (.ZIP) no Google Chrome, Brave, Edge ou Opera. O modo bookmarklet não é suportado, pois a extração depende de APIs exclusivas de extensão.',
     },
     {
       question: 'É necessário criar conta ou fornecer dados pessoais para utilizar?',
@@ -34,7 +34,7 @@ export const FAQSection: React.FC<FAQSectionProps> = ({ id = 'faq' }) => {
     },
     {
       question: 'Como o extrator acessa imagens que estão protegidas contra o botão direito?',
-      answer: 'O Nexus Extractor não depende de eventos do mouse. Ele inspeciona a árvore do DOM superficial, penetra Shadow Roots abertos e fechados e lê o histórico de recursos de rede carregados pela página. Isso permite contornar divs transparentes sobrepostas e bloqueios de script que desativam o menu de contexto.',
+      answer: 'A extensão não depende do botão direito: ela percorre o DOM da página, shadow DOM (aberto e fechado, via API da extensão), iframes e os vídeos detectados na rede. Isso ignora camadas transparentes e scripts que bloqueiam o menu de contexto. Conteúdo com DRM, páginas atrás de verificação anti-robô e iframes que o navegador não permite acessar continuam fora de alcance.',
     },
     {
       question: 'Como funciona a exportação em lote de arquivos .ZIP sem disparar pop-ups?',
@@ -46,7 +46,7 @@ export const FAQSection: React.FC<FAQSectionProps> = ({ id = 'faq' }) => {
     },
     {
       question: 'Como funcionam os atalhos de navegação de teclado?',
-      answer: 'A interface do Nexus foi projetada para produtividade sem mouse: pressione ⌘K ou Ctrl+K para abrir a Paleta de Comandos; pressione Alt+S para acionar o recorte de tela do Nexus Lens; pressione D para alternar a visibilidade do Dock; e utilize as setas do teclado e Espaço para navegar e abrir mídias na galeria.',
+      answer: 'A interface do Nexus foi projetada para produtividade sem mouse: pressione ⌘K ou Ctrl+K para abrir a Paleta de Comandos; pressione Alt+S para acionar o recorte de tela do Nexus Lens; pressione Alt+X para abrir ou fechar o Dock; e Alt+D para baixar as mídias filtradas em ZIP.',
     },
   ];
 

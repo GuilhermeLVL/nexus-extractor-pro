@@ -17,14 +17,14 @@ const DossierSidePanel = lazy(() =>
 import { useOverlays } from '../components/overlays/OverlayProvider';
 
 const PanelLoading: React.FC = () => (
-  <div className="p-6 text-xs text-[#a1a1aa]" role="status" aria-live="polite">
+  <div className="p-6 text-xs text-nx-ink-muted" role="status" aria-live="polite">
     Carregando...
   </div>
 );
 
 const OverlayLoading: React.FC = () => (
   <div
-    className="fixed bottom-4 left-1/2 -translate-x-1/2 z-[9999] px-3 py-1.5 rounded-md bg-[#09090b]/90 border border-[#27272a] text-[11px] text-[#a1a1aa] pointer-events-none"
+    className="fixed bottom-4 left-1/2 -translate-x-1/2 z-[9999] px-3 py-1.5 rounded-md bg-nx-bg/90 border border-nx-surface-2 text-[11px] text-nx-ink-muted pointer-events-none"
     role="status"
     aria-live="polite"
   >
@@ -358,16 +358,16 @@ function deduplicateMediaList(items: MediaItem[]): MediaItem[] {
   const currentList = isGlobalHub ? (globalMediaList.length > 0 ? globalMediaList : mediaList) : mediaList;
 
   return (
-    <div className="w-full h-full bg-[#09090b] overflow-hidden select-none font-sans flex flex-col">
+    <div className="w-full h-full bg-nx-bg overflow-hidden select-none font-sans flex flex-col">
       {/* Seletor Superior de Modo da Extensao */}
-      <div className="h-8 bg-[#09090b] border-b border-[#27272a] px-3 flex items-center justify-between text-[11px] shrink-0">
+      <div className="h-8 bg-nx-bg border-b border-nx-surface-2 px-3 flex items-center justify-between text-[11px] shrink-0">
         <div className="flex space-x-1">
           <button
             onClick={() => setActiveView('extractor')}
             className={`px-2.5 py-1 rounded transition text-[10px] font-medium ${
               activeView === 'extractor'
-                ? 'bg-[#27272a] text-white font-semibold'
-                : 'text-[#a1a1aa] hover:text-white'
+                ? 'bg-nx-surface-2 text-white font-semibold'
+                : 'text-nx-ink-muted hover:text-white'
             }`}
           >
             Extrator de Midias
@@ -376,8 +376,8 @@ function deduplicateMediaList(items: MediaItem[]): MediaItem[] {
             onClick={() => setActiveView('dossier')}
             className={`px-2.5 py-1 rounded transition text-[10px] font-medium ${
               activeView === 'dossier'
-                ? 'bg-[#27272a] text-[#fafafa] font-semibold border border-[#fafafa]/40'
-                : 'text-[#a1a1aa] hover:text-white'
+                ? 'bg-nx-surface-2 text-nx-ink font-semibold border border-nx-ink/40'
+                : 'text-nx-ink-muted hover:text-white'
             }`}
           >
             Dossie de Investigacao
@@ -386,7 +386,7 @@ function deduplicateMediaList(items: MediaItem[]): MediaItem[] {
 
         <button
           onClick={handleClose}
-          className="text-[#a1a1aa] hover:text-white text-xs px-1"
+          className="text-nx-ink-muted hover:text-white text-xs px-1"
           title="Fechar painel"
         >
           ×
@@ -405,7 +405,7 @@ function deduplicateMediaList(items: MediaItem[]): MediaItem[] {
             />
           </Suspense>
         ) : isStandaloneSidePanel ? (
-          <div className="p-6 text-xs text-[#a1a1aa] leading-relaxed">
+          <div className="p-6 text-xs text-nx-ink-muted leading-relaxed">
             No painel lateral do Chrome a extracao de midias nao tem acesso a pagina. Use o dock na propria pagina
             (atalho Alt+X). O Dossie de Investigacao funciona aqui normalmente.
           </div>

@@ -412,7 +412,7 @@ export const LiveSimulator: React.FC = () => {
                 ? 'bg-neutral-900 border-neutral-800 text-neutral-400' 
                 : 'bg-neutral-100 border-neutral-300 text-neutral-600'
             }`}>
-              Ambiente de Experimentação Controlada
+              Demonstração com páginas fictícias
             </div>
 
             <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-tight">
@@ -422,7 +422,7 @@ export const LiveSimulator: React.FC = () => {
             <p className={`text-sm mt-2 max-w-2xl leading-relaxed ${
               isDark ? 'text-neutral-400' : 'text-neutral-600'
             }`}>
-              Teste todas as ferramentas em 6 cenários web realistas. Realize varreduras, acione a Lupa Forense de 20x, gere laudos SHA-256 e teste o salto geométrico de origem.
+              Experimente o fluxo da extensão em 6 páginas fictícias montadas para esta demonstração: varredura, lupa de até 20x, SHA-256 e dossiê. Nos sites reais, instale a extensão.
             </p>
           </div>
 

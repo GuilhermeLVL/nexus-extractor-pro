@@ -2702,6 +2702,8 @@
   // ----------------------------------------------------
   let nexusLensHost = null;
   let nexusLensShadow = null;
+  // Shadow fechado: a pagina nao alcanca a UI do Lens. So os testes E2E (chrome.storage.local.nexus_e2e) usam modo aberto.
+  let nexusE2EMode = false;
   let isLensActive = false;
   let currentSelectionBox = null;
   let currentCroppedDataUrl = null;
@@ -2718,7 +2720,7 @@
     nexusLensHost.id = 'nexus-lens-host';
     nexusLensHost.style.cssText = 'all: initial !important; position: fixed !important; top: 0 !important; left: 0 !important; width: 0 !important; height: 0 !important; z-index: 2147483647 !important; pointer-events: none !important;';
 
-    nexusLensShadow = nexusLensHost.attachShadow({ mode: 'open' });
+    nexusLensShadow = nexusLensHost.attachShadow({ mode: nexusE2EMode ? 'open' : 'closed' });
 
     const style = document.createElement('style');
     style.textContent = `
@@ -3402,8 +3404,8 @@
       const reason = response?.error || 'Nenhuma resposta do serviço de investigação.';
       bodyEl.innerHTML = `
         <div style="padding: 14px; border-radius: 12px; background: rgba(239, 68, 68, 0.08); border: 1px solid rgba(239, 68, 68, 0.4); margin-bottom: 12px;">
-          <div style="font-size: 10px; font-weight: 700; color: #fca5a5; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 6px;">Investigação indisponível</div>
-          <div style="font-size: 12.5px; color: #fee2e2; line-height: 1.45; margin-bottom: 6px;">${escapeHtml(reason)}</div>
+          <div style="font-size: 10px; font-weight: 700; color: #f87171; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 6px;">Investigação indisponível</div>
+          <div style="font-size: 12.5px; color: #fafafa; line-height: 1.45; margin-bottom: 6px;">${escapeHtml(reason)}</div>
           <div style="font-size: 10px; font-family: monospace; color: #f87171;">Código: ${escapeHtml(code)}${response?.status ? ` · HTTP ${escapeHtml(response.status)}` : ''}</div>
           <div style="font-size: 11px; color: #d4d4d8; margin-top: 8px; line-height: 1.4;">Nenhum dado foi gerado localmente. Somente as dimensões do recorte (${escapeHtml(dims)}) são conhecidas.</div>
         </div>
@@ -3452,12 +3454,12 @@
       <div style="padding: 14px; border-radius: 12px; background: rgba(15, 23, 42, 0.6); border: 1px solid rgba(255,255,255,0.07); margin-bottom: 12px;">
         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; gap: 8px;">
           <span style="font-size: 11px; font-weight: 700; color: #fbbf24;">Linha do Tempo</span>
-          ${dossierData.earliestDateEstimate ? `<span style="font-size: 9px; padding: 2px 6px; border-radius: 4px; background: rgba(251, 191, 36, 0.18); color: #fde047; font-weight: 600;">${escapeHtml(dossierData.earliestDateEstimate)}</span>` : ''}
+          ${dossierData.earliestDateEstimate ? `<span style="font-size: 9px; padding: 2px 6px; border-radius: 4px; background: rgba(251, 191, 36, 0.18); color: #fbbf24; font-weight: 600;">${escapeHtml(dossierData.earliestDateEstimate)}</span>` : ''}
         </div>
         <div style="display: flex; flex-direction: column; gap: 8px;">
           ${timeline.map((t) => {
             const item = t && typeof t === 'object' ? t : {};
-            const dot = item.sourceType === 'original' ? '#10b981' : item.sourceType === 'viral' ? '#f59e0b' : '#fafafa';
+            const dot = item.sourceType === 'original' ? '#34d399' : item.sourceType === 'viral' ? '#fbbf24' : '#fafafa';
             const link = safeHttpUrl(item.url || item.sourceUrl);
             return `
             <div style="display: flex; gap: 8px; font-size: 11px; line-height: 1.4;">
@@ -3492,7 +3494,7 @@
 
     const commentsSection = comments.length > 0 ? `
       <div style="padding: 14px; border-radius: 12px; background: rgba(15, 23, 42, 0.6); border: 1px solid rgba(255,255,255,0.07); margin-bottom: 12px;">
-        <div style="font-size: 11px; font-weight: 700; color: #a5b4fc; margin-bottom: 8px;">Comentários Coletados</div>
+        <div style="font-size: 11px; font-weight: 700; color: #d4d4d8; margin-bottom: 8px;">Comentários Coletados</div>
         <div style="display: flex; flex-direction: column; gap: 8px;">
           ${comments.map((c) => {
             const item = c && typeof c === 'object' ? c : { text: c };
@@ -3523,7 +3525,7 @@
     const unavailableSection = unavailable.length > 0 ? `
       <div style="padding: 12px 14px; border-radius: 12px; background: rgba(251, 191, 36, 0.06); border: 1px solid rgba(251, 191, 36, 0.3); margin-bottom: 12px;">
         <div style="font-size: 10.5px; font-weight: 700; color: #fbbf24; margin-bottom: 6px;">Informações não disponíveis</div>
-        <ul style="margin: 0; padding-left: 16px; font-size: 10.5px; color: #fde68a; line-height: 1.45;">
+        <ul style="margin: 0; padding-left: 16px; font-size: 10.5px; color: #fbbf24; line-height: 1.45;">
           ${unavailable.map((u) => `<li>${escapeHtml(u)}</li>`).join('')}
         </ul>
       </div>` : '';
@@ -3925,7 +3927,8 @@
 
   // Initial preference check: stay completely dormant unless auto-load is specifically enabled
   if (typeof chrome !== 'undefined' && chrome.storage?.local) {
-    chrome.storage.local.get(['nexus_disabled', 'nexus_auto_load', 'nexus_mode_dock', 'nexus_mode_inline'], (res) => {
+    chrome.storage.local.get(['nexus_disabled', 'nexus_auto_load', 'nexus_mode_dock', 'nexus_mode_inline', 'nexus_e2e'], (res) => {
+      nexusE2EMode = res?.nexus_e2e === true;
       isExtensionDisabled = Boolean(res?.nexus_disabled);
       isAutoLoadEnabled = Boolean(res?.nexus_auto_load);
       if (res?.nexus_mode_dock !== undefined) isDockModeEnabled = Boolean(res.nexus_mode_dock);
@@ -4018,7 +4021,7 @@
             position: fixed !important;
             top: ${Math.max(10, rect.top - 38)}px !important;
             left: ${Math.max(10, rect.left + rect.width / 2 - 70)}px !important;
-            background: linear-gradient(135deg, #1e1b4b, #09090b) !important;
+            background: linear-gradient(135deg, #18181b, #09090b) !important;
             color: #fbbf24 !important;
             border: 1px solid rgba(251, 191, 36, 0.4) !important;
             padding: 5px 12px !important;
@@ -4089,7 +4092,7 @@
     const showFailure = (reason) => {
       document.documentElement.setAttribute('data-nexus-upload-error', reason);
       const box = document.createElement('div');
-      box.style.cssText = 'position:fixed!important;top:24px!important;left:50%!important;transform:translateX(-50%)!important;background:#450a0a!important;color:#fff!important;padding:10px 16px!important;border-radius:8px!important;font:600 12px -apple-system,Segoe UI,sans-serif!important;z-index:2147483647!important;border:1px solid rgba(248,113,113,.6)!important;max-width:90vw!important;';
+      box.style.cssText = 'position:fixed!important;top:24px!important;left:50%!important;transform:translateX(-50%)!important;background:#7f1d1d!important;color:#fff!important;padding:10px 16px!important;border-radius:8px!important;font:600 12px -apple-system,Segoe UI,sans-serif!important;z-index:2147483647!important;border:1px solid rgba(248,113,113,.6)!important;max-width:90vw!important;';
       box.textContent = `Nexus: ${reason}`;
       document.body.appendChild(box);
     };

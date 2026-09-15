@@ -25,6 +25,8 @@ export async function launch({ headed = false } = {}) {
   });
   let [sw] = context.serviceWorkers();
   if (!sw) sw = await context.waitForEvent('serviceworker', { timeout: 20000 });
+  // Gancho de teste: o Lens usa shadow DOM fechado; com nexus_e2e ele abre para os seletores dos testes.
+  await sw.evaluate(() => chrome.storage.local.set({ nexus_e2e: true }));
   return { context, sw };
 }
 

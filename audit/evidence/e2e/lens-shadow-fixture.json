@@ -1,0 +1,33 @@
+{
+  "runAt": "2026-09-15T02:00:56.485Z",
+  "checks": [
+    [
+      "1a host do Lens criado sem a flag",
+      true
+    ],
+    [
+      "1b shadowRoot inacessivel a pagina (closed)",
+      true
+    ],
+    [
+      "2a com nexus_e2e o shadow fica aberto",
+      true
+    ],
+    [
+      "2b shadow aberto contem a UI do Lens",
+      true
+    ]
+  ],
+  "details": {
+    "closed": {
+      "hostExists": true,
+      "shadowRootVisibleToPage": false,
+      "shadowChildren": 0
+    },
+    "open": {
+      "hostExists": true,
+      "shadowRootVisibleToPage": true,
+      "shadowChildren": 2
+    }
+  }
+}

@@ -435,6 +435,8 @@ async function main() {
   let [sw] = context.serviceWorkers();
   if (!sw) sw = await context.waitForEvent('serviceworker', { timeout: 20000 });
   console.log('[e2e] service worker:', sw.url());
+  // Gancho de teste: o Lens usa shadow DOM fechado; com nexus_e2e ele abre para os seletores abaixo.
+  await sw.evaluate(() => chrome.storage.local.set({ nexus_e2e: true }));
 
   const results = [];
   // E2E_ONLY=upload testa somente a busca reversa por upload (use com HEADED=1 para sites com verificacao anti-robo)

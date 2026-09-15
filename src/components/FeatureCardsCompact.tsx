@@ -20,7 +20,7 @@ export const FeatureCardsCompact: React.FC<FeatureCardsCompactProps> = ({
   const cards = [
     {
       title: 'Laboratório Interativo',
-      description: 'Teste cenários web reais, alterne parâmetros e observe o robô operar ao vivo.',
+      description: 'Experimente o fluxo em páginas fictícias de demonstração, sem instalar nada.',
       icon: Play,
       tag: 'Playground',
       miniVisual: (

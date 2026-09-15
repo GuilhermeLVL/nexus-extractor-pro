@@ -3,6 +3,26 @@
 @source "./**";
 @source "../components/**";
 
+/* Tokens de cor do DESIGN.md (openspec/changes/ui-tokens-and-honesty).
+   Uso: bg-nx-bg, text-nx-ink-muted, border-nx-border, text-nx-ok etc. */
+@theme {
+  --color-nx-bg: #09090b;
+  --color-nx-surface: #18181b;
+  --color-nx-surface-2: #27272a;
+  --color-nx-border: #3f3f46;
+  --color-nx-ink: #fafafa;
+  --color-nx-ink-soft: #d4d4d8;
+  --color-nx-ink-muted: #a1a1aa;
+  --color-nx-ink-subtle: #71717a;
+  --color-nx-accent: #fafafa;
+  --color-nx-danger: #f87171;
+  --color-nx-danger-bg: #7f1d1d;
+  --color-nx-warn: #fbbf24;
+  --color-nx-warn-bg: #78350f;
+  --color-nx-ok: #34d399;
+  --color-nx-ok-bg: #064e3b;
+}
+
 @layer base {
   :root {
     --font-display: 'Syne', sans-serif;
