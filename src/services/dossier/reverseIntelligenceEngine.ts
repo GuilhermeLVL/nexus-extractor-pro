@@ -30,6 +30,7 @@ import {
 import { queryEarliestArchiveSnapshot } from "./waybackArchiveService";
 import { scrapeForensicSource } from "./forensicSourceScraper";
 import { commonsFileNameFromUploadUrl, lookupCommonsBySha1, lookupCommonsByUploadUrl } from "./wikimediaCommonsService";
+import { diversifyBySite } from "./siteGrouping";
 
 const IMPORT_ENGINES = ["google_lens", "tineye", "yandex", "bing", "baidu", "lenso"] as const;
 export type UserProvidedUrl = string | { url: string; engine?: string };
@@ -369,7 +370,13 @@ export async function trackAppearancesAcrossWeb(
   const allCandidates = Array.from(candidates.values());
   const commonsUsages = allCandidates.filter((c) => c.source === "wikimedia_commons" && !c.knownDate);
   const enrichable = allCandidates.filter((c) => !(c.source === "wikimedia_commons" && !c.knownDate));
-  const targets = enrichable.slice(0, MAX_ENRICHED_CANDIDATES);
+  // Limite gasto alternando entre sites: 15 vagas cobrem o maximo de sites distintos (appearance-diversity-grouping).
+  // A pagina de captura (source_page) vem primeiro e sempre entra.
+  const targets = diversifyBySite(
+    [...enrichable.filter((c) => c.matchType === "source_page"), ...enrichable.filter((c) => c.matchType !== "source_page")],
+    (c) => c.url,
+    MAX_ENRICHED_CANDIDATES
+  );
   if (enrichable.length > targets.length) {
     unavailable.push({
       field: "enrichment_limit",

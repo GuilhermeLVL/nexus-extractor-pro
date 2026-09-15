@@ -1,5 +1,5 @@
 {
-  "runAt": "2026-09-15T04:28:10.287Z",
+  "runAt": "2026-09-15T14:21:59.590Z",
   "checks": [
     [
       "1 painel abre as 4 abas de busca",
@@ -45,7 +45,7 @@
     "buttonOnTineye": 1,
     "tineyeButtonText": "2 link(s) enviados ao painel de proveniencia",
     "importedFromTineye": {
-      "at": 1789446453793,
+      "at": 1789482083033,
       "engine": "tineye",
       "label": "TinEye",
       "links": [
@@ -58,10 +58,6 @@
     "importsAfterYandex": 1,
     "importSummary": "2 link(s) importado(s) do TinEye. Clique em Rastrear proveniencia para incluir no dossie. (2 no total)",
     "sources": [
-      {
-        "source": "found_via_tineye",
-        "text": "Encontrada por: Encontrada no TinEye pelo usuário"
-      },
       {
         "source": "found_via_tineye",
         "text": "Encontrada por: Encontrada no TinEye pelo usuário"

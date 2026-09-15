@@ -331,6 +331,8 @@ export interface NexusDossierV2 {
   markdownExecutiveReport: string;
   stats: {
     totalAppearancesFound: number;
+    /** Sites distintos entre as aparicoes externas (dominio registravel) */
+    distinctSites?: number;
     earliestAppearanceYear?: number;
     highestRelevanceScore: number;
     // Diz so se todas as fontes configuradas responderam; nao certifica ausencia de erro

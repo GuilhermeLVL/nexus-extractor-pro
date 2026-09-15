@@ -1,5 +1,5 @@
 {
-  "runAt": "2026-09-15T04:29:35.606Z",
+  "runAt": "2026-09-15T14:16:11.274Z",
   "steps": {
     "optionsShown": [
       "Texto da pagina: Apollo 8 – Wikipédia, a enciclopédia livre",
@@ -14,17 +14,21 @@
     "preselected": "Imagem 5: 500px-Apollo-8-patch.png?utm_source=pt.wikipedia.o",
     "imageOption": "Imagem 5: 500px-Apollo-8-patch.png?utm_source=pt.wikipedia.o",
     "commons": {
-      "ms": 10664,
+      "ms": 6579,
       "error": "",
       "origin": "Enviado ao Wikimedia Commons (prova o envio deste arquivo, não a criação da imagem)",
-      "sources": {
-        "wikimedia_commons": 51
-      }
+      "siteCount": "51 aparição(ões) externa(s) em 2 site(s) + página de origem da captura",
+      "groups": [
+        "wikipedia.org:51",
+        "wikimedia.org:1"
+      ],
+      "otherSourcesGroups": [],
+      "hiddenCount": "52 ocultada(s): família Wikipédia/Wikimedia e site da captura"
     },
     "engines": [
       {
-        "finalUrl": "https://www.google.com/sorry/index?continue=https://www.google.com/search%3Fvsrid%3DCLqM_e3biujgvQEQAhgBIiQyNzJhZWUwZS02M2Y5LTRhMTUtYjgwZS03ZjU3ZTg1MThkNTgygAEi",
-        "title": "https://www.google.com/search?vsrid=CLqM_e3biujgvQEQAhgBIiQyNzJhZWUwZS02M2Y5LTRhMTUtYjgwZS03ZjU3ZTg1MThkNTgygAEiAmNnKAhCcgoubGZlLWR1bW15Ojk1Y2YwZWM5LWJkNjctNDdlZS1hZDc4LTY2MjBhYWFiOGE0YxJACj4vYm5zL2NnL2JvcmcvY2cvYm5zL2xlbnMtZnJvbnRlbmQtYXBpL3Byb2QubGVucy1mcm9udGVuZC1hcGkvM1oECgJjZzjlitDc3--WAw&vsint=CAIqDAoCCAcSAggKGAEgATojChYNAAAAPxUAAAA_HQAAgD8lAACAPzABEPQDGKwDJQAAgD8&udm=26&lns_mode=un&source=lns.web.ukn&vsdim=500,428&gsessionid=x0T2P4UJ4aeTd6Fx1Gu54Yf5OHgZfBdyoLgE4BsQ_OZSaPBypsZnGw&lsessionid=q5fJeILQq4DRjkdW54u6NiB6medmI0izA-_gbF40zfSoTO1Hpcc7AQ&lns_surface=26&lns_vfs=e&sei=bsmoavrACZPL1sQP76qe8A4",
+        "finalUrl": "https://www.google.com/sorry/index?continue=https://www.google.com/search%3Fvsrid%3DCPCB2bOv0-6d7AEQAhgBIiQ3MjNmMGM5Ny0xZTQwLTRmMGUtOWExMC1iNTNkYjEyOTQ2OTYygQEi",
+        "title": "https://www.google.com/search?vsrid=CPCB2bOv0-6d7AEQAhgBIiQ3MjNmMGM5Ny0xZTQwLTRmMGUtOWExMC1iNTNkYjEyOTQ2OTYygQEiAmNnKBZCcwoubGZlLWR1bW15OjU1OGFjMzk2LTQ3MmYtNGRkMi04M2JiLTQ3M2RjMWYxMTM0NBJBCj8vYm5zL2NnL2JvcmcvY2cvYm5zL2xlbnMtZnJvbnRlbmQtYXBpL3Byb2QubGVucy1mcm9udGVuZC1hcGkvODBaBAoCY2c4ypmy6uLwlgM&vsint=CAIqDAoCCAcSAggKGAEgATojChYNAAAAPxUAAAA_HQAAgD8lAACAPzABEPQDGKwDJQAAgD8&udm=26&lns_mode=un&source=lns.web.ukn&vsdim=500,428&gsessionid=5udxJhmhWnOz7tdTHho-M_R56x93vY68yNAd2zO4I8GGvNEf3fFjvg&lsessionid=CgisFmG1KzD-32Qm1nG_py4EAWDxKyLevQEtpH_AuWD_vKSCCuPSSw&lns_surface=26&lns_vfs=e&sei=6FKpaofIBL3S1sQP7J3puAE",
         "hasButton": 0,
         "buttonText": "",
         "anchorsOnPage": 3
@@ -41,14 +45,14 @@
         "title": "Yandex Images: search for images",
         "hasButton": 1,
         "buttonText": "3 link(s) enviados ao painel de proveniencia (1 s)",
-        "anchorsOnPage": 76
+        "anchorsOnPage": 75
       },
       {
         "finalUrl": "https://www.bing.com/images?FORM=SBIRDI",
         "title": "Bing Images",
         "hasButton": 0,
         "buttonText": "",
-        "anchorsOnPage": 299
+        "anchorsOnPage": 298
       }
     ],
     "storedImports": [
@@ -75,14 +79,39 @@
     ],
     "importSummary": "3 link(s) importado(s) do Yandex. Clique em Rastrear proveniencia para incluir no dossie. (20 no total)",
     "withImports": {
-      "ms": 18745,
+      "ms": 19422,
       "error": "",
       "origin": "Enviado ao Wikimedia Commons (prova o envio deste arquivo, não a criação da imagem)",
-      "sources": {
-        "wikimedia_commons": 51,
-        "found_via_tineye": 10,
-        "found_via_yandex": 3
-      }
+      "siteCount": "64 aparição(ões) externa(s) em 13 site(s) + página de origem da captura",
+      "groups": [
+        "wikipedia.org:52",
+        "wikimedia.org:1",
+        "iz4fvw.net:1",
+        "keithlaney.net:1",
+        "blogspot.com:2",
+        "foxnews.com:1",
+        "alamy.com:1",
+        "estranky.cz:1",
+        "tecnoclasta.com:1",
+        "akkasee.com:1",
+        "vox.com:1",
+        "fayerwayer.com:1",
+        "shutterstock.com:1"
+      ],
+      "otherSourcesGroups": [
+        "iz4fvw.net:1",
+        "keithlaney.net:1",
+        "blogspot.com:2",
+        "foxnews.com:1",
+        "alamy.com:1",
+        "estranky.cz:1",
+        "tecnoclasta.com:1",
+        "akkasee.com:1",
+        "vox.com:1",
+        "fayerwayer.com:1",
+        "shutterstock.com:1"
+      ],
+      "hiddenCount": "53 ocultada(s): família Wikipédia/Wikimedia e site da captura"
     }
   }
 }

@@ -213,6 +213,9 @@ async function run() {
     check('importado: data da propria pagina aparece na aparicao', String(oldImported?.datePublished || '').startsWith('1999-01-01'), JSON.stringify(oldImported));
     check('importado: data antiga NAO vira origem (origem segue no Commons)', String(d?.originProvenance?.earliestDetectedDate).startsWith('2015-03-04'), JSON.stringify(d?.originProvenance));
     check('importado: nao marcado como aparicao externa mais antiga', !(d?.timelineOfAppearances || []).some((e: any) => e.url === 'https://blog.exemplo.test/tineye' && e.sourceType === 'origin'));
+    // commons.wikimedia.org + pt.wikipedia.org -> wikimedia.org e wikipedia.org; blog.exemplo.test -> exemplo.test
+    check('sites distintos contados por dominio registravel', d?.stats?.distinctSites === 3, String(d?.stats?.distinctSites));
+    check('relatorio Markdown informa os sites distintos', /em 3 site\(s\) distinto\(s\)/.test(d?.markdownExecutiveReport || ''));
     check('busca manual: links do TinEye e Lens ausentes para data: URL', d?.manualSearchLinks === undefined);
     check('sem chave SerpApi: nenhuma chamada ao serpapi.com', !calls.some((u) => u.includes('serpapi.com')));
     await srv.close();

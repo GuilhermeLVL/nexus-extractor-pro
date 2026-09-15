@@ -24,6 +24,7 @@ import {
 } from "../../types/dossier";
 import { sortWebAppearances, sortTimelineEvents } from "./dossierRankingService";
 import { dateConfidenceLabel, matchTypeLabel, isExternalAppearance } from "./dossierLabels";
+import { countDistinctSites } from "./siteGrouping";
 
 export interface SynthesizeDossierParams {
   target: DossierV2Target;
@@ -156,6 +157,9 @@ function generateMarkdownReport(
   lines.push("");
 
   lines.push(`## 3. Aparições externas`);
+  if (external.length > 0) {
+    lines.push(`*${external.length} aparição(ões) em ${countDistinctSites(external.map((a) => a.url))} site(s) distinto(s).*\n`);
+  }
   if (external.length === 0) {
     lines.push(`*Nenhuma aparição externa foi localizada nos provedores consultados.*`);
   } else {
@@ -268,6 +272,7 @@ export function synthesizeNexusDossierV2(params: SynthesizeDossierParams): Nexus
     markdownExecutiveReport,
     stats: {
       totalAppearancesFound: external.length,
+      distinctSites: countDistinctSites(external.map((a) => a.url)),
       earliestAppearanceYear: earliestYear,
       highestRelevanceScore,
       auditStatus: unavailable.length === 0 ? "all_sources_queried" : "partial_unverified",

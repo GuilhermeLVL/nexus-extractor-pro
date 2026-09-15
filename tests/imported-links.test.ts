@@ -32,5 +32,14 @@ check('duplicata entre buscadores conta uma vez', balanceImportedLinks([{ url: '
 check('entrada invalida ignorada', balanceImportedLinks([null as any, { url: 3 as any, engine: 'x' }]).length === 0);
 check('limite customizado', balanceImportedLinks([...tineye, ...yandex], 4).map((l) => l.engine).join(',') === 'tineye,yandex,tineye,yandex');
 
+// Diversificacao por site dentro do buscador (appearance-diversity-grouping)
+const tineyeSameSite = [
+  ...Array.from({ length: 6 }, (_, i) => ({ url: `http://www.mesic.estranky.cz/clanky/${i}`, engine: 'tineye' })),
+  { url: 'https://www.alamy.com/foto', engine: 'tineye' },
+  { url: 'https://en.wikipedia.org/wiki/Apollo_8', engine: 'tineye' },
+];
+const diverse = balanceImportedLinks(tineyeSameSite, 3);
+check('dentro do buscador, 3 vagas vao para 3 sites diferentes', new Set(diverse.map((l) => new URL(l.url).hostname.replace(/^www\./, '').split('.').slice(-2).join('.'))).size === 3, JSON.stringify(diverse));
+
 console.log(`RESULTADO: ${passed} passaram, ${failed} falharam`);
 if (failed > 0) process.exitCode = 1;
