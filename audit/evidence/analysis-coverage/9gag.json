@@ -2,36 +2,36 @@
  "site": "9gag",
  "url": "https://9gag.com/",
  "headed": false,
- "startedAt": "2026-09-15T01:32:34.097Z",
+ "startedAt": "2026-09-15T02:14:25.632Z",
  "errors": [],
  "timing": {
   "t0": {
-   "msAfterOpen": 2206,
+   "msAfterOpen": 3121,
    "forcedOk": true,
-   "syncCount": 42,
-   "badge": "43"
+   "syncCount": 46,
+   "badge": "48"
   },
   "t15idle": {
-   "passiveUnion": 43,
-   "appends": 1,
-   "appendItems": 1,
-   "badge": "43"
+   "passiveUnion": 48,
+   "appends": 2,
+   "appendItems": 2,
+   "badge": "48"
   },
   "afterScroll3": {
    "scrollY": 1800,
-   "passiveUnion": 47,
-   "appends": 2,
-   "appendItems": 5,
-   "badge": "47"
+   "passiveUnion": 54,
+   "appends": 4,
+   "appendItems": 8,
+   "badge": "54"
   },
   "final": {
-   "msAfterOpen": 45403,
-   "forcedUnion": 63,
+   "msAfterOpen": 46710,
+   "forcedUnion": 70,
    "syncs": 5,
-   "appends": 10,
-   "appendItems": 13,
-   "badge": "56",
-   "dockImgEls": 51
+   "appends": 11,
+   "appendItems": 15,
+   "badge": "63",
+   "dockImgEls": 58
   }
  },
  "positions": [
@@ -39,31 +39,97 @@
    "index": 0,
    "scrollY": 0,
    "scrollingTop": 0,
-   "docH": 4190,
+   "docH": 4229,
    "counters": {
-    "elementsWalked": 2352,
+    "elementsWalked": 2370,
     "shadowRootsOpen": 0,
     "pseudoUnknownSize": 0,
     "inlineSvgVisible": 0
    },
    "frames": [
     {
-     "url": "https://9df73273ac73c35e1223317a501bc67a.safeframe.googlesyndication.com/safeframe/1-0-45/html/container.html",
+     "url": "about:blank",
      "visible": true,
-     "sameOrigin": false,
+     "sameOrigin": true,
      "media": 0
     },
     {
-     "url": "https://s0.2mdn.net/dfp/220791/12458031/1764122939286/HouseAd_AllPotz_Nov2025_300x250/index_submit.html",
+     "url": "about:blank",
+     "visible": true,
+     "sameOrigin": true,
+     "media": 0
+    },
+    {
+     "url": "https://static.srvgl.com/pframe.html",
      "visible": true,
      "sameOrigin": false,
      "media": 1
     },
     {
-     "url": "https://9df73273ac73c35e1223317a501bc67a.safeframe.googlesyndication.com/safeframe/1-0-45/html/container.html",
+     "url": "about:blank",
+     "visible": true,
+     "sameOrigin": true,
+     "media": 0
+    },
+    {
+     "url": "https://cdn.hypr.mobi/p/g8njx6rvrj2byx?clicktag=https://googleads.g.doubleclick.net/dbm/clk%3Fsa%3DL%26ai%3DCPhMojamoapH2CYrVkPIPnfTGiQHQ26zSiQGY1K-Cz",
+     "visible": true,
+     "sameOrigin": false,
+     "media": 2
+    },
+    {
+     "url": "about:blank",
+     "visible": true,
+     "sameOrigin": true,
+     "media": 0
+    },
+    {
+     "url": "https://cdn.hypr.mobi/p/g8njx6rvrj2byx?clicktag=https://googleads.g.doubleclick.net/dbm/clk%3Fsa%3DL%26ai%3DC5Xj1jamoatW1CYGMoMAPwpWauQTQ26zSiQGY1K-Cz",
+     "visible": true,
+     "sameOrigin": false,
+     "media": 2
+    },
+    {
+     "url": "about:blank",
+     "visible": true,
+     "sameOrigin": true,
+     "media": 0
+    },
+    {
+     "url": "https://cdn.hypr.mobi/p/g8njx6rvrj2byx?clicktag=https://googleads.g.doubleclick.net/dbm/clk%3Fsa%3DL%26ai%3DCWm8sjamoatrEFam_odAPucnv6ATQ26zSiQGY1K-Cz",
+     "visible": true,
+     "sameOrigin": false,
+     "media": 2
+    },
+    {
+     "url": "https://cdn.hypr.mobi/p/g8njx6rvrj2byx?clicktag=https://googleads.g.doubleclick.net/dbm/clk%3Fsa%3DL%26ai%3DC-TTtjamoaqjJH6G8kPIPytiW6QnQ26zSiQGY1K-Cz",
+     "visible": true,
+     "sameOrigin": false,
+     "media": 2
+    },
+    {
+     "url": "https://cdn.hypr.mobi/p/g8njx6rvrj2byx?clicktag=https://googleads.g.doubleclick.net/dbm/clk%3Fsa%3DL%26ai%3DC_slJjamoauv_H_L96tkP2-q50QTQ26zSiQGY1K-Cz",
+     "visible": true,
+     "sameOrigin": false,
+     "media": 2
+    },
+    {
+     "url": "https://e08e6d935afe91b145ef1a9b3348ae0c.safeframe.googlesyndication.com/safeframe/1-0-45/html/container.html",
      "visible": true,
      "sameOrigin": false,
      "media": 0
+    },
+    {
+     "url": "https://e08e6d935afe91b145ef1a9b3348ae0c.safeframe.googlesyndication.com/safeframe/1-0-45/html/container.html",
+     "visible": true,
+     "sameOrigin": false,
+     "media": 0
+    },
+    {
+     "url": "https://s0.2mdn.net/dfp/220791/12458031/1783001522785/20260702_AceTrader_300x250_V1/index_submit.html",
+     "visible": true,
+     "sameOrigin": false,
+     "media": 1
     },
     {
      "url": "https://s0.2mdn.net/dfp/220791/12458031/1754008844508/index_300x600.html",
@@ -72,134 +138,7 @@
      "media": 1
     }
    ],
-   "capturedForced": 53,
-   "capturedPassive": 48,
-   "forcedOk": true,
-   "items": [
-    {
-     "nxcovId": "main-28",
-     "kind": "img",
-     "frame": "main",
-     "shadowDepth": 0,
-     "url": "https://img-9gag-fun.9cache.com/photo/avybGm5_460swp.webp",
-     "path": "div.post-container > div > div > a.badge-evt > div.image-post > picture > img",
-     "box": {
-      "x": 364,
-      "y": 302,
-      "w": 640,
-      "h": 536,
-      "elW": 640,
-      "elH": 536
-     },
-     "nexusId": "nexus-media-54",
-     "naturalWidth": 460,
-     "inPicture": true,
-     "matchedForced": "elementId",
-     "matchedPassive": "elementId",
-     "capturedItem": {
-      "src": "https://img-9gag-fun.9cache.com/photo/avybGm5_460swp.webp",
-      "originTag": "img",
-      "w": 460,
-      "h": 385
-     },
-     "dockHidden": null
-    },
-    {
-     "nxcovId": "frame73-4",
-     "kind": "img",
-     "frame": "iframe-cross",
-     "shadowDepth": 0,
-     "url": "https://s0.2mdn.net/dfp/220791/12458031/1764122939286/HouseAd_AllPotz_Nov2025_300x250/HouseAd_AllPotz_Nov2025_300x250.gif",
-     "path": "html > body > a > img",
-     "box": {
-      "x": 1048,
-      "y": 81,
-      "w": 300,
-      "h": 250,
-      "elW": 300,
-      "elH": 250
-     },
-     "nexusId": "nexus-media-0",
-     "naturalWidth": 300,
-     "inPicture": false,
-     "matchedForced": "exact",
-     "matchedPassive": "exact",
-     "capturedItem": {
-      "src": "https://s0.2mdn.net/dfp/220791/12458031/1764122939286/HouseAd_AllPotz_Nov2025_300x250/HouseAd_AllPotz_Nov2025_300x250.gif",
-      "originTag": "img",
-      "w": 300,
-      "h": 250
-     },
-     "dockHidden": null
-    },
-    {
-     "nxcovId": "frame75-4",
-     "kind": "img",
-     "frame": "iframe-cross",
-     "shadowDepth": 0,
-     "url": "https://s0.2mdn.net/dfp/220791/12458031/1754008844508/oldmeme300x600.gif",
-     "path": "html > body > a > img",
-     "box": {
-      "x": 1048,
-      "y": 354,
-      "w": 300,
-      "h": 546,
-      "elW": 300,
-      "elH": 600
-     },
-     "nexusId": "nexus-media-0",
-     "naturalWidth": 300,
-     "inPicture": false,
-     "matchedForced": "exact",
-     "matchedPassive": "exact",
-     "capturedItem": {
-      "src": "https://s0.2mdn.net/dfp/220791/12458031/1754008844508/oldmeme300x600.gif",
-      "originTag": "img",
-      "w": 300,
-      "h": 600
-     },
-     "dockHidden": null
-    }
-   ]
-  },
-  {
-   "index": 1,
-   "scrollY": 0,
-   "scrollingTop": 0,
-   "docH": 4190,
-   "counters": {
-    "elementsWalked": 2352,
-    "shadowRootsOpen": 0,
-    "pseudoUnknownSize": 0,
-    "inlineSvgVisible": 0
-   },
-   "frames": [
-    {
-     "url": "https://9df73273ac73c35e1223317a501bc67a.safeframe.googlesyndication.com/safeframe/1-0-45/html/container.html",
-     "visible": true,
-     "sameOrigin": false,
-     "media": 0
-    },
-    {
-     "url": "https://s0.2mdn.net/dfp/220791/12458031/1764122939286/HouseAd_AllPotz_Nov2025_300x250/index_submit.html",
-     "visible": true,
-     "sameOrigin": false,
-     "media": 1
-    },
-    {
-     "url": "https://9df73273ac73c35e1223317a501bc67a.safeframe.googlesyndication.com/safeframe/1-0-45/html/container.html",
-     "visible": true,
-     "sameOrigin": false,
-     "media": 0
-    },
-    {
-     "url": "https://s0.2mdn.net/dfp/220791/12458031/1754008844508/index_300x600.html",
-     "visible": true,
-     "sameOrigin": false,
-     "media": 1
-    }
-   ],
-   "capturedForced": 55,
+   "capturedForced": 59,
    "capturedPassive": 54,
    "forcedOk": true,
    "items": [
@@ -232,11 +171,309 @@
      "dockHidden": null
     },
     {
-     "nxcovId": "frame73-4",
+     "nxcovId": "frame24-8",
      "kind": "img",
      "frame": "iframe-cross",
      "shadowDepth": 0,
-     "url": "https://s0.2mdn.net/dfp/220791/12458031/1764122939286/HouseAd_AllPotz_Nov2025_300x250/HouseAd_AllPotz_Nov2025_300x250.gif",
+     "url": "https://s0.2mdn.net/simgad/10286828156268372378",
+     "path": "div > div > div#ad_unit > div#DfaVisibilityIdentifier_.GoogleActiveViewElement > div#gcc_jqmoasyWC_mn4dUPl76c.GoogleCreativeContainerC > a#img_anch_CMyV16nB75YDFfl > img",
+     "box": {
+      "x": 8,
+      "y": 88,
+      "w": 292,
+      "h": 242,
+      "elW": 300,
+      "elH": 250
+     },
+     "nexusId": "nexus-media-0",
+     "naturalWidth": 300,
+     "inPicture": false,
+     "matchedForced": "exact",
+     "matchedPassive": "exact",
+     "capturedItem": {
+      "src": "https://s0.2mdn.net/simgad/10286828156268372378",
+      "originTag": "img",
+      "w": 300,
+      "h": 250
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "frame27-6",
+     "kind": "canvas",
+     "frame": "iframe-cross",
+     "shadowDepth": 0,
+     "url": "",
+     "path": "div > div.ttm-render > div > div > div.maplibregl-map > div.maplibregl-canvas-contai > canvas.maplibregl-canvas",
+     "box": {
+      "x": 0,
+      "y": 60,
+      "w": 300,
+      "h": 250,
+      "elW": 300,
+      "elH": 250
+     },
+     "nexusId": "nexus-media-2",
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://miscmedia-9gag-fun.9cache.com/images/thumbnail-facebook/1689047923.2968_PeDUbu_100x100.jpg",
+      "originTag": "img",
+      "w": 100,
+      "h": 100
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "frame27-8",
+     "kind": "bg",
+     "frame": "iframe-cross",
+     "shadowDepth": 0,
+     "url": "https://media.hypr.mobi/uploads/268c97b7-fe48-4911-877b-2fe3a6ee1f12/bf76d550-1b5e-4360-b6bf-8e0519f12190.webp",
+     "path": "html.__variable_b22c60 > body > div > div.ttm-render > a > div",
+     "box": {
+      "x": 0,
+      "y": 60,
+      "w": 286,
+      "h": 250,
+      "elW": 300,
+      "elH": 250
+     },
+     "nexusId": "nexus-media-4",
+     "tag": "DIV",
+     "bgValue": "url(\"https://media.hypr.mobi/uploads/268c97b7-fe48-4911-877b-2fe3a6ee1f12/bf76d550-1b5e-4360-b6bf-8e0519f12190.webp\")",
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://miscmedia-9gag-fun.9cache.com/img/9gag.png",
+      "originTag": "img",
+      "w": 512,
+      "h": 512
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "frame31-6",
+     "kind": "canvas",
+     "frame": "iframe-cross",
+     "shadowDepth": 0,
+     "url": "",
+     "path": "div > div.ttm-render > div > div > div.maplibregl-map > div.maplibregl-canvas-contai > canvas.maplibregl-canvas",
+     "box": {
+      "x": 0,
+      "y": 40,
+      "w": 300,
+      "h": 250,
+      "elW": 300,
+      "elH": 250
+     },
+     "nexusId": "nexus-media-2",
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://miscmedia-9gag-fun.9cache.com/images/thumbnail-facebook/1689047923.2968_PeDUbu_100x100.jpg",
+      "originTag": "img",
+      "w": 100,
+      "h": 100
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "frame31-8",
+     "kind": "bg",
+     "frame": "iframe-cross",
+     "shadowDepth": 0,
+     "url": "https://media.hypr.mobi/uploads/268c97b7-fe48-4911-877b-2fe3a6ee1f12/bf76d550-1b5e-4360-b6bf-8e0519f12190.webp",
+     "path": "html.__variable_b22c60 > body > div > div.ttm-render > a > div",
+     "box": {
+      "x": 0,
+      "y": 40,
+      "w": 300,
+      "h": 250,
+      "elW": 300,
+      "elH": 250
+     },
+     "nexusId": "nexus-media-4",
+     "tag": "DIV",
+     "bgValue": "url(\"https://media.hypr.mobi/uploads/268c97b7-fe48-4911-877b-2fe3a6ee1f12/bf76d550-1b5e-4360-b6bf-8e0519f12190.webp\")",
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://miscmedia-9gag-fun.9cache.com/img/9gag.png",
+      "originTag": "img",
+      "w": 512,
+      "h": 512
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "frame34-6",
+     "kind": "canvas",
+     "frame": "iframe-cross",
+     "shadowDepth": 0,
+     "url": "",
+     "path": "div > div.ttm-render > div > div > div.maplibregl-map > div.maplibregl-canvas-contai > canvas.maplibregl-canvas",
+     "box": {
+      "x": 0,
+      "y": 100,
+      "w": 300,
+      "h": 250,
+      "elW": 300,
+      "elH": 250
+     },
+     "nexusId": "nexus-media-2",
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://miscmedia-9gag-fun.9cache.com/images/thumbnail-facebook/1689047923.2968_PeDUbu_100x100.jpg",
+      "originTag": "img",
+      "w": 100,
+      "h": 100
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "frame34-8",
+     "kind": "bg",
+     "frame": "iframe-cross",
+     "shadowDepth": 0,
+     "url": "https://media.hypr.mobi/uploads/268c97b7-fe48-4911-877b-2fe3a6ee1f12/bf76d550-1b5e-4360-b6bf-8e0519f12190.webp",
+     "path": "html.__variable_b22c60 > body > div > div.ttm-render > a > div",
+     "box": {
+      "x": 0,
+      "y": 100,
+      "w": 300,
+      "h": 250,
+      "elW": 300,
+      "elH": 250
+     },
+     "nexusId": "nexus-media-4",
+     "tag": "DIV",
+     "bgValue": "url(\"https://media.hypr.mobi/uploads/268c97b7-fe48-4911-877b-2fe3a6ee1f12/bf76d550-1b5e-4360-b6bf-8e0519f12190.webp\")",
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://miscmedia-9gag-fun.9cache.com/img/9gag.png",
+      "originTag": "img",
+      "w": 512,
+      "h": 512
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "frame38-6",
+     "kind": "canvas",
+     "frame": "iframe-cross",
+     "shadowDepth": 0,
+     "url": "",
+     "path": "div > div.ttm-render > div > div > div.maplibregl-map > div.maplibregl-canvas-contai > canvas.maplibregl-canvas",
+     "box": {
+      "x": 0,
+      "y": 120,
+      "w": 300,
+      "h": 250,
+      "elW": 300,
+      "elH": 250
+     },
+     "nexusId": "nexus-media-2",
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://miscmedia-9gag-fun.9cache.com/images/thumbnail-facebook/1689047923.2968_PeDUbu_100x100.jpg",
+      "originTag": "img",
+      "w": 100,
+      "h": 100
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "frame38-8",
+     "kind": "bg",
+     "frame": "iframe-cross",
+     "shadowDepth": 0,
+     "url": "https://media.hypr.mobi/uploads/268c97b7-fe48-4911-877b-2fe3a6ee1f12/bf76d550-1b5e-4360-b6bf-8e0519f12190.webp",
+     "path": "html.__variable_b22c60 > body > div > div.ttm-render > a > div",
+     "box": {
+      "x": 0,
+      "y": 120,
+      "w": 297,
+      "h": 250,
+      "elW": 300,
+      "elH": 250
+     },
+     "nexusId": "nexus-media-4",
+     "tag": "DIV",
+     "bgValue": "url(\"https://media.hypr.mobi/uploads/268c97b7-fe48-4911-877b-2fe3a6ee1f12/bf76d550-1b5e-4360-b6bf-8e0519f12190.webp\")",
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://miscmedia-9gag-fun.9cache.com/img/9gag.png",
+      "originTag": "img",
+      "w": 512,
+      "h": 512
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "frame42-6",
+     "kind": "canvas",
+     "frame": "iframe-cross",
+     "shadowDepth": 0,
+     "url": "",
+     "path": "div > div.ttm-render > div > div > div.maplibregl-map > div.maplibregl-canvas-contai > canvas.maplibregl-canvas",
+     "box": {
+      "x": 0,
+      "y": 140,
+      "w": 300,
+      "h": 250,
+      "elW": 300,
+      "elH": 250
+     },
+     "nexusId": "nexus-media-2",
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://miscmedia-9gag-fun.9cache.com/images/thumbnail-facebook/1689047923.2968_PeDUbu_100x100.jpg",
+      "originTag": "img",
+      "w": 100,
+      "h": 100
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "frame42-8",
+     "kind": "bg",
+     "frame": "iframe-cross",
+     "shadowDepth": 0,
+     "url": "https://media.hypr.mobi/uploads/268c97b7-fe48-4911-877b-2fe3a6ee1f12/bf76d550-1b5e-4360-b6bf-8e0519f12190.webp",
+     "path": "html.__variable_b22c60 > body > div > div.ttm-render > a > div",
+     "box": {
+      "x": 0,
+      "y": 140,
+      "w": 268,
+      "h": 250,
+      "elW": 300,
+      "elH": 250
+     },
+     "nexusId": "nexus-media-4",
+     "tag": "DIV",
+     "bgValue": "url(\"https://media.hypr.mobi/uploads/268c97b7-fe48-4911-877b-2fe3a6ee1f12/bf76d550-1b5e-4360-b6bf-8e0519f12190.webp\")",
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://miscmedia-9gag-fun.9cache.com/img/9gag.png",
+      "originTag": "img",
+      "w": 512,
+      "h": 512
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "frame152-4",
+     "kind": "img",
+     "frame": "iframe-cross",
+     "shadowDepth": 0,
+     "url": "https://s0.2mdn.net/dfp/220791/12458031/1783001522785/20260702_AceTrader_300x250_V1/20260702_300x250_v1.png",
      "path": "html > body > a > img",
      "box": {
       "x": 1048,
@@ -252,7 +489,7 @@
      "matchedForced": "exact",
      "matchedPassive": "exact",
      "capturedItem": {
-      "src": "https://s0.2mdn.net/dfp/220791/12458031/1764122939286/HouseAd_AllPotz_Nov2025_300x250/HouseAd_AllPotz_Nov2025_300x250.gif",
+      "src": "https://s0.2mdn.net/dfp/220791/12458031/1783001522785/20260702_AceTrader_300x250_V1/20260702_300x250_v1.png",
       "originTag": "img",
       "w": 300,
       "h": 250
@@ -260,7 +497,498 @@
      "dockHidden": null
     },
     {
-     "nxcovId": "frame75-4",
+     "nxcovId": "frame153-4",
+     "kind": "img",
+     "frame": "iframe-cross",
+     "shadowDepth": 0,
+     "url": "https://s0.2mdn.net/dfp/220791/12458031/1754008844508/oldmeme300x600.gif",
+     "path": "html > body > a > img",
+     "box": {
+      "x": 1048,
+      "y": 354,
+      "w": 300,
+      "h": 546,
+      "elW": 300,
+      "elH": 600
+     },
+     "nexusId": "nexus-media-0",
+     "naturalWidth": 300,
+     "inPicture": false,
+     "matchedForced": "exact",
+     "matchedPassive": "exact",
+     "capturedItem": {
+      "src": "https://s0.2mdn.net/dfp/220791/12458031/1754008844508/oldmeme300x600.gif",
+      "originTag": "img",
+      "w": 300,
+      "h": 600
+     },
+     "dockHidden": null
+    }
+   ]
+  },
+  {
+   "index": 1,
+   "scrollY": 0,
+   "scrollingTop": 0,
+   "docH": 4229,
+   "counters": {
+    "elementsWalked": 2370,
+    "shadowRootsOpen": 0,
+    "pseudoUnknownSize": 0,
+    "inlineSvgVisible": 0
+   },
+   "frames": [
+    {
+     "url": "about:blank",
+     "visible": true,
+     "sameOrigin": true,
+     "media": 0
+    },
+    {
+     "url": "about:blank",
+     "visible": true,
+     "sameOrigin": true,
+     "media": 0
+    },
+    {
+     "url": "https://static.srvgl.com/pframe.html",
+     "visible": true,
+     "sameOrigin": false,
+     "media": 1
+    },
+    {
+     "url": "about:blank",
+     "visible": true,
+     "sameOrigin": true,
+     "media": 0
+    },
+    {
+     "url": "https://cdn.hypr.mobi/p/g8njx6rvrj2byx?clicktag=https://googleads.g.doubleclick.net/dbm/clk%3Fsa%3DL%26ai%3DCPhMojamoapH2CYrVkPIPnfTGiQHQ26zSiQGY1K-Cz",
+     "visible": true,
+     "sameOrigin": false,
+     "media": 2
+    },
+    {
+     "url": "about:blank",
+     "visible": true,
+     "sameOrigin": true,
+     "media": 0
+    },
+    {
+     "url": "https://cdn.hypr.mobi/p/g8njx6rvrj2byx?clicktag=https://googleads.g.doubleclick.net/dbm/clk%3Fsa%3DL%26ai%3DC5Xj1jamoatW1CYGMoMAPwpWauQTQ26zSiQGY1K-Cz",
+     "visible": true,
+     "sameOrigin": false,
+     "media": 2
+    },
+    {
+     "url": "about:blank",
+     "visible": true,
+     "sameOrigin": true,
+     "media": 0
+    },
+    {
+     "url": "https://cdn.hypr.mobi/p/g8njx6rvrj2byx?clicktag=https://googleads.g.doubleclick.net/dbm/clk%3Fsa%3DL%26ai%3DCWm8sjamoatrEFam_odAPucnv6ATQ26zSiQGY1K-Cz",
+     "visible": true,
+     "sameOrigin": false,
+     "media": 2
+    },
+    {
+     "url": "https://cdn.hypr.mobi/p/g8njx6rvrj2byx?clicktag=https://googleads.g.doubleclick.net/dbm/clk%3Fsa%3DL%26ai%3DC-TTtjamoaqjJH6G8kPIPytiW6QnQ26zSiQGY1K-Cz",
+     "visible": true,
+     "sameOrigin": false,
+     "media": 2
+    },
+    {
+     "url": "https://cdn.hypr.mobi/p/g8njx6rvrj2byx?clicktag=https://googleads.g.doubleclick.net/dbm/clk%3Fsa%3DL%26ai%3DC_slJjamoauv_H_L96tkP2-q50QTQ26zSiQGY1K-Cz",
+     "visible": true,
+     "sameOrigin": false,
+     "media": 2
+    },
+    {
+     "url": "https://e08e6d935afe91b145ef1a9b3348ae0c.safeframe.googlesyndication.com/safeframe/1-0-45/html/container.html",
+     "visible": true,
+     "sameOrigin": false,
+     "media": 0
+    },
+    {
+     "url": "https://e08e6d935afe91b145ef1a9b3348ae0c.safeframe.googlesyndication.com/safeframe/1-0-45/html/container.html",
+     "visible": true,
+     "sameOrigin": false,
+     "media": 0
+    },
+    {
+     "url": "https://s0.2mdn.net/dfp/220791/12458031/1783001522785/20260702_AceTrader_300x250_V1/index_submit.html",
+     "visible": true,
+     "sameOrigin": false,
+     "media": 1
+    },
+    {
+     "url": "https://s0.2mdn.net/dfp/220791/12458031/1754008844508/index_300x600.html",
+     "visible": true,
+     "sameOrigin": false,
+     "media": 1
+    }
+   ],
+   "capturedForced": 63,
+   "capturedPassive": 60,
+   "forcedOk": true,
+   "items": [
+    {
+     "nxcovId": "main-28",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://img-9gag-fun.9cache.com/photo/avybGm5_460swp.webp",
+     "path": "div.post-container > div > div > a.badge-evt > div.image-post > picture > img",
+     "box": {
+      "x": 364,
+      "y": 302,
+      "w": 640,
+      "h": 536,
+      "elW": 640,
+      "elH": 536
+     },
+     "nexusId": "nexus-media-54",
+     "naturalWidth": 460,
+     "inPicture": true,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://img-9gag-fun.9cache.com/photo/avybGm5_460swp.webp",
+      "originTag": "img",
+      "w": 460,
+      "h": 385
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "frame24-8",
+     "kind": "img",
+     "frame": "iframe-cross",
+     "shadowDepth": 0,
+     "url": "https://s0.2mdn.net/simgad/10286828156268372378",
+     "path": "div > div > div#ad_unit > div#DfaVisibilityIdentifier_.GoogleActiveViewElement > div#gcc_jqmoasyWC_mn4dUPl76c.GoogleCreativeContainerC > a#img_anch_CMyV16nB75YDFfl > img",
+     "box": {
+      "x": 8,
+      "y": 88,
+      "w": 292,
+      "h": 242,
+      "elW": 300,
+      "elH": 250
+     },
+     "nexusId": "nexus-media-0",
+     "naturalWidth": 300,
+     "inPicture": false,
+     "matchedForced": "exact",
+     "matchedPassive": "exact",
+     "capturedItem": {
+      "src": "https://s0.2mdn.net/simgad/10286828156268372378",
+      "originTag": "img",
+      "w": 300,
+      "h": 250
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "frame27-6",
+     "kind": "canvas",
+     "frame": "iframe-cross",
+     "shadowDepth": 0,
+     "url": "",
+     "path": "div > div.ttm-render > div > div > div.maplibregl-map > div.maplibregl-canvas-contai > canvas.maplibregl-canvas",
+     "box": {
+      "x": 0,
+      "y": 60,
+      "w": 300,
+      "h": 250,
+      "elW": 300,
+      "elH": 250
+     },
+     "nexusId": "nexus-media-2",
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://miscmedia-9gag-fun.9cache.com/images/thumbnail-facebook/1689047923.2968_PeDUbu_100x100.jpg",
+      "originTag": "img",
+      "w": 100,
+      "h": 100
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "frame27-8",
+     "kind": "bg",
+     "frame": "iframe-cross",
+     "shadowDepth": 0,
+     "url": "https://media.hypr.mobi/uploads/268c97b7-fe48-4911-877b-2fe3a6ee1f12/bf76d550-1b5e-4360-b6bf-8e0519f12190.webp",
+     "path": "html.__variable_b22c60 > body > div > div.ttm-render > a > div",
+     "box": {
+      "x": 0,
+      "y": 60,
+      "w": 299,
+      "h": 250,
+      "elW": 300,
+      "elH": 250
+     },
+     "nexusId": "nexus-media-4",
+     "tag": "DIV",
+     "bgValue": "url(\"https://media.hypr.mobi/uploads/268c97b7-fe48-4911-877b-2fe3a6ee1f12/bf76d550-1b5e-4360-b6bf-8e0519f12190.webp\")",
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://miscmedia-9gag-fun.9cache.com/img/9gag.png",
+      "originTag": "img",
+      "w": 512,
+      "h": 512
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "frame31-6",
+     "kind": "canvas",
+     "frame": "iframe-cross",
+     "shadowDepth": 0,
+     "url": "",
+     "path": "div > div.ttm-render > div > div > div.maplibregl-map > div.maplibregl-canvas-contai > canvas.maplibregl-canvas",
+     "box": {
+      "x": 0,
+      "y": 40,
+      "w": 300,
+      "h": 250,
+      "elW": 300,
+      "elH": 250
+     },
+     "nexusId": "nexus-media-2",
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://miscmedia-9gag-fun.9cache.com/images/thumbnail-facebook/1689047923.2968_PeDUbu_100x100.jpg",
+      "originTag": "img",
+      "w": 100,
+      "h": 100
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "frame31-8",
+     "kind": "bg",
+     "frame": "iframe-cross",
+     "shadowDepth": 0,
+     "url": "https://media.hypr.mobi/uploads/268c97b7-fe48-4911-877b-2fe3a6ee1f12/bf76d550-1b5e-4360-b6bf-8e0519f12190.webp",
+     "path": "html.__variable_b22c60 > body > div > div.ttm-render > a > div",
+     "box": {
+      "x": 0,
+      "y": 40,
+      "w": 272,
+      "h": 250,
+      "elW": 300,
+      "elH": 250
+     },
+     "nexusId": "nexus-media-4",
+     "tag": "DIV",
+     "bgValue": "url(\"https://media.hypr.mobi/uploads/268c97b7-fe48-4911-877b-2fe3a6ee1f12/bf76d550-1b5e-4360-b6bf-8e0519f12190.webp\")",
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://miscmedia-9gag-fun.9cache.com/img/9gag.png",
+      "originTag": "img",
+      "w": 512,
+      "h": 512
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "frame34-6",
+     "kind": "canvas",
+     "frame": "iframe-cross",
+     "shadowDepth": 0,
+     "url": "",
+     "path": "div > div.ttm-render > div > div > div.maplibregl-map > div.maplibregl-canvas-contai > canvas.maplibregl-canvas",
+     "box": {
+      "x": 0,
+      "y": 100,
+      "w": 300,
+      "h": 250,
+      "elW": 300,
+      "elH": 250
+     },
+     "nexusId": "nexus-media-2",
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://miscmedia-9gag-fun.9cache.com/images/thumbnail-facebook/1689047923.2968_PeDUbu_100x100.jpg",
+      "originTag": "img",
+      "w": 100,
+      "h": 100
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "frame34-8",
+     "kind": "bg",
+     "frame": "iframe-cross",
+     "shadowDepth": 0,
+     "url": "https://media.hypr.mobi/uploads/268c97b7-fe48-4911-877b-2fe3a6ee1f12/bf76d550-1b5e-4360-b6bf-8e0519f12190.webp",
+     "path": "html.__variable_b22c60 > body > div > div.ttm-render > a > div",
+     "box": {
+      "x": 0,
+      "y": 100,
+      "w": 276,
+      "h": 250,
+      "elW": 300,
+      "elH": 250
+     },
+     "nexusId": "nexus-media-4",
+     "tag": "DIV",
+     "bgValue": "url(\"https://media.hypr.mobi/uploads/268c97b7-fe48-4911-877b-2fe3a6ee1f12/bf76d550-1b5e-4360-b6bf-8e0519f12190.webp\")",
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://miscmedia-9gag-fun.9cache.com/img/9gag.png",
+      "originTag": "img",
+      "w": 512,
+      "h": 512
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "frame38-6",
+     "kind": "canvas",
+     "frame": "iframe-cross",
+     "shadowDepth": 0,
+     "url": "",
+     "path": "div > div.ttm-render > div > div > div.maplibregl-map > div.maplibregl-canvas-contai > canvas.maplibregl-canvas",
+     "box": {
+      "x": 0,
+      "y": 120,
+      "w": 300,
+      "h": 250,
+      "elW": 300,
+      "elH": 250
+     },
+     "nexusId": "nexus-media-2",
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://miscmedia-9gag-fun.9cache.com/images/thumbnail-facebook/1689047923.2968_PeDUbu_100x100.jpg",
+      "originTag": "img",
+      "w": 100,
+      "h": 100
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "frame38-8",
+     "kind": "bg",
+     "frame": "iframe-cross",
+     "shadowDepth": 0,
+     "url": "https://media.hypr.mobi/uploads/268c97b7-fe48-4911-877b-2fe3a6ee1f12/bf76d550-1b5e-4360-b6bf-8e0519f12190.webp",
+     "path": "html.__variable_b22c60 > body > div > div.ttm-render > a > div",
+     "box": {
+      "x": 0,
+      "y": 120,
+      "w": 289,
+      "h": 250,
+      "elW": 300,
+      "elH": 250
+     },
+     "nexusId": "nexus-media-4",
+     "tag": "DIV",
+     "bgValue": "url(\"https://media.hypr.mobi/uploads/268c97b7-fe48-4911-877b-2fe3a6ee1f12/bf76d550-1b5e-4360-b6bf-8e0519f12190.webp\")",
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://miscmedia-9gag-fun.9cache.com/img/9gag.png",
+      "originTag": "img",
+      "w": 512,
+      "h": 512
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "frame42-6",
+     "kind": "canvas",
+     "frame": "iframe-cross",
+     "shadowDepth": 0,
+     "url": "",
+     "path": "div > div.ttm-render > div > div > div.maplibregl-map > div.maplibregl-canvas-contai > canvas.maplibregl-canvas",
+     "box": {
+      "x": 0,
+      "y": 140,
+      "w": 300,
+      "h": 250,
+      "elW": 300,
+      "elH": 250
+     },
+     "nexusId": "nexus-media-2",
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://miscmedia-9gag-fun.9cache.com/images/thumbnail-facebook/1689047923.2968_PeDUbu_100x100.jpg",
+      "originTag": "img",
+      "w": 100,
+      "h": 100
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "frame42-8",
+     "kind": "bg",
+     "frame": "iframe-cross",
+     "shadowDepth": 0,
+     "url": "https://media.hypr.mobi/uploads/268c97b7-fe48-4911-877b-2fe3a6ee1f12/bf76d550-1b5e-4360-b6bf-8e0519f12190.webp",
+     "path": "html.__variable_b22c60 > body > div > div.ttm-render > a > div",
+     "box": {
+      "x": 0,
+      "y": 140,
+      "w": 300,
+      "h": 250,
+      "elW": 300,
+      "elH": 250
+     },
+     "nexusId": "nexus-media-4",
+     "tag": "DIV",
+     "bgValue": "url(\"https://media.hypr.mobi/uploads/268c97b7-fe48-4911-877b-2fe3a6ee1f12/bf76d550-1b5e-4360-b6bf-8e0519f12190.webp\")",
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://miscmedia-9gag-fun.9cache.com/img/9gag.png",
+      "originTag": "img",
+      "w": 512,
+      "h": 512
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "frame152-4",
+     "kind": "img",
+     "frame": "iframe-cross",
+     "shadowDepth": 0,
+     "url": "https://s0.2mdn.net/dfp/220791/12458031/1783001522785/20260702_AceTrader_300x250_V1/20260702_300x250_v1.png",
+     "path": "html > body > a > img",
+     "box": {
+      "x": 1048,
+      "y": 81,
+      "w": 300,
+      "h": 250,
+      "elW": 300,
+      "elH": 250
+     },
+     "nexusId": "nexus-media-0",
+     "naturalWidth": 300,
+     "inPicture": false,
+     "matchedForced": "exact",
+     "matchedPassive": "exact",
+     "capturedItem": {
+      "src": "https://s0.2mdn.net/dfp/220791/12458031/1783001522785/20260702_AceTrader_300x250_V1/20260702_300x250_v1.png",
+      "originTag": "img",
+      "w": 300,
+      "h": 250
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "frame153-4",
      "kind": "img",
      "frame": "iframe-cross",
      "shadowDepth": 0,
@@ -293,24 +1021,88 @@
    "index": 2,
    "scrollY": 900,
    "scrollingTop": 900,
-   "docH": 6740,
+   "docH": 7746,
    "counters": {
-    "elementsWalked": 2748,
+    "elementsWalked": 2935,
     "shadowRootsOpen": 0,
     "pseudoUnknownSize": 0,
     "inlineSvgVisible": 0
    },
    "frames": [
     {
-     "url": "https://9df73273ac73c35e1223317a501bc67a.safeframe.googlesyndication.com/safeframe/1-0-45/html/container.html",
-     "error": "frame.frameElement: Frame has been detached."
+     "url": "about:blank",
+     "visible": true,
+     "sameOrigin": true,
+     "media": 0
     },
     {
-     "url": "https://s0.2mdn.net/dfp/220791/12458031/1764122939286/HouseAd_AllPotz_Nov2025_300x250/index_submit.html",
-     "error": "frame.frameElement: Frame has been detached."
+     "url": "about:blank",
+     "visible": true,
+     "sameOrigin": true,
+     "media": 0
     },
     {
-     "url": "https://9df73273ac73c35e1223317a501bc67a.safeframe.googlesyndication.com/safeframe/1-0-45/html/container.html",
+     "url": "https://static.srvgl.com/pframe.html",
+     "visible": true,
+     "sameOrigin": false,
+     "media": 1
+    },
+    {
+     "url": "about:blank",
+     "visible": true,
+     "sameOrigin": true,
+     "media": 0
+    },
+    {
+     "url": "https://cdn.hypr.mobi/p/g8njx6rvrj2byx?clicktag=https://googleads.g.doubleclick.net/dbm/clk%3Fsa%3DL%26ai%3DCPhMojamoapH2CYrVkPIPnfTGiQHQ26zSiQGY1K-Cz",
+     "visible": true,
+     "sameOrigin": false,
+     "media": 2
+    },
+    {
+     "url": "about:blank",
+     "visible": true,
+     "sameOrigin": true,
+     "media": 0
+    },
+    {
+     "url": "https://cdn.hypr.mobi/p/g8njx6rvrj2byx?clicktag=https://googleads.g.doubleclick.net/dbm/clk%3Fsa%3DL%26ai%3DC5Xj1jamoatW1CYGMoMAPwpWauQTQ26zSiQGY1K-Cz",
+     "visible": true,
+     "sameOrigin": false,
+     "media": 2
+    },
+    {
+     "url": "about:blank",
+     "visible": true,
+     "sameOrigin": true,
+     "media": 0
+    },
+    {
+     "url": "https://cdn.hypr.mobi/p/g8njx6rvrj2byx?clicktag=https://googleads.g.doubleclick.net/dbm/clk%3Fsa%3DL%26ai%3DCWm8sjamoatrEFam_odAPucnv6ATQ26zSiQGY1K-Cz",
+     "visible": true,
+     "sameOrigin": false,
+     "media": 2
+    },
+    {
+     "url": "https://cdn.hypr.mobi/p/g8njx6rvrj2byx?clicktag=https://googleads.g.doubleclick.net/dbm/clk%3Fsa%3DL%26ai%3DC-TTtjamoaqjJH6G8kPIPytiW6QnQ26zSiQGY1K-Cz",
+     "visible": true,
+     "sameOrigin": false,
+     "media": 2
+    },
+    {
+     "url": "https://cdn.hypr.mobi/p/g8njx6rvrj2byx?clicktag=https://googleads.g.doubleclick.net/dbm/clk%3Fsa%3DL%26ai%3DC_slJjamoauv_H_L96tkP2-q50QTQ26zSiQGY1K-Cz",
+     "visible": true,
+     "sameOrigin": false,
+     "media": 2
+    },
+    {
+     "url": "https://e08e6d935afe91b145ef1a9b3348ae0c.safeframe.googlesyndication.com/safeframe/1-0-45/html/container.html",
+     "visible": true,
+     "sameOrigin": false,
+     "media": 0
+    },
+    {
+     "url": "https://e08e6d935afe91b145ef1a9b3348ae0c.safeframe.googlesyndication.com/safeframe/1-0-45/html/container.html",
      "visible": true,
      "sameOrigin": false,
      "media": 0
@@ -320,10 +1112,16 @@
      "visible": true,
      "sameOrigin": false,
      "media": 1
+    },
+    {
+     "url": "https://s0.2mdn.net/dfp/220791/12458031/1783001522785/20260702_AceTrader_300x250_V1/index_submit.html",
+     "visible": true,
+     "sameOrigin": false,
+     "media": 1
     }
    ],
-   "capturedForced": 59,
-   "capturedPassive": 58,
+   "capturedForced": 66,
+   "capturedPassive": 63,
    "forcedOk": true,
    "items": [
     {
@@ -355,7 +1153,305 @@
      "dockHidden": null
     },
     {
-     "nxcovId": "frame82-4",
+     "nxcovId": "frame24-8",
+     "kind": "img",
+     "frame": "iframe-cross",
+     "shadowDepth": 0,
+     "url": "https://s0.2mdn.net/simgad/10286828156268372378",
+     "path": "div > div > div#ad_unit > div#DfaVisibilityIdentifier_.GoogleActiveViewElement > div#gcc_jqmoasyWC_mn4dUPl76c.GoogleCreativeContainerC > a#img_anch_CMyV16nB75YDFfl > img",
+     "box": {
+      "x": 8,
+      "y": 88,
+      "w": 292,
+      "h": 242,
+      "elW": 300,
+      "elH": 250
+     },
+     "nexusId": "nexus-media-0",
+     "naturalWidth": 300,
+     "inPicture": false,
+     "matchedForced": "exact",
+     "matchedPassive": "exact",
+     "capturedItem": {
+      "src": "https://s0.2mdn.net/simgad/10286828156268372378",
+      "originTag": "img",
+      "w": 300,
+      "h": 250
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "frame27-6",
+     "kind": "canvas",
+     "frame": "iframe-cross",
+     "shadowDepth": 0,
+     "url": "",
+     "path": "div > div.ttm-render > div > div > div.maplibregl-map > div.maplibregl-canvas-contai > canvas.maplibregl-canvas",
+     "box": {
+      "x": 0,
+      "y": 60,
+      "w": 300,
+      "h": 250,
+      "elW": 300,
+      "elH": 250
+     },
+     "nexusId": "nexus-media-2",
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://miscmedia-9gag-fun.9cache.com/images/thumbnail-facebook/1689047923.2968_PeDUbu_100x100.jpg",
+      "originTag": "img",
+      "w": 100,
+      "h": 100
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "frame27-8",
+     "kind": "bg",
+     "frame": "iframe-cross",
+     "shadowDepth": 0,
+     "url": "https://media.hypr.mobi/uploads/268c97b7-fe48-4911-877b-2fe3a6ee1f12/bf76d550-1b5e-4360-b6bf-8e0519f12190.webp",
+     "path": "html.__variable_b22c60 > body > div > div.ttm-render > a > div",
+     "box": {
+      "x": 0,
+      "y": 60,
+      "w": 268,
+      "h": 250,
+      "elW": 300,
+      "elH": 250
+     },
+     "nexusId": "nexus-media-4",
+     "tag": "DIV",
+     "bgValue": "url(\"https://media.hypr.mobi/uploads/268c97b7-fe48-4911-877b-2fe3a6ee1f12/bf76d550-1b5e-4360-b6bf-8e0519f12190.webp\")",
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://miscmedia-9gag-fun.9cache.com/img/9gag.png",
+      "originTag": "img",
+      "w": 512,
+      "h": 512
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "frame31-6",
+     "kind": "canvas",
+     "frame": "iframe-cross",
+     "shadowDepth": 0,
+     "url": "",
+     "path": "div > div.ttm-render > div > div > div.maplibregl-map > div.maplibregl-canvas-contai > canvas.maplibregl-canvas",
+     "box": {
+      "x": 0,
+      "y": 40,
+      "w": 300,
+      "h": 250,
+      "elW": 300,
+      "elH": 250
+     },
+     "nexusId": "nexus-media-2",
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://miscmedia-9gag-fun.9cache.com/images/thumbnail-facebook/1689047923.2968_PeDUbu_100x100.jpg",
+      "originTag": "img",
+      "w": 100,
+      "h": 100
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "frame31-8",
+     "kind": "bg",
+     "frame": "iframe-cross",
+     "shadowDepth": 0,
+     "url": "https://media.hypr.mobi/uploads/268c97b7-fe48-4911-877b-2fe3a6ee1f12/bf76d550-1b5e-4360-b6bf-8e0519f12190.webp",
+     "path": "html.__variable_b22c60 > body > div > div.ttm-render > a > div",
+     "box": {
+      "x": 0,
+      "y": 40,
+      "w": 280,
+      "h": 250,
+      "elW": 300,
+      "elH": 250
+     },
+     "nexusId": "nexus-media-4",
+     "tag": "DIV",
+     "bgValue": "url(\"https://media.hypr.mobi/uploads/268c97b7-fe48-4911-877b-2fe3a6ee1f12/bf76d550-1b5e-4360-b6bf-8e0519f12190.webp\")",
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://miscmedia-9gag-fun.9cache.com/img/9gag.png",
+      "originTag": "img",
+      "w": 512,
+      "h": 512
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "frame34-6",
+     "kind": "canvas",
+     "frame": "iframe-cross",
+     "shadowDepth": 0,
+     "url": "",
+     "path": "div > div.ttm-render > div > div > div.maplibregl-map > div.maplibregl-canvas-contai > canvas.maplibregl-canvas",
+     "box": {
+      "x": 0,
+      "y": 100,
+      "w": 300,
+      "h": 250,
+      "elW": 300,
+      "elH": 250
+     },
+     "nexusId": "nexus-media-2",
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://miscmedia-9gag-fun.9cache.com/images/thumbnail-facebook/1689047923.2968_PeDUbu_100x100.jpg",
+      "originTag": "img",
+      "w": 100,
+      "h": 100
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "frame34-8",
+     "kind": "bg",
+     "frame": "iframe-cross",
+     "shadowDepth": 0,
+     "url": "https://media.hypr.mobi/uploads/268c97b7-fe48-4911-877b-2fe3a6ee1f12/bf76d550-1b5e-4360-b6bf-8e0519f12190.webp",
+     "path": "html.__variable_b22c60 > body > div > div.ttm-render > a > div",
+     "box": {
+      "x": 0,
+      "y": 100,
+      "w": 274,
+      "h": 250,
+      "elW": 300,
+      "elH": 250
+     },
+     "nexusId": "nexus-media-4",
+     "tag": "DIV",
+     "bgValue": "url(\"https://media.hypr.mobi/uploads/268c97b7-fe48-4911-877b-2fe3a6ee1f12/bf76d550-1b5e-4360-b6bf-8e0519f12190.webp\")",
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://miscmedia-9gag-fun.9cache.com/img/9gag.png",
+      "originTag": "img",
+      "w": 512,
+      "h": 512
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "frame38-6",
+     "kind": "canvas",
+     "frame": "iframe-cross",
+     "shadowDepth": 0,
+     "url": "",
+     "path": "div > div.ttm-render > div > div > div.maplibregl-map > div.maplibregl-canvas-contai > canvas.maplibregl-canvas",
+     "box": {
+      "x": 0,
+      "y": 120,
+      "w": 300,
+      "h": 250,
+      "elW": 300,
+      "elH": 250
+     },
+     "nexusId": "nexus-media-2",
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://miscmedia-9gag-fun.9cache.com/images/thumbnail-facebook/1689047923.2968_PeDUbu_100x100.jpg",
+      "originTag": "img",
+      "w": 100,
+      "h": 100
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "frame38-8",
+     "kind": "bg",
+     "frame": "iframe-cross",
+     "shadowDepth": 0,
+     "url": "https://media.hypr.mobi/uploads/268c97b7-fe48-4911-877b-2fe3a6ee1f12/bf76d550-1b5e-4360-b6bf-8e0519f12190.webp",
+     "path": "html.__variable_b22c60 > body > div > div.ttm-render > a > div",
+     "box": {
+      "x": 0,
+      "y": 120,
+      "w": 269,
+      "h": 250,
+      "elW": 300,
+      "elH": 250
+     },
+     "nexusId": "nexus-media-4",
+     "tag": "DIV",
+     "bgValue": "url(\"https://media.hypr.mobi/uploads/268c97b7-fe48-4911-877b-2fe3a6ee1f12/bf76d550-1b5e-4360-b6bf-8e0519f12190.webp\")",
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://miscmedia-9gag-fun.9cache.com/img/9gag.png",
+      "originTag": "img",
+      "w": 512,
+      "h": 512
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "frame42-6",
+     "kind": "canvas",
+     "frame": "iframe-cross",
+     "shadowDepth": 0,
+     "url": "",
+     "path": "div > div.ttm-render > div > div > div.maplibregl-map > div.maplibregl-canvas-contai > canvas.maplibregl-canvas",
+     "box": {
+      "x": 0,
+      "y": 140,
+      "w": 300,
+      "h": 250,
+      "elW": 300,
+      "elH": 250
+     },
+     "nexusId": "nexus-media-2",
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://miscmedia-9gag-fun.9cache.com/images/thumbnail-facebook/1689047923.2968_PeDUbu_100x100.jpg",
+      "originTag": "img",
+      "w": 100,
+      "h": 100
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "frame42-8",
+     "kind": "bg",
+     "frame": "iframe-cross",
+     "shadowDepth": 0,
+     "url": "https://media.hypr.mobi/uploads/268c97b7-fe48-4911-877b-2fe3a6ee1f12/bf76d550-1b5e-4360-b6bf-8e0519f12190.webp",
+     "path": "html.__variable_b22c60 > body > div > div.ttm-render > a > div",
+     "box": {
+      "x": 0,
+      "y": 140,
+      "w": 277,
+      "h": 250,
+      "elW": 300,
+      "elH": 250
+     },
+     "nexusId": "nexus-media-4",
+     "tag": "DIV",
+     "bgValue": "url(\"https://media.hypr.mobi/uploads/268c97b7-fe48-4911-877b-2fe3a6ee1f12/bf76d550-1b5e-4360-b6bf-8e0519f12190.webp\")",
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://miscmedia-9gag-fun.9cache.com/img/9gag.png",
+      "originTag": "img",
+      "w": 512,
+      "h": 512
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "frame158-4",
      "kind": "img",
      "frame": "iframe-cross",
      "shadowDepth": 0,
@@ -381,6 +1477,34 @@
       "h": 600
      },
      "dockHidden": null
+    },
+    {
+     "nxcovId": "frame161-4",
+     "kind": "img",
+     "frame": "iframe-cross",
+     "shadowDepth": 0,
+     "url": "https://s0.2mdn.net/dfp/220791/12458031/1783001522785/20260702_AceTrader_300x250_V1/20260702_300x250_v1.png",
+     "path": "html > body > a > img",
+     "box": {
+      "x": 1048,
+      "y": 79,
+      "w": 300,
+      "h": 250,
+      "elW": 300,
+      "elH": 250
+     },
+     "nexusId": null,
+     "naturalWidth": 300,
+     "inPicture": false,
+     "matchedForced": "exact",
+     "matchedPassive": "exact",
+     "capturedItem": {
+      "src": "https://s0.2mdn.net/dfp/220791/12458031/1783001522785/20260702_AceTrader_300x250_V1/20260702_300x250_v1.png",
+      "originTag": "img",
+      "w": 300,
+      "h": 250
+     },
+     "dockHidden": null
     }
    ]
   }
@@ -389,8 +1513,8 @@
  "finalUrl": "https://9gag.com/",
  "title": "9GAG - Best Funny Memes and Breaking News",
  "blockSignal": null,
- "bodyTextLen": 959,
- "tabId": 266619191,
+ "bodyTextLen": 961,
+ "tabId": 1948225163,
  "closedShadow": {
   "closedRoots": 0,
   "openRoots": 0,
@@ -403,17 +1527,18 @@
  },
  "capturedByOriginTag": {
   "hls_stream": 3,
-  "img": 43,
+  "img": 48,
   "social_protected_video": 15,
-  "background": 2
+  "background": 3,
+  "canvas": 1
  },
  "capturedSample": [
   {
-   "src": "https://www.viously.com/video/hls/rxX5nqPvr6y/index.m3u8?pw=640&ph=360&spw=256&sph=144",
+   "src": "https://www.viously.com/video/hls/tcN6OwveofT/index.m3u8?pw=640&ph=360&spw=256&sph=144",
    "originTag": "hls_stream"
   },
   {
-   "src": "https://cdn.viously.com/streaming/rxX5nqPvr6y/hls/media-2/stream.m3u8",
+   "src": "https://cdn.viously.com/streaming/tcN6OwveofT/hls/media-2/stream.m3u8",
    "originTag": "hls_stream"
   },
   {
@@ -495,5 +1620,5 @@
    "h": 100
   }
  ],
- "finishedAt": "2026-09-15T01:33:51.929Z"
+ "finishedAt": "2026-09-15T02:15:46.173Z"
 }

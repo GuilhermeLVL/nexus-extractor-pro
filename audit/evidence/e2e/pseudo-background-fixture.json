@@ -1,0 +1,23 @@
+{
+  "runAt": "2026-09-15T02:44:55.415Z",
+  "checks": [
+    [
+      "1 foto em ::before com parenteses na URL listada inteira no dock",
+      true
+    ],
+    [
+      "2 fundo com gradiente + url listado no dock",
+      true
+    ],
+    [
+      "3 icone data: em ::after ignorado",
+      true
+    ]
+  ],
+  "details": {
+    "dockSrcs": [
+      "https://pseudo-fixture.test/filters:max_age(3600)/manchete.jpg",
+      "https://pseudo-fixture.test/capa.png"
+    ]
+  }
+}

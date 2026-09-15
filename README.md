@@ -39,6 +39,7 @@ IA local do navegador (Chrome/Edge Built-in AI: `LanguageModel`, `Summarizer`, `
 | `npm run test:e2e-frames` | midias em iframes de outra origem, Alt+X com foco no dock, tamanho minimo, toggle do Dock |
 | `npm run test:e2e-creator` | ZIP com conversao WebP→PNG, `mimeType` no manifesto, estilos computados |
 | `npm run test:e2e-video` | HUD de video: quadro nativo, passo de quadro, boost seguro |
+| `npm run test:e2e-pseudo` | fundos em `::before`/`::after` e com várias camadas `url(...)` |
 | `npm run test:e2e-lens` | Lens com shadow DOM fechado (aberto so com a flag de teste `nexus_e2e`) |
 | `npm run test:e2e-ui` | Sniper, transparencia no Inspector, proveniencia no painel lateral, limitacoes do Lens (requer `npm run dev`) |
 

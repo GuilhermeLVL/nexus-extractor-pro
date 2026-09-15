@@ -5,47 +5,43 @@
  "errors": [],
  "title": "EarthPorn: Imagens incríveis de luz e paisagem",
  "simulated": {
-  "captured": 57,
-  "afterDedup": 57,
+  "captured": 51,
+  "afterDedup": 51,
   "dedupDropped": 0,
   "minSizeHidden": 10,
-  "expectedGrid": 47,
+  "expectedGrid": 41,
   "minSizeSamples": [
    "48x48 https://styles.redditmedia.com/t5_d5hvmp/styles/profileIcon_0wnhqyn4dehe1.png?width=48&height=48&fra",
    "40x40 https://i.redd.it/snoovatar/snoo_assets/marketing/Heartwarming_40.png",
    "40x40 https://www.redditstatic.com/marketplace-assets/v1/core/awards/diamonds_forever_40.png",
+   "44x44 https://www.gstatic.com/recaptcha/api2/logo_48.png",
    "64x64 https://styles.redditmedia.com/t5_1v1sdx/styles/profileIcon_xlq9zh0e8rmh1.jpg?width=64&height=64&fra",
+   "64x64 https://styles.redditmedia.com/t5_7p5frm/styles/profileIcon_70mryd1b9rdh1.jpg?width=64&height=64&fra",
    "64x64 https://styles.redditmedia.com/t5_11gnk5/styles/profileIcon_0j4i9p971hch1.jpg?width=64&height=64&fra",
-   "64x64 https://styles.redditmedia.com/t5_ji3k5c/styles/profileIcon_izv49dsfwyjh1.jpg?width=64&height=64&fra",
-   "64x64 https://styles.redditmedia.com/t5_hf3b8t/styles/profileIcon_hpk56623pyug1.jpg?width=64&height=64&fra",
-   "64x64 https://styles.redditmedia.com/t5_7p5frm/styles/profileIcon_70mryd1b9rdh1.jpg?width=64&height=64&fra"
+   "64x64 https://styles.redditmedia.com/t5_hf3b8t/styles/profileIcon_hpk56623pyug1.jpg?width=64&height=64&fra"
   ]
  },
  "byOriginTag": {
-  "network_video": 3,
-  "hls_stream": 1,
-  "img": 50,
-  "social_protected_video": 1,
-  "video": 1,
-  "background": 1
+  "img": 49,
+  "background": 2
  },
  "grid": {
   "counterDeN": null,
-  "tiles": 47,
+  "tiles": 41,
   "imgState": {
-   "total": 42,
-   "loaded": 42,
+   "total": 41,
+   "loaded": 41,
    "hiddenAfterError": 0,
    "pending": 0
   },
   "fallbackTiles": 0,
   "fallbackTexts": [],
-  "videoTiles": 4,
-  "streamTextTiles": 1,
+  "videoTiles": 0,
+  "streamTextTiles": 0,
   "failedHosts": {},
   "retryAttrs": {
-   "0": 42
+   "0": 41
   }
  },
- "badge": "57"
+ "badge": "51"
 }

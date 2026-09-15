@@ -2,11 +2,11 @@
  "site": "wikipedia-brasil",
  "url": "https://pt.wikipedia.org/wiki/Brasil",
  "headed": false,
- "startedAt": "2026-09-14T21:57:35.823Z",
+ "startedAt": "2026-09-15T02:20:51.404Z",
  "errors": [],
  "timing": {
   "t0": {
-   "msAfterOpen": 2327,
+   "msAfterOpen": 2294,
    "forcedOk": true,
    "syncCount": 95,
    "badge": "95"
@@ -25,7 +25,7 @@
    "badge": "96"
   },
   "final": {
-   "msAfterOpen": 43716,
+   "msAfterOpen": 43857,
    "forcedUnion": 97,
    "syncs": 5,
    "appends": 2,
@@ -41,7 +41,7 @@
    "scrollingTop": 0,
    "docH": 53398,
    "counters": {
-    "elementsWalked": 19852,
+    "elementsWalked": 19853,
     "shadowRootsOpen": 0,
     "pseudoUnknownSize": 0,
     "inlineSvgVisible": 0
@@ -66,7 +66,7 @@
       "elW": 68,
       "elH": 68
      },
-     "nexusId": "nexus-media-3",
+     "nexusId": "nexus-media-6",
      "naturalWidth": 120,
      "inPicture": false,
      "matchedForced": "elementId",
@@ -94,7 +94,7 @@
       "elW": 127,
       "elH": 90
      },
-     "nexusId": "nexus-media-5",
+     "nexusId": "nexus-media-10",
      "naturalWidth": 250,
      "inPicture": false,
      "matchedForced": "elementId",
@@ -122,7 +122,7 @@
       "elW": 85,
       "elH": 85
      },
-     "nexusId": "nexus-media-6",
+     "nexusId": "nexus-media-12",
      "naturalWidth": 120,
      "inPicture": false,
      "matchedForced": "elementId",
@@ -150,7 +150,7 @@
       "elW": 100,
       "elH": 100
      },
-     "nexusId": "nexus-media-7",
+     "nexusId": "nexus-media-14",
      "naturalWidth": 120,
      "inPicture": false,
      "matchedForced": "elementId",
@@ -171,7 +171,7 @@
    "scrollingTop": 900,
    "docH": 53398,
    "counters": {
-    "elementsWalked": 19900,
+    "elementsWalked": 19901,
     "shadowRootsOpen": 0,
     "pseudoUnknownSize": 0,
     "inlineSvgVisible": 0
@@ -196,7 +196,7 @@
       "elW": 250,
       "elH": 250
      },
-     "nexusId": "nexus-media-8",
+     "nexusId": "nexus-media-16",
      "naturalWidth": 250,
      "inPicture": false,
      "matchedForced": "elementId",
@@ -224,7 +224,7 @@
       "elW": 320,
       "elH": 192
      },
-     "nexusId": "nexus-media-96",
+     "nexusId": "nexus-media-192",
      "naturalWidth": 500,
      "inPicture": false,
      "matchedForced": "elementId",
@@ -245,7 +245,7 @@
    "scrollingTop": 1800,
    "docH": 53398,
    "counters": {
-    "elementsWalked": 19852,
+    "elementsWalked": 19853,
     "shadowRootsOpen": 0,
     "pseudoUnknownSize": 0,
     "inlineSvgVisible": 0
@@ -262,7 +262,7 @@
  "title": "Brasil – Wikipédia, a enciclopédia livre",
  "blockSignal": null,
  "bodyTextLen": 1500,
- "tabId": 152628626,
+ "tabId": 1948225175,
  "closedShadow": {
   "closedRoots": 0,
   "openRoots": 0,
@@ -369,5 +369,5 @@
    "h": 167
   }
  ],
- "finishedAt": "2026-09-14T21:58:35.430Z"
+ "finishedAt": "2026-09-15T02:21:50.826Z"
 }

@@ -5,25 +5,25 @@
  "errors": [],
  "title": "Imgur: The magic of the Internet",
  "simulated": {
-  "captured": 60,
-  "afterDedup": 60,
-  "dedupDropped": 0,
+  "captured": 68,
+  "afterDedup": 66,
+  "dedupDropped": 2,
   "minSizeHidden": 0,
-  "expectedGrid": 60,
+  "expectedGrid": 66,
   "minSizeSamples": []
  },
  "byOriginTag": {
   "network_video": 16,
-  "img": 20,
+  "img": 21,
   "video": 16,
-  "background": 8
+  "background": 15
  },
  "grid": {
   "counterDeN": null,
-  "tiles": 60,
+  "tiles": 66,
   "imgState": {
-   "total": 28,
-   "loaded": 28,
+   "total": 34,
+   "loaded": 34,
    "hiddenAfterError": 0,
    "pending": 0
   },
@@ -33,8 +33,8 @@
   "streamTextTiles": 0,
   "failedHosts": {},
   "retryAttrs": {
-   "0": 28
+   "0": 34
   }
  },
- "badge": "60"
+ "badge": "68"
 }

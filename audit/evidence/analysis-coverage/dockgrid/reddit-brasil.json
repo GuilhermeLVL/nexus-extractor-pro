@@ -5,46 +5,47 @@
  "errors": [],
  "title": "Brasil é terra indígena",
  "simulated": {
-  "captured": 169,
-  "afterDedup": 169,
-  "dedupDropped": 0,
-  "minSizeHidden": 92,
-  "expectedGrid": 77,
+  "captured": 183,
+  "afterDedup": 177,
+  "dedupDropped": 6,
+  "minSizeHidden": 93,
+  "expectedGrid": 84,
   "minSizeSamples": [
    "64x64 https://styles.redditmedia.com/t5_1yz875/styles/profileIcon_klqlly9fc4l41.png?width=64&height=64&fra",
-   "64x64 https://styles.redditmedia.com/t5_bzh5z/styles/profileIcon_5evsdacw4sce1.png?width=64&height=64&fram",
    "48x48 https://styles.redditmedia.com/t5_fy4up8/styles/profileIcon_ajpe6lfs5m2g1.png?width=48&height=48&fra",
-   "64x64 https://styles.redditmedia.com/t5_j2af5s/styles/profileIcon_9tjlb03mtsgh1.jpeg?width=64&height=64&fr",
-   "64x64 https://styles.redditmedia.com/t5_7vy550/styles/profileIcon_ifh7m12goxlh1.jpeg?width=64&height=64&fr",
    "32x32 https://styles.redditmedia.com/t5_5rxayz/styles/communityIcon_jx21yi9nq2f81.png?width=96&height=96&f",
    "32x32 https://styles.redditmedia.com/t5_395lw/styles/communityIcon_5t8igvdu9s4e1.png?width=96&height=96&fr",
-   "32x32 https://styles.redditmedia.com/t5_39av7b/styles/communityIcon_juyppmrg9gte1.png?width=96&height=96&f"
+   "32x32 https://styles.redditmedia.com/t5_39av7b/styles/communityIcon_juyppmrg9gte1.png?width=96&height=96&f",
+   "32x32 https://styles.redditmedia.com/t5_2tfgu/styles/communityIcon_3pyxb475xxrc1.png?width=96&height=96&fr",
+   "32x32 https://styles.redditmedia.com/t5_3bbsj/styles/communityIcon_v4r89tb7vlce1.jpg?width=96&height=96&fr",
+   "32x32 https://styles.redditmedia.com/t5_5846ak/styles/communityIcon_hz3rg2rc0vk91.png?width=96&height=96&f"
   ]
  },
  "byOriginTag": {
+  "network_video": 8,
   "hls_stream": 3,
-  "network_video": 6,
-  "img": 148,
-  "social_protected_video": 8,
-  "background": 4
+  "img": 157,
+  "social_protected_video": 7,
+  "video": 3,
+  "background": 5
  },
  "grid": {
   "counterDeN": null,
-  "tiles": 77,
+  "tiles": 84,
   "imgState": {
-   "total": 68,
-   "loaded": 68,
+   "total": 70,
+   "loaded": 70,
    "hiddenAfterError": 0,
    "pending": 0
   },
   "fallbackTiles": 0,
   "fallbackTexts": [],
-  "videoTiles": 6,
+  "videoTiles": 11,
   "streamTextTiles": 3,
   "failedHosts": {},
   "retryAttrs": {
-   "0": 68
+   "0": 70
   }
  },
- "badge": "169"
+ "badge": "183"
 }

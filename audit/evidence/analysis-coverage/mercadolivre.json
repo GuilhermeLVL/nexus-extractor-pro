@@ -2,36 +2,36 @@
  "site": "mercadolivre",
  "url": "https://www.mercadolivre.com.br/",
  "headed": false,
- "startedAt": "2026-09-14T22:20:50.014Z",
+ "startedAt": "2026-09-15T02:17:51.338Z",
  "errors": [],
  "timing": {
   "t0": {
-   "msAfterOpen": 2199,
+   "msAfterOpen": 2857,
    "forcedOk": true,
-   "syncCount": 122,
-   "badge": "122"
+   "syncCount": 214,
+   "badge": "214"
   },
   "t15idle": {
-   "passiveUnion": 122,
+   "passiveUnion": 214,
    "appends": 0,
    "appendItems": 0,
-   "badge": "122"
+   "badge": "214"
   },
   "afterScroll3": {
    "scrollY": 2700,
-   "passiveUnion": 124,
+   "passiveUnion": 216,
    "appends": 2,
    "appendItems": 2,
-   "badge": "122"
+   "badge": "214"
   },
   "final": {
-   "msAfterOpen": 44131,
-   "forcedUnion": 130,
+   "msAfterOpen": 44205,
+   "forcedUnion": 224,
    "syncs": 5,
-   "appends": 8,
-   "appendItems": 8,
-   "badge": "130",
-   "dockImgEls": 81
+   "appends": 10,
+   "appendItems": 10,
+   "badge": "224",
+   "dockImgEls": 173
   }
  },
  "positions": [
@@ -39,16 +39,16 @@
    "index": 0,
    "scrollY": 0,
    "scrollingTop": 0,
-   "docH": 4144,
+   "docH": 6861,
    "counters": {
-    "elementsWalked": 4715,
+    "elementsWalked": 11459,
     "shadowRootsOpen": 4,
     "pseudoUnknownSize": 0,
     "inlineSvgVisible": 0
    },
    "frames": [],
-   "capturedForced": 124,
-   "capturedPassive": 124,
+   "capturedForced": 216,
+   "capturedPassive": 216,
    "forcedOk": true,
    "items": [
     {
@@ -57,7 +57,7 @@
      "frame": "main",
      "shadowDepth": 0,
      "url": "https://http2.mlstatic.com/D_NQ_2X_837126-MLA117650153845_092026-OO.webp",
-     "path": "section#_R_hgpa_.andes-carousel-snapped__ > div.andes-carousel-snapped__ > div.andes-carousel-snapped > div.andes-carousel-snapped__ > div.andes-carousel-snapped__ > a.exhibitor-carousel-item- > img",
+     "path": "section#_R_11gla_.andes-carousel-snapped__ > div.andes-carousel-snapped__ > div.andes-carousel-snapped > div.andes-carousel-snapped__ > div.andes-carousel-snapped__ > a.exhibitor-carousel-item- > img",
      "box": {
       "x": 0,
       "y": 100,
@@ -85,7 +85,7 @@
      "frame": "main",
      "shadowDepth": 0,
      "url": "https://http2.mlstatic.com/frontend-assets/homes-palpatine/dynamic-access-desktop/new-buyer.svg",
-     "path": "div.andes-carousel-snapped__ > div.andes-carousel-snapped__ > div > div#_R_8qigpa_.andes-card > div.dynamic-access-card-ecos > div.dynamic-access-card-ecos > img.ui-homes-icon",
+     "path": "div.andes-carousel-snapped__ > div.andes-carousel-snapped__ > div > div#_R_hl2gla_.andes-card > div.dynamic-access-card-ecos > div.dynamic-access-card-ecos > img.ui-homes-icon",
      "box": {
       "x": 169,
       "y": 452,
@@ -113,7 +113,7 @@
      "frame": "main",
      "shadowDepth": 0,
      "url": "https://http2.mlstatic.com/frontend-assets/homes-palpatine/dynamic-access-desktop/registration-da.svg",
-     "path": "div.andes-carousel-snapped__ > div.andes-carousel-snapped__ > div > div#_R_9aigpa_.andes-card > div.dynamic-access-card-ecos > div.dynamic-access-card-ecos > img.ui-homes-icon",
+     "path": "div.andes-carousel-snapped__ > div.andes-carousel-snapped__ > div > div#_R_il2gla_.andes-card > div.dynamic-access-card-ecos > div.dynamic-access-card-ecos > img.ui-homes-icon",
      "box": {
       "x": 368,
       "y": 452,
@@ -136,30 +136,30 @@
      "dockHidden": null
     },
     {
-     "nxcovId": "main-42",
+     "nxcovId": "main-41",
      "kind": "img",
      "frame": "main",
      "shadowDepth": 0,
-     "url": "https://http2.mlstatic.com/frontend-assets/homes-palpatine/dynamic-access-desktop/location.svg",
-     "path": "div.andes-carousel-snapped__ > div.andes-carousel-snapped__ > div > div#_R_9qigpa_.andes-card > div.dynamic-access-card-ecos > div.dynamic-access-card-ecos > img.ui-homes-icon",
+     "url": "https://http2.mlstatic.com/D_NQ_NP_606696-MLA117031938893_092026-B.webp",
+     "path": "div.andes-carousel-snapped > div.andes-carousel-snapped__ > div.andes-carousel-snapped__ > div > div#_R_jl2gla_.andes-card > div.dynamic-access-card-post > img",
      "box": {
-      "x": 568,
-      "y": 452,
-      "w": 105,
-      "h": 105,
-      "elW": 105,
-      "elH": 105
+      "x": 529,
+      "y": 400,
+      "w": 183,
+      "h": 285,
+      "elW": 183,
+      "elH": 285
      },
      "nexusId": "nexus-media-56",
-     "naturalWidth": 150,
+     "naturalWidth": 533,
      "inPicture": false,
      "matchedForced": "elementId",
      "matchedPassive": "elementId",
      "capturedItem": {
-      "src": "https://http2.mlstatic.com/frontend-assets/homes-palpatine/dynamic-access-desktop/location.svg",
+      "src": "https://http2.mlstatic.com/D_NQ_NP_606696-MLA117031938893_092026-B.webp",
       "originTag": "img",
-      "w": 150,
-      "h": 150
+      "w": 533,
+      "h": 800
      },
      "dockHidden": null
     },
@@ -168,26 +168,26 @@
      "kind": "img",
      "frame": "main",
      "shadowDepth": 0,
-     "url": "https://http2.mlstatic.com/D_NQ_NP_858355-MLA109555701719_032026-B.webp",
-     "path": "div.andes-carousel-snapped > div.andes-carousel-snapped__ > div.andes-carousel-snapped__ > div > div#_R_aaigpa_.andes-card > div.dynamic-access-card-post > img",
+     "url": "https://http2.mlstatic.com/frontend-assets/homes-palpatine/dynamic-access-desktop/payment-methods.svg",
+     "path": "div.andes-carousel-snapped__ > div.andes-carousel-snapped__ > div > div#_R_kl2gla_.andes-card > div.dynamic-access-card-ecos > div.dynamic-access-card-ecos > img.ui-homes-icon",
      "box": {
-      "x": 728,
-      "y": 400,
-      "w": 183,
-      "h": 285,
-      "elW": 183,
-      "elH": 285
+      "x": 767,
+      "y": 452,
+      "w": 105,
+      "h": 105,
+      "elW": 105,
+      "elH": 105
      },
      "nexusId": "nexus-media-58",
-     "naturalWidth": 533,
+     "naturalWidth": 150,
      "inPicture": false,
      "matchedForced": "elementId",
      "matchedPassive": "elementId",
      "capturedItem": {
-      "src": "https://http2.mlstatic.com/D_NQ_NP_858355-MLA109555701719_032026-B.webp",
+      "src": "https://http2.mlstatic.com/frontend-assets/homes-palpatine/dynamic-access-desktop/payment-methods.svg",
       "originTag": "img",
-      "w": 533,
-      "h": 800
+      "w": 150,
+      "h": 150
      },
      "dockHidden": null
     },
@@ -196,8 +196,8 @@
      "kind": "img",
      "frame": "main",
      "shadowDepth": 0,
-     "url": "https://http2.mlstatic.com/frontend-assets/homes-palpatine/dynamic-access-desktop/payment-methods.svg",
-     "path": "div.andes-carousel-snapped__ > div.andes-carousel-snapped__ > div > div#_R_aqigpa_.andes-card > div.dynamic-access-card-ecos > div.dynamic-access-card-ecos > img.ui-homes-icon",
+     "url": "https://http2.mlstatic.com/frontend-assets/homes-palpatine/dynamic-access-desktop/mlb-low-price-product.svg",
+     "path": "div.andes-carousel-snapped__ > div.andes-carousel-snapped__ > div > div#_R_ll2gla_.andes-card > div.dynamic-access-card-ecos > div.dynamic-access-card-ecos > img.ui-homes-icon",
      "box": {
       "x": 966,
       "y": 452,
@@ -212,7 +212,7 @@
      "matchedForced": "elementId",
      "matchedPassive": "elementId",
      "capturedItem": {
-      "src": "https://http2.mlstatic.com/frontend-assets/homes-palpatine/dynamic-access-desktop/payment-methods.svg",
+      "src": "https://http2.mlstatic.com/frontend-assets/homes-palpatine/dynamic-access-desktop/mlb-low-price-product.svg",
       "originTag": "img",
       "w": 150,
       "h": 150
@@ -224,8 +224,8 @@
      "kind": "img",
      "frame": "main",
      "shadowDepth": 0,
-     "url": "https://http2.mlstatic.com/frontend-assets/homes-palpatine/dynamic-access-desktop/mlb-low-price-product.svg",
-     "path": "div.andes-carousel-snapped__ > div.andes-carousel-snapped__ > div > div#_R_baigpa_.andes-card > div.dynamic-access-card-ecos > div.dynamic-access-card-ecos > img.ui-homes-icon",
+     "url": "https://http2.mlstatic.com/frontend-assets/homes-palpatine/dynamic-access-desktop/top-sale.svg",
+     "path": "div.andes-carousel-snapped__ > div.andes-carousel-snapped__ > div > div#_R_ml2gla_.andes-card > div.dynamic-access-card-ecos > div.dynamic-access-card-ecos > img.ui-homes-icon",
      "box": {
       "x": 1166,
       "y": 452,
@@ -235,20 +235,318 @@
       "elH": 105
      },
      "nexusId": "nexus-media-62",
-     "naturalWidth": 150,
+     "naturalWidth": 100,
      "inPicture": false,
      "matchedForced": "elementId",
      "matchedPassive": "elementId",
      "capturedItem": {
-      "src": "https://http2.mlstatic.com/frontend-assets/homes-palpatine/dynamic-access-desktop/mlb-low-price-product.svg",
+      "src": "https://http2.mlstatic.com/frontend-assets/homes-palpatine/dynamic-access-desktop/top-sale.svg",
       "originTag": "img",
-      "w": 150,
-      "h": 150
+      "w": 100,
+      "h": 100
      },
      "dockHidden": null
     },
     {
-     "nxcovId": "main-75",
+     "nxcovId": "main-80",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://http2.mlstatic.com/D_Q_NP_2X_621555-MLA114663974288_082026-V.webp",
+     "path": "div.andes-carousel-snapped__ > div.andes-carousel-snapped > div.andes-carousel-snapped__ > div.andes-carousel-snapped__ > div#d1a0d10a1a0a2d965ef.poly-card > div.poly-card__portada > img.poly-component__picture",
+     "box": {
+      "x": 150,
+      "y": 801,
+      "w": 298,
+      "h": 99,
+      "elW": 298,
+      "elH": 298
+     },
+     "nexusId": "nexus-media-70",
+     "naturalWidth": 640,
+     "inPicture": false,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://http2.mlstatic.com/D_Q_NP_2X_621555-MLA114663974288_082026-V.webp",
+      "originTag": "img",
+      "w": 640,
+      "h": 640
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-94",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://http2.mlstatic.com/D_Q_NP_2X_807882-MLB89806143762_082025-AB-kit-2-camisa-polo-piquet-masculina-casual-premium.webp",
+     "path": "div.andes-carousel-snapped__ > div.andes-carousel-snapped > div.andes-carousel-snapped__ > div.andes-carousel-snapped__ > div#4a557c971a0a2d96619.poly-card > div.poly-card__portada > img.poly-component__picture",
+     "box": {
+      "x": 504,
+      "y": 801,
+      "w": 182,
+      "h": 99,
+      "elW": 182,
+      "elH": 182
+     },
+     "nexusId": "nexus-media-72",
+     "naturalWidth": 448,
+     "inPicture": false,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://http2.mlstatic.com/D_Q_NP_2X_807882-MLB89806143762_082025-AB-kit-2-camisa-polo-piquet-masculina-casual-premium.webp",
+      "originTag": "img",
+      "w": 448,
+      "h": 448
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-99",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://http2.mlstatic.com/D_Q_NP_2X_868945-MLB106499465357_022026-AB.webp",
+     "path": "div.andes-carousel-snapped__ > div.andes-carousel-snapped > div.andes-carousel-snapped__ > div.andes-carousel-snapped__ > div#72631dbb1a0a2d9661a.poly-card > div.poly-card__portada > img.poly-component__picture",
+     "box": {
+      "x": 706,
+      "y": 801,
+      "w": 182,
+      "h": 99,
+      "elW": 182,
+      "elH": 182
+     },
+     "nexusId": "nexus-media-74",
+     "naturalWidth": 448,
+     "inPicture": false,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://http2.mlstatic.com/D_Q_NP_2X_868945-MLB106499465357_022026-AB.webp",
+      "originTag": "img",
+      "w": 448,
+      "h": 448
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-104",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://http2.mlstatic.com/D_Q_NP_2X_927524-MLB83303234100_042025-AB-tnis-democrata-denim-pulse-casual-leve-confortavel-couro.webp",
+     "path": "div.andes-carousel-snapped__ > div.andes-carousel-snapped > div.andes-carousel-snapped__ > div.andes-carousel-snapped__ > div#eecee9121a0a2d96619.poly-card > div.poly-card__portada > img.poly-component__picture",
+     "box": {
+      "x": 907,
+      "y": 801,
+      "w": 182,
+      "h": 99,
+      "elW": 182,
+      "elH": 182
+     },
+     "nexusId": "nexus-media-76",
+     "naturalWidth": 448,
+     "inPicture": false,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://http2.mlstatic.com/D_Q_NP_2X_927524-MLB83303234100_042025-AB-tnis-democrata-denim-pulse-casual-leve-confortavel-couro.webp",
+      "originTag": "img",
+      "w": 448,
+      "h": 448
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-109",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://http2.mlstatic.com/D_Q_NP_2X_662357-MLA98274992604_112025-AB.webp",
+     "path": "div.andes-carousel-snapped__ > div.andes-carousel-snapped > div.andes-carousel-snapped__ > div.andes-carousel-snapped__ > div#561a9e0e1a0a2d9661a.poly-card > div.poly-card__portada > img.poly-component__picture",
+     "box": {
+      "x": 1109,
+      "y": 801,
+      "w": 182,
+      "h": 99,
+      "elW": 182,
+      "elH": 182
+     },
+     "nexusId": "nexus-media-78",
+     "naturalWidth": 448,
+     "inPicture": false,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://http2.mlstatic.com/D_Q_NP_2X_662357-MLA98274992604_112025-AB.webp",
+      "originTag": "img",
+      "w": 448,
+      "h": 448
+     },
+     "dockHidden": null
+    }
+   ]
+  },
+  {
+   "index": 1,
+   "scrollY": 900,
+   "scrollingTop": 900,
+   "docH": 6861,
+   "counters": {
+    "elementsWalked": 11459,
+    "shadowRootsOpen": 4,
+    "pseudoUnknownSize": 0,
+    "inlineSvgVisible": 0
+   },
+   "frames": [],
+   "capturedForced": 216,
+   "capturedPassive": 216,
+   "forcedOk": true,
+   "items": [
+    {
+     "nxcovId": "main-80",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://http2.mlstatic.com/D_Q_NP_2X_621555-MLA114663974288_082026-V.webp",
+     "path": "div.andes-carousel-snapped__ > div.andes-carousel-snapped > div.andes-carousel-snapped__ > div.andes-carousel-snapped__ > div#d1a0d10a1a0a2d965ef.poly-card > div.poly-card__portada > img.poly-component__picture",
+     "box": {
+      "x": 150,
+      "y": 0,
+      "w": 298,
+      "h": 199,
+      "elW": 298,
+      "elH": 298
+     },
+     "nexusId": "nexus-media-70",
+     "naturalWidth": 640,
+     "inPicture": false,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://http2.mlstatic.com/D_Q_NP_2X_621555-MLA114663974288_082026-V.webp",
+      "originTag": "img",
+      "w": 640,
+      "h": 640
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-94",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://http2.mlstatic.com/D_Q_NP_2X_807882-MLB89806143762_082025-AB-kit-2-camisa-polo-piquet-masculina-casual-premium.webp",
+     "path": "div.andes-carousel-snapped__ > div.andes-carousel-snapped > div.andes-carousel-snapped__ > div.andes-carousel-snapped__ > div#4a557c971a0a2d96619.poly-card > div.poly-card__portada > img.poly-component__picture",
+     "box": {
+      "x": 504,
+      "y": 0,
+      "w": 182,
+      "h": 83,
+      "elW": 182,
+      "elH": 182
+     },
+     "nexusId": "nexus-media-72",
+     "naturalWidth": 448,
+     "inPicture": false,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://http2.mlstatic.com/D_Q_NP_2X_807882-MLB89806143762_082025-AB-kit-2-camisa-polo-piquet-masculina-casual-premium.webp",
+      "originTag": "img",
+      "w": 448,
+      "h": 448
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-99",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://http2.mlstatic.com/D_Q_NP_2X_868945-MLB106499465357_022026-AB.webp",
+     "path": "div.andes-carousel-snapped__ > div.andes-carousel-snapped > div.andes-carousel-snapped__ > div.andes-carousel-snapped__ > div#72631dbb1a0a2d9661a.poly-card > div.poly-card__portada > img.poly-component__picture",
+     "box": {
+      "x": 706,
+      "y": 0,
+      "w": 182,
+      "h": 83,
+      "elW": 182,
+      "elH": 182
+     },
+     "nexusId": "nexus-media-74",
+     "naturalWidth": 448,
+     "inPicture": false,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://http2.mlstatic.com/D_Q_NP_2X_868945-MLB106499465357_022026-AB.webp",
+      "originTag": "img",
+      "w": 448,
+      "h": 448
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-104",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://http2.mlstatic.com/D_Q_NP_2X_927524-MLB83303234100_042025-AB-tnis-democrata-denim-pulse-casual-leve-confortavel-couro.webp",
+     "path": "div.andes-carousel-snapped__ > div.andes-carousel-snapped > div.andes-carousel-snapped__ > div.andes-carousel-snapped__ > div#eecee9121a0a2d96619.poly-card > div.poly-card__portada > img.poly-component__picture",
+     "box": {
+      "x": 907,
+      "y": 0,
+      "w": 182,
+      "h": 83,
+      "elW": 182,
+      "elH": 182
+     },
+     "nexusId": "nexus-media-76",
+     "naturalWidth": 448,
+     "inPicture": false,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://http2.mlstatic.com/D_Q_NP_2X_927524-MLB83303234100_042025-AB-tnis-democrata-denim-pulse-casual-leve-confortavel-couro.webp",
+      "originTag": "img",
+      "w": 448,
+      "h": 448
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-109",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://http2.mlstatic.com/D_Q_NP_2X_662357-MLA98274992604_112025-AB.webp",
+     "path": "div.andes-carousel-snapped__ > div.andes-carousel-snapped > div.andes-carousel-snapped__ > div.andes-carousel-snapped__ > div#561a9e0e1a0a2d9661a.poly-card > div.poly-card__portada > img.poly-component__picture",
+     "box": {
+      "x": 1109,
+      "y": 0,
+      "w": 182,
+      "h": 83,
+      "elW": 182,
+      "elH": 182
+     },
+     "nexusId": "nexus-media-78",
+     "naturalWidth": 448,
+     "inPicture": false,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://http2.mlstatic.com/D_Q_NP_2X_662357-MLA98274992604_112025-AB.webp",
+      "originTag": "img",
+      "w": 448,
+      "h": 448
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-130",
      "kind": "img",
      "frame": "main",
      "shadowDepth": 0,
@@ -256,13 +554,13 @@
      "path": "section.adn > div.thb-double-wrapper > a.thb-double-content-targe > div.thb-double-container > div.thb-double-right-side > div.thb-double-image-contain > img.thb-double-picture",
      "box": {
       "x": 464,
-      "y": 728,
+      "y": 442,
       "w": 248,
       "h": 130,
       "elW": 248,
       "elH": 130
      },
-     "nexusId": "nexus-media-72",
+     "nexusId": "nexus-media-116",
      "naturalWidth": 1008,
      "inPicture": false,
      "matchedForced": "elementId",
@@ -276,7 +574,7 @@
      "dockHidden": null
     },
     {
-     "nxcovId": "main-83",
+     "nxcovId": "main-138",
      "kind": "img",
      "frame": "main",
      "shadowDepth": 0,
@@ -284,13 +582,13 @@
      "path": "section.adn > div.thb-double-wrapper > a.thb-double-content-targe > div.thb-double-container > div.thb-double-right-side > div.thb-double-image-contain > img.thb-double-picture",
      "box": {
       "x": 1062,
-      "y": 728,
+      "y": 442,
       "w": 248,
       "h": 130,
       "elW": 248,
       "elH": 130
      },
-     "nexusId": "nexus-media-74",
+     "nexusId": "nexus-media-118",
      "naturalWidth": 1008,
      "inPicture": false,
      "matchedForced": "elementId",
@@ -302,27 +600,9 @@
       "h": 528
      },
      "dockHidden": null
-    }
-   ]
-  },
-  {
-   "index": 1,
-   "scrollY": 900,
-   "scrollingTop": 900,
-   "docH": 4144,
-   "counters": {
-    "elementsWalked": 4715,
-    "shadowRootsOpen": 4,
-    "pseudoUnknownSize": 0,
-    "inlineSvgVisible": 0
-   },
-   "frames": [],
-   "capturedForced": 130,
-   "capturedPassive": 130,
-   "forcedOk": true,
-   "items": [
+    },
     {
-     "nxcovId": "main-92",
+     "nxcovId": "main-145",
      "kind": "img",
      "frame": "main",
      "shadowDepth": 0,
@@ -330,13 +610,13 @@
      "path": "div > div > div > section.loyalty-widget-v2 > section.loyalty-widget-v2__body > div.loyalty-widget-v2__benef > img.loyalty-widget-v2__benef",
      "box": {
       "x": 186,
-      "y": 96,
+      "y": 710,
       "w": 225,
       "h": 130,
       "elW": 225,
       "elH": 130
      },
-     "nexusId": "nexus-media-78",
+     "nexusId": "nexus-media-122",
      "naturalWidth": 498,
      "inPicture": false,
      "matchedForced": "elementId",
@@ -350,7 +630,7 @@
      "dockHidden": null
     },
     {
-     "nxcovId": "main-94",
+     "nxcovId": "main-147",
      "kind": "img",
      "frame": "main",
      "shadowDepth": 0,
@@ -358,13 +638,13 @@
      "path": "div > div > div > section.loyalty-widget-v2 > section.loyalty-widget-v2__body > div.loyalty-widget-v2__benef > img.loyalty-widget-v2__benef",
      "box": {
       "x": 467,
-      "y": 96,
+      "y": 710,
       "w": 225,
       "h": 130,
       "elW": 225,
       "elH": 130
      },
-     "nexusId": "nexus-media-80",
+     "nexusId": "nexus-media-124",
      "naturalWidth": 332,
      "inPicture": false,
      "matchedForced": "elementId",
@@ -378,7 +658,7 @@
      "dockHidden": null
     },
     {
-     "nxcovId": "main-96",
+     "nxcovId": "main-149",
      "kind": "img",
      "frame": "main",
      "shadowDepth": 0,
@@ -386,13 +666,13 @@
      "path": "div > div > div > section.loyalty-widget-v2 > section.loyalty-widget-v2__body > div.loyalty-widget-v2__benef > img.loyalty-widget-v2__benef",
      "box": {
       "x": 748,
-      "y": 96,
+      "y": 710,
       "w": 225,
       "h": 130,
       "elW": 225,
       "elH": 130
      },
-     "nexusId": "nexus-media-82",
+     "nexusId": "nexus-media-126",
      "naturalWidth": 332,
      "inPicture": false,
      "matchedForced": "elementId",
@@ -406,7 +686,7 @@
      "dockHidden": null
     },
     {
-     "nxcovId": "main-98",
+     "nxcovId": "main-151",
      "kind": "img",
      "frame": "main",
      "shadowDepth": 0,
@@ -414,13 +694,13 @@
      "path": "div > div > div > section.loyalty-widget-v2 > section.loyalty-widget-v2__body > div.loyalty-widget-v2__benef > img.loyalty-widget-v2__benef",
      "box": {
       "x": 1029,
-      "y": 96,
+      "y": 710,
       "w": 225,
       "h": 130,
       "elW": 225,
       "elH": 130
      },
-     "nexusId": "nexus-media-84",
+     "nexusId": "nexus-media-128",
      "naturalWidth": 332,
      "inPicture": false,
      "matchedForced": "elementId",
@@ -432,23 +712,41 @@
       "h": 192
      },
      "dockHidden": null
-    },
+    }
+   ]
+  },
+  {
+   "index": 2,
+   "scrollY": 1800,
+   "scrollingTop": 1800,
+   "docH": 6861,
+   "counters": {
+    "elementsWalked": 11459,
+    "shadowRootsOpen": 4,
+    "pseudoUnknownSize": 0,
+    "inlineSvgVisible": 0
+   },
+   "frames": [],
+   "capturedForced": 224,
+   "capturedPassive": 222,
+   "forcedOk": true,
+   "items": [
     {
-     "nxcovId": "main-104",
+     "nxcovId": "main-157",
      "kind": "img",
      "frame": "main",
      "shadowDepth": 1,
      "url": "https://http2.mlstatic.com/D_NQ_2X_829617-MLU74642844308_022024-OO.webp",
-     "path": "div#_R_5gpa_ > div > section.adn > video-simple-banner > >>shadow>> div.video-banner-container > div.banner-row > img.background-img",
+     "path": "div#_R_6gla_ > div > section.adn > video-simple-banner > >>shadow>> div.video-banner-container > div.banner-row > img.background-img",
      "box": {
       "x": 130,
-      "y": 368,
+      "y": 82,
       "w": 1180,
       "h": 355,
       "elW": 1180,
       "elH": 355
      },
-     "nexusId": "nexus-media-188",
+     "nexusId": "nexus-media-372",
      "naturalWidth": 1920,
      "inPicture": false,
      "matchedForced": "elementId",
@@ -462,25 +760,25 @@
      "dockHidden": null
     },
     {
-     "nxcovId": "main-115",
+     "nxcovId": "main-168",
      "kind": "video",
      "frame": "main",
      "shadowDepth": 1,
-     "url": "blob:https://www.mercadolivre.com.br/f19fbee2-9115-47bb-af5f-7d17669bdff8",
+     "url": "blob:https://www.mercadolivre.com.br/f562eef3-0ec1-44fc-9154-a1fbe9c1ef48",
      "path": "div.banner-row > div.col > div.video-wrapper-trailer > div.video-player-wrapper > div.video-link > div#adn-video-player.video-player-skin > video#adn-video-player_html5_a.vjs-tech",
      "box": {
       "x": 730,
-      "y": 388,
+      "y": 102,
       "w": 560,
       "h": 315,
       "elW": 560,
       "elH": 315
      },
-     "nexusId": "nexus-video-202",
+     "nexusId": "nexus-video-386",
      "matchedForced": "elementId",
      "matchedPassive": "elementId",
      "capturedItem": {
-      "src": "https://trailer-mpkg-mms-01-vod.play.mlstatic.com/out/v1/6c4d69af78304e26865cf130fdf7937c/d0f7e8045591451894141afd367969ff/2613ee0fe95f45c2a74581aff4c0d92b/beb7",
+      "src": "https://trailer-mpkg-mms-01-vod.play.mlstatic.com/out/v1/6120e9a5d0134d26990e9ba23a93ef2e/d0f7e8045591451894141afd367969ff/b231c194af114f92bb92028c6ffdf9fd/beb7",
       "originTag": "social_protected_video",
       "w": 640,
       "h": 360
@@ -488,468 +786,58 @@
      "dockHidden": null
     },
     {
-     "nxcovId": "main-129",
+     "nxcovId": "main-183",
      "kind": "img",
      "frame": "main",
      "shadowDepth": 0,
-     "url": "https://http2.mlstatic.com/resources/frontend/statics/loyal/partners/nivel-6/widgetMultiPartnerCard/Disney_Widgetmulti_MobDsk_mlb@2x.jpg",
-     "path": "div.andes-carousel-snapped__ > div.andes-carousel-snapped > div.andes-carousel-snapped__ > div.andes-carousel-snapped__ > div.partners-subscriptions__ > a.partners-subscriptions__ > img.partners-subscriptions__",
+     "url": "https://http2.mlstatic.com/D_Q_NP_2X_985572-MLA99850384801_112025-T.webp",
+     "path": "div.andes-carousel-snapped__ > div.andes-carousel-snapped > div.andes-carousel-snapped__ > div.andes-carousel-snapped__ > div#27a4bec91a0a2d9665f.poly-card > div.poly-card__portada > img.poly-component__picture",
      "box": {
       "x": 150,
-      "y": 829,
-      "w": 367,
-      "h": 71,
-      "elW": 367,
-      "elH": 250
+      "y": 552,
+      "w": 173,
+      "h": 173,
+      "elW": 173,
+      "elH": 173
      },
-     "nexusId": "nexus-media-86",
-     "naturalWidth": 732,
+     "nexusId": "nexus-media-130",
+     "naturalWidth": 320,
      "inPicture": false,
      "matchedForced": "elementId",
      "matchedPassive": "elementId",
      "capturedItem": {
-      "src": "https://http2.mlstatic.com/resources/frontend/statics/loyal/partners/nivel-6/widgetMultiPartnerCard/Disney_Widgetmulti_MobDsk_mlb@3x.jpg",
+      "src": "https://http2.mlstatic.com/D_Q_NP_2X_985572-MLA99850384801_112025-T.webp",
       "originTag": "img",
-      "w": 732,
-      "h": 544
+      "w": 320,
+      "h": 320
      },
      "dockHidden": null
     },
     {
-     "nxcovId": "main-133",
+     "nxcovId": "main-190",
      "kind": "img",
      "frame": "main",
      "shadowDepth": 0,
-     "url": "https://http2.mlstatic.com/resources/frontend/statics/loyal/partners/globo/widget-multipartner/widget-hero@2x.png",
-     "path": "div.andes-carousel-snapped__ > div.andes-carousel-snapped > div.andes-carousel-snapped__ > div.andes-carousel-snapped__ > div.partners-subscriptions__ > a.partners-subscriptions__ > img.partners-subscriptions__",
+     "url": "https://http2.mlstatic.com/D_Q_NP_2X_857736-MLA100001082327_112025-T.webp",
+     "path": "div.andes-carousel-snapped__ > div.andes-carousel-snapped > div.andes-carousel-snapped__ > div.andes-carousel-snapped__ > div#e86f76781a0a2d9665e.poly-card > div.poly-card__portada > img.poly-component__picture",
      "box": {
-      "x": 537,
-      "y": 829,
-      "w": 367,
-      "h": 71,
-      "elW": 367,
-      "elH": 250
+      "x": 343,
+      "y": 552,
+      "w": 173,
+      "h": 173,
+      "elW": 173,
+      "elH": 173
      },
-     "nexusId": "nexus-media-90",
-     "naturalWidth": 730,
+     "nexusId": "nexus-media-132",
+     "naturalWidth": 320,
      "inPicture": false,
      "matchedForced": "elementId",
      "matchedPassive": "elementId",
      "capturedItem": {
-      "src": "https://http2.mlstatic.com/resources/frontend/statics/loyal/partners/globo/widget-multipartner/widget-hero@3x.png",
+      "src": "https://http2.mlstatic.com/D_Q_NP_2X_857736-MLA100001082327_112025-T.webp",
       "originTag": "img",
-      "w": 730,
-      "h": 542
-     },
-     "dockHidden": null
-    },
-    {
-     "nxcovId": "main-137",
-     "kind": "img",
-     "frame": "main",
-     "shadowDepth": 0,
-     "url": "https://http2.mlstatic.com/resources/frontend/statics/loyal/partners/hbo/widgetMultiPartnerCard/20260727143416_hbomaxWidgetmultiMobdskMlb@2x.jpg",
-     "path": "div.andes-carousel-snapped__ > div.andes-carousel-snapped > div.andes-carousel-snapped__ > div.andes-carousel-snapped__ > div.partners-subscriptions__ > a.partners-subscriptions__ > img.partners-subscriptions__",
-     "box": {
-      "x": 923,
-      "y": 829,
-      "w": 367,
-      "h": 71,
-      "elW": 367,
-      "elH": 250
-     },
-     "nexusId": "nexus-media-94",
-     "naturalWidth": 768,
-     "inPicture": false,
-     "matchedForced": "elementId",
-     "matchedPassive": "elementId",
-     "capturedItem": {
-      "src": "https://http2.mlstatic.com/resources/frontend/statics/loyal/partners/hbo/widgetMultiPartnerCard/20260727143425_hbomaxWidgetmultiMobdskMlb@3x.jpg",
-      "originTag": "img",
-      "w": 768,
-      "h": 566
-     },
-     "dockHidden": null
-    }
-   ]
-  },
-  {
-   "index": 2,
-   "scrollY": 1800,
-   "scrollingTop": 1800,
-   "docH": 4144,
-   "counters": {
-    "elementsWalked": 4715,
-    "shadowRootsOpen": 4,
-    "pseudoUnknownSize": 0,
-    "inlineSvgVisible": 0
-   },
-   "frames": [],
-   "capturedForced": 130,
-   "capturedPassive": 130,
-   "forcedOk": true,
-   "items": [
-    {
-     "nxcovId": "main-129",
-     "kind": "img",
-     "frame": "main",
-     "shadowDepth": 0,
-     "url": "https://http2.mlstatic.com/resources/frontend/statics/loyal/partners/nivel-6/widgetMultiPartnerCard/Disney_Widgetmulti_MobDsk_mlb@2x.jpg",
-     "path": "div.andes-carousel-snapped__ > div.andes-carousel-snapped > div.andes-carousel-snapped__ > div.andes-carousel-snapped__ > div.partners-subscriptions__ > a.partners-subscriptions__ > img.partners-subscriptions__",
-     "box": {
-      "x": 150,
-      "y": 0,
-      "w": 367,
-      "h": 179,
-      "elW": 367,
-      "elH": 250
-     },
-     "nexusId": "nexus-media-86",
-     "naturalWidth": 732,
-     "inPicture": false,
-     "matchedForced": "elementId",
-     "matchedPassive": "elementId",
-     "capturedItem": {
-      "src": "https://http2.mlstatic.com/resources/frontend/statics/loyal/partners/nivel-6/widgetMultiPartnerCard/Disney_Widgetmulti_MobDsk_mlb@3x.jpg",
-      "originTag": "img",
-      "w": 732,
-      "h": 544
-     },
-     "dockHidden": null
-    },
-    {
-     "nxcovId": "main-140",
-     "kind": "img",
-     "frame": "main",
-     "shadowDepth": 0,
-     "url": "https://http2.mlstatic.com/resources/frontend/statics/loyal/partners/disneyplus/rebrand-logo/disney-brand@1X.png",
-     "path": "div.andes-carousel-snapped > div.andes-carousel-snapped__ > div.andes-carousel-snapped__ > div.partners-subscriptions__ > a.partners-subscriptions__ > div.partners-subscriptions__ > img.partners-subscriptions__",
-     "box": {
-      "x": 166,
-      "y": 83,
-      "w": 80,
-      "h": 80,
-      "elW": 80,
-      "elH": 80
-     },
-     "nexusId": "nexus-media-88",
-     "naturalWidth": 80,
-     "inPicture": false,
-     "matchedForced": "elementId",
-     "matchedPassive": "elementId",
-     "capturedItem": {
-      "src": "https://http2.mlstatic.com/resources/frontend/statics/loyal/partners/disneyplus/rebrand-logo/disney-brand@2X.png",
-      "originTag": "img",
-      "w": 80,
-      "h": 80
-     },
-     "dockHidden": null
-    },
-    {
-     "nxcovId": "main-133",
-     "kind": "img",
-     "frame": "main",
-     "shadowDepth": 0,
-     "url": "https://http2.mlstatic.com/resources/frontend/statics/loyal/partners/globo/widget-multipartner/widget-hero@2x.png",
-     "path": "div.andes-carousel-snapped__ > div.andes-carousel-snapped > div.andes-carousel-snapped__ > div.andes-carousel-snapped__ > div.partners-subscriptions__ > a.partners-subscriptions__ > img.partners-subscriptions__",
-     "box": {
-      "x": 537,
-      "y": 0,
-      "w": 367,
-      "h": 179,
-      "elW": 367,
-      "elH": 250
-     },
-     "nexusId": "nexus-media-90",
-     "naturalWidth": 730,
-     "inPicture": false,
-     "matchedForced": "elementId",
-     "matchedPassive": "elementId",
-     "capturedItem": {
-      "src": "https://http2.mlstatic.com/resources/frontend/statics/loyal/partners/globo/widget-multipartner/widget-hero@3x.png",
-      "originTag": "img",
-      "w": 730,
-      "h": 542
-     },
-     "dockHidden": null
-    },
-    {
-     "nxcovId": "main-144",
-     "kind": "img",
-     "frame": "main",
-     "shadowDepth": 0,
-     "url": "https://http2.mlstatic.com/resources/frontend/statics/loyal/partners/globo/vdp/new_logo_vdp@2x.png",
-     "path": "div.andes-carousel-snapped > div.andes-carousel-snapped__ > div.andes-carousel-snapped__ > div.partners-subscriptions__ > a.partners-subscriptions__ > div.partners-subscriptions__ > img.partners-subscriptions__",
-     "box": {
-      "x": 553,
-      "y": 83,
-      "w": 80,
-      "h": 80,
-      "elW": 80,
-      "elH": 80
-     },
-     "nexusId": "nexus-media-92",
-     "naturalWidth": 160,
-     "inPicture": false,
-     "matchedForced": "elementId",
-     "matchedPassive": "elementId",
-     "capturedItem": {
-      "src": "https://http2.mlstatic.com/resources/frontend/statics/loyal/partners/globo/vdp/new_logo_vdp@3x.png",
-      "originTag": "img",
-      "w": 160,
-      "h": 160
-     },
-     "dockHidden": null
-    },
-    {
-     "nxcovId": "main-137",
-     "kind": "img",
-     "frame": "main",
-     "shadowDepth": 0,
-     "url": "https://http2.mlstatic.com/resources/frontend/statics/loyal/partners/hbo/widgetMultiPartnerCard/20260727143416_hbomaxWidgetmultiMobdskMlb@2x.jpg",
-     "path": "div.andes-carousel-snapped__ > div.andes-carousel-snapped > div.andes-carousel-snapped__ > div.andes-carousel-snapped__ > div.partners-subscriptions__ > a.partners-subscriptions__ > img.partners-subscriptions__",
-     "box": {
-      "x": 923,
-      "y": 0,
-      "w": 367,
-      "h": 179,
-      "elW": 367,
-      "elH": 250
-     },
-     "nexusId": "nexus-media-94",
-     "naturalWidth": 768,
-     "inPicture": false,
-     "matchedForced": "elementId",
-     "matchedPassive": "elementId",
-     "capturedItem": {
-      "src": "https://http2.mlstatic.com/resources/frontend/statics/loyal/partners/hbo/widgetMultiPartnerCard/20260727143425_hbomaxWidgetmultiMobdskMlb@3x.jpg",
-      "originTag": "img",
-      "w": 768,
-      "h": 566
-     },
-     "dockHidden": null
-    },
-    {
-     "nxcovId": "main-147",
-     "kind": "img",
-     "frame": "main",
-     "shadowDepth": 0,
-     "url": "https://http2.mlstatic.com/resources/frontend/statics/loyal/partners/hbo/logo/hbo-max@2x.png",
-     "path": "div.andes-carousel-snapped > div.andes-carousel-snapped__ > div.andes-carousel-snapped__ > div.partners-subscriptions__ > a.partners-subscriptions__ > div.partners-subscriptions__ > img.partners-subscriptions__",
-     "box": {
-      "x": 939,
-      "y": 83,
-      "w": 80,
-      "h": 80,
-      "elW": 80,
-      "elH": 80
-     },
-     "nexusId": "nexus-media-96",
-     "naturalWidth": 160,
-     "inPicture": false,
-     "matchedForced": "elementId",
-     "matchedPassive": "elementId",
-     "capturedItem": {
-      "src": "https://http2.mlstatic.com/resources/frontend/statics/loyal/partners/hbo/logo/hbo-max@3x.png",
-      "originTag": "img",
-      "w": 160,
-      "h": 160
-     },
-     "dockHidden": null
-    },
-    {
-     "nxcovId": "main-157",
-     "kind": "img",
-     "frame": "main",
-     "shadowDepth": 1,
-     "url": "https://http2.mlstatic.com/D_NQ_2X_922851-MLA78553832860_082024-OO.webp",
-     "path": "div > horizontal-medium-banner-double > >>shadow>> div.hmb-double-wrapper > a.hmb-double-content-targe > div.hmb-double-container > div.hmb-double-left-side > img.hmb-double-picture",
-     "box": {
-      "x": 130,
-      "y": 241,
-      "w": 250,
-      "h": 250,
-      "elW": 250,
-      "elH": 250
-     },
-     "nexusId": "nexus-media-194",
-     "naturalWidth": 528,
-     "inPicture": false,
-     "matchedForced": "elementId",
-     "matchedPassive": "elementId",
-     "capturedItem": {
-      "src": "https://http2.mlstatic.com/D_NQ_2X_922851-MLA78553832860_082024-OO.webp",
-      "originTag": "img",
-      "w": 528,
-      "h": 528
-     },
-     "dockHidden": null
-    },
-    {
-     "nxcovId": "main-161",
-     "kind": "img",
-     "frame": "main",
-     "shadowDepth": 1,
-     "url": "https://http2.mlstatic.com/D_NQ_2X_777367-MLA78554754926_082024-OO.webp",
-     "path": ">>shadow>> div.hmb-double-wrapper > a.hmb-double-content-targe > div.hmb-double-container > div.hmb-double-right-side > div.hmb-double-container-log > div.hmb-double-position-logo > img.hmb-double-logo",
-     "box": {
-      "x": 412,
-      "y": 268,
-      "w": 92,
-      "h": 73,
-      "elW": 92,
-      "elH": 73
-     },
-     "nexusId": "nexus-media-196",
-     "naturalWidth": 258,
-     "inPicture": false,
-     "matchedForced": "elementId",
-     "matchedPassive": "elementId",
-     "capturedItem": {
-      "src": "https://http2.mlstatic.com/D_NQ_2X_777367-MLA78554754926_082024-OO.webp",
-      "originTag": "img",
-      "w": 258,
-      "h": 192
-     },
-     "dockHidden": null
-    },
-    {
-     "nxcovId": "main-166",
-     "kind": "img",
-     "frame": "main",
-     "shadowDepth": 1,
-     "url": "https://http2.mlstatic.com/D_NQ_2X_738862-MLA117545073911_092026-OO.webp",
-     "path": "div > horizontal-medium-banner-double > >>shadow>> div.hmb-double-wrapper > a.hmb-double-content-targe > div.hmb-double-container > div.hmb-double-left-side > img.hmb-double-picture",
-     "box": {
-      "x": 728,
-      "y": 241,
-      "w": 250,
-      "h": 250,
-      "elW": 250,
-      "elH": 250
-     },
-     "nexusId": "nexus-media-198",
-     "naturalWidth": 528,
-     "inPicture": false,
-     "matchedForced": "elementId",
-     "matchedPassive": "elementId",
-     "capturedItem": {
-      "src": "https://http2.mlstatic.com/D_NQ_2X_738862-MLA117545073911_092026-OO.webp",
-      "originTag": "img",
-      "w": 528,
-      "h": 528
-     },
-     "dockHidden": null
-    },
-    {
-     "nxcovId": "main-170",
-     "kind": "img",
-     "frame": "main",
-     "shadowDepth": 1,
-     "url": "https://http2.mlstatic.com/D_NQ_2X_643120-MLA117544731205_092026-OO.webp",
-     "path": ">>shadow>> div.hmb-double-wrapper > a.hmb-double-content-targe > div.hmb-double-container > div.hmb-double-right-side > div.hmb-double-container-log > div.hmb-double-position-logo > img.hmb-double-logo",
-     "box": {
-      "x": 1010,
-      "y": 268,
-      "w": 92,
-      "h": 73,
-      "elW": 92,
-      "elH": 73
-     },
-     "nexusId": "nexus-media-200",
-     "naturalWidth": 258,
-     "inPicture": false,
-     "matchedForced": "elementId",
-     "matchedPassive": "elementId",
-     "capturedItem": {
-      "src": "https://http2.mlstatic.com/D_NQ_2X_643120-MLA117544731205_092026-OO.webp",
-      "originTag": "img",
-      "w": 258,
-      "h": 192
-     },
-     "dockHidden": null
-    },
-    {
-     "nxcovId": "main-181",
-     "kind": "img",
-     "frame": "main",
-     "shadowDepth": 0,
-     "url": "https://http2.mlstatic.com/D_NQ_903540-MLA117085510115_092026-OO.webp",
-     "path": "section.discovery > div.container > div.discovery > div.discovery__body > a.advertising-square > div.advertising-square__imag > img",
-     "box": {
-      "x": 463,
-      "y": 533,
-      "w": 250,
-      "h": 250,
-      "elW": 250,
-      "elH": 250
-     },
-     "nexusId": "nexus-media-110",
-     "naturalWidth": 528,
-     "inPicture": false,
-     "matchedForced": "elementId",
-     "matchedPassive": "elementId",
-     "capturedItem": {
-      "src": "https://http2.mlstatic.com/D_NQ_903540-MLA117085510115_092026-OO.webp",
-      "originTag": "img",
-      "w": 528,
-      "h": 528
-     },
-     "dockHidden": null
-    },
-    {
-     "nxcovId": "main-185",
-     "kind": "img",
-     "frame": "main",
-     "shadowDepth": 0,
-     "url": "https://http2.mlstatic.com/D_NQ_648048-MLA117473222325_092026-OO.webp",
-     "path": "section.discovery > div.container > div.discovery > div.discovery__body > a.advertising-square > div.advertising-square__imag > img",
-     "box": {
-      "x": 1060,
-      "y": 533,
-      "w": 250,
-      "h": 250,
-      "elW": 250,
-      "elH": 250
-     },
-     "nexusId": "nexus-media-112",
-     "naturalWidth": 528,
-     "inPicture": false,
-     "matchedForced": "elementId",
-     "matchedPassive": "elementId",
-     "capturedItem": {
-      "src": "https://http2.mlstatic.com/D_NQ_648048-MLA117473222325_092026-OO.webp",
-      "originTag": "img",
-      "w": 528,
-      "h": 528
-     },
-     "dockHidden": null
-    },
-    {
-     "nxcovId": "main-193",
-     "kind": "img",
-     "frame": "main",
-     "shadowDepth": 0,
-     "url": "https://http2.mlstatic.com/D_NQ_642420-MLA117651602557_092026-OO.webp",
-     "path": "section.discovery > div.container > div.discovery > div.discovery__body > a.advertising-square > div.advertising-square__imag > img",
-     "box": {
-      "x": 463,
-      "y": 825,
-      "w": 250,
-      "h": 75,
-      "elW": 250,
-      "elH": 250
-     },
-     "nexusId": "nexus-media-114",
-     "naturalWidth": 528,
-     "inPicture": false,
-     "matchedForced": "elementId",
-     "matchedPassive": "elementId",
-     "capturedItem": {
-      "src": "https://http2.mlstatic.com/D_NQ_642420-MLA117651602557_092026-OO.webp",
-      "originTag": "img",
-      "w": 528,
-      "h": 528
+      "w": 320,
+      "h": 320
      },
      "dockHidden": null
     },
@@ -958,26 +846,110 @@
      "kind": "img",
      "frame": "main",
      "shadowDepth": 0,
-     "url": "https://http2.mlstatic.com/D_NQ_643324-MLA117656269839_092026-OO.webp",
-     "path": "section.discovery > div.container > div.discovery > div.discovery__body > a.advertising-square > div.advertising-square__imag > img",
+     "url": "https://http2.mlstatic.com/D_Q_NP_2X_965197-MLA102374334780_122025-T.webp",
+     "path": "div.andes-carousel-snapped__ > div.andes-carousel-snapped > div.andes-carousel-snapped__ > div.andes-carousel-snapped__ > div#4899d0a71a0a2d9665e.poly-card > div.poly-card__portada > img.poly-component__picture",
      "box": {
-      "x": 1060,
-      "y": 825,
-      "w": 250,
-      "h": 75,
-      "elW": 250,
-      "elH": 250
+      "x": 537,
+      "y": 552,
+      "w": 173,
+      "h": 173,
+      "elW": 173,
+      "elH": 173
      },
-     "nexusId": "nexus-media-116",
-     "naturalWidth": 528,
+     "nexusId": "nexus-media-134",
+     "naturalWidth": 320,
      "inPicture": false,
      "matchedForced": "elementId",
      "matchedPassive": "elementId",
      "capturedItem": {
-      "src": "https://http2.mlstatic.com/D_NQ_643324-MLA117656269839_092026-OO.webp",
+      "src": "https://http2.mlstatic.com/D_Q_NP_2X_965197-MLA102374334780_122025-T.webp",
       "originTag": "img",
-      "w": 528,
-      "h": 528
+      "w": 320,
+      "h": 320
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-203",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://http2.mlstatic.com/D_Q_NP_2X_758285-MLA91555025152_092025-T.webp",
+     "path": "div.andes-carousel-snapped__ > div.andes-carousel-snapped > div.andes-carousel-snapped__ > div.andes-carousel-snapped__ > div#60ec240f1a0a2d9665f.poly-card > div.poly-card__portada > img.poly-component__picture",
+     "box": {
+      "x": 730,
+      "y": 552,
+      "w": 173,
+      "h": 173,
+      "elW": 173,
+      "elH": 173
+     },
+     "nexusId": "nexus-media-136",
+     "naturalWidth": 320,
+     "inPicture": false,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://http2.mlstatic.com/D_Q_NP_2X_758285-MLA91555025152_092025-T.webp",
+      "originTag": "img",
+      "w": 320,
+      "h": 320
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-209",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://http2.mlstatic.com/D_Q_NP_2X_987382-MLA100048301899_122025-T.webp",
+     "path": "div.andes-carousel-snapped__ > div.andes-carousel-snapped > div.andes-carousel-snapped__ > div.andes-carousel-snapped__ > div#c7e4238f1a0a2d9665f.poly-card > div.poly-card__portada > img.poly-component__picture",
+     "box": {
+      "x": 923,
+      "y": 552,
+      "w": 173,
+      "h": 173,
+      "elW": 173,
+      "elH": 173
+     },
+     "nexusId": "nexus-media-138",
+     "naturalWidth": 320,
+     "inPicture": false,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://http2.mlstatic.com/D_Q_NP_2X_987382-MLA100048301899_122025-T.webp",
+      "originTag": "img",
+      "w": 320,
+      "h": 320
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-215",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://http2.mlstatic.com/D_Q_NP_2X_666321-MLA114452594671_072026-T.webp",
+     "path": "div.andes-carousel-snapped__ > div.andes-carousel-snapped > div.andes-carousel-snapped__ > div.andes-carousel-snapped__ > div#8985d1451a0a2d9665e.poly-card > div.poly-card__portada > img.poly-component__picture",
+     "box": {
+      "x": 1117,
+      "y": 552,
+      "w": 173,
+      "h": 173,
+      "elW": 173,
+      "elH": 173
+     },
+     "nexusId": "nexus-media-140",
+     "naturalWidth": 320,
+     "inPicture": false,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://http2.mlstatic.com/D_Q_NP_2X_666321-MLA114452594671_072026-T.webp",
+      "originTag": "img",
+      "w": 320,
+      "h": 320
      },
      "dockHidden": null
     }
@@ -989,7 +961,7 @@
  "title": "Mercado Livre Brasil - Frete Grátis no mesmo dia",
  "blockSignal": null,
  "bodyTextLen": 1500,
- "tabId": 1819349701,
+ "tabId": 1948225169,
  "closedShadow": {
   "closedRoots": 0,
   "openRoots": 4,
@@ -1001,72 +973,72 @@
   "closedHosts": {}
  },
  "capturedByOriginTag": {
-  "network_video": 44,
-  "img": 83,
+  "network_video": 46,
+  "img": 175,
   "social_protected_video": 1,
   "background": 2
  },
  "capturedSample": [
   {
-   "src": "https://trailer-mpkg-mms-01-vod.play.mlstatic.com/out/v1/6c4d69af78304e26865cf130fdf7937c/d0f7e8045591451894141afd367969ff/2613ee0fe95f45c2a",
+   "src": "https://trailer-mpkg-mms-01-vod.play.mlstatic.com/out/v1/6120e9a5d0134d26990e9ba23a93ef2e/d0f7e8045591451894141afd367969ff/b231c194af114f92b",
    "originTag": "network_video"
   },
   {
-   "src": "https://trailer-mpkg-mms-01-vod.play.mlstatic.com/out/v1/6c4d69af78304e26865cf130fdf7937c/d0f7e8045591451894141afd367969ff/2613ee0fe95f45c2a",
+   "src": "https://trailer-mpkg-mms-01-vod.play.mlstatic.com/out/v1/6120e9a5d0134d26990e9ba23a93ef2e/d0f7e8045591451894141afd367969ff/b231c194af114f92b",
    "originTag": "network_video"
   },
   {
-   "src": "https://trailer-mpkg-mms-01-vod.play.mlstatic.com/out/v1/6c4d69af78304e26865cf130fdf7937c/d0f7e8045591451894141afd367969ff/2613ee0fe95f45c2a",
+   "src": "https://trailer-mpkg-mms-01-vod.play.mlstatic.com/out/v1/6120e9a5d0134d26990e9ba23a93ef2e/d0f7e8045591451894141afd367969ff/b231c194af114f92b",
    "originTag": "network_video"
   },
   {
-   "src": "https://trailer-mpkg-mms-01-vod.play.mlstatic.com/out/v1/6c4d69af78304e26865cf130fdf7937c/d0f7e8045591451894141afd367969ff/2613ee0fe95f45c2a",
+   "src": "https://trailer-mpkg-mms-01-vod.play.mlstatic.com/out/v1/6120e9a5d0134d26990e9ba23a93ef2e/d0f7e8045591451894141afd367969ff/b231c194af114f92b",
    "originTag": "network_video"
   },
   {
-   "src": "https://trailer-mpkg-mms-01-vod.play.mlstatic.com/out/v1/6c4d69af78304e26865cf130fdf7937c/d0f7e8045591451894141afd367969ff/2613ee0fe95f45c2a",
+   "src": "https://trailer-mpkg-mms-01-vod.play.mlstatic.com/out/v1/6120e9a5d0134d26990e9ba23a93ef2e/d0f7e8045591451894141afd367969ff/b231c194af114f92b",
    "originTag": "network_video"
   },
   {
-   "src": "https://trailer-mpkg-mms-01-vod.play.mlstatic.com/out/v1/6c4d69af78304e26865cf130fdf7937c/d0f7e8045591451894141afd367969ff/2613ee0fe95f45c2a",
+   "src": "https://trailer-mpkg-mms-01-vod.play.mlstatic.com/out/v1/6120e9a5d0134d26990e9ba23a93ef2e/d0f7e8045591451894141afd367969ff/b231c194af114f92b",
    "originTag": "network_video"
   },
   {
-   "src": "https://trailer-mpkg-mms-01-vod.play.mlstatic.com/out/v1/6c4d69af78304e26865cf130fdf7937c/d0f7e8045591451894141afd367969ff/2613ee0fe95f45c2a",
+   "src": "https://trailer-mpkg-mms-01-vod.play.mlstatic.com/out/v1/6120e9a5d0134d26990e9ba23a93ef2e/d0f7e8045591451894141afd367969ff/b231c194af114f92b",
    "originTag": "network_video"
   },
   {
-   "src": "https://trailer-mpkg-mms-01-vod.play.mlstatic.com/out/v1/6c4d69af78304e26865cf130fdf7937c/d0f7e8045591451894141afd367969ff/2613ee0fe95f45c2a",
+   "src": "https://trailer-mpkg-mms-01-vod.play.mlstatic.com/out/v1/6120e9a5d0134d26990e9ba23a93ef2e/d0f7e8045591451894141afd367969ff/b231c194af114f92b",
    "originTag": "network_video"
   },
   {
-   "src": "https://trailer-mpkg-mms-01-vod.play.mlstatic.com/out/v1/6c4d69af78304e26865cf130fdf7937c/d0f7e8045591451894141afd367969ff/2613ee0fe95f45c2a",
+   "src": "https://trailer-mpkg-mms-01-vod.play.mlstatic.com/out/v1/6120e9a5d0134d26990e9ba23a93ef2e/d0f7e8045591451894141afd367969ff/b231c194af114f92b",
    "originTag": "network_video"
   },
   {
-   "src": "https://trailer-mpkg-mms-01-vod.play.mlstatic.com/out/v1/6c4d69af78304e26865cf130fdf7937c/d0f7e8045591451894141afd367969ff/2613ee0fe95f45c2a",
+   "src": "https://trailer-mpkg-mms-01-vod.play.mlstatic.com/out/v1/6120e9a5d0134d26990e9ba23a93ef2e/d0f7e8045591451894141afd367969ff/b231c194af114f92b",
    "originTag": "network_video"
   },
   {
-   "src": "https://trailer-mpkg-mms-01-vod.play.mlstatic.com/out/v1/6c4d69af78304e26865cf130fdf7937c/d0f7e8045591451894141afd367969ff/2613ee0fe95f45c2a",
+   "src": "https://trailer-mpkg-mms-01-vod.play.mlstatic.com/out/v1/6120e9a5d0134d26990e9ba23a93ef2e/d0f7e8045591451894141afd367969ff/b231c194af114f92b",
    "originTag": "network_video"
   },
   {
-   "src": "https://trailer-mpkg-mms-01-vod.play.mlstatic.com/out/v1/6c4d69af78304e26865cf130fdf7937c/d0f7e8045591451894141afd367969ff/2613ee0fe95f45c2a",
+   "src": "https://trailer-mpkg-mms-01-vod.play.mlstatic.com/out/v1/6120e9a5d0134d26990e9ba23a93ef2e/d0f7e8045591451894141afd367969ff/b231c194af114f92b",
    "originTag": "network_video"
   },
   {
-   "src": "https://trailer-mpkg-mms-01-vod.play.mlstatic.com/out/v1/6c4d69af78304e26865cf130fdf7937c/d0f7e8045591451894141afd367969ff/2613ee0fe95f45c2a",
+   "src": "https://trailer-mpkg-mms-01-vod.play.mlstatic.com/out/v1/6120e9a5d0134d26990e9ba23a93ef2e/d0f7e8045591451894141afd367969ff/b231c194af114f92b",
    "originTag": "network_video"
   },
   {
-   "src": "https://trailer-mpkg-mms-01-vod.play.mlstatic.com/out/v1/6c4d69af78304e26865cf130fdf7937c/d0f7e8045591451894141afd367969ff/2613ee0fe95f45c2a",
+   "src": "https://trailer-mpkg-mms-01-vod.play.mlstatic.com/out/v1/6120e9a5d0134d26990e9ba23a93ef2e/d0f7e8045591451894141afd367969ff/b231c194af114f92b",
    "originTag": "network_video"
   },
   {
-   "src": "https://trailer-mpkg-mms-01-vod.play.mlstatic.com/out/v1/6c4d69af78304e26865cf130fdf7937c/d0f7e8045591451894141afd367969ff/2613ee0fe95f45c2a",
+   "src": "https://trailer-mpkg-mms-01-vod.play.mlstatic.com/out/v1/6120e9a5d0134d26990e9ba23a93ef2e/d0f7e8045591451894141afd367969ff/b231c194af114f92b",
    "originTag": "network_video"
   }
  ],
- "finishedAt": "2026-09-14T22:21:50.341Z"
+ "finishedAt": "2026-09-15T02:18:52.229Z"
 }

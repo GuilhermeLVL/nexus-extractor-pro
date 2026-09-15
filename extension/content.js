@@ -966,19 +966,24 @@
     }
 
     // D. Scan Background Images & Picture tags
-    queryAllDeep('div, section, a, figure, span', scanRoots).forEach((el) => {
-      const bg = (el.ownerDocument.defaultView || window).getComputedStyle(el).backgroundImage;
-      if (bg && bg.startsWith('url(') && !bg.includes('none')) {
-        const match = bg.match(/url\(["']?([^"']+)["']?\)/);
-        if (match && match[1]) {
-          const rawSrc = match[1];
-          if (!rawSrc || rawSrc.startsWith('data:') || rawSrc.includes('spacer.gif')) return;
-          const src = toAbsolute(rawSrc);
-          if (mediaCache.has(src)) return;
+    // Le o proprio elemento e os pseudo-elementos ::before/::after (ex.: fotos de manchete do g1) e
+    // todas as camadas url(...), inclusive depois de gradientes e dentro de image-set(...)
+    // (antes so o elemento e so valores iniciados por "url(").
+    queryAllDeep('div, section, a, figure, span, li, header, article', scanRoots).forEach((el) => {
+      const view = el.ownerDocument.defaultView || window;
+      const w = el.clientWidth || 400;
+      const h = el.clientHeight || 300;
+      if (w < 30 || h < 30) return;
 
-          const w = el.clientWidth || 400;
-          const h = el.clientHeight || 300;
-          if (w < 30 || h < 30) return;
+      for (const pseudo of [null, '::before', '::after']) {
+        const bg = view.getComputedStyle(el, pseudo).backgroundImage;
+        if (!bg || bg === 'none' || !bg.includes('url(')) continue;
+        // O estilo computado vem entre aspas; URL entre aspas pode conter parenteses (ex.: g1 "max_age(3600)")
+        for (const match of bg.matchAll(/url\(\s*(?:"([^"]*)"|'([^']*)'|([^)\s]*))\s*\)/g)) {
+          const rawSrc = match[1] || match[2] || match[3];
+          if (!rawSrc || rawSrc.startsWith('data:') || rawSrc.includes('spacer.gif')) continue;
+          const src = toAbsolute(rawSrc);
+          if (mediaCache.has(src)) continue;
 
           if (!el.getAttribute('data-nexus-id')) {
             el.setAttribute('data-nexus-id', `nexus-media-${idCounter++}`);

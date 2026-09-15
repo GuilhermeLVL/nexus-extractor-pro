@@ -2,36 +2,36 @@
  "site": "tumblr-trending",
  "url": "https://www.tumblr.com/explore/trending",
  "headed": false,
- "startedAt": "2026-09-14T22:28:11.321Z",
+ "startedAt": "2026-09-15T02:23:51.800Z",
  "errors": [],
  "timing": {
   "t0": {
-   "msAfterOpen": 2106,
+   "msAfterOpen": 2133,
    "forcedOk": true,
-   "syncCount": 56,
-   "badge": "56"
+   "syncCount": 49,
+   "badge": "49"
   },
   "t15idle": {
-   "passiveUnion": 56,
+   "passiveUnion": 49,
    "appends": 0,
    "appendItems": 0,
-   "badge": "56"
+   "badge": "49"
   },
   "afterScroll3": {
    "scrollY": 2700,
-   "passiveUnion": 56,
+   "passiveUnion": 49,
    "appends": 0,
    "appendItems": 0,
-   "badge": "56"
+   "badge": "49"
   },
   "final": {
-   "msAfterOpen": 43746,
-   "forcedUnion": 56,
+   "msAfterOpen": 43773,
+   "forcedUnion": 49,
    "syncs": 5,
    "appends": 0,
    "appendItems": 0,
-   "badge": "56",
-   "dockImgEls": 23
+   "badge": "49",
+   "dockImgEls": 17
   }
  },
  "positions": [
@@ -39,16 +39,16 @@
    "index": 0,
    "scrollY": 0,
    "scrollingTop": 0,
-   "docH": 6561,
+   "docH": 6765,
    "counters": {
-    "elementsWalked": 6605,
+    "elementsWalked": 6344,
     "shadowRootsOpen": 0,
     "pseudoUnknownSize": 0,
     "inlineSvgVisible": 0
    },
    "frames": [],
-   "capturedForced": 56,
-   "capturedPassive": 56,
+   "capturedForced": 49,
+   "capturedPassive": 49,
    "forcedOk": true,
    "items": [
     {
@@ -56,7 +56,7 @@
      "kind": "img",
      "frame": "main",
      "shadowDepth": 0,
-     "url": "https://64.media.tumblr.com/e6ac3441198bf228bc40ad7074a2c7a7/b334411968977475-9a/s75x75_c1/2a1b7bab37c90bc63c99cd5ccd0368d81928dacd.pnj",
+     "url": "https://64.media.tumblr.com/4f14118fcb4893bc07524274f7d62080/48fcb201be851057-e5/s75x75_c1/f679ad4a0c89d0092263dae7295daba1d04c8dde.jpg",
      "path": "div.jxu4l > div.FSlaf > div.vT7_j > li > div.o6N4U > div._0MuRn > img.nLowv",
      "box": {
       "x": 594,
@@ -72,7 +72,7 @@
      "matchedForced": "elementId",
      "matchedPassive": "elementId",
      "capturedItem": {
-      "src": "https://64.media.tumblr.com/e6ac3441198bf228bc40ad7074a2c7a7/b334411968977475-9a/s75x75_c1/2a1b7bab37c90bc63c99cd5ccd0368d81928dacd.pnj",
+      "src": "https://64.media.tumblr.com/4f14118fcb4893bc07524274f7d62080/48fcb201be851057-e5/s75x75_c1/f679ad4a0c89d0092263dae7295daba1d04c8dde.jpg",
       "originTag": "img",
       "w": 75,
       "h": 75
@@ -84,11 +84,11 @@
      "kind": "img",
      "frame": "main",
      "shadowDepth": 0,
-     "url": "https://64.media.tumblr.com/738da3070e781a6ab1c06af7ecea980f/3397494c7fe70dd6-8c/s75x75_c1/909fbc302f1690e82e8db9b53e89b20d1a08ea19.jpg",
+     "url": "https://64.media.tumblr.com/0ee5707e3a5974b8c7921d1d3402f57d/tumblr_nxdsgkAIg31r6w3qso1_75sq.jpg",
      "path": "div.jxu4l > div.FSlaf > div.vT7_j > li > div.o6N4U > div._0MuRn > img.nLowv",
      "box": {
       "x": 594,
-      "y": 189,
+      "y": 191,
       "w": 64,
       "h": 64,
       "elW": 64,
@@ -100,7 +100,7 @@
      "matchedForced": "elementId",
      "matchedPassive": "elementId",
      "capturedItem": {
-      "src": "https://64.media.tumblr.com/738da3070e781a6ab1c06af7ecea980f/3397494c7fe70dd6-8c/s75x75_c1/909fbc302f1690e82e8db9b53e89b20d1a08ea19.jpg",
+      "src": "https://64.media.tumblr.com/0ee5707e3a5974b8c7921d1d3402f57d/tumblr_nxdsgkAIg31r6w3qso1_75sq.jpg",
       "originTag": "img",
       "w": 75,
       "h": 75
@@ -112,7 +112,7 @@
      "kind": "img",
      "frame": "main",
      "shadowDepth": 0,
-     "url": "https://64.media.tumblr.com/b3d1e26455f5e08111bcfe82151b430b/0f5bec456a567357-ef/s75x75_c1/5766f34f107328b3ecb84a789c921f65e4556329.pnj",
+     "url": "https://64.media.tumblr.com/e6ac3441198bf228bc40ad7074a2c7a7/b334411968977475-9a/s75x75_c1/2a1b7bab37c90bc63c99cd5ccd0368d81928dacd.pnj",
      "path": "div.jxu4l > div.FSlaf > div.vT7_j > li > div.o6N4U > div._0MuRn > img.nLowv",
      "box": {
       "x": 914,
@@ -128,7 +128,7 @@
      "matchedForced": "elementId",
      "matchedPassive": "elementId",
      "capturedItem": {
-      "src": "https://64.media.tumblr.com/b3d1e26455f5e08111bcfe82151b430b/0f5bec456a567357-ef/s75x75_c1/5766f34f107328b3ecb84a789c921f65e4556329.pnj",
+      "src": "https://64.media.tumblr.com/e6ac3441198bf228bc40ad7074a2c7a7/b334411968977475-9a/s75x75_c1/2a1b7bab37c90bc63c99cd5ccd0368d81928dacd.pnj",
       "originTag": "img",
       "w": 75,
       "h": 75
@@ -140,7 +140,7 @@
      "kind": "img",
      "frame": "main",
      "shadowDepth": 0,
-     "url": "https://64.media.tumblr.com/c0c8cc715cbb675c501b88728ea7b8a1/f877f1a8d23506ff-43/s75x75_c1/0344bc01e3cc990316fbad25f8b4b0472c8b986a.jpg",
+     "url": "https://64.media.tumblr.com/1a641ece1c7b09243924625635cf7db6/a35d247c2565ce25-94/s75x75_c1/76a57b84dc414ff73b9dd21c41e8ce1674d4a346.gifv",
      "path": "div.jxu4l > div.FSlaf > div.vT7_j > li > div.o6N4U > div._0MuRn > img.nLowv",
      "box": {
       "x": 914,
@@ -156,7 +156,7 @@
      "matchedForced": "elementId",
      "matchedPassive": "elementId",
      "capturedItem": {
-      "src": "https://64.media.tumblr.com/c0c8cc715cbb675c501b88728ea7b8a1/f877f1a8d23506ff-43/s75x75_c1/0344bc01e3cc990316fbad25f8b4b0472c8b986a.jpg",
+      "src": "https://64.media.tumblr.com/1a641ece1c7b09243924625635cf7db6/a35d247c2565ce25-94/s75x75_c1/76a57b84dc414ff73b9dd21c41e8ce1674d4a346.gifv",
       "originTag": "img",
       "w": 75,
       "h": 75
@@ -168,15 +168,15 @@
      "kind": "img",
      "frame": "main",
      "shadowDepth": 0,
-     "url": "https://64.media.tumblr.com/3f2b139faed0fa9d867d30dbb382637c/a87ae740bb7426a9-af/s400x600/dab76b0e8c9f022c1492fe39bde247c90544769b.jpg",
+     "url": "https://64.media.tumblr.com/a966793f56e182bfe94f358defd0bb84/f8b9ac9e2dc90020-33/s400x600/ac664ea1b4e65f39e6a136f9bbbe21f9ad78e961.jpg",
      "path": "div.GzjsW > div.CQmeg > button.TRX6J > span.EvhBA > figure.DdFPj > div._0MuRn > img.nLowv",
      "box": {
       "x": 378,
       "y": 379,
       "w": 284,
-      "h": 283,
+      "h": 354,
       "elW": 284,
-      "elH": 283
+      "elH": 354
      },
      "nexusId": "nexus-media-23",
      "naturalWidth": 284,
@@ -184,71 +184,15 @@
      "matchedForced": "elementId",
      "matchedPassive": "elementId",
      "capturedItem": {
-      "src": "https://64.media.tumblr.com/3f2b139faed0fa9d867d30dbb382637c/a87ae740bb7426a9-af/s1280x1920/f9b465efd64f29ae65a5d3e34321cbb3f577bbcc.jpg",
+      "src": "https://64.media.tumblr.com/a966793f56e182bfe94f358defd0bb84/f8b9ac9e2dc90020-33/s1280x1920/98785dc3940a6ea44286620770431f35841ad993.jpg",
       "originTag": "img",
       "w": 284,
-      "h": 283
+      "h": 354
      },
      "dockHidden": null
     },
     {
-     "nxcovId": "main-96",
-     "kind": "img",
-     "frame": "main",
-     "shadowDepth": 0,
-     "url": "https://64.media.tumblr.com/3c3eab1417436e560901c4bf233b18c4/e5fa7e3d4e9410e9-e1/s400x600/734081a6d247c7237dd875b268488044182242aa.jpg",
-     "path": "div.GzjsW > div.CQmeg > button.TRX6J > span.EvhBA > figure.DdFPj > div._0MuRn > img.nLowv",
-     "box": {
-      "x": 378,
-      "y": 810,
-      "w": 284,
-      "h": 90,
-      "elW": 284,
-      "elH": 320
-     },
-     "nexusId": "nexus-media-27",
-     "naturalWidth": 284,
-     "inPicture": false,
-     "matchedForced": "elementId",
-     "matchedPassive": "elementId",
-     "capturedItem": {
-      "src": "https://64.media.tumblr.com/3c3eab1417436e560901c4bf233b18c4/e5fa7e3d4e9410e9-e1/s2048x3072/208a327d56dc9d59d9d0e97ce7f240c08e7f83cc.jpg",
-      "originTag": "img",
-      "w": 284,
-      "h": 320
-     },
-     "dockHidden": null
-    },
-    {
-     "nxcovId": "main-117",
-     "kind": "img",
-     "frame": "main",
-     "shadowDepth": 0,
-     "url": "https://64.media.tumblr.com/c59d6c1d4647d278fab87b09104ceda5/dfcb5271ec5c6292-f2/s400x600/b07476007fd444fa28255635007151c3f96aba7a.jpg",
-     "path": "div.GzjsW > div.CQmeg > button.TRX6J > span.EvhBA > figure.DdFPj > div._0MuRn > img.nLowv",
-     "box": {
-      "x": 698,
-      "y": 379,
-      "w": 284,
-      "h": 106,
-      "elW": 284,
-      "elH": 106
-     },
-     "nexusId": "nexus-media-57",
-     "naturalWidth": 284,
-     "inPicture": false,
-     "matchedForced": "elementId",
-     "matchedPassive": "elementId",
-     "capturedItem": {
-      "src": "https://64.media.tumblr.com/c59d6c1d4647d278fab87b09104ceda5/dfcb5271ec5c6292-f2/s1280x1920/b654c9ead8937d7caf9c3f817cd87ea9b7e6f740.jpg",
-      "originTag": "img",
-      "w": 284,
-      "h": 106
-     },
-     "dockHidden": null
-    },
-    {
-     "nxcovId": "main-143",
+     "nxcovId": "main-113",
      "kind": "img",
      "frame": "main",
      "shadowDepth": 0,
@@ -262,7 +206,7 @@
       "elW": 300,
       "elH": 600
      },
-     "nexusId": "nexus-media-107",
+     "nexusId": "nexus-media-93",
      "naturalWidth": 300,
      "inPicture": false,
      "matchedForced": "elementId",
@@ -281,20 +225,48 @@
    "index": 1,
    "scrollY": 900,
    "scrollingTop": 900,
-   "docH": 6561,
+   "docH": 6765,
    "counters": {
-    "elementsWalked": 6605,
+    "elementsWalked": 6344,
     "shadowRootsOpen": 0,
     "pseudoUnknownSize": 0,
     "inlineSvgVisible": 0
    },
    "frames": [],
-   "capturedForced": 56,
-   "capturedPassive": 56,
+   "capturedForced": 49,
+   "capturedPassive": 49,
    "forcedOk": true,
    "items": [
     {
-     "nxcovId": "main-96",
+     "nxcovId": "main-124",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://64.media.tumblr.com/c59d6c1d4647d278fab87b09104ceda5/dfcb5271ec5c6292-f2/s400x600/b07476007fd444fa28255635007151c3f96aba7a.jpg",
+     "path": "div.GzjsW > div.CQmeg > button.TRX6J > span.EvhBA > figure.DdFPj > div._0MuRn > img.nLowv",
+     "box": {
+      "x": 378,
+      "y": 0,
+      "w": 284,
+      "h": 87,
+      "elW": 284,
+      "elH": 106
+     },
+     "nexusId": "nexus-media-27",
+     "naturalWidth": 284,
+     "inPicture": false,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://64.media.tumblr.com/c59d6c1d4647d278fab87b09104ceda5/dfcb5271ec5c6292-f2/s1280x1920/b654c9ead8937d7caf9c3f817cd87ea9b7e6f740.jpg",
+      "originTag": "img",
+      "w": 284,
+      "h": 106
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-145",
      "kind": "img",
      "frame": "main",
      "shadowDepth": 0,
@@ -302,13 +274,13 @@
      "path": "div.GzjsW > div.CQmeg > button.TRX6J > span.EvhBA > figure.DdFPj > div._0MuRn > img.nLowv",
      "box": {
       "x": 378,
-      "y": 0,
+      "y": 334,
       "w": 284,
-      "h": 230,
+      "h": 320,
       "elW": 284,
       "elH": 320
      },
-     "nexusId": "nexus-media-27",
+     "nexusId": "nexus-media-31",
      "naturalWidth": 284,
      "inPicture": false,
      "matchedForced": "elementId",
@@ -322,7 +294,35 @@
      "dockHidden": null
     },
     {
-     "nxcovId": "main-174",
+     "nxcovId": "main-182",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://64.media.tumblr.com/3f2b139faed0fa9d867d30dbb382637c/a87ae740bb7426a9-af/s400x600/dab76b0e8c9f022c1492fe39bde247c90544769b.jpg",
+     "path": "div.GzjsW > div.CQmeg > button.TRX6J > span.EvhBA > figure.DdFPj > div._0MuRn > img.nLowv",
+     "box": {
+      "x": 698,
+      "y": 151,
+      "w": 284,
+      "h": 283,
+      "elW": 284,
+      "elH": 283
+     },
+     "nexusId": "nexus-media-57",
+     "naturalWidth": 284,
+     "inPicture": false,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://64.media.tumblr.com/3f2b139faed0fa9d867d30dbb382637c/a87ae740bb7426a9-af/s1280x1920/f9b465efd64f29ae65a5d3e34321cbb3f577bbcc.jpg",
+      "originTag": "img",
+      "w": 284,
+      "h": 283
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-203",
      "kind": "img",
      "frame": "main",
      "shadowDepth": 0,
@@ -330,9 +330,9 @@
      "path": "div.GzjsW > div.CQmeg > button.TRX6J > span.EvhBA > figure.DdFPj > div._0MuRn > img.nLowv",
      "box": {
       "x": 698,
-      "y": 29,
+      "y": 779,
       "w": 284,
-      "h": 221,
+      "h": 121,
       "elW": 284,
       "elH": 221
      },
@@ -350,35 +350,7 @@
      "dockHidden": null
     },
     {
-     "nxcovId": "main-197",
-     "kind": "img",
-     "frame": "main",
-     "shadowDepth": 0,
-     "url": "https://64.media.tumblr.com/8c2eb3d224c73e5f51722e7e94ddf6bf/1659615f6f6513f6-11/s400x600/833daf9f4c5473ef98c8a1c0bec70a7a4cf6e1ea.jpg",
-     "path": "div.GzjsW > div.CQmeg > button.TRX6J > span.EvhBA > figure.DdFPj > div._0MuRn > img.nLowv",
-     "box": {
-      "x": 698,
-      "y": 510,
-      "w": 284,
-      "h": 294,
-      "elW": 284,
-      "elH": 294
-     },
-     "nexusId": "nexus-media-63",
-     "naturalWidth": 284,
-     "inPicture": false,
-     "matchedForced": "elementId",
-     "matchedPassive": "elementId",
-     "capturedItem": {
-      "src": "https://64.media.tumblr.com/8c2eb3d224c73e5f51722e7e94ddf6bf/1659615f6f6513f6-11/s1280x1920/c13cc0bcf019165b4866b687487d97e43f5182a1.jpg",
-      "originTag": "img",
-      "w": 284,
-      "h": 294
-     },
-     "dockHidden": null
-    },
-    {
-     "nxcovId": "main-143",
+     "nxcovId": "main-113",
      "kind": "img",
      "frame": "main",
      "shadowDepth": 0,
@@ -392,7 +364,7 @@
       "elW": 300,
       "elH": 600
      },
-     "nexusId": "nexus-media-107",
+     "nexusId": "nexus-media-93",
      "naturalWidth": 300,
      "inPicture": false,
      "matchedForced": "elementId",
@@ -411,62 +383,34 @@
    "index": 2,
    "scrollY": 1800,
    "scrollingTop": 1800,
-   "docH": 6561,
+   "docH": 6765,
    "counters": {
-    "elementsWalked": 6605,
+    "elementsWalked": 6344,
     "shadowRootsOpen": 0,
     "pseudoUnknownSize": 0,
     "inlineSvgVisible": 0
    },
    "frames": [],
-   "capturedForced": 56,
-   "capturedPassive": 56,
+   "capturedForced": 49,
+   "capturedPassive": 49,
    "forcedOk": true,
    "items": [
     {
-     "nxcovId": "main-208",
-     "kind": "img",
-     "frame": "main",
-     "shadowDepth": 0,
-     "url": "https://64.media.tumblr.com/13d140fca62290aa092d871c90a1e6a8/545789270954a6b9-ef/s400x600/95ad0aacd6607ad7bcd23de1c565d72009392ca1.jpg",
-     "path": "div.GzjsW > div.CQmeg > button.TRX6J > span.EvhBA > figure.DdFPj > div._0MuRn > img.nLowv",
-     "box": {
-      "x": 378,
-      "y": 0,
-      "w": 284,
-      "h": 545,
-      "elW": 284,
-      "elH": 595
-     },
-     "nexusId": "nexus-media-33",
-     "naturalWidth": 284,
-     "inPicture": false,
-     "matchedForced": "elementId",
-     "matchedPassive": "elementId",
-     "capturedItem": {
-      "src": "https://64.media.tumblr.com/13d140fca62290aa092d871c90a1e6a8/545789270954a6b9-ef/s2048x3072/b80a58a029a8fdda38e7f8543da714ec39c030aa.jpg",
-      "originTag": "img",
-      "w": 284,
-      "h": 595
-     },
-     "dockHidden": null
-    },
-    {
-     "nxcovId": "main-231",
+     "nxcovId": "main-223",
      "kind": "img",
      "frame": "main",
      "shadowDepth": 0,
      "url": "https://64.media.tumblr.com/eae6144ae43cb42e8f367c0a75d966b4/71932b3be81f30e9-17/s400x600/a4d0ee5396d10435db47adb35ae4738a2a3842db.pnj",
      "path": "div.GzjsW > div.CQmeg > button.TRX6J > span.EvhBA > figure.DdFPj > div._0MuRn > img.nLowv",
      "box": {
-      "x": 698,
-      "y": 53,
+      "x": 378,
+      "y": 374,
       "w": 284,
       "h": 366,
       "elW": 284,
       "elH": 366
      },
-     "nexusId": "nexus-media-67",
+     "nexusId": "nexus-media-37",
      "naturalWidth": 284,
      "inPicture": false,
      "matchedForced": "elementId",
@@ -480,35 +424,63 @@
      "dockHidden": null
     },
     {
-     "nxcovId": "main-252",
+     "nxcovId": "main-203",
      "kind": "img",
      "frame": "main",
      "shadowDepth": 0,
-     "url": "https://64.media.tumblr.com/0d05d1fd5f0f9e2ef2f495ab1879091b/14506afaff73dc8f-35/s400x600/f56898b37ff02463f495d7d215b6de49135a2db8.jpg",
+     "url": "https://64.media.tumblr.com/ec9e5c5f9194c1f5a18be2b9ad5500d5/d2705a91f3d3a531-07/s400x600/4dc505b898baedd5f3030311ee6ca6e2b3733467.jpg",
      "path": "div.GzjsW > div.CQmeg > button.TRX6J > span.EvhBA > figure.DdFPj > div._0MuRn > img.nLowv",
      "box": {
       "x": 698,
-      "y": 704,
+      "y": 0,
       "w": 284,
-      "h": 196,
+      "h": 100,
       "elW": 284,
-      "elH": 281
+      "elH": 221
      },
-     "nexusId": "nexus-media-71",
+     "nexusId": "nexus-media-61",
      "naturalWidth": 284,
      "inPicture": false,
      "matchedForced": "elementId",
      "matchedPassive": "elementId",
      "capturedItem": {
-      "src": "https://64.media.tumblr.com/0d05d1fd5f0f9e2ef2f495ab1879091b/14506afaff73dc8f-35/s1280x1920/1c2e7a70e345c9ab87c2953ecbb178d1fcacb736.jpg",
+      "src": "https://64.media.tumblr.com/ec9e5c5f9194c1f5a18be2b9ad5500d5/d2705a91f3d3a531-07/s2048x3072/07a30249a376a642e45f9e3552babbc046bb245b.jpg",
       "originTag": "img",
       "w": 284,
-      "h": 281
+      "h": 221
      },
      "dockHidden": null
     },
     {
-     "nxcovId": "main-143",
+     "nxcovId": "main-247",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://64.media.tumblr.com/13d140fca62290aa092d871c90a1e6a8/545789270954a6b9-ef/s400x600/95ad0aacd6607ad7bcd23de1c565d72009392ca1.jpg",
+     "path": "div.GzjsW > div.CQmeg > button.TRX6J > span.EvhBA > figure.DdFPj > div._0MuRn > img.nLowv",
+     "box": {
+      "x": 698,
+      "y": 360,
+      "w": 284,
+      "h": 540,
+      "elW": 284,
+      "elH": 595
+     },
+     "nexusId": "nexus-media-65",
+     "naturalWidth": 284,
+     "inPicture": false,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://64.media.tumblr.com/13d140fca62290aa092d871c90a1e6a8/545789270954a6b9-ef/s2048x3072/b80a58a029a8fdda38e7f8543da714ec39c030aa.jpg",
+      "originTag": "img",
+      "w": 284,
+      "h": 595
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-113",
      "kind": "img",
      "frame": "main",
      "shadowDepth": 0,
@@ -522,7 +494,7 @@
       "elW": 300,
       "elH": 600
      },
-     "nexusId": "nexus-media-107",
+     "nexusId": "nexus-media-93",
      "naturalWidth": 300,
      "inPicture": false,
      "matchedForced": "elementId",
@@ -543,7 +515,7 @@
  "title": "Tumblr",
  "blockSignal": null,
  "bodyTextLen": 1500,
- "tabId": 1819349715,
+ "tabId": 1948225181,
  "closedShadow": {
   "closedRoots": 0,
   "openRoots": 0,
@@ -556,7 +528,7 @@
  },
  "capturedByOriginTag": {
   "network_video": 1,
-  "img": 54,
+  "img": 47,
   "video": 1
  },
  "capturedSample": [
@@ -565,19 +537,37 @@
    "originTag": "network_video"
   },
   {
+   "src": "https://64.media.tumblr.com/4f14118fcb4893bc07524274f7d62080/48fcb201be851057-e5/s75x75_c1/f679ad4a0c89d0092263dae7295daba1d04c8dde.jpg",
+   "originTag": "img",
+   "w": 75,
+   "h": 75
+  },
+  {
+   "src": "https://64.media.tumblr.com/0ee5707e3a5974b8c7921d1d3402f57d/tumblr_nxdsgkAIg31r6w3qso1_75sq.jpg",
+   "originTag": "img",
+   "w": 75,
+   "h": 75
+  },
+  {
    "src": "https://64.media.tumblr.com/e6ac3441198bf228bc40ad7074a2c7a7/b334411968977475-9a/s75x75_c1/2a1b7bab37c90bc63c99cd5ccd0368d81928dacd.pnj",
    "originTag": "img",
    "w": 75,
    "h": 75
   },
   {
-   "src": "https://64.media.tumblr.com/738da3070e781a6ab1c06af7ecea980f/3397494c7fe70dd6-8c/s75x75_c1/909fbc302f1690e82e8db9b53e89b20d1a08ea19.jpg",
+   "src": "https://64.media.tumblr.com/1a641ece1c7b09243924625635cf7db6/a35d247c2565ce25-94/s75x75_c1/76a57b84dc414ff73b9dd21c41e8ce1674d4a346.gifv",
    "originTag": "img",
    "w": 75,
    "h": 75
   },
   {
-   "src": "https://64.media.tumblr.com/b3d1e26455f5e08111bcfe82151b430b/0f5bec456a567357-ef/s75x75_c1/5766f34f107328b3ecb84a789c921f65e4556329.pnj",
+   "src": "https://64.media.tumblr.com/f9bae1265df146440f472639185a6f17/5b3236d74cfbb70f-6f/s75x75_c1/796be11e2a94519c1428be4cf77657a79ea388cd.jpg",
+   "originTag": "img",
+   "w": 75,
+   "h": 75
+  },
+  {
+   "src": "https://64.media.tumblr.com/1b8840dd416b759858bf3a66c7109412/0e3babcba9c620cc-72/s75x75_c1/8a0c5ae40f1a868fa9db0471cd79f1c47011cafb.jpg",
    "originTag": "img",
    "w": 75,
    "h": 75
@@ -589,37 +579,19 @@
    "h": 75
   },
   {
-   "src": "https://64.media.tumblr.com/27fd77211cad99cc843d98722b903845/523eaa3b6af2c3ef-ec/s75x75_c1/2ed5d7cd37770631a603264efabc6499c601ed42.gifv",
+   "src": "https://64.media.tumblr.com/b3d1e26455f5e08111bcfe82151b430b/0f5bec456a567357-ef/s75x75_c1/5766f34f107328b3ecb84a789c921f65e4556329.pnj",
    "originTag": "img",
    "w": 75,
    "h": 75
   },
   {
-   "src": "https://64.media.tumblr.com/94cdd3f6a4b387282538286bde8ee513/50b798df031bf2a4-57/s75x75_c1/c70ed95fbb71b539e1b6e907af213702fc710031.pnj",
-   "originTag": "img",
-   "w": 75,
-   "h": 75
-  },
-  {
-   "src": "https://64.media.tumblr.com/69dc424decd61f7be767e9ec39bec505/ea883bd7235ceeb2-f6/s75x75_c1/7bf96ebe4ebfcaedb5c5f2eb63887246dbd6f138.jpg",
-   "originTag": "img",
-   "w": 75,
-   "h": 75
-  },
-  {
-   "src": "https://64.media.tumblr.com/e0af6a316a02ac88a30a2f7abd68b836/51b37581aa88b21f-1f/s75x75_c1/3ed3b6b5b91341085501e23f6050219a3ee37672.pnj",
-   "originTag": "img",
-   "w": 75,
-   "h": 75
-  },
-  {
-   "src": "https://64.media.tumblr.com/cfae5d4f7267c6b1db4afc7e13a8b14c/8e05b6c30323e4bd-90/s75x75_c1/7f321a48d5491749d243ab8951de126eaab4547e.pnj",
+   "src": "https://64.media.tumblr.com/d8ea5b6324bc0e28d322362ec5d5711d/1dbf1f293fdaee84-e2/s75x75_c1/a2279acdb8311016e3af17692e8319e3136ebb20.pnj",
    "originTag": "img",
    "w": 64,
    "h": 64
   },
   {
-   "src": "https://64.media.tumblr.com/d8ea5b6324bc0e28d322362ec5d5711d/1dbf1f293fdaee84-e2/s75x75_c1/a2279acdb8311016e3af17692e8319e3136ebb20.pnj",
+   "src": "https://64.media.tumblr.com/48aabe5d4dc51e04a2acd5a8cca5bd3a/b31e61ec80e89ab2-8f/s75x75_c1/5266a0088d394c3ccf7323814952f999a7ef1b61.gifv",
    "originTag": "img",
    "w": 64,
    "h": 64
@@ -631,23 +603,23 @@
    "h": 40
   },
   {
-   "src": "https://64.media.tumblr.com/3f2b139faed0fa9d867d30dbb382637c/a87ae740bb7426a9-af/s1280x1920/f9b465efd64f29ae65a5d3e34321cbb3f577bbcc.jpg",
+   "src": "https://64.media.tumblr.com/a966793f56e182bfe94f358defd0bb84/f8b9ac9e2dc90020-33/s1280x1920/98785dc3940a6ea44286620770431f35841ad993.jpg",
    "originTag": "img",
    "w": 284,
-   "h": 283
+   "h": 354
   },
   {
-   "src": "https://64.media.tumblr.com/cae27b55f75d4d4c057a7d700ca085f6/27f407d69fb3a97a-74/s512x512u_c1/64a364644e5efec300430a23e1ac6c7334331b03.pnj",
+   "src": "https://64.media.tumblr.com/ea7bc012862b3646f0518f1a8c713dbf/f290fadcc915ea94-2c/s512x512u_c1/3f64cd6ee45b30d1bc4a7b6da2a9246f48ae4d01.pnj",
    "originTag": "img",
    "w": 40,
    "h": 40
   },
   {
-   "src": "https://64.media.tumblr.com/3c3eab1417436e560901c4bf233b18c4/e5fa7e3d4e9410e9-e1/s2048x3072/208a327d56dc9d59d9d0e97ce7f240c08e7f83cc.jpg",
+   "src": "https://64.media.tumblr.com/c59d6c1d4647d278fab87b09104ceda5/dfcb5271ec5c6292-f2/s1280x1920/b654c9ead8937d7caf9c3f817cd87ea9b7e6f740.jpg",
    "originTag": "img",
    "w": 284,
-   "h": 320
+   "h": 106
   }
  ],
- "finishedAt": "2026-09-14T22:29:11.182Z"
+ "finishedAt": "2026-09-15T02:24:51.875Z"
 }

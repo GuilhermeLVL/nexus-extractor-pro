@@ -2,35 +2,35 @@
  "site": "pinterest-ideas",
  "url": "https://br.pinterest.com/ideas/",
  "headed": false,
- "startedAt": "2026-09-14T21:46:13.957Z",
+ "startedAt": "2026-09-15T02:22:51.990Z",
  "errors": [],
  "timing": {
   "t0": {
-   "msAfterOpen": 2031,
+   "msAfterOpen": 2112,
    "forcedOk": true,
-   "syncCount": 18,
-   "badge": "18"
+   "syncCount": 19,
+   "badge": "19"
   },
   "t15idle": {
-   "passiveUnion": 18,
+   "passiveUnion": 19,
    "appends": 0,
    "appendItems": 0,
-   "badge": "18"
+   "badge": "19"
   },
   "afterScroll3": {
    "scrollY": 0,
-   "passiveUnion": 18,
+   "passiveUnion": 19,
    "appends": 0,
    "appendItems": 0,
-   "badge": "18"
+   "badge": "19"
   },
   "final": {
-   "msAfterOpen": 43415,
-   "forcedUnion": 18,
+   "msAfterOpen": 43450,
+   "forcedUnion": 19,
    "syncs": 5,
    "appends": 0,
    "appendItems": 0,
-   "badge": "18",
+   "badge": "19",
    "dockImgEls": 18
   }
  },
@@ -41,14 +41,14 @@
    "scrollingTop": 0,
    "docH": 3079,
    "counters": {
-    "elementsWalked": 1419,
+    "elementsWalked": 1418,
     "shadowRootsOpen": 0,
     "pseudoUnknownSize": 0,
     "inlineSvgVisible": 0
    },
    "frames": [],
-   "capturedForced": 18,
-   "capturedPassive": 18,
+   "capturedForced": 19,
+   "capturedPassive": 19,
    "forcedOk": true,
    "items": [
     {
@@ -94,7 +94,7 @@
       "elW": 404,
       "elH": 303
      },
-     "nexusId": "nexus-media-1",
+     "nexusId": "nexus-media-2",
      "naturalWidth": 474,
      "inPicture": false,
      "matchedForced": "elementId",
@@ -122,7 +122,7 @@
       "elW": 404,
       "elH": 303
      },
-     "nexusId": "nexus-media-2",
+     "nexusId": "nexus-media-4",
      "naturalWidth": 474,
      "inPicture": false,
      "matchedForced": "elementId",
@@ -150,7 +150,7 @@
       "elW": 236,
       "elH": 118
      },
-     "nexusId": "nexus-media-3",
+     "nexusId": "nexus-media-6",
      "naturalWidth": 472,
      "inPicture": false,
      "matchedForced": "elementId",
@@ -178,7 +178,7 @@
       "elW": 236,
       "elH": 118
      },
-     "nexusId": "nexus-media-4",
+     "nexusId": "nexus-media-8",
      "naturalWidth": 472,
      "inPicture": false,
      "matchedForced": "elementId",
@@ -206,7 +206,7 @@
       "elW": 236,
       "elH": 118
      },
-     "nexusId": "nexus-media-5",
+     "nexusId": "nexus-media-10",
      "naturalWidth": 472,
      "inPicture": false,
      "matchedForced": "elementId",
@@ -234,7 +234,7 @@
       "elW": 236,
       "elH": 118
      },
-     "nexusId": "nexus-media-6",
+     "nexusId": "nexus-media-12",
      "naturalWidth": 472,
      "inPicture": false,
      "matchedForced": "elementId",
@@ -262,7 +262,7 @@
       "elW": 236,
       "elH": 118
      },
-     "nexusId": "nexus-media-7",
+     "nexusId": "nexus-media-14",
      "naturalWidth": 472,
      "inPicture": false,
      "matchedForced": "elementId",
@@ -290,7 +290,7 @@
       "elW": 236,
       "elH": 118
      },
-     "nexusId": "nexus-media-8",
+     "nexusId": "nexus-media-16",
      "naturalWidth": 472,
      "inPicture": false,
      "matchedForced": "elementId",
@@ -318,7 +318,7 @@
       "elW": 236,
       "elH": 118
      },
-     "nexusId": "nexus-media-9",
+     "nexusId": "nexus-media-18",
      "naturalWidth": 472,
      "inPicture": false,
      "matchedForced": "elementId",
@@ -346,7 +346,7 @@
       "elW": 236,
       "elH": 118
      },
-     "nexusId": "nexus-media-10",
+     "nexusId": "nexus-media-20",
      "naturalWidth": 472,
      "inPicture": false,
      "matchedForced": "elementId",
@@ -374,7 +374,7 @@
       "elW": 236,
       "elH": 118
      },
-     "nexusId": "nexus-media-11",
+     "nexusId": "nexus-media-22",
      "naturalWidth": 472,
      "inPicture": false,
      "matchedForced": "elementId",
@@ -402,7 +402,7 @@
       "elW": 236,
       "elH": 118
      },
-     "nexusId": "nexus-media-12",
+     "nexusId": "nexus-media-24",
      "naturalWidth": 472,
      "inPicture": false,
      "matchedForced": "elementId",
@@ -423,14 +423,14 @@
    "scrollingTop": 0,
    "docH": 3079,
    "counters": {
-    "elementsWalked": 1419,
+    "elementsWalked": 1418,
     "shadowRootsOpen": 0,
     "pseudoUnknownSize": 0,
     "inlineSvgVisible": 0
    },
    "frames": [],
-   "capturedForced": 18,
-   "capturedPassive": 18,
+   "capturedForced": 19,
+   "capturedPassive": 19,
    "forcedOk": true,
    "items": [
     {
@@ -476,7 +476,7 @@
       "elW": 404,
       "elH": 303
      },
-     "nexusId": "nexus-media-1",
+     "nexusId": "nexus-media-2",
      "naturalWidth": 474,
      "inPicture": false,
      "matchedForced": "elementId",
@@ -504,7 +504,7 @@
       "elW": 404,
       "elH": 303
      },
-     "nexusId": "nexus-media-2",
+     "nexusId": "nexus-media-4",
      "naturalWidth": 474,
      "inPicture": false,
      "matchedForced": "elementId",
@@ -532,7 +532,7 @@
       "elW": 236,
       "elH": 118
      },
-     "nexusId": "nexus-media-3",
+     "nexusId": "nexus-media-6",
      "naturalWidth": 472,
      "inPicture": false,
      "matchedForced": "elementId",
@@ -560,7 +560,7 @@
       "elW": 236,
       "elH": 118
      },
-     "nexusId": "nexus-media-4",
+     "nexusId": "nexus-media-8",
      "naturalWidth": 472,
      "inPicture": false,
      "matchedForced": "elementId",
@@ -588,7 +588,7 @@
       "elW": 236,
       "elH": 118
      },
-     "nexusId": "nexus-media-5",
+     "nexusId": "nexus-media-10",
      "naturalWidth": 472,
      "inPicture": false,
      "matchedForced": "elementId",
@@ -616,7 +616,7 @@
       "elW": 236,
       "elH": 118
      },
-     "nexusId": "nexus-media-6",
+     "nexusId": "nexus-media-12",
      "naturalWidth": 472,
      "inPicture": false,
      "matchedForced": "elementId",
@@ -644,7 +644,7 @@
       "elW": 236,
       "elH": 118
      },
-     "nexusId": "nexus-media-7",
+     "nexusId": "nexus-media-14",
      "naturalWidth": 472,
      "inPicture": false,
      "matchedForced": "elementId",
@@ -672,7 +672,7 @@
       "elW": 236,
       "elH": 118
      },
-     "nexusId": "nexus-media-8",
+     "nexusId": "nexus-media-16",
      "naturalWidth": 472,
      "inPicture": false,
      "matchedForced": "elementId",
@@ -700,7 +700,7 @@
       "elW": 236,
       "elH": 118
      },
-     "nexusId": "nexus-media-9",
+     "nexusId": "nexus-media-18",
      "naturalWidth": 472,
      "inPicture": false,
      "matchedForced": "elementId",
@@ -728,7 +728,7 @@
       "elW": 236,
       "elH": 118
      },
-     "nexusId": "nexus-media-10",
+     "nexusId": "nexus-media-20",
      "naturalWidth": 472,
      "inPicture": false,
      "matchedForced": "elementId",
@@ -756,7 +756,7 @@
       "elW": 236,
       "elH": 118
      },
-     "nexusId": "nexus-media-11",
+     "nexusId": "nexus-media-22",
      "naturalWidth": 472,
      "inPicture": false,
      "matchedForced": "elementId",
@@ -784,7 +784,7 @@
       "elW": 236,
       "elH": 118
      },
-     "nexusId": "nexus-media-12",
+     "nexusId": "nexus-media-24",
      "naturalWidth": 472,
      "inPicture": false,
      "matchedForced": "elementId",
@@ -805,14 +805,14 @@
    "scrollingTop": 0,
    "docH": 3079,
    "counters": {
-    "elementsWalked": 1419,
+    "elementsWalked": 1418,
     "shadowRootsOpen": 0,
     "pseudoUnknownSize": 0,
     "inlineSvgVisible": 0
    },
    "frames": [],
-   "capturedForced": 18,
-   "capturedPassive": 18,
+   "capturedForced": 19,
+   "capturedPassive": 19,
    "forcedOk": true,
    "items": [
     {
@@ -858,7 +858,7 @@
       "elW": 404,
       "elH": 303
      },
-     "nexusId": "nexus-media-1",
+     "nexusId": "nexus-media-2",
      "naturalWidth": 474,
      "inPicture": false,
      "matchedForced": "elementId",
@@ -886,7 +886,7 @@
       "elW": 404,
       "elH": 303
      },
-     "nexusId": "nexus-media-2",
+     "nexusId": "nexus-media-4",
      "naturalWidth": 474,
      "inPicture": false,
      "matchedForced": "elementId",
@@ -914,7 +914,7 @@
       "elW": 236,
       "elH": 118
      },
-     "nexusId": "nexus-media-3",
+     "nexusId": "nexus-media-6",
      "naturalWidth": 472,
      "inPicture": false,
      "matchedForced": "elementId",
@@ -942,7 +942,7 @@
       "elW": 236,
       "elH": 118
      },
-     "nexusId": "nexus-media-4",
+     "nexusId": "nexus-media-8",
      "naturalWidth": 472,
      "inPicture": false,
      "matchedForced": "elementId",
@@ -970,7 +970,7 @@
       "elW": 236,
       "elH": 118
      },
-     "nexusId": "nexus-media-5",
+     "nexusId": "nexus-media-10",
      "naturalWidth": 472,
      "inPicture": false,
      "matchedForced": "elementId",
@@ -998,7 +998,7 @@
       "elW": 236,
       "elH": 118
      },
-     "nexusId": "nexus-media-6",
+     "nexusId": "nexus-media-12",
      "naturalWidth": 472,
      "inPicture": false,
      "matchedForced": "elementId",
@@ -1026,7 +1026,7 @@
       "elW": 236,
       "elH": 118
      },
-     "nexusId": "nexus-media-7",
+     "nexusId": "nexus-media-14",
      "naturalWidth": 472,
      "inPicture": false,
      "matchedForced": "elementId",
@@ -1054,7 +1054,7 @@
       "elW": 236,
       "elH": 118
      },
-     "nexusId": "nexus-media-8",
+     "nexusId": "nexus-media-16",
      "naturalWidth": 472,
      "inPicture": false,
      "matchedForced": "elementId",
@@ -1082,7 +1082,7 @@
       "elW": 236,
       "elH": 118
      },
-     "nexusId": "nexus-media-9",
+     "nexusId": "nexus-media-18",
      "naturalWidth": 472,
      "inPicture": false,
      "matchedForced": "elementId",
@@ -1110,7 +1110,7 @@
       "elW": 236,
       "elH": 118
      },
-     "nexusId": "nexus-media-10",
+     "nexusId": "nexus-media-20",
      "naturalWidth": 472,
      "inPicture": false,
      "matchedForced": "elementId",
@@ -1138,7 +1138,7 @@
       "elW": 236,
       "elH": 118
      },
-     "nexusId": "nexus-media-11",
+     "nexusId": "nexus-media-22",
      "naturalWidth": 472,
      "inPicture": false,
      "matchedForced": "elementId",
@@ -1166,7 +1166,7 @@
       "elW": 236,
       "elH": 118
      },
-     "nexusId": "nexus-media-12",
+     "nexusId": "nexus-media-24",
      "naturalWidth": 472,
      "inPicture": false,
      "matchedForced": "elementId",
@@ -1186,8 +1186,8 @@
  "finalUrl": "https://br.pinterest.com/ideas/",
  "title": "Explore o melhor do Pinterest",
  "blockSignal": null,
- "bodyTextLen": 820,
- "tabId": 152628604,
+ "bodyTextLen": 725,
+ "tabId": 1948225179,
  "closedShadow": {
   "closedRoots": 0,
   "openRoots": 0,
@@ -1199,7 +1199,8 @@
   "closedHosts": {}
  },
  "capturedByOriginTag": {
-  "img": 18
+  "img": 18,
+  "background": 1
  },
  "capturedSample": [
   {
@@ -1293,5 +1294,5 @@
    "h": 419
   }
  ],
- "finishedAt": "2026-09-14T21:47:13.135Z"
+ "finishedAt": "2026-09-15T02:23:51.797Z"
 }

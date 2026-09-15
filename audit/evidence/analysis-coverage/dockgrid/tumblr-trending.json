@@ -5,33 +5,33 @@
  "errors": [],
  "title": "Tumblr",
  "simulated": {
-  "captured": 56,
-  "afterDedup": 56,
+  "captured": 49,
+  "afterDedup": 49,
   "dedupDropped": 0,
-  "minSizeHidden": 32,
-  "expectedGrid": 24,
+  "minSizeHidden": 31,
+  "expectedGrid": 18,
   "minSizeSamples": [
+   "75x75 https://64.media.tumblr.com/4f14118fcb4893bc07524274f7d62080/48fcb201be851057-e5/s75x75_c1/f679ad4a0",
+   "75x75 https://64.media.tumblr.com/0ee5707e3a5974b8c7921d1d3402f57d/tumblr_nxdsgkAIg31r6w3qso1_75sq.jpg",
    "75x75 https://64.media.tumblr.com/e6ac3441198bf228bc40ad7074a2c7a7/b334411968977475-9a/s75x75_c1/2a1b7bab3",
-   "75x75 https://64.media.tumblr.com/b3d1e26455f5e08111bcfe82151b430b/0f5bec456a567357-ef/s75x75_c1/5766f34f1",
-   "75x75 https://64.media.tumblr.com/27fd77211cad99cc843d98722b903845/523eaa3b6af2c3ef-ec/s75x75_c1/2ed5d7cd3",
-   "75x75 https://64.media.tumblr.com/94cdd3f6a4b387282538286bde8ee513/50b798df031bf2a4-57/s75x75_c1/c70ed95fb",
-   "75x75 https://64.media.tumblr.com/a420bfe5b2b076dad3b888a66b8b0152/f49a4ef5ef889648-54/s75x75_c1/94ec02d85",
-   "75x75 https://64.media.tumblr.com/d8ea5b6324bc0e28d322362ec5d5711d/1dbf1f293fdaee84-e2/s75x75_c1/a2279acdb",
+   "75x75 https://64.media.tumblr.com/1a641ece1c7b09243924625635cf7db6/a35d247c2565ce25-94/s75x75_c1/76a57b84d",
+   "75x75 https://64.media.tumblr.com/f9bae1265df146440f472639185a6f17/5b3236d74cfbb70f-6f/s75x75_c1/796be11e2",
+   "75x75 https://64.media.tumblr.com/1b8840dd416b759858bf3a66c7109412/0e3babcba9c620cc-72/s75x75_c1/8a0c5ae40",
    "75x75 https://64.media.tumblr.com/c0c8cc715cbb675c501b88728ea7b8a1/f877f1a8d23506ff-43/s75x75_c1/0344bc01e",
-   "75x75 https://64.media.tumblr.com/69dc424decd61f7be767e9ec39bec505/ea883bd7235ceeb2-f6/s75x75_c1/7bf96ebe4"
+   "75x75 https://64.media.tumblr.com/b3d1e26455f5e08111bcfe82151b430b/0f5bec456a567357-ef/s75x75_c1/5766f34f1"
   ]
  },
  "byOriginTag": {
   "network_video": 1,
-  "img": 54,
+  "img": 47,
   "video": 1
  },
  "grid": {
   "counterDeN": null,
-  "tiles": 24,
+  "tiles": 18,
   "imgState": {
-   "total": 23,
-   "loaded": 23,
+   "total": 17,
+   "loaded": 17,
    "hiddenAfterError": 0,
    "pending": 0
   },
@@ -41,8 +41,8 @@
   "streamTextTiles": 0,
   "failedHosts": {},
   "retryAttrs": {
-   "0": 23
+   "0": 17
   }
  },
- "badge": "56"
+ "badge": "49"
 }

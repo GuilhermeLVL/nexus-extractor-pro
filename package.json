@@ -11,6 +11,7 @@
     "clean": "rm -rf dist server.js",
     "lint": "tsc --noEmit",
     "test": "npx tsx scripts/run-unit-tests.ts && npx tsx tests/dossier-v2-intelligence.test.ts && npx tsx tests/dossier-pipeline.test.ts && npx tsx tests/real-platforms-pipeline.test.ts && npx tsx tests/ai-honesty.test.ts && npx tsx tests/image-fingerprint.test.ts && npx tsx tests/svg-optimizer.test.ts && npx tsx tests/hls-to-mp4.test.ts && npx tsx tests/media-url-rules.test.ts && npx tsx tests/media-search.test.ts && npx tsx tests/url-guard.test.ts && npx tsx tests/single-overlay-host.test.ts && npx tsx tests/dossier-endpoints.test.ts && npx tsx tests/csv-export.test.ts && npx tsx tests/palette-export.test.ts && npx tsx tests/video-controls.test.ts && tsx tests/design-tokens.test.ts",
+    "test:e2e-pseudo": "node tests/e2e/pseudo-background-fixture.mjs",
     "test:e2e-ui": "node tests/e2e/ui-flows-fixture.mjs",
     "test:e2e-lens": "node tests/e2e/lens-shadow-fixture.mjs",
     "test:e2e-video": "node tests/e2e/video-hud-fixture.mjs",

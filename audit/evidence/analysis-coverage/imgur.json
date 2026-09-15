@@ -2,36 +2,36 @@
  "site": "imgur",
  "url": "https://imgur.com/",
  "headed": false,
- "startedAt": "2026-09-15T01:33:51.933Z",
+ "startedAt": "2026-09-15T02:32:38.601Z",
  "errors": [],
  "timing": {
   "t0": {
-   "msAfterOpen": 2253,
+   "msAfterOpen": 3182,
    "forcedOk": true,
-   "syncCount": 33,
-   "badge": "33"
+   "syncCount": 36,
+   "badge": "36"
   },
   "t15idle": {
-   "passiveUnion": 33,
+   "passiveUnion": 36,
    "appends": 0,
    "appendItems": 0,
-   "badge": "33"
+   "badge": "36"
   },
   "afterScroll3": {
    "scrollY": 2700,
-   "passiveUnion": 60,
+   "passiveUnion": 63,
    "appends": 8,
    "appendItems": 27,
-   "badge": "60"
+   "badge": "63"
   },
   "final": {
-   "msAfterOpen": 59868,
-   "forcedUnion": 64,
+   "msAfterOpen": 50470,
+   "forcedUnion": 63,
    "syncs": 5,
-   "appends": 9,
-   "appendItems": 31,
-   "badge": "64",
-   "dockImgEls": 39
+   "appends": 8,
+   "appendItems": 27,
+   "badge": "63",
+   "dockImgEls": 30
   }
  },
  "positions": [
@@ -39,9 +39,9 @@
    "index": 0,
    "scrollY": 0,
    "scrollingTop": 0,
-   "docH": 8196,
+   "docH": 8506,
    "counters": {
-    "elementsWalked": 1386,
+    "elementsWalked": 1417,
     "shadowRootsOpen": 0,
     "pseudoUnknownSize": 0,
     "inlineSvgVisible": 0
@@ -54,8 +54,8 @@
      "media": 2
     }
    ],
-   "capturedForced": 64,
-   "capturedPassive": 64,
+   "capturedForced": 63,
+   "capturedPassive": 63,
    "forcedOk": true,
    "items": [
     {
@@ -73,7 +73,7 @@
       "elW": 1440,
       "elH": 500
      },
-     "nexusId": "nexus-media-37",
+     "nexusId": "nexus-media-39",
      "tag": "DIV",
      "bgValue": "url(\"https://s.imgur.com/desktop-assets/desktop-assets/homebg.f51d3f34235dea1b7cdd.png\")",
      "matchedForced": "elementId",
@@ -129,27 +129,18 @@
       "elW": 232,
       "elH": 130
      },
-     "nexusId": null,
+     "nexusId": "nexus-media-41",
      "tag": "A",
      "bgValue": "linear-gradient(rgba(0, 0, 0, 0) 6%, rgba(0, 0, 0, 0.48) 100%), url(\"https://cdn.lilsnack.co/assets/imgur-thumbnail.jpg\")",
-     "matchedForced": null,
-     "matchedPassive": null,
-     "capturedItem": null,
-     "dockHidden": null,
-     "missCategory": "css-background-multi-layer (nao comeca com url()",
-     "raw": {
-      "currentSrc": "",
-      "srcset": [],
-      "urls": [
-       "https://cdn.lilsnack.co/assets/imgur-thumbnail.jpg"
-      ]
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://cdn.lilsnack.co/assets/imgur-thumbnail.jpg",
+      "originTag": "background",
+      "w": 232,
+      "h": 130
      },
-     "late": {
-      "matched": null,
-      "connected": true,
-      "nexusIdNow": null,
-      "naturalWidthNow": null
-     }
+     "dockHidden": null
     },
     {
      "nxcovId": "main-13",
@@ -166,7 +157,7 @@
       "elW": 232,
       "elH": 130
      },
-     "nexusId": "nexus-media-39",
+     "nexusId": "nexus-media-43",
      "tag": "A",
      "bgValue": "url(\"https://i.imgur.com/jT7PdF3_d.jpg?maxwidth=800&shape=thumb&fidelity=high\")",
      "matchedForced": "elementId",
@@ -194,7 +185,7 @@
       "elW": 110,
       "elH": 130
      },
-     "nexusId": "nexus-media-41",
+     "nexusId": "nexus-media-45",
      "tag": "A",
      "bgValue": "url(\"https://i.imgur.com/9r1qCDq_d.jpg?maxwidth=800&shape=thumb&fidelity=high\")",
      "matchedForced": "elementId",
@@ -222,7 +213,7 @@
       "elW": 110,
       "elH": 130
      },
-     "nexusId": "nexus-media-43",
+     "nexusId": "nexus-media-47",
      "tag": "A",
      "bgValue": "url(\"https://i.imgur.com/avRBRpN_d.jpg?maxwidth=800&shape=thumb&fidelity=high\")",
      "matchedForced": "elementId",
@@ -250,7 +241,7 @@
       "elW": 110,
       "elH": 130
      },
-     "nexusId": "nexus-media-45",
+     "nexusId": "nexus-media-49",
      "tag": "A",
      "bgValue": "url(\"https://i.imgur.com/kQFyoG7_d.jpg?maxwidth=800&shape=thumb&fidelity=high\")",
      "matchedForced": "elementId",
@@ -278,7 +269,7 @@
       "elW": 110,
       "elH": 130
      },
-     "nexusId": "nexus-media-47",
+     "nexusId": "nexus-media-51",
      "tag": "A",
      "bgValue": "url(\"https://i.imgur.com/LClCb8C_d.jpg?maxwidth=800&shape=thumb&fidelity=high\")",
      "matchedForced": "elementId",
@@ -306,7 +297,7 @@
       "elW": 110,
       "elH": 130
      },
-     "nexusId": "nexus-media-49",
+     "nexusId": "nexus-media-53",
      "tag": "A",
      "bgValue": "url(\"https://i.imgur.com/m0iKfvv_d.jpg?maxwidth=800&shape=thumb&fidelity=high\")",
      "matchedForced": "elementId",
@@ -334,7 +325,7 @@
       "elW": 110,
       "elH": 130
      },
-     "nexusId": "nexus-media-51",
+     "nexusId": "nexus-media-55",
      "tag": "A",
      "bgValue": "url(\"https://i.imgur.com/07cWFIo_d.jpg?maxwidth=800&shape=thumb&fidelity=high\")",
      "matchedForced": "elementId",
@@ -348,67 +339,19 @@
      "dockHidden": null
     },
     {
-     "nxcovId": "main-33",
-     "kind": "video",
-     "frame": "main",
-     "shadowDepth": 0,
-     "url": "https://i.imgur.com/Ow5cHL3_lq.mp4",
-     "path": "a.Post-item > div.AccoladeBorder > div.Post-item-container > div.Post-item-media > div.PostVideo > div.PostVideo-video-wrapper > video",
-     "box": {
-      "x": 100,
-      "y": 353,
-      "w": 292,
-      "h": 450,
-      "elW": 300,
-      "elH": 533
-     },
-     "nexusId": "nexus-video-114",
-     "matchedForced": "exact",
-     "matchedPassive": "exact",
-     "capturedItem": {
-      "src": "https://i.imgur.com/Ow5cHL3_lq.mp4",
-      "originTag": "network_video"
-     },
-     "dockHidden": null
-    },
-    {
-     "nxcovId": "main-42",
-     "kind": "video",
-     "frame": "main",
-     "shadowDepth": 0,
-     "url": "https://i.imgur.com/C5PAoMB_lq.mp4",
-     "path": "div#Col-Child-6K6klnu-0 > a.Post-item > div.Post-item-container > div.Post-item-media > div.PostVideo > div.PostVideo-video-wrapper > video",
-     "box": {
-      "x": 412,
-      "y": 349,
-      "w": 300,
-      "h": 450,
-      "elW": 300,
-      "elH": 533
-     },
-     "nexusId": "nexus-video-116",
-     "matchedForced": "exact",
-     "matchedPassive": "exact",
-     "capturedItem": {
-      "src": "https://i.imgur.com/C5PAoMB_lq.mp4",
-      "originTag": "network_video"
-     },
-     "dockHidden": null
-    },
-    {
-     "nxcovId": "main-51",
+     "nxcovId": "main-31",
      "kind": "img",
      "frame": "main",
      "shadowDepth": 0,
-     "url": "https://i.imgur.com/1uFi2U4_d.webp?maxwidth=520&shape=thumb&fidelity=high",
-     "path": "div#Col-Child-rr29llm-0 > a.Post-item > div.AccoladeBorder > div.Post-item-container > div.Post-item-media > div.imageContainer > img",
+     "url": "https://i.imgur.com/CUTSFk3_d.webp?maxwidth=520&shape=thumb&fidelity=high",
+     "path": "div.Grid-column > div#Col-Child-nTNvofl-0 > a.Post-item > div.Post-item-container > div.Post-item-media > div.imageContainer > img",
      "box": {
-      "x": 732,
-      "y": 353,
-      "w": 292,
-      "h": 450,
-      "elW": 292,
-      "elH": 504
+      "x": 96,
+      "y": 349,
+      "w": 300,
+      "h": 399,
+      "elW": 300,
+      "elH": 399
      },
      "nexusId": null,
      "naturalWidth": 435,
@@ -416,497 +359,27 @@
      "matchedForced": "exact",
      "matchedPassive": "exact",
      "capturedItem": {
-      "src": "https://i.imgur.com/1uFi2U4_d.webp?maxwidth=520&shape=thumb&fidelity=high",
+      "src": "https://i.imgur.com/CUTSFk3_d.webp?maxwidth=520&shape=thumb&fidelity=high",
       "originTag": "img",
       "w": 435,
-      "h": 731
+      "h": 579
      },
      "dockHidden": null
     },
     {
-     "nxcovId": "main-67",
+     "nxcovId": "main-38",
      "kind": "img",
      "frame": "main",
      "shadowDepth": 0,
-     "url": "https://i.imgur.com/ULZNXQE_d.webp?maxwidth=520&shape=thumb&fidelity=high",
-     "path": "div.Grid-column > div#Col-Child-ddgC8vS-1 > a.Post-item > div.Post-item-container > div.Post-item-media > div.imageContainer > img",
+     "url": "https://i.imgur.com/fm9Huje_d.webp?maxwidth=520&shape=thumb&fidelity=high",
+     "path": "div.Grid-column > div#Col-Child-JgyId0V-1 > a.Post-item > div.Post-item-container > div.Post-item-media > div.imageContainer > img",
      "box": {
-      "x": 1044,
-      "y": 615,
+      "x": 96,
+      "y": 831,
       "w": 300,
-      "h": 285,
-      "elW": 300,
-      "elH": 300
-     },
-     "nexusId": null,
-     "naturalWidth": 360,
-     "inPicture": false,
-     "matchedForced": "exact",
-     "matchedPassive": "exact",
-     "capturedItem": {
-      "src": "https://i.imgur.com/ULZNXQE_d.webp?maxwidth=520&shape=thumb&fidelity=high",
-      "originTag": "img",
-      "w": 360,
-      "h": 360
-     },
-     "dockHidden": null
-    },
-    {
-     "nxcovId": "frame65-2",
-     "kind": "img",
-     "frame": "iframe-same",
-     "shadowDepth": 0,
-     "url": "https://tpc.googlesyndication.com/simgad/13251666684671692371",
-     "path": "html > body.jar > div#google_image_div.GoogleActiveViewElement > a#aw0 > img.img_ad",
-     "box": {
-      "x": 1044,
-      "y": 349,
-      "w": 300,
-      "h": 250,
-      "elW": 300,
-      "elH": 250
-     },
-     "nexusId": null,
-     "naturalWidth": 300,
-     "inPicture": false,
-     "matchedForced": null,
-     "matchedPassive": null,
-     "capturedItem": null,
-     "dockHidden": null,
-     "missCategory": "iframe-same-origin (content script so no top frame)",
-     "raw": {
-      "currentSrc": "https://tpc.googlesyndication.com/simgad/13251666684671692371",
-      "srcset": [],
-      "dataAttrs": {},
-      "urls": [],
-      "frameUrl": "about:blank",
-      "complete": true,
-      "loading": "auto"
-     },
-     "late": {
-      "matched": null,
-      "connected": null,
-      "nexusIdNow": null,
-      "naturalWidthNow": null
-     }
-    },
-    {
-     "nxcovId": "frame65-3",
-     "kind": "bg",
-     "frame": "iframe-same",
-     "shadowDepth": 0,
-     "url": "data:image/png;len=306;h=1f0b810f;head=data:image/png;base64,iVBORw0KGgoAAAANSU",
-     "path": "html > body.jar > div",
-     "box": {
-      "x": 1044,
-      "y": 349,
-      "w": 300,
-      "h": 250,
-      "elW": 300,
-      "elH": 250
-     },
-     "nexusId": null,
-     "tag": "DIV",
-     "bgValue": "url(\"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACsAAAAWBAMAAACrl3iAAAAABlBMVEUAAAD+AciWmZzWAAAAAnRSTlMAApidrBQAAAB8SURBVBjTbZABDgVBBEO5gfuf9n9a1eyuSQyZDo+Ib",
-     "matchedForced": null,
-     "matchedPassive": null,
-     "capturedItem": null,
-     "dockHidden": null,
-     "missCategory": "iframe-same-origin (content script so no top frame)",
-     "raw": {
-      "currentSrc": "",
-      "srcset": [],
-      "urls": [
-       "data:image/png;len=306;h=1f0b810f;head=data:image/png;base64,iVBORw0KGgoAAAANSU"
-      ],
-      "frameUrl": "about:blank"
-     },
-     "late": {
-      "matched": null,
-      "connected": null,
-      "nexusIdNow": null,
-      "naturalWidthNow": null
-     }
-    }
-   ]
-  },
-  {
-   "index": 1,
-   "scrollY": 900,
-   "scrollingTop": 900,
-   "docH": 8196,
-   "counters": {
-    "elementsWalked": 2206,
-    "shadowRootsOpen": 0,
-    "pseudoUnknownSize": 0,
-    "inlineSvgVisible": 0
-   },
-   "frames": [
-    {
-     "url": "about:blank",
-     "visible": true,
-     "sameOrigin": true,
-     "media": 2
-    }
-   ],
-   "capturedForced": 64,
-   "capturedPassive": 64,
-   "forcedOk": true,
-   "items": [
-    {
-     "nxcovId": "main-76",
-     "kind": "video",
-     "frame": "main",
-     "shadowDepth": 0,
-     "url": "https://i.imgur.com/z5TOUPe_lq.mp4",
-     "path": "a.Post-item > div.AccoladeBorder > div.Post-item-container > div.Post-item-media > div.PostVideo > div.PostVideo-video-wrapper > video",
-     "box": {
-      "x": 100,
-      "y": 0,
-      "w": 292,
-      "h": 436,
-      "elW": 300,
-      "elH": 533
-     },
-     "nexusId": "nexus-video-115",
-     "matchedForced": "exact",
-     "matchedPassive": "exact",
-     "capturedItem": {
-      "src": "https://i.imgur.com/z5TOUPe_lq.mp4",
-      "originTag": "network_video"
-     },
-     "dockHidden": null
-    },
-    {
-     "nxcovId": "main-85",
-     "kind": "video",
-     "frame": "main",
-     "shadowDepth": 0,
-     "url": "https://i.imgur.com/uW8DPJR_lq.mp4",
-     "path": "a.Post-item > div.AccoladeBorder > div.Post-item-container > div.Post-item-media > div.PostVideo > div.PostVideo-video-wrapper > video",
-     "box": {
-      "x": 100,
-      "y": 519,
-      "w": 292,
-      "h": 381,
-      "elW": 299,
-      "elH": 533
-     },
-     "nexusId": "nexus-video-118",
-     "matchedForced": "exact",
-     "matchedPassive": "exact",
-     "capturedItem": {
-      "src": "https://i.imgur.com/uW8DPJR_lq.mp4",
-      "originTag": "network_video"
-     },
-     "dockHidden": null
-    },
-    {
-     "nxcovId": "main-91",
-     "kind": "img",
-     "frame": "main",
-     "shadowDepth": 0,
-     "url": "https://i.imgur.com/dkVlJHm_d.webp?maxwidth=520&shape=thumb&fidelity=high",
-     "path": "div.Grid-column > div#Col-Child-ZQJ6rHc-1 > a.Post-item > div.Post-item-container > div.Post-item-media > div.imageContainer > img",
-     "box": {
-      "x": 412,
-      "y": 0,
-      "w": 300,
-      "h": 285,
-      "elW": 300,
-      "elH": 303
-     },
-     "nexusId": null,
-     "naturalWidth": 435,
-     "inPicture": false,
-     "matchedForced": "exact",
-     "matchedPassive": "exact",
-     "capturedItem": {
-      "src": "https://i.imgur.com/dkVlJHm_d.webp?maxwidth=520&shape=thumb&fidelity=high",
-      "originTag": "img",
-      "w": 435,
-      "h": 440
-     },
-     "dockHidden": null
-    },
-    {
-     "nxcovId": "main-99",
-     "kind": "img",
-     "frame": "main",
-     "shadowDepth": 0,
-     "url": "https://i.imgur.com/A2RJXnR_d.webp?maxwidth=520&shape=thumb&fidelity=high",
-     "path": "div#Col-Child-yMopzuQ-2 > a.Post-item > div.AccoladeBorder > div.Post-item-container > div.Post-item-media > div.imageContainer > img",
-     "box": {
-      "x": 416,
-      "y": 372,
-      "w": 292,
-      "h": 400,
-      "elW": 292,
-      "elH": 400
-     },
-     "nexusId": "nexus-media-19",
-     "naturalWidth": 435,
-     "inPicture": false,
-     "matchedForced": "elementId",
-     "matchedPassive": "elementId",
-     "capturedItem": {
-      "src": "https://i.imgur.com/A2RJXnR_d.webp?maxwidth=520&shape=thumb&fidelity=high",
-      "originTag": "img",
-      "w": 435,
-      "h": 580
-     },
-     "dockHidden": null
-    },
-    {
-     "nxcovId": "main-107",
-     "kind": "video",
-     "frame": "main",
-     "shadowDepth": 0,
-     "url": "https://i.imgur.com/jCDxsP0_lq.mp4",
-     "path": "div#Col-Child-hJIDIGu-1 > a.Post-item > div.Post-item-container > div.Post-item-media > div.PostVideo > div.PostVideo-video-wrapper > video",
-     "box": {
-      "x": 728,
-      "y": 0,
-      "w": 300,
-      "h": 432,
-      "elW": 300,
-      "elH": 533
-     },
-     "nexusId": "nexus-video-117",
-     "matchedForced": "exact",
-     "matchedPassive": "exact",
-     "capturedItem": {
-      "src": "https://i.imgur.com/jCDxsP0_lq.mp4",
-      "originTag": "network_video"
-     },
-     "dockHidden": null
-    },
-    {
-     "nxcovId": "main-115",
-     "kind": "img",
-     "frame": "main",
-     "shadowDepth": 0,
-     "url": "https://i.imgur.com/JXDPRDK_d.webp?maxwidth=520&shape=thumb&fidelity=high",
-     "path": "div#Col-Child-WTJoewH-2 > a.Post-item > div.AccoladeBorder > div.Post-item-container > div.Post-item-media > div.imageContainer > img",
-     "box": {
-      "x": 732,
-      "y": 519,
-      "w": 292,
-      "h": 300,
-      "elW": 292,
-      "elH": 300
-     },
-     "nexusId": null,
-     "naturalWidth": 435,
-     "inPicture": false,
-     "matchedForced": "exact",
-     "matchedPassive": "exact",
-     "capturedItem": {
-      "src": "https://i.imgur.com/JXDPRDK_d.webp?maxwidth=520&shape=thumb&fidelity=high",
-      "originTag": "img",
-      "w": 435,
-      "h": 435
-     },
-     "dockHidden": null
-    },
-    {
-     "nxcovId": "main-123",
-     "kind": "img",
-     "frame": "main",
-     "shadowDepth": 0,
-     "url": "https://i.imgur.com/RHsCaRL_d.webp?maxwidth=520&shape=thumb&fidelity=high",
-     "path": "div.Grid-column > div#Col-Child-qewWjZa-2 > a.Post-item > div.Post-item-container > div.Post-item-media > div.imageContainer > img",
-     "box": {
-      "x": 1044,
-      "y": 98,
-      "w": 300,
-      "h": 168,
-      "elW": 300,
-      "elH": 168
-     },
-     "nexusId": null,
-     "naturalWidth": 435,
-     "inPicture": false,
-     "matchedForced": "exact",
-     "matchedPassive": "exact",
-     "capturedItem": {
-      "src": "https://i.imgur.com/RHsCaRL_d.webp?maxwidth=520&shape=thumb&fidelity=high",
-      "originTag": "img",
-      "w": 435,
-      "h": 244
-     },
-     "dockHidden": null
-    },
-    {
-     "nxcovId": "main-140",
-     "kind": "video",
-     "frame": "main",
-     "shadowDepth": 0,
-     "url": "https://i.imgur.com/wmXEtNE_lq.mp4",
-     "path": "a.Post-item > div.AccoladeBorder > div.Post-item-container > div.Post-item-media > div.PostVideo > div.PostVideo-video-wrapper > video",
-     "box": {
-      "x": 1048,
-      "y": 619,
-      "w": 292,
-      "h": 281,
-      "elW": 300,
-      "elH": 533
-     },
-     "nexusId": "nexus-video-120",
-     "matchedForced": "exact",
-     "matchedPassive": "exact",
-     "capturedItem": {
-      "src": "https://i.imgur.com/wmXEtNE_lq.mp4",
-      "originTag": "network_video"
-     },
-     "dockHidden": null
-    },
-    {
-     "nxcovId": "frame30-2",
-     "kind": "img",
-     "frame": "iframe-same",
-     "shadowDepth": 0,
-     "url": "https://tpc.googlesyndication.com/simgad/16018661096478008014",
-     "path": "html > body.jar > div#google_image_div.GoogleActiveViewElement > a#aw0 > img.img_ad",
-     "box": {
-      "x": 1044,
-      "y": 349,
-      "w": 300,
-      "h": 250,
-      "elW": 300,
-      "elH": 250
-     },
-     "nexusId": null,
-     "naturalWidth": 300,
-     "inPicture": false,
-     "matchedForced": null,
-     "matchedPassive": null,
-     "capturedItem": null,
-     "dockHidden": null,
-     "missCategory": "iframe-same-origin (content script so no top frame)",
-     "raw": {
-      "currentSrc": "https://tpc.googlesyndication.com/simgad/16018661096478008014",
-      "srcset": [],
-      "dataAttrs": {},
-      "urls": [],
-      "frameUrl": "about:blank",
-      "complete": true,
-      "loading": "auto"
-     },
-     "late": {
-      "matched": null,
-      "connected": null,
-      "nexusIdNow": null,
-      "naturalWidthNow": null
-     }
-    },
-    {
-     "nxcovId": "frame30-3",
-     "kind": "bg",
-     "frame": "iframe-same",
-     "shadowDepth": 0,
-     "url": "data:image/png;len=310;h=aeed3173;head=data:image/png;base64,iVBORw0KGgoAAAANSU",
-     "path": "html > body.jar > div",
-     "box": {
-      "x": 1044,
-      "y": 349,
-      "w": 300,
-      "h": 250,
-      "elW": 300,
-      "elH": 250
-     },
-     "nexusId": null,
-     "tag": "DIV",
-     "bgValue": "url(\"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACsAAAAWBAMAAACrl3iAAAAABlBMVEUAAAD+AciWmZzWAAAAAnRSTlMAApidrBQAAAB+SURBVBjTbZDJEcAwCANFB+q/2sRIHM4EHsCwBmHg3",
-     "matchedForced": null,
-     "matchedPassive": null,
-     "capturedItem": null,
-     "dockHidden": null,
-     "missCategory": "iframe-same-origin (content script so no top frame)",
-     "raw": {
-      "currentSrc": "",
-      "srcset": [],
-      "urls": [
-       "data:image/png;len=310;h=aeed3173;head=data:image/png;base64,iVBORw0KGgoAAAANSU"
-      ],
-      "frameUrl": "about:blank"
-     },
-     "late": {
-      "matched": null,
-      "connected": null,
-      "nexusIdNow": null,
-      "naturalWidthNow": null
-     }
-    }
-   ]
-  },
-  {
-   "index": 2,
-   "scrollY": 1800,
-   "scrollingTop": 1800,
-   "docH": 8196,
-   "counters": {
-    "elementsWalked": 2791,
-    "shadowRootsOpen": 0,
-    "pseudoUnknownSize": 0,
-    "inlineSvgVisible": 0
-   },
-   "frames": [
-    {
-     "url": "about:blank",
-     "visible": true,
-     "sameOrigin": true,
-     "media": 2
-    },
-    {
-     "url": "about:blank",
-     "visible": true,
-     "sameOrigin": true,
-     "media": 2
-    }
-   ],
-   "capturedForced": 64,
-   "capturedPassive": 64,
-   "forcedOk": true,
-   "items": [
-    {
-     "nxcovId": "main-85",
-     "kind": "video",
-     "frame": "main",
-     "shadowDepth": 0,
-     "url": "https://i.imgur.com/uW8DPJR_lq.mp4",
-     "path": "a.Post-item > div.AccoladeBorder > div.Post-item-container > div.Post-item-media > div.PostVideo > div.PostVideo-video-wrapper > video",
-     "box": {
-      "x": 100,
-      "y": 0,
-      "w": 292,
       "h": 69,
-      "elW": 299,
-      "elH": 533
-     },
-     "nexusId": "nexus-video-118",
-     "matchedForced": "exact",
-     "matchedPassive": "exact",
-     "capturedItem": {
-      "src": "https://i.imgur.com/uW8DPJR_lq.mp4",
-      "originTag": "network_video"
-     },
-     "dockHidden": null
-    },
-    {
-     "nxcovId": "main-148",
-     "kind": "img",
-     "frame": "main",
-     "shadowDepth": 0,
-     "url": "https://i.imgur.com/kAcXDYf_d.webp?maxwidth=520&shape=thumb&fidelity=high",
-     "path": "div#Col-Child-mO4M33P-3 > a.Post-item > div.AccoladeBorder > div.Post-item-container > div.Post-item-media > div.imageContainer > img",
-     "box": {
-      "x": 100,
-      "y": 152,
-      "w": 292,
-      "h": 374,
-      "elW": 292,
-      "elH": 374
+      "elW": 300,
+      "elH": 375
      },
      "nexusId": null,
      "naturalWidth": 435,
@@ -914,7 +387,7 @@
      "matchedForced": "exact",
      "matchedPassive": "exact",
      "capturedItem": {
-      "src": "https://i.imgur.com/kAcXDYf_d.webp?maxwidth=520&shape=thumb&fidelity=high",
+      "src": "https://i.imgur.com/fm9Huje_d.webp?maxwidth=520&shape=thumb&fidelity=high",
       "originTag": "img",
       "w": 435,
       "h": 543
@@ -922,302 +395,143 @@
      "dockHidden": null
     },
     {
-     "nxcovId": "main-156",
+     "nxcovId": "main-46",
      "kind": "video",
      "frame": "main",
      "shadowDepth": 0,
-     "url": "https://i.imgur.com/ZWo9YRp_lq.mp4",
-     "path": "div#Col-Child-ZWo9YRp-4 > a.Post-item > div.Post-item-container > div.Post-item-media > div.PostVideo > div.PostVideo-video-wrapper > video",
+     "url": "https://i.imgur.com/AcrpNcq_lq.mp4",
+     "path": "div#Col-Child-AcrpNcq-0 > a.Post-item > div.Post-item-container > div.Post-item-media > div.PostVideo > div.PostVideo-video-wrapper > video",
      "box": {
-      "x": 96,
-      "y": 605,
+      "x": 412,
+      "y": 349,
       "w": 300,
-      "h": 295,
+      "h": 210,
       "elW": 300,
-      "elH": 533
+      "elH": 210
      },
-     "nexusId": "nexus-video-121",
+     "nexusId": "nexus-video-109",
      "matchedForced": "exact",
      "matchedPassive": "exact",
      "capturedItem": {
-      "src": "https://i.imgur.com/ZWo9YRp_lq.mp4",
+      "src": "https://i.imgur.com/AcrpNcq_lq.mp4",
       "originTag": "network_video"
      },
      "dockHidden": null
     },
     {
-     "nxcovId": "main-163",
+     "nxcovId": "main-54",
      "kind": "video",
      "frame": "main",
      "shadowDepth": 0,
-     "url": "https://i.imgur.com/UvfuKjz_lq.mp4",
-     "path": "div#Col-Child-pdDebex-3 > a.Post-item > div.Post-item-container > div.Post-item-media > div.PostVideo > div.PostVideo-video-wrapper > video",
+     "url": "https://i.imgur.com/I4atPOS_lq.mp4",
+     "path": "div#Col-Child-iP57M8D-1 > a.Post-item > div.Post-item-container > div.Post-item-media > div.PostVideo > div.PostVideo-video-wrapper > video",
      "box": {
       "x": 412,
-      "y": 0,
+      "y": 642,
+      "w": 300,
+      "h": 258,
+      "elW": 300,
+      "elH": 533
+     },
+     "nexusId": "nexus-video-110",
+     "matchedForced": "exact",
+     "matchedPassive": "exact",
+     "capturedItem": {
+      "src": "https://i.imgur.com/I4atPOS_lq.mp4",
+      "originTag": "network_video"
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-61",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://i.imgur.com/Gn1HOYx_d.webp?maxwidth=520&shape=thumb&fidelity=high",
+     "path": "div.Grid-column > div#Col-Child-OOdGyd1-0 > a.Post-item > div.Post-item-container > div.Post-item-media > div.imageContainer > img",
+     "box": {
+      "x": 728,
+      "y": 349,
       "w": 300,
       "h": 401,
       "elW": 300,
-      "elH": 533
+      "elH": 401
      },
-     "nexusId": "nexus-video-119",
+     "nexusId": null,
+     "naturalWidth": 435,
+     "inPicture": false,
      "matchedForced": "exact",
      "matchedPassive": "exact",
      "capturedItem": {
-      "src": "https://i.imgur.com/UvfuKjz_lq.mp4",
+      "src": "https://i.imgur.com/Gn1HOYx_d.webp?maxwidth=520&shape=thumb&fidelity=high",
+      "originTag": "img",
+      "w": 435,
+      "h": 582
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-68",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://i.imgur.com/PlcvG7a_d.webp?maxwidth=520&shape=thumb&fidelity=high",
+     "path": "div.Grid-column > div#Col-Child-Mukg0OW-1 > a.Post-item > div.Post-item-container > div.Post-item-media > div.imageContainer > img",
+     "box": {
+      "x": 728,
+      "y": 833,
+      "w": 300,
+      "h": 67,
+      "elW": 300,
+      "elH": 347
+     },
+     "nexusId": null,
+     "naturalWidth": 435,
+     "inPicture": false,
+     "matchedForced": "exact",
+     "matchedPassive": "exact",
+     "capturedItem": {
+      "src": "https://i.imgur.com/PlcvG7a_d.webp?maxwidth=520&shape=thumb&fidelity=high",
+      "originTag": "img",
+      "w": 435,
+      "h": 503
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-84",
+     "kind": "video",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://i.imgur.com/lQ027Zq_lq.mp4",
+     "path": "div#Col-Child-33mUt0U-1 > a.Post-item > div.Post-item-container > div.Post-item-media > div.PostVideo > div.PostVideo-video-wrapper > video",
+     "box": {
+      "x": 1044,
+      "y": 615,
+      "w": 300,
+      "h": 226,
+      "elW": 300,
+      "elH": 226
+     },
+     "nexusId": "nexus-video-111",
+     "matchedForced": "exact",
+     "matchedPassive": "exact",
+     "capturedItem": {
+      "src": "https://i.imgur.com/lQ027Zq_lq.mp4",
       "originTag": "network_video"
      },
      "dockHidden": null
     },
     {
-     "nxcovId": "main-170",
-     "kind": "img",
-     "frame": "main",
-     "shadowDepth": 0,
-     "url": "https://i.imgur.com/rM6pjMB_d.webp?maxwidth=520&shape=thumb&fidelity=high",
-     "path": "div.Grid-column > div#Col-Child-Jte4i4z-4 > a.Post-item > div.Post-item-container > div.Post-item-media > div.imageContainer > img",
-     "box": {
-      "x": 412,
-      "y": 484,
-      "w": 300,
-      "h": 191,
-      "elW": 300,
-      "elH": 191
-     },
-     "nexusId": null,
-     "naturalWidth": 435,
-     "inPicture": false,
-     "matchedForced": "exact",
-     "matchedPassive": "exact",
-     "capturedItem": {
-      "src": "https://i.imgur.com/rM6pjMB_d.webp?maxwidth=520&shape=thumb&fidelity=high",
-      "originTag": "img",
-      "w": 435,
-      "h": 277
-     },
-     "dockHidden": null
-    },
-    {
-     "nxcovId": "main-178",
-     "kind": "video",
-     "frame": "main",
-     "shadowDepth": 0,
-     "url": "https://i.imgur.com/Qwm0ZVc_lq.mp4",
-     "path": "div#Col-Child-fBuz5Aa-5 > a.Post-item > div.Post-item-container > div.Post-item-media > div.PostVideo > div.PostVideo-video-wrapper > video",
-     "box": {
-      "x": 412,
-      "y": 758,
-      "w": 300,
-      "h": 142,
-      "elW": 300,
-      "elH": 227
-     },
-     "nexusId": "nexus-video-122",
-     "matchedForced": "exact",
-     "matchedPassive": "exact",
-     "capturedItem": {
-      "src": "https://i.imgur.com/Qwm0ZVc_lq.mp4",
-      "originTag": "video",
-      "w": 330,
-      "h": 251
-     },
-     "dockHidden": null
-    },
-    {
-     "nxcovId": "main-192",
-     "kind": "img",
-     "frame": "main",
-     "shadowDepth": 0,
-     "url": "https://i.imgur.com/XoEvHKE_d.webp?maxwidth=520&shape=thumb&fidelity=high",
-     "path": "div.Grid-column > div#Col-Child-dRe3cms-4 > a.Post-item > div.Post-item-container > div.Post-item-media > div.imageContainer > img",
-     "box": {
-      "x": 728,
-      "y": 264,
-      "w": 300,
-      "h": 278,
-      "elW": 300,
-      "elH": 278
-     },
-     "nexusId": null,
-     "naturalWidth": 435,
-     "inPicture": false,
-     "matchedForced": "exact",
-     "matchedPassive": "exact",
-     "capturedItem": {
-      "src": "https://i.imgur.com/XoEvHKE_d.webp?maxwidth=520&shape=thumb&fidelity=high",
-      "originTag": "img",
-      "w": 435,
-      "h": 403
-     },
-     "dockHidden": null
-    },
-    {
-     "nxcovId": "main-140",
-     "kind": "video",
-     "frame": "main",
-     "shadowDepth": 0,
-     "url": "https://i.imgur.com/wmXEtNE_lq.mp4",
-     "path": "a.Post-item > div.AccoladeBorder > div.Post-item-container > div.Post-item-media > div.PostVideo > div.PostVideo-video-wrapper > video",
-     "box": {
-      "x": 1048,
-      "y": 0,
-      "w": 292,
-      "h": 169,
-      "elW": 300,
-      "elH": 533
-     },
-     "nexusId": "nexus-video-120",
-     "matchedForced": "exact",
-     "matchedPassive": "exact",
-     "capturedItem": {
-      "src": "https://i.imgur.com/wmXEtNE_lq.mp4",
-      "originTag": "network_video"
-     },
-     "dockHidden": null
-    },
-    {
-     "nxcovId": "main-208",
-     "kind": "img",
-     "frame": "main",
-     "shadowDepth": 0,
-     "url": "https://i.imgur.com/LGrmZdu_d.webp?maxwidth=520&shape=thumb&fidelity=high",
-     "path": "div.Grid-column > div#Col-Child-68tVNEX-5 > a.Post-item > div.Post-item-container > div.Post-item-media > div.imageContainer > img",
-     "box": {
-      "x": 1044,
-      "y": 248,
-      "w": 300,
-      "h": 450,
-      "elW": 300,
-      "elH": 450
-     },
-     "nexusId": null,
-     "naturalWidth": 435,
-     "inPicture": false,
-     "matchedForced": "exact",
-     "matchedPassive": "exact",
-     "capturedItem": {
-      "src": "https://i.imgur.com/LGrmZdu_d.webp?maxwidth=520&shape=thumb&fidelity=high",
-      "originTag": "img",
-      "w": 435,
-      "h": 652
-     },
-     "dockHidden": null
-    },
-    {
-     "nxcovId": "main-215",
-     "kind": "img",
-     "frame": "main",
-     "shadowDepth": 0,
-     "url": "https://i.imgur.com/eEpsyYC_d.webp?maxwidth=520&shape=thumb&fidelity=high",
-     "path": "div.Grid-column > div#Col-Child-u4nY5gZ-6 > a.Post-item > div.Post-item-container > div.Post-item-media > div.imageContainer > img",
-     "box": {
-      "x": 1044,
-      "y": 781,
-      "w": 300,
-      "h": 119,
-      "elW": 300,
-      "elH": 199
-     },
-     "nexusId": null,
-     "naturalWidth": 435,
-     "inPicture": false,
-     "matchedForced": "exact",
-     "matchedPassive": "exact",
-     "capturedItem": {
-      "src": "https://i.imgur.com/eEpsyYC_d.webp?maxwidth=520&shape=thumb&fidelity=high",
-      "originTag": "img",
-      "w": 435,
-      "h": 289
-     },
-     "dockHidden": null
-    },
-    {
-     "nxcovId": "frame31-2",
-     "kind": "img",
-     "frame": "iframe-same",
-     "shadowDepth": 0,
-     "url": "https://tpc.googlesyndication.com/simgad/16018661096478008014",
-     "path": "html > body.jar > div#google_image_div.GoogleActiveViewElement > a#aw0 > img.img_ad",
-     "box": {
-      "x": 728,
-      "y": 0,
-      "w": 300,
-      "h": 248,
-      "elW": 300,
-      "elH": 250
-     },
-     "nexusId": null,
-     "naturalWidth": 300,
-     "inPicture": false,
-     "matchedForced": null,
-     "matchedPassive": null,
-     "capturedItem": null,
-     "dockHidden": null,
-     "missCategory": "iframe-same-origin (content script so no top frame)",
-     "raw": {
-      "currentSrc": "https://tpc.googlesyndication.com/simgad/16018661096478008014",
-      "srcset": [],
-      "dataAttrs": {},
-      "urls": [],
-      "frameUrl": "about:blank",
-      "complete": true,
-      "loading": "auto"
-     },
-     "late": {
-      "matched": null,
-      "connected": null,
-      "nexusIdNow": null,
-      "naturalWidthNow": null
-     }
-    },
-    {
-     "nxcovId": "frame31-3",
-     "kind": "bg",
-     "frame": "iframe-same",
-     "shadowDepth": 0,
-     "url": "data:image/png;len=310;h=bff2e41e;head=data:image/png;base64,iVBORw0KGgoAAAANSU",
-     "path": "html > body.jar > div",
-     "box": {
-      "x": 728,
-      "y": 0,
-      "w": 300,
-      "h": 248,
-      "elW": 300,
-      "elH": 250
-     },
-     "nexusId": null,
-     "tag": "DIV",
-     "bgValue": "url(\"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACsAAAAWBAMAAACrl3iAAAAABlBMVEUAAAD+AciWmZzWAAAAAnRSTlMAApidrBQAAAB+SURBVBjTfZABDsAgCAPLD/j/a6ctVEwW0UyJXTkA/",
-     "matchedForced": null,
-     "matchedPassive": null,
-     "capturedItem": null,
-     "dockHidden": null,
-     "missCategory": "iframe-same-origin (content script so no top frame)",
-     "raw": {
-      "currentSrc": "",
-      "srcset": [],
-      "urls": [
-       "data:image/png;len=310;h=bff2e41e;head=data:image/png;base64,iVBORw0KGgoAAAANSU"
-      ],
-      "frameUrl": "about:blank"
-     },
-     "late": {
-      "matched": null,
-      "connected": null,
-      "nexusIdNow": null,
-      "naturalWidthNow": null
-     }
-    },
-    {
-     "nxcovId": "frame39-2",
+     "nxcovId": "frame316-2",
      "kind": "img",
      "frame": "iframe-same",
      "shadowDepth": 0,
      "url": "https://tpc.googlesyndication.com/simgad/15843880708641469124",
      "path": "html > body.jar > div#google_image_div.GoogleActiveViewElement > a#aw0 > img.img_ad",
      "box": {
-      "x": 728,
-      "y": 625,
+      "x": 1044,
+      "y": 349,
       "w": 300,
       "h": 250,
       "elW": 300,
@@ -1248,15 +562,15 @@
      }
     },
     {
-     "nxcovId": "frame39-3",
+     "nxcovId": "frame316-3",
      "kind": "bg",
      "frame": "iframe-same",
      "shadowDepth": 0,
-     "url": "data:image/png;len=306;h=528f8f7e;head=data:image/png;base64,iVBORw0KGgoAAAANSU",
+     "url": "data:image/png;len=310;h=cb64cbb7;head=data:image/png;base64,iVBORw0KGgoAAAANSU",
      "path": "html > body.jar > div",
      "box": {
-      "x": 728,
-      "y": 625,
+      "x": 1044,
+      "y": 349,
       "w": 300,
       "h": 250,
       "elW": 300,
@@ -1264,7 +578,7 @@
      },
      "nexusId": null,
      "tag": "DIV",
-     "bgValue": "url(\"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACsAAAAWBAMAAACrl3iAAAAABlBMVEUAAAD+AciWmZzWAAAAAnRSTlMAApidrBQAAAB8SURBVBjTbZCLDQAhCEPLBt1/2lN+rclhgiE+sBT4j",
+     "bgValue": "url(\"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACsAAAAWBAMAAACrl3iAAAAABlBMVEUAAAD+AciWmZzWAAAAAnRSTlMAApidrBQAAAB+SURBVBjTbVAJEoBACMIf8P/XlopXk1ObjiwBwH9ZF",
      "matchedForced": null,
      "matchedPassive": null,
      "capturedItem": null,
@@ -1274,7 +588,651 @@
       "currentSrc": "",
       "srcset": [],
       "urls": [
-       "data:image/png;len=306;h=528f8f7e;head=data:image/png;base64,iVBORw0KGgoAAAANSU"
+       "data:image/png;len=310;h=cb64cbb7;head=data:image/png;base64,iVBORw0KGgoAAAANSU"
+      ],
+      "frameUrl": "about:blank"
+     },
+     "late": {
+      "matched": null,
+      "connected": null,
+      "nexusIdNow": null,
+      "naturalWidthNow": null
+     }
+    }
+   ]
+  },
+  {
+   "index": 1,
+   "scrollY": 900,
+   "scrollingTop": 900,
+   "docH": 8506,
+   "counters": {
+    "elementsWalked": 2009,
+    "shadowRootsOpen": 0,
+    "pseudoUnknownSize": 0,
+    "inlineSvgVisible": 0
+   },
+   "frames": [
+    {
+     "url": "about:blank",
+     "visible": true,
+     "sameOrigin": true,
+     "media": 2
+    }
+   ],
+   "capturedForced": 63,
+   "capturedPassive": 63,
+   "forcedOk": true,
+   "items": [
+    {
+     "nxcovId": "main-38",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://i.imgur.com/fm9Huje_d.webp?maxwidth=520&shape=thumb&fidelity=high",
+     "path": "div.Grid-column > div#Col-Child-JgyId0V-1 > a.Post-item > div.Post-item-container > div.Post-item-media > div.imageContainer > img",
+     "box": {
+      "x": 96,
+      "y": 0,
+      "w": 300,
+      "h": 306,
+      "elW": 300,
+      "elH": 375
+     },
+     "nexusId": null,
+     "naturalWidth": 435,
+     "inPicture": false,
+     "matchedForced": "exact",
+     "matchedPassive": "exact",
+     "capturedItem": {
+      "src": "https://i.imgur.com/fm9Huje_d.webp?maxwidth=520&shape=thumb&fidelity=high",
+      "originTag": "img",
+      "w": 435,
+      "h": 543
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-94",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://i.imgur.com/XLcEHh5_d.webp?maxwidth=520&shape=thumb&fidelity=high",
+     "path": "div#Col-Child-DK6Ueql-2 > a.Post-item > div.AccoladeBorder > div.Post-item-container > div.Post-item-media > div.imageContainer > img",
+     "box": {
+      "x": 100,
+      "y": 393,
+      "w": 292,
+      "h": 450,
+      "elW": 292,
+      "elH": 504
+     },
+     "nexusId": "nexus-media-21",
+     "naturalWidth": 435,
+     "inPicture": false,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://i.imgur.com/XLcEHh5_d.webp?maxwidth=520&shape=thumb&fidelity=high",
+      "originTag": "img",
+      "w": 435,
+      "h": 731
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-54",
+     "kind": "video",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://i.imgur.com/I4atPOS_lq.mp4",
+     "path": "div#Col-Child-iP57M8D-1 > a.Post-item > div.Post-item-container > div.Post-item-media > div.PostVideo > div.PostVideo-video-wrapper > video",
+     "box": {
+      "x": 412,
+      "y": 0,
+      "w": 300,
+      "h": 192,
+      "elW": 300,
+      "elH": 533
+     },
+     "nexusId": "nexus-video-110",
+     "matchedForced": "exact",
+     "matchedPassive": "exact",
+     "capturedItem": {
+      "src": "https://i.imgur.com/I4atPOS_lq.mp4",
+      "originTag": "network_video"
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-68",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://i.imgur.com/PlcvG7a_d.webp?maxwidth=520&shape=thumb&fidelity=high",
+     "path": "div.Grid-column > div#Col-Child-Mukg0OW-1 > a.Post-item > div.Post-item-container > div.Post-item-media > div.imageContainer > img",
+     "box": {
+      "x": 728,
+      "y": 0,
+      "w": 300,
+      "h": 280,
+      "elW": 300,
+      "elH": 347
+     },
+     "nexusId": null,
+     "naturalWidth": 435,
+     "inPicture": false,
+     "matchedForced": "exact",
+     "matchedPassive": "exact",
+     "capturedItem": {
+      "src": "https://i.imgur.com/PlcvG7a_d.webp?maxwidth=520&shape=thumb&fidelity=high",
+      "originTag": "img",
+      "w": 435,
+      "h": 503
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-112",
+     "kind": "video",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://i.imgur.com/N50g4E4_lq.mp4",
+     "path": "div#Col-Child-2PnwTfR-2 > a.Post-item > div.Post-item-container > div.Post-item-media > div.PostVideo > div.PostVideo-video-wrapper > video",
+     "box": {
+      "x": 728,
+      "y": 363,
+      "w": 300,
+      "h": 450,
+      "elW": 300,
+      "elH": 533
+     },
+     "nexusId": "nexus-video-31",
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://i.imgur.com/N50g4E4_lq.mp4",
+      "originTag": "video",
+      "w": 331,
+      "h": 588
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-120",
+     "kind": "video",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://i.imgur.com/EUoFZ8v_lq.mp4",
+     "path": "div#Col-Child-Hs7yp1T-2 > a.Post-item > div.Post-item-container > div.Post-item-media > div.PostVideo > div.PostVideo-video-wrapper > video",
+     "box": {
+      "x": 1044,
+      "y": 24,
+      "w": 300,
+      "h": 300,
+      "elW": 300,
+      "elH": 300
+     },
+     "nexusId": "nexus-video-112",
+     "matchedForced": "exact",
+     "matchedPassive": "exact",
+     "capturedItem": {
+      "src": "https://i.imgur.com/EUoFZ8v_lq.mp4",
+      "originTag": "network_video"
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-128",
+     "kind": "video",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://i.imgur.com/s3jvKNK_lq.mp4",
+     "path": "div#Col-Child-xOZK88R-3 > a.Post-item > div.Post-item-container > div.Post-item-media > div.PostVideo > div.PostVideo-video-wrapper > video",
+     "box": {
+      "x": 1044,
+      "y": 407,
+      "w": 300,
+      "h": 174,
+      "elW": 300,
+      "elH": 174
+     },
+     "nexusId": "nexus-video-113",
+     "matchedForced": "exact",
+     "matchedPassive": "exact",
+     "capturedItem": {
+      "src": "https://i.imgur.com/s3jvKNK_lq.mp4",
+      "originTag": "network_video"
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-136",
+     "kind": "video",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://i.imgur.com/mzawaDX_lq.mp4",
+     "path": "div#Col-Child-8TZWRv6-4 > a.Post-item > div.Post-item-container > div.Post-item-media > div.PostVideo > div.PostVideo-video-wrapper > video",
+     "box": {
+      "x": 1044,
+      "y": 664,
+      "w": 300,
+      "h": 236,
+      "elW": 300,
+      "elH": 533
+     },
+     "nexusId": "nexus-video-115",
+     "matchedForced": "exact",
+     "matchedPassive": "exact",
+     "capturedItem": {
+      "src": "https://i.imgur.com/mzawaDX_lq.mp4",
+      "originTag": "network_video"
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "frame342-2",
+     "kind": "img",
+     "frame": "iframe-same",
+     "shadowDepth": 0,
+     "url": "https://tpc.googlesyndication.com/simgad/17291675079406641818",
+     "path": "html > body.jar > div#google_image_div.GoogleActiveViewElement > a#aw0 > img.img_ad",
+     "box": {
+      "x": 412,
+      "y": 275,
+      "w": 300,
+      "h": 600,
+      "elW": 300,
+      "elH": 600
+     },
+     "nexusId": null,
+     "naturalWidth": 300,
+     "inPicture": false,
+     "matchedForced": null,
+     "matchedPassive": null,
+     "capturedItem": null,
+     "dockHidden": null,
+     "missCategory": "iframe-same-origin (content script so no top frame)",
+     "raw": {
+      "currentSrc": "https://tpc.googlesyndication.com/simgad/17291675079406641818",
+      "srcset": [],
+      "dataAttrs": {},
+      "urls": [],
+      "frameUrl": "about:blank",
+      "complete": true,
+      "loading": "auto"
+     },
+     "late": {
+      "matched": null,
+      "connected": null,
+      "nexusIdNow": null,
+      "naturalWidthNow": null
+     }
+    },
+    {
+     "nxcovId": "frame342-3",
+     "kind": "bg",
+     "frame": "iframe-same",
+     "shadowDepth": 0,
+     "url": "data:image/png;len=310;h=1516841a;head=data:image/png;base64,iVBORw0KGgoAAAANSU",
+     "path": "html > body.jar > div",
+     "box": {
+      "x": 412,
+      "y": 275,
+      "w": 300,
+      "h": 600,
+      "elW": 300,
+      "elH": 600
+     },
+     "nexusId": null,
+     "tag": "DIV",
+     "bgValue": "url(\"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACsAAAAWBAMAAACrl3iAAAAABlBMVEUAAAD+AciWmZzWAAAAAnRSTlMAApidrBQAAAB/SURBVBjTbZELEoAgCEThBtz/tOV+AJuoQSHA5xbxb",
+     "matchedForced": null,
+     "matchedPassive": null,
+     "capturedItem": null,
+     "dockHidden": null,
+     "missCategory": "iframe-same-origin (content script so no top frame)",
+     "raw": {
+      "currentSrc": "",
+      "srcset": [],
+      "urls": [
+       "data:image/png;len=310;h=1516841a;head=data:image/png;base64,iVBORw0KGgoAAAANSU"
+      ],
+      "frameUrl": "about:blank"
+     },
+     "late": {
+      "matched": null,
+      "connected": null,
+      "nexusIdNow": null,
+      "naturalWidthNow": null
+     }
+    }
+   ]
+  },
+  {
+   "index": 2,
+   "scrollY": 1800,
+   "scrollingTop": 1800,
+   "docH": 8506,
+   "counters": {
+    "elementsWalked": 2628,
+    "shadowRootsOpen": 0,
+    "pseudoUnknownSize": 0,
+    "inlineSvgVisible": 0
+   },
+   "frames": [
+    {
+     "url": "about:blank",
+     "visible": true,
+     "sameOrigin": true,
+     "media": 2
+    }
+   ],
+   "capturedForced": 63,
+   "capturedPassive": 63,
+   "forcedOk": true,
+   "items": [
+    {
+     "nxcovId": "main-143",
+     "kind": "video",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://i.imgur.com/5A5Ndqp_lq.mp4",
+     "path": "div#Col-Child-9SSLPz7-3 > a.Post-item > div.Post-item-container > div.Post-item-media > div.PostVideo > div.PostVideo-video-wrapper > video",
+     "box": {
+      "x": 96,
+      "y": 22,
+      "w": 300,
+      "h": 450,
+      "elW": 300,
+      "elH": 533
+     },
+     "nexusId": "nexus-video-114",
+     "matchedForced": "exact",
+     "matchedPassive": "exact",
+     "capturedItem": {
+      "src": "https://i.imgur.com/5A5Ndqp_lq.mp4",
+      "originTag": "network_video"
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-150",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://i.imgur.com/ULZNXQE_d.webp?maxwidth=520&shape=thumb&fidelity=high",
+     "path": "div.Grid-column > div#Col-Child-ddgC8vS-4 > a.Post-item > div.Post-item-container > div.Post-item-media > div.imageContainer > img",
+     "box": {
+      "x": 96,
+      "y": 555,
+      "w": 300,
+      "h": 300,
+      "elW": 300,
+      "elH": 300
+     },
+     "nexusId": null,
+     "naturalWidth": 360,
+     "inPicture": false,
+     "matchedForced": "exact",
+     "matchedPassive": "exact",
+     "capturedItem": {
+      "src": "https://i.imgur.com/ULZNXQE_d.webp?maxwidth=520&shape=thumb&fidelity=high",
+      "originTag": "img",
+      "w": 360,
+      "h": 360
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-157",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://i.imgur.com/O7zbfxf_d.webp?maxwidth=520&shape=thumb&fidelity=high",
+     "path": "div#Col-Child-x5aSg47-3 > a.Post-item > div.AccoladeBorder > div.Post-item-container > div.Post-item-media > div.imageContainer > img",
+     "box": {
+      "x": 416,
+      "y": 0,
+      "w": 292,
+      "h": 370,
+      "elW": 292,
+      "elH": 375
+     },
+     "nexusId": null,
+     "naturalWidth": 435,
+     "inPicture": false,
+     "matchedForced": "exact",
+     "matchedPassive": "exact",
+     "capturedItem": {
+      "src": "https://i.imgur.com/O7zbfxf_d.webp?maxwidth=520&shape=thumb&fidelity=high",
+      "originTag": "img",
+      "w": 435,
+      "h": 543
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-166",
+     "kind": "video",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://i.imgur.com/Ow5cHL3_lq.mp4",
+     "path": "a.Post-item > div.AccoladeBorder > div.Post-item-container > div.Post-item-media > div.PostVideo > div.PostVideo-video-wrapper > video",
+     "box": {
+      "x": 416,
+      "y": 453,
+      "w": 292,
+      "h": 447,
+      "elW": 300,
+      "elH": 533
+     },
+     "nexusId": "nexus-video-116",
+     "matchedForced": "exact",
+     "matchedPassive": "exact",
+     "capturedItem": {
+      "src": "https://i.imgur.com/Ow5cHL3_lq.mp4",
+      "originTag": "network_video"
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-181",
+     "kind": "video",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://i.imgur.com/C5PAoMB_lq.mp4",
+     "path": "div#Col-Child-6K6klnu-4 > a.Post-item > div.Post-item-container > div.Post-item-media > div.PostVideo > div.PostVideo-video-wrapper > video",
+     "box": {
+      "x": 728,
+      "y": 262,
+      "w": 300,
+      "h": 450,
+      "elW": 300,
+      "elH": 533
+     },
+     "nexusId": "nexus-video-117",
+     "matchedForced": "exact",
+     "matchedPassive": "exact",
+     "capturedItem": {
+      "src": "https://i.imgur.com/C5PAoMB_lq.mp4",
+      "originTag": "video",
+      "w": 330,
+      "h": 587
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-190",
+     "kind": "video",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://i.imgur.com/z5TOUPe_lq.mp4",
+     "path": "a.Post-item > div.AccoladeBorder > div.Post-item-container > div.Post-item-media > div.PostVideo > div.PostVideo-video-wrapper > video",
+     "box": {
+      "x": 732,
+      "y": 799,
+      "w": 292,
+      "h": 101,
+      "elW": 300,
+      "elH": 533
+     },
+     "nexusId": "nexus-video-119",
+     "matchedForced": "exact",
+     "matchedPassive": "exact",
+     "capturedItem": {
+      "src": "https://i.imgur.com/z5TOUPe_lq.mp4",
+      "originTag": "network_video"
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-136",
+     "kind": "video",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://i.imgur.com/mzawaDX_lq.mp4",
+     "path": "div#Col-Child-8TZWRv6-4 > a.Post-item > div.Post-item-container > div.Post-item-media > div.PostVideo > div.PostVideo-video-wrapper > video",
+     "box": {
+      "x": 1044,
+      "y": 0,
+      "w": 300,
+      "h": 214,
+      "elW": 300,
+      "elH": 533
+     },
+     "nexusId": "nexus-video-115",
+     "matchedForced": "exact",
+     "matchedPassive": "exact",
+     "capturedItem": {
+      "src": "https://i.imgur.com/mzawaDX_lq.mp4",
+      "originTag": "network_video"
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-198",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://i.imgur.com/1uFi2U4_d.webp?maxwidth=520&shape=thumb&fidelity=high",
+     "path": "div#Col-Child-rr29llm-5 > a.Post-item > div.AccoladeBorder > div.Post-item-container > div.Post-item-media > div.imageContainer > img",
+     "box": {
+      "x": 1048,
+      "y": 301,
+      "w": 292,
+      "h": 450,
+      "elW": 292,
+      "elH": 504
+     },
+     "nexusId": null,
+     "naturalWidth": 435,
+     "inPicture": false,
+     "matchedForced": "exact",
+     "matchedPassive": "exact",
+     "capturedItem": {
+      "src": "https://i.imgur.com/1uFi2U4_d.webp?maxwidth=520&shape=thumb&fidelity=high",
+      "originTag": "img",
+      "w": 435,
+      "h": 731
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "main-205",
+     "kind": "img",
+     "frame": "main",
+     "shadowDepth": 0,
+     "url": "https://i.imgur.com/dkVlJHm_d.webp?maxwidth=520&shape=thumb&fidelity=high",
+     "path": "div.Grid-column > div#Col-Child-ZQJ6rHc-6 > a.Post-item > div.Post-item-container > div.Post-item-media > div.imageContainer > img",
+     "box": {
+      "x": 1044,
+      "y": 830,
+      "w": 300,
+      "h": 70,
+      "elW": 300,
+      "elH": 303
+     },
+     "nexusId": null,
+     "naturalWidth": 435,
+     "inPicture": false,
+     "matchedForced": "exact",
+     "matchedPassive": "exact",
+     "capturedItem": {
+      "src": "https://i.imgur.com/dkVlJHm_d.webp?maxwidth=520&shape=thumb&fidelity=high",
+      "originTag": "img",
+      "w": 435,
+      "h": 440
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "frame343-2",
+     "kind": "img",
+     "frame": "iframe-same",
+     "shadowDepth": 0,
+     "url": "https://tpc.googlesyndication.com/simgad/16018661096478008014",
+     "path": "html > body.jar > div#google_image_div.GoogleActiveViewElement > a#aw0 > img.img_ad",
+     "box": {
+      "x": 728,
+      "y": 0,
+      "w": 300,
+      "h": 246,
+      "elW": 300,
+      "elH": 250
+     },
+     "nexusId": null,
+     "naturalWidth": 300,
+     "inPicture": false,
+     "matchedForced": null,
+     "matchedPassive": null,
+     "capturedItem": null,
+     "dockHidden": null,
+     "missCategory": "iframe-same-origin (content script so no top frame)",
+     "raw": {
+      "currentSrc": "https://tpc.googlesyndication.com/simgad/16018661096478008014",
+      "srcset": [],
+      "dataAttrs": {},
+      "urls": [],
+      "frameUrl": "about:blank",
+      "complete": true,
+      "loading": "auto"
+     },
+     "late": {
+      "matched": null,
+      "connected": null,
+      "nexusIdNow": null,
+      "naturalWidthNow": null
+     }
+    },
+    {
+     "nxcovId": "frame343-3",
+     "kind": "bg",
+     "frame": "iframe-same",
+     "shadowDepth": 0,
+     "url": "data:image/png;len=306;h=ee515ee3;head=data:image/png;base64,iVBORw0KGgoAAAANSU",
+     "path": "html > body.jar > div",
+     "box": {
+      "x": 728,
+      "y": 0,
+      "w": 300,
+      "h": 246,
+      "elW": 300,
+      "elH": 250
+     },
+     "nexusId": null,
+     "tag": "DIV",
+     "bgValue": "url(\"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACsAAAAWBAMAAACrl3iAAAAABlBMVEUAAAD+AciWmZzWAAAAAnRSTlMAApidrBQAAAB7SURBVBjTbVABEsAgCKIf8P/XrgmS7WZdlycgCvzHU",
+     "matchedForced": null,
+     "matchedPassive": null,
+     "capturedItem": null,
+     "dockHidden": null,
+     "missCategory": "iframe-same-origin (content script so no top frame)",
+     "raw": {
+      "currentSrc": "",
+      "srcset": [],
+      "urls": [
+       "data:image/png;len=306;h=ee515ee3;head=data:image/png;base64,iVBORw0KGgoAAAANSU"
       ],
       "frameUrl": "about:blank"
      },
@@ -1292,8 +1250,8 @@
  "finalUrl": "https://imgur.com/",
  "title": "Imgur: The magic of the Internet",
  "blockSignal": null,
- "bodyTextLen": 973,
- "tabId": 266619193,
+ "bodyTextLen": 1125,
+ "tabId": 759123899,
  "closedShadow": {
   "closedRoots": 0,
   "openRoots": 0,
@@ -1305,18 +1263,38 @@
   "closedHosts": {}
  },
  "capturedByOriginTag": {
-  "network_video": 14,
-  "img": 31,
-  "video": 11,
-  "background": 8
+  "network_video": 17,
+  "img": 21,
+  "video": 16,
+  "background": 9
  },
  "capturedSample": [
   {
-   "src": "https://i.imgur.com/Ow5cHL3_lq.mp4",
+   "src": "https://i.imgur.com/AcrpNcq_lq.mp4",
    "originTag": "network_video"
   },
   {
-   "src": "https://i.imgur.com/z5TOUPe_lq.mp4",
+   "src": "https://i.imgur.com/I4atPOS_lq.mp4",
+   "originTag": "network_video"
+  },
+  {
+   "src": "https://i.imgur.com/lQ027Zq_lq.mp4",
+   "originTag": "network_video"
+  },
+  {
+   "src": "https://i.imgur.com/N50g4E4_lq.mp4",
+   "originTag": "network_video"
+  },
+  {
+   "src": "https://i.imgur.com/EUoFZ8v_lq.mp4",
+   "originTag": "network_video"
+  },
+  {
+   "src": "https://i.imgur.com/s3jvKNK_lq.mp4",
+   "originTag": "network_video"
+  },
+  {
+   "src": "https://i.imgur.com/mzawaDX_lq.mp4",
    "originTag": "network_video"
   },
   {
@@ -1324,15 +1302,19 @@
    "originTag": "network_video"
   },
   {
-   "src": "https://i.imgur.com/C5PAoMB_lq.mp4",
+   "src": "https://i.imgur.com/z5TOUPe_lq.mp4",
    "originTag": "network_video"
   },
   {
-   "src": "https://i.imgur.com/wmXEtNE_lq.mp4",
+   "src": "https://i.imgur.com/Ow5cHL3_lq.mp4",
    "originTag": "network_video"
   },
   {
    "src": "https://i.imgur.com/UvfuKjz_lq.mp4",
+   "originTag": "network_video"
+  },
+  {
+   "src": "https://i.imgur.com/wmXEtNE_lq.mp4",
    "originTag": "network_video"
   },
   {
@@ -1344,37 +1326,9 @@
    "originTag": "network_video"
   },
   {
-   "src": "https://i.imgur.com/LRAIoaQ_lq.mp4",
+   "src": "https://i.imgur.com/Qwm0ZVc_lq.mp4",
    "originTag": "network_video"
-  },
-  {
-   "src": "https://i.imgur.com/nQ0EcGo_lq.mp4",
-   "originTag": "network_video"
-  },
-  {
-   "src": "https://i.imgur.com/RFXzeYp_lq.mp4",
-   "originTag": "network_video"
-  },
-  {
-   "src": "https://i.imgur.com/YyFd1Ae_lq.mp4",
-   "originTag": "network_video"
-  },
-  {
-   "src": "https://i.imgur.com/6FmHG8y_lq.mp4",
-   "originTag": "network_video"
-  },
-  {
-   "src": "https://s.imgur.com/images/accolades/entertaining.png",
-   "originTag": "img",
-   "w": 512,
-   "h": 512
-  },
-  {
-   "src": "https://s.imgur.com/images/accolades/gem.png",
-   "originTag": "img",
-   "w": 512,
-   "h": 512
   }
  ],
- "finishedAt": "2026-09-15T01:35:10.227Z"
+ "finishedAt": "2026-09-15T02:33:51.795Z"
 }

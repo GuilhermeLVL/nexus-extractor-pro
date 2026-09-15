@@ -46,6 +46,8 @@ Evidências: `audit/reports/19-entrega-nucleo-completo-2026-09-15.md`, `audit/ev
 | Requisito | Antes | Agora | Evidência |
 |---|---|---|---|
 | C4 iframes de outra origem | P | V | `test:e2e-frames` 8/8; injeção `all_frames` sem dock em subframes |
+| Fundos em pseudo-elementos e com várias camadas | M | V | `test:e2e-pseudo` 3/3; g1 21/27 → 26/28 (restam ícones `data:` de anúncio) |
+| Captura em sites reais | P (g1 27,6%) | V | 100% das mídias de conteúdo em 12 sites; `dockgrid.mjs` 100% em 11 sites |
 | RF-USR-02 ZIP / RNF-01 offscreen | P | V (sem offscreen) | ZIP no dock verificado; caminho offscreen morto removido e declarado |
 | RF-USR-03 WebP→PNG/JPG no lote | P | V | `test:e2e-creator` 5/5 (assinatura PNG, manifesto `image/png`) |
 | Exportação CSV | U | V | `tests/csv-export.test.ts` 11/11 (escape de fórmula) |

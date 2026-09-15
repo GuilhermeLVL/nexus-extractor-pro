@@ -5,11 +5,11 @@
  "errors": [],
  "title": "Me at the zoo - YouTube",
  "simulated": {
-  "captured": 66,
-  "afterDedup": 66,
+  "captured": 47,
+  "afterDedup": 47,
   "dedupDropped": 0,
   "minSizeHidden": 3,
-  "expectedGrid": 63,
+  "expectedGrid": 44,
   "minSizeSamples": [
    "48x48 https://yt3.ggpht.com/uI3VE4PVqvCy0xnWLqMJnEzyBUm3T8VHOCp4ee-1RxdHqKXCdUE_qXYQnpf9AfuEoIPactVyDhM=s4",
    "30x20 https://www.gstatic.com/youtube/img/watch/yt_favicon_ringo2.png",
@@ -17,16 +17,16 @@
   ]
  },
  "byOriginTag": {
-  "img": 52,
+  "img": 32,
   "youtube_video": 1,
-  "background": 13
+  "background": 14
  },
  "grid": {
   "counterDeN": null,
-  "tiles": 63,
+  "tiles": 44,
   "imgState": {
-   "total": 63,
-   "loaded": 63,
+   "total": 44,
+   "loaded": 44,
    "hiddenAfterError": 0,
    "pending": 0
   },
@@ -36,8 +36,8 @@
   "streamTextTiles": 0,
   "failedHosts": {},
   "retryAttrs": {
-   "0": 63
+   "0": 44
   }
  },
- "badge": "66"
+ "badge": "47"
 }
