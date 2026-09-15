@@ -2,6 +2,7 @@ import React, { useState, useEffect, useCallback, useRef, lazy, Suspense } from 
 import { MediaItem } from '../types';
 import { NexusExtractorDock } from '../components/NexusExtractorDock';
 import { hostTargetOrigin } from './hostMessaging';
+import { X } from 'lucide-react';
 
 // Code-splitting: modais e paineis que nao aparecem no primeiro render viram chunks
 // separados, carregados sob demanda na primeira abertura.
@@ -364,23 +365,25 @@ function deduplicateMediaList(items: MediaItem[]): MediaItem[] {
         <div className="flex space-x-1">
           <button
             onClick={() => setActiveView('extractor')}
+            aria-pressed={activeView === 'extractor'}
             className={`px-2.5 py-1 rounded transition text-[10px] font-medium ${
               activeView === 'extractor'
                 ? 'bg-nx-surface-2 text-white font-semibold'
                 : 'text-nx-ink-muted hover:text-white'
             }`}
           >
-            Extrator de Midias
+            Mídias
           </button>
           <button
             onClick={() => setActiveView('dossier')}
+            aria-pressed={activeView === 'dossier'}
             className={`px-2.5 py-1 rounded transition text-[10px] font-medium ${
               activeView === 'dossier'
                 ? 'bg-nx-surface-2 text-nx-ink font-semibold border border-nx-ink/40'
                 : 'text-nx-ink-muted hover:text-white'
             }`}
           >
-            Dossie de Investigacao
+            Investigar
           </button>
         </div>
 
@@ -388,8 +391,9 @@ function deduplicateMediaList(items: MediaItem[]): MediaItem[] {
           onClick={handleClose}
           className="text-nx-ink-muted hover:text-white text-xs px-1"
           title="Fechar painel"
+          aria-label="Fechar painel"
         >
-          ×
+          <X className="w-3.5 h-3.5" />
         </button>
       </div>
 
@@ -406,8 +410,8 @@ function deduplicateMediaList(items: MediaItem[]): MediaItem[] {
           </Suspense>
         ) : isStandaloneSidePanel ? (
           <div className="p-6 text-xs text-nx-ink-muted leading-relaxed">
-            No painel lateral do Chrome a extracao de midias nao tem acesso a pagina. Use o dock na propria pagina
-            (atalho Alt+X). O Dossie de Investigacao funciona aqui normalmente.
+            No painel lateral do Chrome, a aba Mídias não tem acesso à página. Use o painel na própria página
+            (atalho Alt+X). A aba Investigar funciona aqui normalmente.
           </div>
         ) : (
           <NexusExtractorDock

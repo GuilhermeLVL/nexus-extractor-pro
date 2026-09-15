@@ -53,33 +53,33 @@ function setupContextMenus() {
     chrome.contextMenus.removeAll(() => {
       chrome.contextMenus.create({
         id: "nexus-inspect-image",
-        title: "Nexus: Inspecionar Dossiê & Metabusca",
+        title: "Descobrir origem desta imagem",
         contexts: ["image"],
       });
       chrome.contextMenus.create({
         id: "nexus-inspect-video",
-        title: "Nexus: Destacar Vídeo em Janela PiP",
+        title: "Abrir vídeo em janela flutuante",
         contexts: ["video"],
       });
       chrome.contextMenus.create({
         id: "nexus-quote-search",
-        title: "Nexus: Identificar Citação & Autor",
+        title: "Procurar autor desta citação",
         contexts: ["selection"],
       });
       chrome.contextMenus.create({
         id: "nexus-scan-page",
-        title: "Nexus: Minerar Todas as Mídias desta Página",
+        title: "Procurar mídias nesta página",
         contexts: ["page"],
       });
       chrome.contextMenus.create({
         id: "nexus-open-sidepanel",
-        title: "Nexus: Abrir na Barra Lateral (Side Panel)",
+        title: "Abrir no painel lateral do Chrome",
         contexts: ["action", "page"],
       });
       // Criado aqui (dentro do removeAll) para sobreviver ao onStartup.
       chrome.contextMenus.create({
         id: "nexus_lens_snip",
-        title: "Inspecionar com Nexus Lens (Alt+S)",
+        title: "Recortar tela (Alt+S)",
         contexts: ["all"],
       });
     });
@@ -369,7 +369,7 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
 
   if (message.action === "toggleExtractor") {
     if (isGlobalExtensionPaused) {
-      sendResponse({ success: false, reason: 'Extension is disabled' });
+      sendResponse({ success: false, reason: 'O Nexus está desligado.' });
       return false;
     }
     chrome.tabs.query({ active: true, currentWindow: true }, (tabs) => {
@@ -413,7 +413,7 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
   if (message.action === "OPEN_ASSISTED_SEARCH") {
     const imageUrl = typeof message.imageUrl === "string" ? message.imageUrl : "";
     if (!/^https?:\/\//i.test(imageUrl)) {
-      sendResponse({ success: false, error: "A busca assistida precisa de uma URL publica (http/https) da imagem" });
+      sendResponse({ success: false, error: "Para buscar na web, a imagem precisa ter um link público (http ou https)." });
       return false;
     }
     const enc = encodeURIComponent(imageUrl);
@@ -443,7 +443,7 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
     const windowId = sender.tab?.windowId || null;
     chrome.tabs.captureVisibleTab(windowId, { format: "png" }, (dataUrl) => {
       if (chrome.runtime.lastError || !dataUrl) {
-        sendResponse({ success: false, error: chrome.runtime.lastError?.message || "Capture failed" });
+        sendResponse({ success: false, error: chrome.runtime.lastError?.message || "Não foi possível capturar a tela." });
       } else {
         sendResponse({ success: true, dataUrl });
       }
@@ -482,7 +482,7 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
             success: false,
             status: res.status,
             code: body?.code || `HTTP_${res.status}`,
-            error: body?.reason || body?.error || `Servidor respondeu HTTP ${res.status}`,
+            error: body?.reason || body?.error || `O serviço do Nexus respondeu com erro (HTTP ${res.status}).`,
           });
           return;
         }
@@ -491,7 +491,7 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
             success: false,
             status: res.status,
             code: "INVALID_RESPONSE",
-            error: "Resposta do servidor Nexus não é JSON válido",
+            error: "O serviço do Nexus respondeu num formato inesperado. Tente de novo.",
           });
           return;
         }
@@ -502,7 +502,7 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
         sendResponse({
           success: false,
           code: "SERVER_OFFLINE",
-          error: "Servidor Nexus (localhost:3008) inacessível",
+          error: "O serviço do Nexus não está disponível neste computador.",
         });
       });
     return true; // async response
@@ -544,7 +544,7 @@ function bytesToBase64(buffer) {
 async function startUploadReverseSearch({ imageUrl, dataUrl, engines } = {}) {
   const keys = (Array.isArray(engines) && engines.length ? engines : Object.keys(UPLOAD_SEARCH_ENGINES))
     .filter((k) => UPLOAD_SEARCH_ENGINES[k]);
-  if (keys.length === 0) throw new Error("Nenhum buscador valido informado");
+  if (keys.length === 0) throw new Error("Nenhum buscador válido foi informado.");
 
   let image;
   if (typeof dataUrl === "string" && dataUrl.startsWith("data:image/")) {
@@ -552,16 +552,16 @@ async function startUploadReverseSearch({ imageUrl, dataUrl, engines } = {}) {
     image = { dataUrl, bytes, mime: dataUrl.slice(5, dataUrl.indexOf(";")) };
   } else if (typeof imageUrl === "string" && /^https?:\/\//i.test(imageUrl)) {
     const res = await fetch(imageUrl);
-    if (!res.ok) throw new Error(`Download da imagem falhou: HTTP ${res.status}`);
+    if (!res.ok) throw new Error(`Não foi possível baixar a imagem (HTTP ${res.status}).`);
     const mime = (res.headers.get("content-type") || "").split(";")[0];
-    if (!mime.startsWith("image/")) throw new Error(`O endereco nao retornou uma imagem (${mime || "sem tipo"})`);
+    if (!mime.startsWith("image/")) throw new Error(`O link não aponta para uma imagem (${mime || "sem tipo"}).`);
     const buffer = await res.arrayBuffer();
     image = { dataUrl: `data:${mime};base64,${bytesToBase64(buffer)}`, bytes: buffer.byteLength, mime };
   } else {
-    throw new Error("Imagem sem URL http(s) nem dados locais");
+    throw new Error("A imagem não tem link público nem dados locais para enviar.");
   }
   if (image.bytes > MAX_UPLOAD_SEARCH_BYTES) {
-    throw new Error(`Imagem grande demais para upload automatico (${Math.round(image.bytes / 1024)} KB, limite 5 MB)`);
+    throw new Error(`Imagem grande demais para envio automático (${Math.round(image.bytes / 1024)} KB; o limite é 5 MB).`);
   }
 
   const timestamp = Date.now();

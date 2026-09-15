@@ -1,13 +1,13 @@
 import React, { useState, useEffect, useRef, useMemo } from 'react';
 import { MediaItem, ViewMode, MediaType, ExtractorConfig } from '../types';
-import { 
-  Bot, Eye, Target, Scan, Settings, X, Download, ExternalLink, 
-  Layers, Smartphone, CheckSquare, Square, Archive, FileText, 
-  Sparkles, ZoomIn, Sliders, RefreshCw, Volume2, VolumeX, Check, Copy, AlertTriangle,
-  Code, Terminal, Database, Palette, Maximize2, Minimize2, Minus,
-  Table, PanelRight, LayoutGrid, Activity, ShieldCheck,
-  ChevronLeft, ChevronRight, ChevronsLeft, ChevronsRight, ChevronDown,
-  Globe, Play, Pause, Crop, Wrench, Search, Shield, Wand2, Music, ArrowUpDown, Filter
+import {
+  Settings, X, Download, ExternalLink, Layers, Square, SquareCheck,
+  FileSpreadsheet, FileJson, Sparkles, SlidersHorizontal, RefreshCw, RotateCcw, LoaderCircle,
+  Volume2, VolumeX, Check, Copy, TriangleAlert, Code, Command, Palette, Maximize2,
+  Table, Rows3, LayoutGrid, Activity, ShieldCheck,
+  ChevronLeft, ChevronRight, ChevronsLeft, ChevronsRight, ChevronDown, ChevronsDown,
+  Globe, Play, Search, ScanSearch, ArrowUpDown, Info, LocateFixed, Pencil, FileImage,
+  CopyMinus, Ellipsis, MousePointerClick, PictureInPicture2, ImageOff
 } from 'lucide-react';
 import type Hls from 'hls.js';
 import { fingerprintImage, hammingDistanceHex } from '../utils/imageFingerprint';
@@ -80,8 +80,12 @@ const getYouTubeId = (url?: string) => {
   if (!url) return null;
   const regExp = /^.*(youtu.be\/|v\/|u\/\w\/|embed\/|shorts\/|watch\?v=|&v=)([^#&?]*).*/;
   const match = url.match(regExp);
-  return (match && match[2].length === 11) ? match[2] : null;
+    return (match && match[2].length === 11) ? match[2] : null;
 };
+
+// Rotulo legivel do tipo interno da midia (nunca mostrar 'img'/'video' crus na tela)
+const TYPE_LABEL: Record<string, string> = { img: 'Imagem', video: 'Vídeo', gif: 'GIF', svg: 'SVG', hls: 'Streaming' };
+const typeLabel = (type: string) => TYPE_LABEL[type] || type;
 
 interface FeedVideoPlayerProps {
   item: MediaItem;
@@ -222,13 +226,13 @@ const FeedVideoPlayer: React.FC<FeedVideoPlayerProps> = ({
             <Play className="w-7 h-7 fill-current ml-1" />
           </div>
           <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-zinc-950/90 text-zinc-200 border border-zinc-700/60 mb-2">
-            Transmissão Protegida • {item.sourceDomain || 'Rede Social'}
+            Vídeo protegido • {item.sourceDomain || 'rede social'}
           </span>
           <h4 className="text-sm font-bold text-white mb-2 leading-snug line-clamp-2">
-            {item.title || 'Vídeo de Rede Social'}
+            {item.title || 'Vídeo de rede social'}
           </h4>
           <p className="text-xs text-neutral-400 leading-relaxed mb-5">
-            O player de {item.sourceDomain || 'origem'} utiliza streaming dinâmico fechado (MSE). Use as opções inteligentes abaixo para assistir com áudio nativo:
+            O site {item.sourceDomain || 'de origem'} não deixa reproduzir este vídeo aqui. Assista em uma janela flutuante ou na própria página:
           </p>
 
           <div className="flex flex-col sm:flex-row items-center gap-2.5 w-full">
@@ -236,10 +240,10 @@ const FeedVideoPlayer: React.FC<FeedVideoPlayerProps> = ({
               <button
                 onClick={() => onTriggerPiP(item.elementId)}
                 className="w-full py-2.5 px-3 rounded-xl bg-gradient-to-r from-zinc-200 to-zinc-300 hover:from-zinc-300 hover:to-zinc-200 text-neutral-950 font-bold text-xs flex items-center justify-center gap-1.5 shadow-lg shadow-zinc-950/50 transition-all transform active:scale-95 cursor-pointer"
-                title="Abrir em janela flutuante nativa do Chrome (Picture-in-Picture)"
+                title="Janela flutuante"
               >
-                <Maximize2 className="w-4 h-4" />
-                <span>Assistir em PiP Flutuante</span>
+                <PictureInPicture2 className="w-4 h-4" />
+                <span>Janela flutuante</span>
               </button>
             )}
 
@@ -247,10 +251,10 @@ const FeedVideoPlayer: React.FC<FeedVideoPlayerProps> = ({
               <button
                 onClick={() => onSyncPlay(item.elementId)}
                 className="w-full py-2.5 px-3 rounded-xl bg-neutral-800 hover:bg-neutral-700 text-white font-semibold text-xs flex items-center justify-center gap-1.5 border border-neutral-700 transition-colors active:scale-95 cursor-pointer"
-                title="Rolar até o player original da página e iniciar reprodução"
+                title="Tocar na página"
               >
-                <Target className="w-4 h-4 text-zinc-300" />
-                <span>Sincronizar no Site</span>
+                <Play className="w-4 h-4 text-zinc-300" />
+                <span>Tocar na página</span>
               </button>
             )}
           </div>
@@ -262,7 +266,7 @@ const FeedVideoPlayer: React.FC<FeedVideoPlayerProps> = ({
               rel="noopener noreferrer"
               className="mt-3 text-[11px] text-neutral-500 hover:text-zinc-300 flex items-center gap-1 transition-colors"
             >
-              <span>Abrir post original em nova aba</span>
+              <span>Abrir em nova aba</span>
               <ExternalLink className="w-3 h-3" />
             </a>
           )}
@@ -292,7 +296,7 @@ const FeedVideoPlayer: React.FC<FeedVideoPlayerProps> = ({
           className="absolute top-4 left-1/2 -translate-x-1/2 z-30 flex items-center gap-2 px-4 py-2 rounded-full bg-zinc-200 hover:bg-zinc-300 text-neutral-950 font-bold text-xs shadow-2xl shadow-zinc-950/70 motion-safe:animate-pulse cursor-pointer transition-transform active:scale-95"
         >
           <Volume2 className="w-4 h-4" />
-          <span>Clique para Ativar o Som</span>
+          <span>Ativar som</span>
         </button>
       )}
 
@@ -303,30 +307,30 @@ const FeedVideoPlayer: React.FC<FeedVideoPlayerProps> = ({
           className={`px-2 py-1 rounded text-[10px] font-semibold flex items-center gap-1 transition-colors cursor-pointer ${
             isMuted ? 'bg-zinc-950/80 text-zinc-200 border border-zinc-800/60' : 'bg-neutral-800 hover:bg-neutral-700 text-zinc-200'
           }`}
-          title={isMuted ? "Ativar Áudio (Desmutar)" : "Silenciar Áudio"}
+          title={isMuted ? "Ativar som" : "Silenciar"}
         >
           {isMuted ? <VolumeX className="w-3 h-3 text-zinc-300" /> : <Volume2 className="w-3 h-3 text-zinc-300" />}
-          <span>{isMuted ? 'Mudo' : 'Som Ativo'}</span>
+          <span>{isMuted ? 'Sem som' : 'Com som'}</span>
         </button>
 
         {onTriggerPiP && (
           <button
             onClick={() => onTriggerPiP(item.elementId)}
             className="px-2 py-1 rounded bg-neutral-800 hover:bg-neutral-700 text-white text-[10px] font-semibold flex items-center gap-1 transition-colors cursor-pointer"
-            title="Destacar em janela Picture-in-Picture nativa"
+            title="Janela flutuante"
           >
-            <Maximize2 className="w-3 h-3 text-zinc-300" />
-            <span>PiP Flutuante</span>
+            <PictureInPicture2 className="w-3 h-3 text-zinc-300" />
+            <span>Janela flutuante</span>
           </button>
         )}
         {onSyncPlay && (
           <button
             onClick={() => onSyncPlay(item.elementId)}
             className="px-2 py-1 rounded bg-neutral-800 hover:bg-neutral-700 text-white text-[10px] font-semibold flex items-center gap-1 transition-colors cursor-pointer"
-            title="Sincronizar com página original"
+            title="Tocar na página"
           >
-            <Target className="w-3 h-3 text-zinc-300" />
-            <span>Sincronizar</span>
+            <Play className="w-3 h-3 text-zinc-300" />
+            <span>Tocar na página</span>
           </button>
         )}
       </div>
@@ -549,12 +553,12 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
     if (isDeduplicating) return;
     const candidates = mediaList.filter((m) => m.type !== 'video' && m.src).slice(0, 150);
     if (candidates.length < 2) {
-      setDedupNotification('Deduplicação: são necessárias ao menos 2 imagens.');
+      setDedupNotification('Encontrar repetidas: são necessárias ao menos 2 imagens.');
       setTimeout(() => setDedupNotification(null), 3500);
       return;
     }
     setIsDeduplicating(true);
-    setDedupNotification(`Calculando pHash (DCT) de ${candidates.length} imagens...`);
+    setDedupNotification(`Comparando ${candidates.length} imagens...`);
 
     const hashed: { id: MediaItem['id']; pHash: string }[] = [];
     let unreadable = 0;
@@ -574,16 +578,16 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
 
     const representatives: string[] = [];
     for (const h of hashed) {
-      if (!representatives.some((rep) => hammingDistanceHex(rep, h.pHash) <= 5)) {
+      if (!representatives.some((rep) => 5 >= hammingDistanceHex(rep, h.pHash))) {
         representatives.push(h.pHash);
       }
     }
     const duplicates = hashed.length - representatives.length;
-    const unreadableNote = unreadable > 0 ? ` ${unreadable} não puderam ser lidas (CORS/rede).` : '';
+    const unreadableNote = unreadable > 0 ? ` ${unreadable} não puderam ser lidas (o site bloqueou o acesso).` : '';
     setDedupNotification(
       hashed.length === 0
-        ? `pHash: nenhuma imagem pôde ser lida (CORS/rede).${candidates.length > 0 ? ' Rode o servidor Nexus para usar o proxy.' : ''}`
-        : `pHash (DCT, Hamming ≤ 5): ${duplicates} duplicata(s) visual(is) entre ${hashed.length} imagens analisadas.${unreadableNote}`
+        ? `Nenhuma imagem pôde ser lida: o site bloqueou o acesso.${candidates.length > 0 ? ' Inicie o servidor Nexus e tente de novo.' : ''}`
+        : `${duplicates} imagem(ns) repetida(s) entre ${hashed.length} analisadas. Nada foi removido.${unreadableNote}`
     );
     setIsDeduplicating(false);
     setTimeout(() => setDedupNotification(null), 7000);
@@ -893,8 +897,8 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
         const fallback = document.createElement('div');
         fallback.className = 'img-fallback-tile w-full h-full flex flex-col items-center justify-center p-2 text-center bg-neutral-950/90 text-neutral-400';
         const label = document.createElement('span');
-        label.style.cssText = 'font-size:10px;font-weight:bold;color:#fff;text-transform:uppercase;';
-        label.textContent = 'Nao carregou';
+        label.style.cssText = 'font-size:10px;font-weight:bold;color:#fff;';
+        label.textContent = 'Não carregou';
         const detail = document.createElement('span');
         detail.style.cssText = 'font-size:9px;opacity:.75;margin-top:2px;max-width:92%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;';
         detail.textContent = reason;
@@ -918,7 +922,7 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
       runtime.sendMessage({ action: 'proxyFetchMedia', url: target }, (res: any) => {
         const dataUrl = String(res?.dataUrl || '');
         if (runtime.lastError || !res?.success || !dataUrl.startsWith('data:image/')) {
-          showFallback(res?.error ? `bloqueada: ${res.error}` : !res?.success ? 'bloqueada pelo site' : 'conteudo nao e imagem');
+          showFallback(res?.error ? `bloqueada: ${res.error}` : !res?.success ? 'bloqueada pelo site' : 'o conteúdo não é imagem');
           return;
         }
         img.src = dataUrl;
@@ -926,7 +930,7 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
       });
       return;
     }
-    showFallback(stage === '2' ? 'arquivo invalido' : 'bloqueada ou indisponivel');
+    showFallback(stage === '2' ? 'arquivo inválido' : 'bloqueada ou indisponível');
   };
 
   // Counts
@@ -1269,6 +1273,7 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
             <button
               key={tab.id}
               onClick={() => handleFilterChange(tab.id)}
+              aria-pressed={currentFilter === tab.id}
               className={`px-3 py-1 rounded-lg transition-all duration-150 cursor-pointer flex items-center gap-1.5 ${
                 currentFilter === tab.id
                   ? 'bg-white text-black font-semibold shadow-xs'
@@ -1286,6 +1291,7 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
         {/* Center: Compact Responsive Dropdown (Narrow Screens < 700px) */}
         <div className="flex min-[700px]:hidden items-center bg-zinc-900/90 px-2 py-1 rounded-xl border border-white/10 text-[11px] font-medium text-white relative shrink-0">
           <select
+            aria-label="Tipo de mídia"
             value={currentFilter}
             onChange={(e) => handleFilterChange(e.target.value)}
             className="bg-transparent text-white text-[11px] font-semibold outline-none cursor-pointer pr-4 appearance-none"
@@ -1308,9 +1314,11 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
                 ? 'bg-white text-black border-white shadow-xs'
                 : 'text-zinc-400 hover:text-white border-transparent hover:bg-zinc-800/80'
             }`}
-            title="Filtros Inteligentes (Resolução, Proporção, Transparência, Cores)"
+            title="Filtros"
+            aria-label="Filtros"
+            aria-expanded={showAdvancedFilters}
           >
-            <Sliders className="w-3.5 h-3.5" />
+            <SlidersHorizontal className="w-3.5 h-3.5" />
             {activeFiltersCount > 0 && (
               <span className="absolute -top-1 -right-1 w-3.5 h-3.5 rounded-full bg-black text-[9px] font-bold text-white flex items-center justify-center border border-white">
                 {activeFiltersCount}
@@ -1318,14 +1326,14 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
             )}
           </button>
 
-          <button aria-label="Pesquisar Mídias"
+          <button aria-label="Buscar mídias"
             onClick={() => setIsSearchOpen(!isSearchOpen)}
             className={`p-1.5 rounded-lg border transition-all cursor-pointer shrink-0 ${
               isSearchOpen || searchQuery
                 ? 'bg-white text-black border-white shadow-xs'
                 : 'text-zinc-400 hover:text-white border-transparent hover:bg-zinc-800/80'
             }`}
-            title="Pesquisar Mídias"
+            title="Buscar mídias"
           >
             <Search className="w-3.5 h-3.5" />
           </button>
@@ -1336,10 +1344,10 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
           <button
             onClick={() => setIsCommandPaletteOpen(true)}
             className="flex px-1.5 py-1 rounded-lg bg-zinc-900 hover:bg-zinc-800 border border-white/10 text-zinc-300 hover:text-white text-[10px] font-mono items-center gap-1 transition-all cursor-pointer shrink-0"
-            title="Paleta de Comandos (Ctrl+K)"
-            aria-label="Abrir paleta de comandos (Ctrl+K)"
+            title="Comandos (Ctrl+K)"
+            aria-label="Comandos (Ctrl+K)"
           >
-            <Terminal className="w-3 h-3 text-zinc-300" />
+            <Command className="w-3 h-3 text-zinc-300" />
             <span className="hidden min-[560px]:inline">Ctrl K</span>
           </button>
 
@@ -1350,8 +1358,8 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
               className={`p-1 rounded-md transition-all cursor-pointer ${
                 viewMode === 'gallery' ? 'bg-white text-black font-semibold' : 'text-zinc-400 hover:text-zinc-200'
               }`}
-              title="Visualização em Grade"
-              aria-label="Visualização em grade"
+              title="Grade"
+              aria-label="Grade"
               aria-pressed={viewMode === 'gallery'}
             >
               <LayoutGrid className="w-3 h-3" />
@@ -1361,31 +1369,31 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
               className={`p-1 rounded-md transition-all cursor-pointer ${
                 viewMode === 'feed' ? 'bg-white text-black font-semibold' : 'text-zinc-400 hover:text-zinc-200'
               }`}
-              title="Visualização em Feed"
-              aria-label="Visualização em feed"
+              title="Lista"
+              aria-label="Lista"
               aria-pressed={viewMode === 'feed'}
             >
-              <Smartphone className="w-3 h-3" />
+              <Rows3 className="w-3 h-3" />
             </button>
             <button
               onClick={() => setViewMode('table')}
               className={`p-1 rounded-md transition-all cursor-pointer ${
                 viewMode === 'table' ? 'bg-white text-black font-semibold' : 'text-zinc-400 hover:text-zinc-200'
               }`}
-              title="Visualização em Tabela (busca reversa por linha)"
-              aria-label="Visualização em tabela"
+              title="Tabela"
+              aria-label="Tabela"
               aria-pressed={viewMode === 'table'}
             >
               <Table className="w-3 h-3" />
             </button>
           </div>
 
-          <button aria-label="Configurações do Extrator"
+          <button aria-label="Configurações" aria-expanded={showSettings}
             onClick={() => setShowSettings(!showSettings)}
             className={`p-1.5 rounded-lg border transition-all cursor-pointer shrink-0 ${
               showSettings ? 'bg-zinc-800 border-white/20 text-white' : 'text-zinc-400 hover:text-white border-transparent hover:bg-zinc-800/80'
             }`}
-            title="Configurações do Extrator"
+            title="Configurações"
           >
             <Settings className="w-3.5 h-3.5" />
           </button>
@@ -1394,8 +1402,8 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
           <button
             onClick={onClose}
             className="p-1.5 rounded-lg text-zinc-400 hover:text-white hover:bg-zinc-800/80 border border-transparent transition-all cursor-pointer shrink-0"
-            title="Fechar (Alt+X reabre)"
-            aria-label="Fechar dock"
+            title="Fechar painel"
+            aria-label="Fechar painel"
           >
             <X className="w-3.5 h-3.5" />
           </button>
@@ -1409,11 +1417,11 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
             
             {/* Resolution Tier Pills */}
             <div className="flex items-center gap-1.5">
-              <span className="text-[10px] uppercase font-bold text-zinc-500 tracking-wider">Resolução:</span>
+              <span className="text-[10px] font-bold text-zinc-500">Resolução:</span>
               <div className="flex items-center bg-zinc-900 p-0.5 rounded-lg border border-white/5">
                 {[
                   { id: 'all', label: 'Todas' },
-                  { id: '4k', label: '4K UHD' },
+                  { id: '4k', label: '4K' },
                   { id: 'fhd', label: '1080p' },
                   { id: 'hd', label: '720p' },
                   { id: 'icon', label: 'Ícones' },
@@ -1421,6 +1429,7 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
                   <button
                     key={tier.id}
                     onClick={() => setResolutionFilter(tier.id as any)}
+                    aria-pressed={resolutionFilter === tier.id}
                     className={`px-2 py-0.5 rounded text-[10px] font-medium transition-colors cursor-pointer ${
                       resolutionFilter === tier.id ? 'bg-white text-black font-bold' : 'text-zinc-400 hover:text-white'
                     }`}
@@ -1433,17 +1442,18 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
 
             {/* Aspect Ratio Pills */}
             <div className="flex items-center gap-1.5">
-              <span className="text-[10px] uppercase font-bold text-zinc-500 tracking-wider">Proporção:</span>
+              <span className="text-[10px] font-bold text-zinc-500">Proporção:</span>
               <div className="flex items-center bg-zinc-900 p-0.5 rounded-lg border border-white/5">
                 {[
                   { id: 'all', label: 'Todas' },
-                  { id: 'landscape', label: '16:9 Paisagem' },
-                  { id: 'portrait', label: '9:16 Retrato' },
-                  { id: 'square', label: '1:1 Quadrado' },
+                  { id: 'landscape', label: 'Paisagem' },
+                  { id: 'portrait', label: 'Retrato' },
+                  { id: 'square', label: 'Quadrado' },
                 ].map((asp) => (
                   <button
                     key={asp.id}
                     onClick={() => setAspectFilter(asp.id as any)}
+                    aria-pressed={aspectFilter === asp.id}
                     className={`px-2 py-0.5 rounded text-[10px] font-medium transition-colors cursor-pointer ${
                       aspectFilter === asp.id ? 'bg-white text-black font-bold' : 'text-zinc-400 hover:text-white'
                     }`}
@@ -1457,25 +1467,25 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
             {/* Transparency Toggle Chip */}
             <button
               onClick={() => setOnlyTransparentFilter(!onlyTransparentFilter)}
+              aria-pressed={onlyTransparentFilter}
               className={`px-2.5 py-1 rounded-lg border text-[11px] font-semibold flex items-center gap-1.5 transition-colors cursor-pointer ${
                 onlyTransparentFilter
                   ? 'bg-white text-black border-white shadow-xs'
                   : 'bg-zinc-900 border-white/5 text-zinc-400 hover:text-white'
               }`}
             >
-              <Sparkles className="w-3 h-3 text-current" />
-              {/* Filtra pelo formato; a verificacao real de pixels transparentes fica no Inspector */}
-              <span title="PNG, WebP, GIF e SVG podem ter transparência; o Inspector verifica os pixels">Formato com transparência</span>
+              {/* Filtra pelo formato; a verificacao real de pixels transparentes fica nos Detalhes da midia */}
+              <span title="PNG, WebP, GIF e SVG podem ter transparência; os detalhes da mídia verificam os pixels">Com transparência</span>
             </button>
           </div>
 
           <div className="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-white/5">
             {/* Chromatic Palette Filter */}
             <div className="flex items-center gap-1.5">
-              <span className="text-[10px] uppercase font-bold text-zinc-500 tracking-wider">Cor Dominante:</span>
+              <span className="text-[10px] font-bold text-zinc-500">Cor principal:</span>
               {/* A cor vem da paleta da analise de IA; sem nenhuma analise o filtro esvaziaria a grade (B8) */}
               {!hasPaletteData && (
-                <span className="text-[10px] text-zinc-500">requer análise de IA em pelo menos uma mídia</span>
+                <span className="text-[10px] text-zinc-500">Disponível depois de analisar uma mídia com IA</span>
               )}
               <div className={`flex items-center gap-1 ${hasPaletteData ? '' : 'hidden'}`}>
                 {[
@@ -1498,6 +1508,8 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
                         : 'border-white/20 hover:scale-110 opacity-80 hover:opacity-100'
                     }`}
                     title={item.label}
+                    aria-label={item.label}
+                    aria-pressed={dominantHueFilter === item.hue}
                   />
                 ))}
                 {dominantHueFilter && (
@@ -1505,7 +1517,7 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
                     onClick={() => setDominantHueFilter(null)}
                     className="text-[10px] text-zinc-500 hover:text-white ml-1 underline cursor-pointer"
                   >
-                    limpar cor
+                    Limpar cor
                   </button>
                 )}
               </div>
@@ -1516,13 +1528,14 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
               <div className="flex items-center gap-1 bg-zinc-900 px-2 py-1 rounded-lg border border-white/5">
                 <ArrowUpDown className="w-3 h-3 text-zinc-400" />
                 <select
+                  aria-label="Ordenar"
                   value={sortBy}
                   onChange={(e) => setSortBy(e.target.value as any)}
                   className="bg-transparent text-[11px] text-zinc-300 outline-none cursor-pointer"
                 >
-                  <option value="default" className="bg-zinc-900">Ordem Padrão</option>
-                  <option value="pixels-desc" className="bg-zinc-900">Maior Resolução</option>
-                  <option value="pixels-asc" className="bg-zinc-900">Menor Resolução</option>
+                  <option value="default" className="bg-zinc-900">Ordem da página</option>
+                  <option value="pixels-desc" className="bg-zinc-900">Maior resolução</option>
+                  <option value="pixels-asc" className="bg-zinc-900">Menor resolução</option>
                   <option value="title-asc" className="bg-zinc-900">Nome (A-Z)</option>
                 </select>
               </div>
@@ -1538,7 +1551,7 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
                   }}
                   className="px-2 py-1 rounded-lg bg-red-950/40 border border-red-800/40 text-red-300 text-[10px] font-semibold hover:bg-red-900/60 transition-colors cursor-pointer"
                 >
-                  Resetar Filtros
+                  Limpar filtros
                 </button>
               )}
             </div>
@@ -1552,7 +1565,7 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
           <Search className="w-3.5 h-3.5 text-zinc-400 shrink-0" />
           <input
             type="text"
-            placeholder="Pesquisar por título, formato, resolução ou tags..."
+            placeholder="Buscar por título, formato ou tamanho"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             autoFocus
@@ -1562,6 +1575,8 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
             <button
               onClick={() => setSearchQuery('')}
               className="p-1 text-zinc-500 hover:text-white cursor-pointer"
+              aria-label="Limpar busca"
+              title="Limpar busca"
             >
               <X className="w-3 h-3" />
             </button>
@@ -1575,7 +1590,7 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
           <div className="flex items-center gap-2">
             <div className="w-2 h-2 rounded-full bg-white animate-ping" />
             <span className="font-medium text-white">
-              Auto-Miner pausado para você espiar a mídia na página sem interrupções.
+              A rolagem automática foi pausada para mostrar a mídia na página.
             </span>
           </div>
           <div className="flex items-center gap-2">
@@ -1586,12 +1601,14 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
               }}
               className="px-2.5 py-1 rounded-lg bg-white hover:bg-zinc-200 text-black font-bold text-xs flex items-center gap-1 transition-all active:scale-95 shadow-sm cursor-pointer"
             >
-              <Bot className="w-3 h-3" />
-              Retomar Minerador
+              <ChevronsDown className="w-3 h-3" />
+              Voltar a rolar
             </button>
             <button
               onClick={() => setMinerPausedAlert(false)}
               className="p-1 rounded-md text-zinc-400 hover:text-white hover:bg-zinc-800 transition-colors cursor-pointer"
+              aria-label="Fechar aviso"
+              title="Fechar aviso"
             >
               <X className="w-3.5 h-3.5" />
             </button>
@@ -1603,10 +1620,10 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
       {dedupNotification && (
         <div className="mx-3 my-1 px-3 py-1.5 rounded-lg bg-zinc-900 border border-white/20 text-zinc-200 text-xs font-semibold flex items-center justify-between shadow-lg shrink-0 animate-in fade-in duration-200">
           <div className="flex items-center gap-2">
-            <Sparkles className="w-3.5 h-3.5 text-white" />
+            <CopyMinus className="w-3.5 h-3.5 text-white" />
             <span>{dedupNotification}</span>
           </div>
-          <button onClick={() => setDedupNotification(null)} className="text-zinc-400 hover:text-white cursor-pointer">
+          <button onClick={() => setDedupNotification(null)} className="text-zinc-400 hover:text-white cursor-pointer" aria-label="Fechar aviso" title="Fechar aviso">
             <X className="w-3 h-3" />
           </button>
         </div>
@@ -1639,13 +1656,26 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
             <div ref={galleryScrollRef} className="flex-1 overflow-y-auto p-3.5 space-y-2">
               {filteredList.length === 0 ? (
                 <div className="h-64 flex flex-col items-center justify-center text-center text-neutral-500 p-6">
-                  <Scan className="w-8 h-8 mb-3 opacity-50" />
+                  <ImageOff className="w-8 h-8 mb-3 opacity-50" />
                   <p className="font-medium text-sm text-neutral-400">
-                    {hiddenByFilters > 0 ? 'Todas as mídias capturadas estão ocultas pelos filtros' : 'Nenhuma mídia encontrada com o filtro atual'}
+                    {hiddenByFilters > 0
+                      ? 'Todas as mídias estão ocultas pelos filtros.'
+                      : searchQuery.trim()
+                        ? 'Nenhuma mídia corresponde à busca.'
+                        : 'Nenhuma mídia encontrada nesta página.'}
                   </p>
-                  <p className="text-xs mt-1">
-                    {hiddenByFilters > 0 ? 'Use "Mostrar todas" acima para limpar os filtros.' : 'Clique em "Scan" ou role a página para extrair mais itens.'}
-                  </p>
+                  {hiddenByFilters > 0 ? (
+                    <p className="text-xs mt-1">Use "Mostrar todas" acima para limpar os filtros.</p>
+                  ) : !searchQuery.trim() ? (
+                    <button
+                      type="button"
+                      onClick={onScanNow}
+                      className="mt-3 px-3 py-1.5 rounded-lg border border-neutral-700 text-neutral-100 text-xs hover:bg-neutral-800 flex items-center gap-1.5 cursor-pointer"
+                    >
+                      <RefreshCw className="w-3.5 h-3.5" />
+                      <span>Procurar de novo</span>
+                    </button>
+                  ) : null}
                 </div>
               ) : (
                 <div
@@ -1686,7 +1716,7 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
                               ) : (item.thumbSrc || (item.src && !/\.m3u8(\?|#|$)/i.test(item.src))) ? (
                                 <img
                                   src={item.thumbSrc || item.src}
-                                  alt={item.title || 'Vídeo Extraído'}
+                                  alt={item.title || 'Vídeo'}
                                   onError={(e) => {
                                     const target = e.currentTarget;
                                     target.style.display = 'none';
@@ -1694,7 +1724,7 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
                                     if (parent && !parent.querySelector('.vid-fallback-tile')) {
                                       const fallback = document.createElement('div');
                                       fallback.className = 'vid-fallback-tile absolute inset-0 flex flex-col items-center justify-center p-3 text-center bg-gradient-to-b from-neutral-900 to-neutral-950 text-neutral-300';
-                                      fallback.innerHTML = `<span style="font-size:10px; font-weight:bold; color:#ffffff; text-transform:uppercase;">VÍDEO</span><span style="font-size:10px; opacity:0.8; margin-top:4px; max-width:90%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${item.title || 'Mídia da Página'}</span>`;
+                                      fallback.innerHTML = `<span style="font-size:10px; font-weight:bold; color:#ffffff;">Vídeo</span><span style="font-size:10px; opacity:0.8; margin-top:4px; max-width:90%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${item.title || 'Mídia da página'}</span>`;
                                       parent.appendChild(fallback);
                                     }
                                   }}
@@ -1702,10 +1732,10 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
                                 />
                               ) : (
                                 <div className="absolute inset-0 flex flex-col items-center justify-center p-3 text-center bg-gradient-to-b from-neutral-900 to-neutral-950 text-neutral-300">
-                                  <span className="text-[10px] font-bold text-white uppercase font-mono">
-                                    {/\.m3u8(\?|#|$)/i.test(item.src) ? 'STREAM HLS' : 'VÍDEO'}
+                                  <span className="text-[10px] font-bold text-white">
+                                    {/\.m3u8(\?|#|$)/i.test(item.src) ? 'Vídeo em streaming' : 'Vídeo'}
                                   </span>
-                                  <span className="text-[10px] text-neutral-400 mt-1 max-w-[90%] truncate">{item.title || 'Mídia da Página'}</span>
+                                  <span className="text-[10px] text-neutral-400 mt-1 max-w-[90%] truncate">{item.title || 'Mídia da página'}</span>
                                 </div>
                               )}
                             </div>
@@ -1751,16 +1781,16 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
 
                         {/* Top-Right: Circular Checkbox Pill & Quick Wand Action */}
                         {item.type === 'img' && (
-                          <button aria-label="Tratativas & Conversões Pro (Inspector Artista)"
+                          <button aria-label="Detalhes da mídia"
                             onClick={(e) => {
                               e.stopPropagation();
                               onWorkspaceChange('artist');
                               openInspectorFor(item, 'artist');
                             }}
                             className="absolute top-2.5 right-10 w-6 h-6 rounded-full bg-black/60 hover:bg-white hover:text-black text-zinc-300 border border-white/20 backdrop-blur-md flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all z-20 cursor-pointer shadow-md"
-                            title="Tratativas & Conversões Pro (Inspector Artista)"
+                            title="Detalhes da mídia"
                           >
-                            <Wand2 className="w-3 h-3" />
+                            <Info className="w-3 h-3" />
                           </button>
                         )}
 
@@ -1784,9 +1814,10 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
                               onOpenLightbox(item);
                             }}
                             className="pointer-events-auto p-2.5 rounded-full bg-zinc-950/85 hover:bg-white text-white hover:text-black backdrop-blur-md border border-white/20 hover:border-white shadow-2xl transition-all duration-150 hover:scale-110 cursor-pointer flex items-center justify-center"
-                            title="Visualizar e Inspecionar (Lightbox & Video Reactor)"
+                            title="Ver em tela cheia"
+                            aria-label="Ver em tela cheia"
                           >
-                            {item.type === 'video' ? <Play className="w-4 h-4 fill-current ml-0.5" /> : <ZoomIn className="w-4 h-4" />}
+                            <Maximize2 className="w-4 h-4" />
                           </button>
                         </div>
 
@@ -1799,7 +1830,7 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
                             {item.contextualData?.author?.name ? `@${item.contextualData.author.name.slice(0, 12)}` : (item.width && item.height ? `${item.width}×${item.height}` : (item.sourceDomain || item.type.toUpperCase()))}
                           </span>
                           {item.type === 'video' && (
-                            <span className="text-white font-mono font-bold text-[9px] uppercase tracking-wider">
+                            <span className="text-white font-mono font-bold text-[9px]">
                               {item.originTag === 'youtube_video' ? 'YouTube' : 'HD'}
                             </span>
                           )}
@@ -1866,7 +1897,7 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
                 </div>
 
                 <div className="flex items-center gap-1.5 text-[11px]">
-                  <span className="text-neutral-500 hidden sm:inline">Por pág:</span>
+                  <span className="text-neutral-500 hidden sm:inline">Por página:</span>
                   <div className="flex items-center bg-neutral-900 border border-neutral-800 rounded-md p-0.5">
                     {[24, 36, 60, -1].map((n) => (
                       <button
@@ -1882,7 +1913,7 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
                             : 'text-neutral-400 hover:text-neutral-200'
                         }`}
                       >
-                        {n === -1 ? 'Todos' : n}
+                        {n === -1 ? 'Todas' : n}
                       </button>
                     ))}
                   </div>
@@ -1896,15 +1927,15 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
             <div ref={tableScrollRef} className="flex-1 overflow-y-auto p-3">
               <div className="rounded-xl border border-neutral-800 bg-neutral-900/60 overflow-hidden">
                 <table className="w-full text-left text-xs text-neutral-300">
-                  <thead className="bg-neutral-950/80 border-b border-neutral-800 text-[11px] font-semibold uppercase text-neutral-400">
+                  <thead className="bg-neutral-950/80 border-b border-neutral-800 text-[11px] font-semibold text-neutral-400">
                     <tr>
                       <th className="p-3 w-10 text-center">
-                        <button aria-label="Selecionar Todos" onClick={selectAll} title="Selecionar Todos">
-                          <Square className="w-4 h-4" />
+                        <button aria-label="Selecionar todas" onClick={selectAll} title="Selecionar todas">
+                          <SquareCheck className="w-4 h-4" />
                         </button>
                       </th>
-                      <th className="p-3 w-16">Preview</th>
-                      <th className="p-3">Título / Descrição</th>
+                      <th className="p-3 w-16">Miniatura</th>
+                      <th className="p-3">Título</th>
                       <th className="p-3 w-20">Tipo</th>
                       <th className="p-3 w-24">Dimensões</th>
                       <th className="p-3 w-28 text-right">Ações</th>
@@ -1920,8 +1951,8 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
                         onClick={() => onOpenLightbox(item)}
                       >
                         <td className="p-3 text-center" onClick={(e) => toggleSelect(item.id, e)}>
-                          <button className="text-neutral-400 hover:text-white">
-                            {isSelected ? <CheckSquare className="w-4 h-4 text-zinc-300" /> : <Square className="w-4 h-4" />}
+                          <button className="text-neutral-400 hover:text-white" aria-label={isSelected ? 'Desmarcar mídia' : 'Selecionar mídia'} title={isSelected ? 'Desmarcar mídia' : 'Selecionar mídia'}>
+                            {isSelected ? <SquareCheck className="w-4 h-4 text-zinc-300" /> : <Square className="w-4 h-4" />}
                           </button>
                         </td>
                         <td className="p-3">
@@ -1938,87 +1969,87 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
                           </div>
                         </td>
                         <td className="p-3 font-sans truncate max-w-xs text-neutral-200">
-                          {item.title || item.alt || 'Asset sem título'}
+                          {item.title || item.alt || 'Mídia sem título'}
                         </td>
                         <td className="p-3">
-                          <span className="px-2 py-0.5 rounded bg-neutral-800 text-neutral-300 text-[10px] uppercase font-bold">
-                            {item.type}
+                          <span className="px-2 py-0.5 rounded bg-neutral-800 text-neutral-300 text-[10px] font-bold">
+                            {typeLabel(item.type)}
                           </span>
                         </td>
                         <td className="p-3 text-neutral-400">
-                          {item.width && item.height ? `${item.width}x${item.height}` : 'Auto'}
+                          {item.width && item.height ? `${item.width}x${item.height}` : '—'}
                         </td>
                         <td className="p-3 text-right" onClick={(e) => e.stopPropagation()}>
                           <div className="flex items-center justify-end gap-1.5">
                             {item.type === 'img' && (
-                              <button aria-label="Tratativas & Conversões Pro (Inspector Artista)"
+                              <button aria-label="Detalhes da mídia"
                                 onClick={() => {
                                   onWorkspaceChange('artist');
                                   openInspectorFor(item, 'artist');
                                 }}
                                 className="p-1.5 rounded hover:bg-neutral-800 text-zinc-300 hover:text-zinc-200"
-                                title="Tratativas & Conversões Pro (Inspector Artista)"
+                                title="Detalhes da mídia"
                               >
-                                <Wand2 className="w-3.5 h-3.5" />
+                                <Info className="w-3.5 h-3.5" />
                               </button>
                             )}
                             {workspace === 'artist' && item.type === 'img' && (
-                              <button aria-label="Otimizar / Converter WebP & Crop"
+                              <button aria-label="Converter e recortar"
                                 onClick={() => {
                                   onWorkspaceChange('artist');
                                   openInspectorFor(item, 'artist');
                                 }}
                                 className="p-1.5 rounded hover:bg-neutral-800 text-zinc-300 hover:text-zinc-200"
-                                title="Otimizar / Converter WebP & Crop"
+                                title="Converter e recortar"
                               >
-                                <Crop className="w-3.5 h-3.5" />
+                                <FileImage className="w-3.5 h-3.5" />
                               </button>
                             )}
                             {workspace === 'dev' && (
-                              <button aria-label="Dev Tools (HTML, CSS, Base64, Fetchers)"
+                              <button aria-label="Código da mídia"
                                 onClick={() => {
                                   onWorkspaceChange('dev');
                                   openInspectorFor(item, 'dev');
                                 }}
                                 className="p-1.5 rounded hover:bg-neutral-800 text-zinc-300 hover:text-zinc-200"
-                                title="Dev Tools (HTML, CSS, Base64, Fetchers)"
+                                title="Código da mídia"
                               >
                                 <Code className="w-3.5 h-3.5" />
                               </button>
                             )}
                             {(workspace === 'researcher' || item.type === 'video' || item.type === 'hls' || item.type === 'img') && (
-                              <button aria-label={item.type === 'video' || item.type === 'hls' ? "Busca Reversa por Frames de Vídeo (Keyframe OSINT)" : "Metabusca Reversa & Dossiê Forense"}
+                              <button aria-label="Descobrir origem"
                                 onClick={() => {
                                   setReverseSearchInitialCategory('all');
                                   overlays.openDossier({ item, initialTab: 'reverse-search' });
                                 }}
                                 className="p-1.5 rounded hover:bg-neutral-800 text-zinc-300 hover:text-zinc-200"
-                                title={item.type === 'video' || item.type === 'hls' ? "Busca Reversa por Frames de Vídeo (Keyframe OSINT)" : "Metabusca Reversa & Dossiê Forense"}
+                                title="Descobrir origem"
                               >
-                                <Search className="w-3.5 h-3.5" />
+                                <ScanSearch className="w-3.5 h-3.5" />
                               </button>
                             )}
 
                             {workspace === 'researcher' && (
-                              <button aria-label="Pesquisa Forense & Metadados Estruturados"
+                              <button aria-label="Detalhes da mídia (Pesquisa)"
                                 onClick={() => {
                                   onWorkspaceChange('researcher');
                                   openInspectorFor(item, 'researcher');
                                 }}
                                 className="p-1.5 rounded hover:bg-neutral-800 text-amber-400 hover:text-amber-300"
-                                title="Pesquisa Forense & Metadados Estruturados"
+                                title="Detalhes da mídia (Pesquisa)"
                               >
-                                <FileText className="w-3.5 h-3.5" />
+                                <Info className="w-3.5 h-3.5" />
                               </button>
                             )}
 
                             {item.elementId && (
-                              <button aria-label="Espiar no Site" 
+                              <button aria-label="Mostrar na página" 
                                 onClick={() => handleSafePeek(item)}
                                 className="p-1.5 rounded hover:bg-neutral-800 text-neutral-400 hover:text-zinc-200"
-                                title="Espiar no Site"
+                                title="Mostrar na página"
                               >
-                                <Target className="w-3.5 h-3.5" />
+                                <LocateFixed className="w-3.5 h-3.5" />
                               </button>
                             )}
                             <button aria-label="Baixar"
@@ -2099,7 +2130,7 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
               </div>
 
               <div className="flex items-center gap-1.5 text-[11px]">
-                <span className="text-neutral-500 hidden sm:inline">Por pág:</span>
+                <span className="text-neutral-500 hidden sm:inline">Por página:</span>
                 <div className="flex items-center bg-neutral-900 border border-neutral-800 rounded-md p-0.5">
                   {[24, 36, 60, -1].map((n) => (
                     <button
@@ -2115,7 +2146,7 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
                           : 'text-neutral-400 hover:text-neutral-200'
                       }`}
                     >
-                      {n === -1 ? 'Todos' : n}
+                      {n === -1 ? 'Todas' : n}
                     </button>
                   ))}
                 </div>
@@ -2181,77 +2212,78 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
                           ? 'bg-zinc-300 text-white border-zinc-200 shadow-sm'
                           : 'bg-neutral-900/80 text-white border-neutral-700 hover:bg-neutral-800'
                       }`}
-                      title="Selecionar"
+                      title={isSelected ? 'Desmarcar mídia' : 'Selecionar mídia'}
+                      aria-label={isSelected ? 'Desmarcar mídia' : 'Selecionar mídia'}
                     >
-                      {isSelected ? <CheckSquare className="w-5 h-5 stroke-[2]" /> : <Square className="w-5 h-5" />}
+                      {isSelected ? <SquareCheck className="w-5 h-5 stroke-[2]" /> : <Square className="w-5 h-5" />}
                     </button>
 
                     {workspace === 'user' && (
-                      <button aria-label="Espiar Origem no site"
+                      <button aria-label="Mostrar na página"
                         onClick={() => handleSafePeek(item)}
                         className="w-9 h-9 rounded-full bg-white hover:bg-neutral-200 text-neutral-900 font-medium flex items-center justify-center shadow-sm transition-transform hover:scale-105"
-                        title="Espiar Origem no site"
+                        title="Mostrar na página"
                       >
-                        <Target className="w-4 h-4" />
+                        <LocateFixed className="w-4 h-4" />
                       </button>
                     )}
 
                     {workspace === 'artist' && item.type === 'img' && (
-                      <button aria-label="Abrir no Estúdio de Arte"
+                      <button aria-label="Editar imagem"
                         onClick={(e) => { e.stopPropagation(); onOpenArtStudio(item); }}
                         className="w-9 h-9 rounded-full bg-white hover:bg-neutral-200 text-neutral-900 font-medium flex items-center justify-center shadow-sm transition-transform hover:scale-105"
-                        title="Abrir no Estúdio de Arte"
+                        title="Editar imagem"
                       >
-                        <Palette className="w-4 h-4" />
+                        <Pencil className="w-4 h-4" />
                       </button>
                     )}
 
                     {workspace === 'dev' && (
-                      <button aria-label="Copiar JSON Payload"
+                      <button aria-label="Copiar dados (JSON)"
                         onClick={(e) => { 
                           e.stopPropagation(); 
                           navigator.clipboard.writeText(JSON.stringify(item, null, 2));
                           showDockNotice('Dados da mídia copiados.', 'ok');
                         }}
                         className="w-9 h-9 rounded-full bg-neutral-900/80 hover:bg-neutral-800 border border-neutral-700 text-yellow-400 flex items-center justify-center shadow-sm transition-transform hover:scale-105"
-                        title="Copiar JSON Payload"
+                        title="Copiar dados (JSON)"
                       >
-                        <Code className="w-4 h-4" />
+                        <Copy className="w-4 h-4" />
                       </button>
                     )}
 
                     {workspace === 'researcher' && (
-                      <button aria-label="Busca Reversa com Google Lens"
+                      <button aria-label="Buscar na web"
                         onClick={(e) => { 
                           e.stopPropagation(); 
                           window.open(`https://lens.google.com/uploadbyurl?url=${encodeURIComponent(item.src)}`, '_blank');
                         }}
                         className="w-9 h-9 rounded-full bg-neutral-900/80 hover:bg-neutral-800 border border-neutral-700 text-zinc-300 flex items-center justify-center shadow-sm transition-transform hover:scale-105"
-                        title="Busca Reversa com Google Lens"
+                        title="Buscar na web"
                       >
-                        <Target className="w-4 h-4" />
+                        <Globe className="w-4 h-4" />
                       </button>
                     )}
 
                     {workspace === 'researcher' && (
-                      <button aria-label="Pesquisa Forense & Metadados Estruturados"
+                      <button aria-label="Detalhes da mídia (Pesquisa)"
                         onClick={(e) => {
                           e.stopPropagation();
                           onWorkspaceChange('researcher');
                           openInspectorFor(item, 'researcher');
                         }}
                         className="w-9 h-9 rounded-full bg-neutral-900/80 hover:bg-neutral-800 border border-neutral-700 text-amber-400 flex items-center justify-center shadow-sm transition-transform hover:scale-105"
-                        title="Pesquisa Forense & Metadados Estruturados"
+                        title="Detalhes da mídia (Pesquisa)"
                       >
-                        <FileText className="w-4 h-4" />
+                        <Info className="w-4 h-4" />
                       </button>
                     )}
 
                     {(workspace === 'researcher' || workspace === 'user') && (
-                      <button aria-label="Análise com IA"
+                      <button aria-label="Analisar com IA"
                         onClick={() => handleAnalyzeAI(item)}
                         className="w-9 h-9 rounded-full bg-neutral-900/80 hover:bg-neutral-800 border border-neutral-700 text-neutral-300 flex items-center justify-center shadow-sm transition-transform hover:scale-105"
-                        title="Análise com IA"
+                        title="Analisar com IA"
                       >
                         <Sparkles className="w-4 h-4" />
                       </button>
@@ -2262,7 +2294,8 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
                       target="_blank"
                       rel="noopener noreferrer"
                       className="w-9 h-9 rounded-full bg-neutral-900/80 hover:bg-neutral-800 border border-neutral-700 text-neutral-300 flex items-center justify-center shadow-sm transition-transform hover:scale-105"
-                      title="Abrir Post / Link em Nova Aba"
+                      title="Abrir em nova aba"
+                      aria-label="Abrir em nova aba"
                     >
                       <ExternalLink className="w-4 h-4" />
                     </a>
@@ -2272,18 +2305,18 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
                   <div className="absolute bottom-4 inset-x-4 p-3 rounded-xl bg-neutral-900/90 backdrop-blur-md border border-neutral-800 flex items-center justify-between text-xs shadow-xl">
                     <div className="truncate max-w-[70%]">
                       <div className="flex items-center gap-2">
-                        <span className="font-semibold text-neutral-100">Item #{item.id + 1}</span>
-                        <span className="text-neutral-500 text-[11px] uppercase font-mono">{item.type}</span>
+                        <span className="font-semibold text-neutral-100">Mídia {item.id + 1}</span>
+                        <span className="text-neutral-500 text-[11px]">{typeLabel(item.type)}</span>
                         {item.width && <span className="text-neutral-500 text-[11px]">{item.width}x{item.height}</span>}
                       </div>
-                      <p className="text-neutral-400 text-xs truncate mt-0.5">{item.title || item.alt || 'Mídia extraída sem legenda'}</p>
+                      <p className="text-neutral-400 text-xs truncate mt-0.5">{item.title || item.alt || 'Mídia sem título'}</p>
                     </div>
 
                     <button
                       onClick={() => onOpenLightbox(item)}
                       className="px-3 py-1.5 rounded-lg bg-neutral-800 hover:bg-neutral-700 text-white font-medium text-xs border border-neutral-700 transition-colors"
                     >
-                      Cinema
+                      Ver em tela cheia
                     </button>
                   </div>
                 </div>
@@ -2340,7 +2373,7 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
                   <>
                     <span className="w-2 h-2 rounded-full bg-white shadow-[0_0_8px_rgba(255,255,255,0.8)]" />
                     <span className="font-semibold text-white">{selectedIds.size}</span>
-                    <span className="text-zinc-400 text-[11px]">de {filteredList.length} selecionados</span>
+                    <span className="text-zinc-400 text-[11px]">de {filteredList.length} selecionadas</span>
                   </>
                 ) : (
                   <>
@@ -2359,14 +2392,14 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
                   onClick={clearSelection}
                   className="text-zinc-400 hover:text-white transition-colors cursor-pointer text-[11px] underline underline-offset-2"
                 >
-                  Limpar
+                  Limpar seleção
                 </button>
               ) : (
                 <button
                   onClick={selectAll}
                   className="text-zinc-400 hover:text-white transition-colors cursor-pointer text-[11px]"
                 >
-                  Selecionar Todas
+                  Selecionar todas
                 </button>
               )}
             </div>
@@ -2375,16 +2408,17 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
             <div className="flex items-center gap-2">
               {/* Power Tools Popover */}
               <div className="relative" ref={powerMenuRef}>
-                <button aria-label="Ferramentas Avançadas (pHash, Auto-Miner, Sniper, Exportações)"
+                <button aria-label="Mais ações"
                   onClick={() => setShowPowerMenu(!showPowerMenu)}
                   className={`p-2 rounded-xl border transition-all cursor-pointer ${
                     showPowerMenu
                       ? 'bg-zinc-800 border-white/30 text-white'
                       : 'bg-zinc-900/90 hover:bg-zinc-800 border-white/10 text-zinc-400 hover:text-zinc-200'
                   }`}
-                  title="Ferramentas Avançadas (pHash, Auto-Miner, Sniper, Exportações)"
+                  title="Mais ações"
+                  aria-expanded={showPowerMenu}
                 >
-                  <Sliders className="w-3.5 h-3.5" />
+                  <Ellipsis className="w-3.5 h-3.5" />
                 </button>
 
                 {showPowerMenu && (
@@ -2393,58 +2427,58 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
                     <div className={`absolute bottom-full mb-2 w-56 max-w-[calc(100vw-32px)] max-h-[min(460px,70vh)] overflow-y-auto bg-zinc-900/98 backdrop-blur-xl border border-white/10 rounded-2xl shadow-2xl p-2 z-50 flex flex-col gap-1 text-[11px] animate-in fade-in slide-in-from-bottom-2 ${
                       powerMenuAlign === 'left' ? 'left-0' : 'right-0'
                     }`}>
-                      <div className="px-2 py-1 text-[10px] font-bold uppercase tracking-wider text-zinc-400">
-                        Ferramentas Avançadas
+                      <div className="px-2 py-1 text-[10px] font-bold text-zinc-400">
+                        Mais ações
                       </div>
                       <button
                         onClick={() => { handleDeduplicatePHash(); setShowPowerMenu(false); }}
                         className="w-full px-2.5 py-1.5 rounded-xl hover:bg-zinc-800 text-left text-zinc-200 flex items-center gap-2 transition-colors cursor-pointer"
                       >
-                        <Sparkles className="w-3.5 h-3.5 text-zinc-300" />
-                        <span>pHash Deduplicação</span>
+                        <CopyMinus className="w-3.5 h-3.5 text-zinc-300" />
+                        <span>Encontrar repetidas</span>
                       </button>
                       <button
                         onClick={() => { onToggleMining(); setShowPowerMenu(false); }}
                         className="w-full px-2.5 py-1.5 rounded-xl hover:bg-zinc-800 text-left text-zinc-200 flex items-center gap-2 transition-colors cursor-pointer"
                       >
-                        <Bot className="w-3.5 h-3.5 text-zinc-300" />
-                        <span>{isMining ? 'Parar Auto-Miner' : 'Iniciar Auto-Miner'}</span>
+                        <ChevronsDown className="w-3.5 h-3.5 text-zinc-300" />
+                        <span>{isMining ? 'Parar de rolar' : 'Rolar e coletar'}</span>
                       </button>
                       <button
                         onClick={() => { onToggleSniperMode(); setShowPowerMenu(false); }}
                         className="w-full px-2.5 py-1.5 rounded-xl hover:bg-zinc-800 text-left text-zinc-200 flex items-center gap-2 transition-colors cursor-pointer"
                       >
-                        <Target className="w-3.5 h-3.5 text-zinc-300" />
-                        <span>{isSniperMode ? 'Sair do Sniper' : 'Modo Sniper (Hover)'}</span>
+                        <MousePointerClick className="w-3.5 h-3.5 text-zinc-300" />
+                        <span>{isSniperMode ? 'Parar de escolher' : 'Escolher na página'}</span>
                       </button>
                       <button
                         onClick={() => { onScanNow(); setShowPowerMenu(false); }}
                         className="w-full px-2.5 py-1.5 rounded-xl hover:bg-zinc-800 text-left text-zinc-200 flex items-center gap-2 transition-colors cursor-pointer"
                       >
-                        <Scan className="w-3.5 h-3.5 text-zinc-300" />
-                        <span>Escanear Página Agora</span>
+                        <RefreshCw className="w-3.5 h-3.5 text-zinc-300" />
+                        <span>Procurar de novo</span>
                       </button>
                       <div className="my-1 border-t border-white/10" />
                       <button
                         onClick={() => { handleExportCSV(); setShowPowerMenu(false); }}
                         className="w-full px-2.5 py-1.5 rounded-xl hover:bg-zinc-800 text-left text-zinc-200 flex items-center gap-2 transition-colors cursor-pointer"
                       >
-                        <FileText className="w-3.5 h-3.5 text-zinc-300" />
-                        <span>Exportar Planilha (CSV)</span>
+                        <FileSpreadsheet className="w-3.5 h-3.5 text-zinc-300" />
+                        <span>Exportar planilha (CSV)</span>
                       </button>
                       <button
                         onClick={() => { handleExportJSON(); setShowPowerMenu(false); }}
                         className="w-full px-2.5 py-1.5 rounded-xl hover:bg-zinc-800 text-left text-zinc-200 flex items-center gap-2 transition-colors cursor-pointer"
                       >
-                        <Code className="w-3.5 h-3.5 text-zinc-300" />
-                        <span>Exportar JSON</span>
+                        <FileJson className="w-3.5 h-3.5 text-zinc-300" />
+                        <span>Exportar dados (JSON)</span>
                       </button>
                     </div>
                   </>
                 )}
               </div>
 
-              {/* Primary Action Button: Baixar ZIP */}
+              {/* Botao principal: Baixar todas (N) / Baixar selecionadas (N) */}
               <button
                 onClick={handleBatchDownload}
                 disabled={isZipping || filteredList.length === 0}
@@ -2452,7 +2486,7 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
               >
                 {isZipping ? (
                   <>
-                    <RefreshCw className="w-3.5 h-3.5 animate-spin" />
+                    <LoaderCircle className="w-3.5 h-3.5 animate-spin" />
                     <span data-testid="zip-progress">
                       {zipProgress ? `Baixando ${Math.min(zipProgress.done + 1, zipProgress.total)} de ${zipProgress.total}` : 'Preparando...'}
                     </span>
@@ -2460,12 +2494,12 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
                 ) : zipSuccess ? (
                   <>
                     <Check className="w-3.5 h-3.5 text-black stroke-[3]" />
-                    <span>Pronto!</span>
+                    <span>Pronto</span>
                   </>
                 ) : (
                   <>
                     <Download className="w-3.5 h-3.5" />
-                    <span>Baixar {selectedIds.size > 0 ? `(${selectedIds.size})` : 'ZIP'}</span>
+                    <span>{selectedIds.size > 0 ? `Baixar selecionadas (${selectedIds.size})` : `Baixar todas (${filteredList.length})`}</span>
                   </>
                 )}
               </button>
@@ -2479,12 +2513,14 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
             <div>
               <div className="flex items-center justify-between pb-3 border-b border-neutral-800 mb-4">
                 <div className="flex items-center gap-2">
-                  <Sliders className="w-4 h-4 text-neutral-400" />
-                  <h3 className="font-semibold text-base text-white">Configurações do Robô</h3>
+                  <Settings className="w-4 h-4 text-neutral-400" />
+                  <h3 className="font-semibold text-base text-white">Configurações</h3>
                 </div>
                 <button
                   onClick={() => setShowSettings(false)}
                   className="p-1 rounded-md hover:bg-neutral-800 text-neutral-400 hover:text-white transition-colors"
+                  aria-label="Fechar"
+                  title="Fechar"
                 >
                   <X className="w-4 h-4" />
                 </button>
@@ -2494,21 +2530,23 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
               <div className="flex items-center gap-1 bg-neutral-950 p-1 rounded-lg border border-neutral-800 mb-4">
                 <button
                   onClick={() => setSettingsTab('config')}
+                  aria-pressed={settingsTab === 'config'}
                   className={`flex-1 py-1.5 rounded-md text-xs font-semibold flex items-center justify-center gap-1.5 transition-all ${
                     settingsTab === 'config' ? 'bg-white text-black font-semibold shadow-sm' : 'text-neutral-400 hover:text-white'
                   }`}
                 >
-                  <Sliders className="w-3.5 h-3.5" />
-                  <span>Filtros & Mineração</span>
+                  <Settings className="w-3.5 h-3.5" />
+                  <span>Geral</span>
                 </button>
                 <button
                   onClick={() => setSettingsTab('diagnostic')}
+                  aria-pressed={settingsTab === 'diagnostic'}
                   className={`flex-1 py-1.5 rounded-md text-xs font-semibold flex items-center justify-center gap-1.5 transition-all ${
                     settingsTab === 'diagnostic' ? 'bg-white text-black font-semibold shadow-sm' : 'text-neutral-400 hover:text-white'
                   }`}
                 >
                   <Activity className="w-3.5 h-3.5" />
-                  <span>Diagnóstico & Logs</span>
+                  <span>Detalhes técnicos</span>
                 </button>
               </div>
 
@@ -2520,12 +2558,12 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
                   <div className="p-3 rounded-lg bg-neutral-800/50 border border-neutral-700/50 space-y-2">
                     <div className="flex justify-between items-center">
                       <label className="font-medium text-neutral-200">
-                        Filtro de Resolução Mínima
+                        Tamanho mínimo
                       </label>
                       <span className="font-mono text-neutral-400">{config.minSize}px</span>
                     </div>
                     <p className="text-neutral-500 text-[11px]">
-                      Ignora ícones minúsculos e pixels de rastreamento.
+                      Esconde ícones e imagens muito pequenas.
                     </p>
                     <input
                       type="range"
@@ -2546,8 +2584,8 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
                   {/* ZIP Compression option */}
                   <div className="flex items-center justify-between p-3 rounded-lg bg-neutral-800/50 border border-neutral-700/50">
                     <div>
-                      <label className="font-medium text-neutral-200">Empacotamento ZIP</label>
-                      <p className="text-neutral-500 text-[11px]">Evita múltiplos downloads separados.</p>
+                      <label className="font-medium text-neutral-200">Baixar em ZIP</label>
+                      <p className="text-neutral-500 text-[11px]">Junta as mídias em um único arquivo.</p>
                     </div>
                     <input
                       type="checkbox"
@@ -2584,20 +2622,20 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
                     <div className="p-3 rounded-xl bg-neutral-950/80 border border-neutral-800 flex flex-col gap-1">
                       <div className="flex items-center gap-1.5 text-emerald-400 font-bold text-[11px]">
                         <ShieldCheck className="w-3.5 h-3.5" />
-                        <span>Content Script Bridge</span>
+                        <span>Conexão com a página</span>
                       </div>
                       <span className="text-[10px] text-neutral-400">
-                        {isEmbedded ? 'Conectado (Iframe Chrome MV3)' : 'Modo Simulador Web'}
+                        {isEmbedded ? 'Conectada: o painel roda dentro da página pela extensão do Chrome (MV3)' : 'Simulador web: fora da extensão, sem acesso à página'}
                       </span>
                     </div>
 
                     <div className="p-3 rounded-xl bg-neutral-950/80 border border-neutral-800 flex flex-col gap-1">
                       <div className="flex items-center gap-1.5 text-zinc-300 font-bold text-[11px]">
                         <Activity className="w-3.5 h-3.5" />
-                        <span>Mídias Coletadas</span>
+                        <span>Mídias coletadas</span>
                       </div>
                       <span className="text-[10px] text-neutral-400 font-mono">
-                        {mediaList.length} itens ({counts.img} img / {counts.video} vid / {counts.gif} gif)
+                        {mediaList.length} mídias ({counts.img} imagens, {counts.video} vídeos, {counts.gif} GIFs)
                       </span>
                     </div>
                   </div>
@@ -2605,16 +2643,16 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
                   {/* Stream Sniffer Report */}
                   <div className="p-3 rounded-xl bg-neutral-950/80 border border-neutral-800 space-y-2">
                     <h5 className="font-bold text-neutral-200 text-xs flex items-center justify-between">
-                      <span>Streams & Protocolos Especiais</span>
+                      <span>Vídeos em streaming e canvas</span>
                       <span className="text-[10px] text-zinc-300 font-mono">
                         {mediaList.filter(m => m.src.includes('.m3u8')).length} HLS
                       </span>
                     </h5>
                     <div className="text-[11px] text-neutral-400 space-y-1">
-                      <p>• Streams HLS (.m3u8): <span className="text-white font-mono">{mediaList.filter(m => m.src.includes('.m3u8')).length}</span></p>
-                      <p>• Elementos Canvas Extraídos: <span className="text-white font-mono">{mediaList.filter(m => m.originTag === 'canvas').length}</span></p>
-                      <p>• Vídeos Diretos (.mp4/.webm): <span className="text-white font-mono">{mediaList.filter(m => m.type === 'video' && !m.src.includes('.m3u8')).length}</span></p>
-                      <p>• Anti-Hotlink & CORS: <span className="text-emerald-400 font-bold">Ativo (no-referrer + DNR)</span></p>
+                      <p>• Vídeos em streaming HLS (.m3u8): <span className="text-white font-mono">{mediaList.filter(m => m.src.includes('.m3u8')).length}</span></p>
+                      <p>• Imagens desenhadas em canvas: <span className="text-white font-mono">{mediaList.filter(m => m.originTag === 'canvas').length}</span></p>
+                      <p>• Arquivos de vídeo (.mp4/.webm): <span className="text-white font-mono">{mediaList.filter(m => m.type === 'video' && !m.src.includes('.m3u8')).length}</span></p>
+                      <p>• Acesso a imagens bloqueadas entre sites (CORS): <span className="text-emerald-400 font-bold">ativo, sem enviar a página de origem (no-referrer) e com regras de rede da extensão (DNR)</span></p>
                     </div>
                   </div>
 
@@ -2642,12 +2680,12 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
                       {copiedDiag ? (
                         <>
                           <Check className="w-3.5 h-3.5 text-emerald-400" />
-                          <span className="text-emerald-400">Relatório Copiado com Sucesso!</span>
+                          <span className="text-emerald-400">Relatório copiado</span>
                         </>
                       ) : (
                         <>
                           <Copy className="w-3.5 h-3.5 text-zinc-300" />
-                          <span>Copiar Relatório de Saúde do Sistema (JSON)</span>
+                          <span>Copiar relatório (JSON)</span>
                         </>
                       )}
                     </button>
@@ -2660,7 +2698,7 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
                       className="w-full py-2 rounded-lg bg-zinc-200 hover:bg-zinc-300 text-black font-bold text-xs flex items-center justify-center gap-1.5 transition-colors shadow-md"
                     >
                       <RefreshCw className="w-3.5 h-3.5" />
-                      <span>Forçar Re-Scan Completo Agora</span>
+                      <span>Procurar de novo</span>
                     </button>
                   </div>
                 </div>
@@ -2671,7 +2709,7 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
               onClick={() => setShowSettings(false)}
               className="w-full py-2.5 rounded-lg bg-white hover:bg-neutral-200 text-neutral-900 font-semibold text-sm transition-transform active:scale-95 mt-4"
             >
-              Concluir
+              Fechar
             </button>
           </div>
         )}
@@ -2688,7 +2726,7 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
                   </div>
                   <div>
                     <h3 className="text-sm font-bold text-white flex items-center gap-2">
-                      Nexus Vision Multimodal
+                      Análise com IA
                       {!aiLoading && !aiError && activeAiSource && (
                         <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-zinc-900/40 text-zinc-200 border border-zinc-700/50">
                           {activeAiSource}
@@ -2700,6 +2738,8 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
                 <button
                   onClick={() => setShowAiModal(false)}
                   className="p-1 rounded-lg text-neutral-400 hover:text-white hover:bg-neutral-800 transition-colors"
+                  aria-label="Fechar"
+                  title="Fechar"
                 >
                   <X className="w-4 h-4" />
                 </button>
@@ -2708,17 +2748,17 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
               {aiLoading ? (
                 <div className="py-20 flex flex-col items-center justify-center text-center">
                   <div className="relative mb-4">
-                    <RefreshCw className="w-8 h-8 text-zinc-300 animate-spin" />
+                    <LoaderCircle className="w-8 h-8 text-zinc-300 animate-spin" />
                     <Sparkles className="w-3.5 h-3.5 text-zinc-200 absolute -top-1 -right-1 animate-pulse" />
                   </div>
-                  <p className="text-sm font-semibold text-neutral-100">Analisando Mídia com Visão Computacional...</p>
+                  <p className="text-sm font-semibold text-neutral-100">Analisando a mídia com IA...</p>
                   <p className="text-xs text-neutral-400 mt-1.5 max-w-xs leading-relaxed">
-                    Decodificando composição, paleta cromática e gerando engenharia reversa de prompts (Midjourney & Flux).
+                    Identificando cores e objetos e sugerindo prompts para Midjourney e Flux.
                   </p>
                 </div>
               ) : aiError ? (
                 <div role="alert" className="py-12 flex flex-col items-center justify-center text-center">
-                  <AlertTriangle className="w-8 h-8 text-amber-400 mb-3" />
+                  <TriangleAlert className="w-8 h-8 text-amber-400 mb-3" />
                   <p className="text-sm font-semibold text-neutral-100">Análise de IA indisponível</p>
                   <p className="text-xs text-neutral-300 mt-1.5 max-w-xs leading-relaxed">{aiError.message}</p>
                   {aiError.code && (
@@ -2728,7 +2768,7 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
                     onClick={() => handleAnalyzeAI(activeAiMedia)}
                     className="mt-4 px-3 py-1.5 rounded-lg bg-neutral-900 hover:bg-neutral-800 text-neutral-200 border border-neutral-700 text-xs font-medium flex items-center gap-1.5 transition-colors"
                   >
-                    <RefreshCw className="w-3.5 h-3.5" />
+                    <RotateCcw className="w-3.5 h-3.5" />
                     <span>Tentar novamente</span>
                   </button>
                 </div>
@@ -2743,7 +2783,7 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
                     />
                     <div className="min-w-0 flex-1">
                       <div className="flex items-center gap-2 mb-1">
-                        <span className="text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded bg-zinc-200/10 text-zinc-300 border border-zinc-200/20">
+                        <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-zinc-200/10 text-zinc-300 border border-zinc-200/20">
                           {activeAiAnalysis?.category || 'Sem categoria'}
                         </span>
                         {activeAiAnalysis?.detectedObjects && activeAiAnalysis.detectedObjects.length > 0 && (
@@ -2764,7 +2804,7 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
                       <div className="flex items-center justify-between mb-2">
                         <h5 className="text-[11px] font-semibold text-neutral-300 flex items-center gap-1.5">
                           <Palette className="w-3.5 h-3.5 text-zinc-300" />
-                          <span>Paleta Cromática Dominante (Clique para Copiar HEX)</span>
+                          <span>Paleta de cores (clique para copiar)</span>
                         </h5>
                         {copiedHex && (
                           <span className="text-[10px] text-emerald-400 font-mono flex items-center gap-1">
@@ -2803,14 +2843,15 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
                     <div className="p-3 rounded-xl bg-neutral-900/60 border border-neutral-800/80 space-y-2.5">
                       <div className="flex items-center justify-between">
                         <div className="flex items-center gap-1.5">
-                          <Terminal className="w-3.5 h-3.5 text-zinc-300" />
+                          <Sparkles className="w-3.5 h-3.5 text-zinc-300" />
                           <h5 className="text-[11px] font-semibold text-neutral-300">
-                            Engenharia Reversa (Image-to-Prompt)
+                            Prompt sugerido
                           </h5>
                         </div>
                         <div className="flex rounded-lg bg-neutral-950 p-0.5 border border-neutral-800">
                           <button
                             onClick={() => setSelectedPromptTab('midjourney')}
+                            aria-pressed={selectedPromptTab === 'midjourney'}
                             className={`px-2 py-0.5 rounded text-[10px] font-medium transition-colors ${
                               selectedPromptTab === 'midjourney'
                                 ? 'bg-neutral-800 text-white'
@@ -2821,6 +2862,7 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
                           </button>
                           <button
                             onClick={() => setSelectedPromptTab('flux')}
+                            aria-pressed={selectedPromptTab === 'flux'}
                             className={`px-2 py-0.5 rounded text-[10px] font-medium transition-colors ${
                               selectedPromptTab === 'flux'
                                 ? 'bg-neutral-800 text-white'
@@ -2856,7 +2898,7 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
                           {copiedPrompt === selectedPromptTab ? (
                             <>
                               <Check className="w-3 h-3 text-emerald-400" />
-                              <span className="text-emerald-400">Copiado!</span>
+                              <span className="text-emerald-400">Copiado</span>
                             </>
                           ) : (
                             <>
@@ -2871,8 +2913,8 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
 
                   {/* Semantic Tags */}
                   <div>
-                    <h5 className="text-[10px] font-semibold text-neutral-400 uppercase tracking-wider mb-2">
-                      Tags Semânticas (Clique para Filtrar)
+                    <h5 className="text-[10px] font-semibold text-neutral-400 mb-2">
+                      Tags (clique para filtrar)
                     </h5>
                     <div className="flex flex-wrap gap-1.5 max-h-20 overflow-y-auto">
                       {activeAiAnalysis?.tags?.map((tag, i) => (
@@ -2904,15 +2946,15 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
                   }}
                   className="flex-1 py-2 rounded-lg bg-neutral-900 hover:bg-neutral-800 text-neutral-200 border border-neutral-700 text-xs font-medium transition-colors flex items-center justify-center gap-1.5"
                 >
-                  <Palette className="w-3.5 h-3.5 text-neutral-400" />
-                  <span>Abrir no Estúdio de Arte</span>
+                  <Pencil className="w-3.5 h-3.5 text-neutral-400" />
+                  <span>Editar imagem</span>
                 </button>
               )}
               <button
                 onClick={() => setShowAiModal(false)}
                 className="flex-1 py-2 rounded-lg bg-white hover:bg-neutral-200 text-neutral-950 font-semibold text-xs transition-colors shadow-sm"
               >
-                Concluir
+                Fechar
               </button>
             </div>
           </div>
@@ -2958,7 +3000,7 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
             <div
               onMouseDown={(e) => handleResizeStart('se', e)}
               className="absolute bottom-0 right-0 w-4 h-4 cursor-se-resize z-50 group/grip flex items-end justify-end p-0.5 select-none"
-              title="Arraste para redimensionar livremente"
+              title="Arraste para redimensionar"
             >
               <div className="w-2.5 h-2.5 border-r-2 border-b-2 border-zinc-300/70 group-hover/grip:border-zinc-200 rounded-br-sm" />
             </div>

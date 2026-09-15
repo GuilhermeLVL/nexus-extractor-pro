@@ -2,7 +2,7 @@
  * Fluxos de interface com a extensao real (validacao final das changes A, B e C).
  *
  * Pagina ficticia servida por interceptacao do Playwright; servidor Nexus local em 127.0.0.1:3008.
- *  1. Sniper: CAPTURAR tem handler (botao vira SALVO)            -> capture-frames-and-extension-ux 2.2
+ *  1. Sniper: Adicionar tem handler (botao vira Adicionado)            -> capture-frames-and-extension-ux 2.2
  *  2. Inspector: transparencia verificada nos pixels              -> creator-and-dev-tools 2.6
  *  3. Painel lateral: rastrear proveniencia mostra o dossie v2    -> dossier-v2-completion 2.3
  *  4. Painel lateral: privacidade local bloqueia com motivo       -> dossier-v2-completion 2.3
@@ -120,7 +120,7 @@ async function main() {
   await send({ action: 'toggleSniper' });
 
   // 2. Inspector: transparencia
-  const inspectorBtn = frame.getByRole('button', { name: 'Tratativas & Conversões Pro (Inspector Artista)' }).first();
+  const inspectorBtn = frame.getByRole('button', { name: 'Detalhes da mídia', exact: true }).first();
   await inspectorBtn.click({ force: true }).catch((e) => (details.inspectorClickError = e.message));
   const alphaInfo = frame.getByTestId('alpha-info');
   await alphaInfo.waitFor({ timeout: 10000 }).catch(() => {});
@@ -131,17 +131,17 @@ async function main() {
   await page.waitForTimeout(800);
 
   // 3. Painel lateral: proveniencia
-  await frame.getByRole('button', { name: 'Dossie de Investigacao' }).click();
-  await frame.getByRole('button', { name: 'Capturar Pagina' }).click();
+  await frame.getByRole('button', { name: 'Investigar', exact: true }).click();
+  await frame.getByRole('button', { name: 'Capturar página' }).click();
   await page.waitForTimeout(3000);
-  await frame.getByRole('button', { name: 'Dossie', exact: true }).click();
+  await frame.getByRole('tab', { name: 'Dossiê', exact: true }).click();
   const panel = frame.getByTestId('panel-provenance');
   await panel.waitFor({ timeout: 8000 });
   const options = await panel.locator('select option').allTextContents().catch(() => []);
   details.provenanceTargets = options;
   const imageOption = options.findIndex((o) => /^Imagem/.test(o));
   if (imageOption > 0) await panel.locator('select').selectOption({ index: imageOption });
-  await panel.getByRole('button', { name: /Rastrear proveniencia/ }).click();
+  await panel.getByRole('button', { name: 'Descobrir origem', exact: true }).click();
   await frame.waitForFunction(() => {
     const p = document.querySelector('[data-testid="panel-provenance"]');
     return Boolean(p?.querySelector('[data-testid="dossier-v2-view"]') || p?.querySelector('[role="alert"]'));
@@ -156,13 +156,13 @@ async function main() {
   await page.screenshot({ path: path.join(outDir, 'ui-flows-provenance.png') });
 
   // 4. Privacidade local bloqueia o rastreamento
-  await frame.getByRole('button', { name: 'Ajustes', exact: true }).click();
+  await frame.getByRole('tab', { name: 'Configurações', exact: true }).click();
   const privacy = frame.locator('input[type="checkbox"]').first();
   await privacy.check();
-  await frame.getByRole('button', { name: 'Dossie', exact: true }).click();
+  await frame.getByRole('tab', { name: 'Dossiê', exact: true }).click();
   details.localOnlyNotice = await frame.getByTestId('provenance-local-only').count();
-  details.trackDisabledLocalOnly = await frame.getByTestId('panel-provenance').getByRole('button', { name: /Rastrear proveniencia/ }).isDisabled().catch(() => null);
-  await frame.getByRole('button', { name: 'Ajustes', exact: true }).click();
+  details.trackDisabledLocalOnly = await frame.getByTestId('panel-provenance').getByRole('button', { name: 'Descobrir origem', exact: true }).isDisabled().catch(() => null);
+  await frame.getByRole('tab', { name: 'Configurações', exact: true }).click();
   await privacy.uncheck();
 
   // 5. Lens: limitacoes
@@ -180,7 +180,7 @@ async function main() {
   await page.screenshot({ path: path.join(outDir, 'ui-flows-lens.png') });
 
   const checks = [
-    ['1 Sniper: CAPTURAR responde (SALVO)', details.sniperButtonText === 'SALVO'],
+    ['1 Sniper: Adicionar responde (Adicionado)', details.sniperButtonText === 'Adicionado'],
     ['2 Inspector: pixels transparentes detectados', /Tem pixels transparentes/.test(details.alphaInfo)],
     ['3 Painel lateral: dossie v2 de proveniencia exibido', details.provenanceView === 1 && details.provenanceOriginConfidence.length > 0],
     ['3b Painel lateral: campo de paginas encontradas pelo usuario', details.userUrlsField === 1],

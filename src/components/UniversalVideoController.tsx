@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { Volume2, FastForward, Rewind, Camera, Check, Maximize2, Zap, FileText, Cpu, Repeat } from 'lucide-react';
+import { Volume2, StepForward, StepBack, Camera, Check, PictureInPicture2, Gauge, Captions, Repeat } from 'lucide-react';
 import { webGpuEngine } from '../services/webGpuEngine';
 // Regras compartilhadas com o HUD da pagina (fonte unica, testada em tests/video-controls.test.ts)
 import '../../extension/videoControls.js';
@@ -50,7 +50,7 @@ export const UniversalVideoController: React.FC<UniversalVideoControllerProps> =
 
   const boostCheck = videoElement
     ? rules.canBoostAudio(videoElement.currentSrc || videoElement.src || '', window.location.origin, videoElement.getAttribute('crossorigin'))
-    : { ok: false, reason: 'Nenhum video carregado' };
+    : { ok: false, reason: 'Nenhum vídeo carregado' };
 
   useEffect(() => {
     if (!videoElement) return;
@@ -116,7 +116,7 @@ export const UniversalVideoController: React.FC<UniversalVideoControllerProps> =
   const handleBoostChange = (newGain: number) => {
     if (!videoElement) return;
     if (!boostCheck.ok) {
-      setStatusMessage(boostCheck.reason || 'Boost indisponivel');
+      setStatusMessage(boostCheck.reason || 'Volume extra indisponível');
       return;
     }
     setAudioBoost(newGain);
@@ -134,7 +134,7 @@ export const UniversalVideoController: React.FC<UniversalVideoControllerProps> =
       if (audioCtxRef.current.state === 'suspended') audioCtxRef.current.resume();
       if (gainNodeRef.current) gainNodeRef.current.gain.value = newGain;
     } catch (err: any) {
-      setStatusMessage(`Boost indisponivel: ${err?.message || err}`);
+      setStatusMessage(`Volume extra indisponível: ${err?.message || err}`);
     }
   };
 
@@ -158,7 +158,7 @@ export const UniversalVideoController: React.FC<UniversalVideoControllerProps> =
   const handleCaptureFrame = () => {
     if (!videoElement) return;
     if (!videoElement.videoWidth || !videoElement.videoHeight || videoElement.readyState < 2) {
-      setStatusMessage('O video ainda nao tem quadro carregado.');
+      setStatusMessage('O vídeo ainda não carregou nenhum quadro. Dê play e tente de novo.');
       return;
     }
     const canvas = document.createElement('canvas');
@@ -170,7 +170,7 @@ export const UniversalVideoController: React.FC<UniversalVideoControllerProps> =
     try {
       canvas.toBlob((blob) => {
         if (!blob) {
-          setStatusMessage('Falha ao gerar a imagem do quadro.');
+          setStatusMessage('Não foi possível gerar a imagem do quadro.');
           return;
         }
         const url = URL.createObjectURL(blob);
@@ -183,12 +183,12 @@ export const UniversalVideoController: React.FC<UniversalVideoControllerProps> =
           a.click();
           setTimeout(() => URL.revokeObjectURL(url), 1000);
         }
-        setStatusMessage(`Quadro ${canvas.width}x${canvas.height} capturado`);
+        setStatusMessage(`Quadro ${canvas.width}x${canvas.height} salvo`);
         setHasCaptured(true);
         setTimeout(() => setHasCaptured(false), 2500);
       }, 'image/png');
     } catch {
-      setStatusMessage('Captura bloqueada pelo site (video de outra origem sem CORS).');
+      setStatusMessage('O site bloqueou a captura: o vídeo vem de outro site sem permissão de acesso.');
     }
   };
 
@@ -214,7 +214,7 @@ export const UniversalVideoController: React.FC<UniversalVideoControllerProps> =
       a.click();
       setTimeout(() => URL.revokeObjectURL(url), 1000);
     } else {
-      setStatusMessage('Nenhuma legenda carregada nas trilhas do video.');
+      setStatusMessage('Este vídeo não tem legendas carregadas.');
     }
   };
 
@@ -224,7 +224,7 @@ export const UniversalVideoController: React.FC<UniversalVideoControllerProps> =
       if (document.pictureInPictureElement === videoElement) await document.exitPictureInPicture();
       else await videoElement.requestPictureInPicture();
     } catch (err: any) {
-      setStatusMessage(`PiP indisponivel: ${err?.message || err}`);
+      setStatusMessage(`Janela flutuante indisponível: ${err?.message || err}`);
     }
   };
 
@@ -245,6 +245,7 @@ export const UniversalVideoController: React.FC<UniversalVideoControllerProps> =
   };
 
   const loopActive = loopA !== null && loopB !== null && loopB > loopA;
+  const fpsHint = measuredFps ? `${measuredFps} quadros por segundo medidos` : '30 quadros por segundo (não medido)';
 
   return (
     <div
@@ -258,37 +259,35 @@ export const UniversalVideoController: React.FC<UniversalVideoControllerProps> =
         <button
           onClick={() => handleStepFrame(-1)}
           className="px-2 py-1 hover:bg-neutral-800 text-neutral-300 hover:text-white rounded text-[11px] font-mono font-semibold flex items-center gap-1"
-          title={`Recuar 1 quadro (←) · ${measuredFps ? `${measuredFps} fps medidos` : '30 fps (não medido)'}`}
-          aria-label="Recuar 1 quadro"
+          title={`Quadro anterior (←) · ${fpsHint}`}
+          aria-label="Quadro anterior"
         >
-          <Rewind className="w-3 h-3" />
-          <span>-1f</span>
+          <StepBack className="w-3 h-3" />
         </button>
         <div className="w-[1px] h-3 bg-neutral-800" />
         <button
           onClick={() => handleStepFrame(1)}
           className="px-2 py-1 hover:bg-neutral-800 text-neutral-300 hover:text-white rounded text-[11px] font-mono font-semibold flex items-center gap-1"
-          title={`Avançar 1 quadro (→) · ${measuredFps ? `${measuredFps} fps medidos` : '30 fps (não medido)'}`}
-          aria-label="Avançar 1 quadro"
+          title={`Próximo quadro (→) · ${fpsHint}`}
+          aria-label="Próximo quadro"
         >
-          <span>+1f</span>
-          <FastForward className="w-3 h-3" />
+          <StepForward className="w-3 h-3" />
         </button>
       </div>
 
       <button
         onClick={handleCycleSpeed}
         className="px-2.5 py-1 rounded-lg bg-neutral-900 hover:bg-neutral-800 text-neutral-200 border border-neutral-800 text-[11px] font-mono font-bold flex items-center gap-1"
-        title="Alternar velocidade de reprodução"
+        title="Mudar velocidade"
         aria-label={`Velocidade ${playbackSpeed}x`}
       >
-        <Zap className="w-3 h-3 text-zinc-300" />
+        <Gauge className="w-3 h-3 text-zinc-300" />
         <span>{playbackSpeed}x</span>
       </button>
 
       <div
         className={`flex items-center gap-1 bg-neutral-900 rounded-lg px-2 py-1 border border-neutral-800 ${boostCheck.ok ? '' : 'opacity-50'}`}
-        title={boostCheck.ok ? 'Aumentar volume via Web Audio (até 300%)' : boostCheck.reason}
+        title={boostCheck.ok ? 'Volume extra (até 300%)' : boostCheck.reason}
       >
         <Volume2 className={`w-3.5 h-3.5 ${audioBoost > 1 ? 'text-white' : 'text-neutral-400'}`} />
         <select
@@ -296,7 +295,7 @@ export const UniversalVideoController: React.FC<UniversalVideoControllerProps> =
           disabled={!boostCheck.ok}
           onChange={(e) => handleBoostChange(parseFloat(e.target.value))}
           className="bg-transparent text-neutral-200 text-[11px] font-mono font-semibold outline-none cursor-pointer disabled:cursor-not-allowed"
-          aria-label={boostCheck.ok ? 'Volume do áudio' : `Volume indisponível: ${boostCheck.reason}`}
+          aria-label={boostCheck.ok ? 'Volume extra' : `Volume extra indisponível: ${boostCheck.reason}`}
         >
           <option value="1" className="bg-neutral-900 text-white">100%</option>
           <option value="1.5" className="bg-neutral-900 text-white">150%</option>
@@ -308,28 +307,28 @@ export const UniversalVideoController: React.FC<UniversalVideoControllerProps> =
       <button
         onClick={handleCaptureFrame}
         className="px-2.5 py-1 rounded-lg bg-neutral-900 hover:bg-neutral-800 text-neutral-200 border border-neutral-800 text-[11px] font-semibold flex items-center gap-1"
-        title="Capturar quadro na resolução nativa"
-        aria-label="Capturar quadro na resolução nativa"
+        title="Salvar quadro atual em tamanho original"
+        aria-label="Salvar quadro atual"
       >
         {hasCaptured ? <Check className="w-3 h-3 text-white" /> : <Camera className="w-3 h-3 text-zinc-300" />}
-        <span>{hasCaptured ? 'Capturado' : 'Frame'}</span>
+        <span>{hasCaptured ? 'Salvo' : 'Quadro'}</span>
       </button>
 
-      <div className="flex items-center gap-0.5 bg-neutral-900 rounded-lg p-0.5 border border-neutral-800" role="group" aria-label="Loop A-B">
+      <div className="flex items-center gap-0.5 bg-neutral-900 rounded-lg p-0.5 border border-neutral-800" role="group" aria-label="Repetir trecho (A-B)">
         <Repeat className={`w-3 h-3 mx-1 ${loopActive ? 'text-white' : 'text-neutral-500'}`} aria-hidden="true" />
         <button
           onClick={() => videoElement && setLoopA(videoElement.currentTime)}
           className="px-1.5 py-1 rounded text-[11px] font-mono text-neutral-300 hover:bg-neutral-800 hover:text-white"
-          title={`Marcar início do loop (A = ${formatTime(loopA)})`}
-          aria-label={`Marcar ponto A, atual ${formatTime(loopA)}`}
+          title={`Marcar início do trecho (A = ${formatTime(loopA)})`}
+          aria-label={`Marcar início do trecho (A = ${formatTime(loopA)})`}
         >
           A
         </button>
         <button
           onClick={() => videoElement && setLoopB(videoElement.currentTime)}
           className="px-1.5 py-1 rounded text-[11px] font-mono text-neutral-300 hover:bg-neutral-800 hover:text-white"
-          title={`Marcar fim do loop (B = ${formatTime(loopB)})`}
-          aria-label={`Marcar ponto B, atual ${formatTime(loopB)}`}
+          title={`Marcar fim do trecho (B = ${formatTime(loopB)})`}
+          aria-label={`Marcar fim do trecho (B = ${formatTime(loopB)})`}
         >
           B
         </button>
@@ -340,9 +339,10 @@ export const UniversalVideoController: React.FC<UniversalVideoControllerProps> =
               setLoopB(null);
             }}
             className="px-1.5 py-1 rounded text-[10px] text-neutral-400 hover:bg-neutral-800 hover:text-white"
-            aria-label="Limpar loop A-B"
+            title="Limpar trecho"
+            aria-label="Limpar trecho"
           >
-            limpar
+            Limpar
           </button>
         )}
       </div>
@@ -350,21 +350,21 @@ export const UniversalVideoController: React.FC<UniversalVideoControllerProps> =
       <button
         onClick={handleTogglePiP}
         className="px-2 py-1 rounded-lg bg-neutral-900 hover:bg-neutral-800 text-neutral-300 hover:text-white border border-neutral-800 text-[11px] font-semibold flex items-center gap-1"
-        title="Picture-in-Picture"
-        aria-label="Abrir em Picture-in-Picture"
+        title="Janela flutuante"
+        aria-label="Janela flutuante"
       >
-        <Maximize2 className="w-3 h-3 text-zinc-300" />
-        <span className="hidden sm:inline">PiP</span>
+        <PictureInPicture2 className="w-3 h-3 text-zinc-300" />
+        <span className="hidden sm:inline">Janela flutuante</span>
       </button>
 
       {subtitlesAvailable.length > 0 && (
         <button
           onClick={handleExtractCaptions}
           className="px-2 py-1 rounded-lg bg-neutral-900 hover:bg-neutral-800 text-neutral-200 border border-neutral-800 text-[11px] font-semibold flex items-center gap-1"
-          title="Exportar legendas carregadas"
-          aria-label={`Exportar legendas (${subtitlesAvailable.length} trilhas)`}
+          title="Baixar legendas carregadas (.txt)"
+          aria-label={`Baixar legendas (${subtitlesAvailable.length} trilhas)`}
         >
-          <FileText className="w-3 h-3 text-zinc-300" />
+          <Captions className="w-3 h-3 text-zinc-300" />
           <span>Legendas ({subtitlesAvailable.length})</span>
         </button>
       )}

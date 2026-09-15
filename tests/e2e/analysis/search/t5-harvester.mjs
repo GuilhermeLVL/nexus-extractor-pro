@@ -1,4 +1,4 @@
-// T5: botao "Abrir Harvester de Citações & Paralelos" do inspector (researcher) — verifica se algo abre.
+// T5: botao "Buscar citações" dos Detalhes da mídia (researcher) — verifica se algo abre.
 import fs from 'fs';
 import { launch, openDock, sleep, OUT } from './lib.mjs';
 
@@ -10,7 +10,7 @@ async function run() {
     await page.goto(R.site, { waitUntil: 'domcontentloaded', timeout: 60000 });
     await sleep(6000);
     const { frame } = await openDock(page, sw, page.url());
-    await frame.locator('button[title="Pesquisar Mídias"]').click();
+    await frame.locator('button[title="Buscar mídias"]').click();
     await frame.locator('input[placeholder^="Pesquisar por título"]').focus();
     await page.keyboard.press('Control+k');
     await sleep(900);
@@ -18,7 +18,7 @@ async function run() {
     await pal.fill('citações');
     await pal.press('Enter');
     await sleep(2500);
-    const harvester = frame.getByRole('button', { name: /Abrir Harvester de Citações/ });
+    const harvester = frame.getByRole('button', { name: /Buscar citações/ });
     R.harvesterButtonVisible = await harvester.isVisible().catch(() => false);
     const snapshot = () => frame.evaluate(() => ({
       text: document.body.innerText,

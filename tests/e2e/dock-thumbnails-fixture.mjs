@@ -162,7 +162,7 @@ async function main() {
     return {
       tiles,
       fallbackTiles: Array.from(document.querySelectorAll('.img-fallback-tile')).map((f) => f.textContent),
-      streamTiles: Array.from(document.querySelectorAll('span')).filter((s) => s.textContent.trim() === 'STREAM HLS').length,
+      streamTiles: Array.from(document.querySelectorAll('span')).filter((s) => s.textContent.trim() === 'Vídeo em streaming').length,
       hlsChips: Array.from(document.querySelectorAll('div')).filter((d) => d.childElementCount === 0 && d.textContent.trim() === 'HLS').length,
       m3u8Imgs: Array.from(document.querySelectorAll('img')).filter((i) => /\.m3u8/.test(i.getAttribute('src') || '')).length,
       bodyText: document.body.innerText.slice(0, 400),

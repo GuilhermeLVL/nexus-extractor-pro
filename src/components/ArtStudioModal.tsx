@@ -1,6 +1,6 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { createPortal } from 'react-dom';
-import { X, Download, Palette, Wand2, Undo, Trash2 } from 'lucide-react';
+import { X, Download, Pencil, Brush, Undo, Trash2 } from 'lucide-react';
 import { MediaItem } from '../types';
 
 interface ArtStudioModalProps {
@@ -147,10 +147,10 @@ export const ArtStudioModal: React.FC<ArtStudioModalProps> = ({ item, isOpen, on
         {/* Header */}
         <div className="flex items-center justify-between p-4 border-b border-neutral-800">
           <div className="flex items-center gap-2 text-neutral-100 font-semibold">
-            <Palette className="w-5 h-5 text-neutral-400" />
-            <span>Estúdio de Arte & Edição</span>
+            <Pencil className="w-5 h-5 text-neutral-400" />
+            <span>Editar imagem</span>
           </div>
-          <button onClick={onClose} className="p-2 rounded-lg hover:bg-neutral-800 text-neutral-400 hover:text-white transition-colors">
+          <button aria-label="Fechar" title="Fechar" onClick={onClose} className="p-2 rounded-lg hover:bg-neutral-800 text-neutral-400 hover:text-white transition-colors">
             <X className="w-5 h-5" />
           </button>
         </div>
@@ -161,29 +161,31 @@ export const ArtStudioModal: React.FC<ArtStudioModalProps> = ({ item, isOpen, on
             
             {/* Drawing Tools */}
             <div>
-              <h3 className="text-xs font-semibold text-neutral-400 uppercase tracking-wider mb-4 flex items-center gap-2">
-                <Wand2 className="w-3.5 h-3.5" /> Ferramentas de Desenho
+              <h3 className="text-xs font-semibold text-neutral-400 mb-4 flex items-center gap-2">
+                <Brush className="w-3.5 h-3.5" /> Desenho
               </h3>
-              
+
               <div className="space-y-4">
                 <div>
-                  <label className="text-xs text-neutral-300 block mb-2">Cor do Pincel</label>
+                  <label className="text-xs text-neutral-300 block mb-2">Cor do pincel</label>
                   <div className="flex flex-wrap gap-2">
                     {['#ef4444', '#f97316', '#f59e0b', '#10b981', '#d4d4d8', '#8b5cf6', '#ffffff', '#000000'].map(c => (
                       <button
                         key={c}
+                        aria-label={`Usar cor ${c}`}
+                        title={`Usar cor ${c}`}
                         onClick={() => setColor(c)}
                         className={`w-6 h-6 rounded-full border-2 transition-transform ${color === c ? 'scale-110 border-white' : 'border-transparent'}`}
                         style={{ backgroundColor: c }}
                       />
                     ))}
-                    <input type="color" value={color} onChange={e => setColor(e.target.value)} className="w-6 h-6 rounded cursor-pointer border-0 p-0" />
+                    <input type="color" aria-label="Escolher outra cor" title="Escolher outra cor" value={color} onChange={e => setColor(e.target.value)} className="w-6 h-6 rounded cursor-pointer border-0 p-0" />
                   </div>
                 </div>
 
                 <div>
                   <label className="text-xs text-neutral-300 flex justify-between mb-2">
-                    <span>Tamanho do Pincel</span>
+                    <span>Tamanho do pincel</span>
                     <span className="font-mono text-neutral-500">{brushSize}px</span>
                   </label>
                   <input
@@ -201,8 +203,8 @@ export const ArtStudioModal: React.FC<ArtStudioModalProps> = ({ item, isOpen, on
 
             {/* Filters */}
             <div>
-              <h3 className="text-xs font-semibold text-neutral-400 uppercase tracking-wider mb-4">
-                Filtros e Cores
+              <h3 className="text-xs font-semibold text-neutral-400 mb-4">
+                Ajustes de cor
               </h3>
               
               <div className="space-y-4">
@@ -211,7 +213,7 @@ export const ArtStudioModal: React.FC<ArtStudioModalProps> = ({ item, isOpen, on
                   { label: 'Contraste', key: 'contrast', min: 0, max: 200 },
                   { label: 'Saturação', key: 'saturation', min: 0, max: 200 },
                   { label: 'Sépia', key: 'sepia', min: 0, max: 100 },
-                  { label: 'Tons de Cinza', key: 'grayscale', min: 0, max: 100 },
+                  { label: 'Tons de cinza', key: 'grayscale', min: 0, max: 100 },
                   { label: 'Desfoque', key: 'blur', min: 0, max: 20 }
                 ].map((filter) => (
                   <div key={filter.key}>
@@ -234,7 +236,7 @@ export const ArtStudioModal: React.FC<ArtStudioModalProps> = ({ item, isOpen, on
                   onClick={() => setFilters({ brightness: 100, contrast: 100, saturation: 100, sepia: 0, grayscale: 0, blur: 0 })}
                   className="w-full py-2 flex items-center justify-center gap-2 text-xs font-medium text-neutral-400 hover:text-white bg-neutral-800 hover:bg-neutral-700 rounded-md transition-colors"
                 >
-                  <Undo className="w-3.5 h-3.5" /> Restaurar Imagem
+                  <Undo className="w-3.5 h-3.5" /> Restaurar imagem
                 </button>
               </div>
             </div>
@@ -252,7 +254,7 @@ export const ArtStudioModal: React.FC<ArtStudioModalProps> = ({ item, isOpen, on
               className="max-w-full max-h-full object-contain shadow-2xl cursor-crosshair border border-neutral-800 bg-[url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAMUlEQVQ4T2NkYGAQYcAP3hF0I8X/EQb/D01N53EQA/0DoxEwGgQjYDQIRsBoEAwIAAA42w/927X+2QAAAABJRU5ErkJggg==')]"
             />
             <div className="absolute bottom-4 left-1/2 -translate-x-1/2 px-4 py-2 bg-neutral-900/90 backdrop-blur rounded-full text-[10px] text-neutral-400 font-medium border border-neutral-800 pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity">
-              Desenhe livremente sobre a imagem
+              Clique e arraste para desenhar sobre a imagem
             </div>
           </div>
         </div>
@@ -266,14 +268,16 @@ export const ArtStudioModal: React.FC<ArtStudioModalProps> = ({ item, isOpen, on
             className="flex items-center gap-2 text-xs font-medium text-red-400 hover:text-red-300 transition-colors px-3 py-2"
           >
             <Trash2 className="w-4 h-4" />
-            Limpar Desenhos
+            Limpar desenhos
           </button>
 
           <div className="flex items-center gap-2">
-            <span className="text-xs text-neutral-500 mr-2">Exportar como:</span>
+            <span className="text-xs text-neutral-500 mr-2">Baixar como:</span>
             {(['png', 'webp', 'jpeg'] as const).map(fmt => (
               <button
                 key={fmt}
+                aria-label={`Baixar como ${fmt.toUpperCase()}`}
+                title={`Baixar como ${fmt.toUpperCase()}`}
                 onClick={() => handleExport(fmt)}
                 className="px-4 py-2 rounded-lg bg-neutral-800 hover:bg-neutral-700 text-white font-medium text-xs transition-colors flex items-center gap-1.5"
               >

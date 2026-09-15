@@ -64,7 +64,7 @@ async function run() {
       r.sampleItems = base.slice(0, 5).map((m) => ({ type: m.type, alt: (m.alt || '').slice(0, 60), title: (m.title || '').slice(0, 60), titleFromPage: m.titleFromPage, w: m.width, h: m.height, srcHost: (() => { try { return new URL(m.src).host; } catch { return m.src?.slice(0, 20); } })(), intentFormat: intentFormat(m) }));
 
       // Abrir barra de busca
-      await frame.locator('button[title="Pesquisar Mídias"]').click();
+      await frame.locator('button[title="Buscar mídias"]').click();
       await sleep(400);
       const altWords = pickWords(base.filter((m) => m.alt), 'alt');
       const titleWord = (r.pageTitle.toLowerCase().match(/[a-zà-ÿ]{5,}/) || [])[0];
@@ -110,7 +110,7 @@ async function run() {
         r.filters.push({ filter: `tipo=${val} (${label})`, uiCards: ui.cards, expectedByCode: baseFilter(list, val).length, svgItemsBySrc: val === 'gif' ? r.fieldStats.svgBySrc : undefined });
       }
       // Filtros avancados
-      await frame.locator('button[title^="Filtros Inteligentes"]').click();
+      await frame.locator('button[title="Filtros"]').click();
       await sleep(400);
       for (const [label, fn] of [['4K UHD', (m) => tier(m.width, m.height) === '4k'], ['1080p', (m) => tier(m.width, m.height) === 'fhd'], ['Todas', () => true]]) {
         await frame.getByRole('button', { name: label, exact: true }).first().click();
@@ -124,16 +124,16 @@ async function run() {
       await page.screenshot({ path: `${OUT}/shots/t1-${site.name}-filter-cor.png` });
       await frame.locator('button[title="Azuis"]').click();
       await sleep(300);
-      await frame.getByRole('button', { name: /Sem Fundo/ }).click();
+      await frame.getByRole('button', { name: /Com transparência/ }).click();
       await sleep(400);
       r.filters.push({ filter: 'transparente', uiCards: (await countCards(frame)).cards, expectedByCode: base.filter((m) => m.type === 'svg' || /\.png|\.webp/.test((m.src || '').toLowerCase()) || (m.src || '').startsWith('data:image/svg')).length, expectedByIntent_pngWebpSvg: base.filter((m) => ['png', 'webp', 'svg', 'svg+xml'].includes(intentFormat(m))).length });
-      await frame.getByRole('button', { name: /Sem Fundo/ }).click();
+      await frame.getByRole('button', { name: /Com transparência/ }).click();
       await sleep(300);
 
       // Paleta de comandos
-      r.palette.buttonVisible = await frame.locator('button[title^="Paleta de Comandos"]').isVisible().catch(() => false);
-      await frame.locator('button[title="Pesquisar Mídias"]').click().catch(() => {}); // fecha a busca
-      await frame.locator('button[title="Pesquisar Mídias"]').click().catch(() => {}); // reabre para ter foco no iframe
+      r.palette.buttonVisible = await frame.locator('button[title^="Comandos"]').isVisible().catch(() => false);
+      await frame.locator('button[title="Buscar mídias"]').click().catch(() => {}); // fecha a busca
+      await frame.locator('button[title="Buscar mídias"]').click().catch(() => {}); // reabre para ter foco no iframe
       await frame.locator('input[placeholder^="Pesquisar por título"]').focus().catch(() => {});
       await page.keyboard.press('Control+k');
       await sleep(1200);
@@ -168,7 +168,7 @@ async function run() {
         const body = await frame.locator('body').innerText();
         r.palette.afterQuotesAction = {
           knowledgeQuotesModalVisible: /Descobrir Citações|Pesquisar citação|Wikiquote/i.test(body) && /Pensador|ABNT/i.test(body),
-          inspectorResearcherVisible: /Dorks & Consultas Investigativas|Metabusca Reversa & Proveniência/.test(body),
+          inspectorResearcherVisible: /Pesquisas prontas|Buscar na web/.test(body),
           bodyExcerpt: body.replace(/\s+/g, ' ').slice(0, 300),
         };
         await page.screenshot({ path: `${OUT}/shots/t1-${site.name}-palette-quotes.png` });

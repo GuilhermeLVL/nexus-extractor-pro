@@ -58,7 +58,7 @@
       gap: 6px;
     }
     .brand-tag {
-      font-size: 10px;
+      font-size: 11px;
       font-weight: 700;
       font-family: monospace;
       background: rgba(255, 255, 255, 0.08);
@@ -116,8 +116,8 @@
       color: #ffffff;
     }
     .status-desc {
-      font-size: 10px;
-      color: #71717a;
+      font-size: 11px;
+      color: #a1a1aa;
     }
 
     /* Minimalist Switch */
@@ -233,7 +233,7 @@
       color: #ffffff;
       padding: 2px 6px;
       border-radius: 4px;
-      font-size: 10px;
+      font-size: 11px;
       font-family: monospace;
       font-weight: 700;
       border: 1px solid rgba(255, 255, 255, 0.15);
@@ -278,8 +278,8 @@
       font-size: 13px;
     }
     .grid-btn-sub {
-      font-size: 10px;
-      color: #71717a;
+      font-size: 11px;
+      color: #a1a1aa;
       font-weight: 400;
       line-height: 1.3;
     }
@@ -297,10 +297,8 @@
       align-items: center;
       justify-content: space-between;
       margin-bottom: 8px;
-      font-size: 10px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
+      font-size: 12px;
+      font-weight: 600;
       color: #a1a1aa;
     }
     .mode-row {
@@ -325,8 +323,8 @@
       color: #f4f4f5;
     }
     .mode-desc {
-      font-size: 10px;
-      color: #71717a;
+      font-size: 11px;
+      color: #a1a1aa;
     }
 
     /* Mini Switch */
@@ -376,8 +374,8 @@
       justify-content: space-between;
       padding-top: 10px;
       border-top: 1px solid rgba(255, 255, 255, 0.08);
-      font-size: 10px;
-      color: #71717a;
+      font-size: 11px;
+      color: #a1a1aa;
     }
     .footer-tip b {
       color: #ffffff;
@@ -408,19 +406,19 @@
         <span class="brand-tag">v8.2</span>
       </div>
     </div>
-    <span id="liveStatusTag" style="font-size: 10px; color: #a1a1aa; font-family: monospace;" aria-live="polite">...</span>
+    <span id="liveStatusTag" style="font-size: 11px; color: #a1a1aa; font-family: monospace;" aria-live="polite">...</span>
   </div>
 
   <div id="masterCard" class="master-card">
     <div class="status-meta">
       <div class="status-title-row">
         <span id="statusDot" class="status-dot"></span>
-        <span id="statusTitle" class="status-title">Extensão Ativada</span>
+        <span id="statusTitle" class="status-title">Nexus ligado</span>
       </div>
-      <span id="statusDesc" class="status-desc">Pronta sob demanda na página</span>
+      <span id="statusDesc" class="status-desc">Pronto para usar nesta página</span>
     </div>
-    <label class="switch" title="Ativar ou pausar extensão">
-      <input type="checkbox" id="masterToggle" checked>
+    <label class="switch" title="Ligar ou desligar o Nexus">
+      <input type="checkbox" id="masterToggle" checked aria-label="Ligar ou desligar o Nexus">
       <span class="slider"></span>
     </label>
   </div>
@@ -430,87 +428,87 @@
     <div class="live-bar">
       <div class="live-indicator">
         <span class="live-dot"></span>
-        <span>Aba ativa:</span>
+        <span>Nesta página:</span>
       </div>
-      <div id="liveMediaCounts" class="live-count">Detectando mídias...</div>
+      <div id="liveMediaCounts" class="live-count">Procurando mídias...</div>
     </div>
 
     <!-- Main Action Button -->
-    <button id="btnOpenDock" class="btn-main" title="Abrir painel lateral completo com galeria e filtros">
+    <button id="btnOpenDock" class="btn-main" title="Abrir painel Nexus (Alt+X)">
       <div class="btn-main-label">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
           <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
         </svg>
-        <span>Extrair Mídias da Página</span>
+        <span>Abrir painel Nexus</span>
       </div>
-      <kbd class="kbd-pill">Alt + X</kbd>
+      <kbd class="kbd-pill">Alt+X</kbd>
     </button>
 
     <!-- 2x2 Quick Action Grid -->
     <div class="action-grid">
-      <button id="btnSniper" class="grid-btn" title="Passe o cursor sobre qualquer foto ou vídeo segurando Alt para inspecionar">
+      <button id="btnSniper" class="grid-btn" title="Clique numa imagem ou vídeo da página para adicionar ao painel">
         <div class="grid-btn-head">
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
             <circle cx="12" cy="12" r="10"/>
             <circle cx="12" cy="12" r="6"/>
             <circle cx="12" cy="12" r="2"/>
           </svg>
-          <span>Modo Sniper</span>
+          <span>Escolher na página</span>
         </div>
-        <span class="grid-btn-sub">Mira com [Alt] ao passar mouse</span>
+        <span class="grid-btn-sub">Clique numa imagem ou vídeo para adicionar ao painel</span>
       </button>
 
-      <button id="btnDeepMiner" class="grid-btn" title="Rola automaticamente a página para capturar feeds infinitos">
+      <button id="btnDeepMiner" class="grid-btn" title="Rola a página e junta as mídias que aparecerem">
         <div class="grid-btn-head">
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
             <polygon points="12 2 2 7 12 12 22 7 12 2"/>
             <polyline points="2 17 12 22 22 17"/>
             <polyline points="2 12 12 17 22 12"/>
           </svg>
-          <span>Deep Miner</span>
+          <span>Rolar e coletar</span>
         </div>
-        <span class="grid-btn-sub">Auto-scroll para feeds</span>
+        <span class="grid-btn-sub">Rola a página e junta as mídias que aparecerem</span>
       </button>
 
-      <button id="btnQuickLens" class="grid-btn" title="Ativar ferramenta de recorte de tela e dossiê visual (Alt+S)">
+      <button id="btnQuickLens" class="grid-btn" title="Selecione uma área da tela (Alt+S)">
         <div class="grid-btn-head">
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
             <path d="M6 2v14a2 2 0 0 0 2 2h14"/>
             <path d="M18 22V8a2 2 0 0 0-2-2H2"/>
           </svg>
-          <span>Nexus Lens</span>
+          <span>Recortar tela</span>
         </div>
-        <span class="grid-btn-sub">Recorte visual [Alt + S]</span>
+        <span class="grid-btn-sub">Selecione uma área (Alt+S)</span>
       </button>
 
-      <button id="btnQuickScan" class="grid-btn" title="Varre o DOM imediatamente para encontrar novos elementos">
+      <button id="btnQuickScan" class="grid-btn" title="Atualiza a lista de mídias desta página">
         <div class="grid-btn-head">
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
             <circle cx="11" cy="11" r="8"/>
             <line x1="21" y1="21" x2="16.65" y2="16.65"/>
           </svg>
-          <span>Scan Rápido</span>
+          <span>Procurar de novo</span>
         </div>
-        <span class="grid-btn-sub">Varredura no DOM</span>
+        <span class="grid-btn-sub">Atualiza a lista de mídias desta página</span>
       </button>
     </div>
 
     <!-- Mode Settings Section -->
     <div class="section-card">
       <div class="section-head">
-        <span>Modalidades de Exibição</span>
-        <span>Ajustes</span>
+        <span>Preferências</span>
+        <span></span>
       </div>
 
       <div class="mode-row">
         <div class="mode-meta">
           <div>
-            <div class="mode-title">Dock Flutuante</div>
-            <div class="mode-desc">Painel lateral com galeria agregada</div>
+            <div class="mode-title">Painel Nexus</div>
+            <div class="mode-desc">Mostra as mídias num painel sobre a página</div>
           </div>
         </div>
-        <label class="mini-switch" title="Ativar ou desativar a Dock lateral">
-          <input type="checkbox" id="modeDockToggle" checked>
+        <label class="mini-switch" title="Painel Nexus">
+          <input type="checkbox" id="modeDockToggle" checked aria-label="Painel Nexus">
           <span class="mini-slider"></span>
         </label>
       </div>
@@ -518,12 +516,12 @@
       <div class="mode-row">
         <div class="mode-meta">
           <div>
-            <div class="mode-title">Botões Inline</div>
-            <div class="mode-desc">Injeta botões sobre mídias nas páginas</div>
+            <div class="mode-title">Botão sobre as mídias</div>
+            <div class="mode-desc">Aparece ao passar o mouse numa imagem ou vídeo</div>
           </div>
         </div>
-        <label class="mini-switch" title="Injeta botões sobre imagens e vídeos">
-          <input type="checkbox" id="modeInlineToggle" checked>
+        <label class="mini-switch" title="Botão sobre as mídias">
+          <input type="checkbox" id="modeInlineToggle" checked aria-label="Botão sobre as mídias">
           <span class="mini-slider"></span>
         </label>
       </div>
@@ -531,12 +529,12 @@
       <div class="mode-row">
         <div class="mode-meta">
           <div>
-            <div class="mode-title">Auto-analisar ao abrir</div>
-            <div class="mode-desc">Varredura automática ao carregar</div>
+            <div class="mode-title">Procurar ao abrir a página</div>
+            <div class="mode-desc">Procura mídias assim que a página carrega</div>
           </div>
         </div>
-        <label class="mini-switch" title="Auto-analisar páginas novas">
-          <input type="checkbox" id="autoLoadToggle">
+        <label class="mini-switch" title="Procurar ao abrir a página">
+          <input type="checkbox" id="autoLoadToggle" aria-label="Procurar ao abrir a página">
           <span class="mini-slider"></span>
         </label>
       </div>
@@ -544,8 +542,8 @@
   </div>
 
   <div class="footer">
-    <span class="footer-tip">Atalho universal: <b>Alt + X</b></span>
-    <span>100% Local & Privado</span>
+    <span class="footer-tip">Abrir painel: <b>Alt+X</b></span>
+    <span></span>
   </div>
 
   <script src="popup.js"></script>

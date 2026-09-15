@@ -1,5 +1,5 @@
 {
-  "runAt": "2026-09-15T15:10:14.930Z",
+  "runAt": "2026-09-15T15:48:27.175Z",
   "checks": [
     [
       "1 painel abre as 4 abas de busca",
@@ -43,9 +43,9 @@
       "https://www.bing.com/images/searchbyimage?cbir=sbi&imgurl=https%3A%2F%2Fimport-fixture.test%2Ffoto.png"
     ],
     "buttonOnTineye": 1,
-    "tineyeButtonText": "2 link(s) enviados ao painel de proveniencia",
+    "tineyeButtonText": "2 links enviados para Descobrir origem",
     "importedFromTineye": {
-      "at": 1789484978423,
+      "at": 1789487273639,
       "engine": "tineye",
       "label": "TinEye",
       "links": [
@@ -54,9 +54,9 @@
       ],
       "pageUrl": "https://tineye.com/search?url=https%3A%2F%2Fimport-fixture.test%2Ffoto.png&sort=crawl_date&order=asc"
     },
-    "yandexButtonText": "Nenhum link externo encontrado nesta pagina",
+    "yandexButtonText": "Nenhum link de outro site nesta página",
     "importsAfterYandex": 1,
-    "importSummary": "2 link(s) importado(s) do TinEye. Clique em Rastrear proveniencia para incluir no dossie. (2 no total)",
+    "importSummary": "2 link(s) importado(s) do TinEye. Clique em Descobrir origem para incluir no dossiê. (2 no total)",
     "sources": [
       {
         "source": "found_via_tineye",

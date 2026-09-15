@@ -1,5 +1,5 @@
 {
-  "runAt": "2026-09-15T15:10:23.231Z",
+  "runAt": "2026-09-15T15:49:10.063Z",
   "checks": [
     [
       "1 dois arquivos de imagem no ZIP, todos .png",
@@ -70,7 +70,7 @@
     ],
     "stylesReply": {
       "type": "NEXUS_COMPUTED_STYLES",
-      "requestId": "e2e_1789485021965",
+      "requestId": "e2e_1789487348758",
       "styles": {
         "display": "inline",
         "position": "static",

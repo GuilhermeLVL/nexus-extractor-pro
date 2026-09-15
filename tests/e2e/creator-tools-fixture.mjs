@@ -142,9 +142,9 @@ async function main() {
   );
 
   // 1-3. ZIP com conversao para PNG
-  await frame.getByRole('button', { name: /Configurações do Extrator/ }).click();
+  await frame.getByRole('button', { name: 'Configurações', exact: true }).click();
   await frame.getByTestId('zip-convert-format').selectOption('png');
-  await frame.getByRole('button', { name: /Configurações do Extrator/ }).click();
+  await frame.getByRole('button', { name: 'Configurações', exact: true }).click();
   const downloadPromise = page.waitForEvent('download', { timeout: 30000 });
   await frame.locator('body').press('Alt+d');
   const download = await downloadPromise;

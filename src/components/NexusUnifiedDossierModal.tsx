@@ -1,17 +1,18 @@
 import React, { useState, useEffect } from 'react';
 import {
   Compass, X, RefreshCw, Calendar, Globe, Shield,
-  Copy, Check, Layers, Search,
-  Hash, Palette, ArrowUpRight, MessageSquare,
+  Copy, Check, Layers, ScanSearch, BookOpen, Fingerprint,
+  Palette, ArrowUpRight, MessageSquare, ClipboardList,
   Users, BarChart3, Plus, Link2, Download,
   CheckCircle2, AlertCircle, AlertTriangle, Key, Quote,
-  Activity, Cpu, Clock, ArrowUpDown, Archive
+  Clock
 } from 'lucide-react';
 import { MediaItem, NexusOriginDossier } from '../types';
 import { NexusDossierV2, SortCriteria } from '../types/dossier';
 import { apiUrl, readApiError } from '../services/apiBase';
 import { fingerprintImage, ImageFingerprint } from '../utils/imageFingerprint';
 import { DossierV2View } from './dossier/v2/DossierV2View';
+import { limitationLabel, limitationReasonForUser } from '../services/dossier/dossierLabels';
 import {
   buildEvidenceDossier,
   extractCleanSearchKeywords,
@@ -38,23 +39,19 @@ const normalizeTab = (tab?: string): DossierTab =>
   tab === 'reverse-search' || tab === 'reverse' ? 'reverse-search' : tab === 'community' ? 'community' : 'dossier';
 
 const ORIGIN_LABEL: Record<string, string> = {
-  'page-context': 'Pagina',
-  'scraped-source': 'Fonte raspada',
+  'page-context': 'Página',
+  'scraped-source': 'Página adicionada',
   wikipedia: 'Wikipedia',
-  'ai-inference': 'Inferencia IA',
+  'ai-inference': 'Inferência da IA',
 };
 
-const UNAVAILABLE_LABEL: Record<string, string> = {
-  knowledge: 'Conhecimento enciclopedico',
-  provenance: 'Proveniencia',
-  comments: 'Comentarios',
-  sentiment: 'Sentimento e topicos',
-  audience: 'Perfis de publico',
-  phash: 'Hash perceptual',
-  palette: 'Paleta',
-  sha256: 'SHA-256',
-  ai: 'IA (Gemini)',
-};
+/** Detalhes tecnicos recolhidos (motivo original, codigos, comandos). */
+const TechnicalDetails: React.FC<{ children: React.ReactNode; className?: string }> = ({ children, className = '' }) => (
+  <details className={`text-[10px] text-zinc-500 ${className}`}>
+    <summary className="cursor-pointer hover:text-zinc-300">Detalhes técnicos</summary>
+    <div className="mt-1 break-all space-y-0.5">{children}</div>
+  </details>
+);
 
 const GEMINI_KEY_STORAGE = 'nexus_gemini_api_key';
 
@@ -131,7 +128,7 @@ export const NexusUnifiedDossierModal: React.FC<NexusUnifiedDossierModalProps> =
     } catch {
       // armazenamento indisponivel
     }
-    showToast(trimmed ? 'Chave salva neste navegador. Gerando dossie novamente.' : 'Chave removida deste navegador.');
+    showToast(trimmed ? 'Chave salva neste navegador. Gerando o dossiê de novo.' : 'Chave removida deste navegador.');
     setShowKeyModal(false);
     setReloadNonce((n) => n + 1);
   };
@@ -198,7 +195,7 @@ export const NexusUnifiedDossierModal: React.FC<NexusUnifiedDossierModalProps> =
       });
       if (!res.ok) {
         const err = await readApiError(res);
-        showToast(`Rastreamento falhou: ${err.message}`, true);
+        showToast(`Não foi possível descobrir a origem: ${limitationReasonForUser(err.message).text}`, true);
         return;
       }
       const data = await res.json();
@@ -207,12 +204,12 @@ export const NexusUnifiedDossierModal: React.FC<NexusUnifiedDossierModalProps> =
         const found = data.dossier.stats.totalAppearancesFound;
         showToast(
           found > 0
-            ? `Rastreamento concluido: ${found} ${found === 1 ? 'aparicao externa' : 'aparicoes externas'}.`
-            : 'Rastreamento concluido: nenhuma aparicao externa encontrada nas fontes disponiveis.'
+            ? `Busca concluída: ${found} ${found === 1 ? 'aparição externa' : 'aparições externas'}.`
+            : 'Busca concluída: nenhuma aparição externa encontrada nas fontes disponíveis.'
         );
       }
     } catch (err: any) {
-      showToast(`Erro ao consultar motor de rastreamento: ${err?.message || err}`, true);
+      showToast(`Não foi possível descobrir a origem: o serviço do Nexus não respondeu (${err?.message || err}).`, true);
     } finally {
       setTrackingWeb(false);
     }
@@ -220,7 +217,7 @@ export const NexusUnifiedDossierModal: React.FC<NexusUnifiedDossierModalProps> =
 
   // Ordenacao e copia do relatorio v2 ficam no DossierV2View (compartilhado com o painel lateral)
   const handleV2Copied = (ok: boolean) =>
-    showToast(ok ? 'Relatorio do dossie v2 copiado.' : 'Falha ao copiar relatorio.', !ok);
+    showToast(ok ? 'Relatório copiado.' : 'Não foi possível copiar o relatório.', !ok);
 
 
   useEffect(() => {
@@ -294,7 +291,7 @@ export const NexusUnifiedDossierModal: React.FC<NexusUnifiedDossierModalProps> =
         if (!isMounted) return;
         // Servidor offline: monta o dossie de evidencias no proprio navegador (Wikipedia + contexto da pagina).
         // Raspagem de fontes e IA ficam indisponiveis e isso e declarado.
-        const serverReason = `Servidor Nexus inacessivel em ${apiUrl('') || window.location.origin} (${e?.message || 'erro de rede'}). Rode "npm run dev" para raspagem de fontes e IA.`;
+        const serverReason = `Servidor do Nexus inacessível em ${apiUrl('') || window.location.origin} (${e?.message || 'erro de rede'}). Para ler páginas adicionadas e usar a IA, rode "npm run dev" na pasta do projeto.`;
         try {
           const keywords = extractCleanSearchKeywords(effectiveTitle || item?.sourceTitle, targetUrl, item?.sourceDomain);
           let wiki = null;
@@ -315,7 +312,7 @@ export const NexusUnifiedDossierModal: React.FC<NexusUnifiedDossierModalProps> =
               sourceDomain: item?.sourceDomain,
               contextualData: item?.contextualData,
               titleIsPageTitle: !contextTitle && item?.titleFromPage === true,
-              imageFetchError: 'Calculado no navegador (ver Busca Reversa)',
+              imageFetchError: 'Calculado no navegador (veja a aba Buscar na web)',
             },
             { wiki, wikiError, keywords }
           );
@@ -329,7 +326,7 @@ export const NexusUnifiedDossierModal: React.FC<NexusUnifiedDossierModalProps> =
           setWikiSearchQuery(local.knowledge?.entityName || local.entityName || '');
         } catch (localErr: any) {
           setDossier(null);
-          setLoadError({ message: `${serverReason} Modo offline tambem falhou: ${localErr?.message || localErr}`, code: 'SERVER_OFFLINE' });
+          setLoadError({ message: `${serverReason} O modo sem servidor também falhou: ${localErr?.message || localErr}`, code: 'SERVER_OFFLINE' });
         }
       } finally {
         if (isMounted) setLoading(false);
@@ -361,14 +358,14 @@ export const NexusUnifiedDossierModal: React.FC<NexusUnifiedDossierModalProps> =
 
   const handleUploadSearch = () => {
     if (!canUploadSearch || !targetUrl) return;
-    setUploadSearchState({ busy: true, message: 'Preparando upload...' });
+    setUploadSearchState({ busy: true, message: 'Preparando envio...' });
     const payload = targetUrl.startsWith('data:') ? { dataUrl: targetUrl } : { imageUrl: targetUrl };
     extensionRuntime.sendMessage({ action: 'START_UPLOAD_REVERSE_SEARCH', ...payload }, (res: any) => {
       const err = extensionRuntime.lastError?.message || (!res?.success ? res?.error || 'falha desconhecida' : '');
       setUploadSearchState(
         err
-          ? { busy: false, isError: true, message: `Falha: ${err}` }
-          : { busy: false, message: `Abertas ${res.engines.length} abas (${res.engines.join(', ')}). A imagem sera inserida no campo de upload de cada site; confira cada aba. Alguns sites (ex.: Lenso) exigem que voce aceite os termos antes de buscar — a extensao nao aceita por voce.` }
+          ? { busy: false, isError: true, message: `Não foi possível enviar o arquivo: ${err}` }
+          : { busy: false, message: `Abertas ${res.engines.length} abas (${res.engines.join(', ')}). A imagem será colocada no campo de envio de cada site; confira cada aba. Alguns sites (ex.: Lenso) pedem que você aceite os termos antes de buscar — a extensão não aceita por você.` }
       );
     });
   };
@@ -386,7 +383,7 @@ export const NexusUnifiedDossierModal: React.FC<NexusUnifiedDossierModalProps> =
       });
       if (!res.ok) {
         const err = await readApiError(res);
-        showToast(`Falha ao integrar fonte: ${err.message}`, true);
+        showToast(`Não foi possível adicionar a página: ${limitationReasonForUser(err.message).text}`, true);
         return;
       }
       const data: NexusOriginDossier = await res.json();
@@ -394,12 +391,12 @@ export const NexusUnifiedDossierModal: React.FC<NexusUnifiedDossierModalProps> =
       setNewSourceUrl('');
       const added = data.scrapedSources?.find((s) => s.url.includes(newSourceUrl.trim().replace(/^https?:\/\//, '')));
       if (added?.status === 'failed') {
-        showToast(`Fonte nao pode ser raspada: ${added.error || 'erro desconhecido'}`, true);
+        showToast(`Não foi possível ler a página: ${added.error || 'erro desconhecido'}`, true);
       } else {
-        showToast(`Fonte integrada (${added?.commentsCount ?? 0} comentarios encontrados).`);
+        showToast(`Página adicionada (${added?.commentsCount ?? 0} comentário(s) encontrado(s)).`);
       }
     } catch (err: any) {
-      showToast(`Servidor Nexus inacessivel (${err?.message || 'rede'}).`, true);
+      showToast(`O serviço de investigação do Nexus não está disponível (${err?.message || 'rede'}).`, true);
     } finally {
       setScrapingSource(false);
     }
@@ -408,14 +405,15 @@ export const NexusUnifiedDossierModal: React.FC<NexusUnifiedDossierModalProps> =
   const fullMarkdown = (): string => {
     if (!dossier) return '';
     if (!fingerprint) return dossier.markdownDossier;
+    const { pHash: perceptualHash, aHash: averageHash } = fingerprint;
     return [
       dossier.markdownDossier,
       '',
-      '#### Impressao digital (calculada no navegador)',
-      `- SHA-256: ${fingerprint.sha256}`,
-      `- pHash DCT 64 bits: ${fingerprint.pHash}`,
-      `- aHash 8x8: ${fingerprint.aHash}`,
-      `- Dimensoes reais: ${fingerprint.width}x${fingerprint.height} (${fingerprint.mimeType}, ${fingerprint.byteLength} bytes)`,
+      '#### Impressão digital (calculada no navegador)',
+      `- Impressão digital do arquivo (SHA-256): ${fingerprint.sha256}`,
+      `- Impressão digital visual (hash perceptual DCT, 64 bits): ${perceptualHash}`,
+      `- Impressão digital visual (hash médio 8x8): ${averageHash}`,
+      `- Dimensões reais: ${fingerprint.width}x${fingerprint.height} (${fingerprint.mimeType}, ${fingerprint.byteLength} bytes)`,
       fingerprint.palette.length ? `- Paleta dos pixels: ${fingerprint.palette.join(' ')}` : '',
     ].filter(Boolean).join('\n');
   };
@@ -424,7 +422,7 @@ export const NexusUnifiedDossierModal: React.FC<NexusUnifiedDossierModalProps> =
     if (!dossier) return;
     navigator.clipboard.writeText(fullMarkdown());
     setCopiedMarkdown(true);
-    showToast('Dossie copiado em Markdown.');
+    showToast('Relatório copiado em Markdown.');
     setTimeout(() => setCopiedMarkdown(false), 2000);
   };
 
@@ -477,10 +475,10 @@ export const NexusUnifiedDossierModal: React.FC<NexusUnifiedDossierModalProps> =
       className="fixed inset-0 z-[80] flex items-center justify-center p-4 sm:p-6 bg-black/80 backdrop-blur-md animate-in fade-in duration-200"
     >
       {toast && (
-        <div className={`absolute top-6 left-1/2 -translate-x-1/2 z-50 flex items-center gap-2 px-4 py-2 rounded-lg font-bold text-xs shadow-2xl max-w-[90vw] ${
+        <div role={toast.isError ? 'alert' : 'status'} className={`absolute top-6 left-1/2 -translate-x-1/2 z-50 flex items-center gap-2 px-4 py-2 rounded-lg font-bold text-xs shadow-2xl max-w-[90vw] ${
           toast.isError ? 'bg-red-600 text-white' : 'bg-white text-black'
         }`}>
-          {toast.isError ? <AlertCircle className="w-4 h-4" /> : <CheckCircle2 className="w-4 h-4" />}
+          {toast.isError ? <AlertCircle className="w-4 h-4" aria-hidden="true" /> : <CheckCircle2 className="w-4 h-4" aria-hidden="true" />}
           <span>{toast.text}</span>
         </div>
       )}
@@ -493,11 +491,11 @@ export const NexusUnifiedDossierModal: React.FC<NexusUnifiedDossierModalProps> =
         <div className="p-4 border-b border-white/10 flex items-center justify-between bg-zinc-950">
           <div className="flex items-center gap-3">
             <div className="w-9 h-9 rounded-xl bg-white text-black flex items-center justify-center font-bold shadow-sm">
-              <Compass className="w-5 h-5 stroke-[2.5]" />
+              <Compass className="w-5 h-5 stroke-[2.5]" aria-hidden="true" />
             </div>
             <div>
-              <h2 className="text-base font-bold text-white tracking-tight">Nexus Intelligence Suite</h2>
-              <p className="text-xs text-zinc-400">Busca reversa, proveniencia e comentarios com origem rastreavel</p>
+              <h2 className="text-base font-bold text-white tracking-tight">Investigar mídia</h2>
+              <p className="text-xs text-zinc-400">Busque a imagem na web, descubra a origem e veja comentários</p>
             </div>
           </div>
 
@@ -508,10 +506,10 @@ export const NexusUnifiedDossierModal: React.FC<NexusUnifiedDossierModalProps> =
                 setShowKeyModal(true);
               }}
               className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold border border-white/15 bg-zinc-900 hover:bg-zinc-800 text-zinc-200 hover:text-white transition-all cursor-pointer"
-              title="Configurar chave Gemini deste navegador"
-              aria-label="Configurar chave Gemini"
+              title="Configurar chave do Gemini neste navegador"
+              aria-label="Configurar chave do Gemini"
             >
-              <Key className="w-3.5 h-3.5 text-zinc-300" />
+              <Key className="w-3.5 h-3.5 text-zinc-300" aria-hidden="true" />
               <span className="hidden sm:inline">{apiKey ? 'Chave local definida' : 'Chave Gemini'}</span>
             </button>
 
@@ -521,7 +519,7 @@ export const NexusUnifiedDossierModal: React.FC<NexusUnifiedDossierModalProps> =
               title="Fechar (Esc)"
               aria-label="Fechar"
             >
-              <X className="w-5 h-5" />
+              <X className="w-5 h-5" aria-hidden="true" />
             </button>
           </div>
         </div>
@@ -531,24 +529,28 @@ export const NexusUnifiedDossierModal: React.FC<NexusUnifiedDossierModalProps> =
             <div className="bg-zinc-900 border border-white/15 rounded-xl p-5 max-w-md w-full shadow-2xl space-y-4">
               <div className="flex items-center justify-between border-b border-white/10 pb-3">
                 <div className="flex items-center gap-2">
-                  <Key className="w-4 h-4 text-white" />
-                  <h3 className="text-sm font-bold text-white">Chave de API Gemini (opcional)</h3>
+                  <Key className="w-4 h-4 text-white" aria-hidden="true" />
+                  <h3 className="text-sm font-bold text-white">Chave do Gemini (opcional)</h3>
                 </div>
-                <button onClick={() => setShowKeyModal(false)} className="text-zinc-400 hover:text-white cursor-pointer" aria-label="Fechar">
-                  <X className="w-4 h-4" />
+                <button onClick={() => setShowKeyModal(false)} className="text-zinc-400 hover:text-white cursor-pointer" aria-label="Fechar" title="Fechar">
+                  <X className="w-4 h-4" aria-hidden="true" />
                 </button>
               </div>
               <p className="text-xs text-zinc-300 leading-relaxed">
-                O servidor usa <code>GEMINI_API_KEY</code> do <code>.env.local</code>. Esta chave e uma alternativa enviada por cabecalho
-                a cada requisicao. Sem nenhuma chave, o dossie contem apenas evidencias reais (pagina de origem, Wikipedia, fontes raspadas).
+                Por padrão, o Nexus usa a chave configurada no servidor. Esta chave é uma alternativa, enviada a cada consulta.
+                Sem nenhuma chave, o dossiê usa apenas evidências reais (página de origem, Wikipedia e páginas adicionadas).
               </p>
               <p className="text-[11px] text-amber-300/90">
-                A chave fica salva em texto no localStorage deste navegador e pode ser lida por scripts desta origem.
+                A chave fica salva sem criptografia neste navegador e pode ser lida por scripts deste site.
               </p>
+              <TechnicalDetails>
+                <p>Servidor: variável GEMINI_API_KEY em .env.local. Esta chave vai no cabeçalho x-gemini-api-key e fica no localStorage.</p>
+              </TechnicalDetails>
               <input
                 type="password"
                 value={tempApiKey}
                 onChange={(e) => setTempApiKey(e.target.value)}
+                aria-label="Chave do Gemini"
                 placeholder="AIzaSy..."
                 className="w-full px-3 py-2 bg-black border border-white/20 rounded-lg text-xs text-white placeholder-zinc-600 focus:outline-none focus:border-white font-mono"
               />
@@ -573,22 +575,22 @@ export const NexusUnifiedDossierModal: React.FC<NexusUnifiedDossierModalProps> =
         <div className="p-4 bg-zinc-950/80 border-b border-white/10 flex flex-col sm:flex-row gap-4 items-center justify-between">
           <div className="flex items-center gap-3 w-full sm:w-auto">
             {targetUrl ? (
-              <img src={targetUrl} alt="Midia investigada" className="w-12 h-12 rounded-lg object-cover border border-white/15 shrink-0" />
+              <img src={targetUrl} alt="Mídia investigada" className="w-12 h-12 rounded-lg object-cover border border-white/15 shrink-0" />
             ) : (
               <div className="w-12 h-12 rounded-lg bg-zinc-900 border border-white/10 flex items-center justify-center text-zinc-500 shrink-0">
-                <Layers className="w-5 h-5" />
+                <Layers className="w-5 h-5" aria-hidden="true" />
               </div>
             )}
             <div className="min-w-0 flex-1 sm:max-w-xs">
-              <p className="text-xs font-semibold text-white truncate">{effectiveTitle || 'Midia sem titulo'}</p>
+              <p className="text-xs font-semibold text-white truncate">{effectiveTitle || 'Mídia sem título'}</p>
               <div className="flex items-center gap-2 mt-0.5">
                 {effectiveDims && (
                   <span className="text-[10px] font-mono px-1.5 rounded bg-zinc-900 text-zinc-300 border border-white/10">{effectiveDims}</span>
                 )}
                 {dossier && (
                   <span className="text-[10px] text-zinc-300 flex items-center gap-0.5 font-medium">
-                    <Shield className="w-2.5 h-2.5 text-white" />
-                    {dossier.aiUsed ? `Evidencias + ${dossier.aiModel || 'IA'}` : 'Somente evidencias (sem IA)'}
+                    <Shield className="w-2.5 h-2.5 text-white" aria-hidden="true" />
+                    {dossier.aiUsed ? `Evidências + ${dossier.aiModel || 'IA'}` : 'Somente evidências (sem IA)'}
                   </span>
                 )}
               </div>
@@ -596,11 +598,11 @@ export const NexusUnifiedDossierModal: React.FC<NexusUnifiedDossierModalProps> =
           </div>
 
           {/* No dock da extensao (~640 px) os rotulos longos estouravam: rolagem horizontal e rotulo curto */}
-          <div className="flex p-1 rounded-xl bg-zinc-900/90 border border-white/10 gap-1 text-xs w-full sm:w-auto max-w-full overflow-x-auto shrink-0" role="tablist">
+          <div className="flex p-1 rounded-xl bg-zinc-900/90 border border-white/10 gap-1 text-xs w-full sm:w-auto max-w-full overflow-x-auto shrink-0" role="tablist" aria-label="Seções da investigação">
             {([
-              ['reverse-search', 'Busca Reversa', 'Busca', Search],
-              ['dossier', 'Dossie & Proveniencia', 'Dossie', Compass],
-              ['community', 'Comentarios', 'Coment.', MessageSquare],
+              ['reverse-search', 'Buscar na web', 'Buscar', Globe],
+              ['dossier', 'Dossiê', 'Dossiê', ClipboardList],
+              ['community', 'Comentários', 'Comentários', MessageSquare],
             ] as const).map(([key, label, shortLabel, Icon]) => (
               <button
                 key={key}
@@ -612,7 +614,7 @@ export const NexusUnifiedDossierModal: React.FC<NexusUnifiedDossierModalProps> =
                   activeTab === key ? 'bg-white text-black' : 'text-zinc-400 hover:text-white'
                 }`}
               >
-                <Icon className="w-3.5 h-3.5 shrink-0" />
+                <Icon className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                 <span className="hidden lg:inline">{label}</span>
                 <span className="lg:hidden">{shortLabel}</span>
                 {key === 'community' && comments.length > 0 && (
@@ -628,68 +630,89 @@ export const NexusUnifiedDossierModal: React.FC<NexusUnifiedDossierModalProps> =
         {/* Body */}
         <div className="flex-1 overflow-y-auto p-5 space-y-5 custom-scrollbar">
           {loading && (
-            <div className="py-16 flex flex-col items-center justify-center text-center space-y-3">
-              <div className="w-12 h-12 rounded-full border-2 border-white/20 border-t-white animate-spin" />
-              <p className="text-sm font-semibold text-zinc-200">Coletando evidencias...</p>
+            <div className="py-16 flex flex-col items-center justify-center text-center space-y-3" role="status">
+              <div className="w-12 h-12 rounded-full border-2 border-white/20 border-t-white animate-spin" aria-hidden="true" />
+              <p className="text-sm font-semibold text-zinc-200">Coletando evidências...</p>
               <p className="text-xs text-zinc-400">Baixando a imagem, consultando a Wikipedia e, se configurada, a IA</p>
             </div>
           )}
 
-          {!loading && loadError && (
-            <div className="p-5 rounded-xl bg-red-950/40 border border-red-500/40 space-y-3">
-              <div className="flex items-center gap-2 text-sm font-bold text-red-200">
-                <AlertTriangle className="w-4 h-4" />
-                Dossie nao gerado
+          {!loading && loadError && (() => {
+            const reason = limitationReasonForUser(loadError.message);
+            return (
+              <div className="p-5 rounded-xl bg-red-950/40 border border-red-500/40 space-y-3" role="alert">
+                <div className="flex items-center gap-2 text-sm font-bold text-red-200">
+                  <AlertTriangle className="w-4 h-4" aria-hidden="true" />
+                  Dossiê não gerado
+                </div>
+                <p className="text-xs text-red-100/90 leading-relaxed">{reason.text}</p>
+                {(reason.technical || loadError.code) && (
+                  <TechnicalDetails className="text-red-300/80">
+                    {reason.technical && <p>{reason.technical}</p>}
+                    {loadError.code && <p className="font-mono">Código: {loadError.code}</p>}
+                  </TechnicalDetails>
+                )}
+                <button
+                  onClick={() => setReloadNonce((n) => n + 1)}
+                  className="px-3 py-1.5 rounded-lg bg-white text-black text-xs font-semibold flex items-center gap-1.5 cursor-pointer"
+                >
+                  <RefreshCw className="w-3.5 h-3.5" aria-hidden="true" /> Tentar de novo
+                </button>
               </div>
-              <p className="text-xs text-red-100/90 leading-relaxed">{loadError.message}</p>
-              {loadError.code && <p className="text-[10px] font-mono text-red-300/80">Codigo: {loadError.code}</p>}
-              <button
-                onClick={() => setReloadNonce((n) => n + 1)}
-                className="px-3 py-1.5 rounded-lg bg-white text-black text-xs font-semibold flex items-center gap-1.5 cursor-pointer"
-              >
-                <RefreshCw className="w-3.5 h-3.5" /> Tentar novamente
-              </button>
-            </div>
-          )}
+            );
+          })()}
 
           {!loading && dossier && (
             <>
               {offlineReason && (
                 <div className="p-3 rounded-lg bg-amber-950/40 border border-amber-500/40 text-xs text-amber-100 flex items-start gap-2" data-testid="dossier-offline">
-                  <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5" />
+                  <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5" aria-hidden="true" />
                   <div className="flex-1">
-                    <div className="font-semibold">Modo offline: dossie montado no navegador</div>
-                    <div className="text-amber-100/80 mt-0.5">{offlineReason}</div>
+                    <div className="font-semibold">Sem o serviço do Nexus: dossiê montado no navegador</div>
+                    <div className="text-amber-100/80 mt-0.5">{limitationReasonForUser(offlineReason).text}</div>
+                    <TechnicalDetails className="text-amber-100/60 mt-1">
+                      <p>{offlineReason}</p>
+                    </TechnicalDetails>
                   </div>
                   <button
                     onClick={() => setReloadNonce((n) => n + 1)}
                     className="px-2 py-1 rounded bg-white/10 hover:bg-white/20 text-[11px] font-semibold shrink-0 cursor-pointer"
                   >
-                    Tentar servidor
+                    Tentar de novo
                   </button>
                 </div>
               )}
-              {dossier.aiError && (
-                <div className="p-3 rounded-lg bg-amber-950/40 border border-amber-500/40 text-xs text-amber-100 flex items-start gap-2">
-                  <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5" />
-                  <span>IA nao utilizada: {dossier.aiError}</span>
-                </div>
-              )}
+              {dossier.aiError && (() => {
+                const reason = limitationReasonForUser(dossier.aiError);
+                return (
+                  <div className="p-3 rounded-lg bg-amber-950/40 border border-amber-500/40 text-xs text-amber-100 flex items-start gap-2">
+                    <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5" aria-hidden="true" />
+                    <div className="flex-1">
+                      <span>IA não usada: {reason.text}</span>
+                      {reason.technical && (
+                        <TechnicalDetails className="text-amber-100/60 mt-1">
+                          <p>{reason.technical}</p>
+                        </TechnicalDetails>
+                      )}
+                    </div>
+                  </div>
+                );
+              })()}
 
-              {/* ABA: BUSCA REVERSA */}
+              {/* ABA: BUSCAR NA WEB */}
               {activeTab === 'reverse-search' && (
                 <div className="space-y-4">
                   <div className="p-4 rounded-xl bg-zinc-900/60 border border-white/10 space-y-3">
                     <span className="text-xs font-bold text-white flex items-center gap-1.5">
-                      <Search className="w-4 h-4" /> Motores de busca visual
+                      <Globe className="w-4 h-4" aria-hidden="true" /> Buscar na web
                     </span>
                     {dossier.directSearchLinks ? (
                       <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-2.5">
                         {([
                           ['Google Lens', dossier.directSearchLinks.googleLens, 'Reconhecimento geral'],
-                          ['TinEye', dossier.directSearchLinks.tineye, 'Ordenado por data de indexacao'],
-                          ['Yandex', dossier.directSearchLinks.yandex, 'Similares visuais'],
-                          ['Bing Visual', dossier.directSearchLinks.bingVisual, 'Produtos e paginas'],
+                          ['TinEye', dossier.directSearchLinks.tineye, 'Ordena pela data em que encontrou'],
+                          ['Yandex', dossier.directSearchLinks.yandex, 'Imagens parecidas'],
+                          ['Bing', dossier.directSearchLinks.bingVisual, 'Produtos e páginas'],
                         ] as const).map(([label, href, hint]) => (
                           <a
                             key={label}
@@ -702,13 +725,13 @@ export const NexusUnifiedDossierModal: React.FC<NexusUnifiedDossierModalProps> =
                               <span className="text-xs font-semibold text-zinc-200 group-hover:text-white block">{label}</span>
                               <span className="text-[10px] text-zinc-400">{hint}</span>
                             </div>
-                            <ArrowUpRight className="w-4 h-4 text-zinc-500 group-hover:text-white" />
+                            <ArrowUpRight className="w-4 h-4 text-zinc-500 group-hover:text-white" aria-hidden="true" />
                           </a>
                         ))}
                       </div>
                     ) : (
                       <p className="text-xs text-zinc-400">
-                        A imagem nao tem URL publica http(s) (recorte ou data:). Use o envio por upload abaixo.
+                        Esta imagem não tem um endereço público (é um recorte ou está embutida na página). Use o envio de arquivo abaixo.
                       </p>
                     )}
                     <div className="pt-2 border-t border-white/10 space-y-2">
@@ -716,12 +739,12 @@ export const NexusUnifiedDossierModal: React.FC<NexusUnifiedDossierModalProps> =
                         onClick={handleUploadSearch}
                         disabled={!canUploadSearch || uploadSearchState.busy}
                         className="w-full px-3 py-2 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-zinc-100 text-xs font-semibold disabled:opacity-50 cursor-pointer"
-                        title={canUploadSearch ? 'Abre TinEye, Baidu e Lenso e insere o arquivo no campo de upload' : 'Disponivel apenas na extensao'}
+                        title={canUploadSearch ? 'Abre TinEye, Baidu e Lenso e coloca o arquivo no campo de envio' : 'Disponível apenas na extensão'}
                       >
-                        {uploadSearchState.busy ? 'Preparando upload...' : 'Enviar arquivo para TinEye, Baidu e Lenso'}
+                        {uploadSearchState.busy ? 'Preparando envio...' : 'Enviar arquivo para TinEye, Baidu e Lenso'}
                       </button>
                       {!canUploadSearch && (
-                        <p className="text-[10px] text-zinc-500">Envio automatico por upload disponivel apenas na extensao instalada.</p>
+                        <p className="text-[10px] text-zinc-500">O envio de arquivo só funciona na extensão instalada.</p>
                       )}
                       {uploadSearchState.message && !uploadSearchState.busy && (
                         <p className={`text-[11px] ${uploadSearchState.isError ? 'text-red-300' : 'text-zinc-300'}`}>{uploadSearchState.message}</p>
@@ -734,10 +757,10 @@ export const NexusUnifiedDossierModal: React.FC<NexusUnifiedDossierModalProps> =
                     <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-white/10 pb-3">
                       <div>
                         <span className="text-xs font-bold text-white flex items-center gap-1.5">
-                          <Activity className="w-4 h-4 text-zinc-300" /> Rastreamento de Aparições & Proveniência Web
+                          <ScanSearch className="w-4 h-4 text-zinc-300" aria-hidden="true" /> Descobrir origem
                         </span>
                         <p className="text-[11px] text-zinc-400 mt-0.5">
-                          Busca reversa multi-fonte, histórico no Internet Archive CDX e ordenação cronológica estrita.
+                          Procura onde a imagem aparece na web e a data mais antiga comprovada, inclusive no Internet Archive.
                         </p>
                       </div>
                       <button
@@ -745,8 +768,8 @@ export const NexusUnifiedDossierModal: React.FC<NexusUnifiedDossierModalProps> =
                         disabled={trackingWeb}
                         className="px-3 py-1.5 rounded-lg bg-zinc-200 hover:bg-zinc-300 text-black font-bold text-xs flex items-center gap-1.5 disabled:opacity-50 cursor-pointer self-start sm:self-auto transition-colors"
                       >
-                        {trackingWeb ? <RefreshCw className="w-3.5 h-3.5 animate-spin" /> : <Search className="w-3.5 h-3.5" />}
-                        <span>{trackingWeb ? 'Rastreando fontes...' : 'Rastrear Aparições'}</span>
+                        {trackingWeb ? <RefreshCw className="w-3.5 h-3.5 animate-spin" aria-hidden="true" /> : <ScanSearch className="w-3.5 h-3.5" aria-hidden="true" />}
+                        <span>{trackingWeb ? 'Procurando...' : 'Descobrir origem'}</span>
                       </button>
                     </div>
 
@@ -755,9 +778,9 @@ export const NexusUnifiedDossierModal: React.FC<NexusUnifiedDossierModalProps> =
                     ) : null}
                     {!dossierV2 && (
                       <div className="p-4 text-center border border-dashed border-zinc-800 rounded-xl space-y-2">
-                        <Clock className="w-6 h-6 mx-auto text-zinc-600" />
+                        <Clock className="w-6 h-6 mx-auto text-zinc-600" aria-hidden="true" />
                         <p className="text-xs text-zinc-400">
-                          Clique em "Rastrear Aparições" para mapear a circulação web deste ativo, identificar sua primeira publicação e ordenar cronologicamente.
+                          Clique em "Descobrir origem" para ver onde esta imagem aparece na web, a primeira publicação comprovada e a linha do tempo.
                         </p>
                       </div>
                     )}
@@ -765,13 +788,14 @@ export const NexusUnifiedDossierModal: React.FC<NexusUnifiedDossierModalProps> =
 
                   <div className="p-4 rounded-xl bg-zinc-900/60 border border-white/10 space-y-3">
                     <span className="text-xs font-bold text-white flex items-center gap-1.5">
-                      <Globe className="w-4 h-4" /> Consulta na Wikipedia
+                      <BookOpen className="w-4 h-4" aria-hidden="true" /> Consultar a Wikipedia
                     </span>
                     <div className="flex gap-2">
                       <input
                         type="text"
                         value={wikiSearchQuery}
                         onChange={(e) => setWikiSearchQuery(e.target.value)}
+                        aria-label="Termo para consultar na Wikipedia"
                         placeholder="Nome de pessoa, obra, produto ou lugar..."
                         className="flex-1 px-3 py-2 bg-zinc-950 border border-white/15 rounded-lg text-xs text-white placeholder-zinc-500 focus:outline-none focus:border-white"
                         onKeyDown={(e) => e.key === 'Enter' && handleSearchKnowledge()}
@@ -781,7 +805,7 @@ export const NexusUnifiedDossierModal: React.FC<NexusUnifiedDossierModalProps> =
                         disabled={searchingWiki || !wikiSearchQuery.trim()}
                         className="px-4 py-2 rounded-lg bg-white hover:bg-zinc-200 text-black text-xs font-semibold disabled:opacity-50 flex items-center gap-1.5 cursor-pointer"
                       >
-                        {searchingWiki ? <RefreshCw className="w-3.5 h-3.5 animate-spin" /> : <Search className="w-3.5 h-3.5" />}
+                        {searchingWiki ? <RefreshCw className="w-3.5 h-3.5 animate-spin" aria-hidden="true" /> : <BookOpen className="w-3.5 h-3.5" aria-hidden="true" />}
                         <span>Consultar</span>
                       </button>
                     </div>
@@ -790,7 +814,7 @@ export const NexusUnifiedDossierModal: React.FC<NexusUnifiedDossierModalProps> =
                         <div className="flex items-center justify-between">
                           <h4 className="text-xs font-bold text-white">{wikiSearchResult.entityName}</h4>
                           <a href={wikiSearchResult.url} target="_blank" rel="noopener noreferrer" className="text-[11px] text-zinc-300 hover:text-white hover:underline flex items-center gap-1">
-                            Abrir artigo <ArrowUpRight className="w-3 h-3" />
+                            Abrir artigo <ArrowUpRight className="w-3 h-3" aria-hidden="true" />
                           </a>
                         </div>
                         {wikiSearchResult.titleMatch === false && (
@@ -800,7 +824,7 @@ export const NexusUnifiedDossierModal: React.FC<NexusUnifiedDossierModalProps> =
                         )}
                         <p className="text-xs text-zinc-300 leading-relaxed">{wikiSearchResult.extract || wikiSearchResult.description}</p>
                         {wikiSearchResult.via === 'navegador' && (
-                          <p className="text-[10px] text-zinc-500">Consultado direto do navegador (servidor Nexus offline).</p>
+                          <p className="text-[10px] text-zinc-500">Consultado direto do navegador (serviço do Nexus indisponível).</p>
                         )}
                       </div>
                     )}
@@ -808,19 +832,20 @@ export const NexusUnifiedDossierModal: React.FC<NexusUnifiedDossierModalProps> =
 
                   <div className="p-4 rounded-xl bg-zinc-900/60 border border-white/10 space-y-3">
                     <span className="text-xs font-bold text-white flex items-center gap-1.5">
-                      <Hash className="w-4 h-4" /> Metadados do arquivo
+                      <Fingerprint className="w-4 h-4" aria-hidden="true" /> Impressão digital
                     </span>
                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs">
                       <div className="p-3 rounded-xl bg-zinc-900/80 border border-white/10 space-y-1 sm:col-span-2">
-                        <span className="text-zinc-400 text-[10px] uppercase font-bold block">SHA-256 dos bytes</span>
+                        <span className="text-zinc-400 text-[10px] font-bold block">Impressão digital do arquivo</span>
                         <span className="text-white font-mono text-[11px] block break-all">
-                          {forensic?.sha256 || fingerprint?.sha256 || (fingerprintError ? `Indisponivel: ${fingerprintError}` : 'Calculando...')}
+                          {forensic?.sha256 || fingerprint?.sha256 || (fingerprintError ? `Indisponível: ${fingerprintError}` : 'Calculando...')}
                         </span>
+                        <span className="text-zinc-500 text-[10px] block">Muda se qualquer parte do arquivo mudar.</span>
                       </div>
                       <div className="p-3 rounded-xl bg-zinc-900/80 border border-white/10 space-y-1">
-                        <span className="text-zinc-400 text-[10px] uppercase font-bold block">Dimensoes</span>
+                        <span className="text-zinc-400 text-[10px] font-bold block">Dimensões</span>
                         <span className="text-zinc-200 font-mono text-xs block">
-                          {forensic?.dimensions ? `${forensic.dimensions} (${forensic.aspectRatio})` : 'Nao informadas'}
+                          {forensic?.dimensions ? `${forensic.dimensions} (${forensic.aspectRatio})` : 'Não informadas'}
                         </span>
                         {forensic?.mimeType && (
                           <span className="text-zinc-400 font-mono text-[10px] block">
@@ -830,34 +855,42 @@ export const NexusUnifiedDossierModal: React.FC<NexusUnifiedDossierModalProps> =
                       </div>
                     </div>
 
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
-                      <div className="p-3 rounded-xl bg-zinc-900/80 border border-white/10 space-y-1">
-                        <span className="text-zinc-400 text-[10px] uppercase font-bold block">pHash DCT 64 bits (navegador)</span>
-                        <span className="text-white font-mono text-xs block" data-testid="dossier-phash">
-                          {fingerprint?.pHash || (fingerprintError ? 'Indisponivel' : 'Calculando...')}
-                        </span>
-                      </div>
-                      <div className="p-3 rounded-xl bg-zinc-900/80 border border-white/10 space-y-1">
-                        <span className="text-zinc-400 text-[10px] uppercase font-bold block">aHash 8x8</span>
-                        <span className="text-zinc-200 font-mono text-xs block">
-                          {fingerprint?.aHash || (fingerprintError ? 'Indisponivel' : 'Calculando...')}
-                        </span>
-                      </div>
+                    <div className="p-3 rounded-xl bg-zinc-900/80 border border-white/10 space-y-1 text-xs">
+                      <span className="text-zinc-400 text-[10px] font-bold block">Impressão digital visual</span>
+                      <span className="text-zinc-200 text-xs block">
+                        {fingerprint ? 'Calculada' : fingerprintError ? 'Indisponível' : 'Calculando...'}
+                      </span>
+                      <span className="text-zinc-500 text-[10px] block">
+                        Reconhece a mesma imagem mesmo redimensionada ou recomprimida.
+                      </span>
+                      <TechnicalDetails>
+                        <p>
+                          Hash perceptual (DCT, 64 bits, calculado no navegador):{' '}
+                          <span className="text-white font-mono" data-testid="dossier-phash">
+                            {fingerprint?.pHash || (fingerprintError ? 'Indisponível' : 'Calculando...')}
+                          </span>
+                        </p>
+                        <p>
+                          Hash médio (8x8):{' '}
+                          <span className="text-zinc-200 font-mono">{fingerprint?.aHash || (fingerprintError ? 'Indisponível' : 'Calculando...')}</span>
+                        </p>
+                        {fingerprint && (
+                          <p>
+                            Calculado sobre {fingerprint.width}x{fingerprint.height} px reais ({fingerprint.mimeType},{' '}
+                            {(fingerprint.byteLength / 1024).toFixed(0)} KB, via {fingerprint.fetchedVia === 'proxy' ? 'proxy do servidor' : fingerprint.fetchedVia === 'inline' ? 'dados locais' : 'download direto'}).
+                            Compare duas imagens pela distância de Hamming: até 5 bits indica a mesma imagem.
+                          </p>
+                        )}
+                        <p>Impressão digital do arquivo: SHA-256 dos bytes.</p>
+                      </TechnicalDetails>
                     </div>
-                    {fingerprint && (
-                      <p className="text-[10px] text-zinc-500">
-                        Calculado sobre {fingerprint.width}x{fingerprint.height} px reais ({fingerprint.mimeType},{' '}
-                        {(fingerprint.byteLength / 1024).toFixed(0)} KB, via {fingerprint.fetchedVia === 'proxy' ? 'proxy do servidor' : fingerprint.fetchedVia === 'inline' ? 'dados locais' : 'download direto'}).
-                        Compare duas imagens pela distancia de Hamming: ate 5 bits indica a mesma imagem.
-                      </p>
-                    )}
-                    {fingerprintError && <p className="text-[10px] text-amber-300/90">Impressao digital no navegador: {fingerprintError}</p>}
+                    {fingerprintError && <p className="text-[10px] text-amber-300/90">Não foi possível calcular a impressão digital no navegador: {fingerprintError}</p>}
 
                     {palette.length > 0 && (
                       <div className="pt-2 border-t border-white/10 space-y-1.5">
                         <div className="flex items-center justify-between text-[11px] text-zinc-400">
                           <span className="flex items-center gap-1">
-                            <Palette className="w-3.5 h-3.5" /> Paleta {paletteLabel}
+                            <Palette className="w-3.5 h-3.5" aria-hidden="true" /> Paleta de cores {paletteLabel}
                           </span>
                           <span className="text-[10px] font-mono">{copiedHex ? `Copiado: ${copiedHex}` : 'Clique para copiar'}</span>
                         </div>
@@ -879,16 +912,17 @@ export const NexusUnifiedDossierModal: React.FC<NexusUnifiedDossierModalProps> =
 
                   <div className="p-4 rounded-xl bg-zinc-900/60 border border-white/10 space-y-2.5">
                     <span className="text-xs font-bold text-white flex items-center gap-1.5">
-                      <Link2 className="w-4 h-4" /> Adicionar fonte para raspagem
+                      <Link2 className="w-4 h-4" aria-hidden="true" /> Adicionar página
                     </span>
                     <p className="text-xs text-zinc-400">
-                      Cole a URL de uma pagina onde a imagem aparece (Reddit, blog, forum). Os comentarios encontrados entram no dossie com a origem indicada.
+                      Cole o endereço de uma página onde a imagem aparece (Reddit, blog, fórum). Os comentários encontrados entram no dossiê com a origem indicada.
                     </p>
                     <div className="flex gap-2">
                       <input
                         type="url"
                         value={newSourceUrl}
                         onChange={(e) => setNewSourceUrl(e.target.value)}
+                        aria-label="Endereço da página"
                         placeholder="https://..."
                         className="flex-1 px-3 py-2 bg-zinc-950 border border-white/15 rounded-lg text-xs text-white placeholder-zinc-500 focus:outline-none focus:border-white"
                         onKeyDown={(e) => e.key === 'Enter' && handleAddSourceUrl()}
@@ -898,8 +932,8 @@ export const NexusUnifiedDossierModal: React.FC<NexusUnifiedDossierModalProps> =
                         disabled={scrapingSource || !newSourceUrl.trim()}
                         className="px-4 py-2 rounded-lg bg-white hover:bg-zinc-200 text-black font-semibold text-xs flex items-center gap-1.5 disabled:opacity-50 shrink-0 cursor-pointer"
                       >
-                        {scrapingSource ? <RefreshCw className="w-3.5 h-3.5 animate-spin" /> : <Plus className="w-3.5 h-3.5" />}
-                        <span>{scrapingSource ? 'Raspando...' : 'Adicionar'}</span>
+                        {scrapingSource ? <RefreshCw className="w-3.5 h-3.5 animate-spin" aria-hidden="true" /> : <Plus className="w-3.5 h-3.5" aria-hidden="true" />}
+                        <span>{scrapingSource ? 'Lendo página...' : 'Adicionar'}</span>
                       </button>
                     </div>
                     {(dossier.scrapedSources || []).length > 0 && (
@@ -908,7 +942,7 @@ export const NexusUnifiedDossierModal: React.FC<NexusUnifiedDossierModalProps> =
                           <li key={s.url} className="text-[11px] flex items-center justify-between gap-2">
                             <span className="truncate text-zinc-300">{s.title || s.url}</span>
                             <span className={`font-mono shrink-0 ${s.status === 'failed' ? 'text-red-300' : 'text-zinc-400'}`}>
-                              {s.status === 'failed' ? `falhou: ${s.error}` : `${s.commentsCount} coment.`}
+                              {s.status === 'failed' ? `não foi possível ler: ${s.error}` : `${s.commentsCount} comentário(s)`}
                             </span>
                           </li>
                         ))}
@@ -923,7 +957,7 @@ export const NexusUnifiedDossierModal: React.FC<NexusUnifiedDossierModalProps> =
                 <div className="space-y-4">
                   <div className="p-4 rounded-xl bg-zinc-900/80 border border-white/20 space-y-2.5">
                     <div className="flex items-center justify-between gap-2">
-                      <span className="text-[10px] font-bold uppercase tracking-wider text-white">Entidade</span>
+                      <span className="text-[10px] font-bold text-white">Entidade</span>
                       {dossier.category && (
                         <span className="text-[10px] px-2 py-0.5 rounded-full bg-zinc-800 text-zinc-300 border border-zinc-700">{dossier.category}</span>
                       )}
@@ -954,10 +988,10 @@ export const NexusUnifiedDossierModal: React.FC<NexusUnifiedDossierModalProps> =
 
                   <div className="p-4 rounded-xl bg-zinc-950/70 border border-zinc-800 space-y-3.5">
                     <span className="text-xs font-bold text-white flex items-center gap-1.5">
-                      <Calendar className="w-4 h-4 text-zinc-300" /> Proveniencia
+                      <Calendar className="w-4 h-4 text-zinc-300" aria-hidden="true" /> Histórico da origem
                     </span>
                     {dossier.provenanceTimeline.length === 0 ? (
-                      <p className="text-xs text-zinc-400">Sem eventos com fonte verificavel. Adicione a URL da pagina de origem na aba Busca Reversa.</p>
+                      <p className="text-xs text-zinc-400">Sem eventos com fonte verificável. Adicione o endereço da página de origem na aba Buscar na web.</p>
                     ) : (
                       <div className="relative pl-5 space-y-4 before:absolute before:left-2 before:top-1 before:bottom-1 before:w-[1.5px] before:bg-zinc-800">
                         {dossier.provenanceTimeline.map((step, idx) => (
@@ -978,7 +1012,7 @@ export const NexusUnifiedDossierModal: React.FC<NexusUnifiedDossierModalProps> =
                   {dossier.crossPlatformFootprint.length > 0 && (
                     <div className="p-4 rounded-xl bg-zinc-950/70 border border-zinc-800 space-y-3">
                       <span className="text-xs font-bold text-white flex items-center gap-1.5">
-                        <Globe className="w-4 h-4 text-zinc-300" /> Buscar em outras plataformas
+                        <Globe className="w-4 h-4 text-zinc-300" aria-hidden="true" /> Buscar em outras plataformas
                       </span>
                       <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
                         {dossier.crossPlatformFootprint.map((fp, idx) => (
@@ -990,7 +1024,7 @@ export const NexusUnifiedDossierModal: React.FC<NexusUnifiedDossierModalProps> =
                             className="p-3 rounded-xl bg-zinc-900/70 hover:bg-zinc-800 border border-zinc-800 hover:border-white/30 transition-all group"
                           >
                             <span className="font-semibold text-xs text-zinc-200 group-hover:text-white flex items-center justify-between">
-                              {fp.platform} <ArrowUpRight className="w-3 h-3" />
+                              {fp.platform} <ArrowUpRight className="w-3 h-3" aria-hidden="true" />
                             </span>
                             <p className="text-[11px] text-zinc-400 mt-1">{fp.notes}</p>
                           </a>
@@ -1002,7 +1036,7 @@ export const NexusUnifiedDossierModal: React.FC<NexusUnifiedDossierModalProps> =
                   {dossierV2 && (
                     <div className="p-4 rounded-xl bg-zinc-950/70 border border-zinc-800 space-y-2" data-testid="dossier-tab-v2">
                       <span className="text-xs font-bold text-white flex items-center gap-1.5">
-                        <Archive className="w-4 h-4 text-zinc-300" aria-hidden="true" /> Proveniência e aparições (dossiê v2)
+                        <ScanSearch className="w-4 h-4 text-zinc-300" aria-hidden="true" /> Origem e aparições
                       </span>
                       <DossierV2View dossier={dossierV2} onCopied={handleV2Copied} compact />
                     </div>
@@ -1011,14 +1045,22 @@ export const NexusUnifiedDossierModal: React.FC<NexusUnifiedDossierModalProps> =
                   {unavailable.length > 0 && (
                     <div className="p-4 rounded-xl bg-zinc-950/70 border border-zinc-800 space-y-2">
                       <span className="text-xs font-bold text-white flex items-center gap-1.5">
-                        <AlertCircle className="w-4 h-4 text-zinc-300" /> Limitacoes desta analise
+                        <AlertCircle className="w-4 h-4 text-zinc-300" aria-hidden="true" /> Limitações desta análise
                       </span>
                       <ul className="space-y-1">
-                        {unavailable.map((u, idx) => (
-                          <li key={idx} className="text-[11px] text-zinc-400">
-                            <span className="text-zinc-200 font-semibold">{UNAVAILABLE_LABEL[u.field] || u.field}:</span> {u.reason}
-                          </li>
-                        ))}
+                        {unavailable.map((u, idx) => {
+                          const reason = limitationReasonForUser(u.reason);
+                          return (
+                            <li key={idx} className="text-[11px] text-zinc-400">
+                              <span className="text-zinc-200 font-semibold">{limitationLabel(u.field)}:</span> {reason.text}
+                              {reason.technical && (
+                                <TechnicalDetails>
+                                  <p>{reason.technical}</p>
+                                </TechnicalDetails>
+                              )}
+                            </li>
+                          );
+                        })}
                       </ul>
                     </div>
                   )}
@@ -1032,14 +1074,14 @@ export const NexusUnifiedDossierModal: React.FC<NexusUnifiedDossierModalProps> =
                     <div className="p-4 rounded-xl bg-zinc-900/80 border border-zinc-800 space-y-3">
                       <div className="flex items-center justify-between">
                         <span className="text-xs font-bold text-white flex items-center gap-1.5">
-                          <BarChart3 className="w-4 h-4 text-zinc-300" /> Sintese dos comentarios
+                          <BarChart3 className="w-4 h-4 text-zinc-300" aria-hidden="true" /> Resumo dos comentários
                         </span>
                         {originBadge(dossier.publicSentimentSummary.origin || 'ai-inference')}
                       </div>
                       <p className="text-xs text-zinc-300 leading-relaxed">{dossier.publicSentimentSummary.summaryText}</p>
                       {dossier.publicSentimentSummary.overallTone && (
                         <div className="p-2.5 rounded-lg bg-zinc-950/70 border border-zinc-800 text-xs text-zinc-400 flex items-start gap-2">
-                          <Quote className="w-3.5 h-3.5 text-zinc-300 shrink-0 mt-0.5" />
+                          <Quote className="w-3.5 h-3.5 text-zinc-300 shrink-0 mt-0.5" aria-hidden="true" />
                           <span><strong>Tom:</strong> {dossier.publicSentimentSummary.overallTone}</span>
                         </div>
                       )}
@@ -1061,20 +1103,20 @@ export const NexusUnifiedDossierModal: React.FC<NexusUnifiedDossierModalProps> =
                   {comments.length > 0 ? (
                     <div className="p-4 rounded-xl bg-zinc-950/70 border border-zinc-800 space-y-3">
                       <span className="text-xs font-bold text-white flex items-center gap-1.5">
-                        <MessageSquare className="w-4 h-4 text-zinc-300" /> Comentarios coletados ({comments.length})
+                        <MessageSquare className="w-4 h-4 text-zinc-300" aria-hidden="true" /> Comentários coletados ({comments.length})
                       </span>
                       <div className="space-y-2.5">
                         {comments.map((cmt) => (
                           <div key={cmt.id} className="p-3 rounded-lg bg-zinc-900/80 border border-zinc-800 space-y-1.5">
                             <div className="flex items-center justify-between text-xs gap-2">
                               <div className="flex items-center gap-2 min-w-0">
-                                <span className="font-bold text-zinc-200 truncate">{cmt.author || 'Autor nao identificado'}</span>
+                                <span className="font-bold text-zinc-200 truncate">{cmt.author || 'Autor não identificado'}</span>
                                 <span className="text-zinc-400 font-mono text-[11px] truncate">{cmt.platform}</span>
                               </div>
                               {typeof cmt.relevanceScore === 'number' && (
                                 <span
                                   className="px-2 py-0.5 rounded text-[10px] font-semibold bg-zinc-800 text-zinc-300 border border-zinc-700 shrink-0"
-                                  title="Percentual de termos do titulo/legenda presentes no comentario"
+                                  title="Percentual de termos do título ou legenda presentes no comentário"
                                 >
                                   Termos em comum {cmt.relevanceScore}%
                                 </span>
@@ -1088,14 +1130,14 @@ export const NexusUnifiedDossierModal: React.FC<NexusUnifiedDossierModalProps> =
                     </div>
                   ) : (
                     <div className="p-6 rounded-xl border border-dashed border-zinc-800 text-center text-xs text-zinc-400">
-                      Nenhum comentario real foi coletado. Adicione a URL de uma discussao na aba Busca Reversa.
+                      Nenhum comentário real foi coletado. Adicione o endereço de uma discussão na aba Buscar na web.
                     </div>
                   )}
 
                   {(dossier.audienceProfiles || []).length > 0 && (
                     <div className="p-4 rounded-xl bg-zinc-950/70 border border-zinc-800 space-y-3">
                       <span className="text-xs font-bold text-white flex items-center gap-1.5">
-                        <Users className="w-4 h-4 text-zinc-300" /> Perfis de publico
+                        <Users className="w-4 h-4 text-zinc-300" aria-hidden="true" /> Perfis de público
                       </span>
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                         {dossier.audienceProfiles!.map((aud, idx) => (
@@ -1116,19 +1158,14 @@ export const NexusUnifiedDossierModal: React.FC<NexusUnifiedDossierModalProps> =
         {/* Footer */}
         <div className="p-3 border-t border-zinc-800 bg-zinc-950/90 flex flex-col sm:flex-row items-center justify-between gap-3">
           <div className="flex items-center gap-3 text-xs text-zinc-400">
-            {latency != null && (
-              <div className="flex items-center gap-1.5 bg-zinc-900 px-2 py-1 rounded-lg border border-zinc-800 font-mono text-[11px]" title="Tempo medido desta geracao">
-                <Activity className="w-3 h-3" />
-                <span>{latency} ms</span>
-              </div>
+            {(latency != null || tokenCount != null || dossier?.source) && (
+              <TechnicalDetails>
+                {latency != null && <p className="font-mono">Tempo desta geração: {latency} ms</p>}
+                {tokenCount != null && <p className="font-mono">Tokens informados pelo Gemini: {tokenCount}</p>}
+                {dossier?.source && <p className="font-mono">Origem dos dados: {dossier.source}</p>}
+                {offlineReason && <p>Para ativar o serviço de investigação do Nexus, rode "npm run dev" na pasta do projeto.</p>}
+              </TechnicalDetails>
             )}
-            {tokenCount != null && (
-              <div className="hidden md:flex items-center gap-1.5 bg-zinc-900 px-2 py-1 rounded-lg border border-zinc-800 font-mono text-[11px]" title="Tokens informados pelo Gemini">
-                <Cpu className="w-3 h-3" />
-                <span>{tokenCount} tok</span>
-              </div>
-            )}
-            {dossier?.source && <span className="hidden md:inline font-mono text-[10px] text-zinc-500">{dossier.source}</span>}
           </div>
 
           <div className="flex items-center gap-2 w-full sm:w-auto">
@@ -1137,17 +1174,18 @@ export const NexusUnifiedDossierModal: React.FC<NexusUnifiedDossierModalProps> =
               disabled={loading || !dossier}
               className="flex-1 sm:flex-initial flex items-center justify-center gap-1.5 py-1.5 px-3.5 rounded-lg bg-white hover:bg-zinc-200 text-xs font-bold text-black disabled:opacity-50 cursor-pointer"
             >
-              {copiedMarkdown ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
-              <span>{copiedMarkdown ? 'Copiado' : 'Copiar Dossie'}</span>
+              {copiedMarkdown ? <Check className="w-3.5 h-3.5" aria-hidden="true" /> : <Copy className="w-3.5 h-3.5" aria-hidden="true" />}
+              <span>{copiedMarkdown ? 'Copiado' : 'Copiar relatório'}</span>
             </button>
             <button
               onClick={handleDownloadMarkdown}
               disabled={loading || !dossier}
               className="py-1.5 px-2.5 rounded-lg bg-zinc-900 hover:bg-zinc-800 text-xs font-semibold text-zinc-200 border border-zinc-800 flex items-center gap-1 disabled:opacity-50 cursor-pointer"
-              title="Baixar arquivo .md"
+              title="Baixar relatório (.md)"
+              aria-label="Baixar relatório (.md)"
             >
-              <Download className="w-3.5 h-3.5" />
-              <span>.MD</span>
+              <Download className="w-3.5 h-3.5" aria-hidden="true" />
+              <span>.md</span>
             </button>
             <button
               onClick={onClose}

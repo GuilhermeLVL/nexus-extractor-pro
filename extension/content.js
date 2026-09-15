@@ -202,6 +202,8 @@
     background: linear-gradient(135deg, transparent 50%, rgba(250, 250, 250, 0.8) 50%) !important;
     border-bottom-right-radius: 14px !important;
   `;
+  resizeGrip.title = 'Arraste para redimensionar o painel';
+  resizeGrip.setAttribute('aria-label', 'Arraste para redimensionar o painel');
   container.appendChild(resizeGrip);
 
   // Bottom-left Resize Handle
@@ -217,6 +219,8 @@
     background: linear-gradient(225deg, transparent 50%, rgba(250, 250, 250, 0.8) 50%) !important;
     border-bottom-left-radius: 14px !important;
   `;
+  resizeGripLeft.title = 'Arraste para redimensionar o painel';
+  resizeGripLeft.setAttribute('aria-label', 'Arraste para redimensionar o painel');
   container.appendChild(resizeGripLeft);
 
   // Manual Drag-to-Resize on Corner Grips (Smooth 60FPS)
@@ -297,9 +301,9 @@
     user-select: none !important;
   `;
   sniperCard.innerHTML = `
-    <span id="nexus-sniper-res" style="font-family:monospace; color:#fafafa; font-weight:700;">4K</span>
-    <button id="nexus-sniper-capture-btn" style="background:#fafafa; color:#000; border:none; padding:4px 8px; border-radius:4px; font-size:10px; font-weight:800; cursor:pointer; display:flex; align-items:center; gap:4px;">
-      CAPTURAR
+    <span id="nexus-sniper-res" style="font-family:monospace; color:#fafafa; font-weight:700;"></span>
+    <button id="nexus-sniper-capture-btn" style="background:#fafafa; color:#000; border:none; padding:4px 8px; border-radius:4px; font-size:10px; font-weight:800; cursor:pointer; display:flex; align-items:center; gap:4px;" title="Adicionar ao painel Nexus">
+      Adicionar
     </button>
   `;
 
@@ -1303,7 +1307,7 @@
     beacon.innerHTML = `
       <div style="position:absolute; top:-36px; left:50%; transform:translateX(-50%); background:#000000; color:#ffffff; font-weight:700; font-size:10.5px; font-family:sans-serif; padding:4px 10px; border-radius:6px; border:1px solid rgba(255,255,255,0.25); box-shadow:0 4px 20px rgba(0,0,0,0.8); white-space:nowrap; display:flex; align-items:center; gap:6px; letter-spacing:0.5px;">
         <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-        <span>MÍDIA LOCALIZADA</span>
+        <span>Mídia encontrada</span>
       </div>
     `;
     beacon.style.cssText = `
@@ -1429,7 +1433,10 @@
 
       const resBadge = document.getElementById('nexus-sniper-res');
       if (resBadge) {
-        resBadge.innerText = `${w} × ${h} ${w >= 1920 ? '• 4K' : w >= 1280 ? '• HD' : ''}`;
+        // So dimensoes reais (sem os valores de reserva 300x200 nem rotulos 4K/HD)
+        const realW = target.naturalWidth || target.videoWidth || (target.tagName === 'CANVAS' ? target.width : 0);
+        const realH = target.naturalHeight || target.videoHeight || (target.tagName === 'CANVAS' ? target.height : 0);
+        resBadge.innerText = realW && realH ? `${realW} × ${realH}` : '';
       }
 
       sniperCard.style.top = `${Math.max(10, rect.top + 8)}px`;
@@ -1452,7 +1459,7 @@
         id: idCounter++,
         src,
         type: sniperHoverEl.tagName.toLowerCase() === 'video' ? 'video' : 'img',
-        title: sniperHoverEl.alt || document.title || 'Sniper Captura',
+        title: sniperHoverEl.alt || document.title || 'Mídia escolhida na página',
         titleFromPage: !sniperHoverEl.alt,
         alt: sniperHoverEl.alt || '',
         width: sniperHoverEl.naturalWidth || sniperHoverEl.clientWidth || 400,
@@ -1465,10 +1472,10 @@
       postToDock('NEXUS_SNIPER_CAPTURED', { item });
 
       captureBtn.style.background = '#34d399';
-      captureBtn.innerText = 'SALVO';
+      captureBtn.innerText = 'Adicionado';
       setTimeout(() => {
         captureBtn.style.background = '#fafafa';
-        captureBtn.innerText = 'CAPTURAR';
+        captureBtn.innerText = 'Adicionar';
       }, 1500);
     });
   }
@@ -1518,21 +1525,21 @@
   // Quadro na resolucao nativa. Antes: limitado a 540 px, rotulado "4K" e em falha nao fazia nada.
   function captureNativeFrame(vid) {
     if (!vid.videoWidth || !vid.videoHeight || vid.readyState < 2) {
-      return Promise.resolve({ error: 'O video ainda nao tem quadro carregado.' });
+      return Promise.resolve({ error: 'O vídeo ainda não tem quadro carregado.' });
     }
     const canvas = document.createElement('canvas');
     canvas.width = vid.videoWidth;
     canvas.height = vid.videoHeight;
     const ctx = canvas.getContext('2d');
-    if (!ctx) return Promise.resolve({ error: 'Canvas indisponivel.' });
+    if (!ctx) return Promise.resolve({ error: 'Não foi possível criar a imagem do quadro neste navegador.' });
     ctx.drawImage(vid, 0, 0, canvas.width, canvas.height);
     return new Promise((resolve) => {
       try {
         canvas.toBlob((blob) => {
-          resolve(blob ? { blob, width: canvas.width, height: canvas.height } : { error: 'Falha ao gerar a imagem do quadro.' });
+          resolve(blob ? { blob, width: canvas.width, height: canvas.height } : { error: 'Não foi possível gerar a imagem do quadro.' });
         }, 'image/png');
       } catch {
-        resolve({ error: 'Captura bloqueada pelo site (video de outra origem sem CORS).' });
+        resolve({ error: 'O site não permite salvar este quadro (o vídeo vem de outro site).' });
       }
     });
   }
@@ -1589,18 +1596,18 @@
     trackVideoFps(vid);
     const boostCheck = VideoRules
       ? VideoRules.canBoostAudio(vid.currentSrc || vid.src || '', window.location.origin, vid.getAttribute('crossorigin'))
-      : { ok: false, reason: 'Regras de video indisponiveis' };
+      : { ok: false, reason: 'Controles de vídeo indisponíveis nesta página' };
     const btnStyle = 'background:#18181b; color:#f4f4f5; border:1px solid rgba(255,255,255,0.15); border-radius:4px; padding:2px 6px; cursor:pointer; font-size:10px; font-weight:600;';
 
     hud.innerHTML = `
-      <span style="font-weight:700; color:#ffffff; font-size:10px; margin-right:4px; font-family:monospace; letter-spacing:0.04em;">VIDEO</span>
-      <button id="nx-step-back" style="${btnStyle}" title="Recuar 1 quadro" aria-label="Recuar 1 quadro">&lt; 1f</button>
-      <button id="nx-step-fwd" style="${btnStyle}" title="Avançar 1 quadro" aria-label="Avançar 1 quadro">1f &gt;</button>
-      <button id="nx-speed" style="${btnStyle}" title="Alternar velocidade" aria-label="Alternar velocidade">${vid.playbackRate || 1}x</button>
-      <button id="nx-boost" style="${btnStyle}${boostCheck.ok ? '' : ' opacity:0.45; cursor:not-allowed;'}" ${boostCheck.ok ? '' : 'disabled'} title="${escapeHtml(boostCheck.ok ? 'Aumentar volume via Web Audio (até 300%)' : boostCheck.reason)}" aria-label="${escapeHtml(boostCheck.ok ? 'Aumentar volume' : `Aumentar volume indisponível: ${boostCheck.reason}`)}">VOL 100%</button>
-      <button id="nx-snap" style="background:#ffffff; color:#000000; border:none; border-radius:4px; padding:2px 8px; cursor:pointer; font-size:10px; font-weight:700;" title="Capturar quadro na resolução nativa" aria-label="Capturar quadro na resolução nativa">Frame</button>
-      <button id="nx-pip" style="${btnStyle}" title="Picture-in-Picture" aria-label="Abrir em Picture-in-Picture">PiP</button>
-      <button id="nx-close" style="background:transparent; color:#a1a1aa; border:none; padding:2px 5px; cursor:pointer; font-size:11px;" title="Ocultar" aria-label="Ocultar controles do vídeo">×</button>
+      <span style="font-weight:700; color:#ffffff; font-size:10px; margin-right:4px; font-family:monospace; letter-spacing:0.04em;">Vídeo</span>
+      <button id="nx-step-back" style="${btnStyle}" title="Quadro anterior" aria-label="Quadro anterior">&lsaquo;</button>
+      <button id="nx-step-fwd" style="${btnStyle}" title="Próximo quadro" aria-label="Próximo quadro">&rsaquo;</button>
+      <button id="nx-speed" style="${btnStyle}" title="Mudar velocidade" aria-label="Mudar velocidade">${vid.playbackRate || 1}x</button>
+      <button id="nx-boost" style="${btnStyle}${boostCheck.ok ? '' : ' opacity:0.45; cursor:not-allowed;'}" ${boostCheck.ok ? '' : 'disabled'} title="${escapeHtml(boostCheck.ok ? 'Aumentar volume (até 300%)' : boostCheck.reason)}" aria-label="${escapeHtml(boostCheck.ok ? 'Aumentar volume' : `Aumentar volume indisponível: ${boostCheck.reason}`)}">Volume 100%</button>
+      <button id="nx-snap" style="background:#ffffff; color:#000000; border:none; border-radius:4px; padding:2px 8px; cursor:pointer; font-size:10px; font-weight:700;" title="Baixar quadro no tamanho original" aria-label="Baixar quadro no tamanho original">Quadro</button>
+      <button id="nx-pip" style="${btnStyle}" title="Abrir em janela flutuante" aria-label="Abrir em janela flutuante">Janela flutuante</button>
+      <button id="nx-close" style="background:transparent; color:#a1a1aa; border:none; padding:2px 5px; cursor:pointer; font-size:11px;" title="Fechar controles do vídeo" aria-label="Fechar controles do vídeo">×</button>
       <span id="nx-status" role="status" aria-live="polite" style="font-size:10px; color:#a1a1aa; margin-left:4px;"></span>
     `;
 
@@ -1617,7 +1624,7 @@
       vid.currentTime = VideoRules
         ? VideoRules.stepTime(vid.currentTime, frames, fps, vid.duration)
         : Math.max(0, vid.currentTime + frames / fps);
-      setStatus(`${videoFpsMap.get(vid) ? `${fps} fps medidos` : '30 fps (nao medido)'}`);
+      setStatus(`${videoFpsMap.get(vid) ? `${fps} fps medidos` : '30 fps (estimado)'}`);
     };
     hud.querySelector('#nx-step-back').onclick = (e) => {
       e.stopPropagation();
@@ -1661,7 +1668,7 @@
         else if (currBoost === 2.0) currBoost = 3.0;
         else currBoost = 1.0;
         nodeData.gain.gain.value = currBoost;
-        boostBtn.innerText = `VOL ${Math.round(currBoost * 100)}%`;
+        boostBtn.innerText = `Volume ${Math.round(currBoost * 100)}%`;
         boostBtn.style.color = currBoost > 1.0 ? '#ffffff' : '#a1a1aa';
       } catch (err) {
         console.warn('Audio booster aviso:', err);
@@ -2157,10 +2164,10 @@
         const looksBlocked =
           /captcha|challenge|cf_chl|verify|login|signin|entrar/i.test(`${currentUrl} ${document.title}`) || bodyTextLength < 120;
         emptyReason = method === 'selection'
-          ? 'Nenhum texto selecionado na pagina'
+          ? 'Nenhum texto selecionado na página'
           : looksBlocked
-            ? 'A pagina parece ser uma verificacao anti-robo ou exige login: nenhum texto legivel foi encontrado'
-            : 'Nenhum paragrafo legivel encontrado na pagina';
+            ? 'A página parece ser uma verificação anti-robô ou exige login: nenhum texto legível foi encontrado'
+            : 'Nenhum parágrafo legível encontrado na página';
       }
 
       return {
@@ -2353,7 +2360,7 @@
         if (!target) {
           postToDock('NEXUS_COMPUTED_STYLES', {
             requestId: data.requestId,
-            error: 'O elemento nao esta mais na pagina (removido ou re-renderizado).',
+            error: 'A mídia não está mais na página (o site a removeu ou recarregou).',
           });
           break;
         }
@@ -2476,7 +2483,7 @@
     trigger.type = 'button';
     trigger.className = 'nexus-inline-trigger-btn';
     trigger.setAttribute('aria-label', 'Ações do Nexus para esta mídia');
-    trigger.title = 'Ações do Nexus (Alt+clique para recortar)';
+    trigger.title = 'Ações do Nexus para esta mídia (Alt+clique para recortar)';
     trigger.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15 9 22 12 15 15 12 22 9 15 2 12 9 9 12 2"></polygon></svg>';
 
     const bar = document.createElement('div');
@@ -2484,7 +2491,7 @@
     bar.setAttribute('role', 'toolbar');
     bar.setAttribute('aria-label', 'Ações do Nexus');
 
-    bar.appendChild(makeHoverAction('Salvar', '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>', (el) => {
+    bar.appendChild(makeHoverAction('Baixar', '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>', (el) => {
       const src = el.currentSrc || el.src;
       if (!src) return;
       if (el.tagName === 'VIDEO' && (!src.startsWith('http') || src.startsWith('blob:'))) {
@@ -2494,7 +2501,7 @@
           canvas.height = el.videoHeight || 720;
           canvas.getContext('2d').drawImage(el, 0, 0, canvas.width, canvas.height);
           canvas.toBlob((blob) => {
-            if (!blob) return showInlineToast(box, 'Este vídeo não permite salvar o quadro.');
+            if (!blob) return showInlineToast(box, 'Este vídeo não permite baixar o quadro.');
             const url = URL.createObjectURL(blob);
             const a = document.createElement('a');
             a.href = url;
@@ -2503,10 +2510,10 @@
             a.click();
             a.remove();
             setTimeout(() => URL.revokeObjectURL(url), 10000);
-            showInlineToast(box, 'Quadro do vídeo salvo');
+            showInlineToast(box, 'Quadro do vídeo baixado');
           }, 'image/png');
         } catch {
-          showInlineToast(box, 'Este vídeo não permite salvar o quadro.');
+          showInlineToast(box, 'Este vídeo não permite baixar o quadro.');
         }
         return;
       }
@@ -2549,6 +2556,7 @@
     close.type = 'button';
     close.className = 'nexus-inline-close-btn';
     close.setAttribute('aria-label', 'Fechar ações');
+    close.title = 'Fechar ações';
     close.innerHTML = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>';
     close.addEventListener('click', (e) => {
       e.stopPropagation();
@@ -2801,9 +2809,9 @@
     hint.className = 'nexus-lens-hint';
     hint.innerHTML = `
       <span class="nexus-lens-hint-dot"></span>
-      <span>Nexus Lens: Arraste para recortar imagem ou vídeo</span>
-      <span style="font-size: 11px; opacity: 0.8; margin-left: 6px; color: #a1a1aa;">(<kbd style="background:rgba(255,255,255,0.2);padding:1px 5px;border-radius:4px;color:#fff;">Esc</kbd> ou <strong>Botão Direito</strong> para sair)</span>
-      <button id="nexus-lens-exit-btn" style="background: rgba(255,255,255,0.1); border: none; color: #fff; cursor: pointer; font-size: 11px; margin-left: 8px; padding: 3px 8px; border-radius: 6px; font-family: monospace;" title="Sair do Nexus Lens">ESC</button>
+      <span>Arraste para recortar uma área</span>
+      <span style="font-size: 11px; opacity: 0.8; margin-left: 6px; color: #a1a1aa;">(<kbd style="background:rgba(255,255,255,0.2);padding:1px 5px;border-radius:4px;color:#fff;">Esc</kbd> ou <strong>botão direito</strong> para sair)</span>
+      <button id="nexus-lens-exit-btn" style="background: rgba(255,255,255,0.1); border: none; color: #fff; cursor: pointer; font-size: 11px; margin-left: 8px; padding: 3px 8px; border-radius: 6px; font-family: monospace;" title="Sair do recorte" aria-label="Sair do recorte">Sair</button>
     `;
     overlay.appendChild(hint);
 
@@ -2956,7 +2964,7 @@
     // 1. Copiar Imagem (com ícone SVG)
     const copyBtn = document.createElement('button');
     copyBtn.className = 'nexus-btn';
-    copyBtn.title = 'Copiar recorte para área de transferência';
+    copyBtn.title = 'Copiar recorte';
     copyBtn.innerHTML = `
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
       <span>Copiar</span>
@@ -2971,14 +2979,14 @@
             const res = await fetch(targetUrl);
             const blob = await res.blob();
             await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]);
-            showLensToast('Recorte copiado para a área de transferência!');
+            showLensToast('Recorte copiado.');
           } else {
             await navigator.clipboard.writeText(targetUrl);
-            showLensToast('Link da mídia copiado!');
+            showLensToast('Link da mídia copiado.');
           }
         } catch {
           await navigator.clipboard.writeText(targetUrl);
-          showLensToast('Link copiado para a área de transferência!');
+          showLensToast('Link copiado.');
         }
       } else {
         showLensToast('Nenhuma imagem detectada no recorte.');
@@ -2988,10 +2996,10 @@
     // 2. Salvar Recorte (com ícone SVG)
     const saveBtn = document.createElement('button');
     saveBtn.className = 'nexus-btn';
-    saveBtn.title = 'Baixar recorte em alta qualidade PNG';
+    saveBtn.title = 'Baixar recorte em PNG';
     saveBtn.innerHTML = `
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-      <span>Salvar</span>
+      <span>Baixar</span>
     `;
     saveBtn.onclick = (e) => {
       e.stopPropagation();
@@ -3005,19 +3013,19 @@
         document.body.appendChild(a);
         a.click();
         a.remove();
-        showLensToast('Download do recorte iniciado!');
+        showLensToast('Download do recorte iniciado.');
       } else {
-        showLensToast('Nenhuma imagem para salvar.');
+        showLensToast('Nenhuma imagem para baixar.');
       }
     };
 
     // 3. Investigar Origem (Dossiê OSINT - Botão Primário com ícone SVG Sparkles)
     const dossierBtn = document.createElement('button');
     dossierBtn.className = 'nexus-btn nexus-btn-primary';
-    dossierBtn.title = 'Investigar Origem, Primeira Aparição e Dossiê Visual Completo';
+    dossierBtn.title = 'Descobrir onde esta imagem aparece e desde quando';
     dossierBtn.innerHTML = `
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg>
-      <span>Investigar Origem</span>
+      <span>Descobrir origem</span>
     `;
     dossierBtn.onclick = (e) => {
       e.stopPropagation();
@@ -3029,10 +3037,10 @@
     // 4. Google Lens Web Automatizado (copia o recorte e redireciona direto)
     const lensBtn = document.createElement('button');
     lensBtn.className = 'nexus-btn';
-    lensBtn.title = 'Pesquisar diretamente no Google Lens Web';
+    lensBtn.title = 'Buscar este recorte no Google Lens';
     lensBtn.innerHTML = `
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/><line x1="21.17" y1="8" x2="12" y2="8"/><line x1="3.95" y1="6.06" x2="8.54" y2="14"/><line x1="10.88" y1="21.94" x2="15.46" y2="14"/></svg>
-      <span>Lens</span>
+      <span>Buscar no Google Lens</span>
     `;
     lensBtn.onclick = async (e) => {
       e.stopPropagation();
@@ -3042,7 +3050,7 @@
       // Se for URL pública, abre via uploadbyurl
       if (targetUrl && targetUrl.startsWith('http') && !targetUrl.includes('blob:')) {
         window.open('https://lens.google.com/uploadbyurl?url=' + encodeURIComponent(targetUrl), '_blank');
-        showLensToast('Pesquisando no Google Lens...');
+        showLensToast('Abrindo o Google Lens...');
       } else {
         // Se for recorte local Canvas, copia imagem para clipboard e abre Lens
         try {
@@ -3053,14 +3061,15 @@
           }
         } catch {}
         window.open('https://lens.google.com/', '_blank');
-        showLensToast('Recorte copiado! Pressione Ctrl+V no Google Lens para colar.');
+        showLensToast('Recorte copiado. No Google Lens, cole com Ctrl+V.');
       }
     };
 
     // 5. Fechar Recorte (ícone SVG X)
     const closeBtn = document.createElement('button');
     closeBtn.className = 'nexus-btn nexus-btn-icon';
-    closeBtn.title = 'Fechar Recorte';
+    closeBtn.title = 'Fechar recorte';
+    closeBtn.setAttribute('aria-label', 'Fechar recorte');
     closeBtn.innerHTML = `
       <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
     `;
@@ -3205,7 +3214,7 @@
     const wrapper = shadow.getElementById('nexus-lens-root-wrapper');
     wrapper.innerHTML = '';
 
-    const dims = box ? `${Math.round(box.width)}x${Math.round(box.height)}px` : 'Nativo';
+    const dims = box ? `${Math.round(box.width)}x${Math.round(box.height)}px` : 'Tamanho original';
 
     const panel = document.createElement('div');
     panel.className = 'nexus-side-panel';
@@ -3217,11 +3226,11 @@
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
           </div>
           <div>
-            <div style="font-size: 13.5px; font-weight: 700; color: #fff; letter-spacing: -0.01em;">Nexus Lens OSINT</div>
-            <div style="font-size: 10.5px; color: #a1a1aa;">Dossiê de Origem e Linha do Tempo</div>
+            <div style="font-size: 13.5px; font-weight: 700; color: #fff; letter-spacing: -0.01em;">Origem da imagem</div>
+            <div style="font-size: 10.5px; color: #a1a1aa;">Onde a imagem aparece e desde quando</div>
           </div>
         </div>
-        <button id="nexus-panel-close" style="background: transparent; border: none; color: #a1a1aa; font-size: 18px; cursor: pointer; padding: 4px 8px; border-radius: 6px; display: flex; align-items: center; justify-content: center;" title="Fechar Painel">
+        <button id="nexus-panel-close" style="background: transparent; border: none; color: #a1a1aa; font-size: 18px; cursor: pointer; padding: 4px 8px; border-radius: 6px; display: flex; align-items: center; justify-content: center;" title="Fechar painel" aria-label="Fechar painel">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
         </button>
       </div>
@@ -3233,8 +3242,8 @@
           <img src="${escapeHtml(dataUrl || '')}" style="width: 72px; height: 72px; object-fit: cover; border-radius: 8px; border: 1px solid rgba(250, 250, 250, 0.3);" />
           <div>
             <div style="font-size: 10px; font-family: monospace; background: rgba(250, 250, 250, 0.15); color: #fafafa; display: inline-block; padding: 2px 7px; border-radius: 4px; margin-bottom: 4px; border: 1px solid rgba(250, 250, 250, 0.3); font-weight: 600;">${escapeHtml(dims)}</div>
-            <div style="font-size: 12.5px; font-weight: 700; color: #f4f4f5;">Recorte de Tela Inspecionado</div>
-            <div style="font-size: 11px; color: #a1a1aa;">Captura local da região selecionada</div>
+            <div style="font-size: 12.5px; font-weight: 700; color: #f4f4f5;">Recorte da tela</div>
+            <div style="font-size: 11px; color: #a1a1aa;">Área selecionada nesta página</div>
           </div>
         </div>
 
@@ -3243,8 +3252,8 @@
           <div style="display: flex; justify-content: center; margin-bottom: 12px;">
             <svg class="nexus-spinner" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fafafa" stroke-width="2.5" stroke-linecap="round"><path d="M21 12a9 9 0 1 1-6.219-8.56"/></svg>
           </div>
-          <div style="font-weight: 600; color: #e4e4e7; font-size: 13px;">Investigando proveniência e histórico...</div>
-          <div style="font-size: 11px; color: #71717a; margin-top: 4px;">Consultando o servidor Nexus local (localhost:3008)</div>
+          <div style="font-weight: 600; color: #e4e4e7; font-size: 13px;">Procurando a origem da imagem...</div>
+          <div style="font-size: 11px; color: #71717a; margin-top: 4px;">Consultando o serviço do Nexus...</div>
         </div>
       </div>
 
@@ -3252,9 +3261,9 @@
       <div style="padding: 12px 16px; border-top: 1px solid rgba(255,255,255,0.1); background: rgba(0,0,0,0.4); display: flex; gap: 8px;">
         <button id="nexus-copy-markdown" style="flex: 1; padding: 9px; border-radius: 8px; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15); color: #fff; font-size: 12px; font-weight: 600; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px; transition: all 0.15s ease;">
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
-          <span id="nexus-copy-text">Copiar Dossiê</span>
+          <span id="nexus-copy-text">Copiar resultado</span>
         </button>
-        <button id="nexus-done-btn" style="padding: 9px 20px; border-radius: 8px; background: #27272a; color: #f4f4f5; font-size: 12px; font-weight: 600; border: 1px solid rgba(255,255,255,0.1); cursor: pointer;">Concluir</button>
+        <button id="nexus-done-btn" style="padding: 9px 20px; border-radius: 8px; background: #27272a; color: #f4f4f5; font-size: 12px; font-weight: 600; border: 1px solid rgba(255,255,255,0.1); cursor: pointer;">Fechar</button>
       </div>
     `;
 
@@ -3266,15 +3275,15 @@
       const btn = e.target && e.target.closest ? e.target.closest('[data-nexus-upload-search]') : null;
       if (!btn) return;
       btn.disabled = true;
-      btn.textContent = 'Preparando upload...';
+      btn.textContent = 'Preparando o envio...';
       const isData = typeof dataUrl === 'string' && dataUrl.startsWith('data:');
       chrome.runtime.sendMessage(
         { action: 'START_UPLOAD_REVERSE_SEARCH', ...(isData ? { dataUrl } : { imageUrl: dataUrl }) },
         (res) => {
-          const err = chrome.runtime.lastError?.message || (!res?.success ? res?.error || 'falha desconhecida' : '');
+          const err = chrome.runtime.lastError?.message || (!res?.success ? res?.error || 'erro desconhecido' : '');
           btn.textContent = err
-            ? `Falha: ${err}`
-            : `Abertas ${res.engines.length} abas de busca. A imagem sera inserida no campo de upload de cada site; alguns (ex.: Lenso) exigem aceitar os termos antes de buscar.`;
+            ? `Não foi possível enviar a imagem: ${err}`
+            : `${res.engines.length} abas de busca abertas. A imagem será colocada no campo de envio de cada site; alguns (como o Lenso) pedem para aceitar os termos antes de buscar.`;
           btn.disabled = false;
         }
       );
@@ -3319,12 +3328,12 @@
 
     if (!response || !response.success || !response.data || typeof response.data !== 'object') {
       const code = response?.code || 'NO_RESPONSE';
-      const reason = response?.error || 'Nenhuma resposta do serviço de investigação.';
+      const reason = response?.error || 'O serviço do Nexus não respondeu.';
       bodyEl.innerHTML = `
         <div style="padding: 14px; border-radius: 12px; background: rgba(239, 68, 68, 0.08); border: 1px solid rgba(239, 68, 68, 0.4); margin-bottom: 12px;">
-          <div style="font-size: 10px; font-weight: 700; color: #f87171; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 6px;">Investigação indisponível</div>
+          <div style="font-size: 11px; font-weight: 700; color: #f87171; margin-bottom: 6px;">Não foi possível descobrir a origem</div>
           <div style="font-size: 12.5px; color: #fafafa; line-height: 1.45; margin-bottom: 6px;">${escapeHtml(reason)}</div>
-          <div style="font-size: 10px; font-family: monospace; color: #f87171;">Código: ${escapeHtml(code)}${response?.status ? ` · HTTP ${escapeHtml(response.status)}` : ''}</div>
+          <div style="font-size: 10px; font-family: monospace; color: #f87171;">Detalhes técnicos: ${escapeHtml(code)}${response?.status ? ` · HTTP ${escapeHtml(response.status)}` : ''}</div>
           <div style="font-size: 11px; color: #d4d4d8; margin-top: 8px; line-height: 1.4;">Nenhum dado foi gerado localmente. Somente as dimensões do recorte (${escapeHtml(dims)}) são conhecidas.</div>
         </div>
         ${renderReverseSearchSection(reverseLinks)}
@@ -3360,7 +3369,7 @@
     const entitySection = (dossierData.entityName || dossierData.contextSummary || dossierData.category) ? `
       <div style="padding: 14px; border-radius: 12px; background: rgba(250, 250, 250, 0.06); border: 1px solid rgba(250, 250, 250, 0.35); margin-bottom: 12px;">
         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; gap: 8px;">
-          <span style="font-size: 10px; font-weight: 700; color: #fafafa; text-transform: uppercase; letter-spacing: 0.04em;">Entidade</span>
+          <span style="font-size: 11px; font-weight: 700; color: #fafafa;">Entidade</span>
           ${dossierData.category ? `<span style="font-size: 9.5px; padding: 2px 7px; border-radius: 4px; background: rgba(250, 250, 250, 0.15); color: #fafafa;">${escapeHtml(dossierData.category)}</span>` : ''}
         </div>
         ${dossierData.entityName ? `<div style="font-size: 14px; font-weight: 700; color: #ffffff; margin-bottom: 6px; line-height: 1.3;">${escapeHtml(dossierData.entityName)}</div>` : ''}
@@ -3371,7 +3380,7 @@
     const timelineSection = timeline.length > 0 ? `
       <div style="padding: 14px; border-radius: 12px; background: rgba(15, 23, 42, 0.6); border: 1px solid rgba(255,255,255,0.07); margin-bottom: 12px;">
         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; gap: 8px;">
-          <span style="font-size: 11px; font-weight: 700; color: #fbbf24;">Linha do Tempo</span>
+          <span style="font-size: 11px; font-weight: 700; color: #fbbf24;">Linha do tempo</span>
           ${dossierData.earliestDateEstimate ? `<span style="font-size: 9px; padding: 2px 6px; border-radius: 4px; background: rgba(251, 191, 36, 0.18); color: #fbbf24; font-weight: 600;">${escapeHtml(dossierData.earliestDateEstimate)}</span>` : ''}
         </div>
         <div style="display: flex; flex-direction: column; gap: 8px;">
@@ -3395,7 +3404,7 @@
 
     const footprintSection = footprint.length > 0 ? `
       <div style="padding: 14px; border-radius: 12px; background: rgba(15, 23, 42, 0.6); border: 1px solid rgba(255,255,255,0.07); margin-bottom: 12px;">
-        <div style="font-size: 11px; font-weight: 700; color: #fafafa; margin-bottom: 8px;">Presença em Plataformas</div>
+        <div style="font-size: 11px; font-weight: 700; color: #fafafa; margin-bottom: 8px;">Presença em plataformas</div>
         <div style="display: flex; flex-direction: column; gap: 6px;">
           ${footprint.map((f) => {
             const item = f && typeof f === 'object' ? f : {};
@@ -3412,7 +3421,7 @@
 
     const commentsSection = comments.length > 0 ? `
       <div style="padding: 14px; border-radius: 12px; background: rgba(15, 23, 42, 0.6); border: 1px solid rgba(255,255,255,0.07); margin-bottom: 12px;">
-        <div style="font-size: 11px; font-weight: 700; color: #d4d4d8; margin-bottom: 8px;">Comentários Coletados</div>
+        <div style="font-size: 11px; font-weight: 700; color: #d4d4d8; margin-bottom: 8px;">Comentários coletados</div>
         <div style="display: flex; flex-direction: column; gap: 8px;">
           ${comments.map((c) => {
             const item = c && typeof c === 'object' ? c : { text: c };
@@ -3436,7 +3445,7 @@
       : [];
     const forensicSection = forensicRows.length > 0 ? `
       <div style="padding: 14px; border-radius: 12px; background: rgba(15, 23, 42, 0.6); border: 1px solid rgba(255,255,255,0.07); margin-bottom: 12px;">
-        <div style="font-size: 11px; font-weight: 700; color: #34d399; margin-bottom: 8px;">Metadados Técnicos</div>
+        <div style="font-size: 11px; font-weight: 700; color: #34d399; margin-bottom: 8px;">Detalhes técnicos</div>
         <div style="display: flex; flex-direction: column; gap: 4px;">${forensicRows.join('')}</div>
       </div>` : '';
 
@@ -3451,12 +3460,12 @@
     const hasAnyContent = entitySection || timelineSection || footprintSection || commentsSection || forensicSection;
     const aiBadge = `
       <div style="font-size: 10px; color: #71717a; margin-bottom: 10px;">
-        ${dossierData.aiUsed === true ? 'Análise com modelo de IA habilitada no servidor.' : dossierData.aiUsed === false ? 'Nenhum modelo de IA foi usado nesta resposta.' : ''}
+        ${dossierData.aiUsed === true ? 'Este resultado usou IA no serviço do Nexus.' : dossierData.aiUsed === false ? 'Nenhuma IA foi usada neste resultado.' : ''}
       </div>`;
 
     bodyEl.innerHTML = `
       ${aiBadge}
-      ${hasAnyContent ? '' : `<div style="padding: 12px 14px; border-radius: 12px; background: rgba(15, 23, 42, 0.6); border: 1px solid rgba(255,255,255,0.07); margin-bottom: 12px; font-size: 11.5px; color: #d4d4d8;">O servidor não retornou dados identificáveis para esta imagem.</div>`}
+      ${hasAnyContent ? '' : `<div style="padding: 12px 14px; border-radius: 12px; background: rgba(15, 23, 42, 0.6); border: 1px solid rgba(255,255,255,0.07); margin-bottom: 12px; font-size: 11.5px; color: #d4d4d8;">O serviço do Nexus não encontrou dados sobre esta imagem.</div>`}
       ${entitySection}
       ${timelineSection}
       ${footprintSection}
@@ -3474,10 +3483,10 @@
         try {
           navigator.clipboard.writeText(markdown);
         } catch {}
-        if (copyTxt) copyTxt.textContent = 'Copiado!';
-        showLensToast('Dossiê copiado em Markdown.');
+        if (copyTxt) copyTxt.textContent = 'Copiado';
+        showLensToast('Resultado copiado.');
         setTimeout(() => {
-          if (copyTxt) copyTxt.textContent = 'Copiar Dossiê';
+          if (copyTxt) copyTxt.textContent = 'Copiar resultado';
         }, 2000);
       };
     }
@@ -3516,20 +3525,20 @@
   // Envio do arquivo (funciona tambem para recortes data:, que nao tem URL publica)
   const UPLOAD_SEARCH_BUTTON = `
       <button data-nexus-upload-search style="margin-top: 8px; width: 100%; padding: 8px 10px; border-radius: 8px; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.18); color: #f4f4f5; font-size: 10.5px; font-weight: 600; cursor: pointer;">
-        Enviar arquivo para TinEye, Baidu e Lenso (upload automático)
+        Enviar arquivo para TinEye, Baidu e Lenso
       </button>`;
 
   function renderReverseSearchSection(links) {
     if (!Array.isArray(links) || links.length === 0) {
       return `
       <div style="padding: 12px 14px; border-radius: 12px; background: rgba(15, 23, 42, 0.6); border: 1px solid rgba(255,255,255,0.07); font-size: 10.5px; color: #a1a1aa; line-height: 1.4;">
-        Busca reversa por URL indisponível: o recorte é uma imagem local (data:), sem endereço público. Use o envio por upload.
+        Não dá para buscar na web pelo link: o recorte não tem endereço público. Envie o arquivo pelo botão abaixo.
         ${UPLOAD_SEARCH_BUTTON}
       </div>`;
     }
     return `
       <div style="padding: 14px; border-radius: 12px; background: rgba(15, 23, 42, 0.6); border: 1px solid rgba(255,255,255,0.07);">
-        <div style="font-size: 11px; font-weight: 700; color: #fafafa; margin-bottom: 8px;">Busca Reversa Direta</div>
+        <div style="font-size: 11px; font-weight: 700; color: #fafafa; margin-bottom: 8px;">Buscar na web</div>
         <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 6px;">
           ${links.map((l) => `
           <a href="${escapeHtml(l.url)}" target="_blank" rel="noopener noreferrer" style="padding: 7px 10px; border-radius: 7px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); color: #e4e4e7; font-size: 10.5px; font-weight: 600; text-decoration: none;">${escapeHtml(l.label)}</a>`).join('')}
@@ -3539,7 +3548,7 @@
   }
 
   function buildLensMarkdown(data, dims, imageUrl, unavailable) {
-    const lines = ['### Dossiê Nexus Lens'];
+    const lines = ['### Origem da imagem (Nexus)'];
     if (data.entityName) lines.push(`- **Entidade**: ${data.entityName}`);
     if (data.category) lines.push(`- **Categoria**: ${data.category}`);
     if (data.contextSummary) lines.push(`- **Contexto**: ${data.contextSummary}`);
@@ -4039,7 +4048,7 @@
       btn.textContent = text;
       btn.style.setProperty('background', isError ? '#7f1d1d' : '#064e3b', 'important');
       setTimeout(() => {
-        btn.textContent = 'Nexus: importar resultados';
+        btn.textContent = 'Importar para o Nexus';
         btn.style.setProperty('background', '#09090b', 'important');
       }, 3500);
     };
@@ -4055,8 +4064,8 @@
       const btn = document.createElement('button');
       btn.id = BUTTON_ID;
       btn.type = 'button';
-      btn.textContent = 'Nexus: importar resultados';
-      btn.setAttribute('aria-label', `Importar para o dossie Nexus os links de sites externos desta pagina do ${detected.label}`);
+      btn.textContent = 'Importar para o Nexus';
+      btn.setAttribute('aria-label', `Importar para o Nexus os links de outros sites desta página do ${detected.label}`);
       btn.style.cssText =
         'position:fixed!important;bottom:20px!important;right:20px!important;z-index:2147483646!important;background:#09090b!important;color:#fafafa!important;' +
         'border:1px solid #3f3f46!important;border-radius:8px!important;padding:10px 14px!important;font:600 12px -apple-system,Segoe UI,sans-serif!important;cursor:pointer!important;box-shadow:0 8px 24px rgba(0,0,0,.45)!important;';
@@ -4074,7 +4083,7 @@
         }
         importing = false;
         if (links.length === 0) {
-          flash(btn, 'Nenhum link externo encontrado nesta pagina', true);
+          flash(btn, 'Nenhum link de outro site nesta página', true);
           return;
         }
         chrome.storage.local.get(IMPORT_KEY, (data) => {
@@ -4082,7 +4091,7 @@
           const entry = { engine: current.engine, label: current.label, pageUrl: location.href, links, at: Date.now() };
           chrome.storage.local.set({ [IMPORT_KEY]: [entry, ...history].slice(0, 10) }, () => {
             document.documentElement.setAttribute('data-nexus-imported', String(links.length));
-            flash(btn, `${links.length} link(s) enviados ao painel de proveniencia`, false);
+            flash(btn, `${links.length} ${links.length === 1 ? 'link enviado' : 'links enviados'} para Descobrir origem`, false);
           });
         });
       });
@@ -4161,7 +4170,7 @@
             return;
           }
           await recordResult({ status: 'input-not-found' });
-          showFailure(`campo de upload nao encontrado em ${targetDomain} (o site pode ter mudado ou exigir verificacao). Envie a imagem manualmente.`);
+          showFailure(`Não foi possível enviar a imagem: o campo de envio não foi encontrado em ${targetDomain} (o site pode ter mudado ou pedir uma verificação). Envie a imagem manualmente.`);
           return;
         }
 
@@ -4199,7 +4208,7 @@
         `;
         banner.innerHTML = `
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"/></svg>
-          <span>Nexus: imagem inserida no campo de upload. Confirme o resultado nesta pagina.</span>
+          <span>Imagem enviada. Confira os resultados nesta página.</span>
         `;
         document.body.appendChild(banner);
         setTimeout(() => {
@@ -4209,7 +4218,7 @@
         }, 4500);
       } catch (err) {
         await recordResult({ status: 'error', error: String(err?.message || err) });
-        showFailure(`falha ao inserir a imagem (${err?.message || err}).`);
+        showFailure(`Não foi possível colocar a imagem no campo de envio (${err?.message || err}). Envie a imagem manualmente.`);
       }
     });
   })();

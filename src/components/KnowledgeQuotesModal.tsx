@@ -1,8 +1,7 @@
 import React, { useState, useEffect, useMemo, useRef } from 'react';
-import { 
-  X, Search, Quote, BookmarkCheck, Copy, Check, 
-  Layers, ExternalLink, Sparkles, BookOpen, Share2, 
-  User, RefreshCw, Feather, FileText, ArrowRight
+import {
+  X, Search, Quote, BookmarkCheck, Copy, Check,
+  Layers, BookOpen, Images, Feather, FileText
 } from 'lucide-react';
 import { 
   QuoteItem, PhilosopherProfile, ConceptParallel, 
@@ -103,7 +102,7 @@ export const KnowledgeQuotesModal: React.FC<KnowledgeQuotesModalProps> = ({
       setQuotesList(partial);
       if (partial.length > 0) setSelectedQuote(partial[0]);
       setSearchError(
-        e instanceof Error ? e.message : 'Falha ao consultar fontes remotas de citações.'
+        e instanceof Error ? e.message : 'Não foi possível consultar as fontes on-line de citações. Verifique a conexão e tente de novo.'
       );
     } finally {
       if (requestId === searchRequestRef.current) setIsSearching(false);
@@ -133,22 +132,22 @@ export const KnowledgeQuotesModal: React.FC<KnowledgeQuotesModalProps> = ({
             <div>
               <div className="flex items-center gap-2">
                 <h3 className="text-base font-bold text-white tracking-wide">
-                  Conhecimento Semântico & Harvester de Citações
+                  Citações
                 </h3>
                 <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/30">
                   Wikiquote / Wikidata
                 </span>
               </div>
               <p className="text-xs text-slate-400 mt-0.5">
-                Resolução ontológica de autores, paralelos conceituais e gerador de citações acadêmicas
+                Encontre citações, veja autor e obra e copie a referência formatada
               </p>
             </div>
           </div>
 
-          <button aria-label="Fechar modal"
+          <button aria-label="Fechar"
             onClick={onClose}
             className="p-1.5 rounded-lg hover:bg-slate-800 text-slate-400 hover:text-white transition-colors cursor-pointer"
-            title="Fechar modal"
+            title="Fechar"
           >
             <X className="w-5 h-5" />
           </button>
@@ -157,10 +156,10 @@ export const KnowledgeQuotesModal: React.FC<KnowledgeQuotesModalProps> = ({
         {/* Abas Superiores */}
         <div className="px-5 py-2.5 bg-slate-950 border-b border-slate-800/80 flex items-center gap-2 overflow-x-auto">
           {[
-            { id: 'discovery', label: 'Descoberta & Autor', icon: BookOpen },
-            { id: 'parallels', label: 'Paralelos Conceituais', icon: Layers },
-            { id: 'citations', label: 'Exportação Acadêmica (ABNT/BibTeX)', icon: BookmarkCheck },
-            { id: 'media', label: 'Mídias Relacionadas', icon: Sparkles }
+            { id: 'discovery', label: 'Autor e obra', icon: BookOpen },
+            { id: 'parallels', label: 'Ideias relacionadas', icon: Layers },
+            { id: 'citations', label: 'Referências (ABNT, APA, BibTeX)', icon: BookmarkCheck },
+            { id: 'media', label: 'Mídias relacionadas', icon: Images }
           ].map((tab) => {
             const Icon = tab.icon;
             const isActive = activeTab === tab.id;
@@ -189,7 +188,8 @@ export const KnowledgeQuotesModal: React.FC<KnowledgeQuotesModalProps> = ({
               type="text"
               value={searchQuery}
               onChange={(e) => handleSearch(e.target.value)}
-              placeholder="Digite uma citação, trecho ou autor (ex: Sêneca, Nietzsche, tempo, sorte, liberdade)..."
+              aria-label="Buscar citação, trecho ou autor"
+              placeholder="Busque por citação, trecho ou autor (ex.: Sêneca, Nietzsche, tempo, liberdade)"
               className="flex-1 bg-transparent text-xs text-white placeholder-slate-500 outline-none"
             />
             {isSearching && (
@@ -205,15 +205,15 @@ export const KnowledgeQuotesModal: React.FC<KnowledgeQuotesModalProps> = ({
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
               {/* Lista de Aforismos */}
               <div className="lg:col-span-5 space-y-2 max-h-[460px] overflow-y-auto pr-1">
-                <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400 flex items-center gap-1.5 mb-2">
+                <span className="text-[11px] font-bold text-slate-400 flex items-center gap-1.5 mb-2">
                   <Feather className="w-3.5 h-3.5 text-amber-400" />
-                  {searchedTerm ? 'Resultados' : 'Acervo Canônico'} ({quotesList.length})
+                  {searchedTerm ? 'Resultados' : 'Acervo local'} ({quotesList.length})
                 </span>
 
                 {searchError && (
                   <div role="alert" className="p-2.5 rounded-lg bg-zinc-950/40 border border-zinc-800/60 text-[11px] text-zinc-200 leading-relaxed">
                     {searchError}
-                    {quotesList.length > 0 && ' Exibindo apenas correspondências do acervo local.'}
+                    {quotesList.length > 0 && ' Mostrando só resultados do acervo local.'}
                   </div>
                 )}
 
@@ -264,7 +264,7 @@ export const KnowledgeQuotesModal: React.FC<KnowledgeQuotesModalProps> = ({
                       className="px-2.5 py-1 rounded-md bg-slate-800 hover:bg-slate-700 text-[11px] font-semibold text-slate-200 flex items-center gap-1 transition-colors"
                     >
                       {copiedKey === 'quote-text' ? <Check className="w-3 h-3 text-emerald-400" /> : <Copy className="w-3 h-3 text-amber-400" />}
-                      <span>{copiedKey === 'quote-text' ? 'Copiado!' : 'Copiar Texto'}</span>
+                      <span>{copiedKey === 'quote-text' ? 'Copiado' : 'Copiar citação'}</span>
                     </button>
                   </div>
                   <blockquote className="text-sm font-serif italic text-amber-100/95 leading-relaxed">
@@ -272,7 +272,7 @@ export const KnowledgeQuotesModal: React.FC<KnowledgeQuotesModalProps> = ({
                   </blockquote>
                   <div className="pt-2 border-t border-slate-800/80 flex flex-wrap items-center justify-between text-xs text-slate-400 gap-2">
                     <span className="font-semibold text-white">{selectedQuote.author}</span>
-                    <span className="font-mono text-[11px]">{selectedQuote.work || 'Obra Canônica'} • {selectedQuote.year || 'Histórico'}</span>
+                    <span className="font-mono text-[11px]">{selectedQuote.work || 'Obra não informada'} • {selectedQuote.year || 'Ano não informado'}</span>
                   </div>
                 </div>
 
@@ -324,7 +324,7 @@ export const KnowledgeQuotesModal: React.FC<KnowledgeQuotesModalProps> = ({
 
                       {authorProfile.canonicalWorks && authorProfile.canonicalWorks.length > 0 && (
                         <div className="flex flex-wrap items-center gap-1.5">
-                          <span className="text-[10px] text-slate-400 font-semibold">Obras Magnas:</span>
+                          <span className="text-[10px] text-slate-400 font-semibold">Principais obras:</span>
                           {authorProfile.canonicalWorks.map((work, wIdx) => (
                             <span key={wIdx} className="px-2 py-0.5 rounded bg-slate-950 text-slate-300 text-[10px] border border-slate-800">
                               {work}
@@ -343,7 +343,7 @@ export const KnowledgeQuotesModal: React.FC<KnowledgeQuotesModalProps> = ({
                   </div>
                 ) : (
                   <div className="p-4 rounded-xl bg-slate-900/40 border border-slate-800 text-center py-6 text-slate-400 text-xs">
-                    Perfil ontológico sendo sincronizado via Wikidata para "{selectedQuote.author}".
+                    Buscando dados de "{selectedQuote.author}" no Wikidata...
                   </div>
                 )}
               </div>
@@ -354,12 +354,15 @@ export const KnowledgeQuotesModal: React.FC<KnowledgeQuotesModalProps> = ({
           {activeTab === 'parallels' && (
             <div className="space-y-4">
               <div className="p-3.5 rounded-xl bg-slate-900/50 border border-slate-800 space-y-1">
-                <h4 className="text-xs font-bold text-white flex items-center gap-2">
+                <h4
+                  className="text-xs font-bold text-white flex items-center gap-2"
+                  title="A semelhança é calculada comparando as palavras dos textos (método TF-IDF)"
+                >
                   <Layers className="w-4 h-4 text-zinc-300" />
-                  <span>Motor de Paralelos Filosóficos & Semântica Comparada</span>
+                  <span>Ideias relacionadas</span>
                 </h4>
                 <p className="text-[11px] text-slate-400">
-                  Algoritmo TF-IDF mapeia afinidades conceituais e contrastes dialéticos entre diferentes épocas e escolas de pensamento.
+                  Ideias de outros autores e épocas com palavras parecidas com as desta citação.
                 </p>
               </div>
 
@@ -369,7 +372,7 @@ export const KnowledgeQuotesModal: React.FC<KnowledgeQuotesModalProps> = ({
                     <div className="flex items-center justify-between gap-2">
                       <span className="text-xs font-bold text-zinc-200 truncate">{parallel.concept}</span>
                       <span className="text-[10px] px-2 py-0.5 rounded-full bg-zinc-200/20 text-zinc-200 border border-zinc-200/30 font-mono font-bold shrink-0">
-                        {parallel.similarityScore}% afinidade
+                        {parallel.similarityScore}% de semelhança
                       </span>
                     </div>
                     <p className="text-xs text-slate-300 leading-relaxed">
@@ -381,7 +384,7 @@ export const KnowledgeQuotesModal: React.FC<KnowledgeQuotesModalProps> = ({
                         <span className="text-slate-200 font-medium">{parallel.movement}</span>
                       </div>
                       <div className="flex items-center justify-between text-slate-400">
-                        <span className="text-[10px]">Autores correlatos:</span>
+                        <span className="text-[10px]">Autores relacionados:</span>
                         <span className="text-amber-300 font-semibold truncate max-w-[200px]">{parallel.authors.join(', ')}</span>
                       </div>
                     </div>
@@ -398,10 +401,10 @@ export const KnowledgeQuotesModal: React.FC<KnowledgeQuotesModalProps> = ({
                 <div>
                   <h4 className="text-xs font-bold text-white flex items-center gap-2">
                     <BookmarkCheck className="w-4 h-4 text-amber-400" />
-                    <span>Formatador Acadêmico com 1-Clique</span>
+                    <span>Referências formatadas</span>
                   </h4>
                   <p className="text-[11px] text-slate-400">
-                    Citações normalizadas prontas para teses, artigos e bases de notas de segunda mente.
+                    Copie a referência no formato de que precisa.
                   </p>
                 </div>
                 <button
@@ -409,7 +412,7 @@ export const KnowledgeQuotesModal: React.FC<KnowledgeQuotesModalProps> = ({
                   className="px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs flex items-center gap-1.5 transition-all shadow-md cursor-pointer"
                 >
                   {copiedKey === 'md-all' ? <Check className="w-3.5 h-3.5" /> : <FileText className="w-3.5 h-3.5" />}
-                  <span>{copiedKey === 'md-all' ? 'Nota Copiada!' : 'Copiar Nota Markdown (Obsidian)'}</span>
+                  <span>{copiedKey === 'md-all' ? 'Nota copiada' : 'Copiar nota Markdown'}</span>
                 </button>
               </div>
 
@@ -418,7 +421,7 @@ export const KnowledgeQuotesModal: React.FC<KnowledgeQuotesModalProps> = ({
                 <div className="p-3.5 rounded-xl bg-slate-900/70 border border-slate-800 flex items-center justify-between gap-3">
                   <div className="space-y-1 flex-1 min-w-0">
                     <div className="flex items-center gap-2">
-                      <span className="text-[10px] font-bold text-amber-400 uppercase tracking-wider">Padrão ABNT (NBR 6023)</span>
+                      <span className="text-[10px] font-bold text-amber-400">Padrão ABNT (NBR 6023)</span>
                       <span className="text-[9px] text-slate-500">Brasil</span>
                     </div>
                     <p className="text-xs font-mono text-slate-200 truncate select-all">{citations.abnt}</p>
@@ -436,7 +439,7 @@ export const KnowledgeQuotesModal: React.FC<KnowledgeQuotesModalProps> = ({
                 <div className="p-3.5 rounded-xl bg-slate-900/70 border border-slate-800 flex items-center justify-between gap-3">
                   <div className="space-y-1 flex-1 min-w-0">
                     <div className="flex items-center gap-2">
-                      <span className="text-[10px] font-bold text-amber-400 uppercase tracking-wider">Padrão APA (7ª Edição)</span>
+                      <span className="text-[10px] font-bold text-amber-400">Padrão APA (7ª edição)</span>
                       <span className="text-[9px] text-slate-500">Internacional</span>
                     </div>
                     <p className="text-xs font-mono text-slate-200 truncate select-all">{citations.apa}</p>
@@ -454,7 +457,7 @@ export const KnowledgeQuotesModal: React.FC<KnowledgeQuotesModalProps> = ({
                 <div className="p-3.5 rounded-xl bg-slate-900/70 border border-slate-800 flex items-center justify-between gap-3">
                   <div className="space-y-1 flex-1 min-w-0">
                     <div className="flex items-center gap-2">
-                      <span className="text-[10px] font-bold text-amber-400 uppercase tracking-wider">Chicago Manual of Style</span>
+                      <span className="text-[10px] font-bold text-amber-400">Chicago Manual of Style</span>
                       <span className="text-[9px] text-slate-500">Humanidades</span>
                     </div>
                     <p className="text-xs font-mono text-slate-200 truncate select-all">{citations.chicago}</p>
@@ -472,7 +475,7 @@ export const KnowledgeQuotesModal: React.FC<KnowledgeQuotesModalProps> = ({
                 <div className="p-3.5 rounded-xl bg-slate-900/70 border border-slate-800 flex items-center justify-between gap-3">
                   <div className="space-y-1 flex-1 min-w-0">
                     <div className="flex items-center gap-2">
-                      <span className="text-[10px] font-bold text-amber-400 uppercase tracking-wider">BibTeX (LaTeX)</span>
+                      <span className="text-[10px] font-bold text-amber-400">BibTeX (LaTeX)</span>
                       <span className="text-[9px] text-slate-500">Científico</span>
                     </div>
                     <pre className="text-[11px] font-mono text-slate-300 bg-black/50 p-2 rounded border border-slate-800/80 overflow-x-auto max-h-24">
@@ -493,8 +496,8 @@ export const KnowledgeQuotesModal: React.FC<KnowledgeQuotesModalProps> = ({
                   <div className="p-3.5 rounded-xl bg-slate-900/70 border border-slate-800 flex items-center justify-between gap-3">
                     <div className="space-y-1 flex-1 min-w-0">
                       <div className="flex items-center gap-2">
-                        <span className="text-[10px] font-bold text-zinc-300 uppercase tracking-wider">CSL-JSON (Zotero / Mendeley)</span>
-                        <span className="text-[9px] text-slate-500">Interoperabilidade CSL</span>
+                        <span className="text-[10px] font-bold text-zinc-300">CSL-JSON (Zotero / Mendeley)</span>
+                        <span className="text-[9px] text-slate-500">Gerenciadores de referências</span>
                       </div>
                       <pre className="text-[11px] font-mono text-slate-300 bg-black/50 p-2 rounded border border-slate-800/80 overflow-x-auto max-h-24">
                         {citations.cslJson}
@@ -513,13 +516,13 @@ export const KnowledgeQuotesModal: React.FC<KnowledgeQuotesModalProps> = ({
                 {/* Prévia da Nota Markdown */}
                 <div className="p-3.5 rounded-xl bg-slate-900/70 border border-slate-800 space-y-2">
                   <div className="flex items-center justify-between">
-                    <span className="text-[10px] font-bold text-amber-400 uppercase tracking-wider">Nota Estruturada em Markdown (Obsidian / Notion / Logseq)</span>
+                    <span className="text-[10px] font-bold text-amber-400">Nota em Markdown (Obsidian, Notion, Logseq)</span>
                     <button
                       onClick={() => handleCopy(citations.markdown, 'md-box')}
                       className="text-[11px] text-amber-400 hover:underline flex items-center gap-1"
                     >
                       {copiedKey === 'md-box' ? <Check className="w-3 h-3 text-emerald-400" /> : <Copy className="w-3 h-3" />}
-                      <span>{copiedKey === 'md-box' ? 'Copiado!' : 'Copiar'}</span>
+                      <span>{copiedKey === 'md-box' ? 'Copiado' : 'Copiar nota'}</span>
                     </button>
                   </div>
                   <pre className="text-xs font-mono text-slate-300 bg-black/60 p-3 rounded-lg border border-slate-800/80 whitespace-pre-wrap leading-relaxed">
@@ -536,11 +539,11 @@ export const KnowledgeQuotesModal: React.FC<KnowledgeQuotesModalProps> = ({
               <div className="p-3.5 rounded-xl bg-slate-900/50 border border-slate-800 flex items-center justify-between">
                 <div>
                   <h4 className="text-xs font-bold text-white flex items-center gap-2">
-                    <Sparkles className="w-4 h-4 text-amber-400" />
-                    <span>Conexão Multimodal & Retratos Canônicos</span>
+                    <Images className="w-4 h-4 text-amber-400" />
+                    <span>Mídias relacionadas</span>
                   </h4>
                   <p className="text-[11px] text-slate-400">
-                    Mídias visuais e retratos históricos atrelados ao pensador e suas obras.
+                    Retrato do autor, quando o Wikidata tem um, e a mídia selecionada no Nexus.
                   </p>
                 </div>
               </div>
@@ -561,11 +564,11 @@ export const KnowledgeQuotesModal: React.FC<KnowledgeQuotesModalProps> = ({
                 {associatedMedia && (
                   <div className="rounded-xl overflow-hidden border border-amber-500/30 bg-amber-950/10 space-y-2 p-2">
                     <div className="h-44 rounded-lg overflow-hidden">
-                      <img src={associatedMedia.src} alt={associatedMedia.title || 'Mídia ativa'} className="w-full h-full object-cover" />
+                      <img src={associatedMedia.src} alt={associatedMedia.title || 'Mídia selecionada'} className="w-full h-full object-cover" />
                     </div>
                     <div className="p-1">
-                      <span className="text-xs font-bold text-amber-300 block truncate">{associatedMedia.title || 'Mídia Capturada'}</span>
-                      <span className="text-[10px] text-slate-400 block">Ativo do Nexus Extractor</span>
+                      <span className="text-xs font-bold text-amber-300 block truncate">{associatedMedia.title || 'Mídia sem título'}</span>
+                      <span className="text-[10px] text-slate-400 block">Mídia selecionada</span>
                     </div>
                   </div>
                 )}

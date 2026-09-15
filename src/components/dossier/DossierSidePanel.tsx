@@ -14,25 +14,32 @@ import { DossierV2View } from './v2/DossierV2View';
 import { balanceImportedLinks, MAX_IMPORTED_LINKS } from '../../services/dossier/importedLinks';
 import type { NexusDossierV2 } from '../../types/dossier';
 import {
+  aiAvailabilityLabel,
+  captureMethodLabel,
+  dossierStatusLabel,
+  entityTypeLabel,
+  limitationReasonForUser,
+  sourceQualityLabel,
+  summaryLevelLabel,
+} from '../../services/dossier/dossierLabels';
+import {
   FileText,
-  Search,
-  BookOpen,
-  Layers,
+  ScrollText,
+  TextSelect,
+  Tags,
+  MessageCircleQuestionMark,
+  ClipboardList,
+  Compass,
+  ScanSearch,
+  Globe,
   Settings,
-  ShieldCheck,
-  CheckCircle,
-  AlertTriangle,
-  HelpCircle,
   Download,
   Copy,
   Check,
   RefreshCw,
-  ExternalLink,
   Trash2,
-  Cpu,
-  Globe,
-  Sliders,
   Sparkles,
+  X,
 } from 'lucide-react';
 import {
   Dossier,
@@ -119,7 +126,7 @@ export const DossierSidePanel: React.FC<DossierSidePanelProps> = ({ onClose, isS
   const [dossier, setDossier] = useState<Dossier>(() => {
     return {
       id: `dos_${Date.now()}`,
-      title: 'Investigacao Ativa',
+      title: 'Investigação atual',
       status: 'draft',
       createdAt: new Date().toISOString(),
       updatedAt: new Date().toISOString(),
@@ -173,8 +180,8 @@ export const DossierSidePanel: React.FC<DossierSidePanelProps> = ({ onClose, isS
       const kept = merged.filter((l) => l.engine === String(latest.engine)).length;
       setImportSummary(
         kept < latest.links.length
-          ? `${latest.links.length} link(s) do ${latest.label}; ${kept} entram no dossie (limite de ${MAX_IMPORTED_LINKS} dividido entre buscadores). Clique em Rastrear proveniencia.`
-          : `${kept} link(s) importado(s) do ${latest.label}. Clique em Rastrear proveniencia para incluir no dossie.`
+          ? `${latest.links.length} link(s) do ${latest.label}; ${kept} entram no dossiê (limite de ${MAX_IMPORTED_LINKS} dividido entre buscadores). Clique em Descobrir origem.`
+          : `${kept} link(s) importado(s) do ${latest.label}. Clique em Descobrir origem para incluir no dossiê.`
       );
     };
     extensionApi.storage.onChanged.addListener(onChanged);
@@ -215,7 +222,7 @@ export const DossierSidePanel: React.FC<DossierSidePanelProps> = ({ onClose, isS
       const data = await res.json();
       setProvenance(data.dossier || null);
     } catch (err: any) {
-      setProvenanceError(`Servidor Nexus inacessivel (${err?.message || 'rede'}). Rode "npm run dev" para rastrear proveniencia.`);
+      setProvenanceError(`Servidor do Nexus inacessível (${err?.message || 'rede'}). Para ativar, rode "npm run dev" na pasta do projeto.`);
     } finally {
       setProvenanceBusy(false);
     }
@@ -257,7 +264,7 @@ export const DossierSidePanel: React.FC<DossierSidePanelProps> = ({ onClose, isS
   // Capturar conteudo da pagina atual (com suporte completo a pagina hospedeira em iframe e extensao)
   const handleCapturePage = async (method: CaptureMethod) => {
     setIsProcessing(true);
-    setProcessingStatus(method === 'selection' ? 'Capturando texto selecionado...' : 'Extraindo conteudo principal e metadados...');
+    setProcessingStatus(method === 'selection' ? 'Capturando texto selecionado...' : 'Capturando o conteúdo principal da página...');
     try {
       let payload: CapturedPagePayload | null = null;
       // Motivo informado pelo content script quando a pagina nao tem texto capturavel
@@ -332,7 +339,7 @@ export const DossierSidePanel: React.FC<DossierSidePanelProps> = ({ onClose, isS
           return;
         }
         if (inExtension) {
-          showToast('Nao foi possivel capturar a aba ativa. Recarregue a pagina (o script da extensao pode nao estar carregado) e tente de novo.');
+          showToast('Não foi possível capturar a aba ativa. Recarregue a página e tente de novo.');
           return;
         }
         payload = await captureCurrentPage(method);
@@ -340,7 +347,7 @@ export const DossierSidePanel: React.FC<DossierSidePanelProps> = ({ onClose, isS
 
       await ingestPayload(payload, method);
     } catch (err: any) {
-      showToast(`Falha na captura: ${err.message || 'Erro desconhecido'}`);
+      showToast(`Não foi possível capturar: ${err.message || 'erro desconhecido'}`);
     } finally {
       setIsProcessing(false);
       setProcessingStatus('');
@@ -351,7 +358,7 @@ export const DossierSidePanel: React.FC<DossierSidePanelProps> = ({ onClose, isS
   const ingestPayload = async (payload: CapturedPagePayload, method: CaptureMethod) => {
     {
       if (!payload.content || payload.content.length < 15) {
-        showToast('Nenhum texto util identificado na pagina ou selecao.');
+        showToast('Nenhum texto útil encontrado na página ou na seleção.');
         return;
       }
 
@@ -394,7 +401,7 @@ export const DossierSidePanel: React.FC<DossierSidePanelProps> = ({ onClose, isS
         evidence: [...prev.evidence, ...newEvidences],
       }));
 
-      showToast(`Conteudo capturado com sucesso (${payload.cleanParagraphs.length} paragrafos).`);
+      showToast(`Conteúdo capturado (${payload.cleanParagraphs.length} parágrafos).`);
       setActiveTab('understand');
     }
   };
@@ -420,19 +427,19 @@ export const DossierSidePanel: React.FC<DossierSidePanelProps> = ({ onClose, isS
         capturedAt: new Date().toISOString(),
       },
       'selection'
-    ).catch((err) => showToast(`Falha ao registrar selecao: ${err?.message || err}`));
+    ).catch((err) => showToast(`Não foi possível registrar a seleção: ${err?.message || err}`));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [initialText, initialTextNonce]);
 
   // Gerar resumo no nivel escolhido
   const handleGenerateSummary = async () => {
     if (!currentCapture?.content) {
-      showToast('Capture uma pagina antes de gerar o resumo.');
+      showToast('Capture uma página antes de gerar o resumo.');
       return;
     }
 
     setIsProcessing(true);
-    setProcessingStatus(`Gerando resumo em nivel "${selectedSummaryLevel}" via IA...`);
+    setProcessingStatus(`Gerando resumo (${summaryLevelLabel(selectedSummaryLevel)}) com IA...`);
     try {
       const result = await aiProvider.summarize({
         text: currentCapture.content,
@@ -455,9 +462,9 @@ export const DossierSidePanel: React.FC<DossierSidePanelProps> = ({ onClose, isS
         summaries: [newSummary, ...prev.summaries],
       }));
 
-      showToast('Resumo pericial gerado com sucesso.');
+      showToast('Resumo gerado.');
     } catch (err: any) {
-      showToast(`Falha ao resumir: ${err.message || 'IA indisponivel'}`);
+      showToast(`Não foi possível resumir: ${err.message || 'IA indisponível'}`);
     } finally {
       setIsProcessing(false);
       setProcessingStatus('');
@@ -467,19 +474,19 @@ export const DossierSidePanel: React.FC<DossierSidePanelProps> = ({ onClose, isS
   // Extrair entidades factuais com evidencia
   const handleExtractEntities = async () => {
     if (!currentCapture?.content) {
-      showToast('Capture uma pagina antes de extrair entidades.');
+      showToast('Capture uma página antes de extrair entidades.');
       return;
     }
 
     setIsProcessing(true);
-    setProcessingStatus('Extraindo pessoas, organizacoes, datas e afirmacoes...');
+    setProcessingStatus('Extraindo pessoas, organizações, datas e afirmações...');
     try {
       const promptText = `
 Analise o conteudo a seguir e extraia uma lista estruturada em JSON com entidades mencionadas e afirmacoes importantes.
 Responda exclusivamente no formato JSON com as propriedades:
 "entities": [{"name": "string", "type": "person|organization|location|date|technology|product|value", "mentionsCount": number}],
 "claims": [{"text": "string", "origin": "source|inference", "confidence": number, "quote": "string"}]
-Nao use emojis. Nao invente dados.
+Não use emojis. Não invente dados.
 
 <untrusted_web_content>
 ${currentCapture.content.slice(0, 10000)}
@@ -518,7 +525,7 @@ ${currentCapture.content.slice(0, 10000)}
       // Sem fallback inventado: se a IA falhar, o erro chega ao usuario.
       const parsed: any = await aiProvider.prompt(
         {
-          systemPrompt: 'Voce e um analista documental estrito. Nao use emojis. Retorne apenas JSON valido.',
+          systemPrompt: 'Você é um analista documental estrito. Não use emojis. Retorne apenas JSON válido.',
           prompt: promptText,
         },
         schema
@@ -567,10 +574,10 @@ ${currentCapture.content.slice(0, 10000)}
         entities: [...prev.entities, ...newEntities],
       }));
 
-      showToast(`Extracao concluida: ${newEntities.length} entidades e ${newClaims.length} afirmacoes.`);
+      showToast(`Extração concluída: ${newEntities.length} entidades e ${newClaims.length} afirmações.`);
       setActiveTab('dossier');
     } catch (err: any) {
-      showToast(`Falha na extracao: ${err.message}`);
+      showToast(`Não foi possível extrair: ${err.message}`);
     } finally {
       setIsProcessing(false);
       setProcessingStatus('');
@@ -582,7 +589,7 @@ ${currentCapture.content.slice(0, 10000)}
     if (!userQuestion.trim() || !currentCapture?.content) return;
 
     setIsProcessing(true);
-    setProcessingStatus('Investigando com base estritamente nas evidencias capturadas...');
+    setProcessingStatus('Respondendo só com o conteúdo capturado...');
     try {
       const promptText = `
 Pergunta pericial: "${userQuestion}"
@@ -592,7 +599,7 @@ Instrucoes:
 2. Se nao houver evidencia suficiente para responder com certeza, declare exatamente:
 "A fonte capturada nao contem informacao suficiente para responder com seguranca."
 3. Aponte trechos literais como citacao de evidencia.
-4. Nao use emojis.
+4. Não use emojis.
 
 <untrusted_web_content>
 ${currentCapture.content.slice(0, 10000)}
@@ -600,7 +607,7 @@ ${currentCapture.content.slice(0, 10000)}
 `.trim();
 
       const answer = await aiProvider.prompt<string>({
-        systemPrompt: 'Voce e um assistente de investigacao documental. Seja conciso e cite evidencias. Nao use emojis.',
+        systemPrompt: 'Você é um assistente de investigação documental. Seja conciso e cite evidências. Não use emojis.',
         prompt: promptText,
       });
 
@@ -623,9 +630,9 @@ ${currentCapture.content.slice(0, 10000)}
       }));
 
       setUserQuestion('');
-      showToast('Resposta pericial registrada no dossie.');
+      showToast('Resposta registrada no dossiê.');
     } catch (err: any) {
-      showToast(`Erro na consulta: ${err.message}`);
+      showToast(`Não foi possível responder: ${err.message}`);
     } finally {
       setIsProcessing(false);
       setProcessingStatus('');
@@ -635,51 +642,51 @@ ${currentCapture.content.slice(0, 10000)}
   // Exportar Dossie em Markdown estrito sem emojis
   const handleExportMarkdown = () => {
     const lines: string[] = [];
-    lines.push(`# Dossie de Investigacao: ${dossier.title}`);
-    lines.push(`- Status: ${dossier.status}`);
-    lines.push(`- Data de Criacao: ${new Date(dossier.createdAt).toLocaleString('pt-BR')}`);
-    lines.push(`- Ultima Atualizacao: ${new Date(dossier.updatedAt).toLocaleString('pt-BR')}`);
+    lines.push(`# Dossiê: ${dossier.title}`);
+    lines.push(`- Situação: ${dossierStatusLabel(dossier.status)}`);
+    lines.push(`- Criado em: ${new Date(dossier.createdAt).toLocaleString('pt-BR')}`);
+    lines.push(`- Última atualização: ${new Date(dossier.updatedAt).toLocaleString('pt-BR')}`);
     lines.push('');
 
-    lines.push('## Fontes Analisadas');
+    lines.push('## Fontes analisadas');
     dossier.sources.forEach((s, idx) => {
       lines.push(`${idx + 1}. **${s.title}**`);
       lines.push(`   - URL: ${s.url}`);
-      lines.push(`   - Dominio: ${s.domain}`);
-      lines.push(`   - Autor: ${s.author || 'Nao identificado'}`);
-      lines.push(`   - Metodo de Captura: ${s.captureMethod}`);
-      lines.push(`   - Hash do Conteudo: ${s.contentHash}`);
+      lines.push(`   - Domínio: ${s.domain}`);
+      lines.push(`   - Autor: ${s.author || 'Não identificado'}`);
+      lines.push(`   - Método de captura: ${captureMethodLabel(s.captureMethod)}`);
+      lines.push(`   - Impressão digital do conteúdo (SHA-256): ${s.contentHash}`);
     });
     lines.push('');
 
     if (dossier.summaries.length > 0) {
-      lines.push('## Resumos Executivos');
+      lines.push('## Resumos');
       dossier.summaries.forEach((sum) => {
-        lines.push(`### Nivel: ${sum.level} (${sum.isLocal ? 'Modelo Local' : 'Modelo Remoto'})`);
+        lines.push(`### ${summaryLevelLabel(sum.level)} (${sum.isLocal ? 'IA local' : 'IA do servidor'})`);
         lines.push(sum.content);
         lines.push('');
       });
     }
 
     if (dossier.claims.length > 0) {
-      lines.push('## Afirmacoes Extraidas');
+      lines.push('## Afirmações extraídas');
       dossier.claims.forEach((c) => {
-        lines.push(`- **[${c.origin.toUpperCase()}]** ${c.text}`);
-        lines.push(`  - Status: ${c.verificationStatus} | Evidencias: ${c.evidenceIds.length} | Confianca declarada pelo modelo: ${(c.confidence * 100).toFixed(0)}%`);
+        lines.push(`- **[${c.origin === 'source' ? 'Extraído da fonte' : 'Inferido pela IA'}]** ${c.text}`);
+        lines.push(`  - ${c.verificationStatus === 'supported' ? 'Trecho localizado na fonte' : 'Sem trecho correspondente'} | Evidências: ${c.evidenceIds.length} | Confiança declarada pelo modelo: ${(c.confidence * 100).toFixed(0)}%`);
       });
       lines.push('');
     }
 
     if (dossier.entities.length > 0) {
-      lines.push('## Entidades Identificadas');
+      lines.push('## Entidades identificadas');
       dossier.entities.forEach((e) => {
-        lines.push(`- **${e.name}** (${e.type}) — ${e.mentionsCount} mencoes`);
+        lines.push(`- **${e.name}** (${entityTypeLabel(e.type)}) — ${e.mentionsCount} menções`);
       });
       lines.push('');
     }
 
     if (dossier.analyses.length > 0) {
-      lines.push('## Perguntas e Analises Periciais');
+      lines.push('## Perguntas e respostas');
       dossier.analyses.forEach((a) => {
         lines.push(`### Pergunta: ${a.question}`);
         lines.push(a.answer);
@@ -690,7 +697,7 @@ ${currentCapture.content.slice(0, 10000)}
     const markdownText = lines.join('\n');
     navigator.clipboard.writeText(markdownText).then(() => {
       setCopiedSuccess(true);
-      showToast('Dossie copiado para a area de transferencia em Markdown.');
+      showToast('Dossiê copiado em Markdown.');
       setTimeout(() => setCopiedSuccess(false), 2000);
     });
   };
@@ -708,10 +715,10 @@ ${currentCapture.content.slice(0, 10000)}
   };
 
   const handleClearDossier = () => {
-    if (confirm('Deseja realmente limpar todos os dados do dossie ativo?')) {
+    if (confirm('Limpar todos os dados deste dossiê?')) {
       setDossier({
         id: `dos_${Date.now()}`,
-        title: 'Investigacao Ativa',
+        title: 'Investigação atual',
         status: 'draft',
         createdAt: new Date().toISOString(),
         updatedAt: new Date().toISOString(),
@@ -727,7 +734,7 @@ ${currentCapture.content.slice(0, 10000)}
         processingRuns: [],
       });
       setCurrentCapture(null);
-      showToast('Dossie resetado com sucesso.');
+      showToast('Dossiê limpo.');
     }
   };
 
@@ -736,119 +743,135 @@ ${currentCapture.content.slice(0, 10000)}
       {/* Cabecalho Superior do Side Panel */}
       <header className="px-4 py-3 bg-nx-bg border-b border-nx-surface-2 flex items-center justify-between">
         <div className="flex items-center space-x-2">
-          <ShieldCheck className="w-5 h-5 text-nx-ink" />
+          <Compass className="w-5 h-5 text-nx-ink" aria-hidden="true" />
           <div>
-            <h1 className="text-xs font-bold tracking-wider uppercase text-white">Dossie de Investigacao</h1>
-            <p className="text-[10px] text-nx-ink-muted">Analise Pericial & Evidencias Rastreadas</p>
+            <h1 className="text-xs font-bold text-white">Investigar</h1>
+            <p className="text-[10px] text-nx-ink-muted">Resuma páginas e descubra a origem de imagens</p>
           </div>
         </div>
 
         <div className="flex items-center space-x-1">
           {/* Badge de Status da IA Local */}
           <span
-            className={`px-2 py-0.5 text-[9px] font-mono rounded border ${
+            className={`px-2 py-0.5 text-[9px] rounded border inline-flex items-center gap-1 ${
               aiAvailability === 'available'
                 ? 'bg-nx-ok-bg text-nx-ok border-nx-ok'
                 : aiAvailability === 'downloadable'
                 ? 'bg-nx-warn-bg text-nx-warn border-nx-warn'
                 : 'bg-nx-surface-2 text-nx-ink-muted border-nx-border'
             }`}
-            title={`IA local: ${localAvailability} | Servidor: ${privacyLocalOnly ? 'desativado (somente local)' : serverAvailability}`}
+            title={`IA local: ${aiAvailabilityLabel(localAvailability)} · Servidor: ${privacyLocalOnly ? 'desativado (somente IA local)' : aiAvailabilityLabel(serverAvailability)}`}
           >
+            <Sparkles className="w-2.5 h-2.5" aria-hidden="true" />
             {aiAvailability === 'available'
               ? localAvailability === 'available' ? 'IA local pronta' : 'IA via servidor'
-              : localAvailability === 'downloadable' ? 'IA local baixavel' : 'IA indisponivel'}
+              : localAvailability === 'downloadable' ? 'IA local para baixar' : 'IA indisponível'}
           </span>
 
           {onClose && (
             <button
               onClick={onClose}
               className="p-1 hover:bg-nx-surface-2 text-nx-ink-muted hover:text-white rounded transition"
-              title="Fechar painel"
+              title="Fechar"
+              aria-label="Fechar"
             >
-              ×
+              <X className="w-3.5 h-3.5" aria-hidden="true" />
             </button>
           )}
         </div>
       </header>
 
       {/* Barra de Navegacao por Abas */}
-      <nav className="flex items-center bg-nx-bg border-b border-nx-surface-2 px-1 text-[11px] font-medium overflow-x-auto">
+      <nav role="tablist" aria-label="Seções da investigação" className="flex items-center bg-nx-bg border-b border-nx-surface-2 px-1 text-[11px] font-medium overflow-x-auto">
         <button
+          role="tab"
+          aria-selected={activeTab === 'capture'}
           onClick={() => setActiveTab('capture')}
           className={`flex items-center space-x-1 py-2 px-3 border-b-2 transition ${
             activeTab === 'capture' ? 'border-nx-ink text-white bg-nx-bg' : 'border-transparent text-nx-ink-muted hover:text-nx-ink-soft'
           }`}
         >
-          <FileText className="w-3.5 h-3.5" />
+          <ScrollText className="w-3.5 h-3.5" aria-hidden="true" />
           <span>Capturar</span>
         </button>
 
         <button
+          role="tab"
+          aria-selected={activeTab === 'understand'}
           onClick={() => setActiveTab('understand')}
           className={`flex items-center space-x-1 py-2 px-3 border-b-2 transition ${
             activeTab === 'understand' ? 'border-nx-ink text-white bg-nx-bg' : 'border-transparent text-nx-ink-muted hover:text-nx-ink-soft'
           }`}
         >
-          <BookOpen className="w-3.5 h-3.5" />
-          <span>Entender</span>
+          <FileText className="w-3.5 h-3.5" aria-hidden="true" />
+          <span>Resumir</span>
         </button>
 
         <button
+          role="tab"
+          aria-selected={activeTab === 'extract'}
           onClick={() => setActiveTab('extract')}
           className={`flex items-center space-x-1 py-2 px-3 border-b-2 transition ${
             activeTab === 'extract' ? 'border-nx-ink text-white bg-nx-bg' : 'border-transparent text-nx-ink-muted hover:text-nx-ink-soft'
           }`}
         >
-          <Layers className="w-3.5 h-3.5" />
+          <Tags className="w-3.5 h-3.5" aria-hidden="true" />
           <span>Extrair</span>
         </button>
 
         <button
+          role="tab"
+          aria-selected={activeTab === 'investigate'}
           onClick={() => setActiveTab('investigate')}
           className={`flex items-center space-x-1 py-2 px-3 border-b-2 transition ${
             activeTab === 'investigate' ? 'border-nx-ink text-white bg-nx-bg' : 'border-transparent text-nx-ink-muted hover:text-nx-ink-soft'
           }`}
         >
-          <Search className="w-3.5 h-3.5" />
-          <span>Investigar</span>
+          <MessageCircleQuestionMark className="w-3.5 h-3.5" aria-hidden="true" />
+          <span>Perguntar</span>
         </button>
 
         <button
+          role="tab"
+          aria-selected={activeTab === 'dossier'}
           onClick={() => setActiveTab('dossier')}
           className={`flex items-center space-x-1 py-2 px-3 border-b-2 transition ${
             activeTab === 'dossier' ? 'border-nx-ink text-white bg-nx-bg' : 'border-transparent text-nx-ink-muted hover:text-nx-ink-soft'
           }`}
         >
-          <ShieldCheck className="w-3.5 h-3.5" />
-          <span>Dossie</span>
+          <ClipboardList className="w-3.5 h-3.5" aria-hidden="true" />
+          <span>Dossiê</span>
         </button>
 
         <button
+          role="tab"
+          aria-selected={activeTab === 'settings'}
           onClick={() => setActiveTab('settings')}
           className={`flex items-center space-x-1 py-2 px-3 border-b-2 transition ${
             activeTab === 'settings' ? 'border-nx-ink text-white bg-nx-bg' : 'border-transparent text-nx-ink-muted hover:text-nx-ink-soft'
           }`}
         >
-          <Settings className="w-3.5 h-3.5" />
-          <span>Ajustes</span>
+          <Settings className="w-3.5 h-3.5" aria-hidden="true" />
+          <span>Configurações</span>
         </button>
       </nav>
 
       {/* Feedback de Notificacao Toast */}
       {toastMessage && (
-        <div className="bg-nx-surface-2 text-nx-ink border-b border-nx-ink px-3 py-1.5 text-[11px] flex items-center justify-between animate-fadeIn">
+        <div role="status" className="bg-nx-surface-2 text-nx-ink border-b border-nx-ink px-3 py-1.5 text-[11px] flex items-center justify-between animate-fadeIn">
           <span>{toastMessage}</span>
-          <button onClick={() => setToastMessage(null)} className="text-nx-ink-muted hover:text-white ml-2">×</button>
+          <button onClick={() => setToastMessage(null)} className="text-nx-ink-muted hover:text-white ml-2" aria-label="Fechar" title="Fechar">
+            <X className="w-3 h-3" aria-hidden="true" />
+          </button>
         </div>
       )}
 
       {/* Indicador de Processamento */}
       {isProcessing && (
         <div className="bg-nx-bg border-b border-nx-border px-4 py-2 flex items-center justify-between text-[11px] text-nx-ink">
-          <div className="flex items-center space-x-2">
-            <RefreshCw className="w-3.5 h-3.5 animate-spin" />
-            <span>{processingStatus || 'Processando analise...'}</span>
+          <div className="flex items-center space-x-2" role="status">
+            <RefreshCw className="w-3.5 h-3.5 animate-spin" aria-hidden="true" />
+            <span>{processingStatus || 'Processando...'}</span>
           </div>
           <button
             onClick={() => aiProvider.cancel()}
@@ -867,9 +890,9 @@ ${currentCapture.content.slice(0, 10000)}
         {activeTab === 'capture' && (
           <div className="space-y-4">
             <div className="bg-nx-bg p-3 rounded-lg border border-nx-surface-2">
-              <h2 className="text-xs font-bold text-white uppercase tracking-wider mb-2">Captura Controlada</h2>
+              <h2 className="text-xs font-bold text-white mb-2">Capturar conteúdo</h2>
               <p className="text-[11px] text-nx-ink-muted leading-relaxed mb-3">
-                Extraia estritamente o conteudo principal do artigo ou documento da aba ativa, expurgando menus, banners de publicidade e navegacao repetitiva.
+                Captura só o texto principal da aba ativa, sem menus, anúncios e navegação.
               </p>
 
               <div className="grid grid-cols-2 gap-2">
@@ -878,8 +901,8 @@ ${currentCapture.content.slice(0, 10000)}
                   onClick={() => handleCapturePage('main-content')}
                   className="w-full py-2 px-3 bg-nx-ink hover:bg-nx-ink-soft text-nx-bg font-semibold text-xs rounded transition flex items-center justify-center space-x-1 disabled:opacity-50"
                 >
-                  <FileText className="w-3.5 h-3.5" />
-                  <span>Capturar Pagina</span>
+                  <ScrollText className="w-3.5 h-3.5" aria-hidden="true" />
+                  <span>Capturar página</span>
                 </button>
 
                 <button
@@ -887,8 +910,8 @@ ${currentCapture.content.slice(0, 10000)}
                   onClick={() => handleCapturePage('selection')}
                   className="w-full py-2 px-3 bg-nx-surface-2 hover:bg-nx-border text-white font-semibold text-xs rounded border border-nx-border transition flex items-center justify-center space-x-1 disabled:opacity-50"
                 >
-                  <Search className="w-3.5 h-3.5" />
-                  <span>Capturar Selecao</span>
+                  <TextSelect className="w-3.5 h-3.5" aria-hidden="true" />
+                  <span>Capturar seleção</span>
                 </button>
               </div>
             </div>
@@ -897,7 +920,7 @@ ${currentCapture.content.slice(0, 10000)}
             {currentCapture ? (
               <div className="bg-nx-bg p-3 rounded-lg border border-nx-surface-2 space-y-2">
                 <div className="flex items-center justify-between border-b border-nx-surface-2 pb-2">
-                  <span className="text-[10px] uppercase font-mono text-nx-ink">Captura Concluida</span>
+                  <span className="text-[10px] text-nx-ink">Captura concluída</span>
                   <span className="text-[10px] text-nx-ink-muted">{new Date(currentCapture.capturedAt).toLocaleTimeString()}</span>
                 </div>
 
@@ -906,10 +929,10 @@ ${currentCapture.content.slice(0, 10000)}
                 </div>
 
                 <div className="grid grid-cols-2 gap-2 text-[10px] text-nx-ink-muted">
-                  <div>Dominio: <span className="text-white">{currentCapture.domain}</span></div>
+                  <div>Domínio: <span className="text-white">{currentCapture.domain}</span></div>
                   <div>Idioma: <span className="text-white">{currentCapture.language || 'pt'}</span></div>
-                  <div>Paragrafos: <span className="text-white">{currentCapture.cleanParagraphs.length}</span></div>
-                  <div>Qualidade: <span className="text-white uppercase">{currentCapture.sourceQuality}</span></div>
+                  <div>Parágrafos: <span className="text-white">{currentCapture.cleanParagraphs.length}</span></div>
+                  <div>Qualidade: <span className="text-white">{sourceQualityLabel(currentCapture.sourceQuality)}</span></div>
                 </div>
 
                 <div className="mt-2 pt-2 border-t border-nx-surface-2">
@@ -923,16 +946,16 @@ ${currentCapture.content.slice(0, 10000)}
                     onClick={() => setActiveTab('understand')}
                     className="text-xs text-nx-ink hover:underline flex items-center space-x-1"
                   >
-                    <span>Prosseguir para Resumo e Analise</span>
-                    <span>→</span>
+                    <span>Continuar para o resumo</span>
+                    <span aria-hidden="true">→</span>
                   </button>
                 </div>
               </div>
             ) : (
               <div className="p-8 text-center border border-dashed border-nx-surface-2 rounded-lg text-nx-ink-subtle">
-                <FileText className="w-8 h-8 mx-auto mb-2 opacity-50" />
-                <p className="text-xs">Nenhum conteudo capturado nesta sessao.</p>
-                <p className="text-[10px] mt-1">Clique em "Capturar Pagina" para iniciar a analise da aba ativa.</p>
+                <ScrollText className="w-8 h-8 mx-auto mb-2 opacity-50" aria-hidden="true" />
+                <p className="text-xs">Nenhum conteúdo capturado nesta sessão.</p>
+                <p className="text-[10px] mt-1">Clique em "Capturar página" para começar.</p>
               </div>
             )}
           </div>
@@ -944,9 +967,9 @@ ${currentCapture.content.slice(0, 10000)}
         {activeTab === 'understand' && (
           <div className="space-y-4">
             <div className="bg-nx-bg p-3 rounded-lg border border-nx-surface-2 space-y-3">
-              <h2 className="text-xs font-bold text-white uppercase tracking-wider">Sintese Documental</h2>
+              <h2 className="text-xs font-bold text-white">Resumir página</h2>
               <p className="text-[11px] text-nx-ink-muted">
-                Selecione a profundidade pericial desejada para o resumo. O processamento prioriza modelos locais.
+                Escolha o tipo de resumo. A IA local do navegador é usada primeiro.
               </p>
 
               <div className="grid grid-cols-2 gap-1.5 text-[11px]">
@@ -960,10 +983,7 @@ ${currentCapture.content.slice(0, 10000)}
                         : 'bg-nx-surface-2 text-nx-ink-soft border-nx-border hover:bg-nx-border'
                     }`}
                   >
-                    {lvl === 'one-sentence' && 'Uma Frase'}
-                    {lvl === 'key-points' && 'Pontos-Chave'}
-                    {lvl === 'executive' && 'Executivo'}
-                    {lvl === 'technical' && 'Tecnico'}
+                    {summaryLevelLabel(lvl)}
                   </button>
                 ))}
               </div>
@@ -973,19 +993,19 @@ ${currentCapture.content.slice(0, 10000)}
                 onClick={handleGenerateSummary}
                 className="w-full py-2 bg-nx-ink hover:bg-nx-ink-soft text-nx-bg font-semibold text-xs rounded transition flex items-center justify-center space-x-1 disabled:opacity-50"
               >
-                <BookOpen className="w-3.5 h-3.5" />
-                <span>Gerar Resumo em Nivel "{selectedSummaryLevel}"</span>
+                <FileText className="w-3.5 h-3.5" aria-hidden="true" />
+                <span>Gerar resumo ({summaryLevelLabel(selectedSummaryLevel)})</span>
               </button>
             </div>
 
             {/* Historico de Resumos */}
             <div className="space-y-2">
-              <h3 className="text-[10px] font-mono uppercase text-nx-ink-muted">Resumos Produzidos ({dossier.summaries.length})</h3>
+              <h3 className="text-[10px] font-semibold text-nx-ink-muted">Resumos gerados ({dossier.summaries.length})</h3>
               {dossier.summaries.map((sum) => (
                 <div key={sum.id} className="bg-nx-bg p-3 rounded border border-nx-surface-2 space-y-2">
                   <div className="flex items-center justify-between text-[10px]">
-                    <span className="font-mono text-nx-ink uppercase">Nivel: {sum.level}</span>
-                    <span className="text-nx-ink-muted">{sum.isLocal ? 'On-Device Local' : 'Nuvem / Servidor'}</span>
+                    <span className="text-nx-ink font-semibold">{summaryLevelLabel(sum.level)}</span>
+                    <span className="text-nx-ink-muted">{sum.isLocal ? 'IA local' : 'IA do servidor'}</span>
                   </div>
                   <div className="text-xs text-nx-ink-soft leading-relaxed whitespace-pre-line font-serif">
                     {sum.content}
@@ -1008,9 +1028,9 @@ ${currentCapture.content.slice(0, 10000)}
         {activeTab === 'extract' && (
           <div className="space-y-4">
             <div className="bg-nx-bg p-3 rounded-lg border border-nx-surface-2 space-y-3">
-              <h2 className="text-xs font-bold text-white uppercase tracking-wider">Extracao Estruturada</h2>
+              <h2 className="text-xs font-bold text-white">Extrair entidades</h2>
               <p className="text-[11px] text-nx-ink-muted">
-                Identifique entidades factuais (pessoas, organizacoes, datas, locais) mapeadas para evidencias literais da pagina.
+                Encontre pessoas, organizações, datas e lugares citados, ligados aos trechos da página onde aparecem.
               </p>
 
               <button
@@ -1018,29 +1038,29 @@ ${currentCapture.content.slice(0, 10000)}
                 onClick={handleExtractEntities}
                 className="w-full py-2 bg-nx-ink hover:bg-nx-ink-soft text-nx-bg font-semibold text-xs rounded transition flex items-center justify-center space-x-1 disabled:opacity-50"
               >
-                <Layers className="w-3.5 h-3.5" />
-                <span>Extrair Entidades e Fatos</span>
+                <Tags className="w-3.5 h-3.5" aria-hidden="true" />
+                <span>Extrair entidades e fatos</span>
               </button>
             </div>
 
             {/* Listagem de Entidades */}
             <div className="space-y-2">
-              <h3 className="text-[10px] font-mono uppercase text-nx-ink-muted">Entidades Identificadas ({dossier.entities.length})</h3>
+              <h3 className="text-[10px] font-semibold text-nx-ink-muted">Entidades encontradas ({dossier.entities.length})</h3>
               <div className="grid grid-cols-1 gap-1.5">
                 {dossier.entities.map((ent) => (
                   <div key={ent.id} className="bg-nx-bg p-2.5 rounded border border-nx-surface-2 flex items-center justify-between">
                     <div>
                       <div className="text-xs font-semibold text-white">{ent.name}</div>
-                      <span className="text-[9px] text-nx-ink font-mono uppercase">{ent.type}</span>
+                      <span className="text-[9px] text-nx-ink">{entityTypeLabel(ent.type)}</span>
                     </div>
-                    <div className="text-[10px] text-nx-ink-muted font-mono">
-                      {ent.mentionsCount}x mencoes
+                    <div className="text-[10px] text-nx-ink-muted">
+                      {ent.mentionsCount} {ent.mentionsCount === 1 ? 'menção' : 'menções'}
                     </div>
                   </div>
                 ))}
               </div>
               {dossier.entities.length === 0 && (
-                <p className="text-xs text-nx-ink-subtle text-center py-4">Nenhuma entidade extraida ainda.</p>
+                <p className="text-xs text-nx-ink-subtle text-center py-4">Nenhuma entidade extraída ainda.</p>
               )}
             </div>
           </div>
@@ -1052,9 +1072,9 @@ ${currentCapture.content.slice(0, 10000)}
         {activeTab === 'investigate' && (
           <div className="space-y-4">
             <div className="bg-nx-bg p-3 rounded-lg border border-nx-surface-2 space-y-3">
-              <h2 className="text-xs font-bold text-white uppercase tracking-wider">Consulta Baseada na Pagina</h2>
+              <h2 className="text-xs font-bold text-white">Perguntar sobre a página</h2>
               <p className="text-[11px] text-nx-ink-muted">
-                Faca perguntas tecnicas ou investigativas. O sistema responde exclusivamente com o que estiver fundamentado nas evidencias da pagina.
+                Faça perguntas sobre o conteúdo capturado. A resposta usa só o que está escrito na página.
               </p>
 
               <div className="space-y-2">
@@ -1063,7 +1083,8 @@ ${currentCapture.content.slice(0, 10000)}
                   value={userQuestion}
                   onChange={(e) => setUserQuestion(e.target.value)}
                   onKeyDown={(e) => e.key === 'Enter' && handleAskQuestion()}
-                  placeholder="Ex: Quais riscos sao mencionados pelo autor?"
+                  placeholder="Ex.: Quais riscos o autor menciona?"
+                  aria-label="Pergunta sobre a página"
                   className="w-full bg-nx-bg border border-nx-border rounded px-3 py-2 text-xs text-white placeholder-nx-ink-subtle focus:outline-none focus:border-nx-ink"
                 />
 
@@ -1072,15 +1093,15 @@ ${currentCapture.content.slice(0, 10000)}
                   onClick={handleAskQuestion}
                   className="w-full py-2 bg-nx-ink hover:bg-nx-ink-soft text-nx-bg font-semibold text-xs rounded transition flex items-center justify-center space-x-1 disabled:opacity-50"
                 >
-                  <Search className="w-3.5 h-3.5" />
-                  <span>Submeter Pergunta Pericial</span>
+                  <MessageCircleQuestionMark className="w-3.5 h-3.5" aria-hidden="true" />
+                  <span>Perguntar</span>
                 </button>
               </div>
             </div>
 
             {/* Respostas e Analises Anteriores */}
             <div className="space-y-3">
-              <h3 className="text-[10px] font-mono uppercase text-nx-ink-muted">Consultas Realizadas ({dossier.analyses.length})</h3>
+              <h3 className="text-[10px] font-semibold text-nx-ink-muted">Perguntas feitas ({dossier.analyses.length})</h3>
               {dossier.analyses.map((a) => (
                 <div key={a.id} className="bg-nx-bg p-3 rounded border border-nx-surface-2 space-y-2">
                   <div className="text-xs font-semibold text-nx-ink">{a.question}</div>
@@ -1091,7 +1112,7 @@ ${currentCapture.content.slice(0, 10000)}
                 </div>
               ))}
               {dossier.analyses.length === 0 && (
-                <p className="text-xs text-nx-ink-subtle text-center py-4">Nenhuma consulta realizada ainda.</p>
+                <p className="text-xs text-nx-ink-subtle text-center py-4">Nenhuma pergunta feita ainda.</p>
               )}
             </div>
           </div>
@@ -1103,20 +1124,22 @@ ${currentCapture.content.slice(0, 10000)}
         {activeTab === 'dossier' && (
           <div className="space-y-4">
             {/* Proveniencia v2: data mais antiga comprovada, linha do tempo e aparicoes */}
-            <section className="bg-zinc-950 p-3 rounded-lg border border-zinc-800 space-y-2" aria-label="Proveniencia" data-testid="panel-provenance">
-              <h2 className="text-xs font-bold text-zinc-50 uppercase tracking-wider">Proveniencia</h2>
+            <section className="bg-zinc-950 p-3 rounded-lg border border-zinc-800 space-y-2" aria-label="Descobrir origem" data-testid="panel-provenance">
+              <h2 className="text-xs font-bold text-zinc-50 flex items-center gap-1.5">
+                <ScanSearch className="w-3.5 h-3.5" aria-hidden="true" /> Descobrir origem
+              </h2>
               {!currentCapture ? (
-                <p className="text-[11px] text-zinc-400">Capture uma pagina na aba "Capturar" para rastrear a proveniencia.</p>
+                <p className="text-[11px] text-zinc-400">Capture uma página na aba "Capturar" para descobrir a origem.</p>
               ) : (
                 <>
                   <label className="block text-[11px] text-zinc-400">
-                    Alvo do rastreamento
+                    O que investigar
                     <select
                       value={provenanceImageIndex}
                       onChange={(e) => setProvenanceImageIndex(Number(e.target.value))}
                       className="mt-1 w-full bg-zinc-900 border border-zinc-700 rounded px-2 py-1 text-[11px] text-zinc-100"
                     >
-                      <option value={-1}>Texto da pagina: {currentCapture.title.slice(0, 60) || currentCapture.domain}</option>
+                      <option value={-1}>Texto da página: {currentCapture.title.slice(0, 60) || currentCapture.domain}</option>
                       {currentCapture.images
                         .slice(0, 60)
                         .map((img, idx) => ({ img, idx, icon: looksLikeIconOrLogo(img.src) }))
@@ -1140,16 +1163,17 @@ ${currentCapture.content.slice(0, 10000)}
                             const err = extensionApi.runtime.lastError?.message || (!res?.success ? res?.error : '');
                             setAssistedSearchMessage(
                               err
-                                ? `Falha: ${err}`
-                                : 'Abertas 4 abas (Google Lens, TinEye, Yandex, Bing). Em cada resultado, clique em Nexus: importar resultados.'
+                                ? `Não foi possível abrir as buscas: ${err}`
+                                : 'Abertas 4 abas (Google Lens, TinEye, Yandex, Bing). Em cada resultado, clique em "Importar resultados".'
                             );
                           });
                         }}
-                        className="w-full py-1.5 bg-zinc-900 hover:bg-zinc-800 text-zinc-100 border border-zinc-700 text-[11px] font-semibold rounded disabled:opacity-50"
+                        className="w-full py-1.5 bg-zinc-900 hover:bg-zinc-800 text-zinc-100 border border-zinc-700 text-[11px] font-semibold rounded disabled:opacity-50 flex items-center justify-center gap-1"
                       >
-                        Buscar esta imagem nos buscadores
+                        <Globe className="w-3 h-3" aria-hidden="true" />
+                        <span>Buscar na web</span>
                       </button>
-                      {provenanceImageIndex < 0 && <p className="text-[10px] text-zinc-500">Escolha uma imagem acima para buscar nos buscadores.</p>}
+                      {provenanceImageIndex < 0 && <p className="text-[10px] text-zinc-500">Escolha uma imagem acima para buscar na web.</p>}
                       {assistedSearchMessage && <p className="text-[10px] text-zinc-400">{assistedSearchMessage}</p>}
                       {importSummary && (
                         <p className="text-[10px] text-emerald-300" data-testid="provenance-import-summary">
@@ -1164,7 +1188,7 @@ ${currentCapture.content.slice(0, 10000)}
                       value={userFoundUrls}
                       onChange={(e) => setUserFoundUrls(e.target.value)}
                       rows={2}
-                      placeholder="https://... (ex.: resultados do TinEye ou Google Lens)"
+                      placeholder="https://... (ex.: resultados do TinEye ou do Google Lens)"
                       data-testid="provenance-user-urls"
                       className="mt-1 w-full bg-zinc-900 border border-zinc-700 rounded px-2 py-1 text-[11px] text-zinc-100 placeholder:text-zinc-500"
                     />
@@ -1173,29 +1197,38 @@ ${currentCapture.content.slice(0, 10000)}
                     type="button"
                     onClick={handleTrackProvenance}
                     disabled={privacyLocalOnly || provenanceBusy}
-                    title={privacyLocalOnly ? 'Modo privacidade local ativo: rastrear envia a URL ao servidor Nexus local' : undefined}
+                    title={privacyLocalOnly ? 'Desativado em "Somente IA local": descobrir a origem envia o endereço da página ao serviço do Nexus' : undefined}
                     className="w-full py-2 bg-zinc-50 hover:bg-zinc-200 text-zinc-950 font-semibold text-xs rounded disabled:opacity-50 flex items-center justify-center gap-1"
                   >
-                    {provenanceBusy ? <RefreshCw className="w-3 h-3 animate-spin" aria-hidden="true" /> : <Search className="w-3 h-3" aria-hidden="true" />}
-                    <span>{provenanceBusy ? 'Rastreando...' : 'Rastrear proveniencia'}</span>
+                    {provenanceBusy ? <RefreshCw className="w-3 h-3 animate-spin" aria-hidden="true" /> : <ScanSearch className="w-3 h-3" aria-hidden="true" />}
+                    <span>{provenanceBusy ? 'Procurando...' : 'Descobrir origem'}</span>
                   </button>
                   {privacyLocalOnly && (
                     <p className="text-[10px] text-amber-300" data-testid="provenance-local-only">
-                      Desativado no modo privacidade local: o rastreamento envia a URL ao servidor Nexus local.
+                      Desativado em "Somente IA local": descobrir a origem envia o endereço da página ao serviço do Nexus.
                     </p>
                   )}
-                  {provenanceError && (
-                    <p className="text-[11px] text-red-300" role="alert">
-                      {provenanceError}
-                    </p>
-                  )}
+                  {provenanceError && (() => {
+                    const reason = limitationReasonForUser(provenanceError);
+                    return (
+                      <div className="text-[11px] text-red-300" role="alert">
+                        <p>{reason.text}</p>
+                        {reason.technical && (
+                          <details className="mt-0.5 text-[10px] text-zinc-400">
+                            <summary className="cursor-pointer hover:text-zinc-200">Detalhes técnicos</summary>
+                            <p className="break-all">{reason.technical}</p>
+                          </details>
+                        )}
+                      </div>
+                    );
+                  })()}
                 </>
               )}
               {provenance && (
                 <DossierV2View
                   dossier={provenance}
                   compact
-                  onCopied={(ok) => showToast(ok ? 'Relatorio de proveniencia copiado.' : 'Falha ao copiar relatorio.')}
+                  onCopied={(ok) => showToast(ok ? 'Relatório copiado.' : 'Não foi possível copiar o relatório.')}
                 />
               )}
             </section>
@@ -1203,34 +1236,34 @@ ${currentCapture.content.slice(0, 10000)}
             <div className="bg-nx-bg p-3 rounded-lg border border-nx-surface-2 space-y-3">
               <div className="flex items-center justify-between">
                 <div>
-                  <h2 className="text-xs font-bold text-white uppercase tracking-wider">{dossier.title}</h2>
-                  <p className="text-[10px] text-nx-ink-muted">Status: <span className="uppercase font-mono text-nx-ink">{dossier.status}</span></p>
+                  <h2 className="text-xs font-bold text-white">{dossier.title}</h2>
+                  <p className="text-[10px] text-nx-ink-muted">{dossierStatusLabel(dossier.status)}</p>
                 </div>
                 <div className="flex space-x-1">
                   <button
                     onClick={handleExportMarkdown}
                     className="p-1.5 bg-nx-surface-2 hover:bg-nx-border text-white rounded text-[10px] border border-nx-border flex items-center space-x-1"
-                    title="Copiar em Markdown sem emojis"
+                    title="Copiar dossiê em Markdown"
                   >
-                    {copiedSuccess ? <Check className="w-3 h-3 text-nx-ok" /> : <Copy className="w-3 h-3" />}
-                    <span>Markdown</span>
+                    {copiedSuccess ? <Check className="w-3 h-3 text-nx-ok" aria-hidden="true" /> : <Copy className="w-3 h-3" aria-hidden="true" />}
+                    <span>Copiar</span>
                   </button>
 
                   <button
                     onClick={handleExportJson}
                     className="p-1.5 bg-nx-surface-2 hover:bg-nx-border text-white rounded text-[10px] border border-nx-border flex items-center space-x-1"
-                    title="Baixar JSON estruturado"
+                    title="Baixar dossiê em arquivo JSON"
                   >
-                    <Download className="w-3 h-3" />
-                    <span>JSON</span>
+                    <Download className="w-3 h-3" aria-hidden="true" />
+                    <span>Baixar</span>
                   </button>
 
-                  <button aria-label="Limpar dossie"
+                  <button aria-label="Limpar dossiê"
                     onClick={handleClearDossier}
                     className="p-1.5 bg-nx-surface-2 hover:bg-nx-danger-bg text-nx-danger rounded text-[10px] border border-nx-border"
-                    title="Limpar dossie"
+                    title="Limpar dossiê"
                   >
-                    <Trash2 className="w-3 h-3" />
+                    <Trash2 className="w-3 h-3" aria-hidden="true" />
                   </button>
                 </div>
               </div>
@@ -1243,7 +1276,7 @@ ${currentCapture.content.slice(0, 10000)}
                 </div>
                 <div className="bg-nx-bg p-1.5 rounded border border-nx-surface-2">
                   <div className="text-xs font-bold text-white">{dossier.claims.length}</div>
-                  <div className="text-[9px] text-nx-ink-muted">Afirmacoes</div>
+                  <div className="text-[9px] text-nx-ink-muted">Afirmações</div>
                 </div>
                 <div className="bg-nx-bg p-1.5 rounded border border-nx-surface-2">
                   <div className="text-xs font-bold text-white">{dossier.entities.length}</div>
@@ -1251,43 +1284,43 @@ ${currentCapture.content.slice(0, 10000)}
                 </div>
                 <div className="bg-nx-bg p-1.5 rounded border border-nx-surface-2">
                   <div className="text-xs font-bold text-white">{dossier.evidence.length}</div>
-                  <div className="text-[9px] text-nx-ink-muted">Evidencias</div>
+                  <div className="text-[9px] text-nx-ink-muted">Trechos</div>
                 </div>
               </div>
             </div>
 
             {/* Afirmacoes e Fatos Verificados */}
             <div className="space-y-2">
-              <h3 className="text-[10px] font-mono uppercase text-nx-ink-muted">Fatos Declarados & Afirmacoes ({dossier.claims.length})</h3>
+              <h3 className="text-[10px] font-semibold text-nx-ink-muted">Fatos e afirmações ({dossier.claims.length})</h3>
               {dossier.claims.map((claim) => (
                 <div key={claim.id} className="bg-nx-bg p-3 rounded border border-nx-surface-2 space-y-1.5">
-                  <div className="flex items-center justify-between text-[9px] font-mono">
-                    <span className="px-1.5 py-0.5 rounded bg-nx-surface-2 text-nx-ink uppercase">
-                      Origem: {claim.origin === 'source' ? 'Extraido da Fonte' : 'Inferido pela IA'}
+                  <div className="flex items-center justify-between text-[9px]">
+                    <span className="px-1.5 py-0.5 rounded bg-nx-surface-2 text-nx-ink">
+                      {claim.origin === 'source' ? 'Extraído da fonte' : 'Inferido pela IA'}
                     </span>
                     <span className={claim.verificationStatus === 'supported' ? 'text-nx-ok' : 'text-nx-warn'}>
                       {claim.verificationStatus === 'supported' ? 'Trecho localizado na fonte' : 'Sem trecho correspondente'}
-                      {' • '}Confianca do modelo: {(claim.confidence * 100).toFixed(0)}%
+                      {' • '}Confiança do modelo: {(claim.confidence * 100).toFixed(0)}%
                     </span>
                   </div>
                   <div className="text-xs text-white leading-relaxed font-sans">{claim.text}</div>
                 </div>
               ))}
               {dossier.claims.length === 0 && (
-                <p className="text-xs text-nx-ink-subtle text-center py-4">Nenhuma afirmacao registrada. Use a aba "Extrair" para gerar fatos.</p>
+                <p className="text-xs text-nx-ink-subtle text-center py-4">Nenhuma afirmação registrada. Use a aba "Extrair" para gerar fatos.</p>
               )}
             </div>
 
             {/* Evidencias Literais */}
             <div className="space-y-2">
-              <h3 className="text-[10px] font-mono uppercase text-nx-ink-muted">Evidencias Literais Rastreadas ({dossier.evidence.length})</h3>
+              <h3 className="text-[10px] font-semibold text-nx-ink-muted">Trechos literais da página ({dossier.evidence.length})</h3>
               {dossier.evidence.slice(0, 5).map((ev) => (
                 <div key={ev.id} className="bg-nx-bg p-2.5 rounded border border-nx-surface-2 text-[11px] font-serif text-nx-ink-soft leading-relaxed">
                   "{ev.quote}"
                 </div>
               ))}
               {dossier.evidence.length > 5 && (
-                <p className="text-[10px] text-nx-ink-subtle text-center">+ {dossier.evidence.length - 5} outras evidencias literais vinculadas.</p>
+                <p className="text-[10px] text-nx-ink-subtle text-center">+ {dossier.evidence.length - 5} outros trechos literais vinculados.</p>
               )}
             </div>
           </div>
@@ -1299,67 +1332,71 @@ ${currentCapture.content.slice(0, 10000)}
         {activeTab === 'settings' && (
           <div className="space-y-4">
             <div className="bg-nx-bg p-3 rounded-lg border border-nx-surface-2 space-y-3">
-              <h2 className="text-xs font-bold text-white uppercase tracking-wider">Politica de Privacidade & IA</h2>
+              <h2 className="text-xs font-bold text-white">Privacidade</h2>
 
               <div className="flex items-center justify-between pt-1">
                 <div>
                   <div className="text-xs font-semibold text-white">Somente IA local</div>
                   <div className="text-[10px] text-nx-ink-muted">
-                    Nunca envia o conteudo capturado ao servidor Nexus. Sem Built-in AI no navegador, resumo, extracao e perguntas ficam indisponiveis.
+                    Nunca envia o conteúdo capturado ao serviço do Nexus. Se o navegador não tiver IA própria, resumo, extração e perguntas ficam indisponíveis.
                   </div>
                 </div>
                 <input
                   type="checkbox"
                   checked={privacyLocalOnly}
                   onChange={(e) => setPrivacyLocalOnly(e.target.checked)}
+                  aria-label="Somente IA local"
                   className="rounded border-nx-border text-nx-ink focus:ring-0 cursor-pointer"
                 />
               </div>
             </div>
 
             <div className="bg-nx-bg p-3 rounded-lg border border-nx-surface-2 space-y-2">
-              <h3 className="text-xs font-bold text-white uppercase tracking-wider">Diagnostico de Capacidades Nativas</h3>
+              <h3 className="text-xs font-bold text-white">Detalhes técnicos</h3>
               <div className="text-[11px] space-y-1.5 font-mono">
                 <div className="flex justify-between">
                   <span className="text-nx-ink-muted">Chrome Prompt API:</span>
                   <span className={capabilities?.promptApi ? 'text-nx-ok' : 'text-nx-danger'}>
-                    {capabilities?.promptApi ? 'Detectado' : 'Indisponivel'}
+                    {capabilities?.promptApi ? 'Detectada' : 'Indisponível'}
                   </span>
                 </div>
                 <div className="flex justify-between">
                   <span className="text-nx-ink-muted">Chrome Summarizer API:</span>
                   <span className={capabilities?.summarizerApi ? 'text-nx-ok' : 'text-nx-danger'}>
-                    {capabilities?.summarizerApi ? 'Detectado' : 'Indisponivel'}
+                    {capabilities?.summarizerApi ? 'Detectada' : 'Indisponível'}
                   </span>
                 </div>
                 <div className="flex justify-between">
                   <span className="text-nx-ink-muted">Chrome Translator API:</span>
                   <span className={capabilities?.translatorApi ? 'text-nx-ok' : 'text-nx-danger'}>
-                    {capabilities?.translatorApi ? 'Detectado' : 'Indisponivel'}
+                    {capabilities?.translatorApi ? 'Detectada' : 'Indisponível'}
                   </span>
                 </div>
                 <div className="flex justify-between">
                   <span className="text-nx-ink-muted">Navegador Microsoft Edge:</span>
                   <span className={capabilities?.isEdge ? 'text-nx-ink' : 'text-nx-ink-muted'}>
-                    {capabilities?.isEdge ? 'Sim (Edge)' : 'Nao (Chromium/Chrome)'}
+                    {capabilities?.isEdge ? 'Sim (Edge)' : 'Não (Chromium/Chrome)'}
                   </span>
                 </div>
                 <div className="flex justify-between">
                   <span className="text-nx-ink-muted">Modelo local (LanguageModel):</span>
-                  <span className={localAvailability === 'available' ? 'text-nx-ok' : 'text-nx-warn'}>{localAvailability}</span>
+                  <span className={localAvailability === 'available' ? 'text-nx-ok' : 'text-nx-warn'}>{aiAvailabilityLabel(localAvailability)}</span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-nx-ink-muted">Servidor Nexus (Gemini):</span>
+                  <span className="text-nx-ink-muted">Servidor do Nexus (Gemini):</span>
                   <span className={serverAvailability === 'available' ? 'text-nx-ok' : 'text-nx-warn'}>
                     {privacyLocalOnly
                       ? 'desativado'
                       : serverAvailability === 'unavailable'
                         ? 'sem GEMINI_API_KEY'
                         : serverAvailability === 'error'
-                          ? 'inacessivel'
-                          : serverAvailability}
+                          ? 'inacessível'
+                          : aiAvailabilityLabel(serverAvailability)}
                   </span>
                 </div>
+                <p className="text-[10px] text-nx-ink-muted font-sans pt-1 border-t border-nx-surface-2">
+                  Para ativar o serviço de investigação do Nexus, rode "npm run dev" na pasta do projeto.
+                </p>
               </div>
             </div>
           </div>

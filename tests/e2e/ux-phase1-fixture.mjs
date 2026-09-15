@@ -131,7 +131,7 @@ async function main() {
   await page.waitForTimeout(4000);
   failC = true;
   const downloadPromise = page.waitForEvent('download', { timeout: 60000 }).catch(() => null);
-  await frame.getByRole('button', { name: /Baixar/ }).last().click();
+  await frame.getByRole('button', { name: /Baixar todas|Baixar selecionadas/ }).last().click();
   const download = await downloadPromise;
   await frame.getByTestId('dock-notice').waitFor({ timeout: 30000 }).catch(() => {});
   details.noticeTone = await frame.getByTestId('dock-notice').getAttribute('data-tone').catch(() => null);

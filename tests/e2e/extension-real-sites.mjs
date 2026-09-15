@@ -120,14 +120,14 @@ async function runImageDossier(frame, page, sw, tabId, src, result, siteName) {
   // O dock pode ter sido recarregado: re-obter o frame
   const handle = await page.waitForSelector('#nexus-dock-iframe', { state: 'attached', timeout: 10000 }).catch(() => null);
   const dockFrame = handle ? await handle.contentFrame() : frame;
-  step.opened = await dockFrame.getByText('Nexus Intelligence Suite').first().waitFor({ timeout: 15000 }).then(() => true).catch(() => false);
+  step.opened = await dockFrame.getByText('Investigar mídia').first().waitFor({ timeout: 15000 }).then(() => true).catch(() => false);
   if (!step.opened) {
     result.errors.push('Menu de contexto: dossie de imagem nao abriu');
     return;
   }
   const outcome = await Promise.race([
     dockFrame.getByText('Base da identificacao', { exact: false }).first().waitFor({ timeout: 60000 }).then(() => 'dossier').catch(() => null),
-    dockFrame.getByText('Dossie nao gerado').first().waitFor({ timeout: 60000 }).then(() => 'error').catch(() => null),
+    dockFrame.getByText('Dossiê não gerado').first().waitFor({ timeout: 60000 }).then(() => 'error').catch(() => null),
     dockFrame.locator('h3.text-lg').first().waitFor({ timeout: 60000 }).then(() => 'dossier').catch(() => null),
   ]);
   step.outcome = outcome || 'timeout';
@@ -149,10 +149,10 @@ async function runImageDossier(frame, page, sw, tabId, src, result, siteName) {
   }
   if (step.outcome === 'timeout') result.errors.push('Dossie de imagem: nem resultado nem erro em 60 s');
 
-  // A aba mostra "Busca" abaixo de lg (dock de 640 px) e "Busca Reversa" em telas largas.
+  // A aba mostra "Buscar" abaixo de lg (dock de 640 px) e "Buscar na web" em telas largas.
   // Antes o clique falhava em silencio e o pHash nunca era lido (audit/reports/16).
   const reverseTabClicked = await dockFrame
-    .getByRole('tab', { name: /^Busca( Reversa)?/ })
+    .getByRole('tab', { name: /^Buscar( na web)?/ })
     .first()
     .click({ timeout: 5000 })
     .then(() => true)
@@ -352,10 +352,10 @@ async function runSite(context, sw, site) {
     result.steps.badgeMediaCount = await sw.evaluate(async (id) => chrome.action.getBadgeText({ tabId: id }), tabId);
 
     // Dossie: captura de pagina
-    const dossierTab = frame.getByRole('button', { name: /Dossie de Investigacao/ });
+    const dossierTab = frame.getByRole('button', { name: 'Investigar', exact: true });
     if (await dossierTab.count()) {
       await dossierTab.first().click();
-      await frame.getByRole('button', { name: /Capturar Pagina/ }).click();
+      await frame.getByRole('button', { name: 'Capturar página' }).click();
       // O toast dura 3 s e a aba muda para "Entender" apos a captura: observar o toast.
       const captureToast = await pollToast(frame, /capturado com sucesso|Falha na captura|Nao foi possivel capturar|Nenhum texto util|Captura vazia/i, 12000);
       result.steps.captureToast = captureToast;
@@ -378,7 +378,7 @@ async function runSite(context, sw, site) {
       // Resumo: precisa gerar conteudo real OU erro explicito
       if (captured) {
         await frame.getByRole('button', { name: /^Entender$/ }).first().click().catch(() => {});
-        await frame.getByRole('button', { name: /Gerar Resumo/ }).click().catch(() => {});
+        await frame.getByRole('button', { name: /Gerar resumo/ }).click().catch(() => {});
         const toast = await pollToast(frame, /Resumo pericial gerado|Falha ao resumir/i, 45000);
         const summaries = await frame.getByText(/Resumos Produzidos \(\d+\)/).first().innerText().catch(() => '');
         result.steps.summaryToast = toast;
@@ -389,7 +389,7 @@ async function runSite(context, sw, site) {
         if (!result.steps.summaryHonest) result.errors.push('Resumo sem resultado e sem erro explicito');
       }
     } else {
-      result.errors.push('Aba "Dossie de Investigacao" nao encontrada no dock');
+      result.errors.push('Aba "Investigar" nao encontrada no dock');
     }
 
     await page.screenshot({ path: path.join(outDir, `${site.name}.png`) });

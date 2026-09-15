@@ -9,7 +9,7 @@ const { chromium } = require(path.join(process.env.APPDATA, 'npm/node_modules/@p
 
 async function readDockMediaList(page) {
   return page.evaluate(() => {
-    const btn = document.querySelector('button[title="Pesquisar Mídias"]');
+    const btn = document.querySelector('button[title="Buscar mídias"]');
     if (!btn) return null;
     const key = Object.keys(btn).find((k) => k.startsWith('__reactFiber$'));
     let f = btn[key];
@@ -23,7 +23,7 @@ async function readDockMediaList(page) {
   });
 }
 const cards = (page) => page.evaluate(() => {
-  const btn = document.querySelector('button[title="Pesquisar Mídias"]');
+  const btn = document.querySelector('button[title="Buscar mídias"]');
   const dock = btn?.closest('div.z-40') || document;
   const grid = dock.querySelector('div[style*="grid-template-columns"]');
   return { cards: grid ? grid.children.length : 0, emptyState: /Nenhuma mídia encontrada com o filtro atual/.test(dock.innerText) };
@@ -38,8 +38,8 @@ async function run() {
   try {
     await page.goto('http://localhost:3008/', { waitUntil: 'networkidle', timeout: 60000 });
     await sleep(2000);
-    const searchBtn = page.locator('button[title="Pesquisar Mídias"]').first();
-    R.dockSearchButtonCount = await page.locator('button[title="Pesquisar Mídias"]').count();
+    const searchBtn = page.locator('button[title="Buscar mídias"]').first();
+    R.dockSearchButtonCount = await page.locator('button[title="Buscar mídias"]').count();
     if (!R.dockSearchButtonCount) {
       // dock pode estar fechado: procurar botao que abre
       R.notes.push('botao de busca do dock nao encontrado na carga inicial');
@@ -69,7 +69,7 @@ async function run() {
     await input.fill('');
 
     // Paleta
-    R.palette.buttonVisible = await page.locator('button[title^="Paleta de Comandos"]').first().isVisible().catch(() => false);
+    R.palette.buttonVisible = await page.locator('button[title^="Comandos"]').first().isVisible().catch(() => false);
     await page.keyboard.press('Control+k');
     await sleep(1000);
     const pal = page.locator('input[placeholder^="Digite um comando"]');
@@ -91,7 +91,7 @@ async function run() {
       await pal.press('Enter');
       await sleep(1500);
       const body = await page.locator('body').innerText();
-      R.palette.afterQuotes = { quotesModal: /Pensador|ABNT/.test(body) && /Wikiquote/.test(body) && /buscar cita|pesquisar cita/i.test(body), inspectorResearcher: /Dorks & Consultas Investigativas/.test(body) };
+      R.palette.afterQuotes = { quotesModal: /Pensador|ABNT/.test(body) && /Wikiquote/.test(body) && /buscar cita|pesquisar cita/i.test(body), inspectorResearcher: /Pesquisas prontas/.test(body) };
       await page.screenshot({ path: `${OUT}/shots/t3-web-palette-quotes.png` });
       await page.keyboard.press('Escape');
       await sleep(400);
@@ -106,7 +106,7 @@ async function run() {
     await dosBtn.scrollIntoViewIfNeeded();
     await dosBtn.click();
     await sleep(15000);
-    await page.getByRole('tab', { name: /Busca Reversa/ }).click().catch(async () => page.getByRole('button', { name: /Busca Reversa/ }).first().click().catch(() => {}));
+    await page.getByRole('tab', { name: /Buscar na web/ }).click().catch(async () => page.getByRole('button', { name: /Buscar na web/ }).first().click().catch(() => {}));
     await sleep(1000);
     R.dossier.links = await page.evaluate(() => Array.from(document.querySelectorAll('a[href]')).filter((a) => /lens\.google|tineye|yandex|bing\.com\/images/.test(a.href)).map((a) => ({ label: a.innerText.split('\n')[0], href: a.href })));
     R.dossier.uploadButtonEnabled = await page.getByRole('button', { name: /Enviar arquivo para TinEye/ }).isEnabled().catch(() => null);

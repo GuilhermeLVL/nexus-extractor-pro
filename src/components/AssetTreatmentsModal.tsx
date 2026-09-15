@@ -1,9 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { MediaItem } from '../types';
-import { 
-  X, Wand2, Download, Package, Moon, Sun, Layers, 
-  Check, Copy, Sparkles, RefreshCw, Sliders, AlertCircle, 
-  Eye, FileArchive, ArrowRight, Gauge, CheckCircle2
+import {
+  X, Eraser, Download, Package, Moon, AlertCircle, Info, CheckCircle2
 } from 'lucide-react';
 import JSZip from 'jszip';
 import { 
@@ -48,7 +46,7 @@ export const AssetTreatmentsModal: React.FC<AssetTreatmentsModalProps> = ({
       const transparentPng = await removeSolidBackground(item.src, color, tolerance);
       setProcessedCutoutUrl(transparentPng);
     } catch (err: any) {
-      setErrorMsg('Não foi possível remover o fundo automaticamente. Verifique as permissões da imagem.');
+      setErrorMsg('Não foi possível remover o fundo desta imagem. O site pode ter bloqueado a leitura; tente outra imagem.');
     } finally {
       setIsProcessing(false);
     }
@@ -62,7 +60,7 @@ export const AssetTreatmentsModal: React.FC<AssetTreatmentsModalProps> = ({
       const whiteLogo = await invertLogoToWhite(item.src);
       setProcessedInvertUrl(whiteLogo);
     } catch {
-      setErrorMsg('Erro ao processar inversão para branco.');
+      setErrorMsg('Não foi possível gerar o logo branco desta imagem. Tente outra imagem.');
     } finally {
       setIsProcessing(false);
     }
@@ -76,7 +74,7 @@ export const AssetTreatmentsModal: React.FC<AssetTreatmentsModalProps> = ({
       const pack = await generateFaviconPack(item.src);
       setFaviconList(pack);
     } catch {
-      setErrorMsg('Erro ao gerar conjunto de ícones.');
+      setErrorMsg('Não foi possível gerar os ícones desta imagem. Tente outra imagem.');
     } finally {
       setIsProcessing(false);
     }
@@ -119,7 +117,7 @@ export const AssetTreatmentsModal: React.FC<AssetTreatmentsModalProps> = ({
       triggerDownload(url, `nexus_favicon_pack_${item.id}.zip`);
       URL.revokeObjectURL(url);
     } catch {
-      setErrorMsg('Falha ao empacotar arquivo ZIP.');
+      setErrorMsg('Não foi possível criar o arquivo ZIP. Baixe os ícones um por um.');
     } finally {
       setIsProcessing(false);
     }
@@ -156,19 +154,21 @@ export const AssetTreatmentsModal: React.FC<AssetTreatmentsModalProps> = ({
         <div className="px-5 py-4 bg-neutral-950 border-b border-neutral-800 flex items-center justify-between">
           <div className="flex items-center gap-3">
             <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-zinc-200 to-zinc-300 flex items-center justify-center text-white shadow-lg shadow-zinc-200/20">
-              <Wand2 className="w-5 h-5" />
+              <Eraser className="w-5 h-5" />
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <h3 className="text-sm font-bold text-white">Estúdio de Tratamento & Asset Pro</h3>
+                <h3 className="text-sm font-bold text-white">Remover fundo e ajustes</h3>
                 <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-zinc-950 text-zinc-300 border border-zinc-800/60">
-                  Client-Side Instant
+                  No seu navegador
                 </span>
               </div>
-              <p className="text-xs text-neutral-400">Tratativas avançadas sem enviar arquivos para servidores externos</p>
+              <p className="text-xs text-neutral-400">A imagem é processada aqui e não é enviada para nenhum servidor.</p>
             </div>
           </div>
-          <button 
+          <button
+            aria-label="Fechar"
+            title="Fechar"
             onClick={onClose}
             className="p-1.5 rounded-lg text-neutral-400 hover:text-white hover:bg-neutral-800 transition-colors cursor-pointer"
           >
@@ -186,8 +186,8 @@ export const AssetTreatmentsModal: React.FC<AssetTreatmentsModalProps> = ({
                 : 'text-neutral-400 border-transparent hover:text-white hover:bg-neutral-800/40'
             }`}
           >
-            <Wand2 className="w-3.5 h-3.5" />
-            <span>Remover Fundo (Magic Cutout)</span>
+            <Eraser className="w-3.5 h-3.5" />
+            <span>Remover fundo</span>
           </button>
 
           <button
@@ -199,7 +199,7 @@ export const AssetTreatmentsModal: React.FC<AssetTreatmentsModalProps> = ({
             }`}
           >
             <Package className="w-3.5 h-3.5" />
-            <span>Gerador de Ícones & Favicon</span>
+            <span>Ícones e favicon</span>
           </button>
 
           <button
@@ -211,7 +211,7 @@ export const AssetTreatmentsModal: React.FC<AssetTreatmentsModalProps> = ({
             }`}
           >
             <Moon className="w-3.5 h-3.5" />
-            <span>Logo Branco (Dark Mode)</span>
+            <span>Logo branco</span>
           </button>
 
           <button
@@ -222,8 +222,8 @@ export const AssetTreatmentsModal: React.FC<AssetTreatmentsModalProps> = ({
                 : 'text-neutral-400 border-transparent hover:text-white hover:bg-neutral-800/40'
             }`}
           >
-            <Gauge className="w-3.5 h-3.5" />
-            <span>Diagnóstico & Qualidade</span>
+            <Info className="w-3.5 h-3.5" />
+            <span>Informações</span>
           </button>
         </div>
 
@@ -242,7 +242,7 @@ export const AssetTreatmentsModal: React.FC<AssetTreatmentsModalProps> = ({
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 {/* Original Preview */}
                 <div className="flex flex-col gap-1.5">
-                  <span className="text-[11px] font-bold text-neutral-400 uppercase tracking-wider">Original Extraído</span>
+                  <span className="text-[11px] font-bold text-neutral-400">Original</span>
                   <div className="aspect-square w-full rounded-xl bg-neutral-950 border border-neutral-800 p-2 flex items-center justify-center overflow-hidden">
                     <img src={item.src} alt="Original" className="max-w-full max-h-full object-contain" />
                   </div>
@@ -251,9 +251,9 @@ export const AssetTreatmentsModal: React.FC<AssetTreatmentsModalProps> = ({
                 {/* Processed Transparent Cutout */}
                 <div className="flex flex-col gap-1.5">
                   <div className="flex items-center justify-between">
-                    <span className="text-[11px] font-bold text-zinc-300 uppercase tracking-wider flex items-center gap-1">
-                      <Sparkles className="w-3 h-3" />
-                      PNG Transparente
+                    <span className="text-[11px] font-bold text-zinc-300 flex items-center gap-1">
+                      <Eraser className="w-3 h-3" />
+                      Imagem sem fundo (PNG)
                     </span>
                     {isProcessing && (
                       <span className="text-[10px] text-zinc-300 animate-pulse font-mono">Processando...</span>
@@ -268,7 +268,7 @@ export const AssetTreatmentsModal: React.FC<AssetTreatmentsModalProps> = ({
                     }}
                   >
                     {processedCutoutUrl ? (
-                      <img src={processedCutoutUrl} alt="Cutout" className="max-w-full max-h-full object-contain" />
+                      <img src={processedCutoutUrl} alt="Imagem sem fundo"className="max-w-full max-h-full object-contain" />
                     ) : (
                       <div className="text-center p-4 text-xs text-neutral-400" role="status">
                         {isProcessing ? 'Gerando o recorte...' : 'Não foi possível gerar o recorte desta imagem.'}
@@ -281,7 +281,12 @@ export const AssetTreatmentsModal: React.FC<AssetTreatmentsModalProps> = ({
               {/* Controls */}
               <div className="p-3.5 rounded-xl bg-neutral-950 border border-neutral-800 space-y-3">
                 <div className="flex items-center justify-between text-xs">
-                  <span className="font-semibold text-neutral-300">Tolerância do Fundo:</span>
+                  <span
+                    className="font-semibold text-neutral-300"
+                    title="Quanto maior, mais tons parecidos com a cor do fundo são removidos"
+                  >
+                    Tolerância do fundo:
+                  </span>
                   <span className="font-mono text-zinc-300 font-bold">{cutoutTolerance}</span>
                 </div>
                 <input 
@@ -299,7 +304,7 @@ export const AssetTreatmentsModal: React.FC<AssetTreatmentsModalProps> = ({
 
                 <div className="flex items-center justify-between gap-3 pt-1 border-t border-neutral-800/80">
                   <div className="flex items-center gap-2 text-xs">
-                    <span className="text-neutral-400 text-[11px]">Cor a eliminar:</span>
+                    <span className="text-neutral-400 text-[11px]">Cor do fundo:</span>
                     <button
                       onClick={() => {
                         setCutoutBgType('white');
@@ -330,7 +335,7 @@ export const AssetTreatmentsModal: React.FC<AssetTreatmentsModalProps> = ({
                       className="px-3.5 py-1.5 rounded-xl bg-zinc-200 hover:bg-zinc-300 text-neutral-950 font-bold text-xs flex items-center gap-1.5 shadow-lg shadow-zinc-200/20 cursor-pointer transition-transform active:scale-95"
                     >
                       <Download className="w-3.5 h-3.5" />
-                      <span>Baixar PNG Recortado</span>
+                      <span>Baixar PNG</span>
                     </button>
                   )}
                 </div>
@@ -343,8 +348,8 @@ export const AssetTreatmentsModal: React.FC<AssetTreatmentsModalProps> = ({
             <div className="space-y-4">
               <div className="flex items-center justify-between">
                 <div>
-                  <h4 className="text-sm font-bold text-white">Conjunto Padrão de Ícones Web & PWA</h4>
-                  <p className="text-xs text-neutral-400">Exporta ícones redimensionados com interpolação bicúbica de alta qualidade</p>
+                  <h4 className="text-sm font-bold text-white">Ícones para sites e apps</h4>
+                  <p className="text-xs text-neutral-400">A imagem em vários tamanhos de ícone, prontos para baixar.</p>
                 </div>
                 {faviconList.length > 0 && (
                   <button
@@ -352,8 +357,8 @@ export const AssetTreatmentsModal: React.FC<AssetTreatmentsModalProps> = ({
                     disabled={isProcessing}
                     className="px-3 py-1.5 rounded-xl bg-zinc-200 hover:bg-zinc-300 text-neutral-950 font-bold text-xs flex items-center gap-1.5 shadow-lg shadow-zinc-200/20 cursor-pointer transition-transform active:scale-95"
                   >
-                    <FileArchive className="w-3.5 h-3.5" />
-                    <span>Baixar Pacote ZIP Completo</span>
+                    <Download className="w-3.5 h-3.5" />
+                    <span>Baixar todos (ZIP)</span>
                   </button>
                 )}
               </div>
@@ -386,22 +391,22 @@ export const AssetTreatmentsModal: React.FC<AssetTreatmentsModalProps> = ({
             <div className="space-y-4">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="flex flex-col gap-1.5">
-                  <span className="text-[11px] font-bold text-neutral-400 uppercase tracking-wider">Logo Original</span>
+                  <span className="text-[11px] font-bold text-neutral-400">Original</span>
                   <div className="aspect-square w-full rounded-xl bg-neutral-950 border border-neutral-800 p-3 flex items-center justify-center overflow-hidden">
-                    <img src={item.src} alt="Original Logo" className="max-w-full max-h-full object-contain" />
+                    <img src={item.src} alt="Logo original" className="max-w-full max-h-full object-contain" />
                   </div>
                 </div>
 
                 <div className="flex flex-col gap-1.5">
-                  <span className="text-[11px] font-bold text-amber-400 uppercase tracking-wider flex items-center gap-1">
+                  <span className="text-[11px] font-bold text-amber-400 flex items-center gap-1">
                     <Moon className="w-3 h-3" />
-                    Silhueta Branca (Dark Mode)
+                    Logo branco
                   </span>
                   <div className="aspect-square w-full rounded-xl bg-neutral-950 border border-neutral-700 p-3 flex items-center justify-center overflow-hidden shadow-inner">
                     {processedInvertUrl ? (
-                      <img src={processedInvertUrl} alt="Inverted Logo" className="max-w-full max-h-full object-contain" />
+                      <img src={processedInvertUrl} alt="Logo branco" className="max-w-full max-h-full object-contain" />
                     ) : (
-                      <span className="text-xs text-neutral-500">Processando inversão...</span>
+                      <span className="text-xs text-neutral-500">Gerando o logo branco...</span>
                     )}
                   </div>
                 </div>
@@ -409,7 +414,7 @@ export const AssetTreatmentsModal: React.FC<AssetTreatmentsModalProps> = ({
 
               <div className="p-3.5 rounded-xl bg-neutral-950 border border-neutral-800 flex items-center justify-between">
                 <div className="text-xs text-neutral-400">
-                  Ideal para marcas e logotipos escuros que precisam ser aplicados sobre fundos pretos ou temas escuros.
+                  Útil para logos escuros que serão usados sobre fundo preto ou tema escuro.
                 </div>
                 {processedInvertUrl && (
                   <button
@@ -417,7 +422,7 @@ export const AssetTreatmentsModal: React.FC<AssetTreatmentsModalProps> = ({
                     className="px-3.5 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-neutral-950 font-bold text-xs flex items-center gap-1.5 cursor-pointer shadow-lg shadow-amber-500/20"
                   >
                     <Download className="w-3.5 h-3.5" />
-                    <span>Baixar Logo Branco</span>
+                    <span>Baixar logo branco</span>
                   </button>
                 )}
               </div>
@@ -429,15 +434,19 @@ export const AssetTreatmentsModal: React.FC<AssetTreatmentsModalProps> = ({
             <div className="space-y-4">
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 <div className="p-3.5 rounded-xl bg-neutral-950 border border-neutral-800">
-                  <div className="text-[10px] uppercase font-bold text-neutral-500 tracking-wider mb-1">Faixa de Resolução</div>
-                  <div className="text-base font-bold text-emerald-400 uppercase">{resolutionTier}</div>
+                  <div className="text-[10px] font-bold text-neutral-500 mb-1">Resolução</div>
+                  <div className="text-base font-bold text-emerald-400">
+                    {{ '4k': '4K', fhd: 'Full HD', hd: 'HD', standard: 'Padrão', icon: 'Ícone' }[resolutionTier]}
+                  </div>
                   <div className="text-[11px] text-neutral-400 mt-1">{item.width}x{item.height} pixels</div>
                 </div>
 
                 <div className="p-3.5 rounded-xl bg-neutral-950 border border-neutral-800">
-                  <div className="text-[10px] uppercase font-bold text-neutral-500 tracking-wider mb-1">Aspect Ratio</div>
-                  <div className="text-base font-bold text-zinc-300 capitalize">{aspectCategory}</div>
-                  <div className="text-[11px] text-neutral-400 mt-1">Proporção {displayRatio}:1</div>
+                  <div className="text-[10px] font-bold text-neutral-500 mb-1">Proporção</div>
+                  <div className="text-base font-bold text-zinc-300">
+                    {{ landscape: 'Paisagem', portrait: 'Retrato', square: 'Quadrado' }[aspectCategory]}
+                  </div>
+                  <div className="text-[11px] text-neutral-400 mt-1">{displayRatio}:1 (largura por altura)</div>
                 </div>
 
               </div>
@@ -466,12 +475,12 @@ export const AssetTreatmentsModal: React.FC<AssetTreatmentsModalProps> = ({
 
         {/* Footer */}
         <div className="px-5 py-3 bg-neutral-950 border-t border-neutral-800 flex items-center justify-between text-xs text-neutral-500">
-          <span>Nexus Asset Processing Engine</span>
-          <button 
+          <span />
+          <button
             onClick={onClose}
             className="px-4 py-1.5 rounded-xl bg-neutral-800 hover:bg-neutral-700 text-white font-medium cursor-pointer transition-colors"
           >
-            Concluir
+            Fechar
           </button>
         </div>
       </div>

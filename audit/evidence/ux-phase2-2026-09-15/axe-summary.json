@@ -1,0 +1,30 @@
+{
+  "popup": [],
+  "dock-grade": [
+    {
+      "id": "target-size",
+      "impact": "serious",
+      "nodes": 3,
+      "help": "All touch targets must be 24px large, or leave sufficient space",
+      "sample": [
+        "button[title=\"Grade\"] :: Target has insufficient size (20px by 20px, should be at least 24px by 24px)",
+        "button[title=\"Lista\"] :: Target has insufficient size (20px by 20px, should be at least 24px by 24px)",
+        "button[title=\"Tabela\"] :: Target has insufficient size (20px by 20px, should be at least 24px by 24px)"
+      ]
+    }
+  ],
+  "inspector": [
+    {
+      "id": "target-size",
+      "impact": "serious",
+      "nodes": 3,
+      "help": "All touch targets must be 24px large, or leave sufficient space",
+      "sample": [
+        "button[title=\"Grade\"] :: Target has insufficient size (20px by 20px, should be at least 24px by 24px)",
+        "button[title=\"Lista\"] :: Target has insufficient size (20px by 20px, should be at least 24px by 24px)",
+        "button[title=\"Tabela\"] :: Target has insufficient size (20px by 20px, should be at least 24px by 24px)"
+      ]
+    }
+  ],
+  "dossie-painel": []
+}

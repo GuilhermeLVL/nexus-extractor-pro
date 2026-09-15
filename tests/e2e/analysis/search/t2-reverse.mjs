@@ -46,9 +46,9 @@ async function run() {
   try {
     await sw.evaluate(async ({ id, src }) => chrome.tabs.sendMessage(id, { action: 'NEXUS_CONTEXT_INSPECT_IMAGE', src }), { id: tabId, src: item.src });
     df = await dockFrame(page);
-    A.opened = await df.getByText('Nexus Intelligence Suite').first().waitFor({ timeout: 20000 }).then(() => true).catch(() => false);
-    A.tabLabels = await df.evaluate(() => Array.from(document.querySelectorAll('[role="tab"], button')).map((b) => b.innerText.trim()).filter((t) => /^(Busca|Busca Reversa|Dossie.*|Coment.*|C)$/.test(t)));
-    const tab = df.getByRole('tab', { name: /^Busca( Reversa)?$/ }).or(df.getByRole('button', { name: /^Busca( Reversa)?$/ })).first();
+    A.opened = await df.getByText('Investigar mídia').first().waitFor({ timeout: 20000 }).then(() => true).catch(() => false);
+    A.tabLabels = await df.evaluate(() => Array.from(document.querySelectorAll('[role="tab"], button')).map((b) => b.innerText.trim()).filter((t) => /^(Buscar|Buscar na web|Dossiê|Coment.*|C)$/.test(t)));
+    const tab = df.getByRole('tab', { name: /^Buscar( na web)?$/ }).or(df.getByRole('button', { name: /^Buscar( na web)?$/ })).first();
     await tab.click({ timeout: 10000 });
     A.reverseContentVisible = await df.getByText('Motores de busca visual').first().waitFor({ timeout: 45000 }).then(() => true).catch(() => false);
     A.links = await df.evaluate(() => Array.from(document.querySelectorAll('a[href]'))
@@ -143,7 +143,7 @@ async function run() {
   const I = (R.steps.inspectorResearcher = {});
   try {
     const f2 = await dockFrame(page);
-    await f2.locator('button[title="Pesquisar Mídias"]').click();
+    await f2.locator('button[title="Buscar mídias"]').click();
     await f2.locator('input[placeholder^="Pesquisar por título"]').focus();
     await page.keyboard.press('Control+k');
     await sleep(1000);
@@ -220,16 +220,16 @@ async function run() {
   const S = (R.steps.sidePanelInvestigar = {});
   try {
     const f3 = await dockFrame(page);
-    const dossTab = f3.getByRole('button', { name: /Dossie de Investigacao/ });
+    const dossTab = f3.getByRole('button', { name: 'Investigar', exact: true });
     S.tabExists = (await dossTab.count()) > 0;
     await dossTab.first().click();
-    await f3.getByRole('button', { name: /Capturar Pagina/ }).click();
+    await f3.getByRole('button', { name: 'Capturar página' }).click();
     await sleep(3000);
     await f3.getByRole('button', { name: /^Investigar$/ }).first().click();
     await f3.locator('input[placeholder^="Ex: Quais riscos"]').fill('Em que ano Machado de Assis nasceu?');
-    S.submitEnabled = await f3.getByRole('button', { name: /Submeter Pergunta Pericial/ }).isEnabled();
+    S.submitEnabled = await f3.getByRole('button', { name: 'Perguntar', exact: true }).isEnabled();
     if (S.submitEnabled) {
-      await f3.getByRole('button', { name: /Submeter Pergunta Pericial/ }).click();
+      await f3.getByRole('button', { name: 'Perguntar', exact: true }).click();
       const deadline = Date.now() + 45000;
       let t = '';
       while (Date.now() < deadline) {

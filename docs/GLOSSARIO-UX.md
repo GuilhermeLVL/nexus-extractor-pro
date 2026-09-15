@@ -1,0 +1,89 @@
+# Glossário e regras de escrita da interface
+
+Fonte única dos nomes, textos e ícones da interface do Nexus (extensão, painéis e modais). Criado na fase 2 do redesenho de UX (`openspec/changes/ux-phase2-language-icons`), a partir da auditoria `audit/reports/20-auditoria-ux-2026-09-15.md`.
+
+## Regras de escrita
+
+1. **Português do Brasil com acentos.** "Dossiê", "Página", "Seleção", "Análise", nunca "Dossie", "Pagina", "Selecao".
+2. **Caixa de frase.** Só a primeira letra maiúscula, sem CAIXA ALTA nem Title Case: "Baixar todas", não "BAIXAR TODAS" ou "Baixar Todas". Exceções: siglas (PNG, ZIP, URL) e nomes próprios (Google Lens, TinEye).
+3. **Botões.** Verbo no imperativo, até 3 palavras: "Baixar", "Descobrir origem", "Copiar link".
+4. **Sem jargão na tela principal.** Termos técnicos (SHA-256, pHash, DOM, CORS, OSINT, MV3, JSON, API, webhook) só em "Detalhes técnicos" ou dicas, e sempre com explicação.
+5. **Sem marketing nem promessas.** Não usar "Pro", "Engine", "Forense", "Pericial", "Inteligente", "Ultra", "Magic", "SOTA", "Laudo", "Custódia" nem emojis.
+6. **Mensagens de erro.** Dizer o que aconteceu e o que fazer: "Não foi possível baixar 2 imagens: o site bloqueou o acesso. Tente abrir a imagem em uma nova aba."
+7. **Estados vazios.** Uma frase e uma ação: "Nenhuma mídia encontrada nesta página." + "Procurar de novo".
+8. **Um nome por ação.** Nunca dois rótulos diferentes para a mesma coisa, nem o mesmo rótulo para coisas diferentes.
+9. **Botão só com ícone.** Sempre com `aria-label` e `title` com o mesmo texto do glossário.
+10. **Valores internos.** Nunca aparecem na tela (`key-points`, `DRAFT`, `google_vision`, `available`); mostrar a tradução.
+
+## Glossário
+
+| Conceito | Nome na interface | Não usar |
+|---|---|---|
+| Painel da extensão sobre a página | Painel Nexus | Dock, Dock Flutuante, Workbench |
+| Aba de mídias do painel | Mídias | Extrator de Mídias |
+| Aba de investigação do painel | Investigar | Dossiê de Investigação, Nexus Intelligence Suite |
+| Descobrir onde uma imagem aparece e desde quando | Descobrir origem | Proveniência, Metabusca Reversa, Dossiê Pericial, Rastrear Aparições, Busca Reversa (como título) |
+| Abrir a imagem nos buscadores Lens/TinEye/Yandex/Bing | Buscar na web | Busca Web, Busca Reversa Direta, Lens (sozinho) |
+| Trazer os links da página de resultados | Importar resultados | — |
+| Tela de detalhes de uma mídia | Detalhes da mídia | Inspector Unificado, Inspetor, Inspector Artista |
+| Perfis da tela de detalhes | Básico · Criação · Código · Pesquisa | Usuário · Artista · Desenvolvedor · Busca/OSINT |
+| Ver a mídia grande | Ver em tela cheia | Lightbox, Cinema, Preview |
+| Selecionar mídias na página com o mouse | Escolher na página | Modo Sniper, Sniper (Hover), Mira |
+| Rolar a página automaticamente coletando mídias | Rolar e coletar | Deep Miner, Auto-Miner, Minerador, Mineração |
+| Recortar uma área da tela | Recortar tela | Nexus Lens (como ação), Lupa |
+| Varrer a página de novo | Procurar de novo | Scan Rápido, Escanear Página, Forçar Re-Scan, Varredura no DOM |
+| Encontrar imagens repetidas (conta, não apaga) | Encontrar repetidas | pHash Deduplicação, Encontrar repetidas |
+| Baixar tudo que está visível | Baixar todas (N) | Baixar ZIP, Baixar Todos os Selecionados |
+| Baixar só as marcadas | Baixar selecionadas (N) | Baixar (n) |
+| Baixar uma mídia | Baixar | Baixar Alta Resolução, Salvar |
+| Converter formato ou recortar | Converter e recortar | Otimizar & Recortar (Crop), Conversão On-The-Fly |
+| Remover o fundo da imagem | Remover fundo | Magic Cutout, Tratativas Pro, Tratativas de Ativos Pro |
+| Desenhar ou escrever sobre a imagem | Editar imagem | Estúdio Canvas & Filtros, Art Studio |
+| Código HTML/CSS/base64 da mídia | Código da mídia | Dev Tools, Dev Inspector & Code Generator |
+| Cores principais da imagem | Paleta de cores | Paleta Cromática Dominante |
+| Hash SHA-256 do arquivo | Impressão digital do arquivo | Custódia SHA-256, Hash Criptográfico |
+| Quadro de vídeo | Quadro | Frame, Keyframe |
+| Picture-in-picture | Janela flutuante | PiP |
+| Visualização em lista grande | Lista | Feed |
+| Filtros de busca | Filtros | Filtros Avançados, Sliders |
+| Configurações | Configurações | Configurações do Robô, Ajustes do Extrator |
+| Resumo de página com IA | Resumir página | Síntese Documental, Resumo Pericial |
+| Mídia (imagem, vídeo, GIF) | mídia | asset, ativo |
+| Fechar | Fechar | Concluir, Concluído (quando só fecha) |
+| Diagnóstico técnico | Detalhes técnicos | Diagnóstico & Logs, Content Script Bridge |
+
+## Ícones (lucide-react)
+
+Um ícone por conceito, sempre o mesmo em todas as telas.
+
+| Conceito | Ícone |
+|---|---|
+| Baixar | `Download` |
+| Descobrir origem | `ScanSearch` |
+| Buscar na web | `Globe` |
+| Importar resultados | `ArrowDownToLine` |
+| Buscar texto e filtrar lista | `Search` |
+| Filtros | `SlidersHorizontal` |
+| Configurações | `Settings` |
+| Mais ações | `Ellipsis` |
+| Detalhes da mídia | `Info` |
+| Ver em tela cheia | `Maximize2` |
+| Selecionar | `SquareCheck` |
+| Copiar | `Copy` |
+| Abrir em nova aba | `ExternalLink` |
+| Recortar tela | `Crop` |
+| Escolher na página | `MousePointerClick` |
+| Rolar e coletar | `ChevronsDown` |
+| Procurar de novo | `RefreshCw` |
+| Encontrar repetidas | `CopyMinus` |
+| Converter e recortar | `FileImage` |
+| Remover fundo | `Eraser` |
+| Editar imagem | `Pencil` |
+| Código da mídia | `Code` |
+| Paleta de cores | `Palette` |
+| Quadro de vídeo | `Camera` |
+| Janela flutuante | `PictureInPicture2` |
+| Resumir página | `FileText` |
+| IA | `Sparkles` (só IA) |
+| Fechar | `X` |
+| Grade · Lista · Tabela | `LayoutGrid` · `Rows3` · `Table` |

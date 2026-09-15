@@ -81,39 +81,39 @@ document.addEventListener('DOMContentLoaded', () => {
   function updateDockButton(modeDock) {
     if (!btnOpenDock) return;
     btnOpenDock.disabled = !modeDock;
-    btnOpenDock.title = modeDock ? 'Abrir o dock (Alt+X)' : 'Dock desativado: ligue o toggle "Dock" abaixo';
+    btnOpenDock.title = modeDock ? 'Abrir painel Nexus (Alt+X)' : 'Painel Nexus desligado: ligue "Painel Nexus" em Preferências';
     btnOpenDock.style.opacity = modeDock ? '' : '0.5';
   }
 
   function updateStatusUI(isEnabled) {
-    if (liveStatusTag) liveStatusTag.textContent = isEnabled ? 'ATIVA' : 'DESATIVADA';
+    if (liveStatusTag) liveStatusTag.textContent = isEnabled ? 'Ligado' : 'Desligado';
     if (isEnabled) {
       masterCard.classList.remove('disabled');
       statusDot.classList.remove('paused');
-      statusTitle.textContent = 'Extensão Ativada';
-      statusDesc.textContent = 'Pronta sob demanda na página';
+      statusTitle.textContent = 'Nexus ligado';
+      statusDesc.textContent = 'Pronto para usar nesta página';
       controlsGroup.classList.remove('is-disabled');
     } else {
       masterCard.classList.add('disabled');
       statusDot.classList.add('paused');
-      statusTitle.textContent = 'Extensão Desativada';
-      statusDesc.textContent = 'Pausada por completo (0% CPU/RAM)';
+      statusTitle.textContent = 'Nexus desligado';
+      statusDesc.textContent = 'Nexus desligado em todas as páginas';
       controlsGroup.classList.add('is-disabled');
     }
   }
 
   // Query active tab for instant live media detection
   sendTabMessage({ action: 'GET_QUICK_MEDIA_STATS' }, (res) => {
-    if (res && res.success && res.paused && liveStatusTag) liveStatusTag.textContent = 'PAUSADA';
+    if (res && res.success && res.paused && liveStatusTag) liveStatusTag.textContent = 'Pausado';
     if (res && res.success) {
       const parts = [];
-      if (res.imgs > 0) parts.push(`${res.imgs} img`);
-      if (res.vids > 0) parts.push(`${res.vids} vid`);
-      if (res.svgs > 0) parts.push(`${res.svgs} svg`);
-      liveMediaCounts.textContent = parts.length > 0 ? parts.join(' • ') : 'Nenhuma mídia na aba';
+      if (res.imgs > 0) parts.push(`${res.imgs} ${res.imgs === 1 ? 'imagem' : 'imagens'}`);
+      if (res.vids > 0) parts.push(`${res.vids} ${res.vids === 1 ? 'vídeo' : 'vídeos'}`);
+      if (res.svgs > 0) parts.push(`${res.svgs} SVG`);
+      liveMediaCounts.textContent = parts.length > 0 ? parts.join(' • ') : 'Nenhuma mídia encontrada';
     } else {
       // Sem resposta: aba aberta antes da instalacao ou pagina interna (antes afirmava que estava pronto)
-      liveMediaCounts.textContent = 'Clique em abrir para ativar nesta aba';
+      liveMediaCounts.textContent = 'Clique em Abrir painel Nexus para ativar nesta aba';
     }
   });
 

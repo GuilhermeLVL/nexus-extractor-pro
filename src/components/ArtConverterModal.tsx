@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { 
-  X, Download, RefreshCw, Palette, Crop, Sliders, Check, 
-  Copy, Image as ImageIcon, Sparkles, Layers, Maximize
+import {
+  X, Download, LoaderCircle, Palette, Crop, Check,
+  Image as ImageIcon, FileImage, Scaling
 } from 'lucide-react';
 import { MediaItem } from '../types';
 import { extractColorsFromImageData } from '../utils/forensicsAndProcessing';
@@ -40,9 +40,9 @@ export const ArtConverterModal: React.FC<ArtConverterModalProps> = ({ item, isOp
         const { blob } = await loadImageBlob(item.src);
         img = await createImageBitmap(blob);
       } catch (loadErr) {
-        console.error('Nao foi possivel carregar a imagem para conversao:', loadErr);
+        console.error('Não foi possível carregar a imagem para conversão:', loadErr);
         if (!cancelled) {
-          setEstimatedSize('Indisponivel: imagem nao pode ser lida');
+          setEstimatedSize('Indisponível: não foi possível ler a imagem');
           setIsProcessing(false);
         }
         return;
@@ -202,19 +202,21 @@ export const ArtConverterModal: React.FC<ArtConverterModalProps> = ({ item, isOp
         <div className="px-5 py-3.5 bg-neutral-950 border-b border-neutral-800 flex items-center justify-between">
           <div className="flex items-center gap-2.5">
             <div className="w-7 h-7 rounded-lg bg-zinc-200/15 border border-zinc-200/30 flex items-center justify-center text-zinc-300">
-              <Palette className="w-4 h-4" />
+              <FileImage className="w-4 h-4" />
             </div>
             <div>
               <h3 className="text-sm font-bold text-white flex items-center gap-2">
-                <span>Otimizador & Conversor de Ativos</span>
+                <span>Converter e recortar</span>
                 <span className="text-[10px] font-mono px-1.5 py-0.2 rounded bg-neutral-800 text-zinc-300">
-                  Artista & Designer
+                  Criação
                 </span>
               </h3>
-              <p className="text-[11px] text-neutral-400">Conversão de WebP/PNG, compressão com preview e recorte de proporções</p>
+              <p className="text-[11px] text-neutral-400">Mude o formato, ajuste a compressão e recorte a imagem. A prévia atualiza na hora.</p>
             </div>
           </div>
           <button
+            aria-label="Fechar"
+            title="Fechar"
             onClick={onClose}
             className="p-1 rounded-lg text-neutral-400 hover:text-white hover:bg-neutral-800 transition-colors"
           >
@@ -228,13 +230,13 @@ export const ArtConverterModal: React.FC<ArtConverterModalProps> = ({ item, isOp
           <div className="flex flex-col items-center justify-center bg-neutral-950 rounded-xl border border-neutral-800 p-4 relative overflow-hidden min-h-[260px]">
             {isProcessing ? (
               <div className="flex flex-col items-center gap-2 text-neutral-400">
-                <RefreshCw className="w-6 h-6 animate-spin text-zinc-300" />
-                <span className="text-xs">Processando imagem em tempo real...</span>
+                <LoaderCircle className="w-6 h-6 animate-spin text-zinc-300" />
+                <span className="text-xs">Gerando a prévia...</span>
               </div>
             ) : convertedDataUrl ? (
               <img
                 src={convertedDataUrl}
-                alt="Converted Preview"
+                alt="Prévia da imagem convertida"
                 className="max-w-full max-h-[260px] object-contain rounded-lg shadow-xl"
               />
             ) : (
@@ -244,7 +246,7 @@ export const ArtConverterModal: React.FC<ArtConverterModalProps> = ({ item, isOp
             {/* Live Size & Resolution Badge */}
             <div className="absolute bottom-3 inset-x-3 flex items-center justify-between px-3 py-1.5 rounded-lg bg-neutral-900/90 backdrop-blur-md border border-neutral-800 text-[11px] font-mono">
               <span className="text-neutral-400">
-                Tamanho Estimado: <strong className="text-emerald-400">{estimatedSize}</strong>
+                Tamanho estimado: <strong className="text-emerald-400">{estimatedSize}</strong>
               </span>
               <span className="text-neutral-400">
                 Proporção: <strong className="text-zinc-300">{aspectRatio} ({scale}x)</strong>
@@ -256,15 +258,16 @@ export const ArtConverterModal: React.FC<ArtConverterModalProps> = ({ item, isOp
           <div className="space-y-4">
             {/* Format Selector */}
             <div className="space-y-1.5">
-              <label className="text-[11px] font-bold text-neutral-300 uppercase">Formato de Saída</label>
+              <label className="text-[11px] font-bold text-neutral-300">Formato</label>
               <div className="grid grid-cols-3 gap-2">
                 {[
-                  { id: 'png', label: 'PNG Transparente', note: 'Lossless' },
-                  { id: 'jpeg', label: 'JPEG Fotográfico', note: 'Comprimido' },
-                  { id: 'webp', label: 'WebP Moderno', note: 'Alta Eficiência' },
+                  { id: 'png', label: 'PNG: mantém a transparência', note: 'Sem perda de qualidade' },
+                  { id: 'jpeg', label: 'JPEG: bom para fotos', note: 'Comprimido' },
+                  { id: 'webp', label: 'WebP: arquivo menor', note: 'Arquivo menor' },
                 ].map((fmt) => (
                   <button
                     key={fmt.id}
+                    title={fmt.label}
                     onClick={() => setTargetFormat(fmt.id as any)}
                     className={`p-2 rounded-xl border flex flex-col items-center transition-all ${
                       targetFormat === fmt.id
@@ -282,17 +285,20 @@ export const ArtConverterModal: React.FC<ArtConverterModalProps> = ({ item, isOp
             {/* Smart Crop Presets */}
             <div className="space-y-1.5">
               <div className="flex items-center justify-between">
-                <label className="text-[11px] font-bold text-neutral-300 uppercase flex items-center gap-1.5">
+                <label
+                  className="text-[11px] font-bold text-neutral-300 flex items-center gap-1.5"
+                  title="Recorta a imagem a partir do centro na proporção escolhida"
+                >
                   <Crop className="w-3.5 h-3.5 text-zinc-300" />
-                  <span>Proporção & Recorte (Smart Crop)</span>
+                  <span>Recorte automático</span>
                 </label>
               </div>
               <div className="grid grid-cols-5 gap-1.5 text-center">
                 {[
                   { id: 'original', label: 'Original' },
-                  { id: '1:1', label: '1:1 Feed' },
+                  { id: '1:1', label: '1:1 Quadrado' },
                   { id: '16:9', label: '16:9 Vídeo' },
-                  { id: '9:16', label: '9:16 Reel' },
+                  { id: '9:16', label: '9:16 Vertical' },
                   { id: '4:5', label: '4:5 Retrato' },
                 ].map((ar) => (
                   <button
@@ -312,15 +318,15 @@ export const ArtConverterModal: React.FC<ArtConverterModalProps> = ({ item, isOp
 
             {/* Scale Multiplier */}
             <div className="space-y-1.5">
-              <label className="text-[11px] font-bold text-neutral-300 uppercase flex items-center gap-1.5">
-                <Maximize className="w-3.5 h-3.5 text-zinc-300" />
-                <span>Escala de Exportação</span>
+              <label className="text-[11px] font-bold text-neutral-300 flex items-center gap-1.5">
+                <Scaling className="w-3.5 h-3.5 text-zinc-300" />
+                <span>Tamanho final</span>
               </label>
               <div className="grid grid-cols-3 gap-2 text-center">
                 {[
-                  { val: 1, label: '1x (Padrão Web)' },
-                  { val: 2, label: '2x (Retina HD)' },
-                  { val: 3, label: '3x (Ultra Print)' },
+                  { val: 1, label: '1x (tamanho original)' },
+                  { val: 2, label: '2x (dobro do tamanho)' },
+                  { val: 3, label: '3x (alta resolução para impressão)' },
                 ].map((s) => (
                   <button
                     key={s.val}
@@ -341,7 +347,7 @@ export const ArtConverterModal: React.FC<ArtConverterModalProps> = ({ item, isOp
             {targetFormat !== 'png' && (
               <div className="p-3 rounded-xl bg-neutral-950 border border-neutral-800 space-y-1.5">
                 <div className="flex justify-between items-center text-[11px]">
-                  <span className="font-bold text-neutral-300">Qualidade da Compressão</span>
+                  <span className="font-bold text-neutral-300">Qualidade da compressão</span>
                   <span className="font-mono text-zinc-300">{Math.round(quality * 100)}%</span>
                 </div>
                 <input
@@ -358,9 +364,9 @@ export const ArtConverterModal: React.FC<ArtConverterModalProps> = ({ item, isOp
 
             {/* Color Palette Extraction */}
             <div className="space-y-1.5">
-              <label className="text-[11px] font-bold text-neutral-300 uppercase flex items-center gap-1.5">
+              <label className="text-[11px] font-bold text-neutral-300 flex items-center gap-1.5">
                 <Palette className="w-3.5 h-3.5 text-zinc-300" />
-                <span>Paleta Dominante HEX (1 Clique para Copiar)</span>
+                <span>Paleta de cores (clique para copiar)</span>
               </label>
               <div className="flex items-center gap-2 bg-neutral-950 p-2 rounded-xl border border-neutral-800">
                 {palette.map((color, idx) => (
@@ -369,7 +375,8 @@ export const ArtConverterModal: React.FC<ArtConverterModalProps> = ({ item, isOp
                     onClick={() => copyColor(color)}
                     style={{ backgroundColor: color }}
                     className="flex-1 h-7 rounded-lg border border-white/20 shadow-sm transition-transform hover:scale-110 relative flex items-center justify-center cursor-pointer"
-                    title={`Copiar ${color}`}
+                    aria-label={`Copiar cor ${color}`}
+                    title={`Copiar cor ${color}`}
                   >
                     {copiedColor === color && (
                       <Check className="w-3.5 h-3.5 text-white drop-shadow-[0_1px_2px_rgba(0,0,0,0.8)]" />
@@ -384,7 +391,7 @@ export const ArtConverterModal: React.FC<ArtConverterModalProps> = ({ item, isOp
         {/* Footer */}
         <div className="px-5 py-3.5 bg-neutral-950 border-t border-neutral-800 flex items-center justify-between">
           <div className="text-[11px] text-neutral-400">
-            Pronto para download como <strong className="text-white uppercase">{targetFormat}</strong> ({estimatedSize})
+            Arquivo final: <strong className="text-white uppercase">{targetFormat}</strong> ({estimatedSize})
           </div>
 
           <div className="flex items-center gap-2">
@@ -392,14 +399,14 @@ export const ArtConverterModal: React.FC<ArtConverterModalProps> = ({ item, isOp
               onClick={onClose}
               className="px-4 py-2 rounded-xl bg-neutral-800 hover:bg-neutral-700 text-neutral-300 font-semibold text-xs transition-colors"
             >
-              Cancelar
+              Fechar
             </button>
             <button
               onClick={handleDownloadConverted}
-              className="px-5 py-2 rounded-xl bg-gradient-to-r from-zinc-200 to-zinc-200 hover:from-zinc-300 hover:to-zinc-300 text-white font-bold text-xs flex items-center gap-1.5 shadow-lg shadow-zinc-950/40 transition-all active:scale-95 cursor-pointer"
+              className="px-5 py-2 rounded-xl bg-gradient-to-r from-zinc-200 to-zinc-200 hover:from-zinc-300 hover:to-zinc-300 text-neutral-950 font-bold text-xs flex items-center gap-1.5 shadow-lg shadow-zinc-950/40 transition-all active:scale-95 cursor-pointer"
             >
               <Download className="w-4 h-4" />
-              <span>Baixar Arquivo Otimizado</span>
+              <span>Baixar arquivo</span>
             </button>
           </div>
         </div>

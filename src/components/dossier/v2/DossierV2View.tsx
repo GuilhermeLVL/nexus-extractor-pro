@@ -7,10 +7,17 @@
  * Agrupamento por site e filtro de outras fontes: openspec/changes/appearance-diversity-grouping.
  */
 import React, { useMemo, useState } from 'react';
-import { Archive, ArrowUpDown, ArrowUpRight, Calendar, ChevronDown, ChevronRight, Copy, Search } from 'lucide-react';
+import { Archive, ArrowUpDown, ArrowUpRight, Calendar, ChevronDown, ChevronRight, Copy, Globe } from 'lucide-react';
 import type { NexusDossierV2, SortCriteria, WebAppearance } from '../../../types/dossier';
 import { sortWebAppearances } from '../../../services/dossier/dossierRankingService';
-import { appearanceSourceLabel, dateConfidenceLabel, isExternalAppearance, matchTypeLabel } from '../../../services/dossier/dossierLabels';
+import {
+  appearanceSourceLabel,
+  dateConfidenceLabel,
+  isExternalAppearance,
+  limitationLabel,
+  limitationReasonForUser,
+  matchTypeLabel,
+} from '../../../services/dossier/dossierLabels';
 import { groupAppearancesBySite, isWikimediaFamily, siteKeyOf } from '../../../services/dossier/siteGrouping';
 
 const SORT_LABELS: Record<SortCriteria, string> = {
@@ -211,7 +218,7 @@ export const DossierV2View: React.FC<DossierV2ViewProps> = ({ dossier, onCopied,
 
         {appearances.length === 0 ? (
           <p className="text-[11px] text-zinc-400 py-3 text-center border border-dashed border-zinc-800 rounded-lg">
-            {otherSourcesOnly && sorted.length > 0 ? 'Nenhuma fonte fora da Wikipédia/Wikimedia e do site da captura.' : 'Nenhuma aparição encontrada nos provedores disponíveis.'}
+            {otherSourcesOnly && sorted.length > 0 ? 'Nenhuma fonte fora da Wikipédia/Wikimedia e do site da captura.' : 'Nenhuma aparição encontrada nas fontes disponíveis.'}
           </p>
         ) : groupBySite ? (
           <ul className="space-y-2" data-testid="v2-site-groups">
@@ -263,12 +270,12 @@ export const DossierV2View: React.FC<DossierV2ViewProps> = ({ dossier, onCopied,
 
       {/* Busca manual no navegador do usuario (uso gratuito permitido a pessoas) */}
       {dossier.manualSearchLinks && (
-        <section className="p-3 rounded-lg bg-zinc-950 border border-zinc-800 space-y-2" aria-label="Busca manual" data-testid="v2-manual-search">
+        <section className="p-3 rounded-lg bg-zinc-950 border border-zinc-800 space-y-2" aria-label="Buscar na web" data-testid="v2-manual-search">
           <span className="font-bold text-zinc-50 flex items-center gap-1.5">
-            <Search className="w-3.5 h-3.5 text-zinc-300" aria-hidden="true" /> Buscar em outros buscadores
+            <Globe className="w-3.5 h-3.5 text-zinc-300" aria-hidden="true" /> Buscar na web
           </span>
           <p className="text-[11px] text-zinc-400">
-            Abre a busca reversa no seu navegador. O Nexus não lê esses resultados; cole as páginas encontradas no campo "Páginas que você encontrou" para incluí-las no dossiê.
+            Abre a busca por imagem no seu navegador. O Nexus não lê esses resultados; cole as páginas encontradas no campo "Páginas que você encontrou" para incluí-las no dossiê.
           </p>
           <div className="flex flex-wrap gap-1.5">
             {Object.entries(dossier.manualSearchLinks).map(([key, href]) => (
@@ -289,8 +296,8 @@ export const DossierV2View: React.FC<DossierV2ViewProps> = ({ dossier, onCopied,
       {quota && (
         <p className="text-[11px] text-zinc-400" data-testid="v2-provider-quota">
           {quota.checked && typeof quota.searchesLeft === 'number'
-            ? `SerpApi (Google Lens): ${quota.searchesLeft} busca(s) gratuita(s) restante(s) neste mês${quota.renewalDate ? `, renova em ${quota.renewalDate}` : ''}.`
-            : `Cota do SerpApi não verificada${quota.reason ? `: ${quota.reason}` : ''}.`}
+            ? `Google Lens (SerpApi): ${quota.searchesLeft} busca(s) gratuita(s) restante(s) neste mês${quota.renewalDate ? `, renova em ${quota.renewalDate}` : ''}.`
+            : `Cota gratuita do Google Lens (SerpApi) não verificada${quota.reason ? `: ${limitationReasonForUser(quota.reason).text}` : ''}.`}
         </p>
       )}
 
@@ -298,11 +305,20 @@ export const DossierV2View: React.FC<DossierV2ViewProps> = ({ dossier, onCopied,
         <section className="p-3 rounded-lg bg-zinc-950 border border-zinc-800 space-y-1" aria-label="Fontes indisponíveis">
           <span className="text-[10px] font-bold text-amber-300 block">Fontes indisponíveis nesta consulta</span>
           <ul className="list-disc pl-4 text-[11px] text-zinc-400 space-y-0.5">
-            {dossier.unverifiedOrUnavailable.map((lim, idx) => (
-              <li key={idx}>
-                <strong className="text-zinc-300">{lim.field}:</strong> {lim.reason}
-              </li>
-            ))}
+            {dossier.unverifiedOrUnavailable.map((lim, idx) => {
+              const reason = limitationReasonForUser(lim.reason);
+              return (
+                <li key={idx} data-field={lim.field}>
+                  <strong className="text-zinc-300">{limitationLabel(lim.field)}:</strong> {reason.text}
+                  {reason.technical && (
+                    <details className="mt-0.5 text-[10px] text-zinc-500">
+                      <summary className="cursor-pointer hover:text-zinc-300">Detalhes técnicos</summary>
+                      <p className="break-all">{reason.technical}</p>
+                    </details>
+                  )}
+                </li>
+              );
+            })}
           </ul>
         </section>
       )}

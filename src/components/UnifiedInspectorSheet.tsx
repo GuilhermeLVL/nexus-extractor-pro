@@ -1,11 +1,10 @@
 import React, { useState, useEffect } from 'react';
 import { MediaItem, WorkspaceProfile } from '../types';
-import { 
-  X, Copy, Check, Sparkles, Download, Code, Layers, 
-  Search, Shield, FileText, Crop, Terminal, Palette, 
-  ExternalLink, Maximize2, Share2, Eye, Cpu,
-  MessageSquare, User, Calendar, Compass, Archive,
-  Quote, BookOpen, Pipette, FolderDown
+import {
+  X, Copy, Check, Sparkles, Download, Code, Layers,
+  Search, Fingerprint, FileText, Palette, Globe,
+  ExternalLink, PictureInPicture2, Cpu,
+  MessageSquare, User, BookOpen, Quote, Pipette, FolderDown
 } from 'lucide-react';
 import { 
   pickScreenColor, 
@@ -101,7 +100,7 @@ export const UnifiedInspectorSheet: React.FC<UnifiedInspectorSheetProps> = ({
       const filename = `${safeTitle}.${ext}`;
       const res = await saveMediaBatchToLocalDirectory([{ filename, blob }]);
       if (res.success) {
-        setSaveStatusMessage('Salvo com sucesso na pasta selecionada!');
+        setSaveStatusMessage('Arquivo salvo na pasta escolhida.');
         setTimeout(() => setSaveStatusMessage(null), 3000);
       }
     } catch (err) {
@@ -116,14 +115,14 @@ export const UnifiedInspectorSheet: React.FC<UnifiedInspectorSheetProps> = ({
 
     // 1. SHA-256 dos BYTES da midia (antes: hash da string da URL rotulado como custodia)
     if (item.type === 'video') {
-      setSha256('Nao calculado para video (arquivo potencialmente grande)');
+      setSha256('Não calculada para vídeo (o arquivo pode ser muito grande)');
     } else {
       setSha256('Calculando...');
       loadImageBlob(item.src)
         .then(({ blob }) => blob.arrayBuffer())
         .then(sha256Hex)
         .then(setSha256)
-        .catch((err) => setSha256(`Indisponivel: ${err?.message || 'falha ao ler os bytes da midia'}`));
+        .catch((err) => setSha256(`Indisponível: ${err?.message || 'não foi possível ler o arquivo da mídia'}`));
     }
 
     // 2. Se for SVG, otimiza com SVGO real (antes: em falha, "otimizava" um quadrado ficticio)
@@ -137,7 +136,7 @@ export const UnifiedInspectorSheet: React.FC<UnifiedInspectorSheetProps> = ({
         })
         .then((text) => optimizeSvg(text))
         .then(setSvgOpt)
-        .catch((err) => setSvgError(`Nao foi possivel ler o SVG (${err?.message || 'CORS/rede'}).`));
+        .catch((err) => setSvgError(`Não foi possível ler o SVG: ${err?.message || 'o site bloqueou o acesso ou houve falha de rede'}. Tente abrir a mídia em uma nova aba.`));
     }
 
     // 3. CSS para Tailwind v4: somente com estilos computados reais do elemento, pedidos ao content.js
@@ -149,9 +148,9 @@ export const UnifiedInspectorSheet: React.FC<UnifiedInspectorSheetProps> = ({
     if (item.computedStyles) {
       setTailwindClasses(convertComputedCssToTailwind(item.computedStyles));
     } else if (item.crossOriginFrame) {
-      setStylesError('Indisponivel: a midia esta em um iframe de outra origem.');
+      setStylesError('Indisponível: a mídia está dentro de um quadro de outro site.');
     } else if (!item.elementId || typeof window === 'undefined' || window.parent === window) {
-      setStylesError('Indisponivel: a midia nao esta ligada a um elemento de uma pagina aberta.');
+      setStylesError('Indisponível: a mídia não está ligada a um elemento de uma página aberta.');
     } else {
       const requestId = `styles_${item.id}_${Date.now()}`;
       onStylesMessage = (event: MessageEvent) => {
@@ -160,16 +159,16 @@ export const UnifiedInspectorSheet: React.FC<UnifiedInspectorSheetProps> = ({
         if (!data || data.type !== 'NEXUS_COMPUTED_STYLES' || data.requestId !== requestId) return;
         if (stylesTimer) clearTimeout(stylesTimer);
         if (data.error) {
-          setStylesError(`Indisponivel: ${data.error}`);
+          setStylesError(`Indisponível: ${data.error}`);
         } else {
           const classes = convertComputedCssToTailwind(data.styles || {});
           if (classes) setTailwindClasses(classes);
-          else setStylesError('Os estilos do elemento nao tem classes Tailwind equivalentes.');
+          else setStylesError('Os estilos do elemento não têm classes Tailwind equivalentes.');
         }
       };
       window.addEventListener('message', onStylesMessage);
       postToHostPage({ type: 'NEXUS_GET_COMPUTED_STYLES', elementId: item.elementId, requestId });
-      stylesTimer = setTimeout(() => setStylesError('Indisponivel: a pagina nao respondeu ao pedido de estilos.'), 2500);
+      stylesTimer = setTimeout(() => setStylesError('Indisponível: a página não respondeu ao pedido de estilos. Recarregue a página e tente de novo.'), 2500);
     }
 
     // 4. Paleta Cromática
@@ -189,7 +188,7 @@ export const UnifiedInspectorSheet: React.FC<UnifiedInspectorSheetProps> = ({
       loadImageBlob(item.src)
         .then(({ blob }) => detectAlpha(blob))
         .then((hasAlpha) => setAlphaInfo(hasAlpha ? 'Tem pixels transparentes' : 'Sem transparência'))
-        .catch((err) => setAlphaInfo(`Indisponivel: ${err?.message || 'nao foi possivel decodificar a imagem'}`));
+        .catch((err) => setAlphaInfo(`Indisponível: ${err?.message || 'não foi possível ler a imagem'}`));
     }
 
     return () => {
@@ -248,7 +247,7 @@ export const UnifiedInspectorSheet: React.FC<UnifiedInspectorSheetProps> = ({
   // aparecia como se fosse o prompt reverso da imagem.
   const midjourneyPrompt = item.aiAnalysis?.imageToPrompt?.midjourney || '';
   const fluxPrompt = item.aiAnalysis?.imageToPrompt?.flux || '';
-  const PROMPT_UNAVAILABLE = 'Indisponível: rode a análise de IA desta mídia para gerar o prompt reverso.';
+  const PROMPT_UNAVAILABLE = 'Indisponível: analise esta mídia com IA para gerar a descrição.';
 
   // Legenda LoRA com dados reais: descricao da propria midia + tags da IA (sem tags inventadas)
   const loraCaption = [item.alt || item.title, ...(item.aiAnalysis?.tags || [])].filter(Boolean).join(', ');
@@ -272,14 +271,16 @@ export const UnifiedInspectorSheet: React.FC<UnifiedInspectorSheetProps> = ({
       <div className="p-4 border-b border-white/10 flex items-center justify-between bg-neutral-900/60">
         <div className="flex items-center gap-2">
           <span className="w-2 h-2 rounded-full bg-white" />
-          <h3 className="text-sm font-bold text-white tracking-wide">Inspector Unificado</h3>
-          <span className="text-[10px] font-mono uppercase px-2 py-0.5 rounded-full bg-white/5 text-neutral-400 border border-white/10">
-            {item.type}
+          <h3 className="text-sm font-bold text-white tracking-wide">Detalhes da mídia</h3>
+          <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-white/5 text-neutral-400 border border-white/10">
+            {({ img: 'Imagem', gif: 'GIF', video: 'Vídeo', svg: 'SVG', audio: 'Áudio' } as Record<string, string>)[item.type] || item.type}
           </span>
         </div>
 
         <button
           onClick={onClose}
+          aria-label="Fechar"
+          title="Fechar"
           className="p-1.5 rounded-lg hover:bg-white/10 text-neutral-400 hover:text-white transition-colors cursor-pointer"
         >
           <X className="w-4 h-4" />
@@ -289,7 +290,7 @@ export const UnifiedInspectorSheet: React.FC<UnifiedInspectorSheetProps> = ({
       {/* 2. Workspace Profile Pills (Linear Style) */}
       <div className="px-4 py-2 bg-black/40 border-b border-white/5 flex items-center gap-1.5 overflow-x-auto">
         {(['user', 'artist', 'dev', 'researcher'] as const).map((ws) => {
-          const labels = { user: 'Usuário', artist: 'Artista', dev: 'Desenvolvedor', researcher: 'Busca / OSINT' };
+          const labels = { user: 'Básico', artist: 'Criação', dev: 'Código', researcher: 'Pesquisa' };
           const isActive = workspace === ws;
           return (
             <button
@@ -318,10 +319,10 @@ export const UnifiedInspectorSheet: React.FC<UnifiedInspectorSheetProps> = ({
         </div>
         <div className="flex-1 min-w-0">
           <h4 className="text-xs font-bold text-white truncate mb-1">
-            {item.title || item.alt || 'Ativo Mídia Sem Título'}
+            {item.title || item.alt || 'Mídia sem título'}
           </h4>
           <p className="text-[11px] font-mono text-neutral-400 truncate mb-2">
-            {item.width && item.height ? `${item.width} × ${item.height} px` : 'Dimensão original'} • {item.sourceDomain || 'Web'}
+            {item.width && item.height ? `${item.width} × ${item.height} px` : 'Dimensões desconhecidas'} • {item.sourceDomain || 'Web'}
           </p>
           <div className="flex items-center gap-2">
             <button
@@ -338,7 +339,7 @@ export const UnifiedInspectorSheet: React.FC<UnifiedInspectorSheetProps> = ({
               className="px-2.5 py-1 rounded-md bg-white/10 hover:bg-white/20 text-neutral-200 text-xs font-medium flex items-center gap-1 transition-all"
             >
               <ExternalLink className="w-3 h-3" />
-              <span>Abrir URL</span>
+              <span>Abrir em nova aba</span>
             </a>
           </div>
         </div>
@@ -353,10 +354,10 @@ export const UnifiedInspectorSheet: React.FC<UnifiedInspectorSheetProps> = ({
             <div className="p-3 rounded-xl bg-neutral-900/80 border border-white/10 space-y-2">
               <h5 className="text-xs font-bold text-white flex items-center gap-1.5">
                 <Download className="w-3.5 h-3.5 text-zinc-300" />
-                <span>Download & Conversão On-The-Fly</span>
+                <span>Baixar em outro formato</span>
               </h5>
               <p className="text-[11px] text-neutral-400">
-                Evite arquivos WebP incompatíveis. Baixe diretamente no formato desejado:
+                Alguns programas não abrem WebP. Baixe no formato que preferir:
               </p>
               <div className="flex items-center gap-2 pt-1">
                 <button
@@ -401,10 +402,10 @@ export const UnifiedInspectorSheet: React.FC<UnifiedInspectorSheetProps> = ({
                     disabled={isSavingDirect}
                     onClick={handleSaveDirectToDisk}
                     className="w-full py-1.5 rounded-lg bg-neutral-800 hover:bg-neutral-700 text-zinc-200 hover:text-white text-xs font-semibold border border-white/10 transition-all cursor-pointer flex items-center justify-center gap-1.5 active:scale-95 shadow-sm"
-                    title="Gravar arquivo diretamente em uma pasta local do computador usando a File System Access API nativa"
+                    title="Escolher uma pasta do computador e salvar o arquivo nela"
                   >
                     <FolderDown className="w-3.5 h-3.5 text-zinc-300" />
-                    <span>{isSavingDirect ? 'Gravando no disco...' : 'Salvar em Pasta Local (Disco)...'}</span>
+                    <span>{isSavingDirect ? 'Salvando...' : 'Salvar em uma pasta...'}</span>
                   </button>
                   {saveStatusMessage && (
                     <p className="text-[10px] text-emerald-400 font-medium text-center">{saveStatusMessage}</p>
@@ -416,18 +417,18 @@ export const UnifiedInspectorSheet: React.FC<UnifiedInspectorSheetProps> = ({
             {item.type === 'video' && onTriggerPiP && (
               <div className="p-3 rounded-xl bg-neutral-900/80 border border-white/10 space-y-2">
                 <h5 className="text-xs font-bold text-white flex items-center gap-1.5">
-                  <Maximize2 className="w-3.5 h-3.5 text-zinc-300" />
-                  <span>Picture-in-Picture Flutuante</span>
+                  <PictureInPicture2 className="w-3.5 h-3.5 text-zinc-300" />
+                  <span>Janela flutuante</span>
                 </h5>
                 <p className="text-[11px] text-neutral-400">
-                  Assista ao stream em janela flutuante nativa enquanto navega em outras abas:
+                  Assista ao vídeo em uma janela flutuante enquanto usa outras abas:
                 </p>
                 <button
                   onClick={() => onTriggerPiP(item.elementId)}
                   className="w-full py-2 rounded-lg bg-white/10 hover:bg-white/20 text-white text-xs font-bold border border-white/20 flex items-center justify-center gap-2 transition-all cursor-pointer"
                 >
-                  <Maximize2 className="w-3.5 h-3.5" />
-                  <span>Destacar Vídeo em PiP</span>
+                  <PictureInPicture2 className="w-3.5 h-3.5" />
+                  <span>Abrir janela flutuante</span>
                 </button>
               </div>
             )}
@@ -436,17 +437,17 @@ export const UnifiedInspectorSheet: React.FC<UnifiedInspectorSheetProps> = ({
               <div className="p-3 rounded-xl bg-neutral-900/80 border border-white/10 space-y-2">
                 <h5 className="text-xs font-bold text-white flex items-center gap-1.5">
                   <Sparkles className="w-3.5 h-3.5 text-zinc-300" />
-                  <span>Inteligência Visual Gemini</span>
+                  <span>Analisar com IA</span>
                 </h5>
                 <p className="text-[11px] text-neutral-400">
-                  Execute análise multimodal completa de cena, categorias e tags.
+                  Descreve a cena e sugere categorias e tags.
                 </p>
                 <button
                   onClick={() => onAnalyzeAI(item)}
                   className="w-full py-2 rounded-lg bg-white hover:bg-neutral-200 text-black text-xs font-bold shadow-md transition-all cursor-pointer flex items-center justify-center gap-2"
                 >
                   <Sparkles className="w-3.5 h-3.5" />
-                  <span>Analisar com IA Multimodal</span>
+                  <span>Analisar com IA</span>
                 </button>
               </div>
             )}
@@ -461,16 +462,16 @@ export const UnifiedInspectorSheet: React.FC<UnifiedInspectorSheetProps> = ({
               <div className="flex items-center justify-between">
                 <h5 className="text-xs font-bold text-white flex items-center gap-1.5">
                   <Palette className="w-3.5 h-3.5 text-zinc-300" />
-                  <span>Paleta Cromática ({palette.length + pickedColors.length} cores)</span>
+                  <span>Paleta de cores ({palette.length + pickedColors.length} cores)</span>
                 </h5>
                 {nativeCaps.hasEyeDropper && (
                   <button
                     onClick={handlePickColor}
                     className="px-2 py-1 rounded-lg bg-neutral-800 hover:bg-neutral-700 text-zinc-200 hover:text-white border border-white/10 text-[11px] font-semibold flex items-center gap-1.5 transition-all cursor-pointer shadow-sm active:scale-95"
-                    title="Usar conta-gotas com lupa de aumento nativa do Chromium para capturar qualquer pixel da tela"
+                    title="Escolher a cor de qualquer ponto da tela"
                   >
                     <Pipette className="w-3.5 h-3.5 text-zinc-300" />
-                    <span>Conta-gotas da Tela</span>
+                    <span>Conta-gotas da tela</span>
                   </button>
                 )}
               </div>
@@ -480,7 +481,8 @@ export const UnifiedInspectorSheet: React.FC<UnifiedInspectorSheetProps> = ({
                     key={i}
                     onClick={() => handleCopy(c.hex, `hex-${i}`)}
                     className="flex flex-col items-center gap-1 p-1.5 rounded-lg bg-black/50 border border-white/10 hover:border-white/40 transition-all cursor-pointer group"
-                    title={`Copiar ${c.hex} (${c.hsl})`}
+                    aria-label={`Copiar cor ${c.hex}`}
+                    title={`Copiar cor ${c.hex} (${c.hsl})`}
                   >
                     <div className="w-full h-6 rounded border border-white/20" style={{ backgroundColor: c.hex }} />
                     <span className="text-[9px] font-mono text-neutral-300 flex items-center justify-center">
@@ -500,7 +502,7 @@ export const UnifiedInspectorSheet: React.FC<UnifiedInspectorSheetProps> = ({
                   onClick={() => handleCopy(paletteToCssVariables(exportColors), 'css-vars')}
                   className="px-2 py-1 rounded-lg bg-neutral-800 hover:bg-neutral-700 text-zinc-200 border border-white/10 text-[11px] font-semibold disabled:opacity-40"
                 >
-                  {copiedKey === 'css-vars' ? 'Copiado!' : 'Copiar CSS variables'}
+                  {copiedKey === 'css-vars' ? 'Copiado!' : 'Copiar variáveis CSS'}
                 </button>
                 <button
                   type="button"
@@ -520,8 +522,8 @@ export const UnifiedInspectorSheet: React.FC<UnifiedInspectorSheetProps> = ({
             <div className="p-3 rounded-xl bg-neutral-900/80 border border-white/10 space-y-2">
               <div className="flex items-center justify-between">
                 <h5 className="text-xs font-bold text-white flex items-center gap-1.5">
-                  <Terminal className="w-3.5 h-3.5 text-zinc-300" />
-                  <span>Prompt Midjourney v6</span>
+                  <Sparkles className="w-3.5 h-3.5 text-zinc-300" />
+                  <span>Descrição para IA de imagem · Midjourney v6</span>
                 </h5>
                 <button
                   onClick={() => handleCopy(midjourneyPrompt, 'mj')}
@@ -541,7 +543,7 @@ export const UnifiedInspectorSheet: React.FC<UnifiedInspectorSheetProps> = ({
               <div className="flex items-center justify-between">
                 <h5 className="text-xs font-bold text-white flex items-center gap-1.5">
                   <Sparkles className="w-3.5 h-3.5 text-zinc-300" />
-                  <span>Prompt Flux.1 / SDXL</span>
+                  <span>Descrição para IA de imagem · Flux.1 / SDXL</span>
                 </h5>
                 <button
                   onClick={() => handleCopy(fluxPrompt, 'flux')}
@@ -571,7 +573,7 @@ export const UnifiedInspectorSheet: React.FC<UnifiedInspectorSheetProps> = ({
                 <div className="flex items-center justify-between">
                   <h5 className="text-xs font-bold text-white flex items-center gap-1.5">
                     <Code className="w-3.5 h-3.5 text-zinc-300" />
-                    <span>{svgOpt.engine === 'svgo' ? `SVGO ${svgOpt.engineVersion}` : 'Saneador de reserva (SVGO falhou)'}</span>
+                    <span>{svgOpt.engine === 'svgo' ? `SVG otimizado (SVGO ${svgOpt.engineVersion})` : 'SVG com limpeza simples (o SVGO falhou)'}</span>
                   </h5>
                   <span className="text-[10px] font-mono text-zinc-300">
                     -{svgOpt.reductionPercentage}% ({svgOpt.inputBytes} → {svgOpt.outputBytes} bytes)
@@ -591,7 +593,7 @@ export const UnifiedInspectorSheet: React.FC<UnifiedInspectorSheetProps> = ({
                     className="flex-1 py-1.5 rounded-lg bg-neutral-800 hover:bg-neutral-700 text-white text-xs font-medium border border-neutral-700 transition-all flex items-center justify-center gap-1"
                   >
                     <Code className="w-3 h-3 text-zinc-300" />
-                    <span>{copiedKey === 'svg-jsx' ? 'Copiado!' : 'React JSX'}</span>
+                    <span>{copiedKey === 'svg-jsx' ? 'Copiado!' : 'Copiar JSX'}</span>
                   </button>
                 </div>
               </div>
@@ -602,7 +604,7 @@ export const UnifiedInspectorSheet: React.FC<UnifiedInspectorSheetProps> = ({
               <div className="flex items-center justify-between">
                 <h5 className="text-xs font-bold text-white flex items-center gap-1.5">
                   <Layers className="w-3.5 h-3.5 text-zinc-300" />
-                  <span>Tailwind CSS v4 Computado</span>
+                  <span>Estilos em Tailwind</span>
                 </h5>
                 {tailwindClasses && (
                   <button
@@ -620,7 +622,7 @@ export const UnifiedInspectorSheet: React.FC<UnifiedInspectorSheetProps> = ({
                 </p>
               ) : (
                 <p className="text-[11px] text-neutral-400" data-testid="tailwind-status">
-                  {stylesError || 'Solicitando os estilos computados do elemento na página...'}
+                  {stylesError || 'Pedindo à página os estilos do elemento...'}
                 </p>
               )}
             </div>
@@ -629,7 +631,7 @@ export const UnifiedInspectorSheet: React.FC<UnifiedInspectorSheetProps> = ({
             <div className="p-3 rounded-xl bg-neutral-900/80 border border-white/10 space-y-2">
               <h5 className="text-xs font-bold text-white flex items-center gap-1.5">
                 <Cpu className="w-3.5 h-3.5 text-zinc-300" />
-                <span>Dataset LoRA (.txt pareado)</span>
+                <span>Legenda para treino de IA (.txt)</span>
               </h5>
               <p className="text-[11px] text-neutral-400">
                 {item.aiAnalysis?.tags?.length
@@ -649,7 +651,7 @@ export const UnifiedInspectorSheet: React.FC<UnifiedInspectorSheetProps> = ({
                 className="w-full py-1.5 rounded-lg bg-neutral-800 hover:bg-neutral-700 text-neutral-200 text-xs font-medium border border-neutral-700 transition-all flex items-center justify-center gap-1.5 cursor-pointer"
               >
                 <Download className="w-3.5 h-3.5" />
-                <span>Baixar Legenda .TXT Pareada</span>
+                <span>Baixar legenda .txt</span>
               </button>
             </div>
           </div>
@@ -664,7 +666,7 @@ export const UnifiedInspectorSheet: React.FC<UnifiedInspectorSheetProps> = ({
                 <div className="flex items-center justify-between">
                   <h5 className="text-xs font-bold text-white flex items-center gap-1.5">
                     <User className="w-3.5 h-3.5 text-zinc-300" />
-                    <span>Publicação & Contexto Original</span>
+                    <span>Publicação original</span>
                   </h5>
                   {item.postUrl && (
                     <a
@@ -673,7 +675,7 @@ export const UnifiedInspectorSheet: React.FC<UnifiedInspectorSheetProps> = ({
                       rel="noopener noreferrer"
                       className="text-[10px] text-zinc-400 hover:text-white hover:underline flex items-center gap-1"
                     >
-                      <span>Abrir Post</span>
+                      <span>Abrir publicação</span>
                       <ExternalLink className="w-2.5 h-2.5" />
                     </a>
                   )}
@@ -685,7 +687,7 @@ export const UnifiedInspectorSheet: React.FC<UnifiedInspectorSheetProps> = ({
                     {item.contextualData.author.avatar ? (
                       <img
                         src={item.contextualData.author.avatar}
-                        alt="Avatar"
+                        alt="Foto do autor"
                         className="w-6 h-6 rounded-full object-cover border border-white/10"
                       />
                     ) : (
@@ -711,7 +713,7 @@ export const UnifiedInspectorSheet: React.FC<UnifiedInspectorSheetProps> = ({
                   <div className="p-2 rounded-lg bg-neutral-900 border border-white/15 text-[11px] text-neutral-300 flex items-start gap-2">
                     <MessageSquare className="w-3.5 h-3.5 shrink-0 text-zinc-300 mt-0.5" />
                     <div>
-                      <span className="font-bold block text-white">Foto Anexada em Resposta/Comentário:</span>
+                      <span className="font-bold block text-white">Foto enviada em um comentário:</span>
                       <p className="italic text-neutral-300 leading-relaxed">
                         "{item.contextualData.parentCommentText || 'Comentário da comunidade'}"
                       </p>
@@ -722,7 +724,7 @@ export const UnifiedInspectorSheet: React.FC<UnifiedInspectorSheetProps> = ({
                 {/* Legenda / Post Caption */}
                 {item.contextualData?.caption && (
                   <div className="space-y-1">
-                    <span className="text-[10px] text-neutral-400 font-medium">Legenda da Postagem:</span>
+                    <span className="text-[10px] text-neutral-400 font-medium">Legenda da publicação:</span>
                     <p className="text-[11px] text-neutral-200 bg-black/60 p-2.5 rounded-lg border border-white/5 max-h-24 overflow-y-auto leading-relaxed select-text">
                       {item.contextualData.caption}
                     </p>
@@ -734,7 +736,7 @@ export const UnifiedInspectorSheet: React.FC<UnifiedInspectorSheetProps> = ({
                   <div className="space-y-1.5 pt-1 border-t border-white/5">
                     <span className="text-[10px] text-neutral-400 font-medium flex items-center gap-1">
                       <MessageSquare className="w-3 h-3 text-zinc-300" />
-                      <span>Comentários na Página ({item.contextualData.commentsSample.length})</span>
+                      <span>Comentários na página ({item.contextualData.commentsSample.length})</span>
                     </span>
                     <div className="space-y-1.5 max-h-28 overflow-y-auto pr-1">
                       {item.contextualData.commentsSample.map((c, idx) => (
@@ -759,12 +761,9 @@ export const UnifiedInspectorSheet: React.FC<UnifiedInspectorSheetProps> = ({
                 <div className="p-3 rounded-xl bg-neutral-900/80 border border-white/10 space-y-2">
                   <div className="flex items-center justify-between">
                     <h5 className="text-xs font-bold text-white flex items-center gap-1.5">
-                      <Terminal className="w-3.5 h-3.5 text-zinc-300" />
-                      <span>Dorks & Consultas Investigativas</span>
+                      <Search className="w-3.5 h-3.5 text-zinc-300" />
+                      <span>Pesquisas prontas ({dorks.length})</span>
                     </h5>
-                    <span className="text-[9px] font-mono text-zinc-300 bg-neutral-800 px-1.5 py-0.2 rounded border border-neutral-700">
-                      {dorks.length} Queries
-                    </span>
                   </div>
                   <div className="space-y-1.5">
                     {dorks.slice(0, 4).map((dork, idx) => (
@@ -779,7 +778,8 @@ export const UnifiedInspectorSheet: React.FC<UnifiedInspectorSheetProps> = ({
                           <button
                             onClick={() => handleCopy(dork.query, `dork-sheet-${idx}`)}
                             className="p-1 rounded hover:bg-neutral-800 text-neutral-400 hover:text-white"
-                            title="Copiar query"
+                            aria-label="Copiar pesquisa"
+                            title="Copiar pesquisa"
                           >
                             {copiedKey === `dork-sheet-${idx}` ? <Check className="w-3 h-3 text-white" /> : <Copy className="w-3 h-3" />}
                           </button>
@@ -788,7 +788,8 @@ export const UnifiedInspectorSheet: React.FC<UnifiedInspectorSheetProps> = ({
                             target="_blank"
                             rel="noopener noreferrer"
                             className="p-1 rounded hover:bg-neutral-800 text-zinc-300 hover:text-white"
-                            title="Abrir busca"
+                            aria-label="Abrir pesquisa em nova aba"
+                            title="Abrir pesquisa em nova aba"
                           >
                             <ExternalLink className="w-3 h-3" />
                           </a>
@@ -803,9 +804,12 @@ export const UnifiedInspectorSheet: React.FC<UnifiedInspectorSheetProps> = ({
             {/* 3. Hash Forense SHA-256 */}
             <div className="p-3 rounded-xl bg-neutral-900/80 border border-white/10 space-y-2">
               <div className="flex items-center justify-between">
-                <h5 className="text-xs font-bold text-white flex items-center gap-1.5">
-                  <Shield className="w-3.5 h-3.5 text-zinc-300" />
-                  <span>Hash Criptográfico SHA-256 (Custódia)</span>
+                <h5
+                  className="text-xs font-bold text-white flex items-center gap-1.5"
+                  title="Código único calculado a partir do conteúdo do arquivo. Se o arquivo mudar, o código muda."
+                >
+                  <Fingerprint className="w-3.5 h-3.5 text-zinc-300" />
+                  <span>Impressão digital do arquivo (SHA-256)</span>
                 </h5>
                 <button
                   onClick={() => handleCopy(sha256, 'sha256')}
@@ -823,8 +827,8 @@ export const UnifiedInspectorSheet: React.FC<UnifiedInspectorSheetProps> = ({
             {/* 4. Metabusca Reversa */}
             <div className="p-3 rounded-xl bg-neutral-900/80 border border-white/10 space-y-2">
               <h5 className="text-xs font-bold text-white flex items-center gap-1.5">
-                <Search className="w-3.5 h-3.5 text-zinc-300" />
-                <span>Metabusca Reversa & Proveniência</span>
+                <Globe className="w-3.5 h-3.5 text-zinc-300" />
+                <span>Buscar na web</span>
               </h5>
               <div className="grid grid-cols-2 gap-2 pt-1">
                 <a
@@ -851,7 +855,7 @@ export const UnifiedInspectorSheet: React.FC<UnifiedInspectorSheetProps> = ({
                   rel="noopener noreferrer"
                   className="py-1.5 px-2 rounded-lg bg-neutral-800 hover:bg-neutral-700 text-white text-xs font-medium border border-neutral-700 flex items-center justify-center gap-1 transition-all"
                 >
-                  <span>Yandex Visual</span>
+                  <span>Yandex</span>
                   <ExternalLink className="w-3 h-3 text-neutral-400" />
                 </a>
                 <a
@@ -870,20 +874,20 @@ export const UnifiedInspectorSheet: React.FC<UnifiedInspectorSheetProps> = ({
             <div className="p-3 rounded-xl bg-neutral-900/80 border border-white/10 space-y-2">
               <h5 className="text-xs font-bold text-white flex items-center gap-1.5">
                 <FileText className="w-3.5 h-3.5 text-zinc-300" />
-                <span>Dossiê Forense Completo</span>
+                <span>Relatório de origem</span>
               </h5>
               <button
                 onClick={() => {
-                  const authorStr = item.contextualData?.author ? `\n- **Autor da Postagem:** ${item.contextualData.author.name} (${item.contextualData.author.handle || ''})` : '';
-                  const captionStr = item.contextualData?.caption ? `\n- **Legenda Original:** ${item.contextualData.caption}` : '';
-                  const commentNotice = item.contextualData?.isCommentAttachment ? `\n- **Nota de Comentário:** Foto encontrada em resposta de usuário: "${item.contextualData.parentCommentText}"` : '';
-                  const mdReport = `### Dossiê de Investigação & Custódia: ${item.title || 'Mídia Web'}\n- **Origem Canônica:** ${item.sourceUrl || item.src}\n- **Domínio:** ${item.sourceDomain || 'N/A'}${authorStr}${captionStr}${commentNotice}\n- **SHA-256:** \`${sha256}\`\n- **Resolução:** ${item.width || 'N/A'}x${item.height || 'N/A'}\n- **Data da Coleta (UTC):** ${new Date().toISOString()}\n\n![Evidência](${item.src})`;
+                  const authorStr = item.contextualData?.author ? `\n- **Autor da publicação:** ${item.contextualData.author.name} (${item.contextualData.author.handle || ''})` : '';
+                  const captionStr = item.contextualData?.caption ? `\n- **Legenda original:** ${item.contextualData.caption}` : '';
+                  const commentNotice = item.contextualData?.isCommentAttachment ? `\n- **Comentário:** foto enviada em resposta de usuário: "${item.contextualData.parentCommentText}"` : '';
+                  const mdReport = `### Relatório de origem: ${item.title || 'Mídia sem título'}\n- **Link de origem:** ${item.sourceUrl || item.src}\n- **Domínio:** ${item.sourceDomain || 'N/A'}${authorStr}${captionStr}${commentNotice}\n- **Impressão digital (SHA-256):** \`${sha256}\`\n- **Resolução:** ${item.width || 'N/A'}x${item.height || 'N/A'}\n- **Data da coleta (UTC):** ${new Date().toISOString()}\n\n![Mídia](${item.src})`;
                   handleCopy(mdReport, 'dossier');
                 }}
                 className="w-full py-2 rounded-lg bg-white hover:bg-neutral-200 text-black text-xs font-semibold border border-white flex items-center justify-center gap-2 transition-all cursor-pointer"
               >
                 <Copy className="w-3.5 h-3.5" />
-                <span>{copiedKey === 'dossier' ? 'Dossiê Copiado com Sucesso!' : 'Copiar Dossiê Completo'}</span>
+                <span>{copiedKey === 'dossier' ? 'Copiado!' : 'Copiar relatório de origem'}</span>
               </button>
             </div>
 
@@ -892,14 +896,14 @@ export const UnifiedInspectorSheet: React.FC<UnifiedInspectorSheetProps> = ({
               <div className="flex items-center justify-between">
                 <h5 className="text-xs font-bold text-white flex items-center gap-1.5">
                   <BookOpen className="w-3.5 h-3.5 text-zinc-300" />
-                  <span>Citações & Conhecimento Ontológico</span>
+                  <span>Citações e contexto</span>
                 </h5>
                 <span className="text-[9px] font-mono text-zinc-300 bg-neutral-800 px-1.5 py-0.5 rounded border border-neutral-700">
                   ABNT / APA / BibTeX
                 </span>
               </div>
               <p className="text-[11px] text-neutral-400">
-                Resolva pensadores canônicos via Wikidata, mapeie paralelos conceituais e gere citações acadêmicas prontas:
+                Encontre o autor da frase no Wikidata, ideias relacionadas e citações prontas:
               </p>
               <button
                 onClick={() => {
@@ -911,7 +915,7 @@ export const UnifiedInspectorSheet: React.FC<UnifiedInspectorSheetProps> = ({
                 className="w-full py-2 rounded-lg bg-neutral-800 hover:bg-neutral-700 text-white text-xs font-semibold border border-neutral-700 flex items-center justify-center gap-2 transition-all cursor-pointer shadow-sm"
               >
                 <Quote className="w-3.5 h-3.5" />
-                <span>Abrir Harvester de Citações & Paralelos</span>
+                <span>Buscar citações</span>
               </button>
             </div>
           </div>
@@ -920,14 +924,21 @@ export const UnifiedInspectorSheet: React.FC<UnifiedInspectorSheetProps> = ({
 
       {/* 5. Footer Bar */}
       <div className="p-3 border-t border-white/10 bg-black/60 flex items-center justify-between text-[11px] font-mono text-neutral-400">
-        <div className="flex items-center gap-2">
-          <span>UTC: {new Date().toISOString().split('T')[0]}</span>
-          <span className="hidden sm:inline text-neutral-600">•</span>
-          <span className="text-[10px] text-zinc-400 hidden sm:inline" title="Recursos nativos do Chromium ativos localmente (Custo Zero)">
-            ⚡ {nativeCaps.hasEyeDropper ? 'EyeDropper' : ''}{nativeCaps.hasWebGpu ? ' • WebGPU' : ''}{nativeCaps.hasFileSystemAccess ? ' • FileSystem' : ''}{nativeCaps.hasGeminiNano ? ' • Nano AI' : ''}
-          </span>
-        </div>
-        <span>ID #{item.id}</span>
+        <details className="flex-1">
+          <summary className="cursor-pointer font-sans">Detalhes técnicos</summary>
+          <div className="mt-1.5 space-y-0.5 text-[10px] text-zinc-400">
+            <p>Data (UTC): {new Date().toISOString().split('T')[0]}</p>
+            <p>
+              Recursos do navegador disponíveis: {[
+                nativeCaps.hasEyeDropper ? 'conta-gotas (EyeDropper)' : '',
+                nativeCaps.hasWebGpu ? 'aceleração gráfica (WebGPU)' : '',
+                nativeCaps.hasFileSystemAccess ? 'salvar em pasta (File System Access)' : '',
+                nativeCaps.hasGeminiNano ? 'IA local (Gemini Nano)' : '',
+              ].filter(Boolean).join(', ') || 'nenhum'}
+            </p>
+            <p>ID da mídia: #{item.id}</p>
+          </div>
+        </details>
       </div>
     </div>
   );

@@ -1,7 +1,6 @@
 import React, { useState, useEffect } from 'react';
-import { 
-  X, Code, Copy, Check, Terminal, FileCode, Layers, 
-  ExternalLink, Hash, Database, RefreshCw, Cpu
+import {
+  X, Code, Copy, Check, Terminal, FileCode, Hash, Database
 } from 'lucide-react';
 import { MediaItem } from '../types';
 import { fileExtension } from '../utils/mediaSearch';
@@ -134,7 +133,7 @@ export const DevToolsPanel: React.FC<DevToolsPanelProps> = ({ item, isOpen, onCl
 
   const tailwindSnippet = `className="w-full h-auto object-cover${hasDims ? ` aspect-[${width}/${height}]` : ''}"`;
 
-  const jsFetchSnippet = `// Baixar ativo via Fetch API
+  const jsFetchSnippet = `// Baixar a mídia com fetch
 async function downloadAsset() {
   const res = await fetch("${item.src}");
   const blob = await res.blob();
@@ -146,7 +145,7 @@ async function downloadAsset() {
   URL.revokeObjectURL(fileUrl);
 }`;
 
-  const fetchDataUriSnippet = `// Converter o ativo em data URI (base64)
+  const fetchDataUriSnippet = `// Converter a mídia em data URI (base64)
 async function toDataUri(url = "${item.src}") {
   const res = await fetch(url);
   if (!res.ok) throw new Error(\`HTTP \${res.status}\`);
@@ -191,16 +190,18 @@ with open("${fileName}", "wb") as f:
             </div>
             <div>
               <h3 className="text-sm font-bold text-white flex items-center gap-2">
-                <span>Dev Inspector & Code Generator</span>
+                <span>Código da mídia</span>
                 <span className="text-[10px] font-mono px-1.5 py-0.2 rounded bg-neutral-800 text-yellow-400">
                   Item #{item.id}
                 </span>
               </h3>
-              <p className="text-[11px] text-neutral-400">Snippets prontos, Data URI e especificações técnicas para engenharia web</p>
+              <p className="text-[11px] text-neutral-400">Código pronto para usar esta mídia em sites e scripts</p>
             </div>
           </div>
           <button
             onClick={onClose}
+            aria-label="Fechar"
+            title="Fechar"
             className="p-1 rounded-lg text-neutral-400 hover:text-white hover:bg-neutral-800 transition-colors"
           >
             <X className="w-4 h-4" />
@@ -210,10 +211,10 @@ with open("${fileName}", "wb") as f:
         {/* Tab Navigation */}
         <div className="flex items-center gap-1 px-4 py-2 bg-neutral-950/60 border-b border-neutral-800 text-xs font-semibold overflow-x-auto">
           {[
-            { id: 'snippets', label: 'HTML & CSS', icon: FileCode },
-            { id: 'datauri', label: 'Base64 Data URI', icon: Hash },
-            { id: 'fetchers', label: 'Fetch / Axios / cURL', icon: Terminal },
-            { id: 'inspector', label: 'Metadados & Headers', icon: Cpu },
+            { id: 'snippets', label: 'HTML e CSS', icon: FileCode },
+            { id: 'datauri', label: 'Base64', icon: Hash },
+            { id: 'fetchers', label: 'Scripts para baixar', icon: Terminal },
+            { id: 'inspector', label: 'Informações do arquivo', icon: Database },
           ].map((tab) => {
             const Icon = tab.icon;
             return (
@@ -241,7 +242,7 @@ with open("${fileName}", "wb") as f:
               {/* Picture Tag */}
               <div className="bg-neutral-950 rounded-xl border border-neutral-800 overflow-hidden">
                 <div className="px-3 py-2 bg-neutral-900 border-b border-neutral-800 flex items-center justify-between">
-                  <span className="font-mono text-[11px] text-neutral-300 font-semibold">HTML &lt;picture&gt; Responsive</span>
+                  <span className="font-mono text-[11px] text-neutral-300 font-semibold">HTML &lt;picture&gt; responsivo</span>
                   <button
                     onClick={() => copyToClipboard(pictureSnippet, 'picture')}
                     className="px-2 py-0.5 rounded bg-neutral-800 hover:bg-neutral-700 text-white text-[10px] flex items-center gap-1 transition-colors"
@@ -275,7 +276,7 @@ with open("${fileName}", "wb") as f:
               {/* Tailwind Classes */}
               <div className="bg-neutral-950 rounded-xl border border-neutral-800 overflow-hidden">
                 <div className="px-3 py-2 bg-neutral-900 border-b border-neutral-800 flex items-center justify-between">
-                  <span className="font-mono text-[11px] text-neutral-300 font-semibold">Tailwind CSS Utility Classes</span>
+                  <span className="font-mono text-[11px] text-neutral-300 font-semibold">Classes Tailwind</span>
                   <button
                     onClick={() => copyToClipboard(tailwindSnippet, 'tailwind')}
                     className="px-2 py-0.5 rounded bg-neutral-800 hover:bg-neutral-700 text-white text-[10px] flex items-center gap-1 transition-colors"
@@ -296,11 +297,11 @@ with open("${fileName}", "wb") as f:
             <div className="space-y-3">
               <div className="p-3 rounded-xl bg-neutral-950 border border-neutral-800 flex items-center justify-between">
                 <div>
-                  <h4 className="font-bold text-white text-xs">String Data URI (Base64)</h4>
+                  <h4 className="font-bold text-white text-xs">Mídia em base64 (data URI)</h4>
                   <p className="text-[11px] text-neutral-400">
                     {dataUri.length > 0
                       ? `${(dataUri.length / 1024).toFixed(1)} KB • ${dataUri.length.toLocaleString()} caracteres`
-                      : 'Carregando stream...'}
+                      : item.type === 'video' ? 'Carregando vídeo...' : 'Carregando imagem...'}
                   </p>
                 </div>
                 <button
@@ -311,12 +312,12 @@ with open("${fileName}", "wb") as f:
                   {copiedKey === 'datauri' ? (
                     <>
                       <Check className="w-3.5 h-3.5" />
-                      <span>Copiado com Sucesso!</span>
+                      <span>Copiado!</span>
                     </>
                   ) : (
                     <>
                       <Copy className="w-3.5 h-3.5" />
-                      <span>Copiar Base64 Data URI</span>
+                      <span>Copiar base64</span>
                     </>
                   )}
                 </button>
@@ -324,12 +325,12 @@ with open("${fileName}", "wb") as f:
 
               <div className="relative bg-neutral-950 rounded-xl border border-neutral-800 p-3 max-h-48 overflow-y-auto">
                 <p className="font-mono text-[10px] text-neutral-400 break-all leading-relaxed">
-                  {dataUri || 'Processando conversão via canvas offscreen...'}
+                  {dataUri || 'Convertendo...'}
                 </p>
               </div>
 
               <p className="text-[11px] text-neutral-500 leading-relaxed">
-                <strong className="text-neutral-300">Dica:</strong> Cole esta string no atributo <code className="text-yellow-400">src=""</code> de tags &lt;img&gt; ou em arquivos SVG para incorporar a mídia diretamente no código sem depender de URLs externas.
+                <strong className="text-neutral-300">Dica:</strong> Cole este texto no atributo <code className="text-yellow-400">src=""</code> de uma tag &lt;img&gt; ou em arquivos SVG para incluir a mídia direto no código, sem depender de links externos.
               </p>
             </div>
           )}
@@ -340,7 +341,7 @@ with open("${fileName}", "wb") as f:
               {/* Fetch API */}
               <div className="bg-neutral-950 rounded-xl border border-neutral-800 overflow-hidden">
                 <div className="px-3 py-2 bg-neutral-900 border-b border-neutral-800 flex items-center justify-between">
-                  <span className="font-mono text-[11px] text-neutral-300 font-semibold">JavaScript Fetch API</span>
+                  <span className="font-mono text-[11px] text-neutral-300 font-semibold">JavaScript (fetch)</span>
                   <button
                     onClick={() => copyToClipboard(jsFetchSnippet, 'js_fetch')}
                     className="px-2 py-0.5 rounded bg-neutral-800 hover:bg-neutral-700 text-white text-[10px] flex items-center gap-1 transition-colors"
@@ -357,11 +358,12 @@ with open("${fileName}", "wb") as f:
               {/* Fetch -> data URI */}
               <div className="bg-neutral-950 rounded-xl border border-neutral-800 overflow-hidden">
                 <div className="px-3 py-2 bg-neutral-900 border-b border-neutral-800 flex items-center justify-between">
-                  <span className="font-mono text-[11px] text-neutral-300 font-semibold">Fetch para data URI</span>
+                  <span className="font-mono text-[11px] text-neutral-300 font-semibold">JavaScript: converter em data URI</span>
                   <button
                     onClick={() => copyToClipboard(fetchDataUriSnippet, 'fetch_datauri')}
                     className="px-2 py-0.5 rounded bg-neutral-800 hover:bg-neutral-700 text-white text-[10px] flex items-center gap-1 transition-colors"
-                    aria-label="Copiar snippet fetch para data URI"
+                    aria-label="Copiar código: converter em data URI"
+                    title="Copiar código: converter em data URI"
                   >
                     {copiedKey === 'fetch_datauri' ? <Check className="w-3 h-3 text-emerald-400" /> : <Copy className="w-3 h-3" />}
                     <span>{copiedKey === 'fetch_datauri' ? 'Copiado!' : 'Copiar'}</span>
@@ -375,7 +377,7 @@ with open("${fileName}", "wb") as f:
               {/* Axios */}
               <div className="bg-neutral-950 rounded-xl border border-neutral-800 overflow-hidden">
                 <div className="px-3 py-2 bg-neutral-900 border-b border-neutral-800 flex items-center justify-between">
-                  <span className="font-mono text-[11px] text-neutral-300 font-semibold">Axios (Node / Web)</span>
+                  <span className="font-mono text-[11px] text-neutral-300 font-semibold">Axios (Node ou navegador)</span>
                   <button
                     onClick={() => copyToClipboard(axiosSnippet, 'axios')}
                     className="px-2 py-0.5 rounded bg-neutral-800 hover:bg-neutral-700 text-white text-[10px] flex items-center gap-1 transition-colors"
@@ -392,7 +394,7 @@ with open("${fileName}", "wb") as f:
               {/* Python Requests */}
               <div className="bg-neutral-950 rounded-xl border border-neutral-800 overflow-hidden">
                 <div className="px-3 py-2 bg-neutral-900 border-b border-neutral-800 flex items-center justify-between">
-                  <span className="font-mono text-[11px] text-neutral-300 font-semibold">Python Requests</span>
+                  <span className="font-mono text-[11px] text-neutral-300 font-semibold">Python (requests)</span>
                   <button
                     onClick={() => copyToClipboard(pythonSnippet, 'python')}
                     className="px-2 py-0.5 rounded bg-neutral-800 hover:bg-neutral-700 text-white text-[10px] flex items-center gap-1 transition-colors"
@@ -409,7 +411,7 @@ with open("${fileName}", "wb") as f:
               {/* cURL CLI */}
               <div className="bg-neutral-950 rounded-xl border border-neutral-800 overflow-hidden">
                 <div className="px-3 py-2 bg-neutral-900 border-b border-neutral-800 flex items-center justify-between">
-                  <span className="font-mono text-[11px] text-neutral-300 font-semibold">cURL Terminal Command</span>
+                  <span className="font-mono text-[11px] text-neutral-300 font-semibold">cURL (terminal)</span>
                   <button
                     onClick={() => copyToClipboard(curlSnippet, 'curl')}
                     className="px-2 py-0.5 rounded bg-neutral-800 hover:bg-neutral-700 text-white text-[10px] flex items-center gap-1 transition-colors"
@@ -430,49 +432,49 @@ with open("${fileName}", "wb") as f:
             <div className="space-y-4">
               <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
                 <div className="p-3 rounded-xl bg-neutral-950 border border-neutral-800">
-                  <span className="text-[10px] text-neutral-500 uppercase font-mono">Resolução Nativa</span>
+                  <span className="text-[10px] text-neutral-500 font-mono">Resolução original</span>
                   <p className="text-sm font-bold font-mono text-white mt-0.5">
                     {hasDims ? `${width} × ${height}px${!item.width && measured ? ' (medida)' : ''}` : 'Desconhecida'}
                   </p>
                 </div>
 
                 <div className="p-3 rounded-xl bg-neutral-950 border border-neutral-800">
-                  <span className="text-[10px] text-neutral-500 uppercase font-mono">Aspect Ratio</span>
+                  <span className="text-[10px] text-neutral-500 font-mono">Proporção</span>
                   <p className="text-sm font-bold font-mono text-zinc-300 mt-0.5">
                     {hasDims ? `${simplifiedAspect} (${aspectRatio}:1)` : 'Desconhecida'}
                   </p>
                 </div>
 
                 <div className="p-3 rounded-xl bg-neutral-950 border border-neutral-800">
-                  <span className="text-[10px] text-neutral-500 uppercase font-mono">Formato</span>
+                  <span className="text-[10px] text-neutral-500 font-mono">Formato</span>
                   <p className="text-sm font-bold font-mono text-zinc-300 mt-0.5">{mime || 'Desconhecido'}</p>
                 </div>
 
                 <div className="p-3 rounded-xl bg-neutral-950 border border-neutral-800">
-                  <span className="text-[10px] text-neutral-500 uppercase font-mono">Tipo de Mídia</span>
-                  <p className="text-sm font-bold uppercase font-mono text-yellow-400 mt-0.5">
-                    {item.type}
+                  <span className="text-[10px] text-neutral-500 font-mono">Tipo de mídia</span>
+                  <p className="text-sm font-bold font-mono text-yellow-400 mt-0.5">
+                    {({ img: 'Imagem', gif: 'GIF', video: 'Vídeo', svg: 'SVG', audio: 'Áudio' } as Record<string, string>)[item.type] || item.type}
                   </p>
                 </div>
 
                 <div className="p-3 rounded-xl bg-neutral-950 border border-neutral-800">
-                  <span className="text-[10px] text-neutral-500 uppercase font-mono">Tag DOM de Origem</span>
+                  <span className="text-[10px] text-neutral-500 font-mono">Tag de origem na página</span>
                   <p className="text-sm font-bold font-mono text-white mt-0.5">
                     &lt;{item.originTag || item.type}&gt;
                   </p>
                 </div>
 
                 <div className="p-3 rounded-xl bg-neutral-950 border border-neutral-800">
-                  <span className="text-[10px] text-neutral-500 uppercase font-mono">Protocolo</span>
+                  <span className="text-[10px] text-neutral-500 font-mono">Protocolo</span>
                   <p className="text-sm font-bold font-mono text-emerald-400 mt-0.5">
-                    {item.src.startsWith('https:') ? 'HTTPS (TLS)' : item.src.startsWith('data:') ? 'Inline Base64' : 'HTTP'}
+                    {item.src.startsWith('https:') ? 'HTTPS (seguro)' : item.src.startsWith('data:') ? 'Embutido (base64)' : 'HTTP'}
                   </p>
                 </div>
 
                 <div className="p-3 rounded-xl bg-neutral-950 border border-neutral-800">
-                  <span className="text-[10px] text-neutral-500 uppercase font-mono">DOM Element ID</span>
+                  <span className="text-[10px] text-neutral-500 font-mono">ID do elemento</span>
                   <p className="text-xs font-bold font-mono text-neutral-300 truncate mt-0.5" title={item.elementId}>
-                    {item.elementId || 'virtual-node'}
+                    {item.elementId || 'Sem elemento na página'}
                   </p>
                 </div>
               </div>
@@ -480,13 +482,13 @@ with open("${fileName}", "wb") as f:
               {/* Canonical URL Box */}
               <div className="p-3.5 rounded-xl bg-neutral-950 border border-neutral-800 space-y-2">
                 <div className="flex items-center justify-between">
-                  <span className="text-[11px] font-bold text-neutral-200">URL Canônica / Endpoint do Asset</span>
+                  <span className="text-[11px] font-bold text-neutral-200">Link da mídia</span>
                   <button
                     onClick={() => copyToClipboard(item.src, 'canonical_url')}
                     className="px-2 py-0.5 rounded bg-neutral-800 hover:bg-neutral-700 text-white text-[10px] flex items-center gap-1 transition-colors"
                   >
                     {copiedKey === 'canonical_url' ? <Check className="w-3 h-3 text-emerald-400" /> : <Copy className="w-3 h-3" />}
-                    <span>{copiedKey === 'canonical_url' ? 'Copiado!' : 'Copiar URL'}</span>
+                    <span>{copiedKey === 'canonical_url' ? 'Copiado!' : 'Copiar link'}</span>
                   </button>
                 </div>
                 <p className="p-2 rounded bg-neutral-900 font-mono text-[10px] text-neutral-300 break-all border border-neutral-800">
@@ -499,12 +501,12 @@ with open("${fileName}", "wb") as f:
 
         {/* Footer */}
         <div className="px-5 py-3 bg-neutral-950 border-t border-neutral-800 flex items-center justify-between text-xs text-neutral-400">
-          <span className="text-[11px]">Nexus Developer Toolkit</span>
+          <span className="text-[11px]">Código gerado a partir do link da mídia</span>
           <button
             onClick={onClose}
             className="px-4 py-1.5 rounded-lg bg-neutral-800 hover:bg-neutral-700 text-white font-semibold transition-colors"
           >
-            Concluído
+            Fechar
           </button>
         </div>
       </div>

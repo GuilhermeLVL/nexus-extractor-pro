@@ -1,8 +1,6 @@
 import React, { useState, useEffect } from 'react';
-import { 
-  Command, Search, Layers, Download, Palette, Code, 
-  Shield, Sparkles, Filter, X, ArrowRight, CheckCircle2,
-  BookOpen, Quote
+import {
+  Search, Download, ArrowRight, BookOpen, UserRound, CopyMinus, ChevronsDown, SlidersHorizontal
 } from 'lucide-react';
 
 interface CommandPaletteModalProps {
@@ -34,79 +32,79 @@ export const CommandPaletteModal: React.FC<CommandPaletteModalProps> = ({
   const actions = [
     {
       id: 'ws-user',
-      title: 'Mudar para Perfil: Usuário (Download & Feeds)',
-      icon: <Download className="w-4 h-4 text-zinc-300" />,
-      category: 'Perfis de Trabalho',
+      title: 'Usar perfil Básico',
+      icon: <UserRound className="w-4 h-4 text-zinc-300" />,
+      category: 'Perfis',
       run: () => onSelectWorkspace('user'),
     },
     {
       id: 'ws-artist',
-      title: 'Mudar para Perfil: Artista (Paletas & Prompts IA)',
-      icon: <Palette className="w-4 h-4 text-zinc-300" />,
-      category: 'Perfis de Trabalho',
+      title: 'Usar perfil Criação',
+      icon: <UserRound className="w-4 h-4 text-zinc-300" />,
+      category: 'Perfis',
       run: () => onSelectWorkspace('artist'),
     },
     {
       id: 'ws-dev',
-      title: 'Mudar para Perfil: Desenvolvedor (SVGO & Tailwind v4)',
-      icon: <Code className="w-4 h-4 text-emerald-400" />,
-      category: 'Perfis de Trabalho',
+      title: 'Usar perfil Código',
+      icon: <UserRound className="w-4 h-4 text-zinc-300" />,
+      category: 'Perfis',
       run: () => onSelectWorkspace('dev'),
     },
     {
       id: 'ws-researcher',
-      title: 'Mudar para Perfil: Busca & OSINT (SHA-256 & Forense)',
-      icon: <Shield className="w-4 h-4 text-amber-400" />,
-      category: 'Perfis de Trabalho',
+      title: 'Usar perfil Pesquisa',
+      icon: <UserRound className="w-4 h-4 text-zinc-300" />,
+      category: 'Perfis',
       run: () => onSelectWorkspace('researcher'),
     },
     {
       id: 'batch-zip',
-      title: 'Baixar Todos os Selecionados como Arquivo .ZIP',
+      title: 'Baixar selecionadas ou todas',
       icon: <Download className="w-4 h-4 text-zinc-200" />,
-      category: 'Ações em Lote',
+      category: 'Baixar',
       run: onBatchZipDownload,
     },
     {
       id: 'dedup-phash',
-      title: 'Deduplicar Galeria Automaticamente (pHash Perceptual)',
-      icon: <Sparkles className="w-4 h-4 text-zinc-300" />,
-      category: 'Inteligência Visual',
+      title: 'Encontrar repetidas',
+      icon: <CopyMinus className="w-4 h-4 text-zinc-300" />,
+      category: 'Mídias',
       run: () => onDeduplicatePHash && onDeduplicatePHash(),
     },
     {
       id: 'open-knowledge',
-      title: 'Descobrir Citações & Pensadores (ABNT / Wikiquote / Wikidata)',
+      title: 'Buscar citações (Wikiquote e Wikidata)',
       icon: <BookOpen className="w-4 h-4 text-amber-400" />,
-      category: 'Inteligência Semântica',
+      category: 'Pesquisa',
       run: () => onOpenKnowledgeModal && onOpenKnowledgeModal(),
     },
     {
       id: 'toggle-mining',
-      title: isMining ? 'Pausar Mineração Contínua (Deep Mining)' : 'Iniciar Mineração Contínua (Deep Mining)',
-      icon: <Layers className="w-4 h-4 text-zinc-300" />,
-      category: 'Captura Web',
+      title: isMining ? 'Parar de rolar' : 'Rolar e coletar',
+      icon: <ChevronsDown className="w-4 h-4 text-zinc-300" />,
+      category: 'Coleta',
       run: onToggleMining,
     },
     {
       id: 'filter-images',
-      title: 'Filtrar apenas Imagens (PNG, JPG, WebP)',
-      icon: <Filter className="w-4 h-4 text-neutral-400" />,
-      category: 'Filtros Rápidos',
+      title: 'Mostrar só imagens (PNG, JPG, WebP)',
+      icon: <SlidersHorizontal className="w-4 h-4 text-neutral-400" />,
+      category: 'Filtros',
       run: () => onFilterType('img'),
     },
     {
       id: 'filter-videos',
-      title: 'Filtrar apenas Vídeos e Streams (MP4, HLS)',
-      icon: <Filter className="w-4 h-4 text-neutral-400" />,
-      category: 'Filtros Rápidos',
+      title: 'Mostrar só vídeos (MP4, HLS)',
+      icon: <SlidersHorizontal className="w-4 h-4 text-neutral-400" />,
+      category: 'Filtros',
       run: () => onFilterType('video'),
     },
     {
       id: 'filter-svg',
-      title: 'Filtrar apenas Vetores e Ícones (SVG)',
-      icon: <Filter className="w-4 h-4 text-neutral-400" />,
-      category: 'Filtros Rápidos',
+      title: 'Mostrar só SVG',
+      icon: <SlidersHorizontal className="w-4 h-4 text-neutral-400" />,
+      category: 'Filtros',
       run: () => onFilterType('svg'),
     },
   ];
@@ -164,11 +162,12 @@ export const CommandPaletteModal: React.FC<CommandPaletteModalProps> = ({
               setQuery(e.target.value);
               setSelectedIndex(0);
             }}
-            placeholder="Digite um comando ou atalho... (ex: Artista, ZIP, SVG)"
+            placeholder="Buscar comando (ex.: Criação, baixar, SVG)"
+            aria-label="Buscar comando"
             className="flex-1 bg-transparent text-sm text-white placeholder-neutral-500 outline-none"
           />
           <kbd className="text-[10px] font-mono px-2 py-0.5 rounded bg-white/10 text-neutral-400 border border-white/10">
-            ESC
+            Esc
           </kbd>
         </div>
 
@@ -218,7 +217,7 @@ export const CommandPaletteModal: React.FC<CommandPaletteModalProps> = ({
             <span>•</span>
             <span>↵ Executar</span>
           </div>
-          <span>Nexus Command ⌘K</span>
+          <span>Comandos (Ctrl+K)</span>
         </div>
       </div>
     </div>

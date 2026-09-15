@@ -2,8 +2,8 @@
  * Importacao assistida de resultados com a extensao real (openspec/changes/assisted-result-import).
  *
  * Buscadores simulados por interceptacao do Playwright (nenhuma consulta real ao TinEye/Lens/Yandex/Bing):
- *  1. painel: "Buscar esta imagem nos buscadores" abre as 4 abas
- *  2. botao "Nexus: importar resultados" aparece so na pagina de RESULTADOS (nao na pagina comum)
+ *  1. painel: "Buscar na web" abre as 4 abas
+ *  2. botao "Importar para o Nexus" aparece so na pagina de RESULTADOS (nao na pagina comum)
  *  3. clique no TinEye simulado importa so os links externos (sem tineye.com nem login)
  *  4. pagina de resultados sem links externos avisa e nao importa
  *  5. painel mostra o resumo e o dossie marca a aparicao "Encontrada no TinEye pelo usuario"
@@ -118,10 +118,10 @@ async function main() {
   const frame = await handle.contentFrame();
   await page.waitForTimeout(3500);
 
-  await frame.getByRole('button', { name: 'Dossie de Investigacao' }).click();
-  await frame.getByRole('button', { name: 'Capturar Pagina' }).click();
+  await frame.getByRole('button', { name: 'Investigar', exact: true }).click();
+  await frame.getByRole('button', { name: 'Capturar página' }).click();
   await page.waitForTimeout(3000);
-  await frame.getByRole('button', { name: 'Dossie', exact: true }).click();
+  await frame.getByRole('tab', { name: 'Dossiê', exact: true }).click();
   const panel = frame.getByTestId('panel-provenance');
   await panel.waitFor({ timeout: 8000 });
   const options = await panel.locator('select option').allTextContents();
@@ -138,7 +138,7 @@ async function main() {
       return { id: -1, url: opts.url };
     };
   });
-  await panel.getByRole('button', { name: 'Buscar esta imagem nos buscadores' }).click();
+  await panel.getByRole('button', { name: 'Buscar na web', exact: true }).click();
   await page.waitForTimeout(1500);
   details.openedTabs = await sw.evaluate(() => self.__nexusCreatedTabs);
   const opened = [];
@@ -170,7 +170,7 @@ async function main() {
     await yandex.click('#nexus-import-results-btn').catch((e) => (details.yandexClickError = e.message));
     // O botao espera ate 25 s pelos resultados antes de avisar que nao ha links
     await yandex
-      .waitForFunction(() => /Nenhum link externo/.test(document.getElementById('nexus-import-results-btn')?.textContent || ''), null, { timeout: 35000 })
+      .waitForFunction(() => /Nenhum link de outro site/.test(document.getElementById('nexus-import-results-btn')?.textContent || ''), null, { timeout: 35000 })
       .catch(() => {});
     details.yandexButtonText = await yandex.locator('#nexus-import-results-btn').textContent().catch(() => '');
     details.importsAfterYandex = await sw.evaluate(async () => ((await chrome.storage.local.get('nexus_imported_results')).nexus_imported_results || []).length);
@@ -180,7 +180,7 @@ async function main() {
   await page.bringToFront();
   await frame.getByTestId('provenance-import-summary').waitFor({ timeout: 8000 }).catch(() => {});
   details.importSummary = (await frame.getByTestId('provenance-import-summary').textContent().catch(() => '')) || '';
-  await panel.getByRole('button', { name: /Rastrear proveniencia/ }).click();
+  await panel.getByRole('button', { name: 'Descobrir origem', exact: true }).click();
   await frame
     .waitForFunction(() => document.querySelector('[data-testid="panel-provenance"] [data-testid="dossier-v2-view"]'), null, { timeout: 90000 })
     .catch(() => {});
@@ -194,7 +194,7 @@ async function main() {
     ['2b botao presente na pagina de resultados do TinEye', details.buttonOnTineye === 1],
     ['3 importa so links externos visiveis, sem duplicata', links.length === 2 && links.includes('https://noticia.exemplo.test/materia') && links.includes('https://blog.exemplo.test/post')],
     ['3b registro com buscador tineye', importedFromTineye?.engine === 'tineye'],
-    ['4 sem links externos: avisa e nao grava', /Nenhum link externo/.test(details.yandexButtonText || '') && details.importsAfterYandex === 1],
+    ['4 sem links externos: avisa e nao grava', /Nenhum link de outro site/.test(details.yandexButtonText || '') && details.importsAfterYandex === 1],
     ['5 painel mostra o resumo da importacao', /2 link\(s\) importado\(s\) do TinEye/.test(details.importSummary)],
     ['5b dossie marca "Encontrada no TinEye pelo usuario"', details.sources.some((s) => s.source === 'found_via_tineye' && /TinEye pelo usu/.test(s.text || ''))],
   ];
