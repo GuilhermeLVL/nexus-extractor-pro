@@ -253,7 +253,7 @@ export const ArtStudioModal: React.FC<ArtStudioModalProps> = ({ item, isOpen, on
               onMouseOut={stopDrawing}
               className="max-w-full max-h-full object-contain shadow-2xl cursor-crosshair border border-neutral-800 bg-[url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAMUlEQVQ4T2NkYGAQYcAP3hF0I8X/EQb/D01N53EQA/0DoxEwGgQjYDQIRsBoEAwIAAA42w/927X+2QAAAABJRU5ErkJggg==')]"
             />
-            <div className="absolute bottom-4 left-1/2 -translate-x-1/2 px-4 py-2 bg-neutral-900/90 backdrop-blur rounded-full text-[10px] text-neutral-400 font-medium border border-neutral-800 pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity">
+            <div className="absolute bottom-4 left-1/2 -translate-x-1/2 px-4 py-2 bg-neutral-900/90 backdrop-blur rounded-full text-xs text-neutral-400 font-medium border border-neutral-800 pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity">
               Clique e arraste para desenhar sobre a imagem
             </div>
           </div>

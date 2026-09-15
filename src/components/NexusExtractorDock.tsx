@@ -23,6 +23,7 @@ const loadHls = (): Promise<typeof Hls> => import('hls.js').then((m) => m.defaul
 const loadJSZip = () => import('jszip').then((m) => m.default);
 
 import { useOverlays } from './overlays/OverlayProvider';
+import { ThemeSetting } from './ThemeSetting';
 const KnowledgeQuotesModal = React.lazy(() =>
   import('./KnowledgeQuotesModal').then((m) => ({ default: m.KnowledgeQuotesModal }))
 );
@@ -32,7 +33,7 @@ const CommandPaletteModal = React.lazy(() =>
 
 const DockLazyLoading: React.FC = () => (
   <div
-    className="fixed bottom-4 left-1/2 -translate-x-1/2 z-[9999] px-3 py-1.5 rounded-md bg-neutral-900/90 border border-neutral-800 text-[11px] text-neutral-400 pointer-events-none"
+    className="fixed bottom-4 left-1/2 -translate-x-1/2 z-[9999] px-3 py-1.5 rounded-md bg-neutral-900/90 border border-neutral-800 text-xs text-neutral-400 pointer-events-none"
     role="status"
     aria-live="polite"
   >
@@ -217,7 +218,7 @@ const FeedVideoPlayer: React.FC<FeedVideoPlayerProps> = ({
           <div className="w-14 h-14 rounded-2xl bg-zinc-950/80 border border-zinc-200/50 flex items-center justify-center text-zinc-300 mb-4 shadow-[0_0_25px_rgba(0,210,255,0.35)] animate-pulse">
             <Play className="w-7 h-7 fill-current ml-1" />
           </div>
-          <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-zinc-950/90 text-zinc-200 border border-zinc-700/60 mb-2">
+          <span className="text-xs font-mono px-2 py-0.5 rounded-full bg-zinc-950/90 text-zinc-200 border border-zinc-700/60 mb-2">
             Vídeo protegido • {item.sourceDomain || 'rede social'}
           </span>
           <h4 className="text-sm font-bold text-white mb-2 leading-snug line-clamp-2">
@@ -256,7 +257,7 @@ const FeedVideoPlayer: React.FC<FeedVideoPlayerProps> = ({
               href={item.postUrl || item.videoUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-3 text-[11px] text-neutral-500 hover:text-zinc-300 flex items-center gap-1 transition-colors"
+              className="mt-3 text-xs text-neutral-500 hover:text-zinc-300 flex items-center gap-1 transition-colors"
             >
               <span>Abrir em nova aba</span>
               <ExternalLink className="w-3 h-3" />
@@ -296,7 +297,7 @@ const FeedVideoPlayer: React.FC<FeedVideoPlayerProps> = ({
       <div className="absolute bottom-4 left-4 flex items-center gap-1.5 z-20 bg-neutral-900/90 backdrop-blur-md p-1.5 rounded-lg border border-neutral-800 shadow-xl opacity-90 hover:opacity-100 transition-opacity">
         <button
           onClick={handleToggleMute}
-          className={`px-2 py-1 rounded text-[10px] font-semibold flex items-center gap-1 transition-colors cursor-pointer ${
+          className={`px-2 py-1 rounded text-xs font-semibold flex items-center gap-1 transition-colors cursor-pointer ${
             isMuted ? 'bg-zinc-950/80 text-zinc-200 border border-zinc-800/60' : 'bg-neutral-800 hover:bg-neutral-700 text-zinc-200'
           }`}
           title={isMuted ? "Ativar som" : "Silenciar"}
@@ -308,7 +309,7 @@ const FeedVideoPlayer: React.FC<FeedVideoPlayerProps> = ({
         {onTriggerPiP && (
           <button
             onClick={() => onTriggerPiP(item.elementId)}
-            className="px-2 py-1 rounded bg-neutral-800 hover:bg-neutral-700 text-white text-[10px] font-semibold flex items-center gap-1 transition-colors cursor-pointer"
+            className="px-2 py-1 rounded bg-neutral-800 hover:bg-neutral-700 text-white text-xs font-semibold flex items-center gap-1 transition-colors cursor-pointer"
             title="Janela flutuante"
           >
             <PictureInPicture2 className="w-3 h-3 text-zinc-300" />
@@ -318,7 +319,7 @@ const FeedVideoPlayer: React.FC<FeedVideoPlayerProps> = ({
         {onSyncPlay && (
           <button
             onClick={() => onSyncPlay(item.elementId)}
-            className="px-2 py-1 rounded bg-neutral-800 hover:bg-neutral-700 text-white text-[10px] font-semibold flex items-center gap-1 transition-colors cursor-pointer"
+            className="px-2 py-1 rounded bg-neutral-800 hover:bg-neutral-700 text-white text-xs font-semibold flex items-center gap-1 transition-colors cursor-pointer"
             title="Tocar na página"
           >
             <Play className="w-3 h-3 text-zinc-300" />
@@ -1263,7 +1264,7 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
         <div className="flex items-center gap-1.5 min-w-0">
           {viewSwitcher}
           <span
-            className="hidden min-[420px]:inline text-[11px] text-zinc-400 bg-zinc-900 border border-white/10 px-1.5 rounded-full font-mono"
+            className="hidden min-[420px]:inline text-xs text-zinc-400 bg-zinc-900 border border-white/10 px-1.5 rounded-full font-mono"
             title="Mídias encontradas na página"
           >
             {mediaList.length}
@@ -1276,7 +1277,7 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
           <div
             data-testid="routine-chip"
             role="status"
-            className="flex items-center gap-1.5 pl-2 pr-0.5 py-0.5 rounded-full bg-zinc-900 border border-white/15 text-[11px] text-zinc-200 shrink-0"
+            className="flex items-center gap-1.5 pl-2 pr-0.5 py-0.5 rounded-full bg-zinc-900 border border-white/15 text-xs text-zinc-200 shrink-0"
           >
             <ChevronsDown className="w-3 h-3 text-zinc-300" aria-hidden="true" />
             <span>Rolando a página</span>
@@ -1293,7 +1294,7 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
           <div
             data-testid="routine-chip"
             role="status"
-            className="flex items-center gap-1.5 pl-2 pr-0.5 py-0.5 rounded-full bg-zinc-900 border border-white/15 text-[11px] text-zinc-200 shrink-0"
+            className="flex items-center gap-1.5 pl-2 pr-0.5 py-0.5 rounded-full bg-zinc-900 border border-white/15 text-xs text-zinc-200 shrink-0"
           >
             <MousePointerClick className="w-3 h-3 text-zinc-300" aria-hidden="true" />
             <span>Escolhendo na página</span>
@@ -1310,7 +1311,7 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
         <div className="ml-auto flex flex-wrap items-center justify-end gap-1">
 
         {/* Center: Segmented Pill Tabs (Desktop >= 700px) */}
-        <div className="hidden min-[700px]:flex items-center bg-zinc-900/90 p-0.5 rounded-xl border border-white/10 text-[11px] font-medium">
+        <div className="hidden min-[700px]:flex items-center bg-zinc-900/90 p-0.5 rounded-xl border border-white/10 text-xs font-medium">
           {[
             { id: 'all', label: 'Todas', count: counts.all },
             { id: 'video', label: 'Vídeos', count: counts.video },
@@ -1329,7 +1330,7 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
               }`}
             >
               <span>{tab.label}</span>
-              <span className={`text-[9px] font-mono ${currentFilter === tab.id ? 'text-zinc-900 font-bold' : 'text-zinc-500'}`}>
+              <span className={`text-xs font-mono ${currentFilter === tab.id ? 'text-zinc-900 font-bold' : 'text-zinc-500'}`}>
                 {tab.count}
               </span>
             </button>
@@ -1337,12 +1338,12 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
         </div>
 
         {/* Center: Compact Responsive Dropdown (Narrow Screens < 700px) */}
-        <div className="flex min-[700px]:hidden items-center bg-zinc-900/90 px-2 py-1 rounded-xl border border-white/10 text-[11px] font-medium text-white relative shrink-0">
+        <div className="flex min-[700px]:hidden items-center bg-zinc-900/90 px-2 py-1 rounded-xl border border-white/10 text-xs font-medium text-white relative shrink-0">
           <select
             aria-label="Tipo de mídia"
             value={currentFilter}
             onChange={(e) => handleFilterChange(e.target.value)}
-            className="bg-transparent text-white text-[11px] font-semibold outline-none cursor-pointer pr-4 appearance-none"
+            className="bg-transparent text-white text-xs font-semibold outline-none cursor-pointer pr-4 appearance-none"
           >
             <option value="all" className="bg-zinc-900">Todas ({counts.all})</option>
             <option value="video" className="bg-zinc-900">Vídeos ({counts.video})</option>
@@ -1368,7 +1369,7 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
           >
             <SlidersHorizontal className="w-3.5 h-3.5" />
             {activeFiltersCount > 0 && (
-              <span className="absolute -top-1 -right-1 w-3.5 h-3.5 rounded-full bg-black text-[9px] font-bold text-white flex items-center justify-center border border-white">
+              <span className="absolute -top-1.5 -right-1.5 min-w-4 h-4 px-0.5 rounded-full bg-black text-xs leading-none font-bold text-white flex items-center justify-center border border-white">
                 {activeFiltersCount}
               </span>
             )}
@@ -1391,7 +1392,7 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
               840/780 px e o dock abre com 640 px, deixando a paleta e a tabela inalcancaveis (B7) */}
           <button
             onClick={() => setIsCommandPaletteOpen(true)}
-            className="flex px-1.5 py-1 rounded-lg bg-zinc-900 hover:bg-zinc-800 border border-white/10 text-zinc-300 hover:text-white text-[10px] font-mono items-center gap-1 transition-all cursor-pointer shrink-0"
+            className="flex px-1.5 py-1 rounded-lg bg-zinc-900 hover:bg-zinc-800 border border-white/10 text-zinc-300 hover:text-white text-xs font-mono items-center gap-1 transition-all cursor-pointer shrink-0"
             title="Comandos (Ctrl+K)"
             aria-label="Comandos (Ctrl+K)"
           >
@@ -1466,7 +1467,7 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
             
             {/* Resolution Tier Pills */}
             <div className="flex items-center gap-1.5">
-              <span className="text-[10px] font-bold text-zinc-500">Resolução:</span>
+              <span className="text-xs font-bold text-zinc-500">Resolução:</span>
               <div className="flex items-center bg-zinc-900 p-0.5 rounded-lg border border-white/5">
                 {[
                   { id: 'all', label: 'Todas' },
@@ -1479,7 +1480,7 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
                     key={tier.id}
                     onClick={() => setResolutionFilter(tier.id as any)}
                     aria-pressed={resolutionFilter === tier.id}
-                    className={`px-2 py-0.5 rounded text-[10px] font-medium transition-colors cursor-pointer ${
+                    className={`px-2 py-0.5 rounded text-xs font-medium transition-colors cursor-pointer ${
                       resolutionFilter === tier.id ? 'bg-white text-black font-bold' : 'text-zinc-400 hover:text-white'
                     }`}
                   >
@@ -1491,7 +1492,7 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
 
             {/* Aspect Ratio Pills */}
             <div className="flex items-center gap-1.5">
-              <span className="text-[10px] font-bold text-zinc-500">Proporção:</span>
+              <span className="text-xs font-bold text-zinc-500">Proporção:</span>
               <div className="flex items-center bg-zinc-900 p-0.5 rounded-lg border border-white/5">
                 {[
                   { id: 'all', label: 'Todas' },
@@ -1503,7 +1504,7 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
                     key={asp.id}
                     onClick={() => setAspectFilter(asp.id as any)}
                     aria-pressed={aspectFilter === asp.id}
-                    className={`px-2 py-0.5 rounded text-[10px] font-medium transition-colors cursor-pointer ${
+                    className={`px-2 py-0.5 rounded text-xs font-medium transition-colors cursor-pointer ${
                       aspectFilter === asp.id ? 'bg-white text-black font-bold' : 'text-zinc-400 hover:text-white'
                     }`}
                   >
@@ -1517,7 +1518,7 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
             <button
               onClick={() => setOnlyTransparentFilter(!onlyTransparentFilter)}
               aria-pressed={onlyTransparentFilter}
-              className={`px-2.5 py-1 rounded-lg border text-[11px] font-semibold flex items-center gap-1.5 transition-colors cursor-pointer ${
+              className={`px-2.5 py-1 rounded-lg border text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer ${
                 onlyTransparentFilter
                   ? 'bg-white text-black border-white shadow-xs'
                   : 'bg-zinc-900 border-white/5 text-zinc-400 hover:text-white'
@@ -1531,10 +1532,10 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
           <div className="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-white/5">
             {/* Chromatic Palette Filter */}
             <div className="flex items-center gap-1.5">
-              <span className="text-[10px] font-bold text-zinc-500">Cor principal:</span>
+              <span className="text-xs font-bold text-zinc-500">Cor principal:</span>
               {/* A cor vem da paleta da analise de IA; sem nenhuma analise o filtro esvaziaria a grade (B8) */}
               {!hasPaletteData && (
-                <span className="text-[10px] text-zinc-500">Disponível depois de analisar uma mídia com IA</span>
+                <span className="text-xs text-zinc-500">Disponível depois de analisar uma mídia com IA</span>
               )}
               <div className={`flex items-center gap-1 ${hasPaletteData ? '' : 'hidden'}`}>
                 {[
@@ -1564,7 +1565,7 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
                 {dominantHueFilter && (
                   <button
                     onClick={() => setDominantHueFilter(null)}
-                    className="text-[10px] text-zinc-500 hover:text-white ml-1 underline cursor-pointer"
+                    className="text-xs text-zinc-500 hover:text-white ml-1 underline cursor-pointer"
                   >
                     Limpar cor
                   </button>
@@ -1580,7 +1581,7 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
                   aria-label="Ordenar"
                   value={sortBy}
                   onChange={(e) => setSortBy(e.target.value as any)}
-                  className="bg-transparent text-[11px] text-zinc-300 outline-none cursor-pointer"
+                  className="bg-transparent text-xs text-zinc-300 outline-none cursor-pointer"
                 >
                   <option value="default" className="bg-zinc-900">Ordem da página</option>
                   <option value="pixels-desc" className="bg-zinc-900">Maior resolução</option>
@@ -1598,7 +1599,7 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
                     setDominantHueFilter(null);
                     setSortBy('default');
                   }}
-                  className="px-2 py-1 rounded-lg bg-red-950/40 border border-red-800/40 text-red-300 text-[10px] font-semibold hover:bg-red-900/60 transition-colors cursor-pointer"
+                  className="px-2 py-1 rounded-lg bg-red-950/40 border border-red-800/40 text-red-300 text-xs font-semibold hover:bg-red-900/60 transition-colors cursor-pointer"
                 >
                   Limpar filtros
                 </button>
@@ -1682,7 +1683,7 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
       <div className="relative flex-1 min-h-0 overflow-hidden flex flex-col">
         {hiddenByFilters > 0 && (
           <div
-            className="shrink-0 mx-3.5 mt-2 px-3 py-1.5 rounded-lg border border-neutral-800 bg-neutral-900 flex items-center justify-between gap-2 text-[11px] text-neutral-300"
+            className="shrink-0 mx-3.5 mt-2 px-3 py-1.5 rounded-lg border border-neutral-800 bg-neutral-900 flex items-center justify-between gap-2 text-xs text-neutral-300"
             role="status"
             data-testid="hidden-by-filters"
           >
@@ -1794,10 +1795,10 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
                                 />
                               ) : (
                                 <div className="absolute inset-0 flex flex-col items-center justify-center p-3 text-center bg-gradient-to-b from-neutral-900 to-neutral-950 text-neutral-300">
-                                  <span className="text-[10px] font-bold text-white">
+                                  <span className="text-xs font-bold text-white">
                                     {/\.m3u8(\?|#|$)/i.test(item.src) ? 'Vídeo em streaming' : 'Vídeo'}
                                   </span>
-                                  <span className="text-[10px] text-neutral-400 mt-1 max-w-[90%] truncate">{item.title || 'Mídia da página'}</span>
+                                  <span className="text-xs text-neutral-400 mt-1 max-w-[90%] truncate">{item.title || 'Mídia da página'}</span>
                                 </div>
                               )}
                             </div>
@@ -1850,8 +1851,8 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
                         </label>
 
                         {/* Tipo da midia: da lugar as acoes no hover/foco */}
-                        <div className="absolute top-2 right-2 z-10 px-2 py-0.5 rounded-full bg-black/60 backdrop-blur-md border border-white/10 text-[9px] font-mono font-medium text-zinc-300 uppercase tracking-wider shadow-sm flex items-center gap-1 pointer-events-none transition-opacity group-hover:opacity-0 group-focus-within:opacity-0">
-                          {item.type === 'video' ? (/\.m3u8(\?|#|$)/i.test(item.src) ? 'HLS' : 'MP4') : item.type === 'gif' ? 'GIF' : (item.src.includes('.svg') || item.type === 'svg') ? 'SVG' : 'IMG'}
+                        <div className="absolute top-2 right-2 z-10 px-2 py-0.5 rounded-full bg-black/60 backdrop-blur-md border border-white/10 text-xs font-medium text-zinc-300 whitespace-nowrap shadow-sm flex items-center gap-1 pointer-events-none transition-opacity group-hover:opacity-0 group-focus-within:opacity-0">
+                          {typeLabel(item.type === 'video' ? (/\.m3u8(\?|#|$)/i.test(item.src) ? 'hls' : 'video') : item.type === 'gif' ? 'gif' : (item.src.includes('.svg') || item.type === 'svg') ? 'svg' : 'img')}
                         </div>
 
                         {/* Acoes fixas do card, visiveis no hover e no foco (teclado) */}
@@ -1894,7 +1895,7 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
                         </div>
 
                         {/* Bottom Scrim: Resolution / Specs */}
-                        <div className="absolute inset-x-0 bottom-0 px-2.5 py-1.5 bg-gradient-to-t from-black/90 via-black/50 to-transparent flex items-center justify-between text-[10px] font-mono text-zinc-300 pointer-events-none z-10">
+                        <div className="absolute inset-x-0 bottom-0 px-2.5 py-1.5 bg-gradient-to-t from-black/90 via-black/50 to-transparent flex items-center justify-between text-xs font-mono text-zinc-300 pointer-events-none z-10">
                           <span className="truncate max-w-[75%] text-zinc-300 font-medium flex items-center gap-1">
                             {item.contextualData?.isCommentAttachment && (
                               <span className="w-1.5 h-1.5 rounded-full bg-white/80 shrink-0 inline-block animate-pulse" title="Foto em comentário de resposta" />
@@ -1902,7 +1903,7 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
                             {item.contextualData?.author?.name ? `@${item.contextualData.author.name.slice(0, 12)}` : (item.width && item.height ? `${item.width}×${item.height}` : (item.sourceDomain || item.type.toUpperCase()))}
                           </span>
                           {item.type === 'video' && (
-                            <span className="text-white font-mono font-bold text-[9px]">
+                            <span className="text-white font-mono font-bold text-xs">
                               {item.originTag === 'youtube_video' ? 'YouTube' : 'HD'}
                             </span>
                           )}
@@ -1916,9 +1917,9 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
         ) : viewMode === 'table' ? (
           /* MODO TABELA */
             <div className="p-3">
-              <div className="rounded-xl border border-neutral-800 bg-neutral-900/60 overflow-hidden">
+              <div className="rounded-xl border border-neutral-800 bg-neutral-900/60 overflow-x-auto">
                 <table className="w-full text-left text-xs text-neutral-300">
-                  <thead className="bg-neutral-950/80 border-b border-neutral-800 text-[11px] font-semibold text-neutral-400">
+                  <thead className="bg-neutral-950/80 border-b border-neutral-800 text-xs font-semibold text-neutral-400">
                     <tr>
                       <th className="p-3 w-10 text-center">
                         <button aria-label="Selecionar todas" onClick={selectAll} title="Selecionar todas">
@@ -1932,7 +1933,7 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
                       <th className="p-3 w-28 text-right">Ações</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-neutral-800/60 font-mono text-[11px]">
+                  <tbody className="divide-y divide-neutral-800/60 font-mono text-xs">
                     {filteredList.map((item) => {
                     const isSelected = selectedIds.has(item.id);
                     return (
@@ -1967,7 +1968,7 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
                           {item.title || item.alt || 'Mídia sem título'}
                         </td>
                         <td className="p-3">
-                          <span className="px-2 py-0.5 rounded bg-neutral-800 text-neutral-300 text-[10px] font-bold">
+                          <span className="px-2 py-0.5 rounded whitespace-nowrap bg-neutral-800 text-neutral-300 text-xs font-bold">
                             {typeLabel(item.type)}
                           </span>
                         </td>
@@ -2146,8 +2147,8 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
                     <div className="truncate max-w-[70%]">
                       <div className="flex items-center gap-2">
                         <span className="font-semibold text-neutral-100">Mídia {item.id + 1}</span>
-                        <span className="text-neutral-500 text-[11px]">{typeLabel(item.type)}</span>
-                        {item.width && <span className="text-neutral-500 text-[11px]">{item.width}x{item.height}</span>}
+                        <span className="text-neutral-500 text-xs">{typeLabel(item.type)}</span>
+                        {item.width && <span className="text-neutral-500 text-xs">{item.width}x{item.height}</span>}
                       </div>
                       <p className="text-neutral-400 text-xs truncate mt-0.5">{item.title || item.alt || 'Mídia sem título'}</p>
                     </div>
@@ -2195,8 +2196,8 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
             </div>
             {dockNotice.details && dockNotice.details.length > 0 && (
               <details className="mt-1">
-                <summary className="cursor-pointer text-[11px] opacity-90">Ver detalhes ({dockNotice.details.length})</summary>
-                <ul className="mt-1 max-h-32 overflow-y-auto list-disc pl-4 space-y-0.5 text-[11px] opacity-90" data-testid="dock-notice-details">
+                <summary className="cursor-pointer text-xs opacity-90">Ver detalhes ({dockNotice.details.length})</summary>
+                <ul className="mt-1 max-h-32 overflow-y-auto list-disc pl-4 space-y-0.5 text-xs opacity-90" data-testid="dock-notice-details">
                   {dockNotice.details.map((d, i) => (
                     <li key={i} className="break-all">{d}</li>
                   ))}
@@ -2216,7 +2217,7 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
             <div className="flex items-center gap-2 min-w-0">
               <span
                 data-testid="dock-count"
-                className="text-zinc-300 text-[11px] font-mono whitespace-nowrap"
+                className="text-zinc-300 text-xs font-mono whitespace-nowrap"
                 title="Mídias exibidas de total encontradas na página"
               >
                 {filteredList.length} de {mediaList.length}
@@ -2227,14 +2228,14 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
               {selectedIds.size > 0 ? (
                 <button
                   onClick={clearSelection}
-                  className="text-zinc-400 hover:text-white transition-colors cursor-pointer text-[11px] underline underline-offset-2"
+                  className="text-zinc-400 hover:text-white transition-colors cursor-pointer text-xs underline underline-offset-2"
                 >
                   Limpar seleção
                 </button>
               ) : (
                 <button
                   onClick={selectAll}
-                  className="text-zinc-400 hover:text-white transition-colors cursor-pointer text-[11px]"
+                  className="text-zinc-400 hover:text-white transition-colors cursor-pointer text-xs"
                 >
                   Selecionar todas
                 </button>
@@ -2261,10 +2262,10 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
                 {showPowerMenu && (
                   <>
                     <div className="fixed inset-0 z-40" onClick={() => setShowPowerMenu(false)} />
-                    <div className={`absolute bottom-full mb-2 w-56 max-w-[calc(100vw-32px)] max-h-[min(460px,70vh)] overflow-y-auto bg-zinc-900/98 backdrop-blur-xl border border-white/10 rounded-2xl shadow-2xl p-2 z-50 flex flex-col gap-1 text-[11px] animate-in fade-in slide-in-from-bottom-2 ${
+                    <div className={`absolute bottom-full mb-2 w-56 max-w-[calc(100vw-32px)] max-h-[min(460px,70vh)] overflow-y-auto bg-zinc-900/98 backdrop-blur-xl border border-white/10 rounded-2xl shadow-2xl p-2 z-50 flex flex-col gap-1 text-xs animate-in fade-in slide-in-from-bottom-2 ${
                       powerMenuAlign === 'left' ? 'left-0' : 'right-0'
                     }`}>
-                      <div className="px-2 py-1 text-[10px] font-bold text-zinc-400">
+                      <div className="px-2 py-1 text-xs font-bold text-zinc-400">
                         Mais ações
                       </div>
                       <button
@@ -2389,20 +2390,22 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
 
               {settingsTab === 'config' ? (
                 <div className="space-y-3 text-xs">
+                  <ThemeSetting />
                   {/* Deep Mining, velocidade de scroll, limite de midias e webhook removidos: nao tinham efeito
                       (openspec/changes/ux-phase1-honest-main-path) */}
                   {/* Min Size Resolution Filter */}
                   <div className="p-3 rounded-lg bg-neutral-800/50 border border-neutral-700/50 space-y-2">
                     <div className="flex justify-between items-center">
-                      <label className="font-medium text-neutral-200">
+                      <label htmlFor="nx-min-size" className="font-medium text-neutral-200">
                         Tamanho mínimo
                       </label>
                       <span className="font-mono text-neutral-400">{config.minSize}px</span>
                     </div>
-                    <p className="text-neutral-500 text-[11px]">
+                    <p className="text-neutral-500 text-xs">
                       Esconde ícones e imagens muito pequenas.
                     </p>
                     <input
+                      id="nx-min-size"
                       type="range"
                       min="30"
                       max="500"
@@ -2411,7 +2414,7 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
                       onChange={(e) => setConfig({ ...config, minSize: Number(e.target.value) })}
                       className="w-full accent-neutral-500 cursor-pointer h-1 bg-neutral-700 rounded-full appearance-none"
                     />
-                    <div className="flex justify-between text-[10px] text-neutral-500">
+                    <div className="flex justify-between text-xs text-neutral-500">
                       <span>30px</span>
                       <span>150px</span>
                       <span>500px</span>
@@ -2421,10 +2424,11 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
                   {/* ZIP Compression option */}
                   <div className="flex items-center justify-between p-3 rounded-lg bg-neutral-800/50 border border-neutral-700/50">
                     <div>
-                      <label className="font-medium text-neutral-200">Baixar em ZIP</label>
-                      <p className="text-neutral-500 text-[11px]">Junta as mídias em um único arquivo.</p>
+                      <label htmlFor="nx-zip-export" className="font-medium text-neutral-200">Baixar em ZIP</label>
+                      <p className="text-neutral-500 text-xs">Junta as mídias em um único arquivo.</p>
                     </div>
                     <input
+                      id="nx-zip-export"
                       type="checkbox"
                       checked={config.zipExport}
                       onChange={(e) => setConfig({ ...config, zipExport: e.target.checked })}
@@ -2436,7 +2440,7 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
                   <div className="flex items-center justify-between gap-3 p-3 rounded-lg bg-neutral-800/50 border border-neutral-700/50">
                     <div>
                       <label htmlFor="nexus-convert-format" className="font-medium text-neutral-200">Converter WebP/AVIF no ZIP</label>
-                      <p className="text-neutral-500 text-[11px]">Converte ao empacotar; os demais formatos ficam como estão.</p>
+                      <p className="text-neutral-500 text-xs">Converte ao empacotar; os demais formatos ficam como estão.</p>
                     </div>
                     <select
                       id="nexus-convert-format"
@@ -2457,21 +2461,21 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
                   {/* Health Cards */}
                   <div className="grid grid-cols-2 gap-2.5">
                     <div className="p-3 rounded-xl bg-neutral-950/80 border border-neutral-800 flex flex-col gap-1">
-                      <div className="flex items-center gap-1.5 text-emerald-400 font-bold text-[11px]">
+                      <div className="flex items-center gap-1.5 text-emerald-400 font-bold text-xs">
                         <ShieldCheck className="w-3.5 h-3.5" />
                         <span>Conexão com a página</span>
                       </div>
-                      <span className="text-[10px] text-neutral-400">
+                      <span className="text-xs text-neutral-400">
                         {isEmbedded ? 'Conectada: o painel roda dentro da página pela extensão do Chrome (MV3)' : 'Simulador web: fora da extensão, sem acesso à página'}
                       </span>
                     </div>
 
                     <div className="p-3 rounded-xl bg-neutral-950/80 border border-neutral-800 flex flex-col gap-1">
-                      <div className="flex items-center gap-1.5 text-zinc-300 font-bold text-[11px]">
+                      <div className="flex items-center gap-1.5 text-zinc-300 font-bold text-xs">
                         <Activity className="w-3.5 h-3.5" />
                         <span>Mídias coletadas</span>
                       </div>
-                      <span className="text-[10px] text-neutral-400 font-mono">
+                      <span className="text-xs text-neutral-400 font-mono">
                         {mediaList.length} mídias ({counts.img} imagens, {counts.video} vídeos, {counts.gif} GIFs)
                       </span>
                     </div>
@@ -2481,11 +2485,11 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
                   <div className="p-3 rounded-xl bg-neutral-950/80 border border-neutral-800 space-y-2">
                     <h5 className="font-bold text-neutral-200 text-xs flex items-center justify-between">
                       <span>Vídeos em streaming e canvas</span>
-                      <span className="text-[10px] text-zinc-300 font-mono">
+                      <span className="text-xs text-zinc-300 font-mono">
                         {mediaList.filter(m => m.src.includes('.m3u8')).length} HLS
                       </span>
                     </h5>
-                    <div className="text-[11px] text-neutral-400 space-y-1">
+                    <div className="text-xs text-neutral-400 space-y-1">
                       <p>• Vídeos em streaming HLS (.m3u8): <span className="text-white font-mono">{mediaList.filter(m => m.src.includes('.m3u8')).length}</span></p>
                       <p>• Imagens desenhadas em canvas: <span className="text-white font-mono">{mediaList.filter(m => m.originTag === 'canvas').length}</span></p>
                       <p>• Arquivos de vídeo (.mp4/.webm): <span className="text-white font-mono">{mediaList.filter(m => m.type === 'video' && !m.src.includes('.m3u8')).length}</span></p>
@@ -2565,7 +2569,7 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
                     <h3 className="text-sm font-bold text-white flex items-center gap-2">
                       Análise com IA
                       {!aiLoading && !aiError && activeAiSource && (
-                        <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-zinc-900/40 text-zinc-200 border border-zinc-700/50">
+                        <span className="text-xs font-mono px-1.5 py-0.5 rounded bg-zinc-900/40 text-zinc-200 border border-zinc-700/50">
                           {activeAiSource}
                         </span>
                       )}
@@ -2599,7 +2603,7 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
                   <p className="text-sm font-semibold text-neutral-100">Análise de IA indisponível</p>
                   <p className="text-xs text-neutral-300 mt-1.5 max-w-xs leading-relaxed">{aiError.message}</p>
                   {aiError.code && (
-                    <p className="text-[10px] font-mono text-neutral-500 mt-2">Código: {aiError.code}</p>
+                    <p className="text-xs font-mono text-neutral-500 mt-2">Código: {aiError.code}</p>
                   )}
                   <button
                     onClick={() => handleAnalyzeAI(activeAiMedia)}
@@ -2620,11 +2624,11 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
                     />
                     <div className="min-w-0 flex-1">
                       <div className="flex items-center gap-2 mb-1">
-                        <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-zinc-200/10 text-zinc-300 border border-zinc-200/20">
+                        <span className="text-xs font-bold px-2 py-0.5 rounded bg-zinc-200/10 text-zinc-300 border border-zinc-200/20">
                           {activeAiAnalysis?.category || 'Sem categoria'}
                         </span>
                         {activeAiAnalysis?.detectedObjects && activeAiAnalysis.detectedObjects.length > 0 && (
-                          <span className="text-[10px] text-neutral-400 truncate">
+                          <span className="text-xs text-neutral-400 truncate">
                             {activeAiAnalysis.detectedObjects.slice(0, 2).join(', ')}
                           </span>
                         )}
@@ -2639,12 +2643,12 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
                   {activeAiAnalysis?.palette && activeAiAnalysis.palette.length > 0 && (
                     <div className="p-3 rounded-xl bg-neutral-900/60 border border-neutral-800/80">
                       <div className="flex items-center justify-between mb-2">
-                        <h5 className="text-[11px] font-semibold text-neutral-300 flex items-center gap-1.5">
+                        <h5 className="text-xs font-semibold text-neutral-300 flex items-center gap-1.5">
                           <Palette className="w-3.5 h-3.5 text-zinc-300" />
                           <span>Paleta de cores (clique para copiar)</span>
                         </h5>
                         {copiedHex && (
-                          <span className="text-[10px] text-emerald-400 font-mono flex items-center gap-1">
+                          <span className="text-xs text-emerald-400 font-mono flex items-center gap-1">
                             <Check className="w-3 h-3" /> Copiado: {copiedHex}
                           </span>
                         )}
@@ -2666,7 +2670,7 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
                               className="w-full h-8 rounded-md border border-neutral-700/80 shadow-sm transition-transform group-hover:scale-105"
                               style={{ backgroundColor: color }}
                             />
-                            <span className="font-mono text-[10px] text-neutral-400 group-hover:text-white transition-colors">
+                            <span className="font-mono text-xs text-neutral-400 group-hover:text-white transition-colors">
                               {color}
                             </span>
                           </button>
@@ -2681,7 +2685,7 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
                       <div className="flex items-center justify-between">
                         <div className="flex items-center gap-1.5">
                           <Sparkles className="w-3.5 h-3.5 text-zinc-300" />
-                          <h5 className="text-[11px] font-semibold text-neutral-300">
+                          <h5 className="text-xs font-semibold text-neutral-300">
                             Prompt sugerido
                           </h5>
                         </div>
@@ -2689,7 +2693,7 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
                           <button
                             onClick={() => setSelectedPromptTab('midjourney')}
                             aria-pressed={selectedPromptTab === 'midjourney'}
-                            className={`px-2 py-0.5 rounded text-[10px] font-medium transition-colors ${
+                            className={`px-2 py-0.5 rounded text-xs font-medium transition-colors ${
                               selectedPromptTab === 'midjourney'
                                 ? 'bg-neutral-800 text-white'
                                 : 'text-neutral-400 hover:text-neutral-200'
@@ -2700,7 +2704,7 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
                           <button
                             onClick={() => setSelectedPromptTab('flux')}
                             aria-pressed={selectedPromptTab === 'flux'}
-                            className={`px-2 py-0.5 rounded text-[10px] font-medium transition-colors ${
+                            className={`px-2 py-0.5 rounded text-xs font-medium transition-colors ${
                               selectedPromptTab === 'flux'
                                 ? 'bg-neutral-800 text-white'
                                 : 'text-neutral-400 hover:text-neutral-200'
@@ -2712,7 +2716,7 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
                       </div>
 
                       <div className="relative">
-                        <div className="p-2.5 rounded-lg bg-neutral-950 border border-neutral-800 text-[11px] font-mono text-neutral-300 leading-relaxed max-h-24 overflow-y-auto custom-scrollbar select-all">
+                        <div className="p-2.5 rounded-lg bg-neutral-950 border border-neutral-800 text-xs font-mono text-neutral-300 leading-relaxed max-h-24 overflow-y-auto custom-scrollbar select-all">
                           {selectedPromptTab === 'midjourney'
                             ? activeAiAnalysis.imageToPrompt.midjourney
                             : activeAiAnalysis.imageToPrompt.flux}
@@ -2730,7 +2734,7 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
                               setTimeout(() => setCopiedPrompt(null), 2500);
                             }
                           }}
-                          className="absolute top-2 right-2 px-2 py-1 rounded bg-neutral-800/90 hover:bg-neutral-700 text-white border border-neutral-700 text-[10px] font-medium flex items-center gap-1 transition-all shadow-md active:scale-95"
+                          className="absolute top-2 right-2 px-2 py-1 rounded bg-neutral-800/90 hover:bg-neutral-700 text-white border border-neutral-700 text-xs font-medium flex items-center gap-1 transition-all shadow-md active:scale-95"
                         >
                           {copiedPrompt === selectedPromptTab ? (
                             <>
@@ -2750,7 +2754,7 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
 
                   {/* Semantic Tags */}
                   <div>
-                    <h5 className="text-[10px] font-semibold text-neutral-400 mb-2">
+                    <h5 className="text-xs font-semibold text-neutral-400 mb-2">
                       Tags (clique para filtrar)
                     </h5>
                     <div className="flex flex-wrap gap-1.5 max-h-20 overflow-y-auto">

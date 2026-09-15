@@ -725,7 +725,7 @@ ${currentCapture.content.slice(0, 10000)}
             <Compass className="w-5 h-5 text-nx-ink shrink-0" aria-hidden="true" />
             <div className="min-w-0">
               <h1 className="text-xs font-bold text-white">Investigar</h1>
-              <p className="text-[10px] text-nx-ink-muted truncate">Resuma páginas e descubra a origem de imagens</p>
+              <p className="text-xs text-nx-ink-muted truncate">Resuma páginas e descubra a origem de imagens</p>
             </div>
           </div>
         )}
@@ -733,7 +733,7 @@ ${currentCapture.content.slice(0, 10000)}
         <div className="flex items-center gap-1 min-w-0 shrink">
           {/* Badge de Status da IA Local (so icone em larguras estreitas) */}
           <span
-            className={`px-2 py-0.5 text-[9px] rounded border inline-flex items-center gap-1 min-w-0 max-w-full ${
+            className={`px-2 py-0.5 text-xs rounded border inline-flex items-center gap-1 min-w-0 max-w-full ${
               aiAvailability === 'available'
                 ? 'bg-nx-ok-bg text-nx-ok border-nx-ok'
                 : aiAvailability === 'downloadable'
@@ -765,7 +765,7 @@ ${currentCapture.content.slice(0, 10000)}
       </header>
 
       {/* Barra de Navegacao por Abas */}
-      <nav role="tablist" aria-label="Seções da investigação" className="flex items-center bg-nx-bg border-b border-nx-surface-2 px-1 text-[11px] font-medium overflow-x-auto">
+      <nav role="tablist" aria-label="Seções da investigação" className="flex items-center bg-nx-bg border-b border-nx-surface-2 px-1 text-xs font-medium overflow-x-auto">
         <button
           role="tab"
           aria-selected={activeTab === 'capture'}
@@ -841,7 +841,7 @@ ${currentCapture.content.slice(0, 10000)}
 
       {/* Feedback de Notificacao Toast */}
       {toastMessage && (
-        <div role="status" className="bg-nx-surface-2 text-nx-ink border-b border-nx-ink px-3 py-1.5 text-[11px] flex items-center justify-between animate-fadeIn">
+        <div role="status" className="bg-nx-surface-2 text-nx-ink border-b border-nx-ink px-3 py-1.5 text-xs flex items-center justify-between animate-fadeIn">
           <span>{toastMessage}</span>
           <button onClick={() => setToastMessage(null)} className="text-nx-ink-muted hover:text-white ml-2" aria-label="Dispensar aviso" title="Dispensar aviso">
             <X className="w-3 h-3" aria-hidden="true" />
@@ -851,14 +851,14 @@ ${currentCapture.content.slice(0, 10000)}
 
       {/* Indicador de Processamento */}
       {isProcessing && (
-        <div className="bg-nx-bg border-b border-nx-border px-4 py-2 flex items-center justify-between text-[11px] text-nx-ink">
+        <div className="bg-nx-bg border-b border-nx-border px-4 py-2 flex items-center justify-between text-xs text-nx-ink">
           <div className="flex items-center space-x-2" role="status">
             <RefreshCw className="w-3.5 h-3.5 animate-spin" aria-hidden="true" />
             <span>{processingStatus || 'Processando...'}</span>
           </div>
           <button
             onClick={() => aiProvider.cancel()}
-            className="text-[10px] bg-nx-surface-2 hover:bg-nx-border px-2 py-0.5 rounded text-white transition"
+            className="text-xs bg-nx-surface-2 hover:bg-nx-border px-2 py-0.5 rounded text-white transition"
           >
             Cancelar
           </button>
@@ -874,7 +874,7 @@ ${currentCapture.content.slice(0, 10000)}
           <div className="space-y-4">
             <div className="bg-nx-bg p-3 rounded-lg border border-nx-surface-2">
               <h2 className="text-xs font-bold text-white mb-2">Capturar conteúdo</h2>
-              <p className="text-[11px] text-nx-ink-muted leading-relaxed mb-3">
+              <p className="text-xs text-nx-ink-muted leading-relaxed mb-3">
                 Captura só o texto principal da aba ativa, sem menus, anúncios e navegação.
               </p>
 
@@ -903,15 +903,15 @@ ${currentCapture.content.slice(0, 10000)}
             {currentCapture ? (
               <div className="bg-nx-bg p-3 rounded-lg border border-nx-surface-2 space-y-2">
                 <div className="flex items-center justify-between border-b border-nx-surface-2 pb-2">
-                  <span className="text-[10px] text-nx-ink">Captura concluída</span>
-                  <span className="text-[10px] text-nx-ink-muted">{new Date(currentCapture.capturedAt).toLocaleTimeString()}</span>
+                  <span className="text-xs text-nx-ink">Captura concluída</span>
+                  <span className="text-xs text-nx-ink-muted">{new Date(currentCapture.capturedAt).toLocaleTimeString()}</span>
                 </div>
 
                 <div className="text-xs font-semibold text-white truncate" title={currentCapture.title}>
                   {currentCapture.title}
                 </div>
 
-                <div className="grid grid-cols-2 gap-2 text-[10px] text-nx-ink-muted">
+                <div className="grid grid-cols-2 gap-2 text-xs text-nx-ink-muted">
                   <div>Domínio: <span className="text-white">{currentCapture.domain}</span></div>
                   <div>Idioma: <span className="text-white">{currentCapture.language || 'pt'}</span></div>
                   <div>Parágrafos: <span className="text-white">{currentCapture.cleanParagraphs.length}</span></div>
@@ -919,7 +919,7 @@ ${currentCapture.content.slice(0, 10000)}
                 </div>
 
                 <div className="mt-2 pt-2 border-t border-nx-surface-2">
-                  <p className="text-[11px] text-nx-ink-soft line-clamp-4 leading-relaxed font-serif bg-nx-bg p-2 rounded border border-nx-surface-2">
+                  <p className="text-xs text-nx-ink-soft line-clamp-4 leading-relaxed font-serif bg-nx-bg p-2 rounded border border-nx-surface-2">
                     {currentCapture.content.slice(0, 500)}...
                   </p>
                 </div>
@@ -938,7 +938,7 @@ ${currentCapture.content.slice(0, 10000)}
               <div className="p-8 text-center border border-dashed border-nx-surface-2 rounded-lg text-nx-ink-subtle">
                 <ScrollText className="w-8 h-8 mx-auto mb-2 opacity-50" aria-hidden="true" />
                 <p className="text-xs">Nenhum conteúdo capturado nesta sessão.</p>
-                <p className="text-[10px] mt-1">Clique em "Capturar página" para começar.</p>
+                <p className="text-xs mt-1">Clique em "Capturar página" para começar.</p>
               </div>
             )}
           </div>
@@ -951,11 +951,11 @@ ${currentCapture.content.slice(0, 10000)}
           <div className="space-y-4">
             <div className="bg-nx-bg p-3 rounded-lg border border-nx-surface-2 space-y-3">
               <h2 className="text-xs font-bold text-white">Resumir página</h2>
-              <p className="text-[11px] text-nx-ink-muted">
+              <p className="text-xs text-nx-ink-muted">
                 Escolha o tipo de resumo. A IA local do navegador é usada primeiro.
               </p>
 
-              <div className="grid grid-cols-2 gap-1.5 text-[11px]">
+              <div className="grid grid-cols-2 gap-1.5 text-xs">
                 {(['one-sentence', 'key-points', 'executive', 'technical'] as SummaryLevel[]).map((lvl) => (
                   <button
                     key={lvl}
@@ -983,17 +983,17 @@ ${currentCapture.content.slice(0, 10000)}
 
             {/* Historico de Resumos */}
             <div className="space-y-2">
-              <h3 className="text-[10px] font-semibold text-nx-ink-muted">Resumos gerados ({dossier.summaries.length})</h3>
+              <h3 className="text-xs font-semibold text-nx-ink-muted">Resumos gerados ({dossier.summaries.length})</h3>
               {dossier.summaries.map((sum) => (
                 <div key={sum.id} className="bg-nx-bg p-3 rounded border border-nx-surface-2 space-y-2">
-                  <div className="flex items-center justify-between text-[10px]">
+                  <div className="flex items-center justify-between text-xs">
                     <span className="text-nx-ink font-semibold">{summaryLevelLabel(sum.level)}</span>
                     <span className="text-nx-ink-muted">{sum.isLocal ? 'IA local' : 'IA do servidor'}</span>
                   </div>
                   <div className="text-xs text-nx-ink-soft leading-relaxed whitespace-pre-line font-serif">
                     {sum.content}
                   </div>
-                  <div className="text-[9px] text-nx-ink-subtle pt-1 border-t border-nx-surface-2">
+                  <div className="text-xs text-nx-ink-subtle pt-1 border-t border-nx-surface-2">
                     Modelo: {sum.model} • {new Date(sum.createdAt).toLocaleTimeString()}
                   </div>
                 </div>
@@ -1012,7 +1012,7 @@ ${currentCapture.content.slice(0, 10000)}
           <div className="space-y-4">
             <div className="bg-nx-bg p-3 rounded-lg border border-nx-surface-2 space-y-3">
               <h2 className="text-xs font-bold text-white">Extrair entidades</h2>
-              <p className="text-[11px] text-nx-ink-muted">
+              <p className="text-xs text-nx-ink-muted">
                 Encontre pessoas, organizações, datas e lugares citados, ligados aos trechos da página onde aparecem.
               </p>
 
@@ -1028,15 +1028,15 @@ ${currentCapture.content.slice(0, 10000)}
 
             {/* Listagem de Entidades */}
             <div className="space-y-2">
-              <h3 className="text-[10px] font-semibold text-nx-ink-muted">Entidades encontradas ({dossier.entities.length})</h3>
+              <h3 className="text-xs font-semibold text-nx-ink-muted">Entidades encontradas ({dossier.entities.length})</h3>
               <div className="grid grid-cols-1 gap-1.5">
                 {dossier.entities.map((ent) => (
                   <div key={ent.id} className="bg-nx-bg p-2.5 rounded border border-nx-surface-2 flex items-center justify-between">
                     <div>
                       <div className="text-xs font-semibold text-white">{ent.name}</div>
-                      <span className="text-[9px] text-nx-ink">{entityTypeLabel(ent.type)}</span>
+                      <span className="text-xs text-nx-ink">{entityTypeLabel(ent.type)}</span>
                     </div>
-                    <div className="text-[10px] text-nx-ink-muted">
+                    <div className="text-xs text-nx-ink-muted">
                       {ent.mentionsCount} {ent.mentionsCount === 1 ? 'menção' : 'menções'}
                     </div>
                   </div>
@@ -1056,7 +1056,7 @@ ${currentCapture.content.slice(0, 10000)}
           <div className="space-y-4">
             <div className="bg-nx-bg p-3 rounded-lg border border-nx-surface-2 space-y-3">
               <h2 className="text-xs font-bold text-white">Perguntar sobre a página</h2>
-              <p className="text-[11px] text-nx-ink-muted">
+              <p className="text-xs text-nx-ink-muted">
                 Faça perguntas sobre o conteúdo capturado. A resposta usa só o que está escrito na página.
               </p>
 
@@ -1084,14 +1084,14 @@ ${currentCapture.content.slice(0, 10000)}
 
             {/* Respostas e Analises Anteriores */}
             <div className="space-y-3">
-              <h3 className="text-[10px] font-semibold text-nx-ink-muted">Perguntas feitas ({dossier.analyses.length})</h3>
+              <h3 className="text-xs font-semibold text-nx-ink-muted">Perguntas feitas ({dossier.analyses.length})</h3>
               {dossier.analyses.map((a) => (
                 <div key={a.id} className="bg-nx-bg p-3 rounded border border-nx-surface-2 space-y-2">
                   <div className="text-xs font-semibold text-nx-ink">{a.question}</div>
                   <div className="text-xs text-nx-ink-soft leading-relaxed whitespace-pre-line font-serif bg-nx-bg p-2 rounded border border-nx-surface-2">
                     {a.answer}
                   </div>
-                  <div className="text-[9px] text-nx-ink-subtle">{new Date(a.createdAt).toLocaleTimeString()}</div>
+                  <div className="text-xs text-nx-ink-subtle">{new Date(a.createdAt).toLocaleTimeString()}</div>
                 </div>
               ))}
               {dossier.analyses.length === 0 && (
@@ -1112,15 +1112,15 @@ ${currentCapture.content.slice(0, 10000)}
                 <ScanSearch className="w-3.5 h-3.5" aria-hidden="true" /> Descobrir origem
               </h2>
               {!currentCapture ? (
-                <p className="text-[11px] text-zinc-400">Capture uma página na aba "Capturar" para descobrir a origem.</p>
+                <p className="text-xs text-zinc-400">Capture uma página na aba "Capturar" para descobrir a origem.</p>
               ) : (
                 <>
-                  <label className="block text-[11px] text-zinc-400">
+                  <label className="block text-xs text-zinc-400">
                     O que investigar
                     <select
                       value={provenanceImageIndex}
                       onChange={(e) => setProvenanceImageIndex(Number(e.target.value))}
-                      className="mt-1 w-full bg-zinc-900 border border-zinc-700 rounded px-2 py-1 text-[11px] text-zinc-100"
+                      className="mt-1 w-full bg-zinc-900 border border-zinc-700 rounded px-2 py-1 text-xs text-zinc-100"
                     >
                       <option value={-1}>Texto da página: {currentCapture.title.slice(0, 60) || currentCapture.domain}</option>
                       {currentCapture.images
@@ -1147,7 +1147,7 @@ ${currentCapture.content.slice(0, 10000)}
                     importedCount={importedLinks.length}
                     importSummary={importSummary}
                   />
-                  <label className="block text-[11px] text-zinc-400">
+                  <label className="block text-xs text-zinc-400">
                     Páginas que você encontrou (opcional, uma por linha)
                     <textarea
                       value={userFoundUrls}
@@ -1155,7 +1155,7 @@ ${currentCapture.content.slice(0, 10000)}
                       rows={2}
                       placeholder="https://... (ex.: resultados do TinEye ou do Google Lens)"
                       data-testid="provenance-user-urls"
-                      className="mt-1 w-full bg-zinc-900 border border-zinc-700 rounded px-2 py-1 text-[11px] text-zinc-100 placeholder:text-zinc-400"
+                      className="mt-1 w-full bg-zinc-900 border border-zinc-700 rounded px-2 py-1 text-xs text-zinc-100 placeholder:text-zinc-400"
                     />
                   </label>
                   <button
@@ -1169,17 +1169,17 @@ ${currentCapture.content.slice(0, 10000)}
                     <span>{provenanceBusy ? 'Procurando...' : 'Descobrir origem'}</span>
                   </button>
                   {privacyLocalOnly && (
-                    <p className="text-[10px] text-amber-300" data-testid="provenance-local-only">
+                    <p className="text-xs text-amber-300" data-testid="provenance-local-only">
                       Desativado em "Somente IA local": descobrir a origem envia o endereço da página ao serviço do Nexus.
                     </p>
                   )}
                   {provenanceError && (() => {
                     const reason = limitationReasonForUser(provenanceError);
                     return (
-                      <div className="text-[11px] text-red-300" role="alert">
+                      <div className="text-xs text-red-300" role="alert">
                         <p>{reason.text}</p>
                         {reason.technical && (
-                          <details className="mt-0.5 text-[10px] text-zinc-400">
+                          <details className="mt-0.5 text-xs text-zinc-400">
                             <summary className="cursor-pointer hover:text-zinc-200">Detalhes técnicos</summary>
                             <p className="break-all">{reason.technical}</p>
                           </details>
@@ -1202,12 +1202,12 @@ ${currentCapture.content.slice(0, 10000)}
               <div className="flex items-center justify-between">
                 <div>
                   <h2 className="text-xs font-bold text-white">{dossier.title}</h2>
-                  <p className="text-[10px] text-nx-ink-muted">{dossierStatusLabel(dossier.status)}</p>
+                  <p className="text-xs text-nx-ink-muted">{dossierStatusLabel(dossier.status)}</p>
                 </div>
                 <div className="flex space-x-1">
                   <button
                     onClick={handleExportMarkdown}
-                    className="p-1.5 bg-nx-surface-2 hover:bg-nx-border text-white rounded text-[10px] border border-nx-border flex items-center space-x-1"
+                    className="p-1.5 bg-nx-surface-2 hover:bg-nx-border text-white rounded text-xs border border-nx-border flex items-center space-x-1"
                     title="Copiar dossiê em Markdown"
                   >
                     {copiedSuccess ? <Check className="w-3 h-3 text-nx-ok" aria-hidden="true" /> : <Copy className="w-3 h-3" aria-hidden="true" />}
@@ -1216,7 +1216,7 @@ ${currentCapture.content.slice(0, 10000)}
 
                   <button
                     onClick={handleExportJson}
-                    className="p-1.5 bg-nx-surface-2 hover:bg-nx-border text-white rounded text-[10px] border border-nx-border flex items-center space-x-1"
+                    className="p-1.5 bg-nx-surface-2 hover:bg-nx-border text-white rounded text-xs border border-nx-border flex items-center space-x-1"
                     title="Baixar dossiê em arquivo JSON"
                   >
                     <Download className="w-3 h-3" aria-hidden="true" />
@@ -1225,7 +1225,7 @@ ${currentCapture.content.slice(0, 10000)}
 
                   <button aria-label="Limpar dossiê"
                     onClick={handleClearDossier}
-                    className="p-1.5 bg-nx-surface-2 hover:bg-nx-danger-bg text-nx-danger rounded text-[10px] border border-nx-border"
+                    className="p-1.5 bg-nx-surface-2 hover:bg-nx-danger-bg text-nx-danger rounded text-xs border border-nx-border"
                     title="Limpar dossiê"
                   >
                     <Trash2 className="w-3 h-3" aria-hidden="true" />
@@ -1237,29 +1237,29 @@ ${currentCapture.content.slice(0, 10000)}
               <div className="grid grid-cols-4 gap-2 text-center pt-2 border-t border-nx-surface-2">
                 <div className="bg-nx-bg p-1.5 rounded border border-nx-surface-2">
                   <div className="text-xs font-bold text-white">{dossier.sources.length}</div>
-                  <div className="text-[9px] text-nx-ink-muted">Fontes</div>
+                  <div className="text-xs text-nx-ink-muted">Fontes</div>
                 </div>
                 <div className="bg-nx-bg p-1.5 rounded border border-nx-surface-2">
                   <div className="text-xs font-bold text-white">{dossier.claims.length}</div>
-                  <div className="text-[9px] text-nx-ink-muted">Afirmações</div>
+                  <div className="text-xs text-nx-ink-muted">Afirmações</div>
                 </div>
                 <div className="bg-nx-bg p-1.5 rounded border border-nx-surface-2">
                   <div className="text-xs font-bold text-white">{dossier.entities.length}</div>
-                  <div className="text-[9px] text-nx-ink-muted">Entidades</div>
+                  <div className="text-xs text-nx-ink-muted">Entidades</div>
                 </div>
                 <div className="bg-nx-bg p-1.5 rounded border border-nx-surface-2">
                   <div className="text-xs font-bold text-white">{dossier.evidence.length}</div>
-                  <div className="text-[9px] text-nx-ink-muted">Trechos</div>
+                  <div className="text-xs text-nx-ink-muted">Trechos</div>
                 </div>
               </div>
             </div>
 
             {/* Afirmacoes e Fatos Verificados */}
             <div className="space-y-2">
-              <h3 className="text-[10px] font-semibold text-nx-ink-muted">Fatos e afirmações ({dossier.claims.length})</h3>
+              <h3 className="text-xs font-semibold text-nx-ink-muted">Fatos e afirmações ({dossier.claims.length})</h3>
               {dossier.claims.map((claim) => (
                 <div key={claim.id} className="bg-nx-bg p-3 rounded border border-nx-surface-2 space-y-1.5">
-                  <div className="flex items-center justify-between text-[9px]">
+                  <div className="flex items-center justify-between text-xs">
                     <span className="px-1.5 py-0.5 rounded bg-nx-surface-2 text-nx-ink">
                       {claim.origin === 'source' ? 'Extraído da fonte' : 'Inferido pela IA'}
                     </span>
@@ -1278,14 +1278,14 @@ ${currentCapture.content.slice(0, 10000)}
 
             {/* Evidencias Literais */}
             <div className="space-y-2">
-              <h3 className="text-[10px] font-semibold text-nx-ink-muted">Trechos literais da página ({dossier.evidence.length})</h3>
+              <h3 className="text-xs font-semibold text-nx-ink-muted">Trechos literais da página ({dossier.evidence.length})</h3>
               {dossier.evidence.slice(0, 5).map((ev) => (
-                <div key={ev.id} className="bg-nx-bg p-2.5 rounded border border-nx-surface-2 text-[11px] font-serif text-nx-ink-soft leading-relaxed">
+                <div key={ev.id} className="bg-nx-bg p-2.5 rounded border border-nx-surface-2 text-xs font-serif text-nx-ink-soft leading-relaxed">
                   "{ev.quote}"
                 </div>
               ))}
               {dossier.evidence.length > 5 && (
-                <p className="text-[10px] text-nx-ink-subtle text-center">+ {dossier.evidence.length - 5} outros trechos literais vinculados.</p>
+                <p className="text-xs text-nx-ink-subtle text-center">+ {dossier.evidence.length - 5} outros trechos literais vinculados.</p>
               )}
             </div>
           </div>
@@ -1302,7 +1302,7 @@ ${currentCapture.content.slice(0, 10000)}
               <div className="flex items-center justify-between pt-1">
                 <div>
                   <div className="text-xs font-semibold text-white">Somente IA local</div>
-                  <div className="text-[10px] text-nx-ink-muted">
+                  <div className="text-xs text-nx-ink-muted">
                     Nunca envia o conteúdo capturado ao serviço do Nexus. Se o navegador não tiver IA própria, resumo, extração e perguntas ficam indisponíveis.
                   </div>
                 </div>
@@ -1318,7 +1318,7 @@ ${currentCapture.content.slice(0, 10000)}
 
             <div className="bg-nx-bg p-3 rounded-lg border border-nx-surface-2 space-y-2">
               <h3 className="text-xs font-bold text-white">Detalhes técnicos</h3>
-              <div className="text-[11px] space-y-1.5 font-mono">
+              <div className="text-xs space-y-1.5 font-mono">
                 <div className="flex justify-between">
                   <span className="text-nx-ink-muted">Chrome Prompt API:</span>
                   <span className={capabilities?.promptApi ? 'text-nx-ok' : 'text-nx-danger'}>
@@ -1359,7 +1359,7 @@ ${currentCapture.content.slice(0, 10000)}
                           : aiAvailabilityLabel(serverAvailability)}
                   </span>
                 </div>
-                <p className="text-[10px] text-nx-ink-muted font-sans pt-1 border-t border-nx-surface-2">
+                <p className="text-xs text-nx-ink-muted font-sans pt-1 border-t border-nx-surface-2">
                   Para ativar o serviço de investigação do Nexus, rode "npm run dev" na pasta do projeto.
                 </p>
               </div>

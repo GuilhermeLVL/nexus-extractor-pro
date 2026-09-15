@@ -1,20 +1,42 @@
-/* Nexus Extractor Pro v8.2 — CSS Blindado Anti-Vazamento */
-:root {
-  --nexus-primary: #ffffff;
-  --nexus-secondary: #a1a1aa;
-  --nexus-cyan: #ffffff;
-  --nexus-emerald: #ffffff;
-  --nexus-amber: #f4f4f5;
-  --nexus-bg: rgba(9, 9, 11, 0.96);
-  --nexus-card: rgba(18, 18, 20, 0.9);
-  --nexus-border: rgba(255, 255, 255, 0.12);
-  --nexus-text: #f4f4f5;
-  --nexus-subtext: #a1a1aa;
-  --nexus-sel: #ffffff;
+/* Nexus Extractor Pro — estilos injetados nas páginas (sem vazar para o site) */
+
+/* Paleta única da interface injetada (openspec/changes/ux-phase4-visual-a11y).
+   Escopo só nos elementos do Nexus, nunca em :root da página. O recorte (shadow DOM) declara a mesma
+   paleta em :host dentro do seu <style> em content.js.
+   Contraste medido: texto #fafafa sobre #09090b 19,1:1 e sobre #18181b 17,0:1; auxiliar #a1a1aa sobre
+   #09090b 7,8:1 e sobre #18181b 6,9:1; aviso #fbbf24 11,9:1; erro #f87171 7,2:1; sucesso #34d399 10,4:1. */
+.nexus-inline-badge-container,
+#nexus-sniper-card,
+.nexus-universal-video-hud,
+#nexus-peek-beacon,
+#nexus-quote-capture-badge,
+#nexus-import-results-btn,
+.nexus-inj-banner,
+.nexus-inj-alert {
+  --nx-inj-bg: #09090b !important;
+  --nx-inj-surface: #18181b !important;
+  --nx-inj-surface-hover: #27272a !important;
+  --nx-inj-border: #3f3f46 !important;
+  --nx-inj-text: #fafafa !important;
+  --nx-inj-muted: #a1a1aa !important;
+  --nx-inj-focus: #fafafa !important;
+  --nx-inj-warn: #fbbf24 !important;
+  --nx-inj-danger: #f87171 !important;
+  --nx-inj-danger-bg: #7f1d1d !important;
+  --nx-inj-ok: #34d399 !important;
+  --nx-inj-ok-bg: #064e3b !important;
 }
 
-
-/* Regras antigas do painel gal-pro, abas e chips (sem uso desde o dock em iframe) removidas em 2026-09-14 */
+/* Foco visível: contorno de 2px na cor de texto (19:1 sobre o fundo) com anel escuro para páginas claras */
+.nexus-inline-badge-container button:focus-visible,
+#nexus-sniper-card button:focus-visible,
+.nexus-universal-video-hud button:focus-visible,
+#nexus-quote-capture-badge:focus-visible,
+#nexus-import-results-btn:focus-visible {
+  outline: 2px solid var(--nx-inj-focus) !important;
+  outline-offset: 2px !important;
+  box-shadow: 0 0 0 4px rgba(0, 0, 0, 0.85) !important;
+}
 
 /* Botao Nexus sobre midias: um unico elemento fixo, so ao passar o mouse, fora do layout do site
    (openspec/changes/ux-phase1-honest-main-path) */
@@ -33,28 +55,26 @@
   width: 30px !important;
   height: 30px !important;
   border-radius: 50% !important;
-  background: rgba(9, 9, 11, 0.85) !important;
-  border: 1.5px solid rgba(255, 255, 255, 0.3) !important;
+  background: var(--nx-inj-bg) !important;
+  border: 1.5px solid var(--nx-inj-border) !important;
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.7) !important;
   cursor: pointer !important;
   display: flex !important;
   align-items: center !important;
   justify-content: center !important;
-  opacity: 0.75 !important;
-  backdrop-filter: blur(8px) !important;
-  -webkit-backdrop-filter: blur(8px) !important;
-  transition: opacity 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease !important;
+  opacity: 0.85 !important;
+  transition: opacity 0.2s ease, transform 0.2s ease, border-color 0.2s ease !important;
 }
 .nexus-inline-trigger-btn:hover {
   opacity: 1 !important;
   transform: scale(1.08) !important;
-  border-color: #ffffff !important;
-  box-shadow: 0 0 16px rgba(255, 255, 255, 0.4), 0 4px 20px rgba(0, 0, 0, 0.8) !important;
+  border-color: var(--nx-inj-muted) !important;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.8) !important;
 }
 .nexus-inline-trigger-btn svg {
   width: 14px !important;
   height: 14px !important;
-  color: #ffffff !important;
+  color: var(--nx-inj-text) !important;
   transition: transform 0.25s ease !important;
 }
 .nexus-inline-trigger-btn:hover svg {
@@ -64,13 +84,11 @@
   display: none;
   align-items: center !important;
   gap: 3px !important;
-  background: rgba(9, 9, 11, 0.96) !important;
-  border: 1px solid rgba(255, 255, 255, 0.2) !important;
+  background: var(--nx-inj-bg) !important;
+  border: 1px solid var(--nx-inj-border) !important;
   border-radius: 24px !important;
   padding: 3px 6px !important;
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8) !important;
-  backdrop-filter: blur(16px) !important;
-  -webkit-backdrop-filter: blur(16px) !important;
   animation: nexusAccordionSlide 0.22s cubic-bezier(0.16, 1, 0.3, 1) !important;
   max-width: 90vw !important;
   overflow-x: auto !important;
@@ -88,25 +106,27 @@
   gap: 5px !important;
   background: transparent !important;
   border: none !important;
-  color: #f4f4f5 !important;
-  padding: 5px 9px !important;
+  color: var(--nx-inj-text) !important;
+  min-height: 26px !important;
+  padding: 4px 9px !important;
   border-radius: 18px !important;
-  font-size: 11px !important;
+  font-size: 12px !important;
+  line-height: 1.2 !important;
   font-weight: 500 !important;
   cursor: pointer !important;
-  transition: all 0.15s ease !important;
+  transition: background-color 0.15s ease !important;
   white-space: nowrap !important;
 }
 .nexus-inline-act-btn:hover {
-  background: rgba(255, 255, 255, 0.15) !important;
-  color: #ffffff !important;
+  background: var(--nx-inj-surface-hover) !important;
+  color: var(--nx-inj-text) !important;
 }
 .nexus-inline-act-btn.primary {
-  color: #ffffff !important;
+  color: var(--nx-inj-text) !important;
   font-weight: 600 !important;
 }
 .nexus-inline-act-btn.primary:hover {
-  background: rgba(255, 255, 255, 0.2) !important;
+  background: var(--nx-inj-surface-hover) !important;
 }
 .nexus-inline-act-btn svg {
   width: 13px !important;
@@ -114,34 +134,34 @@
   flex-shrink: 0 !important;
 }
 .nexus-inline-close-btn {
-  width: 22px !important;
-  height: 22px !important;
+  width: 24px !important;
+  height: 24px !important;
   border-radius: 50% !important;
   background: transparent !important;
   border: none !important;
-  color: #a1a1aa !important;
+  color: var(--nx-inj-muted) !important;
   cursor: pointer !important;
   display: flex !important;
   align-items: center !important;
   justify-content: center !important;
-  transition: all 0.15s ease !important;
+  transition: background-color 0.15s ease, color 0.15s ease !important;
 }
 .nexus-inline-close-btn:hover {
-  background: rgba(255, 255, 255, 0.1) !important;
-  color: #fff !important;
+  background: var(--nx-inj-surface-hover) !important;
+  color: var(--nx-inj-text) !important;
 }
 .nexus-inline-toast {
   position: absolute !important;
-  top: -36px !important;
+  top: -38px !important;
   right: 0 !important;
-  background: #000000 !important;
-  color: #ffffff !important;
-  font-size: 11px !important;
-  font-weight: 700 !important;
-  padding: 5px 10px !important;
+  background: var(--nx-inj-bg) !important;
+  color: var(--nx-inj-text) !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  padding: 6px 10px !important;
   border-radius: 6px !important;
-  border: 1px solid rgba(255, 255, 255, 0.2) !important;
-  box-shadow: 0 4px 12px rgba(0,0,0,0.7) !important;
+  border: 1px solid var(--nx-inj-border) !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.7) !important;
   pointer-events: none !important;
   white-space: nowrap !important;
   z-index: 2147483645 !important;

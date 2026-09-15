@@ -258,7 +258,7 @@ export const UniversalVideoController: React.FC<UniversalVideoControllerProps> =
       <div className="flex items-center bg-neutral-900 rounded-lg p-0.5 border border-neutral-800">
         <button
           onClick={() => handleStepFrame(-1)}
-          className="px-2 py-1 hover:bg-neutral-800 text-neutral-300 hover:text-white rounded text-[11px] font-mono font-semibold flex items-center gap-1"
+          className="px-2 py-1 hover:bg-neutral-800 text-neutral-300 hover:text-white rounded text-xs font-mono font-semibold flex items-center gap-1"
           title={`Quadro anterior (←) · ${fpsHint}`}
           aria-label="Quadro anterior"
         >
@@ -267,7 +267,7 @@ export const UniversalVideoController: React.FC<UniversalVideoControllerProps> =
         <div className="w-[1px] h-3 bg-neutral-800" />
         <button
           onClick={() => handleStepFrame(1)}
-          className="px-2 py-1 hover:bg-neutral-800 text-neutral-300 hover:text-white rounded text-[11px] font-mono font-semibold flex items-center gap-1"
+          className="px-2 py-1 hover:bg-neutral-800 text-neutral-300 hover:text-white rounded text-xs font-mono font-semibold flex items-center gap-1"
           title={`Próximo quadro (→) · ${fpsHint}`}
           aria-label="Próximo quadro"
         >
@@ -277,7 +277,7 @@ export const UniversalVideoController: React.FC<UniversalVideoControllerProps> =
 
       <button
         onClick={handleCycleSpeed}
-        className="px-2.5 py-1 rounded-lg bg-neutral-900 hover:bg-neutral-800 text-neutral-200 border border-neutral-800 text-[11px] font-mono font-bold flex items-center gap-1"
+        className="px-2.5 py-1 rounded-lg bg-neutral-900 hover:bg-neutral-800 text-neutral-200 border border-neutral-800 text-xs font-mono font-bold flex items-center gap-1"
         title="Mudar velocidade"
         aria-label={`Velocidade ${playbackSpeed}x`}
       >
@@ -294,7 +294,7 @@ export const UniversalVideoController: React.FC<UniversalVideoControllerProps> =
           value={audioBoost}
           disabled={!boostCheck.ok}
           onChange={(e) => handleBoostChange(parseFloat(e.target.value))}
-          className="bg-transparent text-neutral-200 text-[11px] font-mono font-semibold outline-none cursor-pointer disabled:cursor-not-allowed"
+          className="bg-transparent text-neutral-200 text-xs font-mono font-semibold outline-none cursor-pointer disabled:cursor-not-allowed"
           aria-label={boostCheck.ok ? 'Volume extra' : `Volume extra indisponível: ${boostCheck.reason}`}
         >
           <option value="1" className="bg-neutral-900 text-white">100%</option>
@@ -306,7 +306,7 @@ export const UniversalVideoController: React.FC<UniversalVideoControllerProps> =
 
       <button
         onClick={handleCaptureFrame}
-        className="px-2.5 py-1 rounded-lg bg-neutral-900 hover:bg-neutral-800 text-neutral-200 border border-neutral-800 text-[11px] font-semibold flex items-center gap-1"
+        className="px-2.5 py-1 rounded-lg bg-neutral-900 hover:bg-neutral-800 text-neutral-200 border border-neutral-800 text-xs font-semibold flex items-center gap-1"
         title="Salvar quadro atual em tamanho original"
         aria-label="Salvar quadro atual"
       >
@@ -318,7 +318,7 @@ export const UniversalVideoController: React.FC<UniversalVideoControllerProps> =
         <Repeat className={`w-3 h-3 mx-1 ${loopActive ? 'text-white' : 'text-neutral-500'}`} aria-hidden="true" />
         <button
           onClick={() => videoElement && setLoopA(videoElement.currentTime)}
-          className="px-1.5 py-1 rounded text-[11px] font-mono text-neutral-300 hover:bg-neutral-800 hover:text-white"
+          className="px-1.5 py-1 rounded text-xs font-mono text-neutral-300 hover:bg-neutral-800 hover:text-white"
           title={`Marcar início do trecho (A = ${formatTime(loopA)})`}
           aria-label={`Marcar início do trecho (A = ${formatTime(loopA)})`}
         >
@@ -326,7 +326,7 @@ export const UniversalVideoController: React.FC<UniversalVideoControllerProps> =
         </button>
         <button
           onClick={() => videoElement && setLoopB(videoElement.currentTime)}
-          className="px-1.5 py-1 rounded text-[11px] font-mono text-neutral-300 hover:bg-neutral-800 hover:text-white"
+          className="px-1.5 py-1 rounded text-xs font-mono text-neutral-300 hover:bg-neutral-800 hover:text-white"
           title={`Marcar fim do trecho (B = ${formatTime(loopB)})`}
           aria-label={`Marcar fim do trecho (B = ${formatTime(loopB)})`}
         >
@@ -338,7 +338,7 @@ export const UniversalVideoController: React.FC<UniversalVideoControllerProps> =
               setLoopA(null);
               setLoopB(null);
             }}
-            className="px-1.5 py-1 rounded text-[10px] text-neutral-400 hover:bg-neutral-800 hover:text-white"
+            className="px-1.5 py-1 rounded text-xs text-neutral-400 hover:bg-neutral-800 hover:text-white"
             title="Limpar trecho"
             aria-label="Limpar trecho"
           >
@@ -349,7 +349,7 @@ export const UniversalVideoController: React.FC<UniversalVideoControllerProps> =
 
       <button
         onClick={handleTogglePiP}
-        className="px-2 py-1 rounded-lg bg-neutral-900 hover:bg-neutral-800 text-neutral-300 hover:text-white border border-neutral-800 text-[11px] font-semibold flex items-center gap-1"
+        className="px-2 py-1 rounded-lg bg-neutral-900 hover:bg-neutral-800 text-neutral-300 hover:text-white border border-neutral-800 text-xs font-semibold flex items-center gap-1"
         title="Janela flutuante"
         aria-label="Janela flutuante"
       >
@@ -360,7 +360,7 @@ export const UniversalVideoController: React.FC<UniversalVideoControllerProps> =
       {subtitlesAvailable.length > 0 && (
         <button
           onClick={handleExtractCaptions}
-          className="px-2 py-1 rounded-lg bg-neutral-900 hover:bg-neutral-800 text-neutral-200 border border-neutral-800 text-[11px] font-semibold flex items-center gap-1"
+          className="px-2 py-1 rounded-lg bg-neutral-900 hover:bg-neutral-800 text-neutral-200 border border-neutral-800 text-xs font-semibold flex items-center gap-1"
           title="Baixar legendas carregadas (.txt)"
           aria-label={`Baixar legendas (${subtitlesAvailable.length} trilhas)`}
         >
@@ -370,7 +370,7 @@ export const UniversalVideoController: React.FC<UniversalVideoControllerProps> =
       )}
 
       {statusMessage && (
-        <span className="text-[10px] text-neutral-400" role="status" aria-live="polite" data-testid="video-controller-status">
+        <span className="text-xs text-neutral-400" role="status" aria-live="polite" data-testid="video-controller-status">
           {statusMessage}
         </span>
       )}

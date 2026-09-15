@@ -278,11 +278,11 @@ export const InlineMediaAccordion: React.FC<InlineMediaAccordionProps> = ({
         // Expanded Accordion Action Bar (sleek horizontal glassmorphic pill)
         <div className={`flex items-center gap-1.5 p-1 rounded-full shadow-2xl backdrop-blur-xl border transition-all duration-300 animate-in fade-in zoom-in-95 bg-neutral-950/94 border-zinc-200/50 shadow-zinc-950/50 text-white ${position.x !== undefined && position.x < 140 ? 'origin-left' : 'origin-right'}`}>
           {/* Nexus Brand Mini Dot */}
-          <div className="flex items-center gap-1.5 px-2.5 py-1 text-[11px] font-bold text-zinc-300 border-r border-neutral-800">
+          <div className="flex items-center gap-1.5 px-2.5 py-1 text-xs font-bold text-zinc-300 border-r border-neutral-800">
             <svg viewBox="0 0 24 24" fill="currentColor" className="w-3 h-3 text-zinc-300">
               <polygon points="12 2 15 9 22 12 15 15 12 22 9 15 2 12 9 9 12 2" />
             </svg>
-            <span className="hidden sm:inline font-mono text-[10px] tracking-wider text-neutral-300">NEXUS</span>
+            <span className="hidden sm:inline font-mono text-xs text-neutral-300">NEXUS</span>
           </div>
 
           {/* Action 1: Salvar / Download Direto */}
@@ -298,12 +298,12 @@ export const InlineMediaAccordion: React.FC<InlineMediaAccordionProps> = ({
             {downloadSuccess ? (
               <>
                 <CheckCircle2 className="w-3.5 h-3.5 text-white" />
-                <span className="text-[11px]">Salvo!</span>
+                <span className="text-xs">Salvo!</span>
               </>
             ) : (
               <>
                 <Download className="w-3.5 h-3.5 text-zinc-300" />
-                <span className="text-[11px]">Salvar</span>
+                <span className="text-xs">Salvar</span>
               </>
             )}
           </button>
@@ -323,7 +323,7 @@ export const InlineMediaAccordion: React.FC<InlineMediaAccordionProps> = ({
             title="Inspecionar com Nexus Lens (Recorte preciso e Dossiê de Origem)"
           >
             <Crop className="w-3.5 h-3.5 text-zinc-300" />
-            <span className="text-[11px]">Nexus Lens</span>
+            <span className="text-xs">Nexus Lens</span>
           </button>
 
           {/* Action 2: Busca na Web / Reversa */}
@@ -333,7 +333,7 @@ export const InlineMediaAccordion: React.FC<InlineMediaAccordionProps> = ({
             title="Buscar na Web / Busca Reversa (Google Lens, TinEye, PimEyes)"
           >
             <Search className="w-3.5 h-3.5 text-zinc-300" />
-            <span className="text-[11px] hidden md:inline">Busca Web</span>
+            <span className="text-xs hidden md:inline">Busca Web</span>
           </button>
 
           {/* Action 3: Análise IA Gemini */}
@@ -343,7 +343,7 @@ export const InlineMediaAccordion: React.FC<InlineMediaAccordionProps> = ({
             title="Análise Multimodal Gemini & Prompt Generator (Midjourney / Flux)"
           >
             <Sparkles className="w-3.5 h-3.5 text-zinc-300" />
-            <span className="text-[11px] hidden md:inline">Análise IA</span>
+            <span className="text-xs hidden md:inline">Análise IA</span>
           </button>
 
           {/* Action 4: Editar / Art Studio */}
@@ -353,7 +353,7 @@ export const InlineMediaAccordion: React.FC<InlineMediaAccordionProps> = ({
             title="Editar Mídia, Filtros, Recorte Automático e Art Studio"
           >
             <Wand2 className="w-3.5 h-3.5 text-amber-400" />
-            <span className="text-[11px] hidden lg:inline">Editar</span>
+            <span className="text-xs hidden lg:inline">Editar</span>
           </button>
 
           {/* Action 5: Lightbox Fullscreen */}

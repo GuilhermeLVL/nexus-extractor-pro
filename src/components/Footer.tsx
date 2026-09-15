@@ -1,6 +1,7 @@
 import React from 'react';
-import { Layers, ShieldCheck, Terminal, Download } from 'lucide-react';
+import { ShieldCheck, Terminal, Download } from 'lucide-react';
 import { useTheme } from '../context/ThemeContext';
+import { NexusLogo } from './NexusLogo';
 
 interface FooterProps {
   onScrollTo: (id: string) => void;
@@ -23,7 +24,7 @@ export const Footer: React.FC<FooterProps> = ({ onScrollTo, onOpenExtensionModal
               <div className={`w-7 h-7 rounded-lg flex items-center justify-center border ${
                 isDark ? 'bg-neutral-900 border-neutral-700 text-white' : 'bg-neutral-100 border-neutral-300 text-black'
               }`}>
-                <Layers className="w-3.5 h-3.5" />
+                <NexusLogo size={16} />
               </div>
               <span className={`font-bold font-display tracking-tight text-base ${
                 isDark ? 'text-white' : 'text-neutral-900'

@@ -50,7 +50,7 @@ const ORIGIN_LABEL: Record<string, string> = {
 
 /** Detalhes tecnicos recolhidos (motivo original, codigos, comandos). */
 const TechnicalDetails: React.FC<{ children: React.ReactNode; className?: string }> = ({ children, className = '' }) => (
-  <details className={`text-[10px] text-zinc-500 ${className}`}>
+  <details className={`text-xs text-zinc-500 ${className}`}>
     <summary className="cursor-pointer hover:text-zinc-300">Detalhes técnicos</summary>
     <div className="mt-1 break-all space-y-0.5">{children}</div>
   </details>
@@ -469,7 +469,7 @@ export const NexusUnifiedDossierModal: React.FC<NexusUnifiedDossierModalProps> =
 
   const originBadge = (origin?: string) =>
     origin ? (
-      <span className={`text-[9px] px-1.5 py-0.5 rounded border font-mono ${
+      <span className={`text-xs px-1.5 py-0.5 rounded border font-mono ${
         origin === 'ai-inference' ? 'border-amber-500/40 text-amber-300 bg-amber-500/10' : 'border-white/15 text-zinc-300 bg-zinc-800'
       }`}>
         {ORIGIN_LABEL[origin] || origin}
@@ -547,7 +547,7 @@ export const NexusUnifiedDossierModal: React.FC<NexusUnifiedDossierModalProps> =
                 Por padrão, o Nexus usa a chave configurada no servidor. Esta chave é uma alternativa, enviada a cada consulta.
                 Sem nenhuma chave, o dossiê usa apenas evidências reais (página de origem, Wikipedia e páginas adicionadas).
               </p>
-              <p className="text-[11px] text-amber-300/90">
+              <p className="text-xs text-amber-300/90">
                 A chave fica salva sem criptografia neste navegador e pode ser lida por scripts deste site.
               </p>
               <TechnicalDetails>
@@ -592,10 +592,10 @@ export const NexusUnifiedDossierModal: React.FC<NexusUnifiedDossierModalProps> =
               <p className="text-xs font-semibold text-white truncate">{effectiveTitle || 'Mídia sem título'}</p>
               <div className="flex items-center gap-2 mt-0.5">
                 {effectiveDims && (
-                  <span className="text-[10px] font-mono px-1.5 rounded bg-zinc-900 text-zinc-300 border border-white/10">{effectiveDims}</span>
+                  <span className="text-xs font-mono px-1.5 rounded whitespace-nowrap bg-zinc-900 text-zinc-300 border border-white/10">{effectiveDims}</span>
                 )}
                 {dossier && (
-                  <span className="text-[10px] text-zinc-300 flex items-center gap-0.5 font-medium">
+                  <span className="text-xs text-zinc-300 flex items-center gap-0.5 font-medium">
                     <Shield className="w-2.5 h-2.5 text-white" aria-hidden="true" />
                     {dossier.aiUsed ? `Evidências + ${dossier.aiModel || 'IA'}` : 'Somente evidências (sem IA)'}
                   </span>
@@ -625,7 +625,7 @@ export const NexusUnifiedDossierModal: React.FC<NexusUnifiedDossierModalProps> =
                 <span className="hidden lg:inline">{label}</span>
                 <span className="lg:hidden">{shortLabel}</span>
                 {key === 'community' && comments.length > 0 && (
-                  <span className={`text-[9px] px-1.5 rounded-full font-bold font-mono ${activeTab === key ? 'bg-black text-white' : 'bg-zinc-800 text-zinc-300'}`}>
+                  <span className={`text-xs px-1.5 rounded-full whitespace-nowrap font-bold font-mono ${activeTab === key ? 'bg-black text-white' : 'bg-zinc-800 text-zinc-300'}`}>
                     {comments.length}
                   </span>
                 )}
@@ -657,7 +657,7 @@ export const NexusUnifiedDossierModal: React.FC<NexusUnifiedDossierModalProps> =
                     <span className="text-xs font-bold text-white flex items-center gap-1.5">
                       <ScanSearch className="w-4 h-4 text-zinc-300" aria-hidden="true" /> Descobrir origem
                     </span>
-                    <p className="text-[11px] text-zinc-400 mt-0.5">
+                    <p className="text-xs text-zinc-400 mt-0.5">
                       Procura onde a imagem aparece na web e a data mais antiga comprovada, inclusive no Internet Archive.
                       {importedLinks.length > 0 && ` Inclui ${importedLinks.length} ${importedLinks.length === 1 ? 'link importado' : 'links importados'}.`}
                     </p>
@@ -735,7 +735,7 @@ export const NexusUnifiedDossierModal: React.FC<NexusUnifiedDossierModalProps> =
                   </div>
                   <button
                     onClick={() => setReloadNonce((n) => n + 1)}
-                    className="px-2 py-1 rounded bg-white/10 hover:bg-white/20 text-[11px] font-semibold shrink-0 cursor-pointer"
+                    className="px-2 py-1 rounded bg-white/10 hover:bg-white/20 text-xs font-semibold shrink-0 cursor-pointer"
                   >
                     Tentar de novo
                   </button>
@@ -788,18 +788,18 @@ export const NexusUnifiedDossierModal: React.FC<NexusUnifiedDossierModalProps> =
                       <div className="p-3.5 rounded-lg bg-zinc-900 border border-white/15 space-y-2">
                         <div className="flex items-center justify-between">
                           <h4 className="text-xs font-bold text-white">{wikiSearchResult.entityName}</h4>
-                          <a href={wikiSearchResult.url} target="_blank" rel="noopener noreferrer" className="text-[11px] text-zinc-300 hover:text-white hover:underline flex items-center gap-1">
+                          <a href={wikiSearchResult.url} target="_blank" rel="noopener noreferrer" className="text-xs text-zinc-300 hover:text-white hover:underline flex items-center gap-1">
                             Abrir artigo <ArrowUpRight className="w-3 h-3" aria-hidden="true" />
                           </a>
                         </div>
                         {wikiSearchResult.titleMatch === false && (
-                          <p className="text-[11px] text-amber-300" data-testid="wiki-title-mismatch">
+                          <p className="text-xs text-amber-300" data-testid="wiki-title-mismatch">
                             Primeiro resultado da busca da Wikipedia; o título não corresponde aos termos consultados.
                           </p>
                         )}
                         <p className="text-xs text-zinc-300 leading-relaxed">{wikiSearchResult.extract || wikiSearchResult.description}</p>
                         {wikiSearchResult.via === 'navegador' && (
-                          <p className="text-[10px] text-zinc-500">Consultado direto do navegador (serviço do Nexus indisponível).</p>
+                          <p className="text-xs text-zinc-500">Consultado direto do navegador (serviço do Nexus indisponível).</p>
                         )}
                       </div>
                     )}
@@ -811,19 +811,19 @@ export const NexusUnifiedDossierModal: React.FC<NexusUnifiedDossierModalProps> =
                     </span>
                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs">
                       <div className="p-3 rounded-xl bg-zinc-900/80 border border-white/10 space-y-1 sm:col-span-2">
-                        <span className="text-zinc-400 text-[10px] font-bold block">Impressão digital do arquivo</span>
-                        <span className="text-white font-mono text-[11px] block break-all">
+                        <span className="text-zinc-400 text-xs font-bold block">Impressão digital do arquivo</span>
+                        <span className="text-white font-mono text-xs block break-all">
                           {forensic?.sha256 || fingerprint?.sha256 || (fingerprintError ? `Indisponível: ${fingerprintError}` : 'Calculando...')}
                         </span>
-                        <span className="text-zinc-500 text-[10px] block">Muda se qualquer parte do arquivo mudar.</span>
+                        <span className="text-zinc-500 text-xs block">Muda se qualquer parte do arquivo mudar.</span>
                       </div>
                       <div className="p-3 rounded-xl bg-zinc-900/80 border border-white/10 space-y-1">
-                        <span className="text-zinc-400 text-[10px] font-bold block">Dimensões</span>
+                        <span className="text-zinc-400 text-xs font-bold block">Dimensões</span>
                         <span className="text-zinc-200 font-mono text-xs block">
                           {forensic?.dimensions ? `${forensic.dimensions} (${forensic.aspectRatio})` : 'Não informadas'}
                         </span>
                         {forensic?.mimeType && (
-                          <span className="text-zinc-400 font-mono text-[10px] block">
+                          <span className="text-zinc-400 font-mono text-xs block">
                             {forensic.mimeType}{forensic.byteLength ? ` • ${(forensic.byteLength / 1024).toFixed(0)} KB` : ''}
                           </span>
                         )}
@@ -831,11 +831,11 @@ export const NexusUnifiedDossierModal: React.FC<NexusUnifiedDossierModalProps> =
                     </div>
 
                     <div className="p-3 rounded-xl bg-zinc-900/80 border border-white/10 space-y-1 text-xs">
-                      <span className="text-zinc-400 text-[10px] font-bold block">Impressão digital visual</span>
+                      <span className="text-zinc-400 text-xs font-bold block">Impressão digital visual</span>
                       <span className="text-zinc-200 text-xs block">
                         {fingerprint ? 'Calculada' : fingerprintError ? 'Indisponível' : 'Calculando...'}
                       </span>
-                      <span className="text-zinc-500 text-[10px] block">
+                      <span className="text-zinc-500 text-xs block">
                         Reconhece a mesma imagem mesmo redimensionada ou recomprimida.
                       </span>
                       <TechnicalDetails>
@@ -859,15 +859,15 @@ export const NexusUnifiedDossierModal: React.FC<NexusUnifiedDossierModalProps> =
                         <p>Impressão digital do arquivo: SHA-256 dos bytes.</p>
                       </TechnicalDetails>
                     </div>
-                    {fingerprintError && <p className="text-[10px] text-amber-300/90">Não foi possível calcular a impressão digital no navegador: {fingerprintError}</p>}
+                    {fingerprintError && <p className="text-xs text-amber-300/90">Não foi possível calcular a impressão digital no navegador: {fingerprintError}</p>}
 
                     {palette.length > 0 && (
                       <div className="pt-2 border-t border-white/10 space-y-1.5">
-                        <div className="flex items-center justify-between text-[11px] text-zinc-400">
+                        <div className="flex items-center justify-between text-xs text-zinc-400">
                           <span className="flex items-center gap-1">
                             <Palette className="w-3.5 h-3.5" aria-hidden="true" /> Paleta de cores {paletteLabel}
                           </span>
-                          <span className="text-[10px] font-mono">{copiedHex ? `Copiado: ${copiedHex}` : 'Clique para copiar'}</span>
+                          <span className="text-xs font-mono">{copiedHex ? `Copiado: ${copiedHex}` : 'Clique para copiar'}</span>
                         </div>
                         <div className="flex gap-2">
                           {palette.map((hex, idx) => (
@@ -914,7 +914,7 @@ export const NexusUnifiedDossierModal: React.FC<NexusUnifiedDossierModalProps> =
                     {(dossier.scrapedSources || []).length > 0 && (
                       <ul className="space-y-1 pt-1">
                         {dossier.scrapedSources!.map((s) => (
-                          <li key={s.url} className="text-[11px] flex items-center justify-between gap-2">
+                          <li key={s.url} className="text-xs flex items-center justify-between gap-2">
                             <span className="truncate text-zinc-300">{s.title || s.url}</span>
                             <span className={`font-mono shrink-0 ${s.status === 'failed' ? 'text-red-300' : 'text-zinc-400'}`}>
                               {s.status === 'failed' ? `não foi possível ler: ${s.error}` : `${s.commentsCount} comentário(s)`}
@@ -932,13 +932,13 @@ export const NexusUnifiedDossierModal: React.FC<NexusUnifiedDossierModalProps> =
                 <div className="space-y-4">
                   <div className="p-4 rounded-xl bg-zinc-900/80 border border-white/20 space-y-2.5">
                     <div className="flex items-center justify-between gap-2">
-                      <span className="text-[10px] font-bold text-white">Entidade</span>
+                      <span className="text-xs font-bold text-white">Entidade</span>
                       {dossier.category && (
-                        <span className="text-[10px] px-2 py-0.5 rounded-full bg-zinc-800 text-zinc-300 border border-zinc-700">{dossier.category}</span>
+                        <span className="text-xs px-2 py-0.5 rounded-full bg-zinc-800 text-zinc-300 border border-zinc-700">{dossier.category}</span>
                       )}
                     </div>
                     <h3 className="text-lg font-bold text-white leading-tight">{dossier.entityName}</h3>
-                    {dossier.entityBasis && <p className="text-[11px] text-zinc-400 italic">{dossier.entityBasis}</p>}
+                    {dossier.entityBasis && <p className="text-xs text-zinc-400 italic">{dossier.entityBasis}</p>}
                     <p className="text-xs text-zinc-300 leading-relaxed whitespace-pre-line">{dossier.contextSummary}</p>
                     {(dossier.primarySourceEstimate || dossier.earliestDateEstimate) && (
                       <div className="pt-2 border-t border-zinc-800 space-y-1 text-xs">
@@ -957,7 +957,7 @@ export const NexusUnifiedDossierModal: React.FC<NexusUnifiedDossierModalProps> =
                       </div>
                     )}
                     {(dossier.detectedText || []).length > 0 && (
-                      <p className="text-[11px] text-zinc-400">Texto na imagem (IA): {dossier.detectedText!.join(' | ')}</p>
+                      <p className="text-xs text-zinc-400">Texto na imagem (IA): {dossier.detectedText!.join(' | ')}</p>
                     )}
                   </div>
 
@@ -973,11 +973,11 @@ export const NexusUnifiedDossierModal: React.FC<NexusUnifiedDossierModalProps> =
                           <div key={idx} className="relative">
                             <div className="absolute -left-5 top-1 w-2.5 h-2.5 rounded-full bg-zinc-400 ring-4 ring-zinc-950" />
                             <div className="flex items-center gap-2 flex-wrap">
-                              <span className="text-[10px] font-bold text-zinc-400 font-mono">{step.period}</span>
+                              <span className="text-xs font-bold text-zinc-400 font-mono">{step.period}</span>
                               <span className="text-xs font-semibold text-zinc-200">{step.event}</span>
                               {originBadge(step.origin)}
                             </div>
-                            <p className="text-[11px] text-zinc-400 mt-0.5 break-all">{step.description}</p>
+                            <p className="text-xs text-zinc-400 mt-0.5 break-all">{step.description}</p>
                           </div>
                         ))}
                       </div>
@@ -1001,7 +1001,7 @@ export const NexusUnifiedDossierModal: React.FC<NexusUnifiedDossierModalProps> =
                             <span className="font-semibold text-xs text-zinc-200 group-hover:text-white flex items-center justify-between">
                               {fp.platform} <ArrowUpRight className="w-3 h-3" aria-hidden="true" />
                             </span>
-                            <p className="text-[11px] text-zinc-400 mt-1">{fp.notes}</p>
+                            <p className="text-xs text-zinc-400 mt-1">{fp.notes}</p>
                           </a>
                         ))}
                       </div>
@@ -1031,7 +1031,7 @@ export const NexusUnifiedDossierModal: React.FC<NexusUnifiedDossierModalProps> =
                         {unavailable.map((u, idx) => {
                           const reason = limitationReasonForUser(u.reason);
                           return (
-                            <li key={idx} className="text-[11px] text-zinc-400">
+                            <li key={idx} className="text-xs text-zinc-400">
                               <span className="text-zinc-200 font-semibold">{limitationLabel(u.field)}:</span> {reason.text}
                               {reason.technical && (
                                 <TechnicalDetails>
@@ -1069,12 +1069,12 @@ export const NexusUnifiedDossierModal: React.FC<NexusUnifiedDossierModalProps> =
                         <div key={idx} className="space-y-1">
                           <div className="flex items-center justify-between text-xs">
                             <span className="font-semibold text-zinc-200">{tc.topicName}</span>
-                            <span className="text-white font-mono text-[11px]">~{tc.percentage}%</span>
+                            <span className="text-white font-mono text-xs">~{tc.percentage}%</span>
                           </div>
                           <div className="w-full h-1.5 rounded-full bg-zinc-800 overflow-hidden">
                             <div className="h-full rounded-full bg-white" style={{ width: `${Math.max(0, Math.min(100, tc.percentage))}%` }} />
                           </div>
-                          <p className="text-[11px] text-zinc-400">{tc.description}</p>
+                          <p className="text-xs text-zinc-400">{tc.description}</p>
                         </div>
                       ))}
                     </div>
@@ -1091,11 +1091,11 @@ export const NexusUnifiedDossierModal: React.FC<NexusUnifiedDossierModalProps> =
                             <div className="flex items-center justify-between text-xs gap-2">
                               <div className="flex items-center gap-2 min-w-0">
                                 <span className="font-bold text-zinc-200 truncate">{cmt.author || 'Autor não identificado'}</span>
-                                <span className="text-zinc-400 font-mono text-[11px] truncate">{cmt.platform}</span>
+                                <span className="text-zinc-400 font-mono text-xs truncate">{cmt.platform}</span>
                               </div>
                               {typeof cmt.relevanceScore === 'number' && (
                                 <span
-                                  className="px-2 py-0.5 rounded text-[10px] font-semibold bg-zinc-800 text-zinc-300 border border-zinc-700 shrink-0"
+                                  className="px-2 py-0.5 rounded text-xs font-semibold bg-zinc-800 text-zinc-300 border border-zinc-700 shrink-0"
                                   title="Percentual de termos do título ou legenda presentes no comentário"
                                 >
                                   Termos em comum {cmt.relevanceScore}%
@@ -1103,7 +1103,7 @@ export const NexusUnifiedDossierModal: React.FC<NexusUnifiedDossierModalProps> =
                               )}
                             </div>
                             <p className="text-xs text-zinc-200 leading-relaxed">"{cmt.text}"</p>
-                            {cmt.highlightReason && <p className="text-[10px] text-zinc-500 break-all">{cmt.highlightReason}</p>}
+                            {cmt.highlightReason && <p className="text-xs text-zinc-500 break-all">{cmt.highlightReason}</p>}
                           </div>
                         ))}
                       </div>
@@ -1123,7 +1123,7 @@ export const NexusUnifiedDossierModal: React.FC<NexusUnifiedDossierModalProps> =
                         {dossier.audienceProfiles!.map((aud, idx) => (
                           <div key={idx} className="p-3 rounded-lg bg-zinc-900/70 border border-zinc-800 text-xs space-y-1">
                             <span className="font-bold text-zinc-200">{aud.name}</span>
-                            <p className="text-[11px] text-zinc-400">{aud.demographicContext}</p>
+                            <p className="text-xs text-zinc-400">{aud.demographicContext}</p>
                           </div>
                         ))}
                       </div>

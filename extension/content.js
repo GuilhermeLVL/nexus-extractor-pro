@@ -131,7 +131,7 @@
     left: 0 !important;
     width: 100vw !important;
     height: 100vh !important;
-    background: rgba(5, 7, 12, 0.85) !important;
+    background: rgba(0, 0, 0, 0.8) !important;
     backdrop-filter: blur(8px) !important;
     -webkit-backdrop-filter: blur(8px) !important;
     z-index: 2147483640 !important;
@@ -288,21 +288,21 @@
     display: none !important;
     pointer-events: auto !important;
     z-index: 2147483645 !important;
-    background: rgba(10, 12, 16, 0.95) !important;
-    border: 1px solid #fafafa !important;
-    box-shadow: 0 8px 30px rgba(250, 250, 250, 0.35), 0 4px 12px rgba(0,0,0,0.8) !important;
+    background: var(--nx-inj-bg) !important;
+    border: 1px solid var(--nx-inj-border) !important;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.6) !important;
     border-radius: 8px !important;
     padding: 6px 10px !important;
-    color: #fff !important;
+    color: var(--nx-inj-text) !important;
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
-    font-size: 11px !important;
+    font-size: 12px !important;
     align-items: center !important;
     gap: 8px !important;
     user-select: none !important;
   `;
   sniperCard.innerHTML = `
-    <span id="nexus-sniper-res" style="font-family:monospace; color:#fafafa; font-weight:700;"></span>
-    <button id="nexus-sniper-capture-btn" style="background:#fafafa; color:#000; border:none; padding:4px 8px; border-radius:4px; font-size:10px; font-weight:800; cursor:pointer; display:flex; align-items:center; gap:4px;" title="Adicionar ao painel Nexus">
+    <span id="nexus-sniper-res" style="font-family:monospace; color:var(--nx-inj-text); font-weight:700;"></span>
+    <button id="nexus-sniper-capture-btn" style="background:var(--nx-inj-text); color:var(--nx-inj-bg); border:none; min-height:24px; padding:4px 8px; border-radius:4px; font-size:12px; font-weight:700; cursor:pointer; display:flex; align-items:center; gap:4px;" title="Adicionar ao painel Nexus">
       Adicionar
     </button>
   `;
@@ -1295,7 +1295,8 @@
 
     target.style.outline = '4px solid #fafafa';
     target.style.outlineOffset = '4px';
-    target.style.boxShadow = '0 0 35px #fafafa, 0 0 70px rgba(250, 250, 250, 0.7)';
+    // Anel escuro junto do contorno claro: visivel em paginas claras e escuras, sem brilho
+    target.style.boxShadow = '0 0 0 8px rgba(0, 0, 0, 0.6)';
     target.style.transition = 'outline 0.3s ease, box-shadow 0.3s ease';
 
     // 3. Dynamic Frame-by-Frame Tracking Beacon HUD
@@ -1305,7 +1306,7 @@
     const beacon = document.createElement('div');
     beacon.id = 'nexus-peek-beacon';
     beacon.innerHTML = `
-      <div style="position:absolute; top:-36px; left:50%; transform:translateX(-50%); background:#000000; color:#ffffff; font-weight:700; font-size:10.5px; font-family:sans-serif; padding:4px 10px; border-radius:6px; border:1px solid rgba(255,255,255,0.25); box-shadow:0 4px 20px rgba(0,0,0,0.8); white-space:nowrap; display:flex; align-items:center; gap:6px; letter-spacing:0.5px;">
+      <div style="position:absolute; top:-38px; left:50%; transform:translateX(-50%); background:var(--nx-inj-bg); color:var(--nx-inj-text); font-weight:700; font-size:12px; font-family:sans-serif; padding:4px 10px; border-radius:6px; border:1px solid var(--nx-inj-border); box-shadow:0 4px 20px rgba(0,0,0,0.8); white-space:nowrap; display:flex; align-items:center; gap:6px; letter-spacing:0.5px;">
         <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
         <span>Mídia encontrada</span>
       </div>
@@ -1314,9 +1315,9 @@
       position: fixed !important;
       z-index: 2147483646 !important;
       pointer-events: none !important;
-      border: 2px solid #ffffff !important;
+      border: 2px solid var(--nx-inj-text) !important;
       border-radius: 12px !important;
-      box-shadow: 0 0 35px rgba(255, 255, 255, 0.6), inset 0 0 20px rgba(255, 255, 255, 0.2) !important;
+      box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.7) !important;
       transition: none !important;
     `;
     document.body.appendChild(beacon);
@@ -1471,10 +1472,10 @@
       mediaCache.set(src, item);
       postToDock('NEXUS_SNIPER_CAPTURED', { item });
 
-      captureBtn.style.background = '#34d399';
+      captureBtn.style.background = 'var(--nx-inj-ok)';
       captureBtn.innerText = 'Adicionado';
       setTimeout(() => {
-        captureBtn.style.background = '#fafafa';
+        captureBtn.style.background = 'var(--nx-inj-text)';
         captureBtn.innerText = 'Adicionar';
       }, 1500);
     });
@@ -1578,15 +1579,13 @@
       align-items: center !important;
       gap: 5px !important;
       padding: 4px 8px !important;
-      background: rgba(10, 12, 16, 0.92) !important;
-      border: 1px solid rgba(250, 250, 250, 0.4) !important;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.8), 0 0 15px rgba(250, 250, 250, 0.2) !important;
+      background: var(--nx-inj-bg) !important;
+      border: 1px solid var(--nx-inj-border) !important;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.8) !important;
       border-radius: 10px !important;
-      backdrop-filter: blur(12px) !important;
-      -webkit-backdrop-filter: blur(12px) !important;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
-      font-size: 11px !important;
-      color: #fff !important;
+      font-size: 12px !important;
+      color: var(--nx-inj-text) !important;
       pointer-events: auto !important;
       user-select: none !important;
       opacity: 0.96 !important;
@@ -1597,18 +1596,18 @@
     const boostCheck = VideoRules
       ? VideoRules.canBoostAudio(vid.currentSrc || vid.src || '', window.location.origin, vid.getAttribute('crossorigin'))
       : { ok: false, reason: 'Controles de vídeo indisponíveis nesta página' };
-    const btnStyle = 'background:#18181b; color:#f4f4f5; border:1px solid rgba(255,255,255,0.15); border-radius:4px; padding:2px 6px; cursor:pointer; font-size:10px; font-weight:600;';
+    const btnStyle = 'background:var(--nx-inj-surface); color:var(--nx-inj-text); border:1px solid var(--nx-inj-border); border-radius:4px; min-height:24px; min-width:24px; padding:2px 6px; cursor:pointer; font-size:12px; line-height:1.2; font-weight:600;';
 
     hud.innerHTML = `
-      <span style="font-weight:700; color:#ffffff; font-size:10px; margin-right:4px; font-family:monospace; letter-spacing:0.04em;">Vídeo</span>
+      <span style="font-weight:700; color:var(--nx-inj-text); font-size:12px; margin-right:4px;">Vídeo</span>
       <button id="nx-step-back" style="${btnStyle}" title="Quadro anterior" aria-label="Quadro anterior">&lsaquo;</button>
       <button id="nx-step-fwd" style="${btnStyle}" title="Próximo quadro" aria-label="Próximo quadro">&rsaquo;</button>
       <button id="nx-speed" style="${btnStyle}" title="Mudar velocidade" aria-label="Mudar velocidade">${vid.playbackRate || 1}x</button>
       <button id="nx-boost" style="${btnStyle}${boostCheck.ok ? '' : ' opacity:0.45; cursor:not-allowed;'}" ${boostCheck.ok ? '' : 'disabled'} title="${escapeHtml(boostCheck.ok ? 'Aumentar volume (até 300%)' : boostCheck.reason)}" aria-label="${escapeHtml(boostCheck.ok ? 'Aumentar volume' : `Aumentar volume indisponível: ${boostCheck.reason}`)}">Volume 100%</button>
-      <button id="nx-snap" style="background:#ffffff; color:#000000; border:none; border-radius:4px; padding:2px 8px; cursor:pointer; font-size:10px; font-weight:700;" title="Baixar quadro no tamanho original" aria-label="Baixar quadro no tamanho original">Quadro</button>
+      <button id="nx-snap" style="background:var(--nx-inj-text); color:var(--nx-inj-bg); border:none; border-radius:4px; min-height:24px; padding:2px 8px; cursor:pointer; font-size:12px; line-height:1.2; font-weight:700;" title="Baixar quadro no tamanho original" aria-label="Baixar quadro no tamanho original">Quadro</button>
       <button id="nx-pip" style="${btnStyle}" title="Abrir em janela flutuante" aria-label="Abrir em janela flutuante">Janela flutuante</button>
-      <button id="nx-close" style="background:transparent; color:#a1a1aa; border:none; padding:2px 5px; cursor:pointer; font-size:11px;" title="Fechar controles do vídeo" aria-label="Fechar controles do vídeo">×</button>
-      <span id="nx-status" role="status" aria-live="polite" style="font-size:10px; color:#a1a1aa; margin-left:4px;"></span>
+      <button id="nx-close" style="background:transparent; color:var(--nx-inj-muted); border:none; min-height:24px; min-width:24px; padding:2px 5px; cursor:pointer; font-size:16px; line-height:1;" title="Fechar controles do vídeo" aria-label="Fechar controles do vídeo">×</button>
+      <span id="nx-status" role="status" aria-live="polite" style="font-size:12px; color:var(--nx-inj-muted); margin-left:4px;"></span>
     `;
 
     document.body.appendChild(hud);
@@ -1669,7 +1668,7 @@
         else currBoost = 1.0;
         nodeData.gain.gain.value = currBoost;
         boostBtn.innerText = `Volume ${Math.round(currBoost * 100)}%`;
-        boostBtn.style.color = currBoost > 1.0 ? '#ffffff' : '#a1a1aa';
+        boostBtn.style.color = currBoost > 1.0 ? 'var(--nx-inj-text)' : 'var(--nx-inj-muted)';
       } catch (err) {
         console.warn('Audio booster aviso:', err);
       }
@@ -2711,21 +2710,37 @@
 
     const style = document.createElement('style');
     style.textContent = `
+      /* Paleta unica da interface injetada (mesmos valores de extension/styles.css) */
+      :host {
+        --nx-inj-bg: #09090b;
+        --nx-inj-surface: #18181b;
+        --nx-inj-surface-hover: #27272a;
+        --nx-inj-border: #3f3f46;
+        --nx-inj-text: #fafafa;
+        --nx-inj-muted: #a1a1aa;
+        --nx-inj-focus: #fafafa;
+        --nx-inj-warn: #fbbf24;
+        --nx-inj-danger: #f87171;
+        --nx-inj-ok: #34d399;
+      }
       * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; margin: 0; padding: 0; }
+      button:focus-visible, a:focus-visible {
+        outline: 2px solid var(--nx-inj-focus); outline-offset: 2px;
+      }
       .nexus-lens-overlay {
         position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
         z-index: 2147483647; cursor: crosshair; user-select: none;
-        background: rgba(5, 7, 12, 0.5); pointer-events: auto;
+        background: rgba(0, 0, 0, 0.5); pointer-events: auto;
       }
       .nexus-lens-hint {
         position: fixed; top: 16px; left: 50%; transform: translateX(-50%);
-        background: rgba(15, 23, 42, 0.95); border: 1px solid rgba(6, 182, 212, 0.5);
-        color: #f4f4f5; padding: 8px 18px; border-radius: 9999px;
-        font-size: 12px; font-weight: 600; display: flex; align-items: center; gap: 10px;
-        box-shadow: 0 10px 30px rgba(0,0,0,0.6); backdrop-filter: blur(12px);
+        background: var(--nx-inj-surface); border: 1px solid var(--nx-inj-border);
+        color: var(--nx-inj-text); padding: 8px 18px; border-radius: 9999px;
+        font-size: 13px; font-weight: 600; display: flex; align-items: center; gap: 10px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.6);
         z-index: 2147483647; pointer-events: auto; user-select: none;
       }
-      .nexus-lens-hint-dot { width: 8px; height: 8px; border-radius: 50%; background: #fafafa; animation: pulse 1.5s infinite; }
+      .nexus-lens-hint-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--nx-inj-text); animation: pulse 1.5s infinite; }
       @keyframes pulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.5; transform: scale(0.85); } }
       .nexus-lens-box {
         position: absolute; border: 1.5px solid rgba(255, 255, 255, 0.85);
@@ -2734,7 +2749,7 @@
         transition: border-color 0.15s ease;
       }
       .nexus-lens-box.is-resizing {
-        border-color: #fafafa;
+        border-color: var(--nx-inj-text);
       }
       .nexus-lens-move-surface {
         position: absolute; inset: 12px; cursor: move; z-index: 10; background: transparent;
@@ -2760,17 +2775,17 @@
 
       /* Corner Visual Brackets */
       .corner { position: absolute; width: 22px; height: 22px; pointer-events: none; z-index: 5; }
-      .corner-tl { top: -2px; left: -2px; border-top: 3.5px solid #fff; border-left: 3.5px solid #fff; border-top-left-radius: 12px; }
-      .corner-tr { top: -2px; right: -2px; border-top: 3.5px solid #fff; border-right: 3.5px solid #fff; border-top-right-radius: 12px; }
-      .corner-bl { bottom: -2px; left: -2px; border-bottom: 3.5px solid #fff; border-left: 3.5px solid #fff; border-bottom-left-radius: 12px; }
-      .corner-br { bottom: -2px; right: -2px; border-bottom: 3.5px solid #fff; border-right: 3.5px solid #fff; border-bottom-right-radius: 12px; }
+      .corner-tl { top: -2px; left: -2px; border-top: 3.5px solid var(--nx-inj-text); border-left: 3.5px solid var(--nx-inj-text); border-top-left-radius: 12px; }
+      .corner-tr { top: -2px; right: -2px; border-top: 3.5px solid var(--nx-inj-text); border-right: 3.5px solid var(--nx-inj-text); border-top-right-radius: 12px; }
+      .corner-bl { bottom: -2px; left: -2px; border-bottom: 3.5px solid var(--nx-inj-text); border-left: 3.5px solid var(--nx-inj-text); border-bottom-left-radius: 12px; }
+      .corner-br { bottom: -2px; right: -2px; border-bottom: 3.5px solid var(--nx-inj-text); border-right: 3.5px solid var(--nx-inj-text); border-bottom-right-radius: 12px; }
 
       .nexus-lens-actions {
         position: absolute; left: 50%; transform: translateX(-50%); bottom: -58px;
-        background: rgba(10, 14, 23, 0.96); border: 1px solid rgba(250, 250, 250, 0.35);
+        background: var(--nx-inj-bg); border: 1px solid var(--nx-inj-border);
         padding: 5px 8px; border-radius: 9999px; display: flex; align-items: center; gap: 6px;
-        box-shadow: 0 14px 40px rgba(0,0,0,0.8), 0 0 20px rgba(250, 250, 250, 0.15);
-        backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); white-space: nowrap;
+        box-shadow: 0 14px 40px rgba(0,0,0,0.8);
+        white-space: nowrap;
         z-index: 2147483647; pointer-events: auto !important; user-select: none;
         animation: nexusPillFade 0.18s cubic-bezier(0.16, 1, 0.3, 1);
       }
@@ -2782,23 +2797,21 @@
         to { opacity: 1; transform: translateX(-50%) scale(1); }
       }
       .nexus-btn {
-        background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.12);
-        color: #f4f4f5; padding: 6px 12px; border-radius: 9999px; font-size: 11.5px;
+        background: var(--nx-inj-surface); border: 1px solid var(--nx-inj-border);
+        color: var(--nx-inj-text); padding: 5px 12px; border-radius: 9999px; font-size: 12px;
         font-weight: 600; cursor: pointer; display: flex; align-items: center; gap: 6px;
-        transition: all 0.15s ease; pointer-events: auto !important;
+        transition: background-color 0.15s ease, border-color 0.15s ease; pointer-events: auto !important;
       }
       .nexus-btn:hover {
-        background: rgba(255,255,255,0.18); border-color: rgba(255,255,255,0.3);
-        transform: translateY(-1px);
+        background: var(--nx-inj-surface-hover); border-color: var(--nx-inj-muted);
       }
       .nexus-btn svg { width: 13.5px; height: 13.5px; flex-shrink: 0; }
       .nexus-btn-primary {
-        background: linear-gradient(135deg, #fafafa, #d4d4d8); border: none; color: #09090b;
-        font-weight: 700; box-shadow: 0 4px 14px rgba(250, 250, 250, 0.4);
+        background: var(--nx-inj-text); border: 1px solid var(--nx-inj-text); color: var(--nx-inj-bg);
+        font-weight: 700;
       }
       .nexus-btn-primary:hover {
-        filter: brightness(1.1); transform: translateY(-1px);
-        box-shadow: 0 6px 18px rgba(250, 250, 250, 0.55); color: #000;
+        background: #e4e4e7; border-color: #e4e4e7; color: var(--nx-inj-bg);
       }
       .nexus-btn-icon {
         width: 28px; height: 28px; padding: 0; display: flex; align-items: center; justify-content: center;
@@ -2806,16 +2819,16 @@
       }
       .nexus-side-panel {
         position: fixed; top: 0; right: 0; width: 440px; max-width: 95vw; height: 100vh;
-        background: rgba(10, 14, 23, 0.98); border-left: 1px solid rgba(250, 250, 250, 0.25);
-        box-shadow: -20px 0 60px rgba(0,0,0,0.85); backdrop-filter: blur(24px);
+        background: var(--nx-inj-bg); border-left: 1px solid var(--nx-inj-border);
+        box-shadow: -20px 0 60px rgba(0,0,0,0.85);
         display: flex; flex-direction: column; z-index: 2147483647; pointer-events: auto;
-        color: #f4f4f5; animation: nexusSlideIn 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+        color: var(--nx-inj-text); animation: nexusSlideIn 0.28s cubic-bezier(0.16, 1, 0.3, 1);
       }
       @keyframes nexusSlideIn { from { transform: translateX(100%); } to { transform: translateX(0); } }
       .nexus-toast {
         position: fixed; top: 68px; left: 50%; transform: translateX(-50%);
-        background: #fafafa; color: #09090b; padding: 7px 18px; border-radius: 8px;
-        font-size: 12px; font-weight: 700; z-index: 2147483647; box-shadow: 0 8px 25px rgba(0,0,0,0.5);
+        background: var(--nx-inj-text); color: var(--nx-inj-bg); padding: 7px 18px; border-radius: 8px;
+        font-size: 13px; font-weight: 700; z-index: 2147483647; box-shadow: 0 8px 25px rgba(0,0,0,0.5);
         display: flex; align-items: center; gap: 8px;
       }
       .nexus-spinner {
@@ -2871,8 +2884,8 @@
     hint.innerHTML = `
       <span class="nexus-lens-hint-dot"></span>
       <span>Arraste para recortar uma área</span>
-      <span style="font-size: 11px; opacity: 0.8; margin-left: 6px; color: #a1a1aa;">(<kbd style="background:rgba(255,255,255,0.2);padding:1px 5px;border-radius:4px;color:#fff;">Esc</kbd> ou <strong>botão direito</strong> para sair)</span>
-      <button id="nexus-lens-exit-btn" style="background: rgba(255,255,255,0.1); border: none; color: #fff; cursor: pointer; font-size: 11px; margin-left: 8px; padding: 3px 8px; border-radius: 6px; font-family: monospace;" title="Sair do recorte" aria-label="Sair do recorte">Sair</button>
+      <span style="font-size: 12px; margin-left: 6px; color: var(--nx-inj-muted);">(<kbd style="background:var(--nx-inj-surface-hover);border:1px solid var(--nx-inj-border);padding:1px 5px;border-radius:4px;color:var(--nx-inj-text);">Esc</kbd> ou <strong>botão direito</strong> para sair)</span>
+      <button id="nexus-lens-exit-btn" style="background: var(--nx-inj-surface-hover); border: 1px solid var(--nx-inj-border); color: var(--nx-inj-text); cursor: pointer; font-size: 12px; margin-left: 8px; min-height: 24px; padding: 3px 10px; border-radius: 6px;" title="Sair do recorte" aria-label="Sair do recorte">Sair</button>
     `;
     overlay.appendChild(hint);
 
@@ -3281,17 +3294,17 @@
     panel.className = 'nexus-side-panel';
     panel.innerHTML = `
       <!-- Panel Header -->
-      <div style="padding: 16px; border-bottom: 1px solid rgba(250, 250, 250, 0.2); display: flex; align-items: center; justify-content: space-between; background: rgba(0,0,0,0.4);">
+      <div style="padding: 16px; border-bottom: 1px solid var(--nx-inj-border); display: flex; align-items: center; justify-content: space-between; background: var(--nx-inj-bg);">
         <div style="display: flex; align-items: center; gap: 10px;">
-          <div style="width: 34px; height: 34px; border-radius: 9px; background: linear-gradient(135deg, #fafafa, #d4d4d8); display: flex; align-items: center; justify-content: center; color: #09090b; box-shadow: 0 4px 14px rgba(250, 250, 250, 0.35);">
+          <div style="width: 34px; height: 34px; border-radius: 9px; background: var(--nx-inj-surface); border: 1px solid var(--nx-inj-border); display: flex; align-items: center; justify-content: center; color: var(--nx-inj-text);">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
           </div>
           <div>
-            <div style="font-size: 13.5px; font-weight: 700; color: #fff; letter-spacing: -0.01em;">Origem da imagem</div>
-            <div style="font-size: 10.5px; color: #a1a1aa;">Onde a imagem aparece e desde quando</div>
+            <div style="font-size: 14px; font-weight: 700; color: var(--nx-inj-text); letter-spacing: -0.01em;">Origem da imagem</div>
+            <div style="font-size: 12px; color: var(--nx-inj-muted);">Onde a imagem aparece e desde quando</div>
           </div>
         </div>
-        <button id="nexus-panel-close" style="background: transparent; border: none; color: #a1a1aa; font-size: 18px; cursor: pointer; padding: 4px 8px; border-radius: 6px; display: flex; align-items: center; justify-content: center;" title="Fechar painel" aria-label="Fechar painel">
+        <button id="nexus-panel-close" style="background: transparent; border: none; color: var(--nx-inj-muted); font-size: 18px; cursor: pointer; padding: 4px 8px; border-radius: 6px; display: flex; align-items: center; justify-content: center;" title="Fechar painel" aria-label="Fechar painel">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
         </button>
       </div>
@@ -3299,32 +3312,32 @@
       <!-- Panel Body -->
       <div style="flex: 1; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 14px;" id="nexus-panel-content">
         <!-- Media Snapshot Preview Card -->
-        <div style="padding: 12px; border-radius: 12px; background: rgba(15, 23, 42, 0.6); border: 1px solid rgba(255,255,255,0.08); display: flex; gap: 12px; align-items: center;">
-          <img src="${escapeHtml(dataUrl || '')}" style="width: 72px; height: 72px; object-fit: cover; border-radius: 8px; border: 1px solid rgba(250, 250, 250, 0.3);" />
+        <div style="padding: 12px; border-radius: 12px; background: var(--nx-inj-surface); border: 1px solid var(--nx-inj-border); display: flex; gap: 12px; align-items: center;">
+          <img src="${escapeHtml(dataUrl || '')}" style="width: 72px; height: 72px; object-fit: cover; border-radius: 8px; border: 1px solid var(--nx-inj-border);" />
           <div>
-            <div style="font-size: 10px; font-family: monospace; background: rgba(250, 250, 250, 0.15); color: #fafafa; display: inline-block; padding: 2px 7px; border-radius: 4px; margin-bottom: 4px; border: 1px solid rgba(250, 250, 250, 0.3); font-weight: 600;">${escapeHtml(dims)}</div>
-            <div style="font-size: 12.5px; font-weight: 700; color: #f4f4f5;">Recorte da tela</div>
-            <div style="font-size: 11px; color: #a1a1aa;">Área selecionada nesta página</div>
+            <div style="font-size: 12px; font-family: monospace; background: var(--nx-inj-surface-hover); color: var(--nx-inj-text); display: inline-block; padding: 2px 7px; border-radius: 4px; margin-bottom: 4px; border: 1px solid var(--nx-inj-border); font-weight: 600;">${escapeHtml(dims)}</div>
+            <div style="font-size: 13px; font-weight: 700; color: var(--nx-inj-text);">Recorte da tela</div>
+            <div style="font-size: 12px; color: var(--nx-inj-muted);">Área selecionada nesta página</div>
           </div>
         </div>
 
         <!-- Investigation Results Container -->
-        <div id="nexus-dossier-body" style="padding: 30px 0; text-align: center; color: #a1a1aa; font-size: 12px;">
+        <div id="nexus-dossier-body" style="padding: 30px 0; text-align: center; color: var(--nx-inj-muted); font-size: 12px;">
           <div style="display: flex; justify-content: center; margin-bottom: 12px;">
-            <svg class="nexus-spinner" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fafafa" stroke-width="2.5" stroke-linecap="round"><path d="M21 12a9 9 0 1 1-6.219-8.56"/></svg>
+            <svg class="nexus-spinner" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" style="color: var(--nx-inj-text);"><path d="M21 12a9 9 0 1 1-6.219-8.56"/></svg>
           </div>
-          <div style="font-weight: 600; color: #e4e4e7; font-size: 13px;">Procurando a origem da imagem...</div>
-          <div style="font-size: 11px; color: #71717a; margin-top: 4px;">Consultando o serviço do Nexus...</div>
+          <div style="font-weight: 600; color: var(--nx-inj-text); font-size: 13px;">Procurando a origem da imagem...</div>
+          <div style="font-size: 12px; color: var(--nx-inj-muted); margin-top: 4px;">Consultando o serviço do Nexus...</div>
         </div>
       </div>
 
       <!-- Panel Footer -->
-      <div style="padding: 12px 16px; border-top: 1px solid rgba(255,255,255,0.1); background: rgba(0,0,0,0.4); display: flex; gap: 8px;">
-        <button id="nexus-copy-markdown" style="flex: 1; padding: 9px; border-radius: 8px; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15); color: #fff; font-size: 12px; font-weight: 600; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px; transition: all 0.15s ease;">
+      <div style="padding: 12px 16px; border-top: 1px solid var(--nx-inj-border); background: var(--nx-inj-bg); display: flex; gap: 8px;">
+        <button id="nexus-copy-markdown" style="flex: 1; padding: 9px; border-radius: 8px; background: var(--nx-inj-surface); border: 1px solid var(--nx-inj-border); color: var(--nx-inj-text); font-size: 12px; font-weight: 600; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px; transition: background-color 0.15s ease;">
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
           <span id="nexus-copy-text">Copiar resultado</span>
         </button>
-        <button id="nexus-done-btn" style="padding: 9px 20px; border-radius: 8px; background: #27272a; color: #f4f4f5; font-size: 12px; font-weight: 600; border: 1px solid rgba(255,255,255,0.1); cursor: pointer;">Fechar</button>
+        <button id="nexus-done-btn" style="padding: 9px 20px; border-radius: 8px; background: var(--nx-inj-surface-hover); color: var(--nx-inj-text); font-size: 12px; font-weight: 600; border: 1px solid var(--nx-inj-border); cursor: pointer;">Fechar</button>
       </div>
     `;
 
@@ -3391,11 +3404,11 @@
       const code = response?.code || 'NO_RESPONSE';
       const reason = response?.error || 'O serviço do Nexus não respondeu.';
       bodyEl.innerHTML = `
-        <div style="padding: 14px; border-radius: 12px; background: rgba(239, 68, 68, 0.08); border: 1px solid rgba(239, 68, 68, 0.4); margin-bottom: 12px;">
-          <div style="font-size: 11px; font-weight: 700; color: #f87171; margin-bottom: 6px;">Não foi possível descobrir a origem</div>
-          <div style="font-size: 12.5px; color: #fafafa; line-height: 1.45; margin-bottom: 6px;">${escapeHtml(reason)}</div>
-          <div style="font-size: 10px; font-family: monospace; color: #f87171;">Detalhes técnicos: ${escapeHtml(code)}${response?.status ? ` · HTTP ${escapeHtml(response.status)}` : ''}</div>
-          <div style="font-size: 11px; color: #d4d4d8; margin-top: 8px; line-height: 1.4;">Nenhum dado foi gerado localmente. Somente as dimensões do recorte (${escapeHtml(dims)}) são conhecidas.</div>
+        <div style="padding: 14px; border-radius: 12px; background: var(--nx-inj-surface); border: 1px solid var(--nx-inj-danger); margin-bottom: 12px;">
+          <div style="font-size: 13px; font-weight: 700; color: var(--nx-inj-danger); margin-bottom: 6px;">Não foi possível descobrir a origem</div>
+          <div style="font-size: 13px; color: var(--nx-inj-text); line-height: 1.45; margin-bottom: 6px;">${escapeHtml(reason)}</div>
+          <div style="font-size: 12px; font-family: monospace; color: var(--nx-inj-danger);">Detalhes técnicos: ${escapeHtml(code)}${response?.status ? ` · HTTP ${escapeHtml(response.status)}` : ''}</div>
+          <div style="font-size: 12px; color: var(--nx-inj-muted); margin-top: 8px; line-height: 1.4;">Nenhum dado foi gerado localmente. Somente as dimensões do recorte (${escapeHtml(dims)}) são conhecidas.</div>
         </div>
         ${renderReverseSearchSection(reverseLinks)}
       `;
@@ -3428,35 +3441,36 @@
         .filter((l) => l.url);
 
     const entitySection = (dossierData.entityName || dossierData.contextSummary || dossierData.category) ? `
-      <div style="padding: 14px; border-radius: 12px; background: rgba(250, 250, 250, 0.06); border: 1px solid rgba(250, 250, 250, 0.35); margin-bottom: 12px;">
+      <div style="padding: 14px; border-radius: 12px; background: var(--nx-inj-surface); border: 1px solid var(--nx-inj-border); margin-bottom: 12px;">
         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; gap: 8px;">
-          <span style="font-size: 11px; font-weight: 700; color: #fafafa;">Entidade</span>
-          ${dossierData.category ? `<span style="font-size: 9.5px; padding: 2px 7px; border-radius: 4px; background: rgba(250, 250, 250, 0.15); color: #fafafa;">${escapeHtml(dossierData.category)}</span>` : ''}
+          <span style="font-size: 13px; font-weight: 700; color: var(--nx-inj-text);">Entidade</span>
+          ${dossierData.category ? `<span style="font-size: 12px; padding: 2px 7px; border-radius: 4px; background: var(--nx-inj-surface-hover); color: var(--nx-inj-text);">${escapeHtml(dossierData.category)}</span>` : ''}
         </div>
-        ${dossierData.entityName ? `<div style="font-size: 14px; font-weight: 700; color: #ffffff; margin-bottom: 6px; line-height: 1.3;">${escapeHtml(dossierData.entityName)}</div>` : ''}
-        ${dossierData.contextSummary ? `<div style="font-size: 11.5px; color: #d4d4d8; line-height: 1.45;">${escapeHtml(dossierData.contextSummary)}</div>` : ''}
-        ${dossierData.primarySourceEstimate ? `<div style="font-size: 10.5px; color: #a1a1aa; margin-top: 6px;">Fonte: ${escapeHtml(dossierData.primarySourceEstimate)}</div>` : ''}
+        ${dossierData.entityName ? `<div style="font-size: 14px; font-weight: 700; color: var(--nx-inj-text); margin-bottom: 6px; line-height: 1.3;">${escapeHtml(dossierData.entityName)}</div>` : ''}
+        ${dossierData.contextSummary ? `<div style="font-size: 12px; color: #d4d4d8; line-height: 1.45;">${escapeHtml(dossierData.contextSummary)}</div>` : ''}
+        ${dossierData.primarySourceEstimate ? `<div style="font-size: 12px; color: var(--nx-inj-muted); margin-top: 6px;">Fonte: ${escapeHtml(dossierData.primarySourceEstimate)}</div>` : ''}
       </div>` : '';
 
     const timelineSection = timeline.length > 0 ? `
-      <div style="padding: 14px; border-radius: 12px; background: rgba(15, 23, 42, 0.6); border: 1px solid rgba(255,255,255,0.07); margin-bottom: 12px;">
+      <div style="padding: 14px; border-radius: 12px; background: var(--nx-inj-surface); border: 1px solid var(--nx-inj-border); margin-bottom: 12px;">
         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; gap: 8px;">
-          <span style="font-size: 11px; font-weight: 700; color: #fbbf24;">Linha do tempo</span>
-          ${dossierData.earliestDateEstimate ? `<span style="font-size: 9px; padding: 2px 6px; border-radius: 4px; background: rgba(251, 191, 36, 0.18); color: #fbbf24; font-weight: 600;">${escapeHtml(dossierData.earliestDateEstimate)}</span>` : ''}
+          <span style="font-size: 13px; font-weight: 700; color: var(--nx-inj-text);">Linha do tempo</span>
+          ${dossierData.earliestDateEstimate ? `<span style="font-size: 12px; padding: 2px 6px; border-radius: 4px; background: var(--nx-inj-surface-hover); color: var(--nx-inj-text); font-weight: 600;">${escapeHtml(dossierData.earliestDateEstimate)}</span>` : ''}
         </div>
         <div style="display: flex; flex-direction: column; gap: 8px;">
           ${timeline.map((t) => {
             const item = t && typeof t === 'object' ? t : {};
-            const dot = item.sourceType === 'original' ? '#34d399' : item.sourceType === 'viral' ? '#fbbf24' : '#fafafa';
+            // Tipo de fonte e categoria, nao estado: marcador neutro (cheio para original, vazado para os demais)
+            const dot = item.sourceType === 'original' ? 'var(--nx-inj-text)' : 'transparent';
             const link = safeHttpUrl(item.url || item.sourceUrl);
             return `
-            <div style="display: flex; gap: 8px; font-size: 11px; line-height: 1.4;">
-              <div style="width: 6px; height: 6px; border-radius: 50%; background: ${dot}; margin-top: 5px; flex-shrink: 0;"></div>
+            <div style="display: flex; gap: 8px; font-size: 12px; line-height: 1.4;">
+              <div style="width: 7px; height: 7px; border-radius: 50%; background: ${dot}; border: 1px solid var(--nx-inj-muted); margin-top: 5px; flex-shrink: 0;"></div>
               <div>
-                ${item.period ? `<strong style="color: #f4f4f5;">${escapeHtml(item.period)}:</strong> ` : ''}
+                ${item.period ? `<strong style="color: var(--nx-inj-text);">${escapeHtml(item.period)}:</strong> ` : ''}
                 ${item.event ? `<span style="color: #e4e4e7;">${escapeHtml(item.event)}</span>` : ''}
-                ${item.description ? ` — <span style="color: #a1a1aa;">${escapeHtml(item.description)}</span>` : ''}
-                ${link ? ` <a href="${escapeHtml(link)}" target="_blank" rel="noopener noreferrer" style="color: #fafafa;">fonte</a>` : ''}
+                ${item.description ? ` — <span style="color: var(--nx-inj-muted);">${escapeHtml(item.description)}</span>` : ''}
+                ${link ? ` <a href="${escapeHtml(link)}" target="_blank" rel="noopener noreferrer" style="color: var(--nx-inj-text);">fonte</a>` : ''}
               </div>
             </div>`;
           }).join('')}
@@ -3464,25 +3478,25 @@
       </div>` : '';
 
     const footprintSection = footprint.length > 0 ? `
-      <div style="padding: 14px; border-radius: 12px; background: rgba(15, 23, 42, 0.6); border: 1px solid rgba(255,255,255,0.07); margin-bottom: 12px;">
-        <div style="font-size: 11px; font-weight: 700; color: #fafafa; margin-bottom: 8px;">Presença em plataformas</div>
+      <div style="padding: 14px; border-radius: 12px; background: var(--nx-inj-surface); border: 1px solid var(--nx-inj-border); margin-bottom: 12px;">
+        <div style="font-size: 13px; font-weight: 700; color: var(--nx-inj-text); margin-bottom: 8px;">Presença em plataformas</div>
         <div style="display: flex; flex-direction: column; gap: 6px;">
           ${footprint.map((f) => {
             const item = f && typeof f === 'object' ? f : {};
             const link = safeHttpUrl(item.queryUrl || item.url);
             const label = escapeHtml(item.platform || 'Plataforma');
             return `
-            <div style="font-size: 11px; color: #e4e4e7; line-height: 1.4;">
-              ${link ? `<a href="${escapeHtml(link)}" target="_blank" rel="noopener noreferrer" style="color: #fafafa; font-weight: 600;">${label}</a>` : `<strong>${label}</strong>`}
-              ${item.notes ? ` — <span style="color: #a1a1aa;">${escapeHtml(item.notes)}</span>` : ''}
+            <div style="font-size: 12px; color: #e4e4e7; line-height: 1.4;">
+              ${link ? `<a href="${escapeHtml(link)}" target="_blank" rel="noopener noreferrer" style="color: var(--nx-inj-text); font-weight: 600;">${label}</a>` : `<strong>${label}</strong>`}
+              ${item.notes ? ` — <span style="color: var(--nx-inj-muted);">${escapeHtml(item.notes)}</span>` : ''}
             </div>`;
           }).join('')}
         </div>
       </div>` : '';
 
     const commentsSection = comments.length > 0 ? `
-      <div style="padding: 14px; border-radius: 12px; background: rgba(15, 23, 42, 0.6); border: 1px solid rgba(255,255,255,0.07); margin-bottom: 12px;">
-        <div style="font-size: 11px; font-weight: 700; color: #d4d4d8; margin-bottom: 8px;">Comentários coletados</div>
+      <div style="padding: 14px; border-radius: 12px; background: var(--nx-inj-surface); border: 1px solid var(--nx-inj-border); margin-bottom: 12px;">
+        <div style="font-size: 13px; font-weight: 700; color: var(--nx-inj-text); margin-bottom: 8px;">Comentários coletados</div>
         <div style="display: flex; flex-direction: column; gap: 8px;">
           ${comments.map((c) => {
             const item = c && typeof c === 'object' ? c : { text: c };
@@ -3491,9 +3505,9 @@
             const link = safeHttpUrl(item.url || item.sourceUrl);
             const who = [item.author, item.platform].filter(Boolean).map(escapeHtml).join(' · ');
             return `
-            <div style="font-size: 11px; color: #e4e4e7; line-height: 1.4; border-left: 2px solid rgba(165, 180, 252, 0.4); padding-left: 8px;">
+            <div style="font-size: 12px; color: #e4e4e7; line-height: 1.4; border-left: 2px solid var(--nx-inj-border); padding-left: 8px;">
               <div>${escapeHtml(text)}</div>
-              ${who || link ? `<div style="font-size: 10px; color: #a1a1aa; margin-top: 2px;">${who}${link ? ` <a href="${escapeHtml(link)}" target="_blank" rel="noopener noreferrer" style="color: #fafafa;">origem</a>` : ''}</div>` : ''}
+              ${who || link ? `<div style="font-size: 12px; color: var(--nx-inj-muted); margin-top: 2px;">${who}${link ? ` <a href="${escapeHtml(link)}" target="_blank" rel="noopener noreferrer" style="color: var(--nx-inj-text);">origem</a>` : ''}</div>` : ''}
             </div>`;
           }).join('')}
         </div>
@@ -3502,31 +3516,31 @@
     const forensicRows = forensic
       ? Object.entries(forensic)
         .filter(([, v]) => v !== null && v !== undefined && v !== '' && (typeof v !== 'object' || (Array.isArray(v) && v.length > 0)))
-        .map(([k, v]) => `<div style="display: flex; justify-content: space-between; gap: 8px; font-size: 10.5px;"><span style="color: #a1a1aa;">${escapeHtml(k)}</span><span style="color: #e4e4e7; font-family: monospace; text-align: right; word-break: break-all;">${escapeHtml(Array.isArray(v) ? v.join(', ') : v)}</span></div>`)
+        .map(([k, v]) => `<div style="display: flex; justify-content: space-between; gap: 8px; font-size: 12px;"><span style="color: var(--nx-inj-muted);">${escapeHtml(k)}</span><span style="color: #e4e4e7; font-family: monospace; text-align: right; word-break: break-all;">${escapeHtml(Array.isArray(v) ? v.join(', ') : v)}</span></div>`)
       : [];
     const forensicSection = forensicRows.length > 0 ? `
-      <div style="padding: 14px; border-radius: 12px; background: rgba(15, 23, 42, 0.6); border: 1px solid rgba(255,255,255,0.07); margin-bottom: 12px;">
-        <div style="font-size: 11px; font-weight: 700; color: #34d399; margin-bottom: 8px;">Detalhes técnicos</div>
+      <div style="padding: 14px; border-radius: 12px; background: var(--nx-inj-surface); border: 1px solid var(--nx-inj-border); margin-bottom: 12px;">
+        <div style="font-size: 13px; font-weight: 700; color: var(--nx-inj-text); margin-bottom: 8px;">Detalhes técnicos</div>
         <div style="display: flex; flex-direction: column; gap: 4px;">${forensicRows.join('')}</div>
       </div>` : '';
 
     const unavailableSection = unavailable.length > 0 ? `
-      <div style="padding: 12px 14px; border-radius: 12px; background: rgba(251, 191, 36, 0.06); border: 1px solid rgba(251, 191, 36, 0.3); margin-bottom: 12px;">
-        <div style="font-size: 10.5px; font-weight: 700; color: #fbbf24; margin-bottom: 6px;">Informações não disponíveis</div>
-        <ul style="margin: 0; padding-left: 16px; font-size: 10.5px; color: #fbbf24; line-height: 1.45;">
+      <div style="padding: 12px 14px; border-radius: 12px; background: var(--nx-inj-surface); border: 1px solid var(--nx-inj-warn); margin-bottom: 12px;">
+        <div style="font-size: 13px; font-weight: 700; color: var(--nx-inj-warn); margin-bottom: 6px;">Informações não disponíveis</div>
+        <ul style="margin: 0; padding-left: 16px; font-size: 12px; color: var(--nx-inj-text); line-height: 1.45;">
           ${unavailable.map((u) => `<li>${escapeHtml(u)}</li>`).join('')}
         </ul>
       </div>` : '';
 
     const hasAnyContent = entitySection || timelineSection || footprintSection || commentsSection || forensicSection;
     const aiBadge = `
-      <div style="font-size: 10px; color: #71717a; margin-bottom: 10px;">
+      <div style="font-size: 12px; color: var(--nx-inj-muted); margin-bottom: 10px;">
         ${dossierData.aiUsed === true ? 'Este resultado usou IA no serviço do Nexus.' : dossierData.aiUsed === false ? 'Nenhuma IA foi usada neste resultado.' : ''}
       </div>`;
 
     bodyEl.innerHTML = `
       ${aiBadge}
-      ${hasAnyContent ? '' : `<div style="padding: 12px 14px; border-radius: 12px; background: rgba(15, 23, 42, 0.6); border: 1px solid rgba(255,255,255,0.07); margin-bottom: 12px; font-size: 11.5px; color: #d4d4d8;">O serviço do Nexus não encontrou dados sobre esta imagem.</div>`}
+      ${hasAnyContent ? '' : `<div style="padding: 12px 14px; border-radius: 12px; background: var(--nx-inj-surface); border: 1px solid var(--nx-inj-border); margin-bottom: 12px; font-size: 12px; color: #d4d4d8;">O serviço do Nexus não encontrou dados sobre esta imagem.</div>`}
       ${entitySection}
       ${timelineSection}
       ${footprintSection}
@@ -3585,24 +3599,24 @@
 
   // Envio do arquivo (funciona tambem para recortes data:, que nao tem URL publica)
   const UPLOAD_SEARCH_BUTTON = `
-      <button data-nexus-upload-search style="margin-top: 8px; width: 100%; padding: 8px 10px; border-radius: 8px; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.18); color: #f4f4f5; font-size: 10.5px; font-weight: 600; cursor: pointer;">
+      <button data-nexus-upload-search style="margin-top: 8px; width: 100%; padding: 8px 10px; border-radius: 8px; background: var(--nx-inj-surface-hover); border: 1px solid var(--nx-inj-border); color: var(--nx-inj-text); font-size: 12px; font-weight: 600; cursor: pointer;">
         Enviar arquivo para TinEye, Baidu e Lenso
       </button>`;
 
   function renderReverseSearchSection(links) {
     if (!Array.isArray(links) || links.length === 0) {
       return `
-      <div style="padding: 12px 14px; border-radius: 12px; background: rgba(15, 23, 42, 0.6); border: 1px solid rgba(255,255,255,0.07); font-size: 10.5px; color: #a1a1aa; line-height: 1.4;">
+      <div style="padding: 12px 14px; border-radius: 12px; background: var(--nx-inj-surface); border: 1px solid var(--nx-inj-border); font-size: 12px; color: var(--nx-inj-muted); line-height: 1.4;">
         Não dá para buscar na web pelo link: o recorte não tem endereço público. Envie o arquivo pelo botão abaixo.
         ${UPLOAD_SEARCH_BUTTON}
       </div>`;
     }
     return `
-      <div style="padding: 14px; border-radius: 12px; background: rgba(15, 23, 42, 0.6); border: 1px solid rgba(255,255,255,0.07);">
-        <div style="font-size: 11px; font-weight: 700; color: #fafafa; margin-bottom: 8px;">Buscar na web</div>
+      <div style="padding: 14px; border-radius: 12px; background: var(--nx-inj-surface); border: 1px solid var(--nx-inj-border);">
+        <div style="font-size: 13px; font-weight: 700; color: var(--nx-inj-text); margin-bottom: 8px;">Buscar na web</div>
         <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 6px;">
           ${links.map((l) => `
-          <a href="${escapeHtml(l.url)}" target="_blank" rel="noopener noreferrer" style="padding: 7px 10px; border-radius: 7px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); color: #e4e4e7; font-size: 10.5px; font-weight: 600; text-decoration: none;">${escapeHtml(l.label)}</a>`).join('')}
+          <a href="${escapeHtml(l.url)}" target="_blank" rel="noopener noreferrer" style="padding: 7px 10px; border-radius: 7px; background: var(--nx-inj-surface-hover); border: 1px solid var(--nx-inj-border); color: var(--nx-inj-text); font-size: 12px; font-weight: 600; text-decoration: none;">${escapeHtml(l.label)}</a>`).join('')}
         </div>
         ${UPLOAD_SEARCH_BUTTON}
       </div>`;
@@ -4009,9 +4023,9 @@
         position: fixed !important;
         top: ${Math.max(10, first.top - 36)}px !important;
         left: ${Math.max(10, Math.min(window.innerWidth - 150, first.left))}px !important;
-        background: #18181b !important;
-        color: #fafafa !important;
-        border: 1px solid #3f3f46 !important;
+        background: var(--nx-inj-surface) !important;
+        color: var(--nx-inj-text) !important;
+        border: 1px solid var(--nx-inj-border) !important;
         padding: 6px 12px !important;
         border-radius: 8px !important;
         font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
@@ -4107,10 +4121,10 @@
 
     const flash = (btn, text, isError) => {
       btn.textContent = text;
-      btn.style.setProperty('background', isError ? '#7f1d1d' : '#064e3b', 'important');
+      btn.style.setProperty('background', isError ? 'var(--nx-inj-danger-bg)' : 'var(--nx-inj-ok-bg)', 'important');
       setTimeout(() => {
         btn.textContent = 'Importar para o Nexus';
-        btn.style.setProperty('background', '#09090b', 'important');
+        btn.style.setProperty('background', 'var(--nx-inj-bg)', 'important');
       }, 3500);
     };
 
@@ -4128,8 +4142,8 @@
       btn.textContent = 'Importar para o Nexus';
       btn.setAttribute('aria-label', `Importar para o Nexus os links de outros sites desta página do ${detected.label}`);
       btn.style.cssText =
-        'position:fixed!important;bottom:20px!important;right:20px!important;z-index:2147483646!important;background:#09090b!important;color:#fafafa!important;' +
-        'border:1px solid #3f3f46!important;border-radius:8px!important;padding:10px 14px!important;font:600 12px -apple-system,Segoe UI,sans-serif!important;cursor:pointer!important;box-shadow:0 8px 24px rgba(0,0,0,.45)!important;';
+        'position:fixed!important;bottom:20px!important;right:20px!important;z-index:2147483646!important;background:var(--nx-inj-bg)!important;color:var(--nx-inj-text)!important;' +
+        'border:1px solid var(--nx-inj-border)!important;border-radius:8px!important;padding:10px 14px!important;font:600 12px -apple-system,Segoe UI,sans-serif!important;cursor:pointer!important;box-shadow:0 8px 24px rgba(0,0,0,.45)!important;';
       btn.addEventListener('click', async () => {
         const current = Rules.detectResultPage(location.href);
         if (!current || importing) return;
@@ -4184,7 +4198,9 @@
     const showFailure = (reason) => {
       document.documentElement.setAttribute('data-nexus-upload-error', reason);
       const box = document.createElement('div');
-      box.style.cssText = 'position:fixed!important;top:24px!important;left:50%!important;transform:translateX(-50%)!important;background:#7f1d1d!important;color:#fff!important;padding:10px 16px!important;border-radius:8px!important;font:600 12px -apple-system,Segoe UI,sans-serif!important;z-index:2147483647!important;border:1px solid rgba(248,113,113,.6)!important;max-width:90vw!important;';
+      box.className = 'nexus-inj-alert';
+      box.setAttribute('role', 'alert');
+      box.style.cssText = 'position:fixed!important;top:24px!important;left:50%!important;transform:translateX(-50%)!important;background:var(--nx-inj-danger-bg)!important;color:var(--nx-inj-text)!important;padding:10px 16px!important;border-radius:8px!important;font:600 12px -apple-system,Segoe UI,sans-serif!important;z-index:2147483647!important;border:1px solid var(--nx-inj-danger)!important;max-width:90vw!important;';
       box.textContent = `Nexus: ${reason}`;
       document.body.appendChild(box);
     };
@@ -4248,13 +4264,14 @@
 
         // Show friendly on-page floating feedback banner (monochrome, zero emojis)
         const banner = document.createElement('div');
+        banner.className = 'nexus-inj-banner';
         banner.style.cssText = `
           position: fixed !important;
           top: 24px !important;
           left: 50% !important;
           transform: translateX(-50%) !important;
-          background: #09090b !important;
-          color: #ffffff !important;
+          background: var(--nx-inj-bg) !important;
+          color: var(--nx-inj-text) !important;
           padding: 10px 20px !important;
           border-radius: 8px !important;
           font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
@@ -4262,7 +4279,7 @@
           font-size: 12px !important;
           z-index: 2147483647 !important;
           box-shadow: 0 12px 32px rgba(0, 0, 0, 0.7) !important;
-          border: 1px solid rgba(255, 255, 255, 0.2) !important;
+          border: 1px solid var(--nx-inj-border) !important;
           display: flex !important;
           align-items: center !important;
           gap: 8px !important;

@@ -1,7 +1,14 @@
-import React, { useState, useEffect, useCallback, useRef, lazy, Suspense } from 'react';
+import React, { useState, useEffect, useLayoutEffect, useCallback, useRef, lazy, Suspense } from 'react';
 import { MediaItem } from '../types';
 import { NexusExtractorDock } from '../components/NexusExtractorDock';
 import { hostTargetOrigin } from './hostMessaging';
+import {
+  applyNexusTheme,
+  readCachedNexusThemeChoice,
+  resolveNexusTheme,
+  useNexusTheme,
+  type NexusResolvedTheme,
+} from '../hooks/useNexusTheme';
 
 // Code-splitting: modais e paineis que nao aparecem no primeiro render viram chunks
 // separados, carregados sob demanda na primeira abertura.
@@ -24,7 +31,7 @@ const PanelLoading: React.FC = () => (
 
 const OverlayLoading: React.FC = () => (
   <div
-    className="fixed bottom-4 left-1/2 -translate-x-1/2 z-[9999] px-3 py-1.5 rounded-md bg-nx-bg/90 border border-nx-surface-2 text-[11px] text-nx-ink-muted pointer-events-none"
+    className="fixed bottom-4 left-1/2 -translate-x-1/2 z-[9999] px-3 py-1.5 rounded-md bg-nx-bg/90 border border-nx-surface-2 text-xs text-nx-ink-muted pointer-events-none"
     role="status"
     aria-live="polite"
   >
@@ -36,7 +43,27 @@ const OverlayLoading: React.FC = () => (
 // entao nao ha content.js para sincronizar midias: abrimos direto no Dossie.
 const isStandaloneSidePanel = typeof window !== 'undefined' && window.parent === window;
 
+/**
+ * Tema no documento do painel (iframe dock.html ou painel lateral); vale tambem para os modais,
+ * que estao no mesmo documento. No iframe, `color-scheme` vai no body: o <iframe> da pagina tem
+ * `color-scheme: dark` e uma raiz com esquema diferente faria o Chrome pintar fundo opaco atras dele.
+ */
+function applyDockTheme(resolved: NexusResolvedTheme): void {
+  if (typeof document === 'undefined') return;
+  applyNexusTheme(resolved, document.documentElement, {
+    colorSchemeTarget: isStandaloneSidePanel ? document.documentElement : document.body,
+  });
+}
+
+// Antes do primeiro render, com a ultima escolha conhecida (a CSP do MV3 nao permite script inline no dock.html)
+applyDockTheme(resolveNexusTheme(readCachedNexusThemeChoice()));
+
 export const ExtensionDockApp: React.FC = () => {
+  const { resolved: resolvedTheme } = useNexusTheme();
+  useLayoutEffect(() => {
+    applyDockTheme(resolvedTheme);
+  }, [resolvedTheme]);
+
   const [activeView, setActiveView] = useState<'extractor' | 'dossier'>(isStandaloneSidePanel ? 'dossier' : 'extractor');
   // Imagem enviada pelo menu de contexto "Inspecionar Dossie": abre o dossie no host unico de overlays.
   const overlays = useOverlays();
@@ -301,7 +328,7 @@ function deduplicateMediaList(items: MediaItem[]): MediaItem[] {
         type="button"
         onClick={() => setActiveView('extractor')}
         aria-pressed={activeView === 'extractor'}
-        className={`px-2.5 py-1 rounded-md transition text-[11px] font-medium cursor-pointer ${
+        className={`px-2.5 py-1 rounded-md transition text-xs font-medium cursor-pointer ${
           activeView === 'extractor'
             ? 'bg-nx-surface-2 text-nx-ink font-semibold'
             : 'text-nx-ink-muted hover:text-nx-ink'
@@ -313,7 +340,7 @@ function deduplicateMediaList(items: MediaItem[]): MediaItem[] {
         type="button"
         onClick={() => setActiveView('dossier')}
         aria-pressed={activeView === 'dossier'}
-        className={`px-2.5 py-1 rounded-md transition text-[11px] font-medium cursor-pointer ${
+        className={`px-2.5 py-1 rounded-md transition text-xs font-medium cursor-pointer ${
           activeView === 'dossier'
             ? 'bg-nx-surface-2 text-nx-ink font-semibold'
             : 'text-nx-ink-muted hover:text-nx-ink'

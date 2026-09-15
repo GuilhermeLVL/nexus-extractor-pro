@@ -4,6 +4,79 @@
   <meta charset="UTF-8">
   <title>Nexus Extractor Pro</title>
   <style>
+    /* Tema por variaveis (openspec/changes/ux-phase4-visual-a11y, 1.3). popup.js aplica data-nx-theme.
+       Contraste medido: texto #f4f4f5 / #18181b sobre fundo e cartoes >= 13,9:1;
+       texto auxiliar #a1a1aa (escuro) >= 6,9:1 e #52525b (claro) >= 6,09:1 sobre #e4e4e7;
+       borda do interruptor #71717a: 3,87:1 (escuro, sobre #121215) e 4,83:1 (claro, sobre #ffffff). */
+    :root {
+      color-scheme: dark;
+      --bg: #09090b;
+      --text: #f4f4f5;
+      --text-strong: #ffffff;
+      --text-muted: #a1a1aa;
+      --surface: #121215;
+      --surface-hover: #18181b;
+      --surface-disabled: rgba(24, 24, 27, 0.6);
+      --border: rgba(255, 255, 255, 0.08);
+      --border-soft: rgba(255, 255, 255, 0.05);
+      --border-strong: rgba(255, 255, 255, 0.16);
+      --border-hover: rgba(255, 255, 255, 0.25);
+      --tint: rgba(255, 255, 255, 0.03);
+      --tag-bg: rgba(255, 255, 255, 0.08);
+      --tag-border: rgba(255, 255, 255, 0.14);
+      --track: #27272a;
+      --track-border: #71717a;
+      --knob: #71717a;
+      --on-track: #ffffff;
+      --on-knob: #000000;
+      --primary-bg: #ffffff;
+      --primary-text: #000000;
+      --primary-hover: #e4e4e7;
+      --kbd-bg: #000000;
+      --kbd-text: #ffffff;
+      --kbd-border: rgba(255, 255, 255, 0.15);
+      --dot: #ffffff;
+      --dot-paused: #52525b;
+      --logo-bg: #000000;
+      --logo-fg: #ffffff;
+      --logo-border: rgba(255, 255, 255, 0.16);
+      --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-mono: ui-monospace, "Cascadia Mono", "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+    }
+    :root[data-nx-theme="light"] {
+      color-scheme: light;
+      --bg: #ffffff;
+      --text: #18181b;
+      --text-strong: #09090b;
+      --text-muted: #52525b;
+      --surface: #f4f4f5;
+      --surface-hover: #e4e4e7;
+      --surface-disabled: rgba(228, 228, 231, 0.6);
+      --border: rgba(0, 0, 0, 0.1);
+      --border-soft: rgba(0, 0, 0, 0.06);
+      --border-strong: rgba(0, 0, 0, 0.2);
+      --border-hover: rgba(0, 0, 0, 0.3);
+      --tint: rgba(0, 0, 0, 0.03);
+      --tag-bg: rgba(0, 0, 0, 0.05);
+      --tag-border: rgba(0, 0, 0, 0.14);
+      --track: #d4d4d8;
+      --track-border: #71717a;
+      --knob: #71717a;
+      --on-track: #18181b;
+      --on-knob: #ffffff;
+      --primary-bg: #18181b;
+      --primary-text: #ffffff;
+      --primary-hover: #3f3f46;
+      --kbd-bg: #ffffff;
+      --kbd-text: #09090b;
+      --kbd-border: rgba(0, 0, 0, 0.2);
+      --dot: #18181b;
+      --dot-paused: #a1a1aa;
+      --logo-bg: #09090b;
+      --logo-fg: #ffffff;
+      --logo-border: rgba(0, 0, 0, 0.2);
+    }
+
     * {
       box-sizing: border-box;
       margin: 0;
@@ -13,13 +86,18 @@
     body {
       width: 324px;
       padding: 14px;
-      background: #09090b;
-      color: #f4f4f5;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Inter", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
       font-size: 13px;
       line-height: 1.45;
       user-select: none;
       -webkit-font-smoothing: antialiased;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--text-strong);
+      outline-offset: 2px;
     }
 
     /* Header Bar */
@@ -29,7 +107,7 @@
       justify-content: space-between;
       margin-bottom: 12px;
       padding-bottom: 10px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      border-bottom: 1px solid var(--border);
     }
     .brand {
       display: flex;
@@ -40,8 +118,9 @@
       width: 24px;
       height: 24px;
       border-radius: 6px;
-      background: #ffffff;
-      color: #000000;
+      background: var(--logo-bg);
+      color: var(--logo-fg);
+      border: 1px solid var(--logo-border);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -52,26 +131,31 @@
       font-weight: 700;
       letter-spacing: -0.01em;
       white-space: nowrap;
-      color: #ffffff;
+      color: var(--text-strong);
       display: flex;
       align-items: center;
       gap: 6px;
     }
     .brand-tag {
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 700;
-      font-family: monospace;
-      background: rgba(255, 255, 255, 0.08);
-      color: #a1a1aa;
-      border: 1px solid rgba(255, 255, 255, 0.14);
+      font-family: var(--font-mono);
+      background: var(--tag-bg);
+      color: var(--text-muted);
+      border: 1px solid var(--tag-border);
       padding: 1px 5px;
       border-radius: 4px;
+    }
+    .live-status-tag {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-family: var(--font-mono);
     }
 
     /* Master Toggle Card */
     .master-card {
-      background: #121215;
-      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: var(--surface);
+      border: 1px solid var(--border);
       border-radius: 10px;
       padding: 9px 12px;
       display: flex;
@@ -81,11 +165,11 @@
       transition: border-color 0.2s, background 0.2s;
     }
     .master-card:hover {
-      border-color: rgba(255, 255, 255, 0.16);
+      border-color: var(--border-strong);
     }
     .master-card.disabled {
-      background: rgba(24, 24, 27, 0.6);
-      border-color: rgba(255, 255, 255, 0.05);
+      background: var(--surface-disabled);
+      border-color: var(--border-soft);
     }
     .status-meta {
       display: flex;
@@ -101,23 +185,21 @@
       width: 6px;
       height: 6px;
       border-radius: 50%;
-      background: #ffffff;
-      box-shadow: 0 0 8px rgba(255, 255, 255, 0.7);
+      background: var(--dot);
       transition: all 0.2s;
     }
     .status-dot.paused {
-      background: #52525b;
-      box-shadow: none;
+      background: var(--dot-paused);
     }
     .status-title {
       font-size: 13px;
       font-weight: 700;
       letter-spacing: -0.01em;
-      color: #ffffff;
+      color: var(--text-strong);
     }
     .status-desc {
-      font-size: 11px;
-      color: #a1a1aa;
+      font-size: 12px;
+      color: var(--text-muted);
     }
 
     /* Minimalist Switch */
@@ -137,10 +219,10 @@
       position: absolute;
       cursor: pointer;
       inset: 0;
-      background-color: #27272a;
+      background-color: var(--track);
       border-radius: 20px;
       transition: 0.2s ease;
-      border: 1px solid rgba(255, 255, 255, 0.1);
+      border: 1px solid var(--track-border);
     }
     .slider:before {
       position: absolute;
@@ -149,17 +231,22 @@
       width: 14px;
       left: 2px;
       bottom: 2px;
-      background-color: #71717a;
+      background-color: var(--knob);
       border-radius: 50%;
       transition: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
     }
     input:checked + .slider {
-      background: #ffffff;
-      border-color: #ffffff;
+      background: var(--on-track);
+      border-color: var(--on-track);
     }
     input:checked + .slider:before {
-      background-color: #000000;
+      background-color: var(--on-knob);
       transform: translateX(14px);
+    }
+    .switch input:focus-visible + .slider,
+    .mini-switch input:focus-visible + .mini-slider {
+      outline: 2px solid var(--text-strong);
+      outline-offset: 2px;
     }
 
     /* Live Media Detection Bar */
@@ -168,8 +255,8 @@
       align-items: center;
       justify-content: space-between;
       padding: 7px 10px;
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: var(--tint);
+      border: 1px solid var(--border);
       border-radius: 8px;
       margin-bottom: 10px;
       font-size: 13px;
@@ -178,13 +265,13 @@
       display: flex;
       align-items: center;
       gap: 6px;
-      color: #a1a1aa;
+      color: var(--text-muted);
     }
     .live-dot {
       width: 5px;
       height: 5px;
       border-radius: 50%;
-      background: #ffffff;
+      background: var(--dot);
       opacity: 0.8;
       animation: livePulse 2s infinite ease-in-out;
     }
@@ -192,20 +279,24 @@
       0%, 100% { opacity: 0.3; transform: scale(0.9); }
       50% { opacity: 1; transform: scale(1.1); }
     }
+    @media (prefers-reduced-motion: reduce) {
+      .live-dot { animation: none; }
+    }
     .live-count {
-      font-family: monospace;
+      font-family: var(--font-mono);
       font-weight: 600;
-      color: #ffffff;
+      color: var(--text-strong);
     }
 
     /* Main High-Contrast Action Button */
     .btn-main {
       width: 100%;
-      background: #ffffff;
-      color: #000000;
+      background: var(--primary-bg);
+      color: var(--primary-text);
+      font-family: inherit;
       font-weight: 700;
       font-size: 13px;
-      border: 1px solid #ffffff;
+      border: 1px solid var(--primary-bg);
       padding: 10px 14px;
       border-radius: 8px;
       cursor: pointer;
@@ -216,9 +307,8 @@
       transition: all 0.15s ease;
     }
     .btn-main:hover {
-      background: #e4e4e7;
+      background: var(--primary-hover);
       transform: translateY(-1px);
-      box-shadow: 0 4px 14px rgba(255, 255, 255, 0.15);
     }
     .btn-main:active {
       transform: translateY(1px);
@@ -229,14 +319,14 @@
       gap: 7px;
     }
     .kbd-pill {
-      background: #000000;
-      color: #ffffff;
+      background: var(--kbd-bg);
+      color: var(--kbd-text);
       padding: 2px 6px;
       border-radius: 4px;
-      font-size: 11px;
-      font-family: monospace;
+      font-size: 12px;
+      font-family: var(--font-mono);
       font-weight: 700;
-      border: 1px solid rgba(255, 255, 255, 0.15);
+      border: 1px solid var(--kbd-border);
     }
 
     /* 2x2 Quick Action Grid */
@@ -247,11 +337,12 @@
       margin-bottom: 12px;
     }
     .grid-btn {
-      background: #121215;
-      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: var(--surface);
+      border: 1px solid var(--border);
       border-radius: 8px;
       padding: 8px 10px;
-      color: #f4f4f5;
+      color: var(--text);
+      font-family: inherit;
       font-size: 13px;
       display: flex;
       flex-direction: column;
@@ -262,8 +353,8 @@
       text-align: left;
     }
     .grid-btn:hover {
-      background: #18181b;
-      border-color: rgba(255, 255, 255, 0.25);
+      background: var(--surface-hover);
+      border-color: var(--border-hover);
       transform: translateY(-1px);
     }
     .grid-btn:active {
@@ -274,20 +365,20 @@
       align-items: center;
       gap: 6px;
       font-weight: 700;
-      color: #ffffff;
+      color: var(--text-strong);
       font-size: 13px;
     }
     .grid-btn-sub {
-      font-size: 11px;
-      color: #a1a1aa;
+      font-size: 12px;
+      color: var(--text-muted);
       font-weight: 400;
       line-height: 1.3;
     }
 
     /* Mode Settings Section */
     .section-card {
-      background: #121215;
-      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: var(--surface);
+      border: 1px solid var(--border);
       border-radius: 8px;
       padding: 10px 12px;
       margin-bottom: 12px;
@@ -299,14 +390,14 @@
       margin-bottom: 8px;
       font-size: 12px;
       font-weight: 600;
-      color: #a1a1aa;
+      color: var(--text-muted);
     }
     .mode-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
       padding: 6px 0;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      border-bottom: 1px solid var(--border-soft);
     }
     .mode-row:last-child {
       border-bottom: none;
@@ -320,11 +411,11 @@
     .mode-title {
       font-size: 13px;
       font-weight: 600;
-      color: #f4f4f5;
+      color: var(--text);
     }
     .mode-desc {
-      font-size: 11px;
-      color: #a1a1aa;
+      font-size: 12px;
+      color: var(--text-muted);
     }
 
     /* Mini Switch */
@@ -344,27 +435,76 @@
       position: absolute;
       cursor: pointer;
       inset: 0;
-      background-color: #27272a;
+      background-color: var(--track);
+      border: 1px solid var(--track-border);
       border-radius: 16px;
       transition: 0.2s;
     }
     .mini-slider:before {
       position: absolute;
       content: "";
-      height: 12px;
-      width: 12px;
+      height: 10px;
+      width: 10px;
       left: 2px;
       bottom: 2px;
-      background-color: #71717a;
+      background-color: var(--knob);
       border-radius: 50%;
       transition: 0.2s;
     }
     .mini-switch input:checked + .mini-slider {
-      background: #ffffff;
+      background: var(--on-track);
+      border-color: var(--on-track);
     }
     .mini-switch input:checked + .mini-slider:before {
-      background: #000000;
+      background: var(--on-knob);
       transform: translateX(12px);
+    }
+
+    /* Seletor de tema: Sistema / Escuro / Claro */
+    .theme-row {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 6px;
+    }
+    .theme-options {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4px;
+      padding: 3px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--bg);
+    }
+    .theme-option {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 28px;
+      padding: 0 6px;
+      border-radius: 6px;
+      font-size: 12px;
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+    .theme-option input {
+      position: absolute;
+      opacity: 0;
+      width: 1px;
+      height: 1px;
+    }
+    .theme-option:hover {
+      color: var(--text-strong);
+    }
+    .theme-option:has(input:checked) {
+      background: var(--surface-hover);
+      color: var(--text-strong);
+      font-weight: 600;
+      box-shadow: inset 0 0 0 1px var(--border-strong);
+    }
+    .theme-option:has(input:focus-visible) {
+      outline: 2px solid var(--text-strong);
+      outline-offset: 1px;
     }
 
     /* Footer */
@@ -373,12 +513,12 @@
       align-items: center;
       justify-content: space-between;
       padding-top: 10px;
-      border-top: 1px solid rgba(255, 255, 255, 0.08);
-      font-size: 11px;
-      color: #a1a1aa;
+      border-top: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--text-muted);
     }
     .footer-tip b {
-      color: #ffffff;
+      color: var(--text-strong);
       font-weight: 700;
     }
 
@@ -397,8 +537,9 @@
   <div class="header">
     <div class="brand">
       <div class="logo-box">
-        <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor">
-          <polygon points="12 2 15 9 22 12 15 15 12 22 9 15 2 12 9 9 12 2"/>
+        <!-- Mesmo hexagono do icone da extensao e de src/components/NexusLogo.tsx -->
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd" clip-rule="evenodd" aria-hidden="true" focusable="false">
+          <path d="M12 3 19.794 7.5v9L12 21l-7.794-4.5v-9L12 3Zm0 6.25a2.75 2.75 0 1 0 0 5.5 2.75 2.75 0 0 0 0-5.5Z"/>
         </svg>
       </div>
       <div class="brand-title">
@@ -406,7 +547,7 @@
         <span class="brand-tag">v8.2</span>
       </div>
     </div>
-    <span id="liveStatusTag" style="font-size: 11px; color: #a1a1aa; font-family: monospace;" aria-live="polite">...</span>
+    <span id="liveStatusTag" class="live-status-tag" aria-live="polite">...</span>
   </div>
 
   <div id="masterCard" class="master-card">
@@ -536,6 +677,27 @@
         <label class="mini-switch" title="Procurar ao abrir a página">
           <input type="checkbox" id="autoLoadToggle" aria-label="Procurar ao abrir a página">
           <span class="mini-slider"></span>
+        </label>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tema fora de controlsGroup: continua ajustavel com o Nexus desligado -->
+  <div class="section-card">
+    <div class="mode-row theme-row" id="themeSetting" role="radiogroup" aria-labelledby="themeLabel">
+      <div id="themeLabel" class="mode-title">Tema</div>
+      <div class="theme-options">
+        <label class="theme-option" title="Segue o tema do sistema">
+          <input type="radio" name="nexusTheme" value="system" id="themeSystem" checked>
+          <span>Sistema</span>
+        </label>
+        <label class="theme-option">
+          <input type="radio" name="nexusTheme" value="dark" id="themeDark">
+          <span>Escuro</span>
+        </label>
+        <label class="theme-option">
+          <input type="radio" name="nexusTheme" value="light" id="themeLight">
+          <span>Claro</span>
         </label>
       </div>
     </div>

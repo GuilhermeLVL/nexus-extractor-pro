@@ -1,0 +1,59 @@
+{
+  "fontRequests": [],
+  "themes": {
+    "dark": {
+      "popup": {
+        "theme": "dark",
+        "violations": []
+      },
+      "dock-grade": {
+        "theme": "dark",
+        "violations": []
+      },
+      "tela-cheia": {
+        "theme": "dark",
+        "violations": []
+      },
+      "descobrir-origem-modal": {
+        "theme": "dark",
+        "violations": []
+      },
+      "themeSettingPresent": true,
+      "configuracoes": {
+        "theme": "dark",
+        "violations": []
+      },
+      "investigar": {
+        "theme": "dark",
+        "violations": []
+      }
+    },
+    "light": {
+      "popup": {
+        "theme": "light",
+        "violations": []
+      },
+      "dock-grade": {
+        "theme": "light",
+        "violations": []
+      },
+      "tela-cheia": {
+        "theme": "light",
+        "violations": []
+      },
+      "descobrir-origem-modal": {
+        "theme": "light",
+        "violations": []
+      },
+      "themeSettingPresent": true,
+      "configuracoes": {
+        "theme": "light",
+        "violations": []
+      },
+      "investigar": {
+        "theme": "light",
+        "violations": []
+      }
+    }
+  }
+}

@@ -23,7 +23,7 @@ const AssetTreatmentsModal = lazy(() =>
 
 const LightboxLazyLoading: React.FC = () => (
   <div
-    className="fixed bottom-4 left-1/2 -translate-x-1/2 z-[10000] px-3 py-1.5 rounded-md bg-neutral-900/90 border border-neutral-800 text-[11px] text-neutral-400 pointer-events-none"
+    className="fixed bottom-4 left-1/2 -translate-x-1/2 z-[10000] px-3 py-1.5 rounded-md bg-neutral-900/90 border border-neutral-800 text-xs text-neutral-400 pointer-events-none"
     role="status"
     aria-live="polite"
   >
@@ -519,7 +519,7 @@ export const LightboxModal: React.FC<LightboxModalProps> = ({
           <div className="px-3 py-1 rounded-full bg-white/10 border border-white/10 text-xs text-zinc-200 font-mono">
             {currentIndex + 1} de {items.length}
           </div>
-          <div className="px-2.5 py-0.5 rounded-full bg-zinc-200/15 border border-zinc-200/30 text-[10px] font-mono font-bold tracking-wider text-zinc-200">
+          <div className="px-2.5 py-0.5 rounded-full bg-zinc-200/15 border border-zinc-200/30 text-xs font-bold whitespace-nowrap text-zinc-200">
             {item.type === 'video' ? 'Vídeo' : item.type === 'gif' ? 'GIF' : (item.src.includes('.svg') || item.type === 'svg') ? 'SVG' : 'Imagem'}
           </div>
           {item.width && item.height && (
@@ -533,7 +533,7 @@ export const LightboxModal: React.FC<LightboxModalProps> = ({
         <div className="hidden sm:flex items-center gap-2 max-w-md truncate text-xs text-zinc-400 font-medium">
           <span className="truncate text-zinc-200 font-medium">{item.title || item.alt || 'Mídia sem título'}</span>
           {item.sourceDomain && (
-            <span className="text-zinc-500 font-mono text-[11px] shrink-0">• {item.sourceDomain}</span>
+            <span className="text-zinc-500 font-mono text-xs shrink-0">• {item.sourceDomain}</span>
           )}
         </div>
 
@@ -671,7 +671,7 @@ export const LightboxModal: React.FC<LightboxModalProps> = ({
                         <Play className="w-8 h-8 fill-current ml-1" />
                       </button>
 
-                      <span className="text-[10px] font-mono font-bold px-2.5 py-0.5 rounded-full bg-zinc-950/90 text-zinc-200 border border-zinc-700/60 mb-2">
+                      <span className="text-xs font-mono font-bold px-2.5 py-0.5 rounded-full bg-zinc-950/90 text-zinc-200 border border-zinc-700/60 mb-2">
                         {item.sourceDomain || 'Rede social'} • Vídeo do site
                       </span>
 
@@ -711,7 +711,7 @@ export const LightboxModal: React.FC<LightboxModalProps> = ({
                           href={item.postUrl || item.videoUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="mt-3 text-[11px] text-neutral-400 hover:text-zinc-200 flex items-center gap-1 transition-colors"
+                          className="mt-3 text-xs text-neutral-400 hover:text-zinc-200 flex items-center gap-1 transition-colors"
                         >
                           <span>Abrir publicação original</span>
                           <ExternalLink className="w-3 h-3" />
@@ -812,7 +812,7 @@ export const LightboxModal: React.FC<LightboxModalProps> = ({
                           onClick={() => setLoupeZoom(z)}
                           aria-label={`Aumento de ${z}x`}
                           title={`Aumento de ${z}x`}
-                          className={`px-1.5 py-0.5 rounded text-[10px] font-mono font-bold transition-colors cursor-pointer ${
+                          className={`px-1.5 py-0.5 rounded text-xs font-mono font-bold transition-colors cursor-pointer ${
                             loupeZoom === z ? 'bg-zinc-200/30 text-zinc-200 border border-zinc-200/50' : 'text-neutral-400 hover:text-white'
                           }`}
                         >
@@ -937,7 +937,7 @@ export const LightboxModal: React.FC<LightboxModalProps> = ({
                       <div className="h-full w-px bg-white absolute" />
                     </div>
                     {/* Badge de Zoom */}
-                    <span className="absolute bottom-1.5 left-1/2 -translate-x-1/2 text-[9px] font-mono font-bold px-1.5 py-0.5 rounded bg-black/80 text-white border border-white/20">
+                    <span className="absolute bottom-1.5 left-1/2 -translate-x-1/2 text-xs font-mono font-bold px-1.5 py-0.5 rounded bg-black/80 text-white border border-white/20">
                       {loupeZoom}x
                     </span>
                   </div>
@@ -956,7 +956,7 @@ export const LightboxModal: React.FC<LightboxModalProps> = ({
           <div className="flex items-center gap-3">
             {activePalette.length > 0 && item.type === 'img' && (
               <div className="flex items-center gap-1.5 bg-neutral-900/90 px-2.5 py-1 rounded-xl border border-white/10 shadow-sm">
-                <span className="text-[10px] font-bold text-neutral-400 mr-1 hidden sm:inline">Cores:</span>
+                <span className="text-xs font-bold text-neutral-400 mr-1 hidden sm:inline">Cores:</span>
                 {activePalette.map((color, i) => (
                   <button
                     key={i}
@@ -967,7 +967,7 @@ export const LightboxModal: React.FC<LightboxModalProps> = ({
                     title={`Copiar cor ${color}`}
                   >
                     {copiedState === `hex-${i}` && (
-                      <span className="absolute -top-7 left-1/2 -translate-x-1/2 bg-black text-white text-[9px] px-1.5 py-0.5 rounded border border-white/20 font-mono z-30">
+                      <span className="absolute -top-7 left-1/2 -translate-x-1/2 bg-black text-white text-xs px-1.5 py-0.5 rounded border border-white/20 font-mono z-30">
                         Copiado
                       </span>
                     )}
@@ -978,7 +978,7 @@ export const LightboxModal: React.FC<LightboxModalProps> = ({
 
             {/* Resolution / Dimensions */}
             {item.width && item.height ? (
-              <span className="text-[11px] font-mono text-neutral-400 bg-neutral-900/60 px-2 py-0.5 rounded-lg border border-white/5 hidden md:inline">
+              <span className="text-xs font-mono text-neutral-400 bg-neutral-900/60 px-2 py-0.5 rounded-lg border border-white/5 hidden md:inline">
                 {item.width} × {item.height} ({ (item.width / item.height).toFixed(2) }:1)
               </span>
             ) : null}
@@ -1030,7 +1030,7 @@ export const LightboxModal: React.FC<LightboxModalProps> = ({
                   >
                     
                     {/* Category: Edição & Criativo */}
-                    <div className="px-2.5 py-1 text-[10px] font-bold tracking-wider text-neutral-400">
+                    <div className="px-2.5 py-1 text-xs font-bold text-neutral-400">
                       Editar
                     </div>
                     {item.type === 'img' && (
@@ -1044,7 +1044,7 @@ export const LightboxModal: React.FC<LightboxModalProps> = ({
                         <FileImage className="w-4 h-4 text-zinc-300" />
                         <div>
                           <div className="font-semibold">Converter e recortar</div>
-                          <div className="text-[10px] text-neutral-400">Salvar em WebP, PNG ou JPEG</div>
+                          <div className="text-xs text-neutral-400">Salvar em WebP, PNG ou JPEG</div>
                         </div>
                       </button>
                     )}
@@ -1060,7 +1060,7 @@ export const LightboxModal: React.FC<LightboxModalProps> = ({
                         <Pencil className="w-4 h-4 text-zinc-300" />
                         <div>
                           <div className="font-semibold">Editar imagem</div>
-                          <div className="text-[10px] text-neutral-400">Desenhar, escrever e exportar</div>
+                          <div className="text-xs text-neutral-400">Desenhar, escrever e exportar</div>
                         </div>
                       </button>
                     )}
@@ -1069,7 +1069,7 @@ export const LightboxModal: React.FC<LightboxModalProps> = ({
                     <div className="h-px bg-white/10 my-1" />
 
                     {/* Category: Inteligência & Pesquisa */}
-                    <div className="px-2.5 py-1 text-[10px] font-bold tracking-wider text-neutral-400">
+                    <div className="px-2.5 py-1 text-xs font-bold text-neutral-400">
                       Pesquisar
                     </div>
                     <button
@@ -1084,7 +1084,7 @@ export const LightboxModal: React.FC<LightboxModalProps> = ({
                         <div className="font-semibold">
                           {item.type === 'video' ? 'Descobrir origem do vídeo' : 'Descobrir origem da imagem'}
                         </div>
-                        <div className="text-[10px] text-neutral-400">
+                        <div className="text-xs text-neutral-400">
                           {item.type === 'video' ? 'Procurar onde a miniatura do vídeo aparece' : 'Onde a imagem aparece, datas e cópias arquivadas'}
                         </div>
                       </div>
@@ -1094,7 +1094,7 @@ export const LightboxModal: React.FC<LightboxModalProps> = ({
                     <div className="h-px bg-white/10 my-1" />
 
                     {/* Category: Desenvolvedor */}
-                    <div className="px-2.5 py-1 text-[10px] font-bold tracking-wider text-neutral-400">
+                    <div className="px-2.5 py-1 text-xs font-bold text-neutral-400">
                       Código
                     </div>
                     <button
@@ -1107,7 +1107,7 @@ export const LightboxModal: React.FC<LightboxModalProps> = ({
                       <Code className="w-4 h-4 text-zinc-300" />
                       <div>
                         <div className="font-semibold">Código da mídia</div>
-                        <div className="text-[10px] text-neutral-400">Tag picture, CSS, base64 e scripts para baixar</div>
+                        <div className="text-xs text-neutral-400">Tag picture, CSS, base64 e scripts para baixar</div>
                       </div>
                     </button>
 
@@ -1126,7 +1126,7 @@ export const LightboxModal: React.FC<LightboxModalProps> = ({
                       <Info className="w-4 h-4 text-zinc-300" />
                       <div>
                         <div className="font-semibold">Detalhes da mídia</div>
-                        <div className="text-[10px] text-neutral-400">Perfis Básico, Criação, Código e Pesquisa</div>
+                        <div className="text-xs text-neutral-400">Perfis Básico, Criação, Código e Pesquisa</div>
                       </div>
                     </button>
 
@@ -1139,7 +1139,7 @@ export const LightboxModal: React.FC<LightboxModalProps> = ({
                           copyToClipboard(tag, 'html_tag');
                           setShowToolsMenu(false);
                         }}
-                        className="px-2 py-1.5 rounded-lg bg-neutral-800/80 hover:bg-neutral-700 text-neutral-300 text-[11px] font-medium flex items-center gap-1.5 cursor-pointer"
+                        className="px-2 py-1.5 rounded-lg bg-neutral-800/80 hover:bg-neutral-700 text-neutral-300 text-xs font-medium flex items-center gap-1.5 cursor-pointer"
                         title="Copiar tag HTML"
                       >
                         <Copy className="w-3 h-3 text-zinc-300" />
@@ -1150,7 +1150,7 @@ export const LightboxModal: React.FC<LightboxModalProps> = ({
                           copyToClipboard(sha256Hash, 'sha256');
                           setShowToolsMenu(false);
                         }}
-                        className="px-2 py-1.5 rounded-lg bg-neutral-800/80 hover:bg-neutral-700 text-neutral-300 text-[11px] font-medium flex items-center gap-1.5 cursor-pointer"
+                        className="px-2 py-1.5 rounded-lg bg-neutral-800/80 hover:bg-neutral-700 text-neutral-300 text-xs font-medium flex items-center gap-1.5 cursor-pointer"
                         title="Copiar impressão digital do arquivo (SHA-256): código único calculado a partir do conteúdo do arquivo"
                       >
                         <Fingerprint className="w-3 h-3 text-zinc-300" />
@@ -1171,7 +1171,7 @@ export const LightboxModal: React.FC<LightboxModalProps> = ({
                           <Sparkles className="w-4 h-4 text-black" />
                           <div>
                             <div>Analisar com IA</div>
-                            <div className="text-[10px] text-zinc-700 font-normal">Extrair texto e contexto da imagem</div>
+                            <div className="text-xs text-zinc-700 font-normal">Extrair texto e contexto da imagem</div>
                           </div>
                         </button>
                       </>
@@ -1202,7 +1202,7 @@ export const LightboxModal: React.FC<LightboxModalProps> = ({
             </button>
 
             {hlsDownloadStatus && (
-              <span className="text-[11px] text-neutral-300 max-w-[260px] truncate" role="status" aria-live="polite" title={hlsDownloadStatus}>
+              <span className="text-xs text-neutral-300 max-w-[260px] truncate" role="status" aria-live="polite" title={hlsDownloadStatus}>
                 {hlsDownloadStatus}
               </span>
             )}

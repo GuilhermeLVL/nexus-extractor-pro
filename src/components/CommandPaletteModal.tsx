@@ -166,7 +166,7 @@ export const CommandPaletteModal: React.FC<CommandPaletteModalProps> = ({
             aria-label="Buscar comando"
             className="flex-1 bg-transparent text-sm text-white placeholder-neutral-500 outline-none"
           />
-          <kbd className="text-[10px] font-mono px-2 py-0.5 rounded bg-white/10 text-neutral-400 border border-white/10">
+          <kbd className="text-xs font-mono px-2 py-0.5 rounded bg-white/10 text-neutral-400 border border-white/10">
             Esc
           </kbd>
         </div>
@@ -200,7 +200,7 @@ export const CommandPaletteModal: React.FC<CommandPaletteModalProps> = ({
                     </div>
                     <div>
                       <h4 className="text-xs font-semibold leading-tight">{item.title}</h4>
-                      <span className="text-[10px] font-mono text-neutral-400">{item.category}</span>
+                      <span className="text-xs font-mono text-neutral-400">{item.category}</span>
                     </div>
                   </div>
                   {isSel && <ArrowRight className="w-3.5 h-3.5 text-zinc-300" />}
@@ -211,7 +211,7 @@ export const CommandPaletteModal: React.FC<CommandPaletteModalProps> = ({
         </div>
 
         {/* Footer shortcuts */}
-        <div className="p-2.5 border-t border-white/10 bg-neutral-900/40 flex items-center justify-between text-[11px] text-neutral-400 font-mono">
+        <div className="p-2.5 border-t border-white/10 bg-neutral-900/40 flex items-center justify-between text-xs text-neutral-400 font-mono">
           <div className="flex items-center gap-2">
             <span>↑↓ Navegar</span>
             <span>•</span>

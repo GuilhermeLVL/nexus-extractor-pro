@@ -63,6 +63,74 @@ function sendToActiveTab(message, callback) {
   });
 }
 
+// Tema: Sistema / Escuro / Claro (openspec/changes/ux-phase4-visual-a11y, 1.3).
+// Mesma logica de src/hooks/useNexusTheme.ts: chave nexus_theme em chrome.storage.local, copia em
+// localStorage (nexus_theme_ext) para aplicar antes da resposta assincrona do storage e evitar piscar.
+const NEXUS_THEME_KEY = 'nexus_theme';
+const NEXUS_THEME_LOCAL_KEY = 'nexus_theme_ext';
+const NEXUS_THEME_CHOICES = ['system', 'dark', 'light'];
+const lightQuery = typeof window.matchMedia === 'function' ? window.matchMedia('(prefers-color-scheme: light)') : null;
+let nexusThemeChoice = 'system';
+
+function readCachedThemeChoice() {
+  try {
+    const saved = localStorage.getItem(NEXUS_THEME_LOCAL_KEY);
+    return NEXUS_THEME_CHOICES.includes(saved) ? saved : 'system';
+  } catch {
+    return 'system';
+  }
+}
+
+function applyThemeChoice(choice) {
+  nexusThemeChoice = NEXUS_THEME_CHOICES.includes(choice) ? choice : 'system';
+  const resolved = nexusThemeChoice === 'system' ? (lightQuery && lightQuery.matches ? 'light' : 'dark') : nexusThemeChoice;
+  document.documentElement.setAttribute('data-nx-theme', resolved);
+  document.documentElement.style.colorScheme = resolved;
+  document.querySelectorAll('input[name="nexusTheme"]').forEach((input) => {
+    input.checked = input.value === nexusThemeChoice;
+  });
+  try {
+    localStorage.setItem(NEXUS_THEME_LOCAL_KEY, nexusThemeChoice);
+  } catch {
+    // localStorage indisponivel: o tema vale so nesta abertura
+  }
+}
+
+applyThemeChoice(readCachedThemeChoice());
+
+if (lightQuery) {
+  const onSystemThemeChange = () => {
+    if (nexusThemeChoice === 'system') applyThemeChoice('system');
+  };
+  if (lightQuery.addEventListener) lightQuery.addEventListener('change', onSystemThemeChange);
+}
+
+if (typeof chrome !== 'undefined' && chrome.storage?.local) {
+  chrome.storage.local.get([NEXUS_THEME_KEY], (res) => {
+    if (!chrome.runtime.lastError && NEXUS_THEME_CHOICES.includes(res?.[NEXUS_THEME_KEY])) {
+      applyThemeChoice(res[NEXUS_THEME_KEY]);
+    }
+  });
+  chrome.storage.onChanged?.addListener((changes, area) => {
+    if (area === 'local' && changes[NEXUS_THEME_KEY] && NEXUS_THEME_CHOICES.includes(changes[NEXUS_THEME_KEY].newValue)) {
+      applyThemeChoice(changes[NEXUS_THEME_KEY].newValue);
+    }
+  });
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  document.querySelectorAll('input[name="nexusTheme"]').forEach((input) => {
+    input.checked = input.value === nexusThemeChoice;
+    input.addEventListener('change', () => {
+      if (!input.checked) return;
+      applyThemeChoice(input.value);
+      if (typeof chrome !== 'undefined' && chrome.storage?.local) {
+        chrome.storage.local.set({ [NEXUS_THEME_KEY]: input.value });
+      }
+    });
+  });
+});
+
 document.addEventListener('DOMContentLoaded', () => {
   const masterToggle = document.getElementById('masterToggle');
   const masterCard = document.getElementById('masterCard');

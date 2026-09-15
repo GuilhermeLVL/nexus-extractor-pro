@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
-import { Layers, Download, Compass, Sun, Moon, Menu, X } from 'lucide-react';
+import { Download, Compass, Sun, Moon, Menu, X } from 'lucide-react';
 import { useTheme } from '../context/ThemeContext';
+import { NexusLogo } from './NexusLogo';
 
 interface NavbarProps {
   onScrollTo: (id: string) => void;
@@ -46,7 +47,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           <div className={`w-7 h-7 flex items-center justify-center rounded-lg border transition-all ${
             isDark ? 'bg-neutral-900 border-neutral-700 text-white' : 'bg-neutral-100 border-neutral-300 text-black'
           }`}>
-            <Layers className="w-3.5 h-3.5" />
+            <NexusLogo size={16} />
           </div>
           <div className="flex items-center gap-1.5">
             <span className="font-display font-bold text-sm tracking-tight">

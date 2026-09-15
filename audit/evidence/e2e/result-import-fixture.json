@@ -1,5 +1,5 @@
 {
-  "runAt": "2026-09-15T16:18:04.472Z",
+  "runAt": "2026-09-15T16:55:29.786Z",
   "checks": [
     [
       "1 painel abre as 4 abas de busca",
@@ -45,7 +45,7 @@
     "buttonOnTineye": 1,
     "tineyeButtonText": "2 links enviados para Descobrir origem",
     "importedFromTineye": {
-      "at": 1789489047935,
+      "at": 1789491296681,
       "engine": "tineye",
       "label": "TinEye",
       "links": [

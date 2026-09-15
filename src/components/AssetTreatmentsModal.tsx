@@ -159,7 +159,7 @@ export const AssetTreatmentsModal: React.FC<AssetTreatmentsModalProps> = ({
             <div>
               <div className="flex items-center gap-2">
                 <h3 className="text-sm font-bold text-white">Remover fundo e ajustes</h3>
-                <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-zinc-950 text-zinc-300 border border-zinc-800/60">
+                <span className="px-2 py-0.5 rounded-full text-xs font-bold bg-zinc-950 text-zinc-300 border border-zinc-800/60">
                   No seu navegador
                 </span>
               </div>
@@ -242,7 +242,7 @@ export const AssetTreatmentsModal: React.FC<AssetTreatmentsModalProps> = ({
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 {/* Original Preview */}
                 <div className="flex flex-col gap-1.5">
-                  <span className="text-[11px] font-bold text-neutral-400">Original</span>
+                  <span className="text-xs font-bold text-neutral-400">Original</span>
                   <div className="aspect-square w-full rounded-xl bg-neutral-950 border border-neutral-800 p-2 flex items-center justify-center overflow-hidden">
                     <img src={item.src} alt="Original" className="max-w-full max-h-full object-contain" />
                   </div>
@@ -251,12 +251,12 @@ export const AssetTreatmentsModal: React.FC<AssetTreatmentsModalProps> = ({
                 {/* Processed Transparent Cutout */}
                 <div className="flex flex-col gap-1.5">
                   <div className="flex items-center justify-between">
-                    <span className="text-[11px] font-bold text-zinc-300 flex items-center gap-1">
+                    <span className="text-xs font-bold text-zinc-300 flex items-center gap-1">
                       <Eraser className="w-3 h-3" />
                       Imagem sem fundo (PNG)
                     </span>
                     {isProcessing && (
-                      <span className="text-[10px] text-zinc-300 animate-pulse font-mono">Processando...</span>
+                      <span className="text-xs text-zinc-300 animate-pulse font-mono">Processando...</span>
                     )}
                   </div>
                   <div 
@@ -304,13 +304,13 @@ export const AssetTreatmentsModal: React.FC<AssetTreatmentsModalProps> = ({
 
                 <div className="flex items-center justify-between gap-3 pt-1 border-t border-neutral-800/80">
                   <div className="flex items-center gap-2 text-xs">
-                    <span className="text-neutral-400 text-[11px]">Cor do fundo:</span>
+                    <span className="text-neutral-400 text-xs">Cor do fundo:</span>
                     <button
                       onClick={() => {
                         setCutoutBgType('white');
                         handleProcessCutout(cutoutTolerance, 'white');
                       }}
-                      className={`px-2 py-1 rounded-md text-[11px] font-semibold border ${
+                      className={`px-2 py-1 rounded-md text-xs font-semibold border ${
                         cutoutBgType === 'white' ? 'bg-white text-neutral-950 border-white' : 'bg-neutral-900 text-neutral-300 border-neutral-700'
                       }`}
                     >
@@ -321,7 +321,7 @@ export const AssetTreatmentsModal: React.FC<AssetTreatmentsModalProps> = ({
                         setCutoutBgType('black');
                         handleProcessCutout(cutoutTolerance, 'black');
                       }}
-                      className={`px-2 py-1 rounded-md text-[11px] font-semibold border ${
+                      className={`px-2 py-1 rounded-md text-xs font-semibold border ${
                         cutoutBgType === 'black' ? 'bg-neutral-800 text-white border-neutral-600' : 'bg-neutral-900 text-neutral-300 border-neutral-700'
                       }`}
                     >
@@ -371,7 +371,7 @@ export const AssetTreatmentsModal: React.FC<AssetTreatmentsModalProps> = ({
                     </div>
                     <div className="flex-1 min-w-0">
                       <div className="text-xs font-bold text-white truncate">{fav.name}</div>
-                      <div className="text-[10px] text-neutral-400 font-mono">{fav.size}x{fav.size} px</div>
+                      <div className="text-xs text-neutral-400 font-mono">{fav.size}x{fav.size} px</div>
                     </div>
                     <button aria-label="Baixar este tamanho"
                       onClick={() => triggerDownload(fav.dataUrl, fav.name)}
@@ -391,14 +391,14 @@ export const AssetTreatmentsModal: React.FC<AssetTreatmentsModalProps> = ({
             <div className="space-y-4">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="flex flex-col gap-1.5">
-                  <span className="text-[11px] font-bold text-neutral-400">Original</span>
+                  <span className="text-xs font-bold text-neutral-400">Original</span>
                   <div className="aspect-square w-full rounded-xl bg-neutral-950 border border-neutral-800 p-3 flex items-center justify-center overflow-hidden">
                     <img src={item.src} alt="Logo original" className="max-w-full max-h-full object-contain" />
                   </div>
                 </div>
 
                 <div className="flex flex-col gap-1.5">
-                  <span className="text-[11px] font-bold text-amber-400 flex items-center gap-1">
+                  <span className="text-xs font-bold text-amber-400 flex items-center gap-1">
                     <Moon className="w-3 h-3" />
                     Logo branco
                   </span>
@@ -434,19 +434,19 @@ export const AssetTreatmentsModal: React.FC<AssetTreatmentsModalProps> = ({
             <div className="space-y-4">
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 <div className="p-3.5 rounded-xl bg-neutral-950 border border-neutral-800">
-                  <div className="text-[10px] font-bold text-neutral-500 mb-1">Resolução</div>
+                  <div className="text-xs font-bold text-neutral-500 mb-1">Resolução</div>
                   <div className="text-base font-bold text-emerald-400">
                     {{ '4k': '4K', fhd: 'Full HD', hd: 'HD', standard: 'Padrão', icon: 'Ícone' }[resolutionTier]}
                   </div>
-                  <div className="text-[11px] text-neutral-400 mt-1">{item.width}x{item.height} pixels</div>
+                  <div className="text-xs text-neutral-400 mt-1">{item.width}x{item.height} pixels</div>
                 </div>
 
                 <div className="p-3.5 rounded-xl bg-neutral-950 border border-neutral-800">
-                  <div className="text-[10px] font-bold text-neutral-500 mb-1">Proporção</div>
+                  <div className="text-xs font-bold text-neutral-500 mb-1">Proporção</div>
                   <div className="text-base font-bold text-zinc-300">
                     {{ landscape: 'Paisagem', portrait: 'Retrato', square: 'Quadrado' }[aspectCategory]}
                   </div>
-                  <div className="text-[11px] text-neutral-400 mt-1">{displayRatio}:1 (largura por altura)</div>
+                  <div className="text-xs text-neutral-400 mt-1">{displayRatio}:1 (largura por altura)</div>
                 </div>
 
               </div>

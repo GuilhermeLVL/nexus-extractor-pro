@@ -207,11 +207,11 @@ export const ArtConverterModal: React.FC<ArtConverterModalProps> = ({ item, isOp
             <div>
               <h3 className="text-sm font-bold text-white flex items-center gap-2">
                 <span>Converter e recortar</span>
-                <span className="text-[10px] font-mono px-1.5 py-0.2 rounded bg-neutral-800 text-zinc-300">
+                <span className="text-xs font-mono px-1.5 py-0.2 rounded bg-neutral-800 text-zinc-300">
                   Criação
                 </span>
               </h3>
-              <p className="text-[11px] text-neutral-400">Mude o formato, ajuste a compressão e recorte a imagem. A prévia atualiza na hora.</p>
+              <p className="text-xs text-neutral-400">Mude o formato, ajuste a compressão e recorte a imagem. A prévia atualiza na hora.</p>
             </div>
           </div>
           <button
@@ -244,7 +244,7 @@ export const ArtConverterModal: React.FC<ArtConverterModalProps> = ({ item, isOp
             )}
 
             {/* Live Size & Resolution Badge */}
-            <div className="absolute bottom-3 inset-x-3 flex items-center justify-between px-3 py-1.5 rounded-lg bg-neutral-900/90 backdrop-blur-md border border-neutral-800 text-[11px] font-mono">
+            <div className="absolute bottom-3 inset-x-3 flex items-center justify-between px-3 py-1.5 rounded-lg bg-neutral-900/90 backdrop-blur-md border border-neutral-800 text-xs font-mono">
               <span className="text-neutral-400">
                 Tamanho estimado: <strong className="text-emerald-400">{estimatedSize}</strong>
               </span>
@@ -258,7 +258,7 @@ export const ArtConverterModal: React.FC<ArtConverterModalProps> = ({ item, isOp
           <div className="space-y-4">
             {/* Format Selector */}
             <div className="space-y-1.5">
-              <label className="text-[11px] font-bold text-neutral-300">Formato</label>
+              <label className="text-xs font-bold text-neutral-300">Formato</label>
               <div className="grid grid-cols-3 gap-2">
                 {[
                   { id: 'png', label: 'PNG: mantém a transparência', note: 'Sem perda de qualidade' },
@@ -276,7 +276,7 @@ export const ArtConverterModal: React.FC<ArtConverterModalProps> = ({ item, isOp
                     }`}
                   >
                     <span className="font-bold text-xs uppercase">{fmt.id}</span>
-                    <span className="text-[9px] opacity-60 mt-0.5">{fmt.note}</span>
+                    <span className="text-xs opacity-60 mt-0.5">{fmt.note}</span>
                   </button>
                 ))}
               </div>
@@ -286,7 +286,7 @@ export const ArtConverterModal: React.FC<ArtConverterModalProps> = ({ item, isOp
             <div className="space-y-1.5">
               <div className="flex items-center justify-between">
                 <label
-                  className="text-[11px] font-bold text-neutral-300 flex items-center gap-1.5"
+                  className="text-xs font-bold text-neutral-300 flex items-center gap-1.5"
                   title="Recorta a imagem a partir do centro na proporção escolhida"
                 >
                   <Crop className="w-3.5 h-3.5 text-zinc-300" />
@@ -304,7 +304,7 @@ export const ArtConverterModal: React.FC<ArtConverterModalProps> = ({ item, isOp
                   <button
                     key={ar.id}
                     onClick={() => setAspectRatio(ar.id as any)}
-                    className={`py-1.5 px-1 rounded-lg border text-[10px] font-medium transition-all ${
+                    className={`py-1.5 px-1 rounded-lg border text-xs font-medium transition-all ${
                       aspectRatio === ar.id
                         ? 'bg-neutral-100 text-neutral-950 font-bold border-white shadow-sm'
                         : 'bg-neutral-950 border-neutral-800 text-neutral-400 hover:text-white'
@@ -318,7 +318,7 @@ export const ArtConverterModal: React.FC<ArtConverterModalProps> = ({ item, isOp
 
             {/* Scale Multiplier */}
             <div className="space-y-1.5">
-              <label className="text-[11px] font-bold text-neutral-300 flex items-center gap-1.5">
+              <label className="text-xs font-bold text-neutral-300 flex items-center gap-1.5">
                 <Scaling className="w-3.5 h-3.5 text-zinc-300" />
                 <span>Tamanho final</span>
               </label>
@@ -346,7 +346,7 @@ export const ArtConverterModal: React.FC<ArtConverterModalProps> = ({ item, isOp
             {/* Quality Slider (for JPEG & WebP) */}
             {targetFormat !== 'png' && (
               <div className="p-3 rounded-xl bg-neutral-950 border border-neutral-800 space-y-1.5">
-                <div className="flex justify-between items-center text-[11px]">
+                <div className="flex justify-between items-center text-xs">
                   <span className="font-bold text-neutral-300">Qualidade da compressão</span>
                   <span className="font-mono text-zinc-300">{Math.round(quality * 100)}%</span>
                 </div>
@@ -364,7 +364,7 @@ export const ArtConverterModal: React.FC<ArtConverterModalProps> = ({ item, isOp
 
             {/* Color Palette Extraction */}
             <div className="space-y-1.5">
-              <label className="text-[11px] font-bold text-neutral-300 flex items-center gap-1.5">
+              <label className="text-xs font-bold text-neutral-300 flex items-center gap-1.5">
                 <Palette className="w-3.5 h-3.5 text-zinc-300" />
                 <span>Paleta de cores (clique para copiar)</span>
               </label>
@@ -390,7 +390,7 @@ export const ArtConverterModal: React.FC<ArtConverterModalProps> = ({ item, isOp
 
         {/* Footer */}
         <div className="px-5 py-3.5 bg-neutral-950 border-t border-neutral-800 flex items-center justify-between">
-          <div className="text-[11px] text-neutral-400">
+          <div className="text-xs text-neutral-400">
             Arquivo final: <strong className="text-white uppercase">{targetFormat}</strong> ({estimatedSize})
           </div>
 

@@ -1,5 +1,5 @@
 {
-  "runAt": "2026-09-15T16:20:13.112Z",
+  "runAt": "2026-09-15T16:55:51.923Z",
   "checks": [
     [
       "1 HUD aparece no video",
@@ -32,10 +32,10 @@
   ],
   "details": {
     "before": {
-      "t": 1.131149,
-      "duration": 2.909
+      "t": 1.129739,
+      "duration": 2.914
     },
-    "after": 1.164482,
+    "after": 1.163072,
     "width": 640,
     "height": 360,
     "statusText": "Quadro 640x360 salvo",
@@ -48,6 +48,6 @@
       "title": "Video de outra origem sem CORS: o boost silenciaria o audio",
       "ariaLabel": "Aumentar volume indisponível: Video de outra origem sem CORS: o boost silenciaria o audio"
     },
-    "webmBytes": 154646
+    "webmBytes": 161590
   }
 }

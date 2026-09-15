@@ -65,7 +65,7 @@ export const useOverlays = (): OverlayApi => useContext(OverlayContext);
 
 const OverlayLoading: React.FC = () => (
   <div
-    className="fixed bottom-4 left-1/2 -translate-x-1/2 z-[10000] px-3 py-1.5 rounded-md bg-zinc-900/90 border border-zinc-800 text-[11px] text-zinc-400 pointer-events-none"
+    className="fixed bottom-4 left-1/2 -translate-x-1/2 z-[10000] px-3 py-1.5 rounded-md bg-zinc-900/90 border border-zinc-800 text-xs text-zinc-400 pointer-events-none"
     role="status"
     aria-live="polite"
   >
