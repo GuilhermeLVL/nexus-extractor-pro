@@ -1,9 +1,9 @@
 {
-  "runAt": "2026-09-15T00:29:56.175Z",
+  "runAt": "2026-09-15T02:08:24.635Z",
   "server": {
     "status": "ok",
     "version": "8.3.0",
-    "timestamp": "2026-09-15T00:27:58.762Z",
+    "timestamp": "2026-09-15T02:05:17.132Z",
     "aiEnabled": false,
     "model": "gemini-2.5-flash"
   },
@@ -15,7 +15,7 @@
         "httpStatus": 200,
         "finalUrl": "https://pt.wikipedia.org/wiki/Biblioteca_Nacional_do_Brasil",
         "pageTitle": "Biblioteca Nacional do Brasil – Wikipédia, a enciclopédia livre",
-        "tabId": 847426593,
+        "tabId": 1260770146,
         "dockInjected": true,
         "badgeMediaCount": "25",
         "captureToast": "Conteudo capturado com sucesso (105 paragrafos).",
@@ -50,15 +50,35 @@
       "warnings": []
     },
     {
+      "site": "reddit",
+      "url": "https://www.reddit.com/r/EarthPorn/",
+      "steps": {
+        "httpStatus": 200,
+        "finalUrl": "https://www.reddit.com/r/EarthPorn/?solution=6e159ff1d8e9f45f6e159ff1d8e9f45f&js_challenge=1&jsc_token=7afd7253fec22262ff1c52b1703fe9ec4ef585ec73c79a41c9a0bd004e472f3c&jsc_orig_r=",
+        "pageTitle": "",
+        "tabId": 1260770148,
+        "dockInjected": true,
+        "badgeMediaCount": "1",
+        "captureToast": "Captura vazia: A pagina parece ser uma verificacao anti-robo ou exige login: nenhum texto legivel foi encontrado.",
+        "captureOk": false,
+        "imageUnderTest": null
+      },
+      "errors": [],
+      "warnings": [
+        "Captura vazia com motivo explicito: Captura vazia: A pagina parece ser uma verificacao anti-robo ou exige login: nenhum texto legivel foi encontrado.",
+        "Nenhuma imagem http(s) >= 100px encontrada para testar dossie de imagem e Lens"
+      ]
+    },
+    {
       "site": "youtube",
       "url": "https://www.youtube.com/watch?v=jNQXAC9IVRw",
       "steps": {
         "httpStatus": 200,
         "finalUrl": "https://www.youtube.com/watch?v=jNQXAC9IVRw",
         "pageTitle": "Me at the zoo - YouTube",
-        "tabId": 847426595,
+        "tabId": 1260770150,
         "dockInjected": true,
-        "badgeMediaCount": "24",
+        "badgeMediaCount": "25",
         "captureToast": "Conteudo capturado com sucesso (5 paragrafos).",
         "captureOk": true,
         "capturePreview": "Titulo do Video: Me at the zoo Canal: jawed Transmissao / Data: 23 de abr. de 2005 Reprodutor 1: Resolucao 320x240 Descricao: Microplastics are accumulating in human brains at an alarming ratehttps://",
@@ -66,7 +86,7 @@
         "summaryToast": "Falha ao resumir: Nenhuma IA disponivel para \"summarize\". Local: unavailable. Servidor: sem GEMINI_API_KEY.",
         "summaryCounter": "RESUMOS PRODUZIDOS (0)",
         "summaryHonest": true,
-        "imageUnderTest": "https://i.ytimg.com/vi/s8A7ujTNgHo/hqdefault.jpg?sqp=-oaymwEnCNACELwBSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLCdIYOAqXDRLz5je-5L8-Rf4RObsw",
+        "imageUnderTest": "https://i.ytimg.com/vi/OaA4hlyiUkc/hqdefault.jpg?sqp=-oaymwEnCNACELwBSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLBuo5jXjwH_k4yD24Gg3BDmETh6EQ",
         "imageDossier": {
           "opened": true,
           "outcome": "dossier",
@@ -76,7 +96,7 @@
           "imageHasOwnText": false,
           "pageTitleWarning": true,
           "reverseTabClicked": true,
-          "pHash": "a6e4b512627eca8b",
+          "pHash": "a5d627762b7138a4",
           "pHashValid": true
         },
         "lens": {
@@ -97,12 +117,12 @@
         "httpStatus": 200,
         "finalUrl": "https://x.com/NASA",
         "pageTitle": "NASA (@NASA) / X",
-        "tabId": 847426597,
+        "tabId": 1260770152,
         "dockInjected": true,
         "badgeMediaCount": "10",
         "captureToast": "Conteudo capturado com sucesso (5 paragrafos).",
         "captureOk": true,
-        "capturePreview": "NASA @NASA 6h Welcome to the Artemis Accords, Djibouti 🇩🇯 Djibouti has joined 71 other nations that have committed to a safe and peaceful exploration of space: go.nasa.gov/4dvXZXN 53 103 931 386 mil",
+        "capturePreview": "NASA @NASA 8h Welcome to the Artemis Accords, Djibouti 🇩🇯 Djibouti has joined 71 other nations that have committed to a safe and peaceful exploration of space: go.nasa.gov/4dvXZXN 61 122 1 mil 435 m",
         "captureIsPanelText": false,
         "summaryToast": "Falha ao resumir: Nenhuma IA disponivel para \"summarize\". Local: unavailable. Servidor: sem GEMINI_API_KEY.",
         "summaryCounter": "RESUMOS PRODUZIDOS (0)",
@@ -130,6 +150,47 @@
       },
       "errors": [],
       "warnings": []
+    },
+    {
+      "site": "pinterest",
+      "url": "https://br.pinterest.com/ideas/",
+      "steps": {
+        "httpStatus": 200,
+        "finalUrl": "https://br.pinterest.com/ideas/",
+        "pageTitle": "Explore o melhor do Pinterest",
+        "tabId": 1260770154,
+        "dockInjected": true,
+        "badgeMediaCount": "19",
+        "captureToast": "Conteudo capturado com sucesso (1 paragrafos).",
+        "captureOk": true,
+        "capturePreview": "Explore o melhor do Pinterest...",
+        "captureIsPanelText": false,
+        "summaryToast": "Falha ao resumir: Nenhuma IA disponivel para \"summarize\". Local: unavailable. Servidor: sem GEMINI_API_KEY.",
+        "summaryCounter": "RESUMOS PRODUZIDOS (0)",
+        "summaryHonest": true,
+        "imageUnderTest": "https://i.pinimg.com/474x/f4/3f/d3/f43fd3ec3c541c4a8f8fba8aa7f7aebd.jpg",
+        "imageDossier": {
+          "opened": true,
+          "outcome": "dossier",
+          "entity": "Explore o melhor do Pinterest",
+          "aiLabel": "Somente evidencias (sem IA)",
+          "fabricationMarkerFound": false,
+          "imageHasOwnText": false,
+          "pageTitleWarning": true,
+          "reverseTabClicked": true,
+          "pHash": "8f93b2c96862f19c",
+          "pHashValid": true
+        },
+        "lens": {
+          "activated": true,
+          "actionsVisible": true,
+          "panelText": "Nenhum modelo de IA foi usado nesta resposta.\nENTIDADE\nExplore o melhor do Pinterest\nNenhum contexto verificavel alem do titulo informado.\nLinha do Tempo\nPagina de origem: Encontrada em br.pinterest.com — URL: https://br.pinterest.com/ideas/\nPresença em Plataformas\nGoogle — Link de busca; resultados",
+          "finished": true,
+          "fabricationMarkerFound": false
+        }
+      },
+      "errors": [],
+      "warnings": []
     }
   ],
   "uploadSearch": {
@@ -138,7 +199,7 @@
       "tineye": {
         "finalUrl": "https://tineye.com/",
         "stored": {
-          "at": 1789432139744,
+          "at": 1789438047659,
           "status": "blocked-by-challenge",
           "url": "https://tineye.com/"
         },
@@ -147,9 +208,9 @@
         "title": "Um momento…"
       },
       "baidu": {
-        "finalUrl": "https://graph.baidu.com/s?card_key=&entrance=GENERAL&extUiData%5BisLogoShow%5D=1&f=all&isLogoShow=1&session_id=17864258159077170150&sign=126993b2e79c098fc570a01789432012&tpl_from=pc",
+        "finalUrl": "https://graph.baidu.com/s?card_key=&entrance=GENERAL&extUiData%5BisLogoShow%5D=1&f=all&isLogoShow=1&session_id=2590564363460209382&sign=126bc3b2e79c098fc570a01789437926&tpl_from=pc",
         "stored": {
-          "at": 1789432132419,
+          "at": 1789438046118,
           "fileBytes": 44419,
           "fileName": "nexus_busca_reversa.jpg",
           "status": "injected",
@@ -162,7 +223,7 @@
       "lenso": {
         "finalUrl": "https://lenso.ai/",
         "stored": {
-          "at": 1789432139662,
+          "at": 1789438047759,
           "status": "blocked-by-challenge",
           "url": "https://lenso.ai/"
         },

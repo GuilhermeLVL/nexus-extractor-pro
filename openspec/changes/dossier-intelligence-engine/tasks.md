@@ -23,7 +23,7 @@
 
 ## 5. Interface do Usuário (Extensão e Modal)
 
-- [ ] 5.1 Atualizar `src/components/dossier/DossierSidePanel.tsx` para exibir a linha do tempo cronológica de proveniência, links com bullet points e alternador de ordenação (Cronológica vs Relevância) — _reaberta em 2026-09-14: arquivo não foi alterado pela change_
+- [x] 5.1 Atualizar `src/components/dossier/DossierSidePanel.tsx` para exibir a linha do tempo cronológica de proveniência, links com bullet points e alternador de ordenação (Cronológica vs Relevância) — _entregue pela change dossier-v2-completion (seção Proveniência com DossierV2View); E2E em tests/e2e/ui-flows-fixture.mjs check 3_
 - [x] 5.2 Atualizar `src/components/NexusUnifiedDossierModal.tsx` para apresentar o novo formato do Dossiê v2 com mapa de aparições e avisos de integridade
 
 ## 6. Validação e Testes

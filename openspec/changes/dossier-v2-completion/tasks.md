@@ -8,8 +8,8 @@
 
 - [x] 2.1 Componentes compartilhados em `src/components/dossier/v2/DossierV2View.tsx` (origem, linha do tempo, aparições com ordenação no cliente, limitações, cópia em Markdown)
 - [x] 2.2 Modal usa o componente na aba Busca Reversa e exibe `dossierV2` da geração na aba Dossiê (`data-testid="dossier-tab-v2"`)
-- [ ] 2.3 Painel lateral: rastrear proveniência, linha do tempo e ordenação; bloqueio em privacidade local (código pronto; falta a verificação E2E na validação final)
-- [ ] 2.4 Lens exibe limitações `{field, reason}` (código pronto; falta a verificação E2E na validação final)
+- [x] 2.3 Painel lateral: rastrear proveniência, linha do tempo e ordenação; bloqueio em privacidade local (E2E: `tests/e2e/ui-flows-fixture.mjs` checks 3 e 4)
+- [x] 2.4 Lens exibe limitações `{field, reason}` (E2E: `tests/e2e/ui-flows-fixture.mjs` check 5, seção Informações não disponíveis com knowledge/comments/sentiment)
 
 ## 3. Verificação
 
