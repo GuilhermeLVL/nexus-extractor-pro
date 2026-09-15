@@ -20,12 +20,7 @@ import { hostTargetOrigin } from '../extension/hostMessaging';
 const loadHls = (): Promise<typeof Hls> => import('hls.js').then((m) => m.default);
 const loadJSZip = () => import('jszip').then((m) => m.default);
 
-const NexusUnifiedDossierModal = React.lazy(() =>
-  import('./NexusUnifiedDossierModal').then((m) => ({ default: m.NexusUnifiedDossierModal }))
-);
-const UnifiedInspectorSheet = React.lazy(() =>
-  import('./UnifiedInspectorSheet').then((m) => ({ default: m.UnifiedInspectorSheet }))
-);
+import { useOverlays } from './overlays/OverlayProvider';
 const KnowledgeQuotesModal = React.lazy(() =>
   import('./KnowledgeQuotesModal').then((m) => ({ default: m.KnowledgeQuotesModal }))
 );
@@ -375,7 +370,6 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
   const [selectedIds, setSelectedIds] = useState<Set<number>>(new Set());
   const [showSettings, setShowSettings] = useState<boolean>(false);
   const [settingsTab, setSettingsTab] = useState<'config' | 'diagnostic'>('config');
-  const [activeReverseSearchMedia, setActiveReverseSearchMedia] = useState<MediaItem | null>(null);
   const [reverseSearchInitialCategory, setReverseSearchInitialCategory] = useState<'all' | 'web' | 'video' | 'facial' | 'art' | 'community' | 'archive' | 'forensic'>('all');
   const [showDevExportMenu, setShowDevExportMenu] = useState<boolean>(false);
 
@@ -458,11 +452,23 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
   });
 
   // Unified Inspector & Command Palette State (Linear / Raycast Pattern)
-  const [activeInspectorItem, setActiveInspectorItem] = useState<MediaItem | null>(null);
+  // Dossie e inspector vivem no host unico (src/components/overlays/OverlayProvider.tsx)
+  const overlays = useOverlays();
+  const openInspectorFor = (target: MediaItem) =>
+    overlays.openInspector({
+      item: target,
+      workspace,
+      onWorkspaceChange,
+      onDownload: handleDirectDownload,
+      onAnalyzeAI: handleAnalyzeAI,
+      onTriggerPiP,
+      onOpenKnowledgeModal: () => {
+        setQuotesMedia(target);
+        setIsQuotesOpen(true);
+      },
+    });
   const [isCommandPaletteOpen, setIsCommandPaletteOpen] = useState<boolean>(false);
   // Sheets/modais lazy: montados a partir da primeira abertura e mantidos montados depois.
-  const inspectorEverOpenedRef = useRef<boolean>(false);
-  if (activeInspectorItem) inspectorEverOpenedRef.current = true;
   const commandPaletteEverOpenedRef = useRef<boolean>(false);
   if (isCommandPaletteOpen) commandPaletteEverOpenedRef.current = true;
   // Busca de citacoes: antes o modal nunca era renderizado e os atalhos abriam o inspector (B1)
@@ -509,7 +515,7 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
       if (event.data && event.data.type === 'NEXUS_CAPTURE_QUOTE') {
         onWorkspaceChange('researcher');
         if (mediaList && mediaList.length > 0) {
-          setActiveInspectorItem(mediaList[0]);
+          openInspectorFor(mediaList[0]);
         }
       }
     };
@@ -1679,7 +1685,7 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
                             onClick={(e) => {
                               e.stopPropagation();
                               onWorkspaceChange('artist');
-                              setActiveInspectorItem(item);
+                              openInspectorFor(item);
                             }}
                             className="absolute top-2.5 right-10 w-6 h-6 rounded-full bg-black/60 hover:bg-white hover:text-black text-zinc-300 border border-white/20 backdrop-blur-md flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all z-20 cursor-pointer shadow-md"
                             title="Tratativas & Conversões Pro (Inspector Artista)"
@@ -1878,7 +1884,7 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
                               <button aria-label="Tratativas & Conversões Pro (Inspector Artista)"
                                 onClick={() => {
                                   onWorkspaceChange('artist');
-                                  setActiveInspectorItem(item);
+                                  openInspectorFor(item);
                                 }}
                                 className="p-1.5 rounded hover:bg-neutral-800 text-zinc-300 hover:text-zinc-200"
                                 title="Tratativas & Conversões Pro (Inspector Artista)"
@@ -1890,7 +1896,7 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
                               <button aria-label="Otimizar / Converter WebP & Crop"
                                 onClick={() => {
                                   onWorkspaceChange('artist');
-                                  setActiveInspectorItem(item);
+                                  openInspectorFor(item);
                                 }}
                                 className="p-1.5 rounded hover:bg-neutral-800 text-zinc-300 hover:text-zinc-200"
                                 title="Otimizar / Converter WebP & Crop"
@@ -1902,7 +1908,7 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
                               <button aria-label="Dev Tools (HTML, CSS, Base64, Fetchers)"
                                 onClick={() => {
                                   onWorkspaceChange('dev');
-                                  setActiveInspectorItem(item);
+                                  openInspectorFor(item);
                                 }}
                                 className="p-1.5 rounded hover:bg-neutral-800 text-zinc-300 hover:text-zinc-200"
                                 title="Dev Tools (HTML, CSS, Base64, Fetchers)"
@@ -1914,7 +1920,7 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
                               <button aria-label={item.type === 'video' || item.type === 'hls' ? "Busca Reversa por Frames de Vídeo (Keyframe OSINT)" : "Metabusca Reversa & Dossiê Forense"}
                                 onClick={() => {
                                   setReverseSearchInitialCategory('all');
-                                  setActiveReverseSearchMedia(item);
+                                  overlays.openDossier({ item, initialTab: 'reverse-search' });
                                 }}
                                 className="p-1.5 rounded hover:bg-neutral-800 text-zinc-300 hover:text-zinc-200"
                                 title={item.type === 'video' || item.type === 'hls' ? "Busca Reversa por Frames de Vídeo (Keyframe OSINT)" : "Metabusca Reversa & Dossiê Forense"}
@@ -1927,7 +1933,7 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
                               <button aria-label="Pesquisa Forense & Metadados Estruturados"
                                 onClick={() => {
                                   onWorkspaceChange('researcher');
-                                  setActiveInspectorItem(item);
+                                  openInspectorFor(item);
                                 }}
                                 className="p-1.5 rounded hover:bg-neutral-800 text-amber-400 hover:text-amber-300"
                                 title="Pesquisa Forense & Metadados Estruturados"
@@ -1940,7 +1946,7 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
                               <button aria-label="Biometria Facial & Identidade OSINT (I-XRAY Engine)"
                                 onClick={() => {
                                   setReverseSearchInitialCategory('facial');
-                                  setActiveReverseSearchMedia(item);
+                                  overlays.openDossier({ item, initialTab: 'reverse-search' });
                                 }}
                                 className="p-1.5 rounded hover:bg-neutral-800 text-neutral-400 hover:text-zinc-200"
                                 title="Biometria Facial & Identidade OSINT (I-XRAY Engine)"
@@ -2175,7 +2181,7 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
                         onClick={(e) => {
                           e.stopPropagation();
                           onWorkspaceChange('researcher');
-                          setActiveInspectorItem(item);
+                          openInspectorFor(item);
                         }}
                         className="w-9 h-9 rounded-full bg-neutral-900/80 hover:bg-neutral-800 border border-neutral-700 text-amber-400 flex items-center justify-center shadow-sm transition-transform hover:scale-105"
                         title="Pesquisa Forense & Metadados Estruturados"
@@ -2867,38 +2873,7 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
           </div>
         )}
 
-        {/* 6. Multi-Engine Reverse Search & Forensic Dossier Modal */}
-        {activeReverseSearchMedia && (
-          <React.Suspense fallback={<DockLazyLoading />}>
-            <NexusUnifiedDossierModal
-              item={activeReverseSearchMedia}
-              isOpen={true}
-              onClose={() => setActiveReverseSearchMedia(null)}
-              initialTab="reverse-search"
-            />
-          </React.Suspense>
-        )}
-
-        {/* 7. Unified Inspector Sheet (Raycast / Linear Sheet) */}
-        {/* Montado apenas a partir da primeira abertura (chunk sob demanda); depois permanece montado. */}
-        {inspectorEverOpenedRef.current && (
-          <React.Suspense fallback={activeInspectorItem ? <DockLazyLoading /> : null}>
-            <UnifiedInspectorSheet
-              item={activeInspectorItem}
-              isOpen={Boolean(activeInspectorItem)}
-              onClose={() => setActiveInspectorItem(null)}
-              workspace={workspace}
-              onWorkspaceChange={onWorkspaceChange}
-              onDownload={handleDirectDownload}
-              onAnalyzeAI={handleAnalyzeAI}
-              onTriggerPiP={onTriggerPiP}
-              onOpenKnowledgeModal={() => {
-                setQuotesMedia(activeInspectorItem);
-                setIsQuotesOpen(true);
-              }}
-            />
-          </React.Suspense>
-        )}
+        {/* 6-7. Dossie e Inspector: renderizados uma unica vez pelo OverlayProvider */}
 
         {/* 8. Command Palette Modal (⌘K / Ctrl+K) */}
         {commandPaletteEverOpenedRef.current && (

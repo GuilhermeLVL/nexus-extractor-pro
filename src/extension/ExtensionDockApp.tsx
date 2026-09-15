@@ -14,9 +14,7 @@ const ArtStudioModal = lazy(() =>
 const DossierSidePanel = lazy(() =>
   import('../components/dossier/DossierSidePanel').then((m) => ({ default: m.DossierSidePanel }))
 );
-const NexusUnifiedDossierModal = lazy(() =>
-  import('../components/NexusUnifiedDossierModal').then((m) => ({ default: m.NexusUnifiedDossierModal }))
-);
+import { useOverlays } from '../components/overlays/OverlayProvider';
 
 const PanelLoading: React.FC = () => (
   <div className="p-6 text-xs text-[#a1a1aa]" role="status" aria-live="polite">
@@ -40,8 +38,10 @@ const isStandaloneSidePanel = typeof window !== 'undefined' && window.parent ===
 
 export const ExtensionDockApp: React.FC = () => {
   const [activeView, setActiveView] = useState<'extractor' | 'dossier'>(isStandaloneSidePanel ? 'dossier' : 'extractor');
-  // Imagem enviada pelo menu de contexto "Inspecionar Dossie" (abre o dossie de imagem).
-  const [dossierItem, setDossierItem] = useState<MediaItem | null>(null);
+  // Imagem enviada pelo menu de contexto "Inspecionar Dossie": abre o dossie no host unico de overlays.
+  const overlays = useOverlays();
+  const overlaysRef = useRef(overlays);
+  overlaysRef.current = overlays;
   // Texto enviado pelo menu de contexto (vira captura "selecao" no painel de dossie).
   const [selectedText, setSelectedText] = useState<{ text: string; nonce: number } | null>(null);
   const [mediaList, setMediaList] = useState<MediaItem[]>([]);
@@ -203,7 +203,7 @@ function deduplicateMediaList(items: MediaItem[]): MediaItem[] {
         case 'NEXUS_OPEN_DOSSIER_DIRECT':
           setIsOpen(true);
           if (data.item && typeof data.item === 'object' && (data.item.src || data.item.thumbSrc)) {
-            setDossierItem(data.item as MediaItem);
+            overlaysRef.current.openDossier({ item: data.item as MediaItem, initialTab: 'dossier' });
           } else {
             setActiveView('dossier');
           }
@@ -442,18 +442,6 @@ function deduplicateMediaList(items: MediaItem[]): MediaItem[] {
             onPeek={handlePeek}
             onTriggerPiP={handleTriggerPiP}
             onSyncPlay={handleSyncPlay}
-          />
-        </Suspense>
-      )}
-
-      {/* Dossie de imagem aberto pelo menu de contexto */}
-      {dossierItem && (
-        <Suspense fallback={<OverlayLoading />}>
-          <NexusUnifiedDossierModal
-            isOpen={true}
-            item={dossierItem}
-            initialTab="dossier"
-            onClose={() => setDossierItem(null)}
           />
         </Suspense>
       )}

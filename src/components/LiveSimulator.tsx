@@ -5,7 +5,7 @@ import { NexusExtractorDock } from './NexusExtractorDock';
 import { LightboxModal } from './LightboxModal';
 import { InlineMediaAccordion } from './InlineMediaAccordion';
 import { NexusLensOverlay } from './NexusLensOverlay';
-import { NexusUnifiedDossierModal } from './NexusUnifiedDossierModal';
+import { useOverlays } from './overlays/OverlayProvider';
 import { 
   RotateCw, Shield, Layers, Play, CheckCircle2, 
   ArrowDown, Eye, Crop, Target, RotateCcw, SlidersHorizontal, 
@@ -50,8 +50,7 @@ export const LiveSimulator: React.FC = () => {
 
   // Nexus Lens Screen Snip & Origin Dossier State
   const [lensOpen, setLensOpen] = useState<boolean>(false);
-  const [dossierOpen, setDossierOpen] = useState<boolean>(false);
-  const [dossierTarget, setDossierTarget] = useState<{ url: string; dims: string } | null>(null);
+  const overlays = useOverlays();
 
   const showNotification = (msg: string) => {
     setActionNotice(msg);
@@ -59,8 +58,11 @@ export const LiveSimulator: React.FC = () => {
   };
 
   const handleLaunchDossier = (croppedDataUrl: string, dims: string) => {
-    setDossierTarget({ url: croppedDataUrl, dims });
-    setDossierOpen(true);
+    overlays.openDossier({
+      croppedImageUrl: croppedDataUrl,
+      dimensions: dims,
+      contextTitle: activeSite.posts.find((p) => p.id === 'post-re-dlss')?.caption || activeSite.posts[0]?.caption || 'Comparativo Visual',
+    });
     setLensOpen(false);
     showNotification('Recorte capturado e laudo probatório gerado.');
   };
@@ -981,16 +983,6 @@ export const LiveSimulator: React.FC = () => {
         />
 
         {/* Nexus Unified Dossier & Reverse Search Modal */}
-        <NexusUnifiedDossierModal
-          isOpen={dossierOpen}
-          croppedImageUrl={dossierTarget?.url || null}
-          dimensions={dossierTarget?.dims}
-          contextTitle={activeSite.posts.find(p => p.id === 'post-re-dlss')?.caption || activeSite.posts[0]?.caption || 'Comparativo Visual'}
-          onClose={() => {
-            setDossierOpen(false);
-            setDossierTarget(null);
-          }}
-        />
       </div>
     </section>
   );

@@ -11,12 +11,7 @@ import { UniversalVideoController } from './UniversalVideoController';
 
 // Code-splitting: sub-modais do Lightbox e hls.js viram chunks sob demanda.
 const loadHls = (): Promise<typeof Hls> => import('hls.js').then((m) => m.default);
-const UnifiedInspectorSheet = lazy(() =>
-  import('./UnifiedInspectorSheet').then((m) => ({ default: m.UnifiedInspectorSheet }))
-);
-const NexusUnifiedDossierModal = lazy(() =>
-  import('./NexusUnifiedDossierModal').then((m) => ({ default: m.NexusUnifiedDossierModal }))
-);
+import { useOverlays } from './overlays/OverlayProvider';
 const ArtStudioModal = lazy(() => import('./ArtStudioModal').then((m) => ({ default: m.ArtStudioModal })));
 const ArtConverterModal = lazy(() =>
   import('./ArtConverterModal').then((m) => ({ default: m.ArtConverterModal }))
@@ -81,13 +76,12 @@ export const LightboxModal: React.FC<LightboxModalProps> = ({
   const [imgError, setImgError] = useState<boolean>(false);
   const [playbackSpeed, setPlaybackSpeed] = useState<number>(1);
   const [capturedFrameSuccess, setCapturedFrameSuccess] = useState<boolean>(false);
-  const [inspectorWorkspace, setInspectorWorkspace] = useState<'user' | 'artist' | 'dev' | 'researcher' | null>(null);
+  // Dossie e inspector no host unico de overlays (antes o Lightbox montava copias proprias)
+  const overlays = useOverlays();
   const [showArtStudio, setShowArtStudio] = useState<boolean>(false);
   const [showConverter, setShowConverter] = useState<boolean>(false);
   const [showDevTools, setShowDevTools] = useState<boolean>(false);
   const [showAssetTreatmentsModal, setShowAssetTreatmentsModal] = useState<boolean>(false);
-  const [showReverseSearch, setShowReverseSearch] = useState<boolean>(false);
-  const [reverseSearchInitialTab, setReverseSearchInitialTab] = useState<'reverse-search' | 'dossier' | 'community'>('reverse-search');
   const [reverseSearchCategory, setReverseSearchCategory] = useState<'all' | 'web' | 'video' | 'facial' | 'art' | 'community' | 'archive' | 'forensic'>('all');
   const [showToolsMenu, setShowToolsMenu] = useState<boolean>(false);
   const [toolsMenuAlign, setToolsMenuAlign] = useState<'left' | 'right'>('right');
@@ -418,12 +412,12 @@ export const LightboxModal: React.FC<LightboxModalProps> = ({
           setShowAssetTreatmentsModal(false);
           return;
         }
-        if (inspectorWorkspace) {
-          setInspectorWorkspace(null);
+        if (overlays.isInspectorOpen) {
+          overlays.closeInspector();
           return;
         }
-        if (showReverseSearch) {
-          setShowReverseSearch(false);
+        if (overlays.isDossierOpen) {
+          overlays.closeDossier();
           return;
         }
         if (showToolsMenu) {
@@ -436,7 +430,7 @@ export const LightboxModal: React.FC<LightboxModalProps> = ({
 
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [isOpen, onNavigate, onClose, showArtStudio, showConverter, showDevTools, showAssetTreatmentsModal, inspectorWorkspace, showReverseSearch, showToolsMenu]);
+  }, [isOpen, onNavigate, onClose, showArtStudio, showConverter, showDevTools, showAssetTreatmentsModal, overlays, showToolsMenu]);
 
   // Extração Cromática Real e Resiliente de Paleta Dominante
   useEffect(() => {
@@ -1115,8 +1109,7 @@ export const LightboxModal: React.FC<LightboxModalProps> = ({
                     <button
                       onClick={() => {
                         setReverseSearchCategory('all');
-                        setReverseSearchInitialTab('reverse-search');
-                        setShowReverseSearch(true);
+                        overlays.openDossier({ item, initialTab: 'reverse-search' });
                         setShowToolsMenu(false);
                       }}
                       className="w-full px-2.5 py-2 rounded-xl text-left text-xs font-medium text-neutral-200 hover:bg-neutral-800 hover:text-white flex items-center gap-2.5 transition-colors cursor-pointer"
@@ -1186,7 +1179,12 @@ export const LightboxModal: React.FC<LightboxModalProps> = ({
 
                     <button
                       onClick={() => {
-                        setInspectorWorkspace(item.type === 'img' ? 'artist' : 'dev');
+                        overlays.openInspector({
+                          item,
+                          workspace: item.type === 'img' ? 'artist' : 'dev',
+                          onWorkspaceChange,
+                          onDownload,
+                        });
                         setShowToolsMenu(false);
                       }}
                       className="w-full px-2.5 py-2 rounded-xl text-left text-xs font-medium text-neutral-200 hover:bg-neutral-800 hover:text-white flex items-center gap-2.5 transition-colors cursor-pointer"
@@ -1286,31 +1284,7 @@ export const LightboxModal: React.FC<LightboxModalProps> = ({
 
         </div>
       </div>
-      {/* Unified Inspector Sheet */}
-      <Suspense fallback={inspectorWorkspace ? <LightboxLazyLoading /> : null}>
-        <UnifiedInspectorSheet
-          item={item}
-          isOpen={Boolean(inspectorWorkspace)}
-          onClose={() => setInspectorWorkspace(null)}
-          workspace={inspectorWorkspace || 'user'}
-          onWorkspaceChange={(ws) => {
-            setInspectorWorkspace(ws);
-            if (onWorkspaceChange) onWorkspaceChange(ws);
-          }}
-          onDownload={onDownload}
-        />
-      </Suspense>
-
-      {showReverseSearch && (
-        <Suspense fallback={<LightboxLazyLoading />}>
-          <NexusUnifiedDossierModal
-            item={item}
-            isOpen={true}
-            onClose={() => setShowReverseSearch(false)}
-            initialTab={reverseSearchInitialTab}
-          />
-        </Suspense>
-      )}
+      {/* Dossie e Inspector: renderizados pelo OverlayProvider */}
 
       {showConverter && (
         <Suspense fallback={<LightboxLazyLoading />}>

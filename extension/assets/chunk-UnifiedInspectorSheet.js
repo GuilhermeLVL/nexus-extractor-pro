@@ -1,4 +1,4 @@
-import{c as _,_ as ge,w as we,x as je,y as ve,z as Ne,r as c,B as ye,G as Ce,H as ke,I as Se,j as e,X as De,D as $,E as g,M as ie,i as I,h as Ae,C as N,J as ce,m as w,l as de,L as Pe,K as ze,S as Ee,F as Te,N as $e}from"./dock.js";import{g as Ie,n as Re}from"./chunk-BrowserAIProvider.js";import{C as _e}from"./chunk-cpu.js";import{M as xe}from"./chunk-message-square.js";import{S as Be}from"./chunk-shield.js";import{B as Le}from"./chunk-book-open.js";import{Q as Ue}from"./chunk-quote.js";/**
+import{c as _,_ as ge,x as we,y as je,z as ve,B as Ne,r as c,G as ye,H as Ce,I as ke,J as Se,j as e,X as De,D as $,E as g,M as ie,i as I,h as Ae,C as N,K as ce,m as w,l as de,L as Pe,N as ze,S as Ee,F as Te,O as $e}from"./dock.js";import{g as Ie,n as Re}from"./chunk-BrowserAIProvider.js";import{C as _e}from"./chunk-cpu.js";import{M as xe}from"./chunk-message-square.js";import{S as Be}from"./chunk-shield.js";import{B as Le}from"./chunk-book-open.js";import{Q as Ue}from"./chunk-quote.js";/**
  * @license lucide-react v0.546.0 - ISC
  *
  * This source code is licensed under the ISC license.
