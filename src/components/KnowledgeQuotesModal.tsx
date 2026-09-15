@@ -576,11 +576,8 @@ export const KnowledgeQuotesModal: React.FC<KnowledgeQuotesModalProps> = ({
 
         {/* Footer */}
         <div className="p-3 border-t border-slate-800 bg-slate-950/90 flex items-center justify-between text-xs text-slate-400 font-mono">
-          <div className="flex items-center gap-2">
-            <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-            <span>Ontologia Wikidata Q-ID: {authorProfile?.wikidataId || 'Q2054'}</span>
-          </div>
-          <span>Padrão NBR 6023:2018 Validado</span>
+          {/* Q-ID fixo e selo "NBR validado" removidos: nao eram verificados (openspec/changes/ux-phase1-honest-main-path) */}
+          <span>{authorProfile?.wikidataId ? `Autor no Wikidata: ${authorProfile.wikidataId}` : 'Autor não identificado no Wikidata'}</span>
         </div>
       </div>
     </div>

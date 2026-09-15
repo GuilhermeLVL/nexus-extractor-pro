@@ -348,16 +348,6 @@ export const UniversalVideoController: React.FC<UniversalVideoControllerProps> =
       </div>
 
       <button
-        disabled
-        aria-disabled
-        className="px-2.5 py-1 rounded-lg border text-[11px] font-semibold flex items-center gap-1 bg-neutral-900 text-neutral-500 border-neutral-800 cursor-not-allowed opacity-60"
-        title={`Não implementado: transcrição local (Whisper WebGPU) está fora do escopo atual${hasWebGpu ? '' : ' (WebGPU também não detectado)'}`}
-      >
-        <Cpu className="w-3 h-3 text-zinc-500" />
-        <span>Transcrever (não implementado)</span>
-      </button>
-
-      <button
         onClick={handleTogglePiP}
         className="px-2 py-1 rounded-lg bg-neutral-900 hover:bg-neutral-800 text-neutral-300 hover:text-white border border-neutral-800 text-[11px] font-semibold flex items-center gap-1"
         title="Picture-in-Picture"

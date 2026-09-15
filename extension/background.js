@@ -390,6 +390,24 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
     return false;
   }
 
+  // Aba aberta antes da instalacao: injeta os scripts da extensao sob demanda (openspec/changes/ux-phase1-honest-main-path)
+  if (message.action === "ENSURE_CONTENT_SCRIPT") {
+    const tabId = Number(message.tabId);
+    (async () => {
+      try {
+        await chrome.scripting.insertCSS({ target: { tabId, allFrames: true }, files: ["styles.css"] }).catch(() => {});
+        await chrome.scripting.executeScript({
+          target: { tabId, allFrames: true },
+          files: ["mediaUrlRules.js", "videoControls.js", "searchResultLinks.js", "content.js"],
+        });
+        sendResponse({ success: true });
+      } catch (err) {
+        sendResponse({ success: false, error: err?.message || String(err) });
+      }
+    })();
+    return true; // async
+  }
+
   // E0. Busca assistida por URL (openspec/changes/assisted-result-import): abre os buscadores em abas
   // do navegador do usuario; quem busca e o usuario, e a importacao de links so acontece no clique dele.
   if (message.action === "OPEN_ASSISTED_SEARCH") {

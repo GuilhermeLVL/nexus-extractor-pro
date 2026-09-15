@@ -16,11 +16,10 @@
 
 /* Regras antigas do painel gal-pro, abas e chips (sem uso desde o dock em iframe) removidas em 2026-09-14 */
 
-/* In-DOM Inline Media Badges & Accordion */
+/* Botao Nexus sobre midias: um unico elemento fixo, so ao passar o mouse, fora do layout do site
+   (openspec/changes/ux-phase1-honest-main-path) */
 .nexus-inline-badge-container {
-  position: absolute !important;
-  top: 8px !important;
-  right: 8px !important;
+  position: fixed !important;
   z-index: 2147483640 !important;
   display: flex !important;
   align-items: center !important;

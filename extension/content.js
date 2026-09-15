@@ -3,10 +3,27 @@
  * Full support for Canvas, Videos, HLS Streams, SPAs, Lazy Images, and Host-level Free Resizing
  */
 (function () {
-  if (window.__NEXUS_EXTRACTOR_CONTENT_LOADED__) {
-    return;
+  // Evita rodar duas vezes na mesma pagina. Se a instancia anterior ficou orfa (extensao recarregada), a nova
+  // assume: o popup injeta o script sob demanda nessas abas (openspec/changes/ux-phase1-honest-main-path).
+  const previousInstance = window.__NEXUS_EXTRACTOR_CONTENT_LOADED__;
+  if (previousInstance) {
+    let previousAlive = true;
+    try {
+      previousAlive = typeof previousInstance.isAlive === 'function' ? previousInstance.isAlive() : true;
+    } catch {
+      previousAlive = false;
+    }
+    if (previousAlive) return;
   }
-  window.__NEXUS_EXTRACTOR_CONTENT_LOADED__ = true;
+  window.__NEXUS_EXTRACTOR_CONTENT_LOADED__ = {
+    isAlive: () => {
+      try {
+        return Boolean(chrome.runtime && chrome.runtime.id);
+      } catch {
+        return false;
+      }
+    },
+  };
 
   // Frame principal x subframe (openspec/changes/capture-frames-and-extension-ux): em iframes o script
   // so varre midias quando o topo pede e envia os itens ao frame principal pelo background. Dock,
@@ -2373,335 +2390,231 @@
     }
   });
 
-  // 14.1 In-DOM Inline Media Badges & Accordion Engine
+  // 14.1 Botao Nexus sobre midias (openspec/changes/ux-phase1-honest-main-path).
+  // Antes: um botao injetado dentro de cada imagem/video, com position:relative forcado no elemento do site.
+  // Agora: um unico elemento fixo que aparece so com o mouse sobre uma midia e nao altera o layout da pagina.
+  let hoverToolbar = null;
+  let hoverTarget = null;
+  let hoverHideTimer = null;
+  let hoverListenersAttached = false;
+
   function removeInlineMediaBadges() {
+    if (hoverToolbar) hoverToolbar.remove();
+    hoverToolbar = null;
+    hoverTarget = null;
     document.querySelectorAll('.nexus-inline-badge-container').forEach((el) => el.remove());
-    document.querySelectorAll('[data-nexus-inline-injected]').forEach((el) => {
-      el.removeAttribute('data-nexus-inline-injected');
-    });
   }
 
   function showInlineToast(container, message) {
     const toast = document.createElement('div');
     toast.className = 'nexus-inline-toast';
+    toast.setAttribute('role', 'status');
     toast.textContent = message;
     container.appendChild(toast);
     setTimeout(() => toast.remove(), 2200);
   }
 
-  function injectInlineMediaBadges() {
-    if (!IS_TOP) return;
-    if (isExtensionDisabled || !isInlineModeEnabled) return;
+  function isEligibleHoverMedia(el) {
+    if (!el || (el.tagName !== 'IMG' && el.tagName !== 'VIDEO')) return false;
+    if (el.closest('#nexus-extractor-container, #nexus-sniper-card, #nexus-lens-host, .nexus-inline-badge-container')) return false;
+    const rect = el.getBoundingClientRect();
+    const minSide = el.tagName === 'VIDEO' ? 90 : 64;
+    if (rect.width < minSide || rect.height < minSide) return false;
+    return Boolean(el.currentSrc || el.src || el.getAttribute('src'));
+  }
 
-    // Scan media candidates: img & video (Twitter, Facebook, Reddit, YouTube, Instagram, web)
-    const mediaElements = Array.from(document.querySelectorAll('img, video'));
+  function makeHoverAction(label, svgPath, onClick) {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'nexus-inline-act-btn';
+    btn.setAttribute('aria-label', label);
+    btn.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${svgPath}</svg><span>${label}</span>`;
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      e.preventDefault();
+      if (hoverTarget) onClick(hoverTarget, btn);
+    });
+    return btn;
+  }
 
-    mediaElements.forEach((el) => {
-      if (el.closest('#nexus-extractor-container') || el.closest('#nexus-sniper-card')) return;
-      if (el.getAttribute('data-nexus-inline-injected') === 'true') return;
+  function positionHoverToolbar() {
+    if (!hoverToolbar || !hoverTarget || !document.documentElement.contains(hoverTarget)) {
+      hideHoverToolbar(true);
+      return;
+    }
+    const rect = hoverTarget.getBoundingClientRect();
+    if (rect.bottom < 0 || rect.top > window.innerHeight) {
+      hideHoverToolbar(true);
+      return;
+    }
+    const width = hoverToolbar.offsetWidth || 36;
+    hoverToolbar.style.setProperty('top', `${Math.max(6, rect.top + 8)}px`, 'important');
+    hoverToolbar.style.setProperty('left', `${Math.max(6, Math.min(window.innerWidth - width - 6, rect.right - width - 8))}px`, 'important');
+  }
 
-      const rect = el.getBoundingClientRect();
-      const isVisible = (el.naturalWidth >= 64 || rect.width >= 64 || (el.tagName.toLowerCase() === 'video' && rect.width >= 90));
-      if (!isVisible) return;
+  function hideHoverToolbar(immediate) {
+    clearTimeout(hoverHideTimer);
+    const doHide = () => {
+      if (!hoverToolbar) return;
+      hoverToolbar.style.setProperty('display', 'none', 'important');
+      hoverToolbar.querySelector('.nexus-inline-accordion-bar')?.classList.remove('is-open');
+      const trigger = hoverToolbar.querySelector('.nexus-inline-trigger-btn');
+      if (trigger) trigger.style.display = 'flex';
+      hoverTarget = null;
+    };
+    if (immediate) doHide();
+    else hoverHideTimer = setTimeout(doHide, 350);
+  }
 
-      const src = el.currentSrc || el.src || el.getAttribute('src');
-      if (!src && el.tagName.toLowerCase() === 'img') return;
+  function ensureHoverToolbar() {
+    if (hoverToolbar && document.documentElement.contains(hoverToolbar)) return hoverToolbar;
+    const box = document.createElement('div');
+    box.className = 'nexus-inline-badge-container';
+    box.style.setProperty('display', 'none', 'important');
 
-      el.setAttribute('data-nexus-inline-injected', 'true');
+    const trigger = document.createElement('button');
+    trigger.type = 'button';
+    trigger.className = 'nexus-inline-trigger-btn';
+    trigger.setAttribute('aria-label', 'Ações do Nexus para esta mídia');
+    trigger.title = 'Ações do Nexus (Alt+clique para recortar)';
+    trigger.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15 9 22 12 15 15 12 22 9 15 2 12 9 9 12 2"></polygon></svg>';
 
-      let anchor = el.parentElement;
-      if (!anchor) return;
+    const bar = document.createElement('div');
+    bar.className = 'nexus-inline-accordion-bar';
+    bar.setAttribute('role', 'toolbar');
+    bar.setAttribute('aria-label', 'Ações do Nexus');
 
-      const computed = window.getComputedStyle(anchor);
-      if (computed.position === 'static') {
-        anchor.style.setProperty('position', 'relative', 'important');
-      }
-
-      const badgeContainer = document.createElement('div');
-      badgeContainer.className = 'nexus-inline-badge-container';
-      badgeContainer.style.top = '8px';
-      badgeContainer.style.right = '8px';
-
-      // Minimalist trigger button (translucent, draggable)
-      const triggerBtn = document.createElement('button');
-      triggerBtn.className = 'nexus-inline-trigger-btn';
-      triggerBtn.title = 'Nexus Extractor & Lens (Arraste para reposicionar • Alt+Clique para Lens)';
-      triggerBtn.innerHTML = `
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-          <polygon points="12 2 15 9 22 12 15 15 12 22 9 15 2 12 9 9 12 2"></polygon>
-        </svg>
-      `;
-
-      // Accordion Action Bar
-      const accordionBar = document.createElement('div');
-      accordionBar.className = 'nexus-inline-accordion-bar';
-
-      const isVideo = el.tagName.toLowerCase() === 'video';
-
-      // 1. Salvar / Baixar
-      const saveBtn = document.createElement('button');
-      saveBtn.className = 'nexus-inline-act-btn primary';
-      saveBtn.innerHTML = `
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-        <span>Salvar</span>
-      `;
-      saveBtn.addEventListener('click', (e) => {
-        e.stopPropagation();
-        e.preventDefault();
-
-        if (isVideo) {
-          const videoEl = el;
-          const directSrc = videoEl.currentSrc || videoEl.src;
-          if (directSrc && directSrc.startsWith('http') && !directSrc.includes('blob:')) {
+    bar.appendChild(makeHoverAction('Salvar', '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>', (el) => {
+      const src = el.currentSrc || el.src;
+      if (!src) return;
+      if (el.tagName === 'VIDEO' && (!src.startsWith('http') || src.startsWith('blob:'))) {
+        try {
+          const canvas = document.createElement('canvas');
+          canvas.width = el.videoWidth || 1280;
+          canvas.height = el.videoHeight || 720;
+          canvas.getContext('2d').drawImage(el, 0, 0, canvas.width, canvas.height);
+          canvas.toBlob((blob) => {
+            if (!blob) return showInlineToast(box, 'Este vídeo não permite salvar o quadro.');
+            const url = URL.createObjectURL(blob);
             const a = document.createElement('a');
-            a.href = directSrc;
-            a.download = 'nexus-video-' + Date.now() + '.mp4';
-            a.target = '_blank';
+            a.href = url;
+            a.download = 'nexus-quadro-' + Date.now() + '.png';
             document.body.appendChild(a);
             a.click();
             a.remove();
-            showInlineToast(badgeContainer, 'Vídeo salvo!');
-          } else {
-            // Snapshot frame capture via Canvas fallback for blob/CORS protected videos
-            try {
-              const canvas = document.createElement('canvas');
-              canvas.width = videoEl.videoWidth || 1280;
-              canvas.height = videoEl.videoHeight || 720;
-              const ctx = canvas.getContext('2d');
-              ctx.drawImage(videoEl, 0, 0, canvas.width, canvas.height);
-              canvas.toBlob((blob) => {
-                if (blob) {
-                  const blobUrl = URL.createObjectURL(blob);
-                  const a = document.createElement('a');
-                  a.href = blobUrl;
-                  a.download = 'nexus-video-frame-' + Date.now() + '.png';
-                  document.body.appendChild(a);
-                  a.click();
-                  a.remove();
-                  setTimeout(() => URL.revokeObjectURL(blobUrl), 10000);
-                  showInlineToast(badgeContainer, 'Frame capturado com sucesso!');
-                }
-              }, 'image/png');
-            } catch (err) {
-              if (directSrc) window.open(directSrc, '_blank');
-            }
-          }
-        } else {
-          const targetUrl = el.currentSrc || el.src;
-          const a = document.createElement('a');
-          a.href = targetUrl;
-          a.download = 'nexus-image-' + Date.now();
-          a.target = '_blank';
-          document.body.appendChild(a);
-          a.click();
-          a.remove();
-          showInlineToast(badgeContainer, 'Imagem salva!');
+            setTimeout(() => URL.revokeObjectURL(url), 10000);
+            showInlineToast(box, 'Quadro do vídeo salvo');
+          }, 'image/png');
+        } catch {
+          showInlineToast(box, 'Este vídeo não permite salvar o quadro.');
         }
-      });
-
-      // 1b. Nexus Lens (Recorte & Dossiê Visual)
-      const lensBtn = document.createElement('button');
-      lensBtn.className = 'nexus-inline-act-btn';
-      lensBtn.style.color = '#fafafa';
-      lensBtn.title = 'Inspecionar com Nexus Lens (Recorte & Dossiê)';
-      lensBtn.innerHTML = `
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/><line x1="21.17" y1="8" x2="12" y2="8"/><line x1="3.95" y1="6.06" x2="8.54" y2="14"/><line x1="10.88" y1="21.94" x2="15.46" y2="14"/></svg>
-        <span>Nexus Lens</span>
-      `;
-      lensBtn.addEventListener('click', (e) => {
-        e.stopPropagation();
-        e.preventDefault();
-        activateNexusLensOnElement(el);
-      });
-
-      // 2. Busca Web Automática com Google Lens
-      const searchBtn = document.createElement('button');
-      searchBtn.className = 'nexus-inline-act-btn';
-      searchBtn.innerHTML = `
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-        <span>Busca Web</span>
-      `;
-      searchBtn.addEventListener('click', async (e) => {
-        e.stopPropagation();
-        e.preventDefault();
-        const targetUrl = el.currentSrc || el.src;
-        if (targetUrl && targetUrl.startsWith('http') && !targetUrl.includes('blob:')) {
-          const lensUrl = 'https://lens.google.com/uploadbyurl?url=' + encodeURIComponent(targetUrl);
-          window.open(lensUrl, '_blank');
-        } else {
-          // Copiar imagem para clipboard para colar no Lens
-          try {
-            if (targetUrl) {
-              const res = await fetch(targetUrl);
-              const blob = await res.blob();
-              await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]);
-            }
-          } catch {}
-          window.open('https://lens.google.com/', '_blank');
-          showInlineToast(badgeContainer, 'Imagem copiada! Cole com Ctrl+V no Lens.');
-        }
-      });
-
-      // 3. IA Vision
-      const aiBtn = document.createElement('button');
-      aiBtn.className = 'nexus-inline-act-btn';
-      aiBtn.innerHTML = `
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg>
-        <span>IA</span>
-      `;
-      aiBtn.addEventListener('click', (e) => {
-        e.stopPropagation();
-        e.preventDefault();
-        const targetUrl = el.currentSrc || el.src;
-        ensureInitialized();
-        toggleDock(true);
-        postToDock('NEXUS_TRIGGER_AI_MODAL', { imageUrl: targetUrl });
-      });
-
-      // 4. PiP (para vídeo)
-      let pipBtn = null;
-      if (isVideo) {
-        pipBtn = document.createElement('button');
-        pipBtn.className = 'nexus-inline-act-btn';
-        pipBtn.innerHTML = `
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><rect x="12" y="9" width="8" height="6" rx="1"/></svg>
-          <span>PiP</span>
-        `;
-        pipBtn.addEventListener('click', async (e) => {
-          e.stopPropagation();
-          e.preventDefault();
-          try {
-            if (document.pictureInPictureElement) {
-              await document.exitPictureInPicture();
-            } else {
-              await el.requestPictureInPicture();
-            }
-          } catch {}
-        });
+        return;
       }
+      const a = document.createElement('a');
+      a.href = src;
+      a.download = (el.tagName === 'VIDEO' ? 'nexus-video-' : 'nexus-imagem-') + Date.now();
+      a.target = '_blank';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      showInlineToast(box, 'Download iniciado');
+    }));
 
-      // 5. Copiar Link
-      const copyBtn = document.createElement('button');
-      copyBtn.className = 'nexus-inline-act-btn';
-      copyBtn.innerHTML = `
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
-        <span>Link</span>
-      `;
-      copyBtn.addEventListener('click', (e) => {
-        e.stopPropagation();
-        e.preventDefault();
-        const targetUrl = el.currentSrc || el.src;
-        if (targetUrl) {
-          navigator.clipboard.writeText(targetUrl);
-          showInlineToast(badgeContainer, 'Link copiado!');
-        }
-      });
+    bar.appendChild(makeHoverAction('Descobrir origem', '<circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>', (el) => {
+      activateNexusLensOnElement(el);
+      hideHoverToolbar(true);
+    }));
 
-      // Close Button
-      const closeBtn = document.createElement('button');
-      closeBtn.className = 'nexus-inline-close-btn';
-      closeBtn.title = 'Fechar opções';
-      closeBtn.innerHTML = `
-        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-      `;
-      closeBtn.addEventListener('click', (e) => {
-        e.stopPropagation();
-        e.preventDefault();
-        accordionBar.classList.remove('is-open');
-        triggerBtn.style.display = 'flex';
-      });
+    bar.appendChild(makeHoverAction('Copiar link', '<rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>', (el) => {
+      const src = el.currentSrc || el.src;
+      if (!src) return;
+      navigator.clipboard.writeText(src).then(
+        () => showInlineToast(box, 'Link copiado'),
+        () => showInlineToast(box, 'Não foi possível copiar')
+      );
+    }));
 
-      // Draggable & Repositionable Trigger Button logic within container bounds
-      let isBadgeDragging = false;
-      let badgePointerStartX = 0;
-      let badgePointerStartY = 0;
-      let badgeStartLeft = 0;
-      let badgeStartTop = 0;
-
-      triggerBtn.addEventListener('mousedown', (e) => {
-        if (e.button !== 0) return;
-        isBadgeDragging = false;
-        badgePointerStartX = e.clientX;
-        badgePointerStartY = e.clientY;
-
-        const bRect = badgeContainer.getBoundingClientRect();
-        const aRect = anchor.getBoundingClientRect();
-        badgeStartLeft = bRect.left - aRect.left;
-        badgeStartTop = bRect.top - aRect.top;
-
-        const onMouseMove = (moveEv) => {
-          const dx = moveEv.clientX - badgePointerStartX;
-          const dy = moveEv.clientY - badgePointerStartY;
-          if (Math.hypot(dx, dy) > 5) {
-            isBadgeDragging = true;
-            triggerBtn.style.cursor = 'grabbing';
-
-            const maxW = Math.max(40, anchor.clientWidth - 36);
-            const maxH = Math.max(40, anchor.clientHeight - 36);
-            const nextL = Math.max(4, Math.min(maxW, badgeStartLeft + dx));
-            const nextT = Math.max(4, Math.min(maxH, badgeStartTop + dy));
-
-            badgeContainer.style.left = nextL + 'px';
-            badgeContainer.style.top = nextT + 'px';
-            badgeContainer.style.right = 'auto';
-            badgeContainer.style.bottom = 'auto';
-
-            // Adapt accordion alignment if near the edges
-            if (nextL < 150) {
-              accordionBar.style.left = '0';
-              accordionBar.style.right = 'auto';
-            } else {
-              accordionBar.style.left = 'auto';
-              accordionBar.style.right = '0';
-            }
-          }
-        };
-
-        const onMouseUp = (upEv) => {
-          document.removeEventListener('mousemove', onMouseMove);
-          document.removeEventListener('mouseup', onMouseUp);
-          triggerBtn.style.cursor = 'pointer';
-
-          if (!isBadgeDragging) {
-            if (upEv.altKey) {
-              upEv.stopPropagation();
-              upEv.preventDefault();
-              activateNexusLensOnElement(el);
-              return;
-            }
-            upEv.stopPropagation();
-            upEv.preventDefault();
-            triggerBtn.style.display = 'none';
-            accordionBar.classList.add('is-open');
-          }
-        };
-
-        document.addEventListener('mousemove', onMouseMove);
-        document.addEventListener('mouseup', onMouseUp);
-      });
-
-      // Close accordion when clicking anywhere outside
-      document.addEventListener('mousedown', (e) => {
-        if (!badgeContainer.contains(e.target) && accordionBar.classList.contains('is-open')) {
-          accordionBar.classList.remove('is-open');
-          triggerBtn.style.display = 'flex';
-        }
-      });
-
-      accordionBar.appendChild(saveBtn);
-      accordionBar.appendChild(lensBtn);
-      accordionBar.appendChild(searchBtn);
-      accordionBar.appendChild(aiBtn);
-      if (pipBtn) accordionBar.appendChild(pipBtn);
-      accordionBar.appendChild(copyBtn);
-      accordionBar.appendChild(closeBtn);
-
-      badgeContainer.appendChild(triggerBtn);
-      badgeContainer.appendChild(accordionBar);
-      anchor.appendChild(badgeContainer);
+    const pipBtn = makeHoverAction('Janela flutuante', '<rect x="2" y="3" width="20" height="14" rx="2"/><rect x="12" y="9" width="8" height="6" rx="1"/>', async (el) => {
+      try {
+        if (document.pictureInPictureElement) await document.exitPictureInPicture();
+        else await el.requestPictureInPicture();
+      } catch {
+        showInlineToast(box, 'Este vídeo não permite janela flutuante');
+      }
     });
+    pipBtn.dataset.videoOnly = 'true';
+    bar.appendChild(pipBtn);
+
+    const close = document.createElement('button');
+    close.type = 'button';
+    close.className = 'nexus-inline-close-btn';
+    close.setAttribute('aria-label', 'Fechar ações');
+    close.innerHTML = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>';
+    close.addEventListener('click', (e) => {
+      e.stopPropagation();
+      e.preventDefault();
+      bar.classList.remove('is-open');
+      trigger.style.display = 'flex';
+      positionHoverToolbar();
+    });
+    bar.appendChild(close);
+
+    trigger.addEventListener('click', (e) => {
+      e.stopPropagation();
+      e.preventDefault();
+      if (!hoverTarget) return;
+      if (e.altKey) {
+        activateNexusLensOnElement(hoverTarget);
+        hideHoverToolbar(true);
+        return;
+      }
+      pipBtn.style.display = hoverTarget.tagName === 'VIDEO' ? 'flex' : 'none';
+      trigger.style.display = 'none';
+      bar.classList.add('is-open');
+      positionHoverToolbar();
+    });
+
+    box.addEventListener('mouseenter', () => clearTimeout(hoverHideTimer));
+    box.addEventListener('mouseleave', () => hideHoverToolbar(false));
+    box.appendChild(trigger);
+    box.appendChild(bar);
+    document.body.appendChild(box);
+    hoverToolbar = box;
+    return box;
   }
 
+  function injectInlineMediaBadges() {
+    if (!IS_TOP) return;
+    if (isExtensionDisabled || !isInlineModeEnabled) return;
+    if (hoverListenersAttached) return;
+    hoverListenersAttached = true;
+
+    document.addEventListener('mouseover', (e) => {
+      if (!isInlineModeEnabled || isExtensionDisabled || isExtensionPaused || isSniperMode) return;
+      const target = e.target && e.target.closest ? e.target.closest('img, video') : null;
+      if (!isEligibleHoverMedia(target)) return;
+      clearTimeout(hoverHideTimer);
+      const box = ensureHoverToolbar();
+      if (hoverTarget !== target) {
+        box.querySelector('.nexus-inline-accordion-bar')?.classList.remove('is-open');
+        const trigger = box.querySelector('.nexus-inline-trigger-btn');
+        if (trigger) trigger.style.display = 'flex';
+      }
+      hoverTarget = target;
+      box.style.setProperty('display', 'flex', 'important');
+      positionHoverToolbar();
+    }, true);
+
+    document.addEventListener('mouseout', (e) => {
+      if (!hoverTarget) return;
+      const to = e.relatedTarget;
+      if (to && hoverToolbar && hoverToolbar.contains(to)) return;
+      if (e.target === hoverTarget || (e.target && e.target.contains && e.target.contains(hoverTarget))) hideHoverToolbar(false);
+    }, true);
+
+    window.addEventListener('scroll', () => { if (hoverTarget) positionHoverToolbar(); }, { passive: true, capture: true });
+    window.addEventListener('resize', () => { if (hoverTarget) positionHoverToolbar(); }, { passive: true });
+  }
   // ----------------------------------------------------
   // 14b. NEXUS LENS: Isolated Global Shadow DOM Screen Snip & Origin Dossier
   // ----------------------------------------------------
@@ -3994,91 +3907,110 @@
     });
   }
 
-  // Harvester de Citações: Captura de Seleção de Texto e Envio com 1-Clique (Spec: quote-semantic-discovery)
+  // Citar trecho selecionado (Spec: quote-semantic-discovery). Botao so aparece com o mouse sobre o texto
+  // selecionado (openspec/changes/ux-phase1-honest-main-path); antes surgia em toda selecao de qualquer site.
   (function setupQuoteSelectionCapture() {
     if (!IS_TOP) return;
     let quoteBtn = null;
+    let selectionRects = [];
+    let selectionText = '';
+    let quoteHideTimer = null;
 
     function removeQuoteBtn() {
+      clearTimeout(quoteHideTimer);
       if (quoteBtn) {
         quoteBtn.remove();
         quoteBtn = null;
       }
     }
 
+    function pointerOverSelection(x, y) {
+      return selectionRects.some((r) => x >= r.left - 6 && x <= r.right + 6 && y >= r.top - 6 && y <= r.bottom + 6);
+    }
+
+    function showQuoteBtn() {
+      if (quoteBtn || !selectionRects.length) return;
+      const first = selectionRects[0];
+      quoteBtn = document.createElement('button');
+      quoteBtn.id = 'nexus-quote-capture-badge';
+      quoteBtn.type = 'button';
+      quoteBtn.setAttribute('aria-label', 'Citar o trecho selecionado no Nexus');
+      quoteBtn.style.cssText = `
+        position: fixed !important;
+        top: ${Math.max(10, first.top - 36)}px !important;
+        left: ${Math.max(10, Math.min(window.innerWidth - 150, first.left))}px !important;
+        background: #18181b !important;
+        color: #fafafa !important;
+        border: 1px solid #3f3f46 !important;
+        padding: 6px 12px !important;
+        border-radius: 8px !important;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+        font-size: 12px !important;
+        font-weight: 600 !important;
+        z-index: 2147483646 !important;
+        cursor: pointer !important;
+        box-shadow: 0 8px 24px rgba(0,0,0,0.45) !important;
+        display: flex !important;
+        align-items: center !important;
+        gap: 6px !important;
+      `;
+      quoteBtn.innerHTML = `
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        <span>Citar</span>
+      `;
+      quoteBtn.addEventListener('mouseenter', () => clearTimeout(quoteHideTimer));
+      quoteBtn.addEventListener('mousedown', (evt) => {
+        evt.stopPropagation();
+        evt.preventDefault();
+        const text = selectionText;
+        toggleDock(true);
+        postToDock('NEXUS_CAPTURE_QUOTE', { text });
+        removeQuoteBtn();
+      });
+      document.body.appendChild(quoteBtn);
+    }
+
     document.addEventListener('mouseup', (e) => {
       if (isExtensionPaused || isExtensionDisabled) return;
       if (container && container.contains(e.target)) return;
-
+      if (quoteBtn && quoteBtn.contains(e.target)) return;
       const selection = window.getSelection();
       const text = selection ? selection.toString().trim() : '';
-
-      if (text.length > 20) {
-        removeQuoteBtn();
-
-        try {
-          const range = selection.getRangeAt(0);
-          const rect = range.getBoundingClientRect();
-
-          quoteBtn = document.createElement('button');
-          quoteBtn.id = 'nexus-quote-capture-badge';
-          quoteBtn.style.cssText = `
-            position: fixed !important;
-            top: ${Math.max(10, rect.top - 38)}px !important;
-            left: ${Math.max(10, rect.left + rect.width / 2 - 70)}px !important;
-            background: linear-gradient(135deg, #18181b, #09090b) !important;
-            color: #fbbf24 !important;
-            border: 1px solid rgba(251, 191, 36, 0.4) !important;
-            padding: 5px 12px !important;
-            border-radius: 20px !important;
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
-            font-size: 11px !important;
-            font-weight: 700 !important;
-            z-index: 2147483646 !important;
-            cursor: pointer !important;
-            box-shadow: 0 8px 24px rgba(0,0,0,0.5) !important;
-            display: flex !important;
-            align-items: center !important;
-            gap: 6px !important;
-            transition: transform 0.15s ease, background 0.15s ease !important;
-          `;
-          quoteBtn.innerHTML = `
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-            <span>Citar com Nexus</span>
-          `;
-
-          quoteBtn.addEventListener('mouseenter', () => {
-            quoteBtn.style.transform = 'scale(1.05)';
-          });
-          quoteBtn.addEventListener('mouseleave', () => {
-            quoteBtn.style.transform = 'scale(1)';
-          });
-
-          quoteBtn.addEventListener('mousedown', (evt) => {
-            evt.stopPropagation();
-            evt.preventDefault();
-            toggleDock(true);
-            postToDock('NEXUS_CAPTURE_QUOTE', { text });
-            removeQuoteBtn();
-          });
-
-          document.body.appendChild(quoteBtn);
-        } catch (err) {
-          console.warn('[Nexus Extractor] Error creating quote badge:', err);
-        }
+      if (text.length > 20 && selection.rangeCount > 0) {
+        selectionText = text;
+        selectionRects = Array.from(selection.getRangeAt(0).getClientRects());
       } else {
+        selectionText = '';
+        selectionRects = [];
         removeQuoteBtn();
       }
     });
+
+    document.addEventListener('mousemove', (e) => {
+      if (!selectionRects.length || isExtensionPaused || isExtensionDisabled) return;
+      if (quoteBtn && quoteBtn.contains(e.target)) return;
+      if (pointerOverSelection(e.clientX, e.clientY)) {
+        clearTimeout(quoteHideTimer);
+        showQuoteBtn();
+      } else if (quoteBtn) {
+        clearTimeout(quoteHideTimer);
+        quoteHideTimer = setTimeout(removeQuoteBtn, 400);
+      }
+    }, { passive: true });
+
+    window.addEventListener('scroll', () => {
+      selectionRects = [];
+      removeQuoteBtn();
+    }, { passive: true, capture: true });
 
     document.addEventListener('selectionchange', () => {
       const selection = window.getSelection();
       if (!selection || !selection.toString().trim()) {
+        selectionRects = [];
         removeQuoteBtn();
       }
     });
   })();
-
   // Busca reversa por upload (TinEye, Baidu, Lenso).
   // Antes: lia "nexus_pending_search" que nenhum codigo gravava e baixava a imagem com CORS da pagina,
   // entao nenhum buscador recebia a imagem. Agora o background (START_UPLOAD_REVERSE_SEARCH) grava a

@@ -270,8 +270,8 @@ export const AssetTreatmentsModal: React.FC<AssetTreatmentsModalProps> = ({
                     {processedCutoutUrl ? (
                       <img src={processedCutoutUrl} alt="Cutout" className="max-w-full max-h-full object-contain" />
                     ) : (
-                      <div className="text-center p-4 text-xs text-neutral-500">
-                        Clique em "Recalcular Recorte" para gerar o PNG transparente.
+                      <div className="text-center p-4 text-xs text-neutral-400" role="status">
+                        {isProcessing ? 'Gerando o recorte...' : 'Não foi possível gerar o recorte desta imagem.'}
                       </div>
                     )}
                   </div>
@@ -440,39 +440,23 @@ export const AssetTreatmentsModal: React.FC<AssetTreatmentsModalProps> = ({
                   <div className="text-[11px] text-neutral-400 mt-1">Proporção {displayRatio}:1</div>
                 </div>
 
-                <div className="p-3.5 rounded-xl bg-neutral-950 border border-neutral-800">
-                  <div className="text-[10px] uppercase font-bold text-neutral-500 tracking-wider mb-1">Densidade de Display</div>
-                  <div className="text-base font-bold text-zinc-300">
-                    {resolutionTier === '4k' ? '3x Ultra Retina' : resolutionTier === 'fhd' ? '2x Retina HD' : '1x Standard Web'}
-                  </div>
-                  <div className="text-[11px] text-neutral-400 mt-1">Adequado para telas de alta densidade</div>
-                </div>
               </div>
 
+              {/* Diagnostico com valores fixos ou deduzidos pela URL removido (openspec/changes/ux-phase1-honest-main-path) */}
               <div className="p-4 rounded-xl bg-neutral-950 border border-neutral-800 space-y-3">
-                <h4 className="text-xs font-bold text-white uppercase tracking-wider flex items-center gap-2">
+                <h4 className="text-xs font-bold text-white flex items-center gap-2">
                   <CheckCircle2 className="w-4 h-4 text-emerald-400" />
-                  Diagnóstico Forense de Integridade
+                  Informações do arquivo
                 </h4>
 
                 <div className="space-y-2 text-xs">
                   <div className="flex items-center justify-between py-1 border-b border-neutral-900">
-                    <span className="text-neutral-400">Formato Declarado vs Real:</span>
-                    <span className="font-mono text-neutral-200">{item.mimeType || 'image/' + item.type}</span>
-                  </div>
-                  <div className="flex items-center justify-between py-1 border-b border-neutral-900">
-                    <span className="text-neutral-400">Domínio de Origem:</span>
-                    <span className="font-mono text-zinc-300">{item.sourceDomain || 'Detectado localmente'}</span>
-                  </div>
-                  <div className="flex items-center justify-between py-1 border-b border-neutral-900">
-                    <span className="text-neutral-400">Estimativa de Economia em WebP:</span>
-                    <span className="font-semibold text-emerald-400">~60% a 75% menor mantendo nitidez</span>
+                    <span className="text-neutral-400">Formato:</span>
+                    <span className="font-mono text-neutral-200">{item.mimeType || 'não informado pelo site'}</span>
                   </div>
                   <div className="flex items-center justify-between py-1">
-                    <span className="text-neutral-400">Canal Alfa / Transparência:</span>
-                    <span className="font-mono text-neutral-200">
-                      {item.src.includes('.png') || item.src.includes('.svg') || item.src.includes('.webp') ? 'Suportado' : 'RGB Opaco'}
-                    </span>
+                    <span className="text-neutral-400">Site de origem:</span>
+                    <span className="font-mono text-zinc-300">{item.sourceDomain || 'não identificado'}</span>
                   </div>
                 </div>
               </div>

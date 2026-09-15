@@ -33,6 +33,36 @@ function sendTabMessage(message, callback) {
   });
 }
 
+// Paginas onde nenhuma extensao pode rodar (o Chrome bloqueia a injecao)
+const BLOCKED_PAGE = /^(chrome|edge|about|brave|opera|vivaldi|devtools|chrome-extension):|^https:\/\/chrome(webstore)?\.google\.com\/(webstore|detail)/i;
+
+/**
+ * Envia a mensagem para a aba ativa. Se a aba foi aberta antes da instalacao (sem o script da extensao),
+ * pede ao background para injetar e tenta de novo (openspec/changes/ux-phase1-honest-main-path).
+ * callback(erro, resposta): erro e uma frase para o usuario, ou null.
+ */
+function sendToActiveTab(message, callback) {
+  chrome.tabs.query({ active: true, currentWindow: true }, (tabs) => {
+    const tab = tabs && tabs[0];
+    if (!tab?.id) return callback('Nenhuma aba ativa encontrada.');
+    if (BLOCKED_PAGE.test(tab.url || '')) {
+      return callback('O Nexus não funciona em páginas internas do navegador nem na loja de extensões. Abra um site comum.');
+    }
+    chrome.tabs.sendMessage(tab.id, message, (response) => {
+      if (!chrome.runtime.lastError) return callback(null, response);
+      chrome.runtime.sendMessage({ action: 'ENSURE_CONTENT_SCRIPT', tabId: tab.id }, (injected) => {
+        if (chrome.runtime.lastError || !injected?.success) {
+          return callback('Não foi possível ativar o Nexus nesta aba. Recarregue a página e tente de novo.');
+        }
+        chrome.tabs.sendMessage(tab.id, message, (retry) => {
+          if (chrome.runtime.lastError) return callback('Não foi possível ativar o Nexus nesta aba. Recarregue a página e tente de novo.');
+          callback(null, retry);
+        });
+      });
+    });
+  });
+}
+
 document.addEventListener('DOMContentLoaded', () => {
   const masterToggle = document.getElementById('masterToggle');
   const masterCard = document.getElementById('masterCard');
@@ -82,7 +112,8 @@ document.addEventListener('DOMContentLoaded', () => {
       if (res.svgs > 0) parts.push(`${res.svgs} svg`);
       liveMediaCounts.textContent = parts.length > 0 ? parts.join(' • ') : 'Nenhuma mídia na aba';
     } else {
-      liveMediaCounts.textContent = 'Pronto para extrair';
+      // Sem resposta: aba aberta antes da instalacao ou pagina interna (antes afirmava que estava pronto)
+      liveMediaCounts.textContent = 'Clique em abrir para ativar nesta aba';
     }
   });
 
@@ -156,9 +187,17 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   // Action Buttons
+  // Fecha o popup so quando a acao chegou a pagina; em falha mostra o motivo e continua aberto
   function triggerAction(actionName) {
     if (!masterToggle.checked) return;
-    sendTabMessage({ action: actionName }, () => window.close());
+    sendToActiveTab({ action: actionName }, (error) => {
+      if (!error) {
+        window.close();
+        return;
+      }
+      liveMediaCounts.textContent = error;
+      liveMediaCounts.setAttribute('role', 'alert');
+    });
   }
 
   document.getElementById('btnOpenDock').addEventListener('click', () => triggerAction('openDock'));

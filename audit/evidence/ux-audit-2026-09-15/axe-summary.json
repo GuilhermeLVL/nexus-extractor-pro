@@ -1,0 +1,120 @@
+{
+  "landing-400": [
+    {
+      "id": "scrollable-region-focusable",
+      "impact": "serious",
+      "nodes": 1,
+      "help": "Scrollable region must have keyboard access",
+      "sample": [
+        ".sm\\:p-6"
+      ]
+    },
+    {
+      "id": "select-name",
+      "impact": "critical",
+      "nodes": 1,
+      "help": "Select element must have an accessible name",
+      "sample": [
+        "select"
+      ]
+    }
+  ],
+  "landing-1440": [
+    {
+      "id": "scrollable-region-focusable",
+      "impact": "serious",
+      "nodes": 1,
+      "help": "Scrollable region must have keyboard access",
+      "sample": [
+        ".sm\\:p-6"
+      ]
+    }
+  ],
+  "popup": [
+    {
+      "id": "color-contrast",
+      "impact": "serious",
+      "nodes": 10,
+      "help": "Elements must meet minimum color contrast ratio thresholds",
+      "sample": [
+        "#statusDesc :: Element has insufficient color contrast of 3.86 (foreground color: #71717a, background color: #121215, font size: 7.5pt (10px), font weight:",
+        "#btnSniper > .grid-btn-sub :: Element has insufficient color contrast of 3.86 (foreground color: #71717a, background color: #121215, font size: 7.5pt (10px), font weight:",
+        "#btnDeepMiner > .grid-btn-sub :: Element has insufficient color contrast of 3.86 (foreground color: #71717a, background color: #121215, font size: 7.5pt (10px), font weight:",
+        "#btnQuickLens > .grid-btn-sub :: Element has insufficient color contrast of 3.86 (foreground color: #71717a, background color: #121215, font size: 7.5pt (10px), font weight:"
+      ]
+    },
+    {
+      "id": "label",
+      "impact": "critical",
+      "nodes": 4,
+      "help": "Form elements must have labels",
+      "sample": [
+        "#masterToggle :: Element does not have an implicit (wrapped) <label>",
+        "#modeDockToggle :: Element does not have an implicit (wrapped) <label>",
+        "#modeInlineToggle :: Element does not have an implicit (wrapped) <label>",
+        "#autoLoadToggle :: Element does not have an implicit (wrapped) <label>"
+      ]
+    }
+  ],
+  "dock-painel-lateral": [
+    {
+      "id": "erro",
+      "help": "page.evaluate: TypeError: Cannot read properties of undefined (reading 'run')\n    at eval (eval at evaluate (:303:30), <anonymous>:2:32)\n    at UtilityScript.evaluate (<anonymous>:305:16)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)",
+      "nodes": 0
+    }
+  ],
+  "dock-grade": [
+    {
+      "id": "target-size",
+      "impact": "serious",
+      "nodes": 3,
+      "help": "All touch targets must be 24px large, or leave sufficient space",
+      "sample": [
+        "button[title=\"Visualização em Grade\"] :: Target has insufficient size (20px by 20px, should be at least 24px by 24px)",
+        "button[title=\"Visualização em Feed\"] :: Target has insufficient size (20px by 20px, should be at least 24px by 24px)",
+        "button[aria-label=\"Visualização em tabela\"] :: Target has insufficient size (20px by 20px, should be at least 24px by 24px)"
+      ]
+    },
+    {
+      "id": "select-name",
+      "impact": "critical",
+      "nodes": 1,
+      "help": "Select element must have an accessible name",
+      "sample": [
+        "select :: Element does not have an implicit (wrapped) <label>"
+      ]
+    }
+  ],
+  "inspector": [
+    {
+      "id": "target-size",
+      "impact": "serious",
+      "nodes": 3,
+      "help": "All touch targets must be 24px large, or leave sufficient space",
+      "sample": [
+        "button[title=\"Visualização em Grade\"] :: Target has insufficient size (20px by 20px, should be at least 24px by 24px)",
+        "button[title=\"Visualização em Feed\"] :: Target has insufficient size (20px by 20px, should be at least 24px by 24px)",
+        "button[aria-label=\"Visualização em tabela\"] :: Target has insufficient size (20px by 20px, should be at least 24px by 24px)"
+      ]
+    },
+    {
+      "id": "button-name",
+      "impact": "critical",
+      "nodes": 1,
+      "help": "Buttons must have discernible text",
+      "sample": [
+        ".transition-colors.hover\\:bg-white\\/10.text-neutral-400 :: Element does not have inner text that is visible to screen readers"
+      ]
+    },
+    {
+      "id": "select-name",
+      "impact": "critical",
+      "nodes": 1,
+      "help": "Select element must have an accessible name",
+      "sample": [
+        "select :: Element does not have an implicit (wrapped) <label>"
+      ]
+    }
+  ],
+  "dossie-painel": []
+}

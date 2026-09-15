@@ -149,36 +149,7 @@ export const LightboxModal: React.FC<LightboxModalProps> = ({
     setTimeout(() => setHlsDownloadStatus(null), 8000);
   };
 
-  const handleDownloadAudio = async () => {
-    if (!item?.src) return;
-    setToastMessage('Extraindo áudio do vídeo...');
-    try {
-      const response = await fetch(item.src);
-      if (response.ok) {
-        const blob = await response.blob();
-        const audioBlob = new Blob([blob], { type: 'audio/mp4' });
-        const url = URL.createObjectURL(audioBlob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = `audio_${item.id || 'extraido'}.m4a`;
-        document.body.appendChild(a);
-        a.click();
-        document.body.removeChild(a);
-        URL.revokeObjectURL(url);
-        setToastMessage('Trilha de áudio baixada com sucesso!');
-        setTimeout(() => setToastMessage(null), 3000);
-        return;
-      }
-    } catch {
-      const a = document.createElement('a');
-      a.href = item.src;
-      a.download = `audio_${item.id || 'stream'}`;
-      a.target = '_blank';
-      a.click();
-      setToastMessage('Download de áudio iniciado!');
-      setTimeout(() => setToastMessage(null), 3000);
-    }
-  };
+  // Extracao de audio removida: so reempacotava o video como .m4a (openspec/changes/ux-phase1-honest-main-path)
 
   // Audio & Sound Playback Engine
   const [isMuted, setIsMuted] = useState<boolean>(false);
@@ -1011,7 +982,7 @@ export const LightboxModal: React.FC<LightboxModalProps> = ({
           {/* Right: Primary Unified Actions & Smart Tools Dropdown */}
           <div className="flex items-center gap-2">
             
-            {/* Direct Quick Action: Tratativas Pro (Image) / Extrair Áudio (Video) */}
+            {/* Acao rapida: tratamentos de imagem */}
             {item.type === 'img' && (
               <button
                 onClick={() => setShowAssetTreatmentsModal(true)}
@@ -1020,17 +991,6 @@ export const LightboxModal: React.FC<LightboxModalProps> = ({
               >
                 <Wand2 className="w-3.5 h-3.5 text-zinc-300" />
                 <span className="hidden sm:inline">Tratativas Pro</span>
-              </button>
-            )}
-
-            {item.type === 'video' && (
-              <button
-                onClick={handleDownloadAudio}
-                className="px-3 py-2 rounded-xl bg-neutral-900 hover:bg-neutral-800 border border-white/15 text-zinc-200 hover:text-white font-semibold text-xs flex items-center gap-1.5 transition-all hover:scale-105 active:scale-95 cursor-pointer shadow-sm"
-                title="Extrair e baixar a faixa de áudio nativa do vídeo"
-              >
-                <Music className="w-3.5 h-3.5 text-zinc-300" />
-                <span className="hidden sm:inline">Extrair Áudio</span>
               </button>
             )}
 
@@ -1117,10 +1077,10 @@ export const LightboxModal: React.FC<LightboxModalProps> = ({
                       <Compass className="w-4 h-4 text-zinc-300 shrink-0" />
                       <div>
                         <div className="font-semibold">
-                          {item.type === 'video' ? 'Busca Reversa por Frames (OSINT)' : 'Dossiê Pericial & Metabusca Reversa'}
+                          {item.type === 'video' ? 'Buscar este vídeo na web' : 'Descobrir origem da imagem'}
                         </div>
                         <div className="text-[10px] text-neutral-400">
-                          {item.type === 'video' ? 'Extrair keyframes, pausar frame e buscar no Lens/Yandex/TinEye' : 'Laudo de proveniência, SHA-256, biometria facial e OSINT multirrede'}
+                          {item.type === 'video' ? 'Procurar onde a miniatura do vídeo aparece' : 'Onde a imagem aparece, datas e cópias arquivadas'}
                         </div>
                       </div>
                     </button>
@@ -1141,21 +1101,6 @@ export const LightboxModal: React.FC<LightboxModalProps> = ({
                       </button>
                     )}
 
-                    {item.type === 'video' && (
-                      <button
-                        onClick={() => {
-                          handleDownloadAudio();
-                          setShowToolsMenu(false);
-                        }}
-                        className="w-full px-2.5 py-2 rounded-xl text-left text-xs font-medium text-neutral-200 hover:bg-neutral-800 hover:text-white flex items-center gap-2.5 transition-colors cursor-pointer"
-                      >
-                        <Music className="w-4 h-4 text-zinc-300" />
-                        <div>
-                          <div className="font-semibold">Extrair Audio do Video</div>
-                          <div className="text-[10px] text-neutral-400">Salvar trilha sonora em arquivo</div>
-                        </div>
-                      </button>
-                    )}
 
                     <div className="h-px bg-white/10 my-1" />
 

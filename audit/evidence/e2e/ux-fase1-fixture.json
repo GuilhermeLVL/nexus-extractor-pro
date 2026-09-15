@@ -1,0 +1,73 @@
+{
+  "runAt": "2026-09-15T15:08:10.056Z",
+  "checks": [
+    [
+      "1 nenhum botao sobre as imagens antes do hover",
+      true
+    ],
+    [
+      "1b nenhum elemento do site com position alterado",
+      true
+    ],
+    [
+      "2 botao aparece ao passar o mouse, com nome acessivel",
+      true
+    ],
+    [
+      "2b botao some ao tirar o mouse",
+      true
+    ],
+    [
+      "3 aviso de erro com \"2 baixada(s), 1 falharam\"",
+      true
+    ],
+    [
+      "3b lista cita a imagem que falhou",
+      true
+    ],
+    [
+      "3c ZIP com as 2 imagens e sem .txt",
+      true
+    ],
+    [
+      "4 popup em pagina interna mostra o motivo e nao fecha",
+      true
+    ],
+    [
+      "5 injecao sob demanda responde e nao duplica o dock",
+      true
+    ]
+  ],
+  "details": {
+    "badgesBeforeHover": 0,
+    "cardPositions": [
+      "",
+      "",
+      ""
+    ],
+    "badgesOnHover": 1,
+    "triggerLabel": "Ações do Nexus para esta mídia",
+    "badgesAfterLeave": 0,
+    "cardPositionsAfter": [
+      "",
+      "",
+      ""
+    ],
+    "noticeTone": "error",
+    "noticeText": "2 baixada(s), 1 falharam.Ver detalhes (1)Foto C: não foi possível baixar (o site respondeu 404)",
+    "noticeDetails": [
+      "Foto C: não foi possível baixar (o site respondeu 404)"
+    ],
+    "zipNames": [
+      "imagens/ux_fase1_test_img_1_1.png",
+      "imagens/ux_fase1_test_img_3_2.png",
+      "nexus_manifesto.json"
+    ],
+    "popupClosed": false,
+    "popupMessage": "O Nexus não funciona em páginas internas do navegador nem na loja de extensões. Abra um site comum.",
+    "injection": {
+      "success": true
+    },
+    "dockContainers": 1
+  }
+}

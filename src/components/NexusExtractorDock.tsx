@@ -7,7 +7,7 @@ import {
   Code, Terminal, Database, Palette, Maximize2, Minimize2, Minus,
   Table, PanelRight, LayoutGrid, Activity, ShieldCheck,
   ChevronLeft, ChevronRight, ChevronsLeft, ChevronsRight, ChevronDown,
-  Globe, Play, Pause, Crop, Wrench, Search, Shield, Wand2, Music, ArrowUpDown, Filter, ScanFace
+  Globe, Play, Pause, Crop, Wrench, Search, Shield, Wand2, Music, ArrowUpDown, Filter
 } from 'lucide-react';
 import type Hls from 'hls.js';
 import { fingerprintImage, hammingDistanceHex } from '../utils/imageFingerprint';
@@ -427,6 +427,18 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
   const activeAiSource = activeAiMedia ? aiSourceById[activeAiMedia.id] : undefined;
   const [isZipping, setIsZipping] = useState<boolean>(false);
   const [zipSuccess, setZipSuccess] = useState<boolean>(false);
+  // Progresso real do ZIP e aviso na propria interface (antes: caixas nativas do navegador e falhas silenciosas)
+  const [zipProgress, setZipProgress] = useState<{ done: number; total: number } | null>(null);
+  const [dockNotice, setDockNotice] = useState<{ text: string; tone: 'ok' | 'error' | 'info'; details?: string[] } | null>(null);
+  const noticeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const showDockNotice = (text: string, tone: 'ok' | 'error' | 'info' = 'info', details?: string[]) => {
+    if (noticeTimerRef.current) clearTimeout(noticeTimerRef.current);
+    setDockNotice({ text, tone, details });
+    // Erros e resumos com falhas ficam ate o usuario fechar; sucesso some sozinho
+    if (tone !== 'error' && !(details && details.length)) {
+      noticeTimerRef.current = setTimeout(() => setDockNotice(null), 4000);
+    }
+  };
 
   // Config State
   const [config, setConfig] = useState<ExtractorConfig>({
@@ -949,7 +961,7 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
   const handleBatchDownload = async () => {
     const idsToDownload = selectedIds.size > 0 ? Array.from(selectedIds) : filteredList.map((m) => m.id);
     if (idsToDownload.length === 0) {
-      alert('Nenhuma mídia selecionada para download.');
+      showDockNotice('Nenhuma mídia para baixar com os filtros atuais.', 'info');
       return;
     }
 
@@ -957,13 +969,17 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
 
     if (config.zipExport) {
       setIsZipping(true);
+      setZipProgress({ done: 0, total: items.length });
+      // Falhas por arquivo: entram no resumo final, nunca como .txt dentro do ZIP
+      const failures: string[] = [];
+      let packed = 0;
       try {
         let JSZip: Awaited<ReturnType<typeof loadJSZip>>;
         try {
           JSZip = await loadJSZip();
         } catch (loadErr) {
           console.error('Falha ao carregar o modulo jszip:', loadErr);
-          alert('Não foi possível carregar o módulo de compactação ZIP. Recarregue a extensão e tente novamente.');
+          showDockNotice('Não foi possível preparar o arquivo ZIP. Recarregue a extensão e tente de novo.', 'error');
           return;
         }
         const zip = new JSZip();
@@ -973,8 +989,10 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
         const mimeById = new Map<number, string>();
         const conversionTarget = config.convertModernFormats === 'png' ? 'image/png' : config.convertModernFormats === 'jpeg' ? 'image/jpeg' : null;
 
+        const labelOf = (item: MediaItem) => (item.alt || item.title || item.src.split('/').pop() || item.src).slice(0, 60);
         for (let i = 0; i < items.length; i++) {
           const item = items[i];
+          setZipProgress({ done: i, total: items.length });
           const targetFolder = item.type === 'video' ? videoFolder : imgFolder;
           const ext = item.type === 'video' ? 'mp4' : item.type === 'gif' ? 'gif' : 'jpg';
           const domain = item.sourceDomain ? item.sourceDomain.replace(/[^a-z0-9]/gi, '_') : 'web';
@@ -986,11 +1004,9 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
               const { convertHlsToMp4 } = await import('../utils/hlsToMp4');
               const converted = await convertHlsToMp4(hlsSource);
               targetFolder.file(name, converted.blob);
+              packed++;
             } catch (hlsErr: any) {
-              targetFolder.file(
-                `${name.replace(/\.mp4$/, '')}_NAO_CONVERTIDO.txt`,
-                `Stream HLS nao convertido em MP4.\nMotivo: ${hlsErr?.message || hlsErr}\nPlaylist: ${hlsSource}\n`
-              );
+              failures.push(`${labelOf(item)}: vídeo em streaming não convertido (${hlsErr?.message || hlsErr})`);
             }
             continue;
           }
@@ -1001,26 +1017,30 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
               blob = await localRes.blob();
             } else {
               // Fetch proxy to avoid CORS in browser sandbox
-              const res = await fetch(apiUrl(`/api/proxy-media?url=${encodeURIComponent(item.src)}`));
-              if (res.ok) {
+              const res = await fetch(apiUrl(`/api/proxy-media?url=${encodeURIComponent(item.src)}`)).catch(() => null);
+              if (res?.ok) {
                 blob = await res.blob();
               } else {
                 const directRes = await fetch(item.src);
                 if (!directRes.ok && item.thumbSrc && item.thumbSrc !== item.src) {
                   // Versao de alta resolucao inferida nao existe (ex.: i.redd.it): usa a imagem exibida na pagina
-                  blob = await (await fetch(item.thumbSrc)).blob();
+                  const thumbRes = await fetch(item.thumbSrc);
+                  if (!thumbRes.ok) throw new Error(`o site respondeu ${thumbRes.status}`);
+                  blob = await thumbRes.blob();
                 } else {
+                  if (!directRes.ok) throw new Error(`o site respondeu ${directRes.status}`);
                   blob = await directRes.blob();
                 }
               }
             }
+            if (!blob.size) throw new Error('arquivo vazio');
             // RF-USR-03: WebP/AVIF convertidos para PNG/JPEG quando a opcao esta ativa
             let finalBlob = blob;
             if (conversionTarget && item.type !== 'video' && isConvertibleModernFormat(blob.type)) {
               try {
                 finalBlob = await convertBlobToFormat(blob, conversionTarget);
               } catch (convErr: any) {
-                targetFolder.file(`${name}_NAO_CONVERTIDO.txt`, `Conversao para ${conversionTarget} falhou: ${convErr?.message || convErr}\nArquivo mantido no formato original.\n`);
+                failures.push(`${labelOf(item)}: mantida no formato original (conversão falhou: ${convErr?.message || convErr})`);
               }
             }
             // Extensao pelo MIME real (antes todo item nao-video/gif virava .jpg, inclusive WebP e PNG)
@@ -1028,9 +1048,15 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
             const finalName = realExt ? name.replace(/\.[a-z0-9]+$/i, `.${realExt}`) : name;
             targetFolder.file(finalName, finalBlob);
             mimeById.set(item.id, finalBlob.type || '');
-          } catch {
-            targetFolder.file(`link_${item.id}.txt`, `URL Original: ${item.src}\nTipo: ${item.type}\nAlt: ${item.alt || ''}`);
+            packed++;
+          } catch (err: any) {
+            failures.push(`${labelOf(item)}: não foi possível baixar (${err?.message || 'bloqueado pelo site'})`);
           }
+        }
+        setZipProgress({ done: items.length, total: items.length });
+        if (packed === 0) {
+          showDockNotice('Nenhuma mídia pôde ser baixada. Os sites bloquearam o acesso aos arquivos.', 'error', failures);
+          return;
         }
 
         // Add structured manifest report
@@ -1054,12 +1080,25 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
         a.href = URL.createObjectURL(content);
         a.download = `nexus_media_pack_${Date.now()}.zip`;
         a.click();
+        setTimeout(() => URL.revokeObjectURL(a.href), 60000);
         setZipSuccess(true);
         setTimeout(() => setZipSuccess(false), 3000);
-      } catch (err) {
-        console.error('ZIP packaging failed, falling back:', err);
+        const failedDownloads = failures.filter((f) => !f.includes('mantida no formato original')).length;
+        if (failures.length === 0) {
+          showDockNotice(`${packed} mídia(s) baixada(s) no arquivo ZIP.`, 'ok');
+        } else {
+          showDockNotice(
+            failedDownloads > 0 ? `${packed} baixada(s), ${failedDownloads} falharam.` : `${packed} baixada(s); algumas ficaram no formato original.`,
+            'error',
+            failures
+          );
+        }
+      } catch (err: any) {
+        console.error('Falha ao gerar o ZIP:', err);
+        showDockNotice(`Não foi possível gerar o arquivo ZIP: ${err?.message || 'erro desconhecido'}.`, 'error', failures);
       } finally {
         setIsZipping(false);
+        setZipProgress(null);
       }
     } else {
       // Direct sequential trigger
@@ -1973,19 +2012,6 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
                               </button>
                             )}
 
-                            {item.type === 'img' && (
-                              <button aria-label="Biometria Facial & Identidade OSINT (I-XRAY Engine)"
-                                onClick={() => {
-                                  setReverseSearchInitialCategory('facial');
-                                  overlays.openDossier({ item, initialTab: 'reverse-search' });
-                                }}
-                                className="p-1.5 rounded hover:bg-neutral-800 text-neutral-400 hover:text-zinc-200"
-                                title="Biometria Facial & Identidade OSINT (I-XRAY Engine)"
-                              >
-                                <ScanFace className="w-3.5 h-3.5" />
-                              </button>
-                            )}
-
                             {item.elementId && (
                               <button aria-label="Espiar no Site" 
                                 onClick={() => handleSafePeek(item)}
@@ -2185,7 +2211,7 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
                         onClick={(e) => { 
                           e.stopPropagation(); 
                           navigator.clipboard.writeText(JSON.stringify(item, null, 2));
-                          alert('JSON copiado!');
+                          showDockNotice('Dados da mídia copiados.', 'ok');
                         }}
                         className="w-9 h-9 rounded-full bg-neutral-900/80 hover:bg-neutral-800 border border-neutral-700 text-yellow-400 flex items-center justify-center shadow-sm transition-transform hover:scale-105"
                         title="Copiar JSON Payload"
@@ -2263,6 +2289,44 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
                 </div>
               );
             })}
+          </div>
+        )}
+
+        {/* Aviso do dock: resultado de downloads, copias e varreduras (substitui as caixas nativas do navegador) */}
+        {dockNotice && (
+          <div
+            role={dockNotice.tone === 'error' ? 'alert' : 'status'}
+            data-testid="dock-notice"
+            data-tone={dockNotice.tone}
+            className={`absolute bottom-20 inset-x-3 z-40 rounded-xl border px-3 py-2 text-xs shadow-2xl backdrop-blur-xl ${
+              dockNotice.tone === 'error'
+                ? 'bg-red-950/95 border-red-800 text-red-100'
+                : dockNotice.tone === 'ok'
+                  ? 'bg-emerald-950/95 border-emerald-800 text-emerald-100'
+                  : 'bg-zinc-900/95 border-white/15 text-zinc-100'
+            }`}
+          >
+            <div className="flex items-start justify-between gap-3">
+              <span className="font-semibold">{dockNotice.text}</span>
+              <button
+                type="button"
+                aria-label="Fechar aviso"
+                onClick={() => setDockNotice(null)}
+                className="shrink-0 rounded p-0.5 hover:bg-white/10"
+              >
+                <X className="w-3.5 h-3.5" />
+              </button>
+            </div>
+            {dockNotice.details && dockNotice.details.length > 0 && (
+              <details className="mt-1">
+                <summary className="cursor-pointer text-[11px] opacity-90">Ver detalhes ({dockNotice.details.length})</summary>
+                <ul className="mt-1 max-h-32 overflow-y-auto list-disc pl-4 space-y-0.5 text-[11px] opacity-90" data-testid="dock-notice-details">
+                  {dockNotice.details.map((d, i) => (
+                    <li key={i} className="break-all">{d}</li>
+                  ))}
+                </ul>
+              </details>
+            )}
           </div>
         )}
 
@@ -2389,7 +2453,9 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
                 {isZipping ? (
                   <>
                     <RefreshCw className="w-3.5 h-3.5 animate-spin" />
-                    <span>Compactando...</span>
+                    <span data-testid="zip-progress">
+                      {zipProgress ? `Baixando ${Math.min(zipProgress.done + 1, zipProgress.total)} de ${zipProgress.total}` : 'Preparando...'}
+                    </span>
                   </>
                 ) : zipSuccess ? (
                   <>
@@ -2448,24 +2514,8 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
 
               {settingsTab === 'config' ? (
                 <div className="space-y-3 text-xs">
-                  {/* Deep Mining Toggle */}
-                  <div className="flex items-center justify-between p-3 rounded-lg bg-neutral-800/50 border border-neutral-700/50">
-                    <div>
-                      <label className="font-medium text-sm text-neutral-200 flex items-center gap-2">
-                        Deep Miner Inteligente
-                      </label>
-                      <p className="text-neutral-500 text-[11px] mt-0.5">
-                        Clica automaticamente em "Ver mais" e setas de carrosséis.
-                      </p>
-                    </div>
-                    <input
-                      type="checkbox"
-                      checked={config.deepMining}
-                      onChange={(e) => setConfig({ ...config, deepMining: e.target.checked })}
-                      className="w-4 h-4 accent-neutral-500 cursor-pointer"
-                    />
-                  </div>
-
+                  {/* Deep Mining, velocidade de scroll, limite de midias e webhook removidos: nao tinham efeito
+                      (openspec/changes/ux-phase1-honest-main-path) */}
                   {/* Min Size Resolution Filter */}
                   <div className="p-3 rounded-lg bg-neutral-800/50 border border-neutral-700/50 space-y-2">
                     <div className="flex justify-between items-center">
@@ -2490,61 +2540,6 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
                       <span>30px</span>
                       <span>150px</span>
                       <span>500px</span>
-                    </div>
-                  </div>
-
-                  {/* Auto-Miner Scroll Distance */}
-                  <div className="p-3 rounded-lg bg-neutral-800/50 border border-neutral-700/50 space-y-2">
-                    <div className="flex justify-between items-center">
-                      <label className="font-medium text-neutral-200">Velocidade de Scroll</label>
-                      <span className="font-mono text-neutral-400">{config.scrollSpeed}px/s</span>
-                    </div>
-                    <input
-                      type="range"
-                      min="300"
-                      max="1600"
-                      step="50"
-                      value={config.scrollSpeed}
-                      onChange={(e) => setConfig({ ...config, scrollSpeed: Number(e.target.value) })}
-                      className="w-full accent-neutral-500 cursor-pointer h-1 bg-neutral-700 rounded-full appearance-none"
-                    />
-                  </div>
-
-                  {/* Memory limit */}
-                  <div className="flex items-center justify-between p-3 rounded-lg bg-neutral-800/50 border border-neutral-700/50">
-                    <div>
-                      <label className="font-medium text-neutral-200">Limite de Mídias (RAM)</label>
-                      <p className="text-neutral-500 text-[11px]">Previne travamentos no navegador.</p>
-                    </div>
-                    <input
-                      type="number"
-                      value={config.maxMedia}
-                      onChange={(e) => setConfig({ ...config, maxMedia: Number(e.target.value) })}
-                      className="w-20 px-2 py-1 rounded bg-neutral-900 border border-neutral-700 text-right font-mono outline-none focus:border-neutral-500"
-                    />
-                  </div>
-
-                  {/* Developer API Webhook */}
-                  <div className="p-3 rounded-lg bg-neutral-800/50 border border-neutral-700/50 space-y-3">
-                    <div className="flex items-center gap-2 mb-1">
-                      <Database className="w-4 h-4 text-neutral-400" />
-                      <label className="font-medium text-neutral-200">Sincronização com API (Webhook)</label>
-                    </div>
-                    <p className="text-neutral-500 text-[11px]">
-                      Envie os metadados JSON das mídias extraídas diretamente para o seu backend.
-                    </p>
-                    <div className="flex items-center gap-2">
-                      <input
-                        type="url"
-                        placeholder="https://api.seu-app.com/webhook"
-                        className="flex-1 px-3 py-2 rounded bg-neutral-900 border border-neutral-700 text-neutral-200 text-xs outline-none focus:border-zinc-200 font-mono"
-                      />
-                      <button 
-                        className="px-3 py-2 rounded bg-neutral-700 hover:bg-neutral-600 text-white font-medium text-xs transition-colors"
-                        onClick={() => alert('Payload JSON será enviado para o Webhook a cada nova extração no modo Auto-Miner.')}
-                      >
-                        Testar
-                      </button>
                     </div>
                   </div>
 
@@ -2660,7 +2655,7 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
                     <button
                       onClick={() => {
                         onScanNow();
-                        alert('Varredura completa disparada no DOM hospedeiro!');
+                        showDockNotice('Procurando mídias na página de novo...', 'info');
                       }}
                       className="w-full py-2 rounded-lg bg-zinc-200 hover:bg-zinc-300 text-black font-bold text-xs flex items-center justify-center gap-1.5 transition-colors shadow-md"
                     >

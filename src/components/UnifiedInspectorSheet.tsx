@@ -68,6 +68,7 @@ export const UnifiedInspectorSheet: React.FC<UnifiedInspectorSheetProps> = ({
   const [alphaInfo, setAlphaInfo] = useState<string>('');
   const [stylesError, setStylesError] = useState<string>('');
   const [isSavingDirect, setIsSavingDirect] = useState(false);
+  const [convertError, setConvertError] = useState<string | null>(null);
   const [saveStatusMessage, setSaveStatusMessage] = useState<string | null>(null);
 
   useEffect(() => {
@@ -232,8 +233,12 @@ export const UnifiedInspectorSheet: React.FC<UnifiedInspectorSheetProps> = ({
       link.download = `${(item.title || 'nexus_asset').replace(/[^a-zA-Z0-9_-]/g, '_')}.${ext}`;
       link.click();
       setTimeout(() => URL.revokeObjectURL(url), 1000);
-    } catch {
-      onDownload(item);
+      setConvertError(null);
+    } catch (err: any) {
+      // Antes baixava o original sem avisar; agora explica e so baixa o original com confirmacao
+      setConvertError(
+        `Não foi possível converter para ${targetFormat === 'image/png' ? 'PNG' : 'JPG'}: ${err?.message || 'o site bloqueia a leitura da imagem'}.`
+      );
     } finally {
       setIsConvertingFormat(false);
     }
@@ -369,6 +374,26 @@ export const UnifiedInspectorSheet: React.FC<UnifiedInspectorSheetProps> = ({
                   {isConvertingFormat ? 'Convertendo...' : 'Baixar como JPG'}
                 </button>
               </div>
+              {convertError && (
+                <div role="alert" data-testid="convert-error" className="rounded-lg border border-red-800 bg-red-950/60 p-2 text-[11px] text-red-100 space-y-1.5">
+                  <p>{convertError}</p>
+                  <div className="flex gap-2">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setConvertError(null);
+                        onDownload(item);
+                      }}
+                      className="px-2 py-1 rounded bg-red-900/60 hover:bg-red-900 border border-red-700 font-semibold"
+                    >
+                      Baixar original
+                    </button>
+                    <button type="button" onClick={() => setConvertError(null)} className="px-2 py-1 rounded hover:bg-white/10">
+                      Cancelar
+                    </button>
+                  </div>
+                </div>
+              )}
 
               {nativeCaps.hasFileSystemAccess && (
                 <div className="pt-1.5 border-t border-white/5 space-y-1">
