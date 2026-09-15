@@ -11,6 +11,7 @@ import React, { useState, useEffect, useMemo } from 'react';
 import { hostTargetOrigin } from '../../extension/hostMessaging';
 import { apiUrl, readApiError } from '../../services/apiBase';
 import { DossierV2View } from './v2/DossierV2View';
+import { balanceImportedLinks, MAX_IMPORTED_LINKS } from '../../services/dossier/importedLinks';
 import type { NexusDossierV2 } from '../../types/dossier';
 import {
   FileText,
@@ -71,6 +72,12 @@ const LOCAL_ONLY_STORAGE = 'nexus_dossier_local_only';
 const normalizeForMatch = (s: string) => s.toLowerCase().replace(/\s+/g, ' ').trim();
 
 /** Liga um trecho citado pela IA as evidencias literais capturadas. */
+/** Icones e logos de interface (SVG, /static/, icon, logo, sprite, favicon) nao sao alvo de proveniencia. */
+export function looksLikeIconOrLogo(src: string): boolean {
+  const s = (src || '').toLowerCase();
+  return /\.svg(\?|#|$)/.test(s) || /\/static\//.test(s) || /(^|[\/_.-])(icons?|logos?|sprites?|favicon)([\/_.-]|$)/.test(s);
+}
+
 export function findEvidenceIds(quote: string | undefined, evidence: Evidence[]): string[] {
   const q = normalizeForMatch(quote || '');
   if (q.length < 12) return [];
@@ -144,6 +151,7 @@ export const DossierSidePanel: React.FC<DossierSidePanelProps> = ({ onClose, isS
   const [userFoundUrls, setUserFoundUrls] = useState<string>('');
   // Links importados das paginas de resultado dos buscadores (botao 'Nexus: importar resultados')
   const [importedLinks, setImportedLinks] = useState<{ url: string; engine: string }[]>([]);
+  const importedLinksRef = React.useRef<{ url: string; engine: string }[]>([]);
   const [importSummary, setImportSummary] = useState<string>('');
   const [assistedSearchMessage, setAssistedSearchMessage] = useState<string>('');
   const extensionApi = (globalThis as any).chrome;
@@ -155,12 +163,19 @@ export const DossierSidePanel: React.FC<DossierSidePanelProps> = ({ onClose, isS
       if (area !== 'local' || !changes?.nexus_imported_results?.newValue) return;
       const latest = changes.nexus_imported_results.newValue[0];
       if (!latest || !Array.isArray(latest.links)) return;
-      setImportedLinks((prev) => {
-        const seen = new Set(prev.map((l) => l.url));
-        const added = latest.links.filter((u: string) => !seen.has(u)).map((u: string) => ({ url: u, engine: String(latest.engine) }));
-        return [...prev, ...added].slice(0, 20);
-      });
-      setImportSummary(`${latest.links.length} link(s) importado(s) do ${latest.label}. Clique em Rastrear proveniencia para incluir no dossie.`);
+      // Limite de 20 dividido entre buscadores (um de cada por vez): antes os 30 do TinEye tomavam o lugar dos 3 do Yandex
+      const merged = balanceImportedLinks([
+        ...importedLinksRef.current,
+        ...latest.links.map((u: string) => ({ url: u, engine: String(latest.engine) })),
+      ]);
+      importedLinksRef.current = merged;
+      setImportedLinks(merged);
+      const kept = merged.filter((l) => l.engine === String(latest.engine)).length;
+      setImportSummary(
+        kept < latest.links.length
+          ? `${latest.links.length} link(s) do ${latest.label}; ${kept} entram no dossie (limite de ${MAX_IMPORTED_LINKS} dividido entre buscadores). Clique em Rastrear proveniencia.`
+          : `${kept} link(s) importado(s) do ${latest.label}. Clique em Rastrear proveniencia para incluir no dossie.`
+      );
     };
     extensionApi.storage.onChanged.addListener(onChanged);
     return () => extensionApi.storage.onChanged.removeListener(onChanged);
@@ -341,6 +356,8 @@ export const DossierSidePanel: React.FC<DossierSidePanelProps> = ({ onClose, isS
       }
 
       setCurrentCapture(payload);
+      // Seletor de proveniencia ja comeca na primeira foto (sem icones/logos)
+      setProvenanceImageIndex(payload.images.findIndex((img) => !looksLikeIconOrLogo(img.src)));
       const contentHash = await calculateContentHash(payload.content);
 
       // Criar nova Source vinculada ao Dossie
@@ -1100,9 +1117,14 @@ ${currentCapture.content.slice(0, 10000)}
                       className="mt-1 w-full bg-zinc-900 border border-zinc-700 rounded px-2 py-1 text-[11px] text-zinc-100"
                     >
                       <option value={-1}>Texto da pagina: {currentCapture.title.slice(0, 60) || currentCapture.domain}</option>
-                      {currentCapture.images.slice(0, 30).map((img, idx) => (
+                      {currentCapture.images
+                        .slice(0, 60)
+                        .map((img, idx) => ({ img, idx, icon: looksLikeIconOrLogo(img.src) }))
+                        // Fotos primeiro; icones e logos continuam selecionaveis, marcados, no fim da lista
+                        .sort((a, b) => Number(a.icon) - Number(b.icon))
+                        .map(({ img, idx, icon }) => (
                         <option key={`${img.src}-${idx}`} value={idx}>
-                          Imagem {idx + 1}: {(img.alt || img.src.split('/').pop() || '').slice(0, 50)}
+                          Imagem {idx + 1}: {(img.alt || img.src.split('/').pop() || '').slice(0, 50)}{icon ? ' (ícone/logo)' : ''}
                         </option>
                       ))}
                     </select>

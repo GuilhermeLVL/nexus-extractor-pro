@@ -175,6 +175,8 @@ async function run() {
         [/web\.archive\.org\/cdx/, () => []],
         // Artigo declara data MAIS ANTIGA que o envio: nao pode virar data do ativo
         [/^https:\/\/pt\.wikipedia\.org/, () => '<html><head><meta property="article:published_time" content="2001-01-01T00:00:00Z"><title>Pixel</title></head><body>x</body></html>'],
+        // Pagina importada do buscador declara data MUITO antiga: nao pode virar origem (so e "mention")
+        [/^https:\/\/blog\.exemplo\.test\/tineye/, () => '<html><head><meta property="article:published_time" content="1999-01-01T00:00:00Z"><title>Blog antigo</title></head><body>x</body></html>'],
         [/^https:\/\/(commons\.wikimedia\.org\/wiki|blog\.exemplo\.test)/, () => PAGE_HTML],
       ],
       calls
@@ -207,6 +209,10 @@ async function run() {
     check('importado: {url, engine:tineye} -> found_via_tineye', apps.some((a) => a.url === 'https://blog.exemplo.test/tineye' && a.source === 'found_via_tineye'));
     check('importado: {url, engine:google_lens} -> found_via_google_lens', apps.some((a) => a.url === 'https://blog.exemplo.test/lens' && a.source === 'found_via_google_lens'));
     check('importado: buscador desconhecido vira user_provided', apps.some((a) => a.url === 'https://blog.exemplo.test/desconhecido' && a.source === 'user_provided'));
+    const oldImported = apps.find((a) => a.url === 'https://blog.exemplo.test/tineye');
+    check('importado: data da propria pagina aparece na aparicao', String(oldImported?.datePublished || '').startsWith('1999-01-01'), JSON.stringify(oldImported));
+    check('importado: data antiga NAO vira origem (origem segue no Commons)', String(d?.originProvenance?.earliestDetectedDate).startsWith('2015-03-04'), JSON.stringify(d?.originProvenance));
+    check('importado: nao marcado como aparicao externa mais antiga', !(d?.timelineOfAppearances || []).some((e: any) => e.url === 'https://blog.exemplo.test/tineye' && e.sourceType === 'origin'));
     check('busca manual: links do TinEye e Lens ausentes para data: URL', d?.manualSearchLinks === undefined);
     check('sem chave SerpApi: nenhuma chamada ao serpapi.com', !calls.some((u) => u.includes('serpapi.com')));
     await srv.close();

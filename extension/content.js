@@ -4092,10 +4092,16 @@
     const BUTTON_ID = 'nexus-import-results-btn';
     const IMPORT_KEY = 'nexus_imported_results';
 
-    const collectVisibleHrefs = () =>
-      Array.from(document.querySelectorAll('a[href]'))
+    // Coleta dentro do contêiner de paginas que contem a imagem, quando o buscador tem um (ex.: Yandex "Sites")
+    const collectVisibleHrefs = (engine) => {
+      const selector = Rules.containerSelectorFor(engine);
+      const scope = (selector && document.querySelector(selector)) || document;
+      return Array.from(scope.querySelectorAll('a[href]'))
         .filter((a) => !a.closest(`#${BUTTON_ID}, #nexus-extractor-container`) && a.getClientRects().length > 0)
         .map((a) => a.href);
+    };
+    const IMPORT_WAIT_MS = 25000;
+    let importing = false;
 
     const flash = (btn, text, isError) => {
       btn.textContent = text;
@@ -4122,10 +4128,19 @@
       btn.style.cssText =
         'position:fixed!important;bottom:20px!important;right:20px!important;z-index:2147483646!important;background:#09090b!important;color:#fafafa!important;' +
         'border:1px solid #3f3f46!important;border-radius:8px!important;padding:10px 14px!important;font:600 12px -apple-system,Segoe UI,sans-serif!important;cursor:pointer!important;box-shadow:0 8px 24px rgba(0,0,0,.45)!important;';
-      btn.addEventListener('click', () => {
+      btn.addEventListener('click', async () => {
         const current = Rules.detectResultPage(location.href);
-        if (!current) return;
-        const links = Rules.filterResultLinks(collectVisibleHrefs());
+        if (!current || importing) return;
+        importing = true;
+        // Buscadores carregam os resultados depois da pagina (TinEye leva ~18 s): espera ate 25 s apos o clique
+        let links = Rules.filterResultLinks(collectVisibleHrefs(current.engine));
+        const startedAt = Date.now();
+        while (links.length === 0 && Date.now() - startedAt < IMPORT_WAIT_MS) {
+          btn.textContent = 'Aguardando os resultados carregarem...';
+          await new Promise((r) => setTimeout(r, 1500));
+          links = Rules.filterResultLinks(collectVisibleHrefs(current.engine));
+        }
+        importing = false;
         if (links.length === 0) {
           flash(btn, 'Nenhum link externo encontrado nesta pagina', true);
           return;

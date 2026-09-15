@@ -1,5 +1,6 @@
 /**
- * Regras puras da importacao assistida de resultados (openspec/changes/assisted-result-import).
+ * Regras puras da importacao assistida de resultados (openspec/changes/assisted-result-import,
+ * openspec/changes/assisted-import-quality).
  * Carregado como content script antes do content.js e testado em Node (tests/search-result-links.test.ts).
  *
  * So identifica paginas de RESULTADO e filtra links; quem decide coletar e o usuario (clique no botao).
@@ -15,12 +16,23 @@
     { engine: 'lenso', label: 'Lenso', hosts: ['lenso.ai'], resultPath: /\/(search|results?)/ },
   ];
 
+  // Contêiner das paginas que CONTEM a imagem, quando o buscador tem um (verificado no Yandex real em 2026-09-15).
+  // Sem contêiner conhecido, a coleta usa a pagina inteira com os filtros abaixo.
+  const RESULT_CONTAINERS = {
+    yandex: '.CbirSitesList',
+  };
+
   // Dominios do proprio buscador e servicos auxiliares (login, CDN, ajuda, anuncios)
   const EXCLUDED_HOSTS = [
     'google.com', 'google.com.br', 'gstatic.com', 'googleusercontent.com', 'googleadservices.com', 'doubleclick.net', 'youtube.com',
     'tineye.com', 'yandex.com', 'yandex.ru', 'yandex.net', 'ya.ru', 'bing.com', 'microsoft.com', 'live.com', 'msn.com',
     'baidu.com', 'bdimg.com', 'bdstatic.com', 'lenso.ai', 'accounts.google.com', 'support.google.com', 'policies.google.com',
   ];
+
+  // Parametros de rastreamento removidos (nao mudam a pagina)
+  const TRACKING_PARAMS = /^(utm_[a-z]+|yclid|fbclid|gclid|msclkid)$/i;
+  // Link direto para arquivo de imagem nao e pagina onde a imagem aparece
+  const IMAGE_FILE = /\.(jpe?g|png|gif|webp|avif|svg|bmp)$/i;
 
   const MAX_LINKS = 30;
 
@@ -43,7 +55,12 @@
     return null;
   }
 
-  /** Desembrulha redirecionadores comuns (google.com/url?q=, bing.com/ck/a?u=) */
+  /** Seletor CSS do contêiner de resultados do buscador, ou null. */
+  function containerSelectorFor(engine) {
+    return RESULT_CONTAINERS[engine] || null;
+  }
+
+  /** Desembrulha redirecionadores comuns (google.com/url?q=) */
   function unwrapRedirect(href) {
     try {
       const url = new URL(href);
@@ -57,8 +74,8 @@
   }
 
   /**
-   * Filtra os hrefs coletados na pagina: so http/https, fora dos dominios do buscador,
-   * sem fragmento, sem duplicatas, ate MAX_LINKS.
+   * Filtra os hrefs coletados na pagina: so http/https, fora dos dominios do buscador, sem arquivos de
+   * imagem, sem parametros de rastreamento e fragmento, sem duplicatas, ate MAX_LINKS.
    */
   function filterResultLinks(hrefs) {
     const out = [];
@@ -74,6 +91,10 @@
       }
       if (url.protocol !== 'http:' && url.protocol !== 'https:') continue;
       if (EXCLUDED_HOSTS.some((d) => matchesHost(url.hostname, d))) continue;
+      if (IMAGE_FILE.test(url.pathname)) continue;
+      for (const key of Array.from(url.searchParams.keys())) {
+        if (TRACKING_PARAMS.test(key)) url.searchParams.delete(key);
+      }
       url.hash = '';
       const normalized = url.toString();
       if (seen.has(normalized)) continue;
@@ -84,5 +105,11 @@
     return out;
   }
 
-  root.NexusSearchResults = { detectResultPage, filterResultLinks, MAX_LINKS, ENGINE_LABELS: Object.fromEntries(ENGINES.map((e) => [e.engine, e.label])) };
+  root.NexusSearchResults = {
+    detectResultPage,
+    filterResultLinks,
+    containerSelectorFor,
+    MAX_LINKS,
+    ENGINE_LABELS: Object.fromEntries(ENGINES.map((e) => [e.engine, e.label])),
+  };
 })(typeof self !== 'undefined' ? self : globalThis);

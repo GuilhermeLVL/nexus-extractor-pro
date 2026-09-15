@@ -168,7 +168,10 @@ async function main() {
   if (yandex) {
     await yandex.waitForSelector('#nexus-import-results-btn', { timeout: 10000 }).catch(() => {});
     await yandex.click('#nexus-import-results-btn').catch((e) => (details.yandexClickError = e.message));
-    await yandex.waitForTimeout(500);
+    // O botao espera ate 25 s pelos resultados antes de avisar que nao ha links
+    await yandex
+      .waitForFunction(() => /Nenhum link externo/.test(document.getElementById('nexus-import-results-btn')?.textContent || ''), null, { timeout: 35000 })
+      .catch(() => {});
     details.yandexButtonText = await yandex.locator('#nexus-import-results-btn').textContent().catch(() => '');
     details.importsAfterYandex = await sw.evaluate(async () => ((await chrome.storage.local.get('nexus_imported_results')).nexus_imported_results || []).length);
   }

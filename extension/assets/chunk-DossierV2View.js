@@ -1,4 +1,4 @@
-import{c as x,r as m,j as e,w as _,S as N,m as y}from"./dock.js";/**
+import{c as x,r as m,j as e,x as _,S as N,m as y}from"./dock.js";/**
  * @license lucide-react v0.546.0 - ISC
  *
  * This source code is licensed under the ISC license.

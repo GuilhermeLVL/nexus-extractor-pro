@@ -60,5 +60,24 @@ const many = Array.from({ length: 50 }, (_, i) => `https://site${i}.exemplo.com/
 check(`limite de ${R.MAX_LINKS} links`, R.filterResultLinks(many).length === 30);
 check('entrada vazia ou invalida', R.filterResultLinks(undefined).length === 0 && R.filterResultLinks([null, 3]).length === 0);
 
+console.log('\n[search-result-links] qualidade (teste real de 2026-09-15)');
+const yandexReal = R.filterResultLinks([
+  'https://upload.wikimedia.org/wikipedia/commons/thumb/a/a8/NASA-Apollo8-Dec24-Earthrise.jpg/640px-NASA-Apollo8-Dec24-Earthrise.jpg',
+  'https://hy.m.wikipedia.org/wiki/Apollo_8?utm_medium=organic&utm_source=yandexsmartcamera',
+  'https://hy.m.wikipedia.org/wiki/Apollo_8?utm_medium=organic&utm_source=yandexsmartcamera',
+  'https://incubator.m.wikimedia.org/wiki/Wy/id/Destinasi_lainnya?utm_medium=organic&utm_source=yandexsmartcamera',
+  'https://www.wikiwand.com/en/articles/Spaceship_Earth?utm_medium=organic&utm_source=yandexsmartcamera',
+  'https://upload.wikimedia.org/wikipedia/commons/7/75/Eco-friendly-wikipedia.PNG',
+  'https://loja.exemplo.com/produto?id=7&gclid=abc&fbclid=def',
+  'https://site.exemplo.com/foto.jpg?w=300',
+]);
+check('descarta arquivos de imagem (inclusive com query e maiusculas)', !yandexReal.some((l: string) => /\.(jpe?g|png)(\?|$)/i.test(l)), JSON.stringify(yandexReal));
+check('remove utm_*', !yandexReal.some((l: string) => /utm_/.test(l)));
+check('remove gclid/fbclid e mantem parametro real', yandexReal.includes('https://loja.exemplo.com/produto?id=7'), JSON.stringify(yandexReal));
+check('duplicata sem utm vira uma so', yandexReal.filter((l: string) => l.startsWith('https://hy.m.wikipedia.org/wiki/Apollo_8')).length === 1);
+check('4 paginas reais restantes', yandexReal.length === 4, JSON.stringify(yandexReal));
+check('contêiner preferido do Yandex', R.containerSelectorFor('yandex') === '.CbirSitesList');
+check('TinEye sem contêiner conhecido usa a pagina inteira', R.containerSelectorFor('tineye') === null);
+
 console.log(`RESULTADO: ${passed} passaram, ${failed} falharam`);
 if (failed > 0) process.exitCode = 1;

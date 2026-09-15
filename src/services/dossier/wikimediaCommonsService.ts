@@ -60,7 +60,9 @@ export function commonsFileNameFromUploadUrl(imageUrl?: string): { fileName: str
   } catch {
     return null;
   }
-  if (url.hostname !== "upload.wikimedia.org") return null;
+  // Miniaturas da Wikipedia sao servidas por upload.wikimedia.org e, desde 2026, tambem por thumb.wikimedia.org
+  // (teste real de 2026-09-15: pt.wikipedia.org/wiki/Apollo_8)
+  if (url.hostname !== "upload.wikimedia.org" && url.hostname !== "thumb.wikimedia.org") return null;
   const parts = url.pathname.split("/").filter(Boolean);
   // ["wikipedia","commons","thumb","a","a8","Nome.jpg","330px-Nome.jpg"] ou ["wikipedia","commons","a","a8","Nome.jpg"]
   if (parts.length < 5 || parts[1] !== "commons") return null;

@@ -196,8 +196,9 @@ export function synthesizeNexusDossierV2(params: SynthesizeDossierParams): Nexus
 
   // 2. Linha do tempo: a "origem" e o evento externo mais antigo por DATA, nao o primeiro da ordenacao
   const dated = sortedAppearances.filter((app) => app.datePublished);
+  // Paginas informadas/importadas pelo usuario ("mention") nao confirmam a imagem: nunca viram a origem
   const earliestExternal = dated
-    .filter(isExternalAppearance)
+    .filter((app) => isExternalAppearance(app) && app.matchType !== "mention")
     .reduce<WebAppearance | undefined>(
       (min, app) => (!min || new Date(app.datePublished!).getTime() < new Date(min.datePublished!).getTime() ? app : min),
       undefined

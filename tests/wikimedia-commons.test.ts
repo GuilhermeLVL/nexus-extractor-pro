@@ -123,6 +123,9 @@ async function run() {
     check('prefixo MD5 errado rejeitado (URL montada a esmo)', commonsFileNameFromUploadUrl('https://upload.wikimedia.org/wikipedia/commons/thumb/0/00/NASA-Apollo8-Dec24-Earthrise.jpg/330px-x.jpg') === null);
     check('arquivo local de outra wiki (en) rejeitado', commonsFileNameFromUploadUrl('https://upload.wikimedia.org/wikipedia/en/a/a8/NASA-Apollo8-Dec24-Earthrise.jpg') === null);
     check('outro dominio rejeitado', commonsFileNameFromUploadUrl('https://exemplo.com/wikipedia/commons/a/a8/NASA-Apollo8-Dec24-Earthrise.jpg') === null);
+    // URL real do teste de 2026-09-15 (miniatura servida por thumb.wikimedia.org, com utm_source)
+    const realThumb = commonsFileNameFromUploadUrl('https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8b/Apollo-8-patch.png/500px-Apollo-8-patch.png?utm_source=pt.wikipedia.org');
+    check('thumb.wikimedia.org com utm_source: arquivo Apollo-8-patch.png', realThumb?.fileName === 'Apollo-8-patch.png' && realThumb?.isThumbnail === true, JSON.stringify(realThumb));
 
     const calls: Call[] = [];
     const f = fakeFetch(

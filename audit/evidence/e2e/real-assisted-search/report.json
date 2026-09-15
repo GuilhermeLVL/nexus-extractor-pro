@@ -1,0 +1,88 @@
+{
+  "runAt": "2026-09-15T04:29:35.606Z",
+  "steps": {
+    "optionsShown": [
+      "Texto da pagina: Apollo 8 – Wikipédia, a enciclopédia livre",
+      "Imagem 5: 500px-Apollo-8-patch.png?utm_source=pt.wikipedia.o",
+      "Imagem 6: 60px-Flag_of_the_United_States.svg.png?utm_source=",
+      "Imagem 7: Lovell, Anders e Borman",
+      "Imagem 8: Charlesworth em seu console durante o lançamento d",
+      "Imagem 9: Um medalhão de prata comemorativo que voou na Apol",
+      "Imagem 10: O Módulo de Comando e Serviço CSM-103 da Apollo 8 ",
+      "Imagem 1: wikipedia.png (ícone/logo)"
+    ],
+    "preselected": "Imagem 5: 500px-Apollo-8-patch.png?utm_source=pt.wikipedia.o",
+    "imageOption": "Imagem 5: 500px-Apollo-8-patch.png?utm_source=pt.wikipedia.o",
+    "commons": {
+      "ms": 10664,
+      "error": "",
+      "origin": "Enviado ao Wikimedia Commons (prova o envio deste arquivo, não a criação da imagem)",
+      "sources": {
+        "wikimedia_commons": 51
+      }
+    },
+    "engines": [
+      {
+        "finalUrl": "https://www.google.com/sorry/index?continue=https://www.google.com/search%3Fvsrid%3DCLqM_e3biujgvQEQAhgBIiQyNzJhZWUwZS02M2Y5LTRhMTUtYjgwZS03ZjU3ZTg1MThkNTgygAEi",
+        "title": "https://www.google.com/search?vsrid=CLqM_e3biujgvQEQAhgBIiQyNzJhZWUwZS02M2Y5LTRhMTUtYjgwZS03ZjU3ZTg1MThkNTgygAEiAmNnKAhCcgoubGZlLWR1bW15Ojk1Y2YwZWM5LWJkNjctNDdlZS1hZDc4LTY2MjBhYWFiOGE0YxJACj4vYm5zL2NnL2JvcmcvY2cvYm5zL2xlbnMtZnJvbnRlbmQtYXBpL3Byb2QubGVucy1mcm9udGVuZC1hcGkvM1oECgJjZzjlitDc3--WAw&vsint=CAIqDAoCCAcSAggKGAEgATojChYNAAAAPxUAAAA_HQAAgD8lAACAPzABEPQDGKwDJQAAgD8&udm=26&lns_mode=un&source=lns.web.ukn&vsdim=500,428&gsessionid=x0T2P4UJ4aeTd6Fx1Gu54Yf5OHgZfBdyoLgE4BsQ_OZSaPBypsZnGw&lsessionid=q5fJeILQq4DRjkdW54u6NiB6medmI0izA-_gbF40zfSoTO1Hpcc7AQ&lns_surface=26&lns_vfs=e&sei=bsmoavrACZPL1sQP76qe8A4",
+        "hasButton": 0,
+        "buttonText": "",
+        "anchorsOnPage": 3
+      },
+      {
+        "finalUrl": "https://tineye.com/search/459946b95b28925e3657b0c610f10282e6713eb0?sort=crawl_date&order=asc&page=1",
+        "title": "TinEye - Search",
+        "hasButton": 1,
+        "buttonText": "30 link(s) enviados ao painel de proveniencia (1 s)",
+        "anchorsOnPage": 84
+      },
+      {
+        "finalUrl": "https://yandex.com/images/search?rpt=imageview&url=https%3A%2F%2Fthumb.wikimedia.org%2Fwikipedia%2Fcommons%2Fthumb%2F8%2F8b%2FApollo-8-patch.png%2F500px-Apollo-",
+        "title": "Yandex Images: search for images",
+        "hasButton": 1,
+        "buttonText": "3 link(s) enviados ao painel de proveniencia (1 s)",
+        "anchorsOnPage": 76
+      },
+      {
+        "finalUrl": "https://www.bing.com/images?FORM=SBIRDI",
+        "title": "Bing Images",
+        "hasButton": 0,
+        "buttonText": "",
+        "anchorsOnPage": 299
+      }
+    ],
+    "storedImports": [
+      {
+        "engine": "yandex",
+        "links": 3,
+        "sample": [
+          "https://uk.wikipedia.org/wiki/%D0%90%D0%BF%D0%BE%D0%BB%D0%BB%D0%BE%D0%BD-8",
+          "https://attivissimo.blogspot.com/2018/?m=0",
+          "https://apollo8timeline.blogspot.com/2018/09/benvenuti-ad-apollo-8-timeline.html"
+        ]
+      },
+      {
+        "engine": "tineye",
+        "links": 30,
+        "sample": [
+          "https://www.alamy.com/stock-photo-launch-december-21-1968-landing-december-27-1968-astronauts-frank-111967060.html",
+          "https://en.wikipedia.org/wiki/Apollo_8",
+          "http://www.mesic.estranky.cz/clanky/lety-na-mesic/1_-oblet-mesice",
+          "http://www.mesic.estranky.cz/archiv/iobrazek/4",
+          "http://www.iz4fvw.net/Apollo8/apollo8.htm"
+        ]
+      }
+    ],
+    "importSummary": "3 link(s) importado(s) do Yandex. Clique em Rastrear proveniencia para incluir no dossie. (20 no total)",
+    "withImports": {
+      "ms": 18745,
+      "error": "",
+      "origin": "Enviado ao Wikimedia Commons (prova o envio deste arquivo, não a criação da imagem)",
+      "sources": {
+        "wikimedia_commons": 51,
+        "found_via_tineye": 10,
+        "found_via_yandex": 3
+      }
+    }
+  }
+}

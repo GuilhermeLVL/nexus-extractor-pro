@@ -70,6 +70,8 @@ type Candidate = {
 export const MAX_USER_PROVIDED_URLS = 20;
 /** Paginas enriquecidas com raspagem + Internet Archive por consulta (cada uma custa 2 requisicoes). */
 export const MAX_ENRICHED_CANDIDATES = 15;
+/** Paginas enriquecidas ao mesmo tempo (hosts diferentes; o Internet Archive recebe no maximo 4 consultas simultaneas). */
+export const ENRICH_CONCURRENCY = 4;
 
 const PROOF_METHOD: Partial<Record<DateConfidenceLevel, (source: string) => string>> = {
   verified_archive: (s) => `Captura do próprio arquivo no Internet Archive (${s})`,
@@ -421,11 +423,25 @@ export async function trackAppearancesAcrossWeb(
     }
   }
 
-  // 7. Enriquecimento forense de cada URL
+  // 7. Enriquecimento forense de cada URL: ate 4 em paralelo (antes 1 por vez: 67 s com 14 paginas importadas)
+  const enriched = new Array(targets.length);
+  let nextIndex = 0;
+  const enrichWorker = async () => {
+    while (nextIndex < targets.length) {
+      const i = nextIndex++;
+      const candidate = targets[i];
+      const [scraped, archiveResult] = await Promise.all([
+        scrapeForensicSource(candidate.url, fetchFn, 6000),
+        queryEarliestArchiveSnapshot(candidate.url, fetchFn, 5000),
+      ]);
+      enriched[i] = { scraped, archiveResult };
+    }
+  };
+  await Promise.all(Array.from({ length: Math.min(ENRICH_CONCURRENCY, targets.length) }, enrichWorker));
+
   for (let i = 0; i < targets.length; i++) {
     const candidate = targets[i];
-    const scraped = await scrapeForensicSource(candidate.url, fetchFn, 6000);
-    const archiveResult = await queryEarliestArchiveSnapshot(candidate.url, fetchFn, 5000);
+    const { scraped, archiveResult } = enriched[i];
 
     let effectiveDate = scraped.publishedAt;
     let effectiveConfidence: DateConfidenceLevel = scraped.dateConfidence;
@@ -477,8 +493,9 @@ export async function trackAppearancesAcrossWeb(
       source: candidate.source,
     });
 
-    // A pagina de captura nao entra no calculo de "data mais antiga" do ativo
-    if (candidate.matchType !== "source_page") {
+    // A pagina de captura e as paginas informadas/importadas pelo usuario ("mention") nao entram no calculo de
+    // "data mais antiga" do ativo: nao confirmam que contem a mesma imagem (openspec/changes/assisted-import-quality)
+    if (candidate.matchType !== "source_page" && candidate.matchType !== "mention") {
       considerProof(effectiveDate, candidate.url, effectiveConfidence, dateSource);
     }
   }

@@ -1,5 +1,5 @@
 {
-  "runAt": "2026-09-15T03:59:33.661Z",
+  "runAt": "2026-09-15T04:29:04.324Z",
   "checks": [
     [
       "1 Sniper: CAPTURAR responde (SALVO)",
@@ -35,12 +35,12 @@
     "alphaInfo": "Transparência: Tem pixels transparentes",
     "provenanceTargets": [
       "Texto da pagina: Fixture Fluxos de Interface",
-      "Imagem 1: logo com transparencia"
+      "Imagem 1: logo com transparencia (ícone/logo)"
     ],
     "provenanceError": "",
     "provenanceView": 1,
     "provenanceOriginConfidence": "Sem data comprovável",
-    "provenanceText": "ProvenienciaAlvo do rastreamentoTexto da pagina: Fixture Fluxos de InterfaceImagem 1: logo com transparenciaBuscar esta imagem nos buscadoresPáginas que você encontrou (opcional, uma por linha)Rastrear proveniencia Data mais antiga comprovadaSem data comprovávelNenhuma data comprovávelNenhuma data comprovável nas fontes consultadas Linha do tempo (0)Nenhuma fonte com data comprovável nas consultas feitas.Aparições externas (0) + página de origem da capturaMais antigaMais recenteRelevânciaui-flows-fixture.testPágina de onde a mídia foi capturada (não é aparição externa)Domínio: ui-flows-fixture",
+    "provenanceText": "ProvenienciaAlvo do rastreamentoTexto da pagina: Fixture Fluxos de InterfaceImagem 1: logo com transparencia (ícone/logo)Buscar esta imagem nos buscadoresPáginas que você encontrou (opcional, uma por linha)Rastrear proveniencia Data mais antiga comprovadaSem data comprovávelNenhuma data comprovávelNenhuma data comprovável nas fontes consultadas Linha do tempo (0)Nenhuma fonte com data comprovável nas consultas feitas.Aparições externas (0) + página de origem da capturaMais antigaMais recenteRelevânciaui-flows-fixture.testPágina de onde a mídia foi capturada (não é aparição externa)Domínio: ui-",
     "userUrlsField": 1,
     "manualSearchLinks": [
       "https://lens.google.com/uploadbyurl?url=https%3A%2F%2Fui-flows-fixture.test%2Flogo-alpha.png",
