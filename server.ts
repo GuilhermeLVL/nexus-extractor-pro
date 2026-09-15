@@ -815,7 +815,9 @@ Responda somente JSON:
       {
         knownUrls: allKnownUrls,
         // Paginas que o usuario achou na busca manual; baixadas pelo guardedFetch (bloqueio de SSRF)
-        userProvidedUrls: Array.isArray(userProvidedUrls) ? userProvidedUrls.filter((u: unknown) => typeof u === "string") : [],
+        userProvidedUrls: Array.isArray(userProvidedUrls)
+          ? userProvidedUrls.filter((u: any) => typeof u === "string" || (u && typeof u === "object" && typeof u.url === "string"))
+          : [],
         googleVisionKey: env.GOOGLE_VISION_API_KEY,
         serpApiKey: env.SERPAPI_KEY,
         contact: env.NEXUS_CONTACT,

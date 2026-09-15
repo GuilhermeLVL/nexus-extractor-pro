@@ -21,7 +21,9 @@ Nenhuma rota devolve dados simulados quando a IA falha.
 
 - **Wikimedia Commons** (sempre ativo, sem chave): acha o arquivo identico pelo SHA-1, a data de envio ao Commons e os artigos das wikis que usam a imagem. Defina `NEXUS_CONTACT` (site ou e-mail) para o User-Agent exigido pela Wikimedia.
 - **Google Lens via SerpApi** (opcional): crie uma conta gratuita em serpapi.com (250 buscas/mes, sem cartao) e defina `SERPAPI_KEY`. O Nexus consulta a cota antes de buscar e reaproveita o resultado da mesma imagem.
-- **Busca manual:** o dossie traz links para Google Lens, TinEye, Yandex e Bing no seu navegador. Cole as paginas encontradas no campo "Paginas que voce encontrou" do painel de proveniencia; elas entram no dossie marcadas como "Informada pelo usuario".
+- **Miniaturas da Wikipedia:** fotos de artigos (`upload.wikimedia.org/.../thumb/...`) sao ligadas ao arquivo original do Commons pelo nome, sem depender do SHA-1.
+- **Busca assistida:** no painel de proveniencia, "Buscar esta imagem nos buscadores" abre Google Lens, TinEye, Yandex e Bing em abas do seu navegador. Na pagina de resultados, clique em "Nexus: importar resultados": os links de sites externos visiveis vao para o painel e entram no dossie como "Encontrada no <buscador> pelo usuario". Nada e consultado automaticamente pelo servidor; se o buscador mudar a pagina e nao houver links, o botao avisa.
+- **Busca manual:** tambem da para colar paginas no campo "Paginas que voce encontrou"; elas entram marcadas como "Informada pelo usuario".
 - **Google Cloud Vision** (`GOOGLE_VISION_API_KEY`) continua opcional: 1.000 unidades/mes gratis, mas exige conta de faturamento com cartao.
 
 ## Extensao
@@ -46,6 +48,7 @@ IA local do navegador (Chrome/Edge Built-in AI: `LanguageModel`, `Summarizer`, `
 | `npm run test:e2e-frames` | midias em iframes de outra origem, Alt+X com foco no dock, tamanho minimo, toggle do Dock |
 | `npm run test:e2e-creator` | ZIP com conversao WebP→PNG, `mimeType` no manifesto, estilos computados |
 | `npm run test:e2e-video` | HUD de video: quadro nativo, passo de quadro, boost seguro |
+| `npm run test:e2e-import` | busca assistida: abas dos buscadores, botao de importar resultados e origem no dossie (requer `npm run dev`) |
 | `npm run test:e2e-pseudo` | fundos em `::before`/`::after` e com várias camadas `url(...)` |
 | `npm run test:e2e-lens` | Lens com shadow DOM fechado (aberto so com a flag de teste `nexus_e2e`) |
 | `npm run test:e2e-ui` | Sniper, transparencia no Inspector, proveniencia no painel lateral, limitacoes do Lens (requer `npm run dev`) |

@@ -142,6 +142,29 @@ export const DossierSidePanel: React.FC<DossierSidePanelProps> = ({ onClose, isS
   const [provenanceImageIndex, setProvenanceImageIndex] = useState<number>(-1);
   // Paginas achadas pelo usuario na busca manual (TinEye, Lens, Yandex, Bing), uma por linha
   const [userFoundUrls, setUserFoundUrls] = useState<string>('');
+  // Links importados das paginas de resultado dos buscadores (botao 'Nexus: importar resultados')
+  const [importedLinks, setImportedLinks] = useState<{ url: string; engine: string }[]>([]);
+  const [importSummary, setImportSummary] = useState<string>('');
+  const [assistedSearchMessage, setAssistedSearchMessage] = useState<string>('');
+  const extensionApi = (globalThis as any).chrome;
+  const canAssistedSearch = Boolean(extensionApi?.runtime?.id && extensionApi?.runtime?.sendMessage && extensionApi?.storage?.onChanged);
+
+  useEffect(() => {
+    if (!canAssistedSearch) return;
+    const onChanged = (changes: any, area: string) => {
+      if (area !== 'local' || !changes?.nexus_imported_results?.newValue) return;
+      const latest = changes.nexus_imported_results.newValue[0];
+      if (!latest || !Array.isArray(latest.links)) return;
+      setImportedLinks((prev) => {
+        const seen = new Set(prev.map((l) => l.url));
+        const added = latest.links.filter((u: string) => !seen.has(u)).map((u: string) => ({ url: u, engine: String(latest.engine) }));
+        return [...prev, ...added].slice(0, 20);
+      });
+      setImportSummary(`${latest.links.length} link(s) importado(s) do ${latest.label}. Clique em Rastrear proveniencia para incluir no dossie.`);
+    };
+    extensionApi.storage.onChanged.addListener(onChanged);
+    return () => extensionApi.storage.onChanged.removeListener(onChanged);
+  }, [canAssistedSearch]);
 
   const handleTrackProvenance = async () => {
     if (privacyLocalOnly || !currentCapture) return;
@@ -160,11 +183,13 @@ export const DossierSidePanel: React.FC<DossierSidePanelProps> = ({ onClose, isS
           title: image?.alt || currentCapture.title,
           sourceUrl: pageUrl,
           knownUrls: pageUrl ? [pageUrl] : [],
-          userProvidedUrls: userFoundUrls
-            .split(/\s+/)
-            .map((u) => u.trim())
-            .filter((u) => /^https?:\/\//i.test(u))
-            .slice(0, 20),
+          userProvidedUrls: [
+            ...importedLinks,
+            ...userFoundUrls
+              .split(/\s+/)
+              .map((u) => u.trim())
+              .filter((u) => /^https?:\/\//i.test(u)),
+          ].slice(0, 20),
         }),
       });
       if (!res.ok) {
@@ -1082,6 +1107,35 @@ ${currentCapture.content.slice(0, 10000)}
                       ))}
                     </select>
                   </label>
+                  {canAssistedSearch && (
+                    <div className="space-y-1" data-testid="provenance-assisted-search">
+                      <button
+                        type="button"
+                        disabled={privacyLocalOnly || provenanceImageIndex < 0 || !/^https?:\/\//i.test(currentCapture.images[provenanceImageIndex]?.src || '')}
+                        onClick={() => {
+                          const src = currentCapture.images[provenanceImageIndex]?.src;
+                          extensionApi.runtime.sendMessage({ action: 'OPEN_ASSISTED_SEARCH', imageUrl: src }, (res: any) => {
+                            const err = extensionApi.runtime.lastError?.message || (!res?.success ? res?.error : '');
+                            setAssistedSearchMessage(
+                              err
+                                ? `Falha: ${err}`
+                                : 'Abertas 4 abas (Google Lens, TinEye, Yandex, Bing). Em cada resultado, clique em Nexus: importar resultados.'
+                            );
+                          });
+                        }}
+                        className="w-full py-1.5 bg-zinc-900 hover:bg-zinc-800 text-zinc-100 border border-zinc-700 text-[11px] font-semibold rounded disabled:opacity-50"
+                      >
+                        Buscar esta imagem nos buscadores
+                      </button>
+                      {provenanceImageIndex < 0 && <p className="text-[10px] text-zinc-500">Escolha uma imagem acima para buscar nos buscadores.</p>}
+                      {assistedSearchMessage && <p className="text-[10px] text-zinc-400">{assistedSearchMessage}</p>}
+                      {importSummary && (
+                        <p className="text-[10px] text-emerald-300" data-testid="provenance-import-summary">
+                          {importSummary} ({importedLinks.length} no total)
+                        </p>
+                      )}
+                    </div>
+                  )}
                   <label className="block text-[11px] text-zinc-400">
                     Páginas que você encontrou (opcional, uma por linha)
                     <textarea

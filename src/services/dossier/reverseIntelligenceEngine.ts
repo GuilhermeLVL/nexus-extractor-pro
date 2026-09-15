@@ -29,7 +29,10 @@ import {
 } from "../../types/dossier";
 import { queryEarliestArchiveSnapshot } from "./waybackArchiveService";
 import { scrapeForensicSource } from "./forensicSourceScraper";
-import { lookupCommonsBySha1 } from "./wikimediaCommonsService";
+import { commonsFileNameFromUploadUrl, lookupCommonsBySha1, lookupCommonsByUploadUrl } from "./wikimediaCommonsService";
+
+const IMPORT_ENGINES = ["google_lens", "tineye", "yandex", "bing", "baidu", "lenso"] as const;
+export type UserProvidedUrl = string | { url: string; engine?: string };
 
 export interface ReverseSearchTarget {
   type: "image" | "text" | "video";
@@ -73,7 +76,7 @@ const PROOF_METHOD: Partial<Record<DateConfidenceLevel, (source: string) => stri
   archive_page_snapshot: (s) => `Captura da página no Internet Archive (${s}); não prova que o ativo já estava na página`,
   declared_metadata: (s) => `Data de publicação declarada pela página (${s})`,
   server_reported_modified: (s) => `Última modificação informada pelo servidor (${s}); não é data de publicação`,
-  commons_upload: (s) => `Envio do arquivo idêntico (mesmo SHA-1) ao Wikimedia Commons (${s}); não prova a criação da imagem`,
+  commons_upload: (s) => `Envio do arquivo ao Wikimedia Commons (${s}); não prova a criação da imagem`,
 };
 
 const RELEVANCE_BY_MATCH: Partial<Record<AppearanceMatchType, number>> = {
@@ -236,7 +239,7 @@ export async function trackAppearancesAcrossWeb(
   target: ReverseSearchTarget,
   options: {
     knownUrls?: string[];
-    userProvidedUrls?: string[];
+    userProvidedUrls?: UserProvidedUrl[];
     googleVisionKey?: string;
     serpApiKey?: string;
     /** Contato enviado no User-Agent da Wikimedia (NEXUS_CONTACT) */
@@ -262,16 +265,25 @@ export async function trackAppearancesAcrossWeb(
     }
   }
 
-  // 2. Wikimedia Commons: arquivo com o mesmo SHA-1 (gratuito, sem chave)
-  if (target.type === "image" && target.imageBuffer) {
-    const commons = await lookupCommonsBySha1(target.imageBuffer, { fetchFn, contact: options.contact });
+  // 2. Wikimedia Commons: arquivo com o mesmo SHA-1 (gratuito, sem chave) ou, para miniaturas do
+  // upload.wikimedia.org (bytes diferentes do original), o arquivo pelo nome na URL
+  if (target.type === "image" && (target.imageBuffer || target.imageUrl)) {
+    let commons: Awaited<ReturnType<typeof lookupCommonsBySha1>> = { status: "not_found" };
+    if (target.imageBuffer) {
+      commons = await lookupCommonsBySha1(target.imageBuffer, { fetchFn, contact: options.contact });
+    }
+    if (commons.status !== "found" && target.imageUrl && commonsFileNameFromUploadUrl(target.imageUrl)) {
+      const byUrl = await lookupCommonsByUploadUrl(target.imageUrl, { fetchFn, contact: options.contact });
+      if (byUrl.status !== "not_found" || commons.status !== "error") commons = byUrl;
+    }
     if (commons.status === "error") {
       unavailable.push({ field: "wikimedia_commons", reason: commons.error });
     } else if (commons.status === "found") {
       const { match } = commons;
+      const how = match.matchedBy === "thumbnail_url" ? "miniatura gerada pelo Wikimedia a partir deste arquivo" : "arquivo idêntico, mesmo SHA-1";
       addCandidate({
         url: match.descriptionUrl,
-        title: `Wikimedia Commons: ${match.fileName}${match.uploader ? ` (enviado por ${match.uploader})` : ""}`,
+        title: `Wikimedia Commons: ${match.fileName} (${how}${match.uploader ? `; enviado por ${match.uploader}` : ""})`,
         matchType: "exact_image",
         source: "wikimedia_commons",
         knownDate: match.firstUploadedAt,
@@ -331,13 +343,22 @@ export async function trackAppearancesAcrossWeb(
     }
   }
 
-  // 5. Paginas que o usuario encontrou na busca manual (TinEye, Lens, Yandex, Bing)
+  // 5. Paginas que o usuario encontrou na busca manual (TinEye, Lens, Yandex, Bing): coladas (string)
+  // ou importadas da pagina de resultados de um buscador ({url, engine})
   if (Array.isArray(options.userProvidedUrls)) {
     for (const u of options.userProvidedUrls.slice(0, MAX_USER_PROVIDED_URLS)) {
-      const url = typeof u === "string" ? u.trim() : "";
-      if (url && /^https?:\/\//i.test(url)) {
-        addCandidate({ url, title: "Página informada pelo usuário", matchType: "mention", source: "user_provided" });
-      }
+      const raw = typeof u === "string" ? u : u && typeof u === "object" ? u.url : "";
+      const url = typeof raw === "string" ? raw.trim() : "";
+      if (!url || !/^https?:\/\//i.test(url)) continue;
+      const engine = typeof u === "object" && u ? String(u.engine || "") : "";
+      const known = (IMPORT_ENGINES as readonly string[]).includes(engine);
+      const source = (known ? `found_via_${engine}` : "user_provided") as AppearanceSource;
+      addCandidate({
+        url,
+        title: known ? "Página encontrada pelo usuário num buscador" : "Página informada pelo usuário",
+        matchType: "mention",
+        source,
+      });
     }
   }
 

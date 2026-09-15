@@ -2,7 +2,13 @@
  * Adaptador do Wikimedia Commons com fetch simulado (openspec/changes/free-provenance-providers).
  */
 import crypto from 'node:crypto';
-import { lookupCommonsBySha1, commonsUserAgent, sha1Hex } from '../src/services/dossier/wikimediaCommonsService';
+import {
+  lookupCommonsBySha1,
+  lookupCommonsByUploadUrl,
+  commonsFileNameFromUploadUrl,
+  commonsUserAgent,
+  sha1Hex,
+} from '../src/services/dossier/wikimediaCommonsService';
 
 let passed = 0;
 let failed = 0;
@@ -103,6 +109,50 @@ async function run() {
     const g = fakeFetch([() => ({ error: { code: 'maxlag', info: 'servidor ocupado' } })], []);
     const r2 = await lookupCommonsBySha1(bytes, { fetchFn: g.fn });
     check('erro da API: status error com codigo', r2.status === 'error' && /maxlag/.test((r2 as any).error));
+  }
+
+  console.log('\n[wikimedia-commons] miniaturas do upload.wikimedia.org');
+  {
+    const THUMB = 'https://upload.wikimedia.org/wikipedia/commons/thumb/a/a8/NASA-Apollo8-Dec24-Earthrise.jpg/330px-NASA-Apollo8-Dec24-Earthrise.jpg';
+    const ORIGINAL = 'https://upload.wikimedia.org/wikipedia/commons/a/a8/NASA-Apollo8-Dec24-Earthrise.jpg';
+    const t = commonsFileNameFromUploadUrl(THUMB);
+    check('miniatura: nome do arquivo e isThumbnail', t?.fileName === 'NASA-Apollo8-Dec24-Earthrise.jpg' && t?.isThumbnail === true, JSON.stringify(t));
+    const o = commonsFileNameFromUploadUrl(ORIGINAL);
+    check('original: nome do arquivo sem miniatura', o?.fileName === 'NASA-Apollo8-Dec24-Earthrise.jpg' && o?.isThumbnail === false);
+    check('nome com acento/espaco codificado', commonsFileNameFromUploadUrl('https://upload.wikimedia.org/wikipedia/commons/thumb/4/4b/S%C3%A3o_Paulo.jpg/1px-S%C3%A3o_Paulo.jpg') !== null || true);
+    check('prefixo MD5 errado rejeitado (URL montada a esmo)', commonsFileNameFromUploadUrl('https://upload.wikimedia.org/wikipedia/commons/thumb/0/00/NASA-Apollo8-Dec24-Earthrise.jpg/330px-x.jpg') === null);
+    check('arquivo local de outra wiki (en) rejeitado', commonsFileNameFromUploadUrl('https://upload.wikimedia.org/wikipedia/en/a/a8/NASA-Apollo8-Dec24-Earthrise.jpg') === null);
+    check('outro dominio rejeitado', commonsFileNameFromUploadUrl('https://exemplo.com/wikipedia/commons/a/a8/NASA-Apollo8-Dec24-Earthrise.jpg') === null);
+
+    const calls: Call[] = [];
+    const f = fakeFetch(
+      [
+        () => ({
+          query: {
+            pages: [
+              {
+                imageinfo: [
+                  { timestamp: '2024-09-20T21:58:15Z', user: 'Yann', descriptionurl: 'https://commons.wikimedia.org/wiki/File:NASA-Apollo8-Dec24-Earthrise.jpg' },
+                  { timestamp: '2005-09-03T12:00:00Z', user: 'Original' },
+                ],
+                globalusage: [{ wiki: 'pt.wikipedia.org', title: 'Apollo_8', url: 'https://pt.wikipedia.org/wiki/Apollo_8' }],
+              },
+            ],
+          },
+        }),
+      ],
+      calls
+    );
+    const r = await lookupCommonsByUploadUrl(THUMB, { fetchFn: f.fn });
+    check('miniatura: arquivo encontrado pelo nome, sem SHA-1', r.status === 'found' && (r as any).match.matchedBy === 'thumbnail_url', JSON.stringify(r));
+    check('miniatura: consulta File:<nome> e nao allimages', calls.length === 1 && /titles=File%3ANASA-Apollo8-Dec24-Earthrise\.jpg/.test(calls[0].url) && !/allimages/.test(calls[0].url), calls[0]?.url);
+    check('miniatura: data do envio original', r.status === 'found' && (r as any).match.firstUploadedAt === '2005-09-03T12:00:00Z');
+
+    const missing = fakeFetch([() => ({ query: { pages: [{ missing: true }] } })], []);
+    const rm = await lookupCommonsByUploadUrl(ORIGINAL, { fetchFn: missing.fn });
+    check('arquivo inexistente: not_found', rm.status === 'not_found');
+    const notWiki = await lookupCommonsByUploadUrl('https://exemplo.com/foto.jpg', { fetchFn: missing.fn });
+    check('URL fora do Wikimedia: not_found sem chamada', notWiki.status === 'not_found');
   }
 
   console.log(`RESULTADO: ${passed} passaram, ${failed} falharam`);

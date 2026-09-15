@@ -390,6 +390,27 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
     return false;
   }
 
+  // E0. Busca assistida por URL (openspec/changes/assisted-result-import): abre os buscadores em abas
+  // do navegador do usuario; quem busca e o usuario, e a importacao de links so acontece no clique dele.
+  if (message.action === "OPEN_ASSISTED_SEARCH") {
+    const imageUrl = typeof message.imageUrl === "string" ? message.imageUrl : "";
+    if (!/^https?:\/\//i.test(imageUrl)) {
+      sendResponse({ success: false, error: "A busca assistida precisa de uma URL publica (http/https) da imagem" });
+      return false;
+    }
+    const enc = encodeURIComponent(imageUrl);
+    const targets = [
+      { engine: "google_lens", url: `https://lens.google.com/uploadbyurl?url=${enc}` },
+      { engine: "tineye", url: `https://tineye.com/search?url=${enc}&sort=crawl_date&order=asc` },
+      { engine: "yandex", url: `https://yandex.com/images/search?rpt=imageview&url=${enc}` },
+      { engine: "bing", url: `https://www.bing.com/images/searchbyimage?cbir=sbi&imgurl=${enc}` },
+    ];
+    Promise.all(targets.map((t) => chrome.tabs.create({ url: t.url, active: false }).then((tab) => ({ engine: t.engine, tabId: tab.id }))))
+      .then((tabs) => sendResponse({ success: true, tabs }))
+      .catch((err) => sendResponse({ success: false, error: err?.message || String(err) }));
+    return true; // async
+  }
+
   // E1. Busca reversa por UPLOAD (TinEye, Baidu, Lenso): baixa a imagem aqui (sem CORS da pagina),
   // grava como data URL e abre os buscadores; o content script insere o arquivo no campo de upload.
   if (message.action === "START_UPLOAD_REVERSE_SEARCH") {

@@ -180,7 +180,17 @@ async function run() {
       calls
     );
     const srv = await startWith(fetchFn, { NEXUS_CONTACT: 'contato@exemplo.test' });
-    const r = await srv.post('/api/dossier/track', { imageUrl: DATA_URL, userProvidedUrls: ['https://blog.exemplo.test/post', 'javascript:alert(1)'] });
+    const r = await srv.post('/api/dossier/track', {
+      imageUrl: DATA_URL,
+      userProvidedUrls: [
+        'https://blog.exemplo.test/post',
+        'javascript:alert(1)',
+        { url: 'https://blog.exemplo.test/tineye', engine: 'tineye' },
+        { url: 'https://blog.exemplo.test/lens', engine: 'google_lens' },
+        { url: 'https://blog.exemplo.test/desconhecido', engine: 'buscador-inventado' },
+        { url: 'javascript:alert(2)', engine: 'tineye' },
+      ],
+    });
     const d = r.json.dossier;
     const apps: any[] = d?.webAppearances || [];
     const commonsFile = apps.find((a) => a.url === 'https://commons.wikimedia.org/wiki/File:Pixel_teste.png');
@@ -194,6 +204,9 @@ async function run() {
     check('commons: origem = envio ao Commons (nao a data declarada do artigo)', d?.originProvenance?.dateConfidenceLevel === 'commons_upload' && String(d?.originProvenance?.earliestDetectedDate).startsWith('2015-03-04'), JSON.stringify(d?.originProvenance));
     check('usuario: URL informada marcada user_provided', apps.some((a) => a.url === 'https://blog.exemplo.test/post' && a.source === 'user_provided'));
     check('usuario: esquema nao http ignorado', !apps.some((a) => String(a.url).startsWith('javascript:')));
+    check('importado: {url, engine:tineye} -> found_via_tineye', apps.some((a) => a.url === 'https://blog.exemplo.test/tineye' && a.source === 'found_via_tineye'));
+    check('importado: {url, engine:google_lens} -> found_via_google_lens', apps.some((a) => a.url === 'https://blog.exemplo.test/lens' && a.source === 'found_via_google_lens'));
+    check('importado: buscador desconhecido vira user_provided', apps.some((a) => a.url === 'https://blog.exemplo.test/desconhecido' && a.source === 'user_provided'));
     check('busca manual: links do TinEye e Lens ausentes para data: URL', d?.manualSearchLinks === undefined);
     check('sem chave SerpApi: nenhuma chamada ao serpapi.com', !calls.some((u) => u.includes('serpapi.com')));
     await srv.close();

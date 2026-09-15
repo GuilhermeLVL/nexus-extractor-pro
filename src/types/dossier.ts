@@ -230,7 +230,16 @@ export interface ProvenanceOrigin {
   verificationProof: string;
 }
 
-export type AppearanceSource = "wikimedia_commons" | "google_lens" | "google_vision" | "user_provided" | "source_page";
+export type ResultImportEngine = "google_lens" | "tineye" | "yandex" | "bing" | "baidu" | "lenso";
+
+export type AppearanceSource =
+  | "wikimedia_commons"
+  | "google_lens"
+  | "google_vision"
+  | "user_provided"
+  | "source_page"
+  // Links importados pelo usuario da pagina de resultados de um buscador (openspec/changes/assisted-result-import)
+  | `found_via_${ResultImportEngine}`;
 
 /** Links para o usuario abrir a busca reversa no proprio navegador (uso manual permitido). */
 export interface ManualSearchLinks {

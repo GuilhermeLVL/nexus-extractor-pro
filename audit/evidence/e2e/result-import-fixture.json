@@ -1,0 +1,71 @@
+{
+  "runAt": "2026-09-15T04:03:23.357Z",
+  "checks": [
+    [
+      "1 painel abre as 4 abas de busca",
+      true
+    ],
+    [
+      "2 botao ausente em pagina comum",
+      true
+    ],
+    [
+      "2b botao presente na pagina de resultados do TinEye",
+      true
+    ],
+    [
+      "3 importa so links externos visiveis, sem duplicata",
+      true
+    ],
+    [
+      "3b registro com buscador tineye",
+      true
+    ],
+    [
+      "4 sem links externos: avisa e nao grava",
+      true
+    ],
+    [
+      "5 painel mostra o resumo da importacao",
+      true
+    ],
+    [
+      "5b dossie marca \"Encontrada no TinEye pelo usuario\"",
+      true
+    ]
+  ],
+  "details": {
+    "buttonOnNormalPage": 0,
+    "openedTabs": [
+      "https://lens.google.com/uploadbyurl?url=https%3A%2F%2Fimport-fixture.test%2Ffoto.png",
+      "https://tineye.com/search?url=https%3A%2F%2Fimport-fixture.test%2Ffoto.png&sort=crawl_date&order=asc",
+      "https://yandex.com/images/search?rpt=imageview&url=https%3A%2F%2Fimport-fixture.test%2Ffoto.png",
+      "https://www.bing.com/images/searchbyimage?cbir=sbi&imgurl=https%3A%2F%2Fimport-fixture.test%2Ffoto.png"
+    ],
+    "buttonOnTineye": 1,
+    "tineyeButtonText": "2 link(s) enviados ao painel de proveniencia",
+    "importedFromTineye": {
+      "at": 1789444981855,
+      "engine": "tineye",
+      "label": "TinEye",
+      "links": [
+        "https://noticia.exemplo.test/materia",
+        "https://blog.exemplo.test/post"
+      ],
+      "pageUrl": "https://tineye.com/search?url=https%3A%2F%2Fimport-fixture.test%2Ffoto.png&sort=crawl_date&order=asc"
+    },
+    "yandexButtonText": "Nenhum link externo encontrado nesta pagina",
+    "importsAfterYandex": 1,
+    "importSummary": "2 link(s) importado(s) do TinEye. Clique em Rastrear proveniencia para incluir no dossie. (2 no total)",
+    "sources": [
+      {
+        "source": "found_via_tineye",
+        "text": "Encontrada por: Encontrada no TinEye pelo usuário"
+      },
+      {
+        "source": "found_via_tineye",
+        "text": "Encontrada por: Encontrada no TinEye pelo usuário"
+      }
+    ]
+  }
+}

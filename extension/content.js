@@ -4083,6 +4083,76 @@
   // Antes: lia "nexus_pending_search" que nenhum codigo gravava e baixava a imagem com CORS da pagina,
   // entao nenhum buscador recebia a imagem. Agora o background (START_UPLOAD_REVERSE_SEARCH) grava a
   // imagem como data URL. PimEyes/FaceCheck (reconhecimento facial) nao sao automatizados de proposito.
+  // Importacao assistida de resultados (openspec/changes/assisted-result-import): em paginas de RESULTADO
+  // de buscadores reversos abertas pelo usuario, um botao coleta os links externos visiveis SO no clique.
+  (function setupResultImportButton() {
+    if (!IS_TOP || typeof chrome === 'undefined' || !chrome.storage?.local) return;
+    const Rules = self.NexusSearchResults;
+    if (!Rules) return;
+    const BUTTON_ID = 'nexus-import-results-btn';
+    const IMPORT_KEY = 'nexus_imported_results';
+
+    const collectVisibleHrefs = () =>
+      Array.from(document.querySelectorAll('a[href]'))
+        .filter((a) => !a.closest(`#${BUTTON_ID}, #nexus-extractor-container`) && a.getClientRects().length > 0)
+        .map((a) => a.href);
+
+    const flash = (btn, text, isError) => {
+      btn.textContent = text;
+      btn.style.setProperty('background', isError ? '#7f1d1d' : '#064e3b', 'important');
+      setTimeout(() => {
+        btn.textContent = 'Nexus: importar resultados';
+        btn.style.setProperty('background', '#09090b', 'important');
+      }, 3500);
+    };
+
+    const ensureButton = () => {
+      const detected = Rules.detectResultPage(location.href);
+      const existing = document.getElementById(BUTTON_ID);
+      if (!detected) {
+        existing?.remove();
+        return;
+      }
+      if (existing) return;
+      const btn = document.createElement('button');
+      btn.id = BUTTON_ID;
+      btn.type = 'button';
+      btn.textContent = 'Nexus: importar resultados';
+      btn.setAttribute('aria-label', `Importar para o dossie Nexus os links de sites externos desta pagina do ${detected.label}`);
+      btn.style.cssText =
+        'position:fixed!important;bottom:20px!important;right:20px!important;z-index:2147483646!important;background:#09090b!important;color:#fafafa!important;' +
+        'border:1px solid #3f3f46!important;border-radius:8px!important;padding:10px 14px!important;font:600 12px -apple-system,Segoe UI,sans-serif!important;cursor:pointer!important;box-shadow:0 8px 24px rgba(0,0,0,.45)!important;';
+      btn.addEventListener('click', () => {
+        const current = Rules.detectResultPage(location.href);
+        if (!current) return;
+        const links = Rules.filterResultLinks(collectVisibleHrefs());
+        if (links.length === 0) {
+          flash(btn, 'Nenhum link externo encontrado nesta pagina', true);
+          return;
+        }
+        chrome.storage.local.get(IMPORT_KEY, (data) => {
+          const history = Array.isArray(data?.[IMPORT_KEY]) ? data[IMPORT_KEY] : [];
+          const entry = { engine: current.engine, label: current.label, pageUrl: location.href, links, at: Date.now() };
+          chrome.storage.local.set({ [IMPORT_KEY]: [entry, ...history].slice(0, 10) }, () => {
+            document.documentElement.setAttribute('data-nexus-imported', String(links.length));
+            flash(btn, `${links.length} link(s) enviados ao painel de proveniencia`, false);
+          });
+        });
+      });
+      document.body.appendChild(btn);
+    };
+
+    ensureButton();
+    // Buscadores sao SPAs: a URL de resultados pode mudar sem recarregar a pagina
+    let lastHref = location.href;
+    setInterval(() => {
+      if (location.href !== lastHref) {
+        lastHref = location.href;
+        ensureButton();
+      }
+    }, 1500);
+  })();
+
   (function setupAutoSearchInjector() {
     if (!IS_TOP) return;
     const hostname = window.location.hostname;

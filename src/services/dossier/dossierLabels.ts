@@ -16,10 +16,16 @@ export const DATE_CONFIDENCE_LABELS: Record<DateConfidenceLevel, string> = {
 };
 
 export const APPEARANCE_SOURCE_LABELS: Record<string, string> = {
-  wikimedia_commons: 'Wikimedia Commons (arquivo idêntico)',
+  wikimedia_commons: 'Wikimedia Commons',
   google_lens: 'Google Lens via SerpApi',
   google_vision: 'Google Cloud Vision',
   user_provided: 'Informada pelo usuário',
+  found_via_google_lens: 'Encontrada no Google Lens pelo usuário',
+  found_via_tineye: 'Encontrada no TinEye pelo usuário',
+  found_via_yandex: 'Encontrada no Yandex pelo usuário',
+  found_via_bing: 'Encontrada no Bing pelo usuário',
+  found_via_baidu: 'Encontrada no Baidu pelo usuário',
+  found_via_lenso: 'Encontrada no Lenso pelo usuário',
   source_page: 'Página da captura',
 };
 
