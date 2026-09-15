@@ -111,8 +111,23 @@ async function loadImageBytes(imageUrl: string): Promise<{ buffer: Buffer; mimeT
 
 const isImageMime = (mime: string) => mime.startsWith("image/");
 
-async function startServer() {
+/** Dependencias injetaveis das rotas (testes sobem o app sem rede nem chaves reais). */
+export interface AppDeps {
+  /** fetch para URLs vindas do cliente (padrao: bloqueio de rede privada) */
+  fetchFn?: typeof fetch;
+  /** fetch da consulta a Wikipedia */
+  wikiFetch?: typeof fetch;
+  resolveAi?: typeof resolveAi;
+  env?: Record<string, string | undefined>;
+}
+
+/** Monta todas as rotas /api sem escutar porta (usado por startServer e pelos testes). */
+export function createApp(deps: AppDeps = {}): express.Express {
   const app = express();
+  const fetchFn = deps.fetchFn || guardedFetch;
+  const wikiFetch = deps.wikiFetch || guardedFetch;
+  const aiResolver = deps.resolveAi || resolveAi;
+  const env = deps.env || process.env;
 
   app.use(express.json({ limit: "15mb" }));
 
@@ -183,7 +198,7 @@ async function startServer() {
       return res.status(400).json({ success: false, code: "BAD_REQUEST", reason: "imageUrl e obrigatorio" });
     }
 
-    const { ai } = resolveAi(req);
+    const { ai } = aiResolver(req);
     if (!ai) return sendAiUnavailable(res, NO_KEY_REASON);
 
     const image = await loadImageBytes(imageUrl);
@@ -268,7 +283,7 @@ Responda somente JSON com:
     if (typeof text !== "string" || text.trim().length < 20) {
       return res.status(400).json({ success: false, code: "BAD_REQUEST", reason: "Campo 'text' com ao menos 20 caracteres e obrigatorio" });
     }
-    const { ai } = resolveAi(req);
+    const { ai } = aiResolver(req);
     if (!ai) return sendAiUnavailable(res, NO_KEY_REASON);
 
     try {
@@ -294,7 +309,7 @@ ${text.slice(0, MAX_TEXT)}
     if (typeof text !== "string" || !text.trim() || typeof targetLanguage !== "string") {
       return res.status(400).json({ success: false, code: "BAD_REQUEST", reason: "Campos 'text' e 'targetLanguage' sao obrigatorios" });
     }
-    const { ai } = resolveAi(req);
+    const { ai } = aiResolver(req);
     if (!ai) return sendAiUnavailable(res, NO_KEY_REASON);
 
     try {
@@ -318,7 +333,7 @@ ${text.slice(0, MAX_TEXT)}
     if (typeof prompt !== "string" || !prompt.trim()) {
       return res.status(400).json({ success: false, code: "BAD_REQUEST", reason: "Campo 'prompt' e obrigatorio" });
     }
-    const { ai } = resolveAi(req);
+    const { ai } = aiResolver(req);
     if (!ai) return sendAiUnavailable(res, NO_KEY_REASON);
 
     try {
@@ -393,7 +408,7 @@ ${text.slice(0, MAX_TEXT)}
     if (isReddit) {
       try {
         const jsonUrl = targetUrl.split("?")[0].replace(/\/$/, "") + ".json?limit=15";
-        const resp = await guardedFetch(jsonUrl, {
+        const resp = await fetchFn(jsonUrl, {
           headers: { "User-Agent": "NexusExtractorOSINT/2.0", Accept: "application/json" },
           signal: AbortSignal.timeout(7000),
         });
@@ -435,7 +450,7 @@ ${text.slice(0, MAX_TEXT)}
     }
 
     try {
-      const resp = await guardedFetch(targetUrl, {
+      const resp = await fetchFn(targetUrl, {
         headers: { "User-Agent": BROWSER_UA, Accept: "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8" },
         signal: AbortSignal.timeout(7000),
       });
@@ -543,7 +558,7 @@ ${text.slice(0, MAX_TEXT)}
     let wikiError: string | undefined;
     try {
       // Dossie automatico: so aceita artigo cujo titulo corresponde aos termos (evita "primeiro resultado" aleatorio)
-      wiki = await queryWikipediaKnowledge(keywords, fetch, { requireTitleMatch: true });
+      wiki = await queryWikipediaKnowledge(keywords, wikiFetch, { requireTitleMatch: true });
     } catch (err: any) {
       wikiError = err instanceof KnowledgeLookupError ? err.message : `Falha na consulta a Wikipedia: ${err?.message || err}`;
     }
@@ -568,10 +583,48 @@ ${text.slice(0, MAX_TEXT)}
       { wiki, wikiError, keywords }
     );
 
-    const { ai } = resolveAi(req);
+    // Dossie v2 (proveniencia/aparicoes) so na rota /api/dossier/generate: o Lens usa
+    // /api/lens-investigate e nao deve esperar o rastreamento web.
+    const includeV2 = req.path.endsWith("/dossier/generate");
+    const attachV2 = async (payload: any, aiLimitation?: { field: string; reason: string }) => {
+      if (!includeV2) return payload;
+      const knownUrls = [sourceUrl, postUrl].filter((u): u is string => typeof u === "string" && /^https?:\/\//i.test(u));
+      const tracking = await trackAppearancesAcrossWeb(
+        {
+          type: "image",
+          imageUrl,
+          imageBuffer: "error" in image ? undefined : image.buffer,
+          mimeType: "error" in image ? undefined : image.mimeType,
+          sourceContextUrl: sourceUrl,
+        },
+        { knownUrls, googleVisionKey: env.GOOGLE_VISION_API_KEY, serpApiKey: env.SERPAPI_KEY, fetchFn }
+      );
+      const unavailable = aiLimitation ? [...tracking.unavailable, aiLimitation] : tracking.unavailable;
+      const dossierV2 = synthesizeNexusDossierV2({
+        target: {
+          type: "image",
+          primaryUrl: imageUrl,
+          sourcePageUrl: sourceUrl,
+          contextTitle: effectiveTitle,
+          fingerprints: {
+            sha256: imageSha256,
+            mimeType: "error" in image ? undefined : image.mimeType,
+            byteLength: "error" in image ? undefined : image.buffer.length,
+          },
+        },
+        appearances: tracking.appearances,
+        unavailable,
+        provenanceProof: tracking.provenanceProof,
+        durationMs: Date.now() - startTime,
+      });
+      return { ...payload, dossierV2 };
+    };
+
+    const { ai } = aiResolver(req);
     if (!ai) {
-      evidence.unavailable.push({ field: "ai", reason: NO_KEY_REASON });
-      return res.json({ ...evidence, latencyMs: Date.now() - startTime });
+      const noKey = { field: "ai", reason: NO_KEY_REASON };
+      evidence.unavailable.push(noKey);
+      return res.json(await attachV2({ ...evidence, latencyMs: Date.now() - startTime }, noKey));
     }
 
     // 4. Inferencia Gemini sobre imagem + evidencias coletadas
@@ -645,7 +698,7 @@ Responda somente JSON:
         parsed.primarySourceEstimate ? `- **Fonte estimada**: ${parsed.primarySourceEstimate}` : "",
       ].filter((l) => l !== "").join("\n");
 
-      return res.json({
+      return res.json(await attachV2({
         ...evidence,
         aiUsed: true,
         aiModel: GEMINI_MODEL,
@@ -669,11 +722,12 @@ Responda somente JSON:
         markdownDossier: md,
         latencyMs: Date.now() - startTime,
         tokenUsage: response.usageMetadata || null,
-      });
+      }));
     } catch (err: any) {
       console.error("[LLMOps Error] Dossie Gemini:", err?.message || err);
-      evidence.unavailable.push({ field: "ai", reason: describeAiError(err) });
-      return res.json({ ...evidence, aiError: describeAiError(err), latencyMs: Date.now() - startTime });
+      const aiFailure = { field: "ai", reason: describeAiError(err) };
+      evidence.unavailable.push(aiFailure);
+      return res.json(await attachV2({ ...evidence, aiError: describeAiError(err), latencyMs: Date.now() - startTime }, aiFailure));
     }
   };
 
@@ -718,6 +772,10 @@ Responda somente JSON:
       sourceUrl,
     } = req.body || {};
 
+    if (!imageUrl && !textQuery) {
+      return res.status(400).json({ success: false, code: "BAD_REQUEST", reason: "imageUrl ou textQuery e obrigatorio" });
+    }
+
     const startTime = Date.now();
 
     let imageBuffer: Buffer | undefined = undefined;
@@ -752,9 +810,9 @@ Responda somente JSON:
       },
       {
         knownUrls: allKnownUrls,
-        googleVisionKey: process.env.GOOGLE_VISION_API_KEY,
-        serpApiKey: process.env.SERPAPI_KEY,
-        fetchFn: guardedFetch,
+        googleVisionKey: env.GOOGLE_VISION_API_KEY,
+        serpApiKey: env.SERPAPI_KEY,
+        fetchFn,
       }
     );
 
@@ -806,12 +864,18 @@ Responda somente JSON:
       return res.status(400).json({ success: false, code: "BAD_REQUEST", reason: "query string is required" });
     }
     try {
-      const result = await queryWikipediaKnowledge(query.trim());
+      const result = await queryWikipediaKnowledge(query.trim(), wikiFetch);
       res.json({ success: true, query, result });
     } catch (err: any) {
       res.status(502).json({ success: false, code: "KNOWLEDGE_UNREACHABLE", reason: err.message });
     }
   });
+
+  return app;
+}
+
+async function startServer() {
+  const app = createApp();
 
   // Vite middleware in dev; static file serving in production
   if (process.env.NODE_ENV !== "production") {
@@ -834,4 +898,7 @@ Responda somente JSON:
   });
 }
 
-startServer();
+// Testes importam createApp sem subir Vite nem escutar porta
+if (process.env.NEXUS_NO_AUTOSTART !== "1") {
+  startServer();
+}

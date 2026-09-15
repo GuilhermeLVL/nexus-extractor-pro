@@ -18,7 +18,7 @@
 ## 4. Endpoints de Servidor e Integração com Backend
 
 - [x] 4.1 Implementar/atualizar rota `POST /api/dossier/track` no `server.ts` para rastreamento de aparições web
-- [ ] 4.2 Implementar/atualizar rota `POST /api/dossier/generate` no `server.ts` com o novo schema Dossiê v2 e integrando Gemini multimodal de forma estrita (sem fallbacks falsos) — _reaberta em 2026-09-14: a rota ainda usa o handler v1 (`handleDeepDossierGeneration`)_
+- [x] 4.2 Implementar/atualizar rota `POST /api/dossier/generate` no `server.ts` com o novo schema Dossiê v2 e integrando Gemini multimodal de forma estrita (sem fallbacks falsos) — _concluída em 2026-09-15 (change `dossier-v2-completion`): resposta v1 + `dossierV2`, limitação `ai` estrita; evidência `tests/dossier-endpoints.test.ts`_
 - [x] 4.3 Garantir que o endpoint exponha `unverifiedOrUnavailable` detalhando ausência de comentários ou fontes sem inventar dados
 
 ## 5. Interface do Usuário (Extensão e Modal)
@@ -29,6 +29,6 @@
 ## 6. Validação e Testes
 
 - [x] 6.1 Criar testes unitários para os serviços de timestamping forense, ordenação e raspador de metadados — _concluída em 2026-09-14: cenário 6 de `tests/dossier-v2-intelligence.test.ts` cobre `scrapeForensicSource` e `trackAppearancesAcrossWeb`_
-- [ ] 6.2 Criar teste de integração para os endpoints `/api/dossier/track` e `/api/dossier/generate` validando a ausência de alucinação e a correta montagem do dossiê — _reaberta em 2026-09-14: não existe teste de endpoint_
+- [x] 6.2 Criar teste de integração para os endpoints `/api/dossier/track` e `/api/dossier/generate` validando a ausência de alucinação e a correta montagem do dossiê — _concluída em 2026-09-15: `tests/dossier-endpoints.test.ts` (22 verificações, app real em porta efêmera, sem rede)_
 - [x] 6.4 _(concluída em 2026-09-14, commit ac27fc4; evidência: `tests/dossier-v2-intelligence.test.ts` cenário 6, `tests/url-guard.test.ts`, `audit/metrics/final-2026-09-14.json`)_ Corrigir rótulos enganosos (página de captura como `exact_image`, data Wayback da página como primeira ocorrência do ativo, `verified_archive` fixo, Last-Modified como publicação, autocertificação `clean_zero_hallucination`) e SSRF em `/api/dossier/track` — _adicionada em 2026-09-14 (auditoria de rebaseline)_
 - [x] 6.3 Executar bateria de testes do projeto (`npm test`) e verificação de tipos (`tsc --noEmit`)

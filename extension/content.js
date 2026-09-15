@@ -3280,7 +3280,12 @@
     const timeline = Array.isArray(dossierData.provenanceTimeline) ? dossierData.provenanceTimeline : [];
     const footprint = Array.isArray(dossierData.crossPlatformFootprint) ? dossierData.crossPlatformFootprint : [];
     const comments = Array.isArray(dossierData.curatedComments) ? dossierData.curatedComments : [];
-    const unavailable = Array.isArray(dossierData.unavailable) ? dossierData.unavailable.filter((u) => typeof u === 'string' && u.trim()) : [];
+    // O servidor envia { field, reason }; antes so strings eram aceitas e a lista nunca aparecia
+    const unavailable = Array.isArray(dossierData.unavailable)
+      ? dossierData.unavailable
+          .map((u) => (typeof u === 'string' ? u : u && typeof u === 'object' && u.reason ? (u.field ? `${u.field}: ${u.reason}` : String(u.reason)) : ''))
+          .filter((u) => u && u.trim())
+      : [];
     const forensic = dossierData.forensicMetadata && typeof dossierData.forensicMetadata === 'object' ? dossierData.forensicMetadata : null;
 
     // Links diretos do servidor (somente http/https) com fallback para links derivados da URL da imagem

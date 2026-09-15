@@ -9,6 +9,9 @@
 
 import React, { useState, useEffect, useMemo } from 'react';
 import { hostTargetOrigin } from '../../extension/hostMessaging';
+import { apiUrl, readApiError } from '../../services/apiBase';
+import { DossierV2View } from './v2/DossierV2View';
+import type { NexusDossierV2 } from '../../types/dossier';
 import {
   FileText,
   Search,
@@ -131,6 +134,45 @@ export const DossierSidePanel: React.FC<DossierSidePanelProps> = ({ onClose, isS
   const [selectedSummaryLevel, setSelectedSummaryLevel] = useState<SummaryLevel>('key-points');
   const [userQuestion, setUserQuestion] = useState<string>('');
   const [copiedSuccess, setCopiedSuccess] = useState<boolean>(false);
+
+  // Proveniencia v2 da captura atual (task 5.1 de dossier-intelligence-engine)
+  const [provenance, setProvenance] = useState<NexusDossierV2 | null>(null);
+  const [provenanceBusy, setProvenanceBusy] = useState<boolean>(false);
+  const [provenanceError, setProvenanceError] = useState<string | null>(null);
+  const [provenanceImageIndex, setProvenanceImageIndex] = useState<number>(-1);
+
+  const handleTrackProvenance = async () => {
+    if (privacyLocalOnly || !currentCapture) return;
+    const image = provenanceImageIndex >= 0 ? currentCapture.images[provenanceImageIndex] : undefined;
+    const pageUrl = /^https?:\/\//i.test(currentCapture.url) ? currentCapture.url : undefined;
+    setProvenanceBusy(true);
+    setProvenanceError(null);
+    try {
+      const res = await fetch(apiUrl('/api/dossier/track'), {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          type: image ? 'image' : 'text',
+          imageUrl: image?.src,
+          textQuery: image ? undefined : currentCapture.title,
+          title: image?.alt || currentCapture.title,
+          sourceUrl: pageUrl,
+          knownUrls: pageUrl ? [pageUrl] : [],
+        }),
+      });
+      if (!res.ok) {
+        const err = await readApiError(res);
+        setProvenanceError(err.message);
+        return;
+      }
+      const data = await res.json();
+      setProvenance(data.dossier || null);
+    } catch (err: any) {
+      setProvenanceError(`Servidor Nexus inacessivel (${err?.message || 'rede'}). Rode "npm run dev" para rastrear proveniencia.`);
+    } finally {
+      setProvenanceBusy(false);
+    }
+  };
 
   const showToast = (msg: string) => {
     setToastMessage(msg);
@@ -1011,6 +1053,59 @@ ${currentCapture.content.slice(0, 10000)}
         {/* ========================================================================= */}
         {activeTab === 'dossier' && (
           <div className="space-y-4">
+            {/* Proveniencia v2: data mais antiga comprovada, linha do tempo e aparicoes */}
+            <section className="bg-zinc-950 p-3 rounded-lg border border-zinc-800 space-y-2" aria-label="Proveniencia" data-testid="panel-provenance">
+              <h2 className="text-xs font-bold text-zinc-50 uppercase tracking-wider">Proveniencia</h2>
+              {!currentCapture ? (
+                <p className="text-[11px] text-zinc-400">Capture uma pagina na aba "Capturar" para rastrear a proveniencia.</p>
+              ) : (
+                <>
+                  <label className="block text-[11px] text-zinc-400">
+                    Alvo do rastreamento
+                    <select
+                      value={provenanceImageIndex}
+                      onChange={(e) => setProvenanceImageIndex(Number(e.target.value))}
+                      className="mt-1 w-full bg-zinc-900 border border-zinc-700 rounded px-2 py-1 text-[11px] text-zinc-100"
+                    >
+                      <option value={-1}>Texto da pagina: {currentCapture.title.slice(0, 60) || currentCapture.domain}</option>
+                      {currentCapture.images.slice(0, 30).map((img, idx) => (
+                        <option key={`${img.src}-${idx}`} value={idx}>
+                          Imagem {idx + 1}: {(img.alt || img.src.split('/').pop() || '').slice(0, 50)}
+                        </option>
+                      ))}
+                    </select>
+                  </label>
+                  <button
+                    type="button"
+                    onClick={handleTrackProvenance}
+                    disabled={privacyLocalOnly || provenanceBusy}
+                    title={privacyLocalOnly ? 'Modo privacidade local ativo: rastrear envia a URL ao servidor Nexus local' : undefined}
+                    className="w-full py-2 bg-zinc-50 hover:bg-zinc-200 text-zinc-950 font-semibold text-xs rounded disabled:opacity-50 flex items-center justify-center gap-1"
+                  >
+                    {provenanceBusy ? <RefreshCw className="w-3 h-3 animate-spin" aria-hidden="true" /> : <Search className="w-3 h-3" aria-hidden="true" />}
+                    <span>{provenanceBusy ? 'Rastreando...' : 'Rastrear proveniencia'}</span>
+                  </button>
+                  {privacyLocalOnly && (
+                    <p className="text-[10px] text-amber-300" data-testid="provenance-local-only">
+                      Desativado no modo privacidade local: o rastreamento envia a URL ao servidor Nexus local.
+                    </p>
+                  )}
+                  {provenanceError && (
+                    <p className="text-[11px] text-red-300" role="alert">
+                      {provenanceError}
+                    </p>
+                  )}
+                </>
+              )}
+              {provenance && (
+                <DossierV2View
+                  dossier={provenance}
+                  compact
+                  onCopied={(ok) => showToast(ok ? 'Relatorio de proveniencia copiado.' : 'Falha ao copiar relatorio.')}
+                />
+              )}
+            </section>
+
             <div className="bg-[#09090b] p-3 rounded-lg border border-[#27272a] space-y-3">
               <div className="flex items-center justify-between">
                 <div>
