@@ -2403,6 +2403,9 @@
   });
 
   // 14. Keyboard shortcut: Alt + X to toggle dock
+  // Fase de captura: sem isso, um <select>/<input> nativo focado na pagina (ex.: uma busca do site)
+  // consome Alt+X internamente antes do evento chegar aqui, e o atalho parece "quebrado" so as vezes
+  // (mesmo padrao ja usado no Alt+S abaixo; investigacao do atalho Alt+X quebrado, 2026-09-15).
   window.addEventListener('keydown', (e) => {
     if (!IS_TOP) return;
     if (e.altKey && (e.key === 'x' || e.key === 'X')) {
@@ -2417,7 +2420,7 @@
       e.preventDefault();
       postToDock('NEXUS_OPEN_COMMAND_PALETTE', {});
     }
-  });
+  }, true);
 
   // 14.1 Botao Nexus sobre midias (openspec/changes/ux-phase1-honest-main-path).
   // Antes: um botao injetado dentro de cada imagem/video, com position:relative forcado no elemento do site.

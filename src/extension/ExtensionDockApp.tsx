@@ -164,8 +164,11 @@ function deduplicateMediaList(items: MediaItem[]): MediaItem[] {
         postToHost({ type: 'NEXUS_TOGGLE_LENS' });
       }
     };
-    window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
+    // Fase de captura: sem isso, um <select> nativo focado (ex.: o filtro do cabecalho) consome
+    // Alt+X internamente antes do evento borbulhar ate aqui, e o atalho "para de funcionar" so
+    // depois que o usuario clica em algo dentro do painel (achado ao investigar o atalho quebrado).
+    window.addEventListener('keydown', onKeyDown, true);
+    return () => window.removeEventListener('keydown', onKeyDown, true);
   }, [postToHost]);
 
   // Listen to messages from host content.js
