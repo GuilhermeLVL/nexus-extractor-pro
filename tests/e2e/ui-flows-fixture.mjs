@@ -149,10 +149,15 @@ async function main() {
   details.provenanceError = (await panel.locator('[role="alert"]').textContent().catch(() => '')) || '';
   details.provenanceView = await panel.getByTestId('dossier-v2-view').count();
   details.provenanceOriginConfidence = (await panel.getByTestId('v2-origin-confidence').textContent().catch(() => '')) || '';
+  // Sem nenhuma aparicao real (fixture sintetica): as duas secoes de origem viram uma linha compacta
+  // em vez do selo de confianca (openspec: distill do modal de investigacao).
+  details.noOriginSignal = await panel.getByTestId('v2-no-origin-signal').count();
   details.provenanceText = ((await panel.textContent().catch(() => '')) || '').slice(0, 600);
   // Provedores gratuitos: busca manual no navegador e campo de paginas informadas pelo usuario
   details.userUrlsField = await panel.getByTestId('provenance-user-urls').count();
-  details.manualSearchLinks = await panel.getByTestId('v2-manual-search').locator('a[href]').evaluateAll((as) => as.map((a) => a.getAttribute('href') || '')).catch(() => []);
+  // Busca manual agora vive so em WebSearchActions (v2-manual-search foi removido de DossierV2View por
+  // ser redundante: WebSearchActions ja aparece acima, no mesmo painel).
+  details.manualSearchLinks = await panel.getByTestId('web-search-actions').locator('a[href]').evaluateAll((as) => as.map((a) => a.getAttribute('href') || '')).catch(() => []);
   await page.screenshot({ path: path.join(outDir, 'ui-flows-provenance.png') });
 
   // 4. Privacidade local bloqueia o rastreamento
@@ -182,7 +187,7 @@ async function main() {
   const checks = [
     ['1 Sniper: Adicionar responde (Adicionado)', details.sniperButtonText === 'Adicionado'],
     ['2 Inspector: pixels transparentes detectados', /Tem pixels transparentes/.test(details.alphaInfo)],
-    ['3 Painel lateral: dossie v2 de proveniencia exibido', details.provenanceView === 1 && details.provenanceOriginConfidence.length > 0],
+    ['3 Painel lateral: dossie v2 de proveniencia exibido', details.provenanceView === 1 && (details.provenanceOriginConfidence.length > 0 || details.noOriginSignal === 1)],
     ['3b Painel lateral: campo de paginas encontradas pelo usuario', details.userUrlsField === 1],
     ['3c Dossie: busca manual no TinEye e Google Lens no navegador', details.manualSearchLinks.some((h) => /tineye\.com\/search/.test(h)) && details.manualSearchLinks.some((h) => /lens\.google\.com/.test(h))],
     ['4 Privacidade local: aviso e botao desabilitado', details.localOnlyNotice === 1 && details.trackDisabledLocalOnly === true],

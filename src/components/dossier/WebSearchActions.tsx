@@ -42,6 +42,14 @@ export interface WebSearchActionsProps {
 
 const isHttpUrl = (u?: string) => /^https?:\/\//i.test(u || '');
 
+/** Nome legivel para os engines que o background.js devolve em tabs[].engine e failed[] */
+const ENGINE_LABELS: Record<string, string> = {
+  google_lens: 'Google Lens',
+  tineye: 'TinEye',
+  yandex: 'Yandex',
+  bing: 'Bing',
+};
+
 export const WebSearchActions: React.FC<WebSearchActionsProps> = ({
   imageUrl,
   disabledReason,
@@ -72,9 +80,15 @@ export const WebSearchActions: React.FC<WebSearchActionsProps> = ({
     if (reason || !imageUrl) return;
     extensionApi.runtime.sendMessage({ action: 'OPEN_ASSISTED_SEARCH', imageUrl }, (res: any) => {
       const err = extensionApi.runtime.lastError?.message || (!res?.success ? res?.error || 'falha desconhecida' : '');
+      if (err) {
+        setAssistedSearchMessage({ text: `Não foi possível abrir as buscas: ${err}`, isError: true });
+        return;
+      }
+      const opened = (res?.tabs || []).map((t: any) => ENGINE_LABELS[t.engine] || t.engine);
+      const failed = (res?.failed || []).map((e: string) => ENGINE_LABELS[e] || e);
       setAssistedSearchMessage(
-        err
-          ? { text: `Não foi possível abrir as buscas: ${err}`, isError: true }
+        failed.length > 0
+          ? { text: `Abertas ${opened.length} de ${opened.length + failed.length} abas (${opened.join(', ')}). Não abriu: ${failed.join(', ')}. Em cada resultado, clique em "Importar para o Nexus".`, isError: false }
           : { text: 'Abertas 4 abas (Google Lens, TinEye, Yandex, Bing). Em cada resultado, clique em "Importar para o Nexus".', isError: false }
       );
     });

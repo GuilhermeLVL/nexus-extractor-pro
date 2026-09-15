@@ -13,6 +13,7 @@ import { apiUrl, readApiError } from '../../services/apiBase';
 import { DossierV2View } from './v2/DossierV2View';
 import { WebSearchActions } from './WebSearchActions';
 import { useImportedResults } from '../../hooks/useImportedResults';
+import { buildReverseSearchLinks } from '../../services/liveOsintHarvester';
 import type { NexusDossierV2 } from '../../types/dossier';
 import {
   aiAvailabilityLabel,
@@ -1143,6 +1144,11 @@ ${currentCapture.content.slice(0, 10000)}
                         : provenanceImageIndex < 0
                           ? 'Escolha uma imagem acima para buscar na web.'
                           : undefined
+                    }
+                    directLinks={
+                      provenanceImageIndex >= 0 && currentCapture.images[provenanceImageIndex]?.src
+                        ? buildReverseSearchLinks(currentCapture.images[provenanceImageIndex].src) || null
+                        : null
                     }
                     importedCount={importedLinks.length}
                     importSummary={importSummary}

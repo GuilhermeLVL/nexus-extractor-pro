@@ -423,8 +423,22 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
       { engine: "yandex", url: `https://yandex.com/images/search?rpt=imageview&url=${enc}` },
       { engine: "bing", url: `https://www.bing.com/images/searchbyimage?cbir=sbi&imgurl=${enc}` },
     ];
-    Promise.all(targets.map((t) => chrome.tabs.create({ url: t.url, active: false }).then((tab) => ({ engine: t.engine, tabId: tab.id }))))
-      .then((tabs) => sendResponse({ success: true, tabs }))
+    // Promise.allSettled (nao Promise.all): antes, uma unica aba lenta a abrir fazia a resposta inteira
+    // atrasar ou o canal de mensagem fechar antes dela chegar ("The message port closed before a
+    // response was received"), e o usuario via "Nao foi possivel abrir as buscas" mesmo quando as
+    // abas tinham aberto. Agora respondemos com sucesso se ao menos uma abriu, e informamos as que falharam.
+    Promise.allSettled(targets.map((t) => chrome.tabs.create({ url: t.url, active: false }).then((tab) => ({ engine: t.engine, tabId: tab.id }))))
+      .then((results) => {
+        const tabs = results.filter((r) => r.status === "fulfilled").map((r) => r.value);
+        const failed = results
+          .map((r, i) => (r.status === "rejected" ? targets[i].engine : null))
+          .filter(Boolean);
+        if (tabs.length === 0) {
+          sendResponse({ success: false, error: results[0]?.reason?.message || "Não foi possível abrir nenhuma aba de busca." });
+        } else {
+          sendResponse({ success: true, tabs, failed });
+        }
+      })
       .catch((err) => sendResponse({ success: false, error: err?.message || String(err) }));
     return true; // async
   }

@@ -7,7 +7,7 @@
  * Agrupamento por site e filtro de outras fontes: openspec/changes/appearance-diversity-grouping.
  */
 import React, { useMemo, useState } from 'react';
-import { Archive, ArrowUpDown, ArrowUpRight, Calendar, ChevronDown, ChevronRight, Copy, Globe } from 'lucide-react';
+import { Archive, ArrowUpDown, ArrowUpRight, Calendar, ChevronDown, ChevronRight, Copy } from 'lucide-react';
 import type { NexusDossierV2, SortCriteria, WebAppearance } from '../../../types/dossier';
 import { sortWebAppearances } from '../../../services/dossier/dossierRankingService';
 import {
@@ -24,13 +24,6 @@ const SORT_LABELS: Record<SortCriteria, string> = {
   chronological_asc: 'Mais antiga',
   chronological_desc: 'Mais recente',
   relevance_desc: 'Relevância',
-};
-
-const MANUAL_SEARCH_LABELS: Record<string, string> = {
-  googleLens: 'Google Lens',
-  tineye: 'TinEye',
-  yandex: 'Yandex',
-  bingVisual: 'Bing',
 };
 
 const formatDate = (iso?: string) => (iso ? new Date(iso).toISOString().split('T')[0] : '');
@@ -112,59 +105,67 @@ export const DossierV2View: React.FC<DossierV2ViewProps> = ({ dossier, onCopied,
 
   const toggleSite = (siteKey: string) => setExpandedSites((prev) => ({ ...prev, [siteKey]: !prev[siteKey] }));
 
+  // Quando nao ha nenhuma data comprovada nem evento na linha do tempo, as duas secoes so diriam
+  // "nada encontrado" cada uma a sua maneira: uma linha basta (menos clutter no caso mais comum).
+  const hasOriginSignal = Boolean(origin.earliestDetectedDate) || dossier.timelineOfAppearances.length > 0;
+
   return (
     <div className="space-y-3 text-xs" data-testid="dossier-v2-view">
-      {/* Data mais antiga comprovada */}
-      <section className="p-3 rounded-xl bg-zinc-950 border border-zinc-800 space-y-2" aria-label="Data mais antiga comprovada">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <span className="font-bold text-zinc-50 flex items-center gap-1.5">
-            <Archive className="w-3.5 h-3.5 text-zinc-300" aria-hidden="true" /> Data mais antiga comprovada
-          </span>
-          <span className="text-xs px-2 py-0.5 rounded bg-zinc-900 text-zinc-200 border border-zinc-800" data-testid="v2-origin-confidence">
-            {dateConfidenceLabel(origin.dateConfidenceLevel)}
-          </span>
-        </div>
-        <p className="font-semibold text-zinc-50">{origin.earliestDetectedDate ? formatDate(origin.earliestDetectedDate) : 'Nenhuma data comprovável'}</p>
-        <p className="text-xs text-zinc-400">{origin.verificationProof}</p>
-        {origin.primarySourceUrl && (
-          <a
-            href={origin.primarySourceUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-xs text-zinc-300 hover:underline inline-flex items-center gap-1 break-all"
-          >
-            Fonte da data: {origin.primarySourceUrl} <ArrowUpRight className="w-3 h-3 shrink-0" aria-hidden="true" />
-          </a>
-        )}
-      </section>
+      {!hasOriginSignal ? (
+        <p className="text-xs text-zinc-400 py-2 px-3 rounded-lg bg-zinc-950 border border-zinc-800" data-testid="v2-no-origin-signal">
+          Nenhuma data comprovável nem fonte na linha do tempo nas consultas feitas.
+        </p>
+      ) : (
+        <>
+          {/* Data mais antiga comprovada */}
+          <section className="p-3 rounded-xl bg-zinc-950 border border-zinc-800 space-y-2" aria-label="Data mais antiga comprovada">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <span className="font-bold text-zinc-50 flex items-center gap-1.5">
+                <Archive className="w-3.5 h-3.5 text-zinc-300" aria-hidden="true" /> Data mais antiga comprovada
+              </span>
+              <span className="text-xs px-2 py-0.5 rounded bg-zinc-900 text-zinc-200 border border-zinc-800" data-testid="v2-origin-confidence">
+                {dateConfidenceLabel(origin.dateConfidenceLevel)}
+              </span>
+            </div>
+            <p className="font-semibold text-zinc-50">{origin.earliestDetectedDate ? formatDate(origin.earliestDetectedDate) : 'Nenhuma data comprovável'}</p>
+            <p className="text-xs text-zinc-400">{origin.verificationProof}</p>
+            {origin.primarySourceUrl && (
+              <a
+                href={origin.primarySourceUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-xs text-zinc-300 hover:underline inline-flex items-center gap-1 break-all"
+              >
+                Fonte da data: {origin.primarySourceUrl} <ArrowUpRight className="w-3 h-3 shrink-0" aria-hidden="true" />
+              </a>
+            )}
+          </section>
 
-      {/* Linha do tempo cronologica */}
-      <section className="p-3 rounded-xl bg-zinc-950 border border-zinc-800 space-y-2" aria-label="Linha do tempo">
-        <span className="font-bold text-zinc-50 flex items-center gap-1.5">
-          <Calendar className="w-3.5 h-3.5 text-zinc-300" aria-hidden="true" /> Linha do tempo ({dossier.timelineOfAppearances.length})
-        </span>
-        {dossier.timelineOfAppearances.length === 0 ? (
-          <p className="text-xs text-zinc-400">Nenhuma fonte com data comprovável nas consultas feitas.</p>
-        ) : (
-          <ol className="space-y-2" data-testid="v2-timeline">
-            {dossier.timelineOfAppearances.map((event) => (
-              <li key={`${event.order}-${event.url}`} className="flex gap-2">
-                <span className="font-mono text-xs text-zinc-400 shrink-0 w-20">{formatDate(event.date)}</span>
-                <div className="min-w-0">
-                  <a href={event.url} target="_blank" rel="noopener noreferrer" className="text-zinc-100 hover:underline break-all">
-                    {event.event}
-                  </a>
-                  <p className="text-xs text-zinc-500">
-                    {event.sourceType === 'origin' ? 'Aparição externa mais antiga' : event.sourceType === 'current' ? 'Página de origem da captura' : 'Republicação'}
-                    {' · '}
-                    {event.verificationProof}
-                  </p>
-                </div>
-              </li>
-            ))}
-          </ol>
-        )}
-      </section>
+          {/* Linha do tempo cronologica */}
+          <section className="p-3 rounded-xl bg-zinc-950 border border-zinc-800 space-y-2" aria-label="Linha do tempo">
+            <span className="font-bold text-zinc-50 flex items-center gap-1.5">
+              <Calendar className="w-3.5 h-3.5 text-zinc-300" aria-hidden="true" /> Linha do tempo ({dossier.timelineOfAppearances.length})
+            </span>
+            <ol className="space-y-2" data-testid="v2-timeline">
+              {dossier.timelineOfAppearances.map((event) => (
+                <li key={`${event.order}-${event.url}`} className="flex gap-2">
+                  <span className="font-mono text-xs text-zinc-400 shrink-0 w-20">{formatDate(event.date)}</span>
+                  <div className="min-w-0">
+                    <a href={event.url} target="_blank" rel="noopener noreferrer" className="text-zinc-100 hover:underline break-all">
+                      {event.event}
+                    </a>
+                    <p className="text-xs text-zinc-500">
+                      {event.sourceType === 'origin' ? 'Aparição externa mais antiga' : event.sourceType === 'current' ? 'Página de origem da captura' : 'Republicação'}
+                      {' · '}
+                      {event.verificationProof}
+                    </p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </section>
+        </>
+      )}
 
       {/* Aparicoes: agrupadas por site (padrao) ou em lista, com ordenacao e filtro de outras fontes */}
       <section className="space-y-2" aria-label="Aparições">
@@ -268,30 +269,8 @@ export const DossierV2View: React.FC<DossierV2ViewProps> = ({ dossier, onCopied,
         )}
       </section>
 
-      {/* Busca manual no navegador do usuario (uso gratuito permitido a pessoas) */}
-      {dossier.manualSearchLinks && (
-        <section className="p-3 rounded-lg bg-zinc-950 border border-zinc-800 space-y-2" aria-label="Buscar na web" data-testid="v2-manual-search">
-          <span className="font-bold text-zinc-50 flex items-center gap-1.5">
-            <Globe className="w-3.5 h-3.5 text-zinc-300" aria-hidden="true" /> Buscar na web
-          </span>
-          <p className="text-xs text-zinc-400">
-            Abre a busca por imagem no seu navegador. O Nexus não lê esses resultados; cole as páginas encontradas no campo "Páginas que você encontrou" para incluí-las no dossiê.
-          </p>
-          <div className="flex flex-wrap gap-1.5">
-            {Object.entries(dossier.manualSearchLinks).map(([key, href]) => (
-              <a
-                key={key}
-                href={href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="px-2 py-1 rounded bg-zinc-900 border border-zinc-700 text-xs text-zinc-100 hover:bg-zinc-800 inline-flex items-center gap-1"
-              >
-                {MANUAL_SEARCH_LABELS[key] || key} <ArrowUpRight className="w-3 h-3" aria-hidden="true" />
-              </a>
-            ))}
-          </div>
-        </section>
-      )}
+      {/* "Buscar na web" com os mesmos links (dossier.manualSearchLinks) removido daqui: redundante com
+         WebSearchActions, ja renderizado acima deste componente em todo lugar que o usa (painel e modal). */}
 
       {quota && (
         <p className="text-xs text-zinc-400" data-testid="v2-provider-quota">

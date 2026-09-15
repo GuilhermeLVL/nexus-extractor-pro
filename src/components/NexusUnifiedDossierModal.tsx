@@ -651,13 +651,13 @@ export const NexusUnifiedDossierModal: React.FC<NexusUnifiedDossierModalProps> =
                 />
               </section>
 
-              <section className="p-4 rounded-xl bg-gradient-to-b from-zinc-900/90 to-zinc-950 border border-white/20 space-y-4" aria-label="Descobrir origem">
+              <section className="p-4 rounded-xl bg-zinc-900/40 border border-white/10 space-y-4" aria-label="Descobrir origem">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-white/10 pb-3">
                   <div>
-                    <span className="text-xs font-bold text-white flex items-center gap-1.5">
-                      <ScanSearch className="w-4 h-4 text-zinc-300" aria-hidden="true" /> Descobrir origem
+                    <span className="text-xs font-semibold text-zinc-300 flex items-center gap-1.5">
+                      <ScanSearch className="w-3.5 h-3.5 text-zinc-400" aria-hidden="true" /> Descobrir origem
                     </span>
-                    <p className="text-xs text-zinc-400 mt-0.5">
+                    <p className="text-xs text-zinc-500 mt-0.5">
                       Procura onde a imagem aparece na web e a data mais antiga comprovada, inclusive no Internet Archive.
                       {importedLinks.length > 0 && ` Inclui ${importedLinks.length} ${importedLinks.length === 1 ? 'link importado' : 'links importados'}.`}
                     </p>
@@ -984,43 +984,19 @@ export const NexusUnifiedDossierModal: React.FC<NexusUnifiedDossierModalProps> =
                     )}
                   </div>
 
-                  {dossier.crossPlatformFootprint.length > 0 && (
-                    <div className="p-4 rounded-xl bg-zinc-950/70 border border-zinc-800 space-y-3">
-                      <span className="text-xs font-bold text-white flex items-center gap-1.5">
-                        <Globe className="w-4 h-4 text-zinc-300" aria-hidden="true" /> Buscar em outras plataformas
-                      </span>
-                      <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
-                        {dossier.crossPlatformFootprint.map((fp, idx) => (
-                          <a
-                            key={idx}
-                            href={fp.queryUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="p-3 rounded-xl bg-zinc-900/70 hover:bg-zinc-800 border border-zinc-800 hover:border-white/30 transition-all group"
-                          >
-                            <span className="font-semibold text-xs text-zinc-200 group-hover:text-white flex items-center justify-between">
-                              {fp.platform} <ArrowUpRight className="w-3 h-3" aria-hidden="true" />
-                            </span>
-                            <p className="text-xs text-zinc-400 mt-1">{fp.notes}</p>
-                          </a>
-                        ))}
-                      </div>
-                    </div>
-                  )}
-
-                  {dossierV2 && (
-                    <p className="text-xs text-zinc-400 flex items-center gap-1.5">
-                      <ScanSearch className="w-3.5 h-3.5 text-zinc-300 shrink-0" aria-hidden="true" />
-                      <button
-                        type="button"
-                        onClick={() => setActiveTab('reverse-search')}
-                        data-testid="dossier-tab-origin-link"
-                        className="text-zinc-200 hover:text-white underline underline-offset-2 cursor-pointer"
-                      >
-                        Ver origem e aparições
-                      </button>
-                    </p>
-                  )}
+                  {/* "Buscar em outras plataformas" (dossier.crossPlatformFootprint) removido daqui: repetia
+                      os mesmos links de busca ja em destaque na aba Buscar na web (WebSearchActions). */}
+                  <p className="text-xs text-zinc-400 flex items-center gap-1.5">
+                    <ScanSearch className="w-3.5 h-3.5 text-zinc-300 shrink-0" aria-hidden="true" />
+                    <button
+                      type="button"
+                      onClick={() => setActiveTab('reverse-search')}
+                      data-testid="dossier-tab-origin-link"
+                      className="text-zinc-200 hover:text-white underline underline-offset-2 cursor-pointer"
+                    >
+                      Buscar na web e ver aparições
+                    </button>
+                  </p>
 
                   {unavailable.length > 0 && (
                     <div className="p-4 rounded-xl bg-zinc-950/70 border border-zinc-800 space-y-2">
