@@ -4,6 +4,18 @@ import {
   ExternalLink, Hash, Database, RefreshCw, Cpu
 } from 'lucide-react';
 import { MediaItem } from '../types';
+import { fileExtension } from '../utils/mediaSearch';
+
+const MIME_BY_EXT: Record<string, string> = {
+  jpg: 'image/jpeg',
+  png: 'image/png',
+  webp: 'image/webp',
+  avif: 'image/avif',
+  gif: 'image/gif',
+  svg: 'image/svg+xml',
+  mp4: 'video/mp4',
+  webm: 'video/webm',
+};
 
 interface DevToolsPanelProps {
   item: MediaItem;
@@ -16,11 +28,18 @@ export const DevToolsPanel: React.FC<DevToolsPanelProps> = ({ item, isOpen, onCl
   const [dataUri, setDataUri] = useState<string>('');
   const [dataUriLoading, setDataUriLoading] = useState<boolean>(false);
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
+  // Dimensoes medidas na imagem carregada quando o item nao traz largura/altura
+  const [measured, setMeasured] = useState<{ width: number; height: number } | null>(null);
 
-  const aspectRatio = item.width && item.height ? (item.width / item.height).toFixed(2) : '1.78';
-  const simplifiedAspect = item.width && item.height
-    ? `${Math.round(item.width / gcd(item.width, item.height))}:${Math.round(item.height / gcd(item.width, item.height))}`
-    : '16:9';
+  // Sem dimensoes conhecidas nao ha proporcao: antes '1.78' e '16:9' eram inventados
+  const width = item.width || measured?.width || 0;
+  const height = item.height || measured?.height || 0;
+  const hasDims = width > 0 && height > 0;
+  const aspectRatio = hasDims ? (width / height).toFixed(2) : '';
+  const simplifiedAspect = hasDims ? `${Math.round(width / gcd(width, height))}:${Math.round(height / gcd(width, height))}` : '';
+  const ext = fileExtension(item) || (item.type === 'video' ? 'mp4' : '');
+  const mime = item.mimeType || MIME_BY_EXT[ext] || '';
+  const fileName = `asset_${item.id}${ext ? `.${ext}` : ''}`;
 
   function gcd(a: number, b: number): number {
     return b === 0 ? a : gcd(b, a % b);
@@ -41,6 +60,7 @@ export const DevToolsPanel: React.FC<DevToolsPanelProps> = ({ item, isOpen, onCl
       img.crossOrigin = 'anonymous';
       img.src = item.src;
       img.onload = () => {
+        if (img.naturalWidth && img.naturalHeight) setMeasured({ width: img.naturalWidth, height: img.naturalHeight });
         try {
           const canvas = document.createElement('canvas');
           canvas.width = Math.min(img.naturalWidth || 800, 1920);
@@ -88,28 +108,31 @@ export const DevToolsPanel: React.FC<DevToolsPanelProps> = ({ item, isOpen, onCl
   };
 
   // Code Snippets
-  const pictureSnippet = `<picture>
-  <source srcset="${item.src}" type="image/webp" />
-  <img 
-    src="${item.src}" 
-    alt="${item.alt || item.title || 'Asset'}" 
-    width="${item.width || 800}" 
-    height="${item.height || 600}" 
-    loading="lazy" 
-    decoding="async" 
-    class="w-full h-auto object-cover"
-  />
-</picture>`;
+  // Atributos so com dados reais: sem dimensoes/proporcao inventadas e type pelo formato real
+  const pictureSnippet = [
+    '<picture>',
+    `  <source srcset="${item.src}"${mime ? ` type="${mime}"` : ''} />`,
+    '  <img',
+    `    src="${item.src}"`,
+    `    alt="${item.alt || item.title || ''}"`,
+    ...(hasDims ? [`    width="${width}"`, `    height="${height}"`] : []),
+    '    loading="lazy"',
+    '    decoding="async"',
+    '  />',
+    '</picture>',
+  ].join('\n');
 
-  const cssBackgroundSnippet = `.media-container {
-  background-image: url("${item.src}");
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
-  aspect-ratio: ${simplifiedAspect};
-}`;
+  const cssBackgroundSnippet = [
+    '.media-container {',
+    `  background-image: url("${item.src}");`,
+    '  background-size: cover;',
+    '  background-position: center;',
+    '  background-repeat: no-repeat;',
+    ...(hasDims ? [`  aspect-ratio: ${width} / ${height};`] : []),
+    '}',
+  ].join('\n');
 
-  const tailwindSnippet = `className="w-full h-auto object-cover aspect-[${simplifiedAspect}] rounded-xl shadow-lg"`;
+  const tailwindSnippet = `className="w-full h-auto object-cover${hasDims ? ` aspect-[${width}/${height}]` : ''}"`;
 
   const jsFetchSnippet = `// Baixar ativo via Fetch API
 async function downloadAsset() {
@@ -118,8 +141,22 @@ async function downloadAsset() {
   const fileUrl = URL.createObjectURL(blob);
   const a = document.createElement('a');
   a.href = fileUrl;
-  a.download = "asset_${item.id}.${item.type === 'video' ? 'mp4' : 'jpg'}";
+  a.download = "${fileName}";
   a.click();
+  URL.revokeObjectURL(fileUrl);
+}`;
+
+  const fetchDataUriSnippet = `// Converter o ativo em data URI (base64)
+async function toDataUri(url = "${item.src}") {
+  const res = await fetch(url);
+  if (!res.ok) throw new Error(\`HTTP \${res.status}\`);
+  const blob = await res.blob();
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(reader.result);
+    reader.onerror = reject;
+    reader.readAsDataURL(blob);
+  });
 }`;
 
   const axiosSnippet = `import axios from 'axios';
@@ -131,12 +168,12 @@ const { data } = await axios.get("${item.src}", {
   const pythonSnippet = `import requests
 
 url = "${item.src}"
-headers = {"User-Agent": "NexusExtractor/7.5"}
-res = requests.get(url, headers=headers)
-with open("asset_${item.id}.${item.type === 'video' ? 'mp4' : 'jpg'}", "wb") as f:
+res = requests.get(url, timeout=30)
+res.raise_for_status()
+with open("${fileName}", "wb") as f:
     f.write(res.content)`;
 
-  const curlSnippet = `curl -L -s -o "asset_${item.id}.${item.type === 'video' ? 'mp4' : 'jpg'}" "${item.src}"`;
+  const curlSnippet = `curl -L -f -s -o "${fileName}" "${item.src}"`;
 
   return (
     <div 
@@ -317,6 +354,24 @@ with open("asset_${item.id}.${item.type === 'video' ? 'mp4' : 'jpg'}", "wb") as 
                 </pre>
               </div>
 
+              {/* Fetch -> data URI */}
+              <div className="bg-neutral-950 rounded-xl border border-neutral-800 overflow-hidden">
+                <div className="px-3 py-2 bg-neutral-900 border-b border-neutral-800 flex items-center justify-between">
+                  <span className="font-mono text-[11px] text-neutral-300 font-semibold">Fetch para data URI</span>
+                  <button
+                    onClick={() => copyToClipboard(fetchDataUriSnippet, 'fetch_datauri')}
+                    className="px-2 py-0.5 rounded bg-neutral-800 hover:bg-neutral-700 text-white text-[10px] flex items-center gap-1 transition-colors"
+                    aria-label="Copiar snippet fetch para data URI"
+                  >
+                    {copiedKey === 'fetch_datauri' ? <Check className="w-3 h-3 text-emerald-400" /> : <Copy className="w-3 h-3" />}
+                    <span>{copiedKey === 'fetch_datauri' ? 'Copiado!' : 'Copiar'}</span>
+                  </button>
+                </div>
+                <pre className="p-3 font-mono text-[11px] text-zinc-200/90 overflow-x-auto leading-relaxed" data-testid="snippet-fetch-datauri">
+                  {fetchDataUriSnippet}
+                </pre>
+              </div>
+
               {/* Axios */}
               <div className="bg-neutral-950 rounded-xl border border-neutral-800 overflow-hidden">
                 <div className="px-3 py-2 bg-neutral-900 border-b border-neutral-800 flex items-center justify-between">
@@ -377,15 +432,20 @@ with open("asset_${item.id}.${item.type === 'video' ? 'mp4' : 'jpg'}", "wb") as 
                 <div className="p-3 rounded-xl bg-neutral-950 border border-neutral-800">
                   <span className="text-[10px] text-neutral-500 uppercase font-mono">Resolução Nativa</span>
                   <p className="text-sm font-bold font-mono text-white mt-0.5">
-                    {item.width && item.height ? `${item.width} × ${item.height}px` : 'Dinâmica'}
+                    {hasDims ? `${width} × ${height}px${!item.width && measured ? ' (medida)' : ''}` : 'Desconhecida'}
                   </p>
                 </div>
 
                 <div className="p-3 rounded-xl bg-neutral-950 border border-neutral-800">
                   <span className="text-[10px] text-neutral-500 uppercase font-mono">Aspect Ratio</span>
                   <p className="text-sm font-bold font-mono text-zinc-300 mt-0.5">
-                    {simplifiedAspect} ({aspectRatio}:1)
+                    {hasDims ? `${simplifiedAspect} (${aspectRatio}:1)` : 'Desconhecida'}
                   </p>
+                </div>
+
+                <div className="p-3 rounded-xl bg-neutral-950 border border-neutral-800">
+                  <span className="text-[10px] text-neutral-500 uppercase font-mono">Formato</span>
+                  <p className="text-sm font-bold font-mono text-zinc-300 mt-0.5">{mime || 'Desconhecido'}</p>
                 </div>
 
                 <div className="p-3 rounded-xl bg-neutral-950 border border-neutral-800">
@@ -439,7 +499,7 @@ with open("asset_${item.id}.${item.type === 'video' ? 'mp4' : 'jpg'}", "wb") as 
 
         {/* Footer */}
         <div className="px-5 py-3 bg-neutral-950 border-t border-neutral-800 flex items-center justify-between text-xs text-neutral-400">
-          <span className="text-[11px]">Nexus Developer Toolkit • v7.5</span>
+          <span className="text-[11px]">Nexus Developer Toolkit</span>
           <button
             onClick={onClose}
             className="px-4 py-1.5 rounded-lg bg-neutral-800 hover:bg-neutral-700 text-white font-semibold transition-colors"

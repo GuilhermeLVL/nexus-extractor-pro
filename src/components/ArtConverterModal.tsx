@@ -5,6 +5,7 @@ import {
 } from 'lucide-react';
 import { MediaItem } from '../types';
 import { extractColorsFromImageData } from '../utils/forensicsAndProcessing';
+import { loadImageBlob } from '../utils/imageFingerprint';
 
 interface ArtConverterModalProps {
   item: MediaItem;
@@ -30,14 +31,29 @@ export const ArtConverterModal: React.FC<ArtConverterModalProps> = ({ item, isOp
     if (!isOpen || !item) return;
 
     setIsProcessing(true);
-    const img = new Image();
-    img.crossOrigin = 'anonymous';
-    img.src = item.src;
-
-    img.onload = () => {
+    let cancelled = false;
+    // Bytes por fetch direto ou proxy + createImageBitmap: sem canvas "tainted" em CDNs sem CORS
+    // (antes <img crossOrigin> fazia toDataURL falhar e a conversao nao acontecia)
+    (async () => {
+      let img: ImageBitmap;
       try {
-        const origW = img.naturalWidth || 800;
-        const origH = img.naturalHeight || 600;
+        const { blob } = await loadImageBlob(item.src);
+        img = await createImageBitmap(blob);
+      } catch (loadErr) {
+        console.error('Nao foi possivel carregar a imagem para conversao:', loadErr);
+        if (!cancelled) {
+          setEstimatedSize('Indisponivel: imagem nao pode ser lida');
+          setIsProcessing(false);
+        }
+        return;
+      }
+      if (cancelled) {
+        img.close();
+        return;
+      }
+      try {
+        const origW = img.width;
+        const origH = img.height;
 
         // Calculate Crop bounding box based on selected Aspect Ratio
         let sourceX = 0;
@@ -135,12 +151,13 @@ export const ArtConverterModal: React.FC<ArtConverterModalProps> = ({ item, isOp
       } catch (err) {
         console.error('Error converting media:', err);
       } finally {
-        setIsProcessing(false);
+        img.close();
+        if (!cancelled) setIsProcessing(false);
       }
-    };
+    })();
 
-    img.onerror = () => {
-      setIsProcessing(false);
+    return () => {
+      cancelled = true;
     };
   }, [isOpen, item, targetFormat, quality, scale, aspectRatio]);
 

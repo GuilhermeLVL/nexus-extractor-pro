@@ -11,7 +11,9 @@ import {
 } from 'lucide-react';
 import type Hls from 'hls.js';
 import { fingerprintImage, hammingDistanceHex } from '../utils/imageFingerprint';
-import { matchesMediaQuery, matchesTypeFilter, mediaKind } from '../utils/mediaSearch';
+import { matchesMediaQuery, matchesTypeFilter, mediaKind, fileExtension } from '../utils/mediaSearch';
+import { convertBlobToFormat, extensionForMime, isConvertibleModernFormat } from '../utils/imageConvert';
+import { toCsv } from '../utils/csvExport';
 import { hostTargetOrigin } from '../extension/hostMessaging';
 
 // Code-splitting: bibliotecas pesadas e modais so sao baixados quando usados.
@@ -478,6 +480,10 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
   if (isQuotesOpen) quotesEverOpenedRef.current = true;
   const [dedupNotification, setDedupNotification] = useState<string | null>(null);
 
+  // Alt+D precisa da versao atual do handler: o listener e registrado uma vez e antes capturava
+  // a lista vazia do primeiro render (o atalho nunca baixava nada)
+  const batchDownloadRef = useRef<() => void>(() => {});
+
   useEffect(() => {
     const handleGlobalKeyDown = (e: KeyboardEvent) => {
       if ((e.metaKey || e.ctrlKey) && e.key === 'k') {
@@ -486,7 +492,7 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
       }
       if (e.altKey && (e.key === 'd' || e.key === 'D')) {
         e.preventDefault();
-        handleBatchDownload();
+        batchDownloadRef.current();
       }
       if (e.key === 'Escape') {
         setShowPowerMenu(false);
@@ -661,14 +667,14 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
           } else {
             if (resizingDirection === 'se') {
               setDockSize({
-                width: Math.max(380, Math.min(window.innerWidth - 40, dragStartRef.current.startW + dx)),
-                height: Math.max(420, Math.min(window.innerHeight - 40, dragStartRef.current.startH + dy)),
+                width: Math.max(320, Math.min(window.innerWidth - 40, dragStartRef.current.startW + dx)),
+                height: Math.max(400, Math.min(window.innerHeight - 40, dragStartRef.current.startH + dy)),
               });
             } else if (resizingDirection === 'sw') {
-              const newW = Math.max(380, Math.min(window.innerWidth - 40, dragStartRef.current.startW - dx));
+              const newW = Math.max(320, Math.min(window.innerWidth - 40, dragStartRef.current.startW - dx));
               setDockSize({
                 width: newW,
-                height: Math.max(420, Math.min(window.innerHeight - 40, dragStartRef.current.startH + dy)),
+                height: Math.max(400, Math.min(window.innerHeight - 40, dragStartRef.current.startH + dy)),
               });
               setPosition(prev => ({
                 ...prev,
@@ -677,12 +683,12 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
             } else if (resizingDirection === 's') {
               setDockSize(prev => ({
                 ...prev,
-                height: Math.max(420, Math.min(window.innerHeight - 40, dragStartRef.current.startH + dy)),
+                height: Math.max(400, Math.min(window.innerHeight - 40, dragStartRef.current.startH + dy)),
               }));
             } else if (resizingDirection === 'e') {
               setDockSize(prev => ({
                 ...prev,
-                width: Math.max(380, Math.min(window.innerWidth - 40, dragStartRef.current.startW + dx)),
+                width: Math.max(320, Math.min(window.innerWidth - 40, dragStartRef.current.startW + dx)),
               }));
             }
           }
@@ -737,10 +743,10 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
 
     // Transparência (Alpha Channel / Sem fundo)
     if (onlyTransparentFilter) {
-      const isAlpha = m.type === 'svg' || 
-        (m.src && (m.src.toLowerCase().includes('.png') || m.src.toLowerCase().includes('.webp') || m.src.startsWith('data:image/svg'))) ||
-        (m.mimeType && (m.mimeType.includes('png') || m.mimeType.includes('svg') || m.mimeType.includes('webp')));
-      if (!isAlpha) return false;
+      const kind = mediaKind(m);
+      const ext = fileExtension(m);
+      const alphaCapableFormat = kind === 'svg' || kind === 'gif' || ext === 'png' || ext === 'webp' || ext === 'avif';
+      if (!alphaCapableFormat) return false;
     }
 
     // Matiz Cromático / Cor Dominante
@@ -962,6 +968,9 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
         const zip = new JSZip();
         const imgFolder = zip.folder('imagens') || zip;
         const videoFolder = zip.folder('videos') || zip;
+        // MIME real de cada arquivo gravado (vai para o manifesto do ZIP)
+        const mimeById = new Map<number, string>();
+        const conversionTarget = config.convertModernFormats === 'png' ? 'image/png' : config.convertModernFormats === 'jpeg' ? 'image/jpeg' : null;
 
         for (let i = 0; i < items.length; i++) {
           const item = items[i];
@@ -1004,7 +1013,20 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
                 }
               }
             }
-            targetFolder.file(name, blob);
+            // RF-USR-03: WebP/AVIF convertidos para PNG/JPEG quando a opcao esta ativa
+            let finalBlob = blob;
+            if (conversionTarget && item.type !== 'video' && isConvertibleModernFormat(blob.type)) {
+              try {
+                finalBlob = await convertBlobToFormat(blob, conversionTarget);
+              } catch (convErr: any) {
+                targetFolder.file(`${name}_NAO_CONVERTIDO.txt`, `Conversao para ${conversionTarget} falhou: ${convErr?.message || convErr}\nArquivo mantido no formato original.\n`);
+              }
+            }
+            // Extensao pelo MIME real (antes todo item nao-video/gif virava .jpg, inclusive WebP e PNG)
+            const realExt = extensionForMime(finalBlob.type);
+            const finalName = realExt ? name.replace(/\.[a-z0-9]+$/i, `.${realExt}`) : name;
+            targetFolder.file(finalName, finalBlob);
+            mimeById.set(item.id, finalBlob.type || '');
           } catch {
             targetFolder.file(`link_${item.id}.txt`, `URL Original: ${item.src}\nTipo: ${item.type}\nAlt: ${item.alt || ''}`);
           }
@@ -1021,6 +1043,8 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
           alt: m.alt || '',
           width: m.width,
           height: m.height,
+          mimeType: mimeById.get(m.id) || m.mimeType || '',
+          crossOriginFrame: m.crossOriginFrame || undefined,
         }));
         zip.file('nexus_manifesto.json', JSON.stringify(manifestReport, null, 2));
 
@@ -1050,17 +1074,22 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
     }
   };
 
+  batchDownloadRef.current = handleBatchDownload;
+
   // Export CSV Report
   const handleExportCSV = () => {
-    let csv = 'ID,Tipo,Largura,Altura,Alt,URL\n';
-    filteredList.forEach((m) => {
-      csv += `"${m.id}","${m.type}","${m.width || ''}","${m.height || ''}","${(m.alt || '').replace(/"/g, '""')}","${m.src}"\n`;
-    });
-    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+    // Escapa aspas (RFC 4180) e neutraliza formulas (=, +, -, @) ao abrir no Excel/Sheets
+    const csv = toCsv(
+      ['ID', 'Tipo', 'Largura', 'Altura', 'Alt', 'Titulo', 'URL', 'Pagina'],
+      filteredList.map((m) => [m.id, m.type, m.width, m.height, m.alt, m.titleFromPage ? '' : m.title, m.src, m.sourceUrl])
+    );
+    const blob = new Blob(['﻿', csv], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
-    a.href = URL.createObjectURL(blob);
+    a.href = url;
     a.download = `nexus_media_report_${Date.now()}.csv`;
     a.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
   };
 
   // Export JSON (API Ready)
@@ -1395,7 +1424,8 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
               }`}
             >
               <Sparkles className="w-3 h-3 text-current" />
-              <span>Sem Fundo (Transparente)</span>
+              {/* Filtra pelo formato; a verificacao real de pixels transparentes fica no Inspector */}
+              <span title="PNG, WebP, GIF e SVG podem ter transparência; o Inspector verifica os pixels">Formato com transparência</span>
             </button>
           </div>
 
@@ -2529,6 +2559,25 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
                       onChange={(e) => setConfig({ ...config, zipExport: e.target.checked })}
                       className="w-4 h-4 accent-neutral-500 cursor-pointer"
                     />
+                  </div>
+
+                  {/* RF-USR-03: conversao de formatos modernos no ZIP */}
+                  <div className="flex items-center justify-between gap-3 p-3 rounded-lg bg-neutral-800/50 border border-neutral-700/50">
+                    <div>
+                      <label htmlFor="nexus-convert-format" className="font-medium text-neutral-200">Converter WebP/AVIF no ZIP</label>
+                      <p className="text-neutral-500 text-[11px]">Converte ao empacotar; os demais formatos ficam como estão.</p>
+                    </div>
+                    <select
+                      id="nexus-convert-format"
+                      data-testid="zip-convert-format"
+                      value={config.convertModernFormats || 'original'}
+                      onChange={(e) => setConfig({ ...config, convertModernFormats: e.target.value as 'original' | 'png' | 'jpeg' })}
+                      className="px-2 py-1 rounded bg-neutral-900 border border-neutral-700 text-neutral-100 text-xs"
+                    >
+                      <option value="original">Manter original</option>
+                      <option value="png">Converter para PNG</option>
+                      <option value="jpeg">Converter para JPEG</option>
+                    </select>
                   </div>
                 </div>
               ) : (

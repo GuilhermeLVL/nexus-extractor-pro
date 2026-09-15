@@ -2,36 +2,36 @@
  "site": "9gag",
  "url": "https://9gag.com/",
  "headed": false,
- "startedAt": "2026-09-14T22:25:02.725Z",
+ "startedAt": "2026-09-15T01:32:34.097Z",
  "errors": [],
  "timing": {
   "t0": {
-   "msAfterOpen": 2152,
+   "msAfterOpen": 2206,
    "forcedOk": true,
-   "syncCount": 37,
-   "badge": "37"
+   "syncCount": 42,
+   "badge": "43"
   },
   "t15idle": {
-   "passiveUnion": 39,
-   "appends": 2,
-   "appendItems": 2,
-   "badge": "39"
+   "passiveUnion": 43,
+   "appends": 1,
+   "appendItems": 1,
+   "badge": "43"
   },
   "afterScroll3": {
    "scrollY": 1800,
-   "passiveUnion": 42,
-   "appends": 5,
+   "passiveUnion": 47,
+   "appends": 2,
    "appendItems": 5,
-   "badge": "40"
+   "badge": "47"
   },
   "final": {
-   "msAfterOpen": 44356,
-   "forcedUnion": 56,
+   "msAfterOpen": 45403,
+   "forcedUnion": 63,
    "syncs": 5,
-   "appends": 14,
-   "appendItems": 14,
-   "badge": "55",
-   "dockImgEls": 38
+   "appends": 10,
+   "appendItems": 13,
+   "badge": "56",
+   "dockImgEls": 51
   }
  },
  "positions": [
@@ -39,16 +39,28 @@
    "index": 0,
    "scrollY": 0,
    "scrollingTop": 0,
-   "docH": 4151,
+   "docH": 4190,
    "counters": {
-    "elementsWalked": 2356,
+    "elementsWalked": 2352,
     "shadowRootsOpen": 0,
     "pseudoUnknownSize": 0,
     "inlineSvgVisible": 0
    },
    "frames": [
     {
-     "url": "https://951e3650b5120245f66dcefa979ad012.safeframe.googlesyndication.com/safeframe/1-0-45/html/container.html",
+     "url": "https://9df73273ac73c35e1223317a501bc67a.safeframe.googlesyndication.com/safeframe/1-0-45/html/container.html",
+     "visible": true,
+     "sameOrigin": false,
+     "media": 0
+    },
+    {
+     "url": "https://s0.2mdn.net/dfp/220791/12458031/1764122939286/HouseAd_AllPotz_Nov2025_300x250/index_submit.html",
+     "visible": true,
+     "sameOrigin": false,
+     "media": 1
+    },
+    {
+     "url": "https://9df73273ac73c35e1223317a501bc67a.safeframe.googlesyndication.com/safeframe/1-0-45/html/container.html",
      "visible": true,
      "sameOrigin": false,
      "media": 0
@@ -58,22 +70,10 @@
      "visible": true,
      "sameOrigin": false,
      "media": 1
-    },
-    {
-     "url": "https://951e3650b5120245f66dcefa979ad012.safeframe.googlesyndication.com/safeframe/1-0-45/html/container.html",
-     "visible": true,
-     "sameOrigin": false,
-     "media": 0
-    },
-    {
-     "url": "https://s0.2mdn.net/dfp/220791/12458031/1783001522785/20260702_AceTrader_300x250_V1/index_submit.html",
-     "visible": true,
-     "sameOrigin": false,
-     "media": 1
     }
    ],
-   "capturedForced": 44,
-   "capturedPassive": 43,
+   "capturedForced": 53,
+   "capturedPassive": 48,
    "forcedOk": true,
    "items": [
     {
@@ -105,7 +105,35 @@
      "dockHidden": null
     },
     {
-     "nxcovId": "frame63-4",
+     "nxcovId": "frame73-4",
+     "kind": "img",
+     "frame": "iframe-cross",
+     "shadowDepth": 0,
+     "url": "https://s0.2mdn.net/dfp/220791/12458031/1764122939286/HouseAd_AllPotz_Nov2025_300x250/HouseAd_AllPotz_Nov2025_300x250.gif",
+     "path": "html > body > a > img",
+     "box": {
+      "x": 1048,
+      "y": 81,
+      "w": 300,
+      "h": 250,
+      "elW": 300,
+      "elH": 250
+     },
+     "nexusId": "nexus-media-0",
+     "naturalWidth": 300,
+     "inPicture": false,
+     "matchedForced": "exact",
+     "matchedPassive": "exact",
+     "capturedItem": {
+      "src": "https://s0.2mdn.net/dfp/220791/12458031/1764122939286/HouseAd_AllPotz_Nov2025_300x250/HouseAd_AllPotz_Nov2025_300x250.gif",
+      "originTag": "img",
+      "w": 300,
+      "h": 250
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "frame75-4",
      "kind": "img",
      "frame": "iframe-cross",
      "shadowDepth": 0,
@@ -119,68 +147,18 @@
       "elW": 300,
       "elH": 600
      },
-     "nexusId": null,
+     "nexusId": "nexus-media-0",
      "naturalWidth": 300,
      "inPicture": false,
-     "matchedForced": null,
-     "matchedPassive": null,
-     "capturedItem": null,
-     "dockHidden": null,
-     "missCategory": "cross-origin-iframe",
-     "raw": {
-      "currentSrc": "https://s0.2mdn.net/dfp/220791/12458031/1754008844508/oldmeme300x600.gif",
-      "srcset": [],
-      "dataAttrs": {},
-      "urls": [],
-      "frameUrl": "https://s0.2mdn.net/dfp/220791/12458031/1754008844508/index_300x600.html",
-      "complete": true,
-      "loading": "auto"
-     },
-     "late": {
-      "matched": null,
-      "connected": null,
-      "nexusIdNow": null,
-      "naturalWidthNow": null
-     }
-    },
-    {
-     "nxcovId": "frame65-4",
-     "kind": "img",
-     "frame": "iframe-cross",
-     "shadowDepth": 0,
-     "url": "https://s0.2mdn.net/dfp/220791/12458031/1783001522785/20260702_AceTrader_300x250_V1/20260702_300x250_v1.png",
-     "path": "html > body > a > img",
-     "box": {
-      "x": 1048,
-      "y": 81,
+     "matchedForced": "exact",
+     "matchedPassive": "exact",
+     "capturedItem": {
+      "src": "https://s0.2mdn.net/dfp/220791/12458031/1754008844508/oldmeme300x600.gif",
+      "originTag": "img",
       "w": 300,
-      "h": 250,
-      "elW": 300,
-      "elH": 250
+      "h": 600
      },
-     "nexusId": null,
-     "naturalWidth": 300,
-     "inPicture": false,
-     "matchedForced": null,
-     "matchedPassive": null,
-     "capturedItem": null,
-     "dockHidden": null,
-     "missCategory": "cross-origin-iframe",
-     "raw": {
-      "currentSrc": "https://s0.2mdn.net/dfp/220791/12458031/1783001522785/20260702_AceTrader_300x250_V1/20260702_300x250_v1.png",
-      "srcset": [],
-      "dataAttrs": {},
-      "urls": [],
-      "frameUrl": "https://s0.2mdn.net/dfp/220791/12458031/1783001522785/20260702_AceTrader_300x250_V1/index_submit.html",
-      "complete": true,
-      "loading": "auto"
-     },
-     "late": {
-      "matched": null,
-      "connected": null,
-      "nexusIdNow": null,
-      "naturalWidthNow": null
-     }
+     "dockHidden": null
     }
    ]
   },
@@ -188,16 +166,28 @@
    "index": 1,
    "scrollY": 0,
    "scrollingTop": 0,
-   "docH": 4151,
+   "docH": 4190,
    "counters": {
-    "elementsWalked": 2356,
+    "elementsWalked": 2352,
     "shadowRootsOpen": 0,
     "pseudoUnknownSize": 0,
     "inlineSvgVisible": 0
    },
    "frames": [
     {
-     "url": "https://951e3650b5120245f66dcefa979ad012.safeframe.googlesyndication.com/safeframe/1-0-45/html/container.html",
+     "url": "https://9df73273ac73c35e1223317a501bc67a.safeframe.googlesyndication.com/safeframe/1-0-45/html/container.html",
+     "visible": true,
+     "sameOrigin": false,
+     "media": 0
+    },
+    {
+     "url": "https://s0.2mdn.net/dfp/220791/12458031/1764122939286/HouseAd_AllPotz_Nov2025_300x250/index_submit.html",
+     "visible": true,
+     "sameOrigin": false,
+     "media": 1
+    },
+    {
+     "url": "https://9df73273ac73c35e1223317a501bc67a.safeframe.googlesyndication.com/safeframe/1-0-45/html/container.html",
      "visible": true,
      "sameOrigin": false,
      "media": 0
@@ -207,22 +197,10 @@
      "visible": true,
      "sameOrigin": false,
      "media": 1
-    },
-    {
-     "url": "https://951e3650b5120245f66dcefa979ad012.safeframe.googlesyndication.com/safeframe/1-0-45/html/container.html",
-     "visible": true,
-     "sameOrigin": false,
-     "media": 0
-    },
-    {
-     "url": "https://s0.2mdn.net/dfp/220791/12458031/1783001522785/20260702_AceTrader_300x250_V1/index_submit.html",
-     "visible": true,
-     "sameOrigin": false,
-     "media": 1
     }
    ],
-   "capturedForced": 45,
-   "capturedPassive": 44,
+   "capturedForced": 55,
+   "capturedPassive": 54,
    "forcedOk": true,
    "items": [
     {
@@ -254,7 +232,35 @@
      "dockHidden": null
     },
     {
-     "nxcovId": "frame63-4",
+     "nxcovId": "frame73-4",
+     "kind": "img",
+     "frame": "iframe-cross",
+     "shadowDepth": 0,
+     "url": "https://s0.2mdn.net/dfp/220791/12458031/1764122939286/HouseAd_AllPotz_Nov2025_300x250/HouseAd_AllPotz_Nov2025_300x250.gif",
+     "path": "html > body > a > img",
+     "box": {
+      "x": 1048,
+      "y": 81,
+      "w": 300,
+      "h": 250,
+      "elW": 300,
+      "elH": 250
+     },
+     "nexusId": "nexus-media-0",
+     "naturalWidth": 300,
+     "inPicture": false,
+     "matchedForced": "exact",
+     "matchedPassive": "exact",
+     "capturedItem": {
+      "src": "https://s0.2mdn.net/dfp/220791/12458031/1764122939286/HouseAd_AllPotz_Nov2025_300x250/HouseAd_AllPotz_Nov2025_300x250.gif",
+      "originTag": "img",
+      "w": 300,
+      "h": 250
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "frame75-4",
      "kind": "img",
      "frame": "iframe-cross",
      "shadowDepth": 0,
@@ -268,68 +274,18 @@
       "elW": 300,
       "elH": 600
      },
-     "nexusId": null,
+     "nexusId": "nexus-media-0",
      "naturalWidth": 300,
      "inPicture": false,
-     "matchedForced": null,
-     "matchedPassive": null,
-     "capturedItem": null,
-     "dockHidden": null,
-     "missCategory": "cross-origin-iframe",
-     "raw": {
-      "currentSrc": "https://s0.2mdn.net/dfp/220791/12458031/1754008844508/oldmeme300x600.gif",
-      "srcset": [],
-      "dataAttrs": {},
-      "urls": [],
-      "frameUrl": "https://s0.2mdn.net/dfp/220791/12458031/1754008844508/index_300x600.html",
-      "complete": true,
-      "loading": "auto"
-     },
-     "late": {
-      "matched": null,
-      "connected": null,
-      "nexusIdNow": null,
-      "naturalWidthNow": null
-     }
-    },
-    {
-     "nxcovId": "frame65-4",
-     "kind": "img",
-     "frame": "iframe-cross",
-     "shadowDepth": 0,
-     "url": "https://s0.2mdn.net/dfp/220791/12458031/1783001522785/20260702_AceTrader_300x250_V1/20260702_300x250_v1.png",
-     "path": "html > body > a > img",
-     "box": {
-      "x": 1048,
-      "y": 81,
+     "matchedForced": "exact",
+     "matchedPassive": "exact",
+     "capturedItem": {
+      "src": "https://s0.2mdn.net/dfp/220791/12458031/1754008844508/oldmeme300x600.gif",
+      "originTag": "img",
       "w": 300,
-      "h": 250,
-      "elW": 300,
-      "elH": 250
+      "h": 600
      },
-     "nexusId": null,
-     "naturalWidth": 300,
-     "inPicture": false,
-     "matchedForced": null,
-     "matchedPassive": null,
-     "capturedItem": null,
-     "dockHidden": null,
-     "missCategory": "cross-origin-iframe",
-     "raw": {
-      "currentSrc": "https://s0.2mdn.net/dfp/220791/12458031/1783001522785/20260702_AceTrader_300x250_V1/20260702_300x250_v1.png",
-      "srcset": [],
-      "dataAttrs": {},
-      "urls": [],
-      "frameUrl": "https://s0.2mdn.net/dfp/220791/12458031/1783001522785/20260702_AceTrader_300x250_V1/index_submit.html",
-      "complete": true,
-      "loading": "auto"
-     },
-     "late": {
-      "matched": null,
-      "connected": null,
-      "nexusIdNow": null,
-      "naturalWidthNow": null
-     }
+     "dockHidden": null
     }
    ]
   },
@@ -337,16 +293,24 @@
    "index": 2,
    "scrollY": 900,
    "scrollingTop": 900,
-   "docH": 5402,
+   "docH": 6740,
    "counters": {
-    "elementsWalked": 2548,
+    "elementsWalked": 2748,
     "shadowRootsOpen": 0,
     "pseudoUnknownSize": 0,
     "inlineSvgVisible": 0
    },
    "frames": [
     {
-     "url": "https://951e3650b5120245f66dcefa979ad012.safeframe.googlesyndication.com/safeframe/1-0-45/html/container.html",
+     "url": "https://9df73273ac73c35e1223317a501bc67a.safeframe.googlesyndication.com/safeframe/1-0-45/html/container.html",
+     "error": "frame.frameElement: Frame has been detached."
+    },
+    {
+     "url": "https://s0.2mdn.net/dfp/220791/12458031/1764122939286/HouseAd_AllPotz_Nov2025_300x250/index_submit.html",
+     "error": "frame.frameElement: Frame has been detached."
+    },
+    {
+     "url": "https://9df73273ac73c35e1223317a501bc67a.safeframe.googlesyndication.com/safeframe/1-0-45/html/container.html",
      "visible": true,
      "sameOrigin": false,
      "media": 0
@@ -356,38 +320,26 @@
      "visible": true,
      "sameOrigin": false,
      "media": 1
-    },
-    {
-     "url": "https://951e3650b5120245f66dcefa979ad012.safeframe.googlesyndication.com/safeframe/1-0-45/html/container.html",
-     "visible": true,
-     "sameOrigin": false,
-     "media": 0
-    },
-    {
-     "url": "https://s0.2mdn.net/dfp/220791/12458031/1783001522785/20260702_AceTrader_300x250_V1/index_submit.html",
-     "visible": true,
-     "sameOrigin": false,
-     "media": 1
     }
    ],
-   "capturedForced": 47,
-   "capturedPassive": 47,
+   "capturedForced": 59,
+   "capturedPassive": 58,
    "forcedOk": true,
    "items": [
     {
-     "nxcovId": "main-55",
+     "nxcovId": "main-56",
      "kind": "img",
      "frame": "main",
      "shadowDepth": 0,
-     "url": "https://img-9gag-fun.9cache.com/photo/aVvGMAd_460swp.webp",
+     "url": "https://img-9gag-fun.9cache.com/photo/aqyv14Q_460swp.webp",
      "path": "div.post-container > div > div > a.badge-evt > div.image-post > picture > img",
      "box": {
       "x": 364,
-      "y": 389,
+      "y": 395,
       "w": 640,
-      "h": 511,
+      "h": 505,
       "elW": 640,
-      "elH": 640
+      "elH": 732
      },
      "nexusId": "nexus-media-56",
      "naturalWidth": 460,
@@ -395,15 +347,15 @@
      "matchedForced": "elementId",
      "matchedPassive": "elementId",
      "capturedItem": {
-      "src": "https://img-9gag-fun.9cache.com/photo/aVvGMAd_460swp.webp",
+      "src": "https://img-9gag-fun.9cache.com/photo/aqyv14Q_460swp.webp",
       "originTag": "img",
       "w": 460,
-      "h": 460
+      "h": 526
      },
      "dockHidden": null
     },
     {
-     "nxcovId": "frame63-4",
+     "nxcovId": "frame82-4",
      "kind": "img",
      "frame": "iframe-cross",
      "shadowDepth": 0,
@@ -417,68 +369,18 @@
       "elW": 300,
       "elH": 600
      },
-     "nexusId": null,
+     "nexusId": "nexus-media-0",
      "naturalWidth": 300,
      "inPicture": false,
-     "matchedForced": null,
-     "matchedPassive": null,
-     "capturedItem": null,
-     "dockHidden": null,
-     "missCategory": "cross-origin-iframe",
-     "raw": {
-      "currentSrc": "https://s0.2mdn.net/dfp/220791/12458031/1754008844508/oldmeme300x600.gif",
-      "srcset": [],
-      "dataAttrs": {},
-      "urls": [],
-      "frameUrl": "https://s0.2mdn.net/dfp/220791/12458031/1754008844508/index_300x600.html",
-      "complete": true,
-      "loading": "auto"
-     },
-     "late": {
-      "matched": null,
-      "connected": null,
-      "nexusIdNow": null,
-      "naturalWidthNow": null
-     }
-    },
-    {
-     "nxcovId": "frame65-4",
-     "kind": "img",
-     "frame": "iframe-cross",
-     "shadowDepth": 0,
-     "url": "https://s0.2mdn.net/dfp/220791/12458031/1783001522785/20260702_AceTrader_300x250_V1/20260702_300x250_v1.png",
-     "path": "html > body > a > img",
-     "box": {
-      "x": 1048,
-      "y": 79,
+     "matchedForced": "exact",
+     "matchedPassive": "exact",
+     "capturedItem": {
+      "src": "https://s0.2mdn.net/dfp/220791/12458031/1754008844508/oldmeme300x600.gif",
+      "originTag": "img",
       "w": 300,
-      "h": 250,
-      "elW": 300,
-      "elH": 250
+      "h": 600
      },
-     "nexusId": null,
-     "naturalWidth": 300,
-     "inPicture": false,
-     "matchedForced": null,
-     "matchedPassive": null,
-     "capturedItem": null,
-     "dockHidden": null,
-     "missCategory": "cross-origin-iframe",
-     "raw": {
-      "currentSrc": "https://s0.2mdn.net/dfp/220791/12458031/1783001522785/20260702_AceTrader_300x250_V1/20260702_300x250_v1.png",
-      "srcset": [],
-      "dataAttrs": {},
-      "urls": [],
-      "frameUrl": "https://s0.2mdn.net/dfp/220791/12458031/1783001522785/20260702_AceTrader_300x250_V1/index_submit.html",
-      "complete": true,
-      "loading": "auto"
-     },
-     "late": {
-      "matched": null,
-      "connected": null,
-      "nexusIdNow": null,
-      "naturalWidthNow": null
-     }
+     "dockHidden": null
     }
    ]
   }
@@ -487,8 +389,8 @@
  "finalUrl": "https://9gag.com/",
  "title": "9GAG - Best Funny Memes and Breaking News",
  "blockSignal": null,
- "bodyTextLen": 960,
- "tabId": 1819349709,
+ "bodyTextLen": 959,
+ "tabId": 266619191,
  "closedShadow": {
   "closedRoots": 0,
   "openRoots": 0,
@@ -500,20 +402,18 @@
   "closedHosts": {}
  },
  "capturedByOriginTag": {
-  "hls_stream": 9,
-  "img": 37,
-  "social_protected_video": 2,
-  "background": 5,
-  "network_video": 2,
-  "video": 1
+  "hls_stream": 3,
+  "img": 43,
+  "social_protected_video": 15,
+  "background": 2
  },
  "capturedSample": [
   {
-   "src": "https://www.viously.com/video/hls/E1KhCLnDe9G/index.m3u8?pw=640&ph=360&spw=256&sph=144",
+   "src": "https://www.viously.com/video/hls/rxX5nqPvr6y/index.m3u8?pw=640&ph=360&spw=256&sph=144",
    "originTag": "hls_stream"
   },
   {
-   "src": "https://cdn.viously.com/streaming/E1KhCLnDe9G/hls/media-2/stream.m3u8",
+   "src": "https://cdn.viously.com/streaming/rxX5nqPvr6y/hls/media-2/stream.m3u8",
    "originTag": "hls_stream"
   },
   {
@@ -595,5 +495,5 @@
    "h": 100
   }
  ],
- "finishedAt": "2026-09-14T22:26:11.955Z"
+ "finishedAt": "2026-09-15T01:33:51.929Z"
 }

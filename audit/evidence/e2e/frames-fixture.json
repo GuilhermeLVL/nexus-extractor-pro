@@ -1,0 +1,61 @@
+{
+  "runAt": "2026-09-15T01:43:47.309Z",
+  "checks": [
+    [
+      "1 imagem do iframe de outra origem listada no dock",
+      true
+    ],
+    [
+      "1b imagem da pagina listada no dock",
+      true
+    ],
+    [
+      "2 um unico container do dock no frame principal",
+      true
+    ],
+    [
+      "2b iframe nao criou dock nem sniper",
+      true
+    ],
+    [
+      "3 Alt+X com foco no dock fecha o dock",
+      true
+    ],
+    [
+      "4 tamanho minimo 320x400",
+      true
+    ],
+    [
+      "5 toggle Dock desligado impede abertura",
+      true
+    ],
+    [
+      "6 contagem rapida ignora pixel de rastreamento",
+      true
+    ]
+  ],
+  "details": {
+    "stats": {
+      "success": true,
+      "imgs": 1,
+      "vids": 0,
+      "svgs": 0,
+      "total": 1,
+      "disabled": false,
+      "paused": false,
+      "dockMode": true
+    },
+    "dockImgs": [
+      "https://frames-fixture.test/topo.png",
+      "https://ads.other-origin.test/banner.png"
+    ],
+    "containers": 1,
+    "adFrameContainers": 0,
+    "minSize": {
+      "minWidth": "320px",
+      "minHeight": "400px"
+    },
+    "containersAfterAltX": 0,
+    "containersWithDockOff": 0
+  }
+}

@@ -2,36 +2,36 @@
  "site": "g1",
  "url": "https://g1.globo.com/",
  "headed": false,
- "startedAt": "2026-09-14T22:24:03.271Z",
+ "startedAt": "2026-09-15T01:31:33.297Z",
  "errors": [],
  "timing": {
   "t0": {
-   "msAfterOpen": 2115,
+   "msAfterOpen": 2231,
    "forcedOk": true,
-   "syncCount": 37,
-   "badge": "37"
+   "syncCount": 68,
+   "badge": "68"
   },
   "t15idle": {
-   "passiveUnion": 37,
-   "appends": 0,
-   "appendItems": 0,
-   "badge": "37"
+   "passiveUnion": 68,
+   "appends": 3,
+   "appendItems": 25,
+   "badge": "68"
   },
   "afterScroll3": {
    "scrollY": 2700,
-   "passiveUnion": 37,
-   "appends": 0,
-   "appendItems": 0,
-   "badge": "37"
+   "passiveUnion": 68,
+   "appends": 3,
+   "appendItems": 25,
+   "badge": "68"
   },
   "final": {
-   "msAfterOpen": 43763,
-   "forcedUnion": 37,
-   "syncs": 5,
-   "appends": 0,
-   "appendItems": 0,
-   "badge": "37",
-   "dockImgEls": 33
+   "msAfterOpen": 44927,
+   "forcedUnion": 69,
+   "syncs": 7,
+   "appends": 4,
+   "appendItems": 26,
+   "badge": "69",
+   "dockImgEls": 59
   }
  },
  "positions": [
@@ -39,16 +39,16 @@
    "index": 0,
    "scrollY": 0,
    "scrollingTop": 0,
-   "docH": 6579,
+   "docH": 7496,
    "counters": {
-    "elementsWalked": 6613,
+    "elementsWalked": 6909,
     "shadowRootsOpen": 1,
     "pseudoUnknownSize": 0,
     "inlineSvgVisible": 0
    },
    "frames": [
     {
-     "url": "https://54c21c3199021a49f4a0b4673726ac7c.safeframe.googlesyndication.com/safeframe/1-0-45/html/container.html",
+     "url": "https://7eeb8eb744b46ee45e1e0495d9353a17.safeframe.googlesyndication.com/safeframe/1-0-45/html/container.html",
      "visible": true,
      "sameOrigin": false,
      "media": 1
@@ -60,8 +60,8 @@
      "media": 6
     }
    ],
-   "capturedForced": 37,
-   "capturedPassive": 37,
+   "capturedForced": 68,
+   "capturedPassive": 68,
    "forcedOk": true,
    "items": [
     {
@@ -69,7 +69,7 @@
      "kind": "pseudo",
      "frame": "main",
      "shadowDepth": 0,
-     "url": "https://s2-g1.glbimg.com/qYf_qRfXQadI3cl2LhW_xzftseo=/119x0:1664x869/1080x608/smart/filters:max_age(3600)/https://i.s3.glbimg.com/v1/AUTH_59edd422c0c84a879bd376",
+     "url": "https://s2-g1.glbimg.com/9V1bJTIgnrHwUKBDylvryOYKNzc=/0x138:3693x2215/1080x608/smart/filters:max_age(3600)/https://i.s3.glbimg.com/v1/AUTH_59edd422c0c84a879bd37",
      "path": "div.row > div.small-24 > div._evt > div.bstn-hls > div._evg > div.bstn-hl-wrapper > div.bstn-hl",
      "box": {
       "x": 791,
@@ -90,7 +90,7 @@
       "currentSrc": "",
       "srcset": [],
       "urls": [
-       "https://s2-g1.glbimg.com/qYf_qRfXQadI3cl2LhW_xzftseo=/119x0:1664x869/1080x608/smart/filters:max_age(3600)/https://i.s3.glbimg.com/v1/AUTH_59edd422c0c84a879bd376"
+       "https://s2-g1.glbimg.com/9V1bJTIgnrHwUKBDylvryOYKNzc=/0x138:3693x2215/1080x608/smart/filters:max_age(3600)/https://i.s3.glbimg.com/v1/AUTH_59edd422c0c84a879bd37"
       ]
      },
      "late": {
@@ -101,11 +101,11 @@
      }
     },
     {
-     "nxcovId": "main-39::before",
+     "nxcovId": "main-35::before",
      "kind": "pseudo",
      "frame": "main",
      "shadowDepth": 0,
-     "url": "https://s2-g1.glbimg.com/XptD-_u9521Yy025Y6QNlCbGhTg=/236x0:1080x475/1080x608/smart/filters:max_age(3600)/https://i.s3.glbimg.com/v1/AUTH_59edd422c0c84a879bd376",
+     "url": "https://s2-g1.glbimg.com/GdNF6WYisrJ1pqFlGeQBCqgz-no=/0x33:1200x708/1080x608/smart/filters:max_age(3600)/https://i.s3.glbimg.com/v1/AUTH_59edd422c0c84a879bd3767",
      "path": "div.row > div.small-24 > div._evt > div.bstn-hls > div._evg > div.bstn-hl-wrapper > div.bstn-hl",
      "box": {
       "x": 791,
@@ -126,7 +126,7 @@
       "currentSrc": "",
       "srcset": [],
       "urls": [
-       "https://s2-g1.glbimg.com/XptD-_u9521Yy025Y6QNlCbGhTg=/236x0:1080x475/1080x608/smart/filters:max_age(3600)/https://i.s3.glbimg.com/v1/AUTH_59edd422c0c84a879bd376"
+       "https://s2-g1.glbimg.com/GdNF6WYisrJ1pqFlGeQBCqgz-no=/0x33:1200x708/1080x608/smart/filters:max_age(3600)/https://i.s3.glbimg.com/v1/AUTH_59edd422c0c84a879bd3767"
       ]
      },
      "late": {
@@ -137,11 +137,11 @@
      }
     },
     {
-     "nxcovId": "frame26-5",
+     "nxcovId": "frame54-5",
      "kind": "bg",
      "frame": "iframe-cross",
      "shadowDepth": 0,
-     "url": "data:image/png;len=310;h=30899fcf;head=data:image/png;base64,iVBORw0KGgoAAAANSU",
+     "url": "data:image/png;len=306;h=61c963e2;head=data:image/png;base64,iVBORw0KGgoAAAANSU",
      "path": "html > body > span#7413726651138594977843 > div",
      "box": {
       "x": 235,
@@ -153,7 +153,7 @@
      },
      "nexusId": null,
      "tag": "DIV",
-     "bgValue": "url(\"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACsAAAAWBAMAAACrl3iAAAAABlBMVEUAAAD+AciWmZzWAAAAAnRSTlMAApidrBQAAAB9SURBVBjTbZABDsAwCALxB/z/tWuLMNfMJXWmqFeA/",
+     "bgValue": "url(\"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACsAAAAWBAMAAACrl3iAAAAABlBMVEUAAAD+AciWmZzWAAAAAnRSTlMAApidrBQAAAB8SURBVBjTbZEBCsAwCAPTH+T/rx0aTVOYhak06tUB/",
      "matchedForced": null,
      "matchedPassive": null,
      "capturedItem": null,
@@ -163,9 +163,9 @@
       "currentSrc": "",
       "srcset": [],
       "urls": [
-       "data:image/png;len=310;h=30899fcf;head=data:image/png;base64,iVBORw0KGgoAAAANSU"
+       "data:image/png;len=306;h=61c963e2;head=data:image/png;base64,iVBORw0KGgoAAAANSU"
       ],
-      "frameUrl": "https://54c21c3199021a49f4a0b4673726ac7c.safeframe.googlesyndication.com/safeframe/1-0-45/html/container.html"
+      "frameUrl": "https://7eeb8eb744b46ee45e1e0495d9353a17.safeframe.googlesyndication.com/safeframe/1-0-45/html/container.html"
      },
      "late": {
       "matched": null,
@@ -175,7 +175,7 @@
      }
     },
     {
-     "nxcovId": "frame27-5",
+     "nxcovId": "frame55-5",
      "kind": "img",
      "frame": "iframe-cross",
      "shadowDepth": 0,
@@ -189,32 +189,21 @@
       "elW": 970,
       "elH": 250
      },
-     "nexusId": null,
+     "nexusId": "nexus-media-0",
      "naturalWidth": 675,
      "inPicture": false,
-     "matchedForced": null,
-     "matchedPassive": null,
-     "capturedItem": null,
-     "dockHidden": null,
-     "missCategory": "cross-origin-iframe",
-     "raw": {
-      "currentSrc": "https://cdn.00px.net/rocket/240471/01.png",
-      "srcset": [],
-      "dataAttrs": {},
-      "urls": [],
-      "frameUrl": "",
-      "complete": true,
-      "loading": "auto"
+     "matchedForced": "exact",
+     "matchedPassive": "exact",
+     "capturedItem": {
+      "src": "https://cdn.00px.net/rocket/240471/01.png",
+      "originTag": "img",
+      "w": 675,
+      "h": 174
      },
-     "late": {
-      "matched": null,
-      "connected": null,
-      "nexusIdNow": null,
-      "naturalWidthNow": null
-     }
+     "dockHidden": null
     },
     {
-     "nxcovId": "frame27-6",
+     "nxcovId": "frame55-6",
      "kind": "img",
      "frame": "iframe-cross",
      "shadowDepth": 0,
@@ -228,32 +217,21 @@
       "elW": 970,
       "elH": 150
      },
-     "nexusId": null,
+     "nexusId": "nexus-media-2",
      "naturalWidth": 970,
      "inPicture": false,
-     "matchedForced": null,
-     "matchedPassive": null,
-     "capturedItem": null,
-     "dockHidden": null,
-     "missCategory": "cross-origin-iframe",
-     "raw": {
-      "currentSrc": "https://cdn.00px.net/rocket/240471/02.png",
-      "srcset": [],
-      "dataAttrs": {},
-      "urls": [],
-      "frameUrl": "",
-      "complete": true,
-      "loading": "auto"
+     "matchedForced": "exact",
+     "matchedPassive": "exact",
+     "capturedItem": {
+      "src": "https://cdn.00px.net/rocket/240471/02.png",
+      "originTag": "img",
+      "w": 970,
+      "h": 250
      },
-     "late": {
-      "matched": null,
-      "connected": null,
-      "nexusIdNow": null,
-      "naturalWidthNow": null
-     }
+     "dockHidden": null
     },
     {
-     "nxcovId": "frame27-7",
+     "nxcovId": "frame55-7",
      "kind": "img",
      "frame": "iframe-cross",
      "shadowDepth": 0,
@@ -267,32 +245,21 @@
       "elW": 970,
       "elH": 150
      },
-     "nexusId": null,
+     "nexusId": "nexus-media-4",
      "naturalWidth": 970,
      "inPicture": false,
-     "matchedForced": null,
-     "matchedPassive": null,
-     "capturedItem": null,
-     "dockHidden": null,
-     "missCategory": "cross-origin-iframe",
-     "raw": {
-      "currentSrc": "https://cdn.00px.net/rocket/240471/03.png",
-      "srcset": [],
-      "dataAttrs": {},
-      "urls": [],
-      "frameUrl": "",
-      "complete": true,
-      "loading": "auto"
+     "matchedForced": "exact",
+     "matchedPassive": "exact",
+     "capturedItem": {
+      "src": "https://cdn.00px.net/rocket/240471/03.png",
+      "originTag": "img",
+      "w": 970,
+      "h": 250
      },
-     "late": {
-      "matched": null,
-      "connected": null,
-      "nexusIdNow": null,
-      "naturalWidthNow": null
-     }
+     "dockHidden": null
     },
     {
-     "nxcovId": "frame27-8",
+     "nxcovId": "frame55-8",
      "kind": "img",
      "frame": "iframe-cross",
      "shadowDepth": 0,
@@ -306,32 +273,21 @@
       "elW": 970,
       "elH": 150
      },
-     "nexusId": null,
+     "nexusId": "nexus-media-6",
      "naturalWidth": 970,
      "inPicture": false,
-     "matchedForced": null,
-     "matchedPassive": null,
-     "capturedItem": null,
-     "dockHidden": null,
-     "missCategory": "cross-origin-iframe",
-     "raw": {
-      "currentSrc": "https://cdn.00px.net/rocket/240471/04.png",
-      "srcset": [],
-      "dataAttrs": {},
-      "urls": [],
-      "frameUrl": "",
-      "complete": true,
-      "loading": "auto"
+     "matchedForced": "exact",
+     "matchedPassive": "exact",
+     "capturedItem": {
+      "src": "https://cdn.00px.net/rocket/240471/04.png",
+      "originTag": "img",
+      "w": 970,
+      "h": 250
      },
-     "late": {
-      "matched": null,
-      "connected": null,
-      "nexusIdNow": null,
-      "naturalWidthNow": null
-     }
+     "dockHidden": null
     },
     {
-     "nxcovId": "frame27-9",
+     "nxcovId": "frame55-9",
      "kind": "img",
      "frame": "iframe-cross",
      "shadowDepth": 0,
@@ -345,32 +301,21 @@
       "elW": 970,
       "elH": 150
      },
-     "nexusId": null,
+     "nexusId": "nexus-media-8",
      "naturalWidth": 970,
      "inPicture": false,
-     "matchedForced": null,
-     "matchedPassive": null,
-     "capturedItem": null,
-     "dockHidden": null,
-     "missCategory": "cross-origin-iframe",
-     "raw": {
-      "currentSrc": "https://cdn.00px.net/rocket/240471/05.png",
-      "srcset": [],
-      "dataAttrs": {},
-      "urls": [],
-      "frameUrl": "",
-      "complete": true,
-      "loading": "auto"
+     "matchedForced": "exact",
+     "matchedPassive": "exact",
+     "capturedItem": {
+      "src": "https://cdn.00px.net/rocket/240471/05.png",
+      "originTag": "img",
+      "w": 970,
+      "h": 150
      },
-     "late": {
-      "matched": null,
-      "connected": null,
-      "nexusIdNow": null,
-      "naturalWidthNow": null
-     }
+     "dockHidden": null
     },
     {
-     "nxcovId": "frame27-10",
+     "nxcovId": "frame55-10",
      "kind": "img",
      "frame": "iframe-cross",
      "shadowDepth": 0,
@@ -384,29 +329,18 @@
       "elW": 970,
       "elH": 150
      },
-     "nexusId": null,
+     "nexusId": "nexus-media-14",
      "naturalWidth": 970,
      "inPicture": false,
-     "matchedForced": null,
-     "matchedPassive": null,
-     "capturedItem": null,
-     "dockHidden": null,
-     "missCategory": "cross-origin-iframe",
-     "raw": {
-      "currentSrc": "https://cdn.00px.net/rocket/240471/08.png",
-      "srcset": [],
-      "dataAttrs": {},
-      "urls": [],
-      "frameUrl": "",
-      "complete": true,
-      "loading": "auto"
+     "matchedForced": "exact",
+     "matchedPassive": "exact",
+     "capturedItem": {
+      "src": "https://cdn.00px.net/rocket/240471/08.png",
+      "originTag": "img",
+      "w": 970,
+      "h": 250
      },
-     "late": {
-      "matched": null,
-      "connected": null,
-      "nexusIdNow": null,
-      "naturalWidthNow": null
-     }
+     "dockHidden": null
     }
    ]
   },
@@ -414,16 +348,16 @@
    "index": 1,
    "scrollY": 900,
    "scrollingTop": 900,
-   "docH": 6579,
+   "docH": 7496,
    "counters": {
-    "elementsWalked": 6613,
+    "elementsWalked": 6909,
     "shadowRootsOpen": 1,
     "pseudoUnknownSize": 0,
     "inlineSvgVisible": 0
    },
    "frames": [
     {
-     "url": "https://54c21c3199021a49f4a0b4673726ac7c.safeframe.googlesyndication.com/safeframe/1-0-45/html/container.html",
+     "url": "https://7eeb8eb744b46ee45e1e0495d9353a17.safeframe.googlesyndication.com/safeframe/1-0-45/html/container.html",
      "visible": true,
      "sameOrigin": false,
      "media": 1
@@ -432,19 +366,19 @@
      "url": "",
      "visible": true,
      "sameOrigin": false,
-     "media": 9
+     "media": 6
     }
    ],
-   "capturedForced": 37,
-   "capturedPassive": 37,
+   "capturedForced": 68,
+   "capturedPassive": 68,
    "forcedOk": true,
    "items": [
     {
-     "nxcovId": "main-39::before",
+     "nxcovId": "main-35::before",
      "kind": "pseudo",
      "frame": "main",
      "shadowDepth": 0,
-     "url": "https://s2-g1.glbimg.com/XptD-_u9521Yy025Y6QNlCbGhTg=/236x0:1080x475/1080x608/smart/filters:max_age(3600)/https://i.s3.glbimg.com/v1/AUTH_59edd422c0c84a879bd376",
+     "url": "https://s2-g1.glbimg.com/GdNF6WYisrJ1pqFlGeQBCqgz-no=/0x33:1200x708/1080x608/smart/filters:max_age(3600)/https://i.s3.glbimg.com/v1/AUTH_59edd422c0c84a879bd3767",
      "path": "div.row > div.small-24 > div._evt > div.bstn-hls > div._evg > div.bstn-hl-wrapper > div.bstn-hl",
      "box": {
       "x": 791,
@@ -465,7 +399,7 @@
       "currentSrc": "",
       "srcset": [],
       "urls": [
-       "https://s2-g1.glbimg.com/XptD-_u9521Yy025Y6QNlCbGhTg=/236x0:1080x475/1080x608/smart/filters:max_age(3600)/https://i.s3.glbimg.com/v1/AUTH_59edd422c0c84a879bd376"
+       "https://s2-g1.glbimg.com/GdNF6WYisrJ1pqFlGeQBCqgz-no=/0x33:1200x708/1080x608/smart/filters:max_age(3600)/https://i.s3.glbimg.com/v1/AUTH_59edd422c0c84a879bd3767"
       ]
      },
      "late": {
@@ -476,11 +410,11 @@
      }
     },
     {
-     "nxcovId": "main-69",
+     "nxcovId": "main-72",
      "kind": "img",
      "frame": "main",
      "shadowDepth": 0,
-     "url": "https://s2-g1.glbimg.com/stlLRc76Edgq6FPzDRszOycIfpg=/259x39:1049x829/94x94/https://i.s3.glbimg.com/v1/AUTH_59edd422c0c84a879bd37670ae4f538a/internal_photos/bs/",
+     "url": "https://s2-g1.glbimg.com/yv3VNRFruXn0Qw9-G9Ui2Cpf6F8=/301x0:1366x1065/94x94/https://i.s3.glbimg.com/v1/AUTH_59edd422c0c84a879bd37670ae4f538a/internal_photos/bs/",
      "path": "div.post-item > div.bstn-item-shape > div.post-agrupador-materia > ul > li > a.gui-color-primary > img",
      "box": {
       "x": 1194,
@@ -490,41 +424,13 @@
       "elW": 94,
       "elH": 94
      },
-     "nexusId": "nexus-media-1",
+     "nexusId": "nexus-media-7",
      "naturalWidth": 94,
      "inPicture": false,
      "matchedForced": "elementId",
      "matchedPassive": "elementId",
      "capturedItem": {
-      "src": "https://s2-g1.glbimg.com/stlLRc76Edgq6FPzDRszOycIfpg=/259x39:1049x829/94x94/https://i.s3.glbimg.com/v1/AUTH_59edd422c0c84a879bd37670ae4f538a/internal_photos/bs/",
-      "originTag": "img",
-      "w": 94,
-      "h": 94
-     },
-     "dockHidden": null
-    },
-    {
-     "nxcovId": "main-72",
-     "kind": "img",
-     "frame": "main",
-     "shadowDepth": 0,
-     "url": "https://s2-g1.glbimg.com/0pZMm-kpKLr2WXjyGfQ2sMv26As=/356x0:1368x1012/94x94/https://i.s3.glbimg.com/v1/AUTH_59edd422c0c84a879bd37670ae4f538a/internal_photos/bs/",
-     "path": "div.post-item > div.bstn-item-shape > div.post-agrupador-materia > ul > li > a.gui-color-primary > img",
-     "box": {
-      "x": 1194,
-      "y": 682,
-      "w": 94,
-      "h": 94,
-      "elW": 94,
-      "elH": 94
-     },
-     "nexusId": "nexus-media-3",
-     "naturalWidth": 94,
-     "inPicture": false,
-     "matchedForced": "elementId",
-     "matchedPassive": "elementId",
-     "capturedItem": {
-      "src": "https://s2-g1.glbimg.com/0pZMm-kpKLr2WXjyGfQ2sMv26As=/356x0:1368x1012/94x94/https://i.s3.glbimg.com/v1/AUTH_59edd422c0c84a879bd37670ae4f538a/internal_photos/bs/",
+      "src": "https://s2-g1.glbimg.com/yv3VNRFruXn0Qw9-G9Ui2Cpf6F8=/301x0:1366x1065/94x94/https://i.s3.glbimg.com/v1/AUTH_59edd422c0c84a879bd37670ae4f538a/internal_photos/bs/",
       "originTag": "img",
       "w": 94,
       "h": 94
@@ -536,23 +442,23 @@
      "kind": "img",
      "frame": "main",
      "shadowDepth": 0,
-     "url": "https://s2-g1.glbimg.com/GpISscezIj66OvPF9EOol55h3Q0=/285x0:3405x3120/94x94/https://i.s3.glbimg.com/v1/AUTH_59edd422c0c84a879bd37670ae4f538a/internal_photos/bs/",
+     "url": "https://s2-g1.glbimg.com/SS-Id-C3UBlP5yFy06owoYQpIjQ=/230x0:1175x945/94x94/https://i.s3.glbimg.com/v1/AUTH_59edd422c0c84a879bd37670ae4f538a/internal_photos/bs/2",
      "path": "div.post-item > div.bstn-item-shape > div.post-agrupador-materia > ul > li > a.gui-color-primary > img",
      "box": {
       "x": 1194,
-      "y": 825,
+      "y": 688,
       "w": 94,
-      "h": 75,
+      "h": 94,
       "elW": 94,
       "elH": 94
      },
-     "nexusId": "nexus-media-5",
+     "nexusId": "nexus-media-9",
      "naturalWidth": 94,
      "inPicture": false,
      "matchedForced": "elementId",
      "matchedPassive": "elementId",
      "capturedItem": {
-      "src": "https://s2-g1.glbimg.com/GpISscezIj66OvPF9EOol55h3Q0=/285x0:3405x3120/94x94/https://i.s3.glbimg.com/v1/AUTH_59edd422c0c84a879bd37670ae4f538a/internal_photos/bs/",
+      "src": "https://s2-g1.glbimg.com/SS-Id-C3UBlP5yFy06owoYQpIjQ=/230x0:1175x945/94x94/https://i.s3.glbimg.com/v1/AUTH_59edd422c0c84a879bd37670ae4f538a/internal_photos/bs/2",
       "originTag": "img",
       "w": 94,
       "h": 94
@@ -560,12 +466,12 @@
      "dockHidden": null
     },
     {
-     "nxcovId": "main-98",
+     "nxcovId": "main-105",
      "kind": "img",
      "frame": "main",
      "shadowDepth": 0,
-     "url": "https://s2-g1.glbimg.com/qDrUun-vY_9_5ZIL4k1UVfi25OE=/0x408:1702x1365/810x456/smart/filters:max_age(3600)/https://i.s3.glbimg.com/v1/AUTH_59edd422c0c84a879bd376",
-     "path": "div#948bff0b-ca65-49af-8169-.feed-post > div.feed-post-body > div.feed-media-wrapper > a.feed-post-figure-link > div.bstn-fd-item-cover > picture.bstn-fd-cover-picture > img.bstn-fd-picture-image",
+     "url": "https://s2-g1.glbimg.com/bbBd99X-22bldT1BVgSUdjC7uLE=/325x72:799x339/810x456/smart/filters:max_age(3600)/https://i.s3.glbimg.com/v1/AUTH_59edd422c0c84a879bd3767",
+     "path": "div#0c1d72d5-326f-4e5b-886d-.feed-post > div.feed-post-body > div.feed-media-wrapper > a.feed-post-figure-link > div.bstn-fd-item-cover > picture.bstn-fd-cover-picture > img.bstn-fd-picture-image",
      "box": {
       "x": 127,
       "y": 461,
@@ -574,13 +480,13 @@
       "elW": 368,
       "elH": 207
      },
-     "nexusId": "nexus-media-17",
+     "nexusId": "nexus-media-23",
      "naturalWidth": 720,
      "inPicture": true,
      "matchedForced": "elementId",
      "matchedPassive": "elementId",
      "capturedItem": {
-      "src": "https://s2-g1.glbimg.com/xjMz2_mbNNNIIerThHyeLOmkAwY=/0x408:1702x1365/1080x608/smart/filters:max_age(3600)/https://i.s3.glbimg.com/v1/AUTH_59edd422c0c84a879bd37",
+      "src": "https://s2-g1.glbimg.com/xmMDObQ7za0hcIWDxuOdbTpCDUk=/325x72:799x339/1080x608/smart/filters:max_age(3600)/https://i.s3.glbimg.com/v1/AUTH_59edd422c0c84a879bd376",
       "originTag": "img",
       "w": 720,
       "h": 405
@@ -589,504 +495,6 @@
     },
     {
      "nxcovId": "main-114",
-     "kind": "img",
-     "frame": "main",
-     "shadowDepth": 0,
-     "url": "https://s2-g1.glbimg.com/7hX5RAGV8rV_84WwxmiN2ZjWdLU=/0x0:1640x923/810x456/smart/filters:max_age(3600)/https://i.s3.glbimg.com/v1/AUTH_59edd422c0c84a879bd37670a",
-     "path": "div#88a679d3-2c61-4b0c-844b-.feed-post > div.feed-post-body > div.feed-media-wrapper > a.feed-post-figure-link > div.bstn-fd-item-cover > picture.bstn-fd-cover-picture > img.bstn-fd-picture-image",
-     "box": {
-      "x": 127,
-      "y": 765,
-      "w": 368,
-      "h": 135,
-      "elW": 368,
-      "elH": 207
-     },
-     "nexusId": "nexus-media-19",
-     "naturalWidth": 720,
-     "inPicture": true,
-     "matchedForced": "elementId",
-     "matchedPassive": "elementId",
-     "capturedItem": {
-      "src": "https://s2-g1.glbimg.com/0nanTDAT7WJjq0HHaIs4gEA7sCo=/0x0:1640x923/1080x608/smart/filters:max_age(3600)/https://i.s3.glbimg.com/v1/AUTH_59edd422c0c84a879bd37670",
-      "originTag": "img",
-      "w": 720,
-      "h": 405
-     },
-     "dockHidden": null
-    },
-    {
-     "nxcovId": "frame18-5",
-     "kind": "bg",
-     "frame": "iframe-cross",
-     "shadowDepth": 0,
-     "url": "data:image/png;len=310;h=a3be0dac;head=data:image/png;base64,iVBORw0KGgoAAAANSU",
-     "path": "html > body > span#7413726189138594565698 > div",
-     "box": {
-      "x": 235,
-      "y": 171,
-      "w": 970,
-      "h": 250,
-      "elW": 970,
-      "elH": 250
-     },
-     "nexusId": null,
-     "tag": "DIV",
-     "bgValue": "url(\"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACsAAAAWBAMAAACrl3iAAAAABlBMVEUAAAD+AciWmZzWAAAAAnRSTlMAApidrBQAAAB/SURBVBjTbZALDoAwCEO7G3D/0077AUxs3CbxwWqBf",
-     "matchedForced": null,
-     "matchedPassive": null,
-     "capturedItem": null,
-     "dockHidden": null,
-     "missCategory": "cross-origin-iframe",
-     "raw": {
-      "currentSrc": "",
-      "srcset": [],
-      "urls": [
-       "data:image/png;len=310;h=a3be0dac;head=data:image/png;base64,iVBORw0KGgoAAAANSU"
-      ],
-      "frameUrl": "https://54c21c3199021a49f4a0b4673726ac7c.safeframe.googlesyndication.com/safeframe/1-0-45/html/container.html"
-     },
-     "late": {
-      "matched": null,
-      "connected": null,
-      "nexusIdNow": null,
-      "naturalWidthNow": null
-     }
-    },
-    {
-     "nxcovId": "frame19-5",
-     "kind": "img",
-     "frame": "iframe-cross",
-     "shadowDepth": 0,
-     "url": "https://cdn.00px.net/rocket/240483/01.png",
-     "path": "html > body > div#ad-banner.ad-banner > a > img#img-01.layer-fixed",
-     "box": {
-      "x": 235,
-      "y": 171,
-      "w": 970,
-      "h": 250,
-      "elW": 970,
-      "elH": 250
-     },
-     "nexusId": null,
-     "naturalWidth": 675,
-     "inPicture": false,
-     "matchedForced": null,
-     "matchedPassive": null,
-     "capturedItem": null,
-     "dockHidden": null,
-     "missCategory": "cross-origin-iframe",
-     "raw": {
-      "currentSrc": "https://cdn.00px.net/rocket/240483/01.png",
-      "srcset": [],
-      "dataAttrs": {},
-      "urls": [],
-      "frameUrl": "",
-      "complete": true,
-      "loading": "auto"
-     },
-     "late": {
-      "matched": null,
-      "connected": null,
-      "nexusIdNow": null,
-      "naturalWidthNow": null
-     }
-    },
-    {
-     "nxcovId": "frame19-6",
-     "kind": "img",
-     "frame": "iframe-cross",
-     "shadowDepth": 0,
-     "url": "https://cdn.00px.net/rocket/240483/02.png",
-     "path": "html > body > div#ad-banner.ad-banner > a > img#img-02.layer-fixed",
-     "box": {
-      "x": 235,
-      "y": 221,
-      "w": 970,
-      "h": 150,
-      "elW": 970,
-      "elH": 150
-     },
-     "nexusId": null,
-     "naturalWidth": 970,
-     "inPicture": false,
-     "matchedForced": null,
-     "matchedPassive": null,
-     "capturedItem": null,
-     "dockHidden": null,
-     "missCategory": "cross-origin-iframe",
-     "raw": {
-      "currentSrc": "https://cdn.00px.net/rocket/240483/02.png",
-      "srcset": [],
-      "dataAttrs": {},
-      "urls": [],
-      "frameUrl": "",
-      "complete": true,
-      "loading": "auto"
-     },
-     "late": {
-      "matched": null,
-      "connected": null,
-      "nexusIdNow": null,
-      "naturalWidthNow": null
-     }
-    },
-    {
-     "nxcovId": "frame19-7",
-     "kind": "img",
-     "frame": "iframe-cross",
-     "shadowDepth": 0,
-     "url": "https://cdn.00px.net/rocket/240483/03.png",
-     "path": "html > body > div#ad-banner.ad-banner > a > img#img-03.layer-fixed",
-     "box": {
-      "x": 235,
-      "y": 221,
-      "w": 970,
-      "h": 150,
-      "elW": 970,
-      "elH": 150
-     },
-     "nexusId": null,
-     "naturalWidth": 970,
-     "inPicture": false,
-     "matchedForced": null,
-     "matchedPassive": null,
-     "capturedItem": null,
-     "dockHidden": null,
-     "missCategory": "cross-origin-iframe",
-     "raw": {
-      "currentSrc": "https://cdn.00px.net/rocket/240483/03.png",
-      "srcset": [],
-      "dataAttrs": {},
-      "urls": [],
-      "frameUrl": "",
-      "complete": true,
-      "loading": "auto"
-     },
-     "late": {
-      "matched": null,
-      "connected": null,
-      "nexusIdNow": null,
-      "naturalWidthNow": null
-     }
-    },
-    {
-     "nxcovId": "frame19-8",
-     "kind": "img",
-     "frame": "iframe-cross",
-     "shadowDepth": 0,
-     "url": "https://cdn.00px.net/rocket/240483/04.png",
-     "path": "html > body > div#ad-banner.ad-banner > a > img#img-04.layer-fixed",
-     "box": {
-      "x": 235,
-      "y": 221,
-      "w": 970,
-      "h": 150,
-      "elW": 970,
-      "elH": 150
-     },
-     "nexusId": null,
-     "naturalWidth": 970,
-     "inPicture": false,
-     "matchedForced": null,
-     "matchedPassive": null,
-     "capturedItem": null,
-     "dockHidden": null,
-     "missCategory": "cross-origin-iframe",
-     "raw": {
-      "currentSrc": "https://cdn.00px.net/rocket/240483/04.png",
-      "srcset": [],
-      "dataAttrs": {},
-      "urls": [],
-      "frameUrl": "",
-      "complete": true,
-      "loading": "auto"
-     },
-     "late": {
-      "matched": null,
-      "connected": null,
-      "nexusIdNow": null,
-      "naturalWidthNow": null
-     }
-    },
-    {
-     "nxcovId": "frame19-9",
-     "kind": "img",
-     "frame": "iframe-cross",
-     "shadowDepth": 0,
-     "url": "https://cdn.00px.net/rocket/240483/05.png",
-     "path": "html > body > div#ad-banner.ad-banner > a > img#img-05.layer-pessoa",
-     "box": {
-      "x": 235,
-      "y": 221,
-      "w": 970,
-      "h": 150,
-      "elW": 970,
-      "elH": 150
-     },
-     "nexusId": null,
-     "naturalWidth": 970,
-     "inPicture": false,
-     "matchedForced": null,
-     "matchedPassive": null,
-     "capturedItem": null,
-     "dockHidden": null,
-     "missCategory": "cross-origin-iframe",
-     "raw": {
-      "currentSrc": "https://cdn.00px.net/rocket/240483/05.png",
-      "srcset": [],
-      "dataAttrs": {},
-      "urls": [],
-      "frameUrl": "",
-      "complete": true,
-      "loading": "auto"
-     },
-     "late": {
-      "matched": null,
-      "connected": null,
-      "nexusIdNow": null,
-      "naturalWidthNow": null
-     }
-    },
-    {
-     "nxcovId": "frame19-10",
-     "kind": "img",
-     "frame": "iframe-cross",
-     "shadowDepth": 0,
-     "url": "https://cdn.00px.net/rocket/240483/07.png",
-     "path": "html > body > div#ad-banner.ad-banner > a > img#img-07.layer-pessoa",
-     "box": {
-      "x": 298,
-      "y": 241,
-      "w": 82,
-      "h": 95,
-      "elW": 82,
-      "elH": 95
-     },
-     "nexusId": null,
-     "naturalWidth": 467,
-     "inPicture": false,
-     "matchedForced": null,
-     "matchedPassive": null,
-     "capturedItem": null,
-     "dockHidden": null,
-     "missCategory": "cross-origin-iframe",
-     "raw": {
-      "currentSrc": "https://cdn.00px.net/rocket/240483/07.png",
-      "srcset": [],
-      "dataAttrs": {},
-      "urls": [],
-      "frameUrl": "",
-      "complete": true,
-      "loading": "auto"
-     },
-     "late": {
-      "matched": null,
-      "connected": null,
-      "nexusIdNow": null,
-      "naturalWidthNow": null
-     }
-    },
-    {
-     "nxcovId": "frame19-11",
-     "kind": "img",
-     "frame": "iframe-cross",
-     "shadowDepth": 0,
-     "url": "https://cdn.00px.net/rocket/240483/08.png",
-     "path": "html > body > div#ad-banner.ad-banner > a > img#img-08.layer-texto",
-     "box": {
-      "x": 235,
-      "y": 221,
-      "w": 968,
-      "h": 150,
-      "elW": 970,
-      "elH": 150
-     },
-     "nexusId": null,
-     "naturalWidth": 970,
-     "inPicture": false,
-     "matchedForced": null,
-     "matchedPassive": null,
-     "capturedItem": null,
-     "dockHidden": null,
-     "missCategory": "cross-origin-iframe",
-     "raw": {
-      "currentSrc": "https://cdn.00px.net/rocket/240483/08.png",
-      "srcset": [],
-      "dataAttrs": {},
-      "urls": [],
-      "frameUrl": "",
-      "complete": true,
-      "loading": "auto"
-     },
-     "late": {
-      "matched": null,
-      "connected": null,
-      "nexusIdNow": null,
-      "naturalWidthNow": null
-     }
-    },
-    {
-     "nxcovId": "frame19-12",
-     "kind": "img",
-     "frame": "iframe-cross",
-     "shadowDepth": 0,
-     "url": "https://cdn.00px.net/rocket/240483/10.png",
-     "path": "html > body > div#ad-banner.ad-banner > a > img#img-10.layer-texto",
-     "box": {
-      "x": 263,
-      "y": 221,
-      "w": 942,
-      "h": 150,
-      "elW": 970,
-      "elH": 150
-     },
-     "nexusId": null,
-     "naturalWidth": 970,
-     "inPicture": false,
-     "matchedForced": null,
-     "matchedPassive": null,
-     "capturedItem": null,
-     "dockHidden": null,
-     "missCategory": "cross-origin-iframe",
-     "raw": {
-      "currentSrc": "https://cdn.00px.net/rocket/240483/10.png",
-      "srcset": [],
-      "dataAttrs": {},
-      "urls": [],
-      "frameUrl": "",
-      "complete": true,
-      "loading": "auto"
-     },
-     "late": {
-      "matched": null,
-      "connected": null,
-      "nexusIdNow": null,
-      "naturalWidthNow": null
-     }
-    },
-    {
-     "nxcovId": "frame19-13",
-     "kind": "img",
-     "frame": "iframe-cross",
-     "shadowDepth": 0,
-     "url": "https://cdn.00px.net/rocket/240483/11.png",
-     "path": "html > body > div#ad-banner.ad-banner > a > img#img-11.layer-extra",
-     "box": {
-      "x": 235,
-      "y": 221,
-      "w": 970,
-      "h": 150,
-      "elW": 970,
-      "elH": 150
-     },
-     "nexusId": null,
-     "naturalWidth": 970,
-     "inPicture": false,
-     "matchedForced": null,
-     "matchedPassive": null,
-     "capturedItem": null,
-     "dockHidden": null,
-     "missCategory": "cross-origin-iframe",
-     "raw": {
-      "currentSrc": "https://cdn.00px.net/rocket/240483/11.png",
-      "srcset": [],
-      "dataAttrs": {},
-      "urls": [],
-      "frameUrl": "",
-      "complete": true,
-      "loading": "auto"
-     },
-     "late": {
-      "matched": null,
-      "connected": null,
-      "nexusIdNow": null,
-      "naturalWidthNow": null
-     }
-    }
-   ]
-  },
-  {
-   "index": 2,
-   "scrollY": 1800,
-   "scrollingTop": 1800,
-   "docH": 6579,
-   "counters": {
-    "elementsWalked": 6613,
-    "shadowRootsOpen": 1,
-    "pseudoUnknownSize": 0,
-    "inlineSvgVisible": 0
-   },
-   "frames": [
-    {
-     "url": "https://g1.globo.com/",
-     "visible": true,
-     "sameOrigin": true,
-     "media": 2
-    }
-   ],
-   "capturedForced": 37,
-   "capturedPassive": 37,
-   "forcedOk": true,
-   "items": [
-    {
-     "nxcovId": "main-114",
-     "kind": "img",
-     "frame": "main",
-     "shadowDepth": 0,
-     "url": "https://s2-g1.glbimg.com/7hX5RAGV8rV_84WwxmiN2ZjWdLU=/0x0:1640x923/810x456/smart/filters:max_age(3600)/https://i.s3.glbimg.com/v1/AUTH_59edd422c0c84a879bd37670a",
-     "path": "div#88a679d3-2c61-4b0c-844b-.feed-post > div.feed-post-body > div.feed-media-wrapper > a.feed-post-figure-link > div.bstn-fd-item-cover > picture.bstn-fd-cover-picture > img.bstn-fd-picture-image",
-     "box": {
-      "x": 127,
-      "y": 0,
-      "w": 368,
-      "h": 72,
-      "elW": 368,
-      "elH": 207
-     },
-     "nexusId": "nexus-media-19",
-     "naturalWidth": 720,
-     "inPicture": true,
-     "matchedForced": "elementId",
-     "matchedPassive": "elementId",
-     "capturedItem": {
-      "src": "https://s2-g1.glbimg.com/0nanTDAT7WJjq0HHaIs4gEA7sCo=/0x0:1640x923/1080x608/smart/filters:max_age(3600)/https://i.s3.glbimg.com/v1/AUTH_59edd422c0c84a879bd37670",
-      "originTag": "img",
-      "w": 720,
-      "h": 405
-     },
-     "dockHidden": null
-    },
-    {
-     "nxcovId": "main-136",
-     "kind": "img",
-     "frame": "main",
-     "shadowDepth": 0,
-     "url": "https://s2-g1.glbimg.com/a2zl6ckn5ISXaA6Tfnz8C7OzsGM=/0x63:1500x907/810x456/smart/filters:max_age(3600)/https://i.s3.glbimg.com/v1/AUTH_59edd422c0c84a879bd37670",
-     "path": "div#84205c6e-4dc1-4cb8-b195-.feed-post > div.feed-post-body > div.feed-media-wrapper > a.feed-post-figure-link > div.bstn-fd-item-cover > picture.bstn-fd-cover-picture > img.bstn-fd-picture-image",
-     "box": {
-      "x": 127,
-      "y": 137,
-      "w": 368,
-      "h": 207,
-      "elW": 368,
-      "elH": 207
-     },
-     "nexusId": "nexus-media-21",
-     "naturalWidth": 720,
-     "inPicture": true,
-     "matchedForced": "elementId",
-     "matchedPassive": "elementId",
-     "capturedItem": {
-      "src": "https://s2-g1.glbimg.com/UNON1GVsALPEXi3x56fjpcVBfdM=/0x63:1500x907/1080x608/smart/filters:max_age(3600)/https://i.s3.glbimg.com/v1/AUTH_59edd422c0c84a879bd3767",
-      "originTag": "img",
-      "w": 720,
-      "h": 405
-     },
-     "dockHidden": null
-    },
-    {
-     "nxcovId": "main-145",
      "kind": "img",
      "frame": "main",
      "shadowDepth": 0,
@@ -1094,13 +502,13 @@
      "path": "div#b05fdd73-4049-45a2-96fe-.feed-post > div.feed-post-body > div.feed-media-wrapper > a.feed-post-figure-link > div.bstn-fd-item-cover > picture.bstn-fd-cover-picture > img.bstn-fd-picture-image",
      "box": {
       "x": 127,
-      "y": 409,
+      "y": 733,
       "w": 368,
-      "h": 207,
+      "h": 167,
       "elW": 368,
       "elH": 207
      },
-     "nexusId": "nexus-media-23",
+     "nexusId": "nexus-media-25",
      "naturalWidth": 720,
      "inPicture": true,
      "matchedForced": "elementId",
@@ -1114,27 +522,264 @@
      "dockHidden": null
     },
     {
-     "nxcovId": "main-161",
+     "nxcovId": "frame20-5",
+     "kind": "bg",
+     "frame": "iframe-cross",
+     "shadowDepth": 0,
+     "url": "data:image/png;len=310;h=528c9031;head=data:image/png;base64,iVBORw0KGgoAAAANSU",
+     "path": "html > body > span#7413726189138594565698 > div",
+     "box": {
+      "x": 235,
+      "y": 171,
+      "w": 970,
+      "h": 250,
+      "elW": 970,
+      "elH": 250
+     },
+     "nexusId": null,
+     "tag": "DIV",
+     "bgValue": "url(\"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACsAAAAWBAMAAACrl3iAAAAABlBMVEUAAAD+AciWmZzWAAAAAnRSTlMAApidrBQAAAB+SURBVBjTbZEBCsAwCAP1B/n/a8eSGGVMKdT21NhW/",
+     "matchedForced": null,
+     "matchedPassive": null,
+     "capturedItem": null,
+     "dockHidden": null,
+     "missCategory": "cross-origin-iframe",
+     "raw": {
+      "currentSrc": "",
+      "srcset": [],
+      "urls": [
+       "data:image/png;len=310;h=528c9031;head=data:image/png;base64,iVBORw0KGgoAAAANSU"
+      ],
+      "frameUrl": "https://7eeb8eb744b46ee45e1e0495d9353a17.safeframe.googlesyndication.com/safeframe/1-0-45/html/container.html"
+     },
+     "late": {
+      "matched": null,
+      "connected": null,
+      "nexusIdNow": null,
+      "naturalWidthNow": null
+     }
+    },
+    {
+     "nxcovId": "frame21-5",
+     "kind": "img",
+     "frame": "iframe-cross",
+     "shadowDepth": 0,
+     "url": "https://cdn.00px.net/rocket/240483/01.png",
+     "path": "html > body > div#ad-banner.ad-banner > a > img#img-01.layer-fixed",
+     "box": {
+      "x": 235,
+      "y": 171,
+      "w": 970,
+      "h": 250,
+      "elW": 970,
+      "elH": 250
+     },
+     "nexusId": "nexus-media-0",
+     "naturalWidth": 675,
+     "inPicture": false,
+     "matchedForced": "exact",
+     "matchedPassive": "exact",
+     "capturedItem": {
+      "src": "https://cdn.00px.net/rocket/240483/01.png",
+      "originTag": "img",
+      "w": 675,
+      "h": 174
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "frame21-6",
+     "kind": "img",
+     "frame": "iframe-cross",
+     "shadowDepth": 0,
+     "url": "https://cdn.00px.net/rocket/240483/02.png",
+     "path": "html > body > div#ad-banner.ad-banner > a > img#img-02.layer-fixed",
+     "box": {
+      "x": 235,
+      "y": 221,
+      "w": 970,
+      "h": 150,
+      "elW": 970,
+      "elH": 150
+     },
+     "nexusId": "nexus-media-2",
+     "naturalWidth": 970,
+     "inPicture": false,
+     "matchedForced": "exact",
+     "matchedPassive": "exact",
+     "capturedItem": {
+      "src": "https://cdn.00px.net/rocket/240483/02.png",
+      "originTag": "img",
+      "w": 970,
+      "h": 250
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "frame21-7",
+     "kind": "img",
+     "frame": "iframe-cross",
+     "shadowDepth": 0,
+     "url": "https://cdn.00px.net/rocket/240483/03.png",
+     "path": "html > body > div#ad-banner.ad-banner > a > img#img-03.layer-fixed",
+     "box": {
+      "x": 235,
+      "y": 221,
+      "w": 970,
+      "h": 150,
+      "elW": 970,
+      "elH": 150
+     },
+     "nexusId": "nexus-media-4",
+     "naturalWidth": 970,
+     "inPicture": false,
+     "matchedForced": "exact",
+     "matchedPassive": "exact",
+     "capturedItem": {
+      "src": "https://cdn.00px.net/rocket/240483/03.png",
+      "originTag": "img",
+      "w": 970,
+      "h": 250
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "frame21-8",
+     "kind": "img",
+     "frame": "iframe-cross",
+     "shadowDepth": 0,
+     "url": "https://cdn.00px.net/rocket/240483/04.png",
+     "path": "html > body > div#ad-banner.ad-banner > a > img#img-04.layer-fixed",
+     "box": {
+      "x": 235,
+      "y": 221,
+      "w": 970,
+      "h": 150,
+      "elW": 970,
+      "elH": 150
+     },
+     "nexusId": "nexus-media-6",
+     "naturalWidth": 970,
+     "inPicture": false,
+     "matchedForced": "exact",
+     "matchedPassive": "exact",
+     "capturedItem": {
+      "src": "https://cdn.00px.net/rocket/240483/04.png",
+      "originTag": "img",
+      "w": 970,
+      "h": 250
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "frame21-9",
+     "kind": "img",
+     "frame": "iframe-cross",
+     "shadowDepth": 0,
+     "url": "https://cdn.00px.net/rocket/240483/05.png",
+     "path": "html > body > div#ad-banner.ad-banner > a > img#img-05.layer-pessoa",
+     "box": {
+      "x": 235,
+      "y": 221,
+      "w": 970,
+      "h": 150,
+      "elW": 970,
+      "elH": 150
+     },
+     "nexusId": "nexus-media-8",
+     "naturalWidth": 970,
+     "inPicture": false,
+     "matchedForced": "exact",
+     "matchedPassive": "exact",
+     "capturedItem": {
+      "src": "https://cdn.00px.net/rocket/240483/05.png",
+      "originTag": "img",
+      "w": 970,
+      "h": 150
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "frame21-10",
+     "kind": "img",
+     "frame": "iframe-cross",
+     "shadowDepth": 0,
+     "url": "https://cdn.00px.net/rocket/240483/08.png",
+     "path": "html > body > div#ad-banner.ad-banner > a > img#img-08.layer-texto",
+     "box": {
+      "x": 235,
+      "y": 221,
+      "w": 970,
+      "h": 150,
+      "elW": 970,
+      "elH": 150
+     },
+     "nexusId": "nexus-media-14",
+     "naturalWidth": 970,
+     "inPicture": false,
+     "matchedForced": "exact",
+     "matchedPassive": "exact",
+     "capturedItem": {
+      "src": "https://cdn.00px.net/rocket/240483/08.png",
+      "originTag": "img",
+      "w": 970,
+      "h": 250
+     },
+     "dockHidden": null
+    }
+   ]
+  },
+  {
+   "index": 2,
+   "scrollY": 1800,
+   "scrollingTop": 1800,
+   "docH": 7496,
+   "counters": {
+    "elementsWalked": 6909,
+    "shadowRootsOpen": 1,
+    "pseudoUnknownSize": 0,
+    "inlineSvgVisible": 0
+   },
+   "frames": [
+    {
+     "url": "https://g1.globo.com/",
+     "visible": true,
+     "sameOrigin": true,
+     "media": 2
+    },
+    {
+     "url": "https://7eeb8eb744b46ee45e1e0495d9353a17.safeframe.googlesyndication.com/safeframe/1-0-45/html/container.html",
+     "visible": true,
+     "sameOrigin": false,
+     "media": 2
+    }
+   ],
+   "capturedForced": 69,
+   "capturedPassive": 68,
+   "forcedOk": true,
+   "items": [
+    {
+     "nxcovId": "main-138",
      "kind": "img",
      "frame": "main",
      "shadowDepth": 0,
-     "url": "https://s2-g1.glbimg.com/GyfMeV-yEyi8FhGfQ5s3shC3SZE=/0x251:2650x1742/810x456/smart/filters:max_age(3600)/https://i.s3.glbimg.com/v1/AUTH_59edd422c0c84a879bd376",
-     "path": "div#d59b649b-eefd-498d-a9ea-.feed-post > div.feed-post-body > div.feed-media-wrapper > a.feed-post-figure-link > div.bstn-fd-item-cover > picture.bstn-fd-cover-picture > img.bstn-fd-picture-image",
+     "url": "https://s2-g1.glbimg.com/5cnXNmjy8A2hvB0DTLpRuG03BuY=/0x0:5472x3078/810x456/smart/filters:max_age(3600)/https://i.s3.glbimg.com/v1/AUTH_59edd422c0c84a879bd37670",
+     "path": "div#d6a4eba2-e942-45aa-9ffa-.feed-post > div.feed-post-body > div.feed-media-wrapper > a.feed-post-figure-link > div.bstn-fd-item-cover > picture.bstn-fd-cover-picture > img.bstn-fd-picture-image",
      "box": {
       "x": 127,
-      "y": 748,
+      "y": 108,
       "w": 368,
-      "h": 152,
+      "h": 207,
       "elW": 368,
       "elH": 207
      },
-     "nexusId": "nexus-media-25",
+     "nexusId": "nexus-media-27",
      "naturalWidth": 720,
      "inPicture": true,
      "matchedForced": "elementId",
      "matchedPassive": "elementId",
      "capturedItem": {
-      "src": "https://s2-g1.glbimg.com/xHL_LgEaVk7TLcx3lplnijgVfvY=/0x251:2650x1742/1080x608/smart/filters:max_age(3600)/https://i.s3.glbimg.com/v1/AUTH_59edd422c0c84a879bd37",
+      "src": "https://s2-g1.glbimg.com/6tTWMzLDHHXnK-Y30F2ge1FuMW0=/0x0:5472x3078/1080x608/smart/filters:max_age(3600)/https://i.s3.glbimg.com/v1/AUTH_59edd422c0c84a879bd3767",
       "originTag": "img",
       "w": 720,
       "h": 405
@@ -1142,44 +787,90 @@
      "dockHidden": null
     },
     {
-     "nxcovId": "frame27-7",
-     "kind": "svg",
-     "frame": "iframe-same",
+     "nxcovId": "main-152",
+     "kind": "img",
+     "frame": "main",
      "shadowDepth": 0,
-     "url": "",
-     "path": "html.i-amphtml-inabox > body.amp-animate > div.ns-1z8e9-l-skyscraper-de > div#skyscraper-default.ns-1z8e9-e-0 > div.ns-1z8e9-e-1 > a.ns-1z8e9-e-2 > svg.ns-1z8e9-e-3",
+     "url": "https://s2-g1.glbimg.com/-3SiEt1jPN7p8jOJ54U5tnp37E8=/0x64:1200x739/810x456/smart/filters:max_age(3600)/https://i.s3.glbimg.com/v1/AUTH_59edd422c0c84a879bd37670",
+     "path": "div#18294e7f-2fa9-42df-b339-.feed-post > div.feed-post-body > div.feed-media-wrapper > a.feed-post-figure-link > div.bstn-fd-item-cover > picture.bstn-fd-cover-picture > img.bstn-fd-picture-image",
      "box": {
-      "x": 990,
-      "y": 110,
-      "w": 300,
-      "h": 157,
-      "elW": 300,
-      "elH": 157
+      "x": 127,
+      "y": 380,
+      "w": 368,
+      "h": 207,
+      "elW": 368,
+      "elH": 207
      },
-     "nexusId": null,
-     "matchedForced": null,
-     "matchedPassive": null,
-     "capturedItem": null,
+     "nexusId": "nexus-media-29",
+     "naturalWidth": 720,
+     "inPicture": true,
+     "matchedForced": "elementId",
+     "matchedPassive": "elementId",
+     "capturedItem": {
+      "src": "https://s2-g1.glbimg.com/LgxSBOPjKX-wI0gPx476B-V9Tiw=/0x64:1200x739/1080x608/smart/filters:max_age(3600)/https://i.s3.glbimg.com/v1/AUTH_59edd422c0c84a879bd3767",
+      "originTag": "img",
+      "w": 720,
+      "h": 405
+     },
      "dockHidden": null
     },
     {
-     "nxcovId": "frame27-7",
+     "nxcovId": "frame23-10",
+     "kind": "img",
+     "frame": "iframe-same",
+     "shadowDepth": 0,
+     "url": "https://tpc.googlesyndication.com/simgad/16674585790694015221/14763004658117789537?sqp=4sqPyQR5QncIABIUDc3MzD4VAAAAQB0AAAAAJQAAAAAYACIKDQAAgD8VAACAPypPCFoQAR0AA",
+     "path": "div#adunit > div#ads.ads > div#taw0.ad > div.image > a.image-link > amp-img.img_ad > img.i-amphtml-fill-content",
+     "box": {
+      "x": 127,
+      "y": 664,
+      "w": 368,
+      "h": 192,
+      "elW": 368,
+      "elH": 192
+     },
+     "nexusId": null,
+     "naturalWidth": 1200,
+     "inPicture": false,
+     "matchedForced": null,
+     "matchedPassive": null,
+     "capturedItem": null,
+     "dockHidden": null,
+     "missCategory": "iframe-same-origin (content script so no top frame)",
+     "raw": {
+      "currentSrc": "https://tpc.googlesyndication.com/simgad/16674585790694015221/14763004658117789537?sqp=4sqPyQR5QncIABIUDc3MzD4VAAAAQB0AAAAAJQAAAAAYACIKDQAAgD8VAACAPypPCFoQAR0AALRCIAEoATAGOANAgMLXL0gAUABYAGBacAJ4AIABA",
+      "srcset": [],
+      "dataAttrs": {},
+      "urls": [],
+      "frameUrl": "https://g1.globo.com/",
+      "complete": true,
+      "loading": "auto"
+     },
+     "late": {
+      "matched": null,
+      "connected": null,
+      "nexusIdNow": null,
+      "naturalWidthNow": null
+     }
+    },
+    {
+     "nxcovId": "frame23-11",
      "kind": "bg",
      "frame": "iframe-same",
      "shadowDepth": 0,
-     "url": "https://tpc.googlesyndication.com/simgad/2997657363523121109/14763004658117789537?w=400&h=209&tw=1&q=75",
-     "path": "html.i-amphtml-inabox > body.amp-animate > div.ns-1z8e9-l-skyscraper-de > div#skyscraper-default.ns-1z8e9-e-0 > div.ns-1z8e9-e-1 > a.ns-1z8e9-e-2 > svg.ns-1z8e9-e-3",
+     "url": "data:image/png;len=302;h=5e938c44;head=data:image/png;base64,iVBORw0KGgoAAAANSU",
+     "path": "html.i-amphtml-inabox > body.amp-animate > div",
      "box": {
-      "x": 990,
-      "y": 110,
+      "x": 644,
+      "y": 645,
       "w": 300,
-      "h": 157,
+      "h": 250,
       "elW": 300,
-      "elH": 157
+      "elH": 250
      },
      "nexusId": null,
-     "tag": "svg",
-     "bgValue": "url(\"https://tpc.googlesyndication.com/simgad/2997657363523121109/14763004658117789537?w=400&h=209&tw=1&q=75\")",
+     "tag": "DIV",
+     "bgValue": "url(\"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACsAAAAWBAMAAACrl3iAAAAABlBMVEUAAAD+AciWmZzWAAAAAnRSTlMAApidrBQAAAB4SURBVBjTbVELDkAhCMIbcP/TvvlDbc9VywVEBPyXZ",
      "matchedForced": null,
      "matchedPassive": null,
      "capturedItem": null,
@@ -1189,7 +880,7 @@
       "currentSrc": "",
       "srcset": [],
       "urls": [
-       "https://tpc.googlesyndication.com/simgad/2997657363523121109/14763004658117789537?w=400&h=209&tw=1&q=75"
+       "data:image/png;len=302;h=5e938c44;head=data:image/png;base64,iVBORw0KGgoAAAANSU"
       ],
       "frameUrl": "https://g1.globo.com/"
      },
@@ -1201,15 +892,43 @@
      }
     },
     {
-     "nxcovId": "frame27-17",
-     "kind": "bg",
-     "frame": "iframe-same",
+     "nxcovId": "frame65-7",
+     "kind": "img",
+     "frame": "iframe-cross",
      "shadowDepth": 0,
-     "url": "data:image/png;len=314;h=999d6215;head=data:image/png;base64,iVBORw0KGgoAAAANSU",
-     "path": "html.i-amphtml-inabox > body.amp-animate > div",
+     "url": "https://s0.2mdn.net/simgad/11155100777140945951",
+     "path": "div > div > div#ad_unit > div#DfaVisibilityIdentifier_.GoogleActiveViewElement > div#gcc_q5-oao-QEpGSgM8PyvKP.GoogleCreativeContainerC > a#img_anch_CM-R7vK375YDFRE > img",
      "box": {
-      "x": 990,
-      "y": 110,
+      "x": 991,
+      "y": 100,
+      "w": 300,
+      "h": 600,
+      "elW": 300,
+      "elH": 600
+     },
+     "nexusId": null,
+     "naturalWidth": 300,
+     "inPicture": false,
+     "matchedForced": "exact",
+     "matchedPassive": null,
+     "capturedItem": {
+      "src": "https://s0.2mdn.net/simgad/11155100777140945951",
+      "originTag": "img",
+      "w": 300,
+      "h": 600
+     },
+     "dockHidden": null
+    },
+    {
+     "nxcovId": "frame65-8",
+     "kind": "bg",
+     "frame": "iframe-cross",
+     "shadowDepth": 0,
+     "url": "data:image/png;len=306;h=6c42dd51;head=data:image/png;base64,iVBORw0KGgoAAAANSU",
+     "path": "html > body.jar > div",
+     "box": {
+      "x": 991,
+      "y": 100,
       "w": 300,
       "h": 600,
       "elW": 300,
@@ -1217,19 +936,19 @@
      },
      "nexusId": null,
      "tag": "DIV",
-     "bgValue": "url(\"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACsAAAAWBAMAAACrl3iAAAAABlBMVEUAAAD+AciWmZzWAAAAAnRSTlMAApidrBQAAACBSURBVBjTbZDLDcAwCEPNBt5/2hZsPoeQKikCrIeBd",
+     "bgValue": "url(\"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACsAAAAWBAMAAACrl3iAAAAABlBMVEUAAAD+AciWmZzWAAAAAnRSTlMAApidrBQAAAB8SURBVBjTbVABDsQwCMIf8P/XXqdAZ24mtTUCYoHvq",
      "matchedForced": null,
      "matchedPassive": null,
      "capturedItem": null,
      "dockHidden": null,
-     "missCategory": "iframe-same-origin (content script so no top frame)",
+     "missCategory": "cross-origin-iframe",
      "raw": {
       "currentSrc": "",
       "srcset": [],
       "urls": [
-       "data:image/png;len=314;h=999d6215;head=data:image/png;base64,iVBORw0KGgoAAAANSU"
+       "data:image/png;len=306;h=6c42dd51;head=data:image/png;base64,iVBORw0KGgoAAAANSU"
       ],
-      "frameUrl": "https://g1.globo.com/"
+      "frameUrl": "https://7eeb8eb744b46ee45e1e0495d9353a17.safeframe.googlesyndication.com/safeframe/1-0-45/html/container.html"
      },
      "late": {
       "matched": null,
@@ -1246,7 +965,7 @@
  "title": "g1 - O portal de notícias da Globo",
  "blockSignal": null,
  "bodyTextLen": 1500,
- "tabId": 1819349707,
+ "tabId": 266619189,
  "closedShadow": {
   "closedRoots": 0,
   "openRoots": 1,
@@ -1259,7 +978,7 @@
  },
  "capturedByOriginTag": {
   "network_video": 1,
-  "img": 33,
+  "img": 65,
   "background": 3
  },
  "capturedSample": [
@@ -1268,13 +987,31 @@
    "originTag": "network_video"
   },
   {
-   "src": "https://s2-g1.glbimg.com/stlLRc76Edgq6FPzDRszOycIfpg=/259x39:1049x829/94x94/https://i.s3.glbimg.com/v1/AUTH_59edd422c0c84a879bd37670ae4f538a",
+   "src": "https://s3.glbimg.com/v1/AUTH_b922f1376f6c452e9bb337cc7d996a6e/logo/tenant/oglobo.svg",
+   "originTag": "img",
+   "w": 32,
+   "h": 32
+  },
+  {
+   "src": "https://s3.glbimg.com/v1/AUTH_b922f1376f6c452e9bb337cc7d996a6e/logo/tenant/globoplay.svg",
+   "originTag": "img",
+   "w": 56,
+   "h": 56
+  },
+  {
+   "src": "https://s3.glbimg.com/v1/AUTH_b922f1376f6c452e9bb337cc7d996a6e/logo/tenant/globocom.svg",
+   "originTag": "img",
+   "w": 32,
+   "h": 32
+  },
+  {
+   "src": "https://s2-g1.glbimg.com/yv3VNRFruXn0Qw9-G9Ui2Cpf6F8=/301x0:1366x1065/94x94/https://i.s3.glbimg.com/v1/AUTH_59edd422c0c84a879bd37670ae4f538a",
    "originTag": "img",
    "w": 94,
    "h": 94
   },
   {
-   "src": "https://s2-g1.glbimg.com/0pZMm-kpKLr2WXjyGfQ2sMv26As=/356x0:1368x1012/94x94/https://i.s3.glbimg.com/v1/AUTH_59edd422c0c84a879bd37670ae4f538a",
+   "src": "https://s2-g1.glbimg.com/SS-Id-C3UBlP5yFy06owoYQpIjQ=/230x0:1175x945/94x94/https://i.s3.glbimg.com/v1/AUTH_59edd422c0c84a879bd37670ae4f538a/",
    "originTag": "img",
    "w": 94,
    "h": 94
@@ -1286,19 +1023,19 @@
    "h": 94
   },
   {
-   "src": "https://s2-g1.glbimg.com/MHGYUES0KQvfczcyi4mMr1pGTvY=/94x94/top/smart/https://i.s3.glbimg.com/v1/AUTH_59edd422c0c84a879bd37670ae4f538a/inter",
-   "originTag": "img",
-   "w": 94,
-   "h": 94
-  },
-  {
-   "src": "https://s2-g1.glbimg.com/BxyNbDcItIhzfd1zXAc0q3Cz12k=/94x94/top/smart/https://i.s3.glbimg.com/v1/AUTH_59edd422c0c84a879bd37670ae4f538a/inter",
+   "src": "https://s2-g1.glbimg.com/BeOkrSZV8duR3407iSi3Rq8myjY=/94x94/top/smart/https://i.s3.glbimg.com/v1/AUTH_59edd422c0c84a879bd37670ae4f538a/inter",
    "originTag": "img",
    "w": 94,
    "h": 94
   },
   {
    "src": "https://s2-g1.glbimg.com/pWWnE7RsQZIYCuk696lTwWTxhzs=/94x94/top/smart/https://i.s3.glbimg.com/v1/AUTH_59edd422c0c84a879bd37670ae4f538a/inter",
+   "originTag": "img",
+   "w": 94,
+   "h": 94
+  },
+  {
+   "src": "https://s2-g1.glbimg.com/LMVbbjVA_purq-X-44xSKV0CNyE=/94x94/top/smart/https://i.s3.glbimg.com/v1/AUTH_59edd422c0c84a879bd37670ae4f538a/inter",
    "originTag": "img",
    "w": 94,
    "h": 94
@@ -1316,19 +1053,7 @@
    "h": 94
   },
   {
-   "src": "https://s2-g1.glbimg.com/xjMz2_mbNNNIIerThHyeLOmkAwY=/0x408:1702x1365/1080x608/smart/filters:max_age(3600)/https://i.s3.glbimg.com/v1/AUTH_5",
-   "originTag": "img",
-   "w": 720,
-   "h": 405
-  },
-  {
-   "src": "https://s2-g1.glbimg.com/0nanTDAT7WJjq0HHaIs4gEA7sCo=/0x0:1640x923/1080x608/smart/filters:max_age(3600)/https://i.s3.glbimg.com/v1/AUTH_59ed",
-   "originTag": "img",
-   "w": 720,
-   "h": 405
-  },
-  {
-   "src": "https://s2-g1.glbimg.com/UNON1GVsALPEXi3x56fjpcVBfdM=/0x63:1500x907/1080x608/smart/filters:max_age(3600)/https://i.s3.glbimg.com/v1/AUTH_59e",
+   "src": "https://s2-g1.glbimg.com/xmMDObQ7za0hcIWDxuOdbTpCDUk=/325x72:799x339/1080x608/smart/filters:max_age(3600)/https://i.s3.glbimg.com/v1/AUTH_59",
    "originTag": "img",
    "w": 720,
    "h": 405
@@ -1340,17 +1065,11 @@
    "h": 405
   },
   {
-   "src": "https://s2-g1.glbimg.com/xHL_LgEaVk7TLcx3lplnijgVfvY=/0x251:2650x1742/1080x608/smart/filters:max_age(3600)/https://i.s3.glbimg.com/v1/AUTH_5",
-   "originTag": "img",
-   "w": 720,
-   "h": 405
-  },
-  {
-   "src": "https://s2-g1.glbimg.com/7qrzIhgheiWv0DoiI_ZPWKTaRzw=/134x42:1748x951/1080x608/smart/filters:max_age(3600)/https://i.s3.glbimg.com/v1/AUTH_5",
+   "src": "https://s2-g1.glbimg.com/6tTWMzLDHHXnK-Y30F2ge1FuMW0=/0x0:5472x3078/1080x608/smart/filters:max_age(3600)/https://i.s3.glbimg.com/v1/AUTH_59e",
    "originTag": "img",
    "w": 720,
    "h": 405
   }
  ],
- "finishedAt": "2026-09-14T22:25:02.720Z"
+ "finishedAt": "2026-09-15T01:32:34.090Z"
 }

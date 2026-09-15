@@ -8,6 +8,12 @@
   }
   window.__NEXUS_EXTRACTOR_CONTENT_LOADED__ = true;
 
+  // Frame principal x subframe (openspec/changes/capture-frames-and-extension-ux): em iframes o script
+  // so varre midias quando o topo pede e envia os itens ao frame principal pelo background. Dock,
+  // sniper, Lens, badges, atalhos e respostas ao popup existem apenas no frame principal.
+  const IS_TOP = window.top === window;
+  let frameObserverStarted = false;
+
   // Clean up any legacy panels or floating badges from earlier versions
   ['gal-pro-panel', 'gal-pro-lightbox', 'gal-pro-focus', 'nexus-extractor-container', 'nexus-floating-badge', 'nexus-sniper-card', 'nexus-focus-overlay', 'nexus-universal-video-hud'].forEach((id) => {
     const el = document.getElementById(id);
@@ -126,8 +132,8 @@
     right: 20px !important;
     width: 640px !important;
     height: 740px !important;
-    min-width: 380px !important;
-    min-height: 420px !important;
+    min-width: 320px !important;
+    min-height: 400px !important;
     max-width: calc(100vw - 20px) !important;
     max-height: calc(100vh - 20px) !important;
     z-index: 2147483647 !important;
@@ -218,16 +224,16 @@
       if (animId) cancelAnimationFrame(animId);
       animId = requestAnimationFrame(() => {
         if (direction === 'se') {
-          const newWidth = Math.max(380, startRect.width + (moveEvent.clientX - startX));
-          const newHeight = Math.max(420, startRect.height + (moveEvent.clientY - startY));
+          const newWidth = Math.max(320, startRect.width + (moveEvent.clientX - startX));
+          const newHeight = Math.max(400, startRect.height + (moveEvent.clientY - startY));
           setContainerStyles({
             width: `${newWidth}px`,
             height: `${newHeight}px`,
           });
         } else if (direction === 'sw') {
-          const newWidth = Math.max(380, startRect.width - (moveEvent.clientX - startX));
-          const newHeight = Math.max(420, startRect.height + (moveEvent.clientY - startY));
-          const newLeft = Math.min(startRect.right - 380, startRect.left + (moveEvent.clientX - startX));
+          const newWidth = Math.max(320, startRect.width - (moveEvent.clientX - startX));
+          const newHeight = Math.max(400, startRect.height + (moveEvent.clientY - startY));
+          const newLeft = Math.min(startRect.right - 320, startRect.left + (moveEvent.clientX - startX));
           setContainerStyles({
             width: `${newWidth}px`,
             height: `${newHeight}px`,
@@ -354,6 +360,8 @@
 
   // Send message helper to React iframe
   function postToDock(type, payload = {}) {
+    // Subframes nao tem dock: sem isso a fila de mensagens cresceria sem destinatario
+    if (!IS_TOP) return;
     const message = { type, ...payload };
     if (dockReady) {
       sendToDockNow(message);
@@ -953,7 +961,7 @@
 
         mediaCache.set(dedupKey, item);
         newItems.push(item);
-        attachUniversalVideoHUD(vid);
+        if (IS_TOP) attachUniversalVideoHUD(vid);
       });
     }
 
@@ -1080,6 +1088,20 @@
       }
     });
 
+    // Subframe: envia itens novos ao frame principal (o background repassa ao frame 0)
+    if (!IS_TOP) {
+      if (newItems.length > 0) {
+        try {
+          chrome.runtime.sendMessage({
+            action: 'FRAME_MEDIA_ITEMS',
+            items: newItems.slice(0, 200).map((item) => ({ ...item, crossOriginFrame: true, frameUrl: window.location.href })),
+            frameUrl: window.location.href,
+          }).catch(() => {});
+        } catch {}
+      }
+      return newItems;
+    }
+
     // Report badge count if extension is active
     const totalCount = mediaCache.size;
     if (!isExtensionDisabled && !isExtensionPaused) {
@@ -1104,9 +1126,18 @@
   }
 
   // Full scan and sync to React dock
+  // Pede aos iframes da aba uma varredura completa (full) ou incremental
+  function requestFrameScan(full) {
+    if (!IS_TOP) return;
+    try {
+      chrome.runtime.sendMessage({ action: 'REQUEST_FRAME_SCAN', full: Boolean(full) }).catch(() => {});
+    } catch {}
+  }
+
   function fullScanAndSync() {
     if (isExtensionPaused || isExtensionDisabled) return;
     scanPageDOM();
+    requestFrameScan(true);
     const mediaList = Array.from(mediaCache.values());
     postToDock('NEXUS_SYNC_MEDIA', {
       mediaList,
@@ -1136,9 +1167,11 @@
       if (newItems.length > 0) {
         postToDock('NEXUS_APPEND_MEDIA', { newItems });
       }
-      if (isInlineModeEnabled && !isExtensionDisabled) {
+      if (IS_TOP && isInlineModeEnabled && !isExtensionDisabled) {
         injectInlineMediaBadges();
       }
+      // Iframes inseridos depois (anuncios, embeds) com o dock aberto
+      if (IS_TOP && isDockOpen) requestFrameScan(false);
     }, 400);
   });
 
@@ -1383,7 +1416,9 @@
     }
   });
 
-  const captureBtn = document.getElementById('nexus-sniper-capture-btn');
+  // O cartao ainda nao esta no documento neste ponto: buscar dentro dele (antes getElementById
+  // devolvia null e o botao CAPTURAR nunca recebia o handler)
+  const captureBtn = sniperCard.querySelector('#nexus-sniper-capture-btn');
   if (captureBtn) {
     captureBtn.addEventListener('click', (e) => {
       e.stopPropagation();
@@ -1407,7 +1442,7 @@
       mediaCache.set(src, item);
       postToDock('NEXUS_SNIPER_CAPTURED', { item });
 
-      captureBtn.style.background = '#00ff88';
+      captureBtn.style.background = '#34d399';
       captureBtn.innerText = 'SALVO';
       setTimeout(() => {
         captureBtn.style.background = '#fafafa';
@@ -1418,7 +1453,7 @@
 
   // 9. Knowledge & Quote Text Selection Listener
   document.addEventListener('mouseup', () => {
-    if (isExtensionPaused || isExtensionDisabled) return;
+    if (!IS_TOP || isExtensionPaused || isExtensionDisabled) return;
     const selection = window.getSelection();
     if (!selection || selection.isCollapsed) return;
     const selectedText = selection.toString().trim();
@@ -1737,7 +1772,13 @@
       return;
     }
 
-    isDockOpen = forceOpen !== null ? forceOpen : !isDockOpen;
+    const wantsOpen = forceOpen !== null ? forceOpen : !isDockOpen;
+    if (wantsOpen && !isDockModeEnabled) {
+      // Toggle "Dock" desligado no popup: nenhuma abertura (atalho, comando ou popup)
+      console.info('[Nexus] Dock desativado nas preferencias do popup.');
+      return;
+    }
+    isDockOpen = wantsOpen;
     if (isDockOpen) {
       ensureInitialized();
       if (!document.getElementById('nexus-extractor-container')) {
@@ -2053,8 +2094,10 @@
   }
 
   // 13. Listen to postMessage from React Iframe
+  const EXTENSION_ORIGIN = new URL(chrome.runtime.getURL('')).origin;
   window.addEventListener('message', (event) => {
     // Aceitar somente mensagens do proprio iframe do dock (a pagina host nao pode forjar comandos)
+    if (event.origin !== EXTENSION_ORIGIN) return;
     if (!iframe || !iframe.contentWindow || event.source !== iframe.contentWindow) return;
     const data = event.data;
     if (!data || typeof data !== 'object') return;
@@ -2147,23 +2190,23 @@
           const rect = container.getBoundingClientRect();
           if (data.direction === 'se') {
             setContainerStyles({
-              width: `${Math.max(380, rect.width + data.dx)}px`,
-              height: `${Math.max(420, rect.height + data.dy)}px`,
+              width: `${Math.max(320, rect.width + data.dx)}px`,
+              height: `${Math.max(400, rect.height + data.dy)}px`,
             });
           } else if (data.direction === 'sw') {
             setContainerStyles({
-              width: `${Math.max(380, rect.width - data.dx)}px`,
-              height: `${Math.max(420, rect.height + data.dy)}px`,
+              width: `${Math.max(320, rect.width - data.dx)}px`,
+              height: `${Math.max(400, rect.height + data.dy)}px`,
               left: `${rect.left + data.dx}px`,
               right: 'auto',
             });
           } else if (data.direction === 's') {
             setContainerStyles({
-              height: `${Math.max(420, rect.height + data.dy)}px`,
+              height: `${Math.max(400, rect.height + data.dy)}px`,
             });
           } else if (data.direction === 'e') {
             setContainerStyles({
-              width: `${Math.max(380, rect.width + data.dx)}px`,
+              width: `${Math.max(320, rect.width + data.dx)}px`,
             });
           }
         }
@@ -2209,11 +2252,36 @@
       case 'NEXUS_CLOSE_DOCK':
         toggleDock(false);
         break;
+
+      // Estilos computados reais do elemento para o CSS->Tailwind do Inspector (RF-DEV-02)
+      case 'NEXUS_GET_COMPUTED_STYLES': {
+        const target = data.elementId ? findByNexusId(data.elementId) : null;
+        if (!target) {
+          postToDock('NEXUS_COMPUTED_STYLES', {
+            requestId: data.requestId,
+            error: 'O elemento nao esta mais na pagina (removido ou re-renderizado).',
+          });
+          break;
+        }
+        const cs = (target.ownerDocument.defaultView || window).getComputedStyle(target);
+        const styles = {};
+        [
+          'display', 'position', 'width', 'height', 'maxWidth', 'aspectRatio', 'objectFit', 'objectPosition',
+          'borderRadius', 'boxShadow', 'opacity', 'filter', 'mixBlendMode', 'transform', 'margin', 'padding',
+          'alignItems', 'justifyContent', 'backgroundColor', 'borderWidth', 'borderColor', 'borderStyle',
+        ].forEach((prop) => {
+          const value = cs[prop];
+          if (value && value !== 'none' && value !== 'normal' && value !== 'auto') styles[prop] = String(value);
+        });
+        postToDock('NEXUS_COMPUTED_STYLES', { requestId: data.requestId, styles, tagName: target.tagName.toLowerCase() });
+        break;
+      }
     }
   });
 
   // 14. Keyboard shortcut: Alt + X to toggle dock
   window.addEventListener('keydown', (e) => {
+    if (!IS_TOP) return;
     if (e.altKey && (e.key === 'x' || e.key === 'X')) {
       if (isExtensionDisabled) return;
       e.preventDefault();
@@ -2245,6 +2313,7 @@
   }
 
   function injectInlineMediaBadges() {
+    if (!IS_TOP) return;
     if (isExtensionDisabled || !isInlineModeEnabled) return;
 
     // Scan media candidates: img & video (Twitter, Facebook, Reddit, YouTube, Instagram, web)
@@ -3493,6 +3562,7 @@
 
   // Keyboard shortcut Alt + S and Escape with capture phase
   window.addEventListener('keydown', (e) => {
+    if (!IS_TOP) return;
     if (e.key === 'Escape' && isLensActive) {
       e.preventDefault();
       e.stopPropagation();
@@ -3509,6 +3579,40 @@
 
   // 15. Listen to Chrome runtime messages (from Popup, Background, Multitab Feed, Video/HLS sniffer)
   chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
+    // Subframe: so atende pedidos de varredura; nao responde ao popup nem abre interface
+    if (!IS_TOP) {
+      if (msg.action === 'NEXUS_FRAME_SCAN' && !isExtensionDisabled && !isExtensionPaused) {
+        if (msg.full) mediaCache.clear();
+        scanPageDOM();
+        if (!frameObserverStarted && document.documentElement) {
+          frameObserverStarted = true;
+          try {
+            observer.observe(document.documentElement, { childList: true, subtree: true });
+          } catch {}
+        }
+      }
+      return;
+    }
+
+    // Itens vindos de iframes (repassados pelo background): entram no cache e no dock com IDs do topo
+    if (msg.action === 'NEXUS_FRAME_MEDIA_ITEMS') {
+      const added = [];
+      for (const raw of Array.isArray(msg.items) ? msg.items : []) {
+        if (!raw || !raw.src || mediaCache.has(raw.src)) continue;
+        const item = { ...raw, id: idCounter++, elementId: '', crossOriginFrame: true, frameUrl: msg.frameUrl || raw.frameUrl || '' };
+        mediaCache.set(item.src, item);
+        added.push(item);
+      }
+      if (added.length > 0) {
+        postToDock('NEXUS_APPEND_MEDIA', { newItems: added });
+        try {
+          chrome.runtime.sendMessage({ action: 'updateBadge', count: mediaCache.size }).catch(() => {});
+        } catch {}
+      }
+      sendResponse({ success: true, added: added.length });
+      return;
+    }
+
     if (msg.action === 'NEXUS_REQUEST_PAGE_CAPTURE') {
       const payload = extractHostPageForDossier(msg.method || 'main-content', msg.customSelectionText);
       sendResponse({
@@ -3519,10 +3623,14 @@
       return true;
     }
     if (msg.action === 'GET_QUICK_MEDIA_STATS') {
-      const imgs = document.querySelectorAll('img').length;
-      const vids = document.querySelectorAll('video').length;
-      const svgs = document.querySelectorAll('svg').length;
-      sendResponse({ success: true, imgs, vids, svgs, total: imgs + vids + svgs });
+      // Mesma varredura do dock (antes contava todo <img>/<svg>, inclusive icones e pixels)
+      if (!isExtensionDisabled && !isExtensionPaused) scanPageDOM();
+      const all = Array.from(mediaCache.values());
+      const isSvg = (m) => /\.svg(\?|#|$)/i.test(m.src || '') || String(m.src || '').startsWith('data:image/svg');
+      const vids = all.filter((m) => m.type === 'video').length;
+      const svgs = all.filter((m) => m.type !== 'video' && isSvg(m)).length;
+      const imgs = all.length - vids - svgs;
+      sendResponse({ success: true, imgs, vids, svgs, total: all.length, disabled: isExtensionDisabled, paused: isExtensionPaused, dockMode: isDockModeEnabled });
       return;
     }
     if (msg.action === 'SET_GLOBAL_DISABLED') {
@@ -3757,6 +3865,9 @@
         return;
       }
 
+      // Subframes ficam dormentes ate o frame principal pedir varredura (NEXUS_FRAME_SCAN)
+      if (!IS_TOP) return;
+
       if (isInlineModeEnabled) {
         setTimeout(injectInlineMediaBadges, 800);
       }
@@ -3805,6 +3916,7 @@
 
   // Harvester de Citações: Captura de Seleção de Texto e Envio com 1-Clique (Spec: quote-semantic-discovery)
   (function setupQuoteSelectionCapture() {
+    if (!IS_TOP) return;
     let quoteBtn = null;
 
     function removeQuoteBtn() {
@@ -3892,6 +4004,7 @@
   // entao nenhum buscador recebia a imagem. Agora o background (START_UPLOAD_REVERSE_SEARCH) grava a
   // imagem como data URL. PimEyes/FaceCheck (reconhecimento facial) nao sao automatizados de proposito.
   (function setupAutoSearchInjector() {
+    if (!IS_TOP) return;
     const hostname = window.location.hostname;
     const UPLOAD_TARGETS = { 'tineye.com': 'tineye', 'baidu.com': 'baidu', 'lenso.ai': 'lenso' };
     const targetDomain = Object.keys(UPLOAD_TARGETS).find((domain) => matchesHost(hostname, domain));

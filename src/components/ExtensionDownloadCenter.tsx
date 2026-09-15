@@ -29,8 +29,7 @@ const FILE_DESCRIPTIONS: Record<string, string> = {
   'popup.js': 'Lógica do popup',
   'styles.css': 'Estilos injetados',
   'dock.html': 'Side panel (dock)',
-  'offscreen.html': 'Documento offscreen',
-  'offscreen.js': 'Lógica offscreen',
+  'mediaUrlRules.js': 'Regras de URL de mídia',
   'jszip.min.js': 'Biblioteca JSZip',
   'README.md': 'Instruções',
 };

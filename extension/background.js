@@ -220,6 +220,32 @@ chrome.webRequest.onCompleted.addListener((details) => {
 
 // 4. Message Dispatcher (Downloads, Proxy, Multitab Feed & UI Controls)
 chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
+  // Midias encontradas em iframes (content.js em subframe): repassa ao frame principal da aba
+  if (message.action === "FRAME_MEDIA_ITEMS") {
+    const tabId = sender.tab?.id;
+    if (typeof tabId === "number" && tabId >= 0 && sender.frameId !== 0 && Array.isArray(message.items)) {
+      chrome.tabs
+        .sendMessage(
+          tabId,
+          { action: "NEXUS_FRAME_MEDIA_ITEMS", items: message.items.slice(0, 200), frameUrl: message.frameUrl || sender.url || "" },
+          { frameId: 0 }
+        )
+        .catch(() => {});
+    }
+    sendResponse({ success: true });
+    return false;
+  }
+
+  // Frame principal pede varredura aos iframes da mesma aba (sem frameId = todos os frames)
+  if (message.action === "REQUEST_FRAME_SCAN") {
+    const tabId = sender.tab?.id;
+    if (typeof tabId === "number" && tabId >= 0 && sender.frameId === 0) {
+      chrome.tabs.sendMessage(tabId, { action: "NEXUS_FRAME_SCAN", full: Boolean(message.full) }).catch(() => {});
+    }
+    sendResponse({ success: true });
+    return false;
+  }
+
   if (message.action === "SET_GLOBAL_PAUSE") {
     isGlobalExtensionPaused = Boolean(message.isPaused);
     if (isGlobalExtensionPaused) {
@@ -457,7 +483,7 @@ if (chrome.commands && chrome.commands.onCommand) {
   });
 }
 
-// 6. Offscreen Document Manager para compactação assíncrona JSZip (RNF-01 / RF-USR-02)
+// 6. Busca reversa por upload.
 // Buscadores de imagem gerais que exigem upload de arquivo.
 // PimEyes e FaceCheck (reconhecimento facial de pessoas) NAO sao automatizados de proposito.
 const UPLOAD_SEARCH_ENGINES = {
@@ -514,45 +540,6 @@ async function startUploadReverseSearch({ imageUrl, dataUrl, engines } = {}) {
 // Exposto para testes E2E (service worker)
 self.startUploadReverseSearch = startUploadReverseSearch;
 
-async function ensureOffscreenDocument() {
-  if (!chrome.offscreen) return false;
-  try {
-    if (chrome.runtime.getContexts) {
-      const existingContexts = await chrome.runtime.getContexts({
-        contextTypes: ['OFFSCREEN_DOCUMENT'],
-      });
-      if (existingContexts.length > 0) return true;
-    }
-
-    await chrome.offscreen.createDocument({
-      url: 'offscreen.html',
-      reasons: ['BLOBS'],
-      justification: 'Compactação de lotes de mídias sem interferir na renderização de tela (RNF-01)',
-    });
-    return true;
-  } catch (err) {
-    console.warn('[Offscreen] Documento já ativo ou não suportado:', err);
-    return true;
-  }
-}
-
-chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
-  if (message.action === 'OFFSCREEN_ZIP_REQUEST') {
-    ensureOffscreenDocument().then((ready) => {
-      if (!ready) {
-        sendResponse({ success: false, error: 'Offscreen não inicializado.' });
-        return;
-      }
-      chrome.runtime.sendMessage({
-        target: 'offscreen',
-        action: 'CREATE_BATCH_ZIP',
-        items: message.items,
-        zipName: message.zipName
-      }, (res) => {
-        sendResponse(res);
-      });
-    });
-    return true; // async
-  }
-});
+// O ZIP em lote roda no iframe do dock (extensao), fora da thread da pagina. O caminho via
+// offscreen document nao tinha nenhum remetente e foi removido (openspec/changes/creator-and-dev-tools).
 

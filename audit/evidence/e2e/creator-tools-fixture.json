@@ -1,0 +1,94 @@
+{
+  "runAt": "2026-09-15T01:45:52.156Z",
+  "checks": [
+    [
+      "1 dois arquivos de imagem no ZIP, todos .png",
+      true
+    ],
+    [
+      "1b nenhum arquivo WebP (RIFF) restante",
+      true
+    ],
+    [
+      "1c assinaturas PNG validas",
+      true
+    ],
+    [
+      "2 manifesto com mimeType image/png",
+      true
+    ],
+    [
+      "4 estilos computados reais recebidos",
+      true
+    ]
+  ],
+  "details": {
+    "names": [
+      "imagens/",
+      "videos/",
+      "imagens/creator_fixture_test_img_1_1.png",
+      "imagens/creator_fixture_test_img_3_2.png",
+      "nexus_manifesto.json"
+    ],
+    "manifest": [
+      {
+        "index": 1,
+        "id": 1,
+        "type": "img",
+        "src": "https://creator-fixture.test/foto.webp",
+        "postUrl": "https://creator-fixture.test/foto.webp",
+        "domain": "creator-fixture.test",
+        "alt": "foto webp",
+        "width": 320,
+        "height": 240,
+        "mimeType": "image/png"
+      },
+      {
+        "index": 2,
+        "id": 3,
+        "type": "img",
+        "src": "https://creator-fixture.test/foto.png",
+        "postUrl": "https://creator-fixture.test/foto.png",
+        "domain": "creator-fixture.test",
+        "alt": "foto png",
+        "width": 320,
+        "height": 240,
+        "mimeType": "image/png"
+      }
+    ],
+    "converted": [
+      {
+        "name": "imagens/creator_fixture_test_img_1_1.png",
+        "pngSignature": true,
+        "riff": false
+      },
+      {
+        "name": "imagens/creator_fixture_test_img_3_2.png",
+        "pngSignature": true,
+        "riff": false
+      }
+    ],
+    "stylesReply": {
+      "type": "NEXUS_COMPUTED_STYLES",
+      "requestId": "e2e_1789436750807",
+      "styles": {
+        "display": "inline",
+        "position": "static",
+        "width": "320px",
+        "height": "240px",
+        "aspectRatio": "auto 320 / 240",
+        "objectFit": "cover",
+        "objectPosition": "50% 50%",
+        "borderRadius": "16px",
+        "boxShadow": "rgba(0, 0, 0, 0.3) 0px 20px 25px 0px",
+        "opacity": "1",
+        "margin": "0px",
+        "padding": "0px",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderWidth": "0px",
+        "borderColor": "rgb(0, 0, 0)"
+      },
+      "tagName": "img"
+    }
+  }
+}

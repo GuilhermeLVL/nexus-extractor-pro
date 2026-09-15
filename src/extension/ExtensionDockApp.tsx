@@ -134,6 +134,23 @@ function deduplicateMediaList(items: MediaItem[]): MediaItem[] {
   return result;
 }
 
+  // Atalhos globais com o foco dentro do iframe do dock: o content.js so ouve o teclado da pagina
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (!e.altKey) return;
+      const key = e.key.toLowerCase();
+      if (key === 'x' || e.code === 'KeyX') {
+        e.preventDefault();
+        postToHost({ type: 'NEXUS_CLOSE_DOCK' });
+      } else if (key === 's' || e.code === 'KeyS') {
+        e.preventDefault();
+        postToHost({ type: 'NEXUS_TOGGLE_LENS' });
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [postToHost]);
+
   // Listen to messages from host content.js
   useEffect(() => {
     const handleMessage = (event: MessageEvent) => {

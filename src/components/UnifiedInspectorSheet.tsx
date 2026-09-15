@@ -16,12 +16,14 @@ import {
 import { loadImageBlob, sha256Hex } from '../utils/imageFingerprint';
 import { optimizeSvg, SvgOptimizationResult } from '../utils/svgOptimizer';
 import {
-  convertComputedCssToTailwind, 
-  convertWebPToFormat, 
+  convertComputedCssToTailwind,
   extractPaletteColors,
   generateOSINTDorks,
   getWaybackSaveUrl
 } from '../utils/forensicsAndProcessing';
+import { convertBlobToFormat, detectAlpha } from '../utils/imageConvert';
+import { hexToHsl, paletteToAse, paletteToCssVariables } from '../utils/paletteExport';
+import { postToHostPage } from '../extension/hostMessaging';
 
 interface UnifiedInspectorSheetProps {
   item: MediaItem | null;
@@ -62,6 +64,9 @@ export const UnifiedInspectorSheet: React.FC<UnifiedInspectorSheetProps> = ({
     hasWebGpu: false,
   });
   const [pickedColors, setPickedColors] = useState<{ hex: string; hsl: string }[]>([]);
+  // Transparencia verificada nos pixels e motivo quando os estilos computados nao estao disponiveis
+  const [alphaInfo, setAlphaInfo] = useState<string>('');
+  const [stylesError, setStylesError] = useState<string>('');
   const [isSavingDirect, setIsSavingDirect] = useState(false);
   const [saveStatusMessage, setSaveStatusMessage] = useState<string | null>(null);
 
@@ -73,7 +78,8 @@ export const UnifiedInspectorSheet: React.FC<UnifiedInspectorSheetProps> = ({
     try {
       const hex = await pickScreenColor();
       if (hex) {
-        const newColor = { hex, hsl: hex };
+        // HSL calculado a partir do hex (antes o campo hsl recebia o proprio hex)
+        const newColor = { hex, hsl: hexToHsl(hex) };
         setPickedColors(prev => [newColor, ...prev.filter(c => c.hex !== hex)].slice(0, 5));
         handleCopy(hex, 'eyedropper');
       }
@@ -133,10 +139,37 @@ export const UnifiedInspectorSheet: React.FC<UnifiedInspectorSheetProps> = ({
         .catch((err) => setSvgError(`Nao foi possivel ler o SVG (${err?.message || 'CORS/rede'}).`));
     }
 
-    // 3. CSS para Tailwind v4: somente com estilos computados reais do elemento.
-    // Antes: convertia estilos fixos ("simulatedStyles") e exibia como se fossem do item.
-    const realStyles = (item as MediaItem & { computedStyles?: Record<string, string> }).computedStyles;
-    setTailwindClasses(realStyles ? convertComputedCssToTailwind(realStyles) : '');
+    // 3. CSS para Tailwind v4: somente com estilos computados reais do elemento, pedidos ao content.js
+    // (NEXUS_GET_COMPUTED_STYLES). Antes nada preenchia computedStyles e o recurso nunca funcionava.
+    setTailwindClasses('');
+    setStylesError('');
+    let stylesTimer: ReturnType<typeof setTimeout> | undefined;
+    let onStylesMessage: ((event: MessageEvent) => void) | undefined;
+    if (item.computedStyles) {
+      setTailwindClasses(convertComputedCssToTailwind(item.computedStyles));
+    } else if (item.crossOriginFrame) {
+      setStylesError('Indisponivel: a midia esta em um iframe de outra origem.');
+    } else if (!item.elementId || typeof window === 'undefined' || window.parent === window) {
+      setStylesError('Indisponivel: a midia nao esta ligada a um elemento de uma pagina aberta.');
+    } else {
+      const requestId = `styles_${item.id}_${Date.now()}`;
+      onStylesMessage = (event: MessageEvent) => {
+        if (event.source !== window.parent) return;
+        const data = event.data;
+        if (!data || data.type !== 'NEXUS_COMPUTED_STYLES' || data.requestId !== requestId) return;
+        if (stylesTimer) clearTimeout(stylesTimer);
+        if (data.error) {
+          setStylesError(`Indisponivel: ${data.error}`);
+        } else {
+          const classes = convertComputedCssToTailwind(data.styles || {});
+          if (classes) setTailwindClasses(classes);
+          else setStylesError('Os estilos do elemento nao tem classes Tailwind equivalentes.');
+        }
+      };
+      window.addEventListener('message', onStylesMessage);
+      postToHostPage({ type: 'NEXUS_GET_COMPUTED_STYLES', elementId: item.elementId, requestId });
+      stylesTimer = setTimeout(() => setStylesError('Indisponivel: a pagina nao respondeu ao pedido de estilos.'), 2500);
+    }
 
     // 4. Paleta Cromática
     if (item.type === 'img') {
@@ -147,6 +180,21 @@ export const UnifiedInspectorSheet: React.FC<UnifiedInspectorSheetProps> = ({
         setPalette(extractPaletteColors(img));
       };
     }
+
+    // 5. Transparencia verificada nos pixels decodificados (o filtro do dock so olha o formato)
+    setAlphaInfo('');
+    if (item.type === 'img' || item.type === 'gif') {
+      setAlphaInfo('Verificando...');
+      loadImageBlob(item.src)
+        .then(({ blob }) => detectAlpha(blob))
+        .then((hasAlpha) => setAlphaInfo(hasAlpha ? 'Tem pixels transparentes' : 'Sem transparência'))
+        .catch((err) => setAlphaInfo(`Indisponivel: ${err?.message || 'nao foi possivel decodificar a imagem'}`));
+    }
+
+    return () => {
+      if (stylesTimer) clearTimeout(stylesTimer);
+      if (onStylesMessage) window.removeEventListener('message', onStylesMessage);
+    };
   }, [item]);
 
   // Fechamento instantâneo via tecla Escape
@@ -175,11 +223,15 @@ export const UnifiedInspectorSheet: React.FC<UnifiedInspectorSheetProps> = ({
     setIsConvertingFormat(true);
     try {
       const ext = targetFormat === 'image/png' ? 'png' : 'jpg';
-      const result = await convertWebPToFormat(item.src, targetFormat);
+      // Bytes via fetch direto ou proxy, decodificados sem canvas "tainted" (antes <img crossOrigin> falhava sem CORS)
+      const { blob } = await loadImageBlob(item.src);
+      const converted = await convertBlobToFormat(blob, targetFormat);
+      const url = URL.createObjectURL(converted);
       const link = document.createElement('a');
-      link.href = result.dataUrl;
-      link.download = `${item.title || 'nexus_asset'}.${ext}`;
+      link.href = url;
+      link.download = `${(item.title || 'nexus_asset').replace(/[^a-zA-Z0-9_-]/g, '_')}.${ext}`;
       link.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
     } catch {
       onDownload(item);
     } finally {
@@ -195,6 +247,18 @@ export const UnifiedInspectorSheet: React.FC<UnifiedInspectorSheetProps> = ({
 
   // Legenda LoRA com dados reais: descricao da propria midia + tags da IA (sem tags inventadas)
   const loraCaption = [item.alt || item.title, ...(item.aiAnalysis?.tags || [])].filter(Boolean).join(', ');
+
+  // Exportacao da paleta exibida (cores do conta-gotas + extraidas da imagem)
+  const exportColors = [...pickedColors, ...palette].slice(0, 10).map((c) => ({ hex: c.hex }));
+  const handleDownloadAse = () => {
+    const bytes = paletteToAse(exportColors);
+    const url = URL.createObjectURL(new Blob([bytes], { type: 'application/octet-stream' }));
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = `nexus_paleta_${item.id}.ase`;
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  };
 
   return (
     <div className="fixed inset-y-0 right-0 w-full sm:w-[480px] bg-neutral-950/95 border-l border-white/10 shadow-2xl z-[75] backdrop-blur-2xl flex flex-col font-sans transition-all transform animate-in slide-in-from-right duration-200">
@@ -402,6 +466,31 @@ export const UnifiedInspectorSheet: React.FC<UnifiedInspectorSheetProps> = ({
               </div>
             </div>
 
+            {/* Exportacao da paleta e transparencia verificada */}
+            <div className="p-3 rounded-xl bg-neutral-900/80 border border-white/10 space-y-2" data-testid="palette-export">
+              <div className="flex flex-wrap gap-2">
+                <button
+                  type="button"
+                  disabled={exportColors.length === 0}
+                  onClick={() => handleCopy(paletteToCssVariables(exportColors), 'css-vars')}
+                  className="px-2 py-1 rounded-lg bg-neutral-800 hover:bg-neutral-700 text-zinc-200 border border-white/10 text-[11px] font-semibold disabled:opacity-40"
+                >
+                  {copiedKey === 'css-vars' ? 'Copiado!' : 'Copiar CSS variables'}
+                </button>
+                <button
+                  type="button"
+                  disabled={exportColors.length === 0}
+                  onClick={handleDownloadAse}
+                  className="px-2 py-1 rounded-lg bg-neutral-800 hover:bg-neutral-700 text-zinc-200 border border-white/10 text-[11px] font-semibold disabled:opacity-40"
+                >
+                  Baixar paleta .ase
+                </button>
+              </div>
+              <p className="text-[11px] text-neutral-400" data-testid="alpha-info">
+                Transparência: {alphaInfo || 'não se aplica a este tipo de mídia'}
+              </p>
+            </div>
+
             {/* Prompts Reversos */}
             <div className="p-3 rounded-xl bg-neutral-900/80 border border-white/10 space-y-2">
               <div className="flex items-center justify-between">
@@ -505,8 +594,8 @@ export const UnifiedInspectorSheet: React.FC<UnifiedInspectorSheetProps> = ({
                   {tailwindClasses}
                 </p>
               ) : (
-                <p className="text-[11px] text-neutral-400">
-                  Indisponivel: os estilos computados do elemento na pagina nao foram capturados para esta midia.
+                <p className="text-[11px] text-neutral-400" data-testid="tailwind-status">
+                  {stylesError || 'Solicitando os estilos computados do elemento na página...'}
                 </p>
               )}
             </div>

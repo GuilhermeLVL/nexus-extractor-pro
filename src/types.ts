@@ -16,6 +16,11 @@ export interface MediaItem {
   mimeType?: string;
   fileSizeBytes?: number;
   elementId?: string; // ID of the DOM element on the page for "Espiar"
+  /** Midia encontrada em iframe (sem acesso ao elemento a partir do frame principal) */
+  crossOriginFrame?: boolean;
+  frameUrl?: string;
+  /** Estilos computados reais do elemento na pagina (CSS->Tailwind) */
+  computedStyles?: Record<string, string>;
   originTag?: string;
   videoUrl?: string; // Original video watch URL
   postUrl?: string; // Exact permalink to post/reel/video
@@ -103,6 +108,8 @@ export interface ExtractorConfig {
   minSize: number;
   fileNamePattern: string; // e.g. "{domain}_{type}_{index}"
   zipExport: boolean;
+  /** Conversao de WebP/AVIF no ZIP em lote (RF-USR-03); 'original' mantem os bytes */
+  convertModernFormats?: 'original' | 'png' | 'jpeg';
   autoPlayInFeed: boolean;
   isExtensionPaused?: boolean;
 }

@@ -44,8 +44,19 @@ document.addEventListener('DOMContentLoaded', () => {
   const modeDockToggle = document.getElementById('modeDockToggle');
   const modeInlineToggle = document.getElementById('modeInlineToggle');
   const liveMediaCounts = document.getElementById('liveMediaCounts');
+  const liveStatusTag = document.getElementById('liveStatusTag');
+  const btnOpenDock = document.getElementById('btnOpenDock');
+
+  // Botao principal reflete o toggle "Dock" (antes o dock abria mesmo com o modo desligado)
+  function updateDockButton(modeDock) {
+    if (!btnOpenDock) return;
+    btnOpenDock.disabled = !modeDock;
+    btnOpenDock.title = modeDock ? 'Abrir o dock (Alt+X)' : 'Dock desativado: ligue o toggle "Dock" abaixo';
+    btnOpenDock.style.opacity = modeDock ? '' : '0.5';
+  }
 
   function updateStatusUI(isEnabled) {
+    if (liveStatusTag) liveStatusTag.textContent = isEnabled ? 'ATIVA' : 'DESATIVADA';
     if (isEnabled) {
       masterCard.classList.remove('disabled');
       statusDot.classList.remove('paused');
@@ -63,6 +74,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Query active tab for instant live media detection
   sendTabMessage({ action: 'GET_QUICK_MEDIA_STATS' }, (res) => {
+    if (res && res.success && res.paused && liveStatusTag) liveStatusTag.textContent = 'PAUSADA';
     if (res && res.success) {
       const parts = [];
       if (res.imgs > 0) parts.push(`${res.imgs} img`);
@@ -88,11 +100,8 @@ document.addEventListener('DOMContentLoaded', () => {
       const modeInline = res.nexus_mode_inline !== undefined ? Boolean(res.nexus_mode_inline) : true;
       if (modeDockToggle) modeDockToggle.checked = modeDock;
       if (modeInlineToggle) modeInlineToggle.checked = modeInline;
-
-      if (isDisabled) {
-        sendTabMessage({ action: 'SET_GLOBAL_DISABLED', disabled: true });
-        broadcastMessage({ action: 'SET_GLOBAL_DISABLED', disabled: true });
-      }
+      updateDockButton(modeDock);
+      // Estado desativado ja chega as abas pelo storage.onChanged; abrir o popup nao reenvia a todas
     });
   }
 
@@ -115,6 +124,7 @@ document.addEventListener('DOMContentLoaded', () => {
   if (modeDockToggle) {
     modeDockToggle.addEventListener('change', () => {
       const isChecked = modeDockToggle.checked;
+      updateDockButton(isChecked);
       if (typeof chrome !== 'undefined' && chrome.storage?.local) {
         chrome.storage.local.set({ nexus_mode_dock: isChecked }, () => {
           sendTabMessage({ action: 'SET_MODE_DOCK', enabled: isChecked });
