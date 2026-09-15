@@ -1,5 +1,5 @@
 {
-  "runAt": "2026-09-15T02:47:00.496Z",
+  "runAt": "2026-09-15T03:36:40.232Z",
   "checks": [
     [
       "1 Sniper: CAPTURAR responde (SALVO)",
@@ -11,6 +11,14 @@
     ],
     [
       "3 Painel lateral: dossie v2 de proveniencia exibido",
+      true
+    ],
+    [
+      "3b Painel lateral: campo de paginas encontradas pelo usuario",
+      true
+    ],
+    [
+      "3c Dossie: busca manual no TinEye e Google Lens no navegador",
       true
     ],
     [
@@ -32,7 +40,14 @@
     "provenanceError": "",
     "provenanceView": 1,
     "provenanceOriginConfidence": "Sem data comprovável",
-    "provenanceText": "ProvenienciaAlvo do rastreamentoTexto da pagina: Fixture Fluxos de InterfaceImagem 1: logo com transparenciaRastrear proveniencia Data mais antiga comprovadaSem data comprovávelNenhuma data comprovávelNenhuma data comprovável nas fontes consultadas Linha do tempo (0)Nenhuma fonte com data comprovável nas consultas feitas.Aparições externas (0) + página de origem da capturaMais antigaMais recenteRelevânciaui-flows-fixture.testPágina de onde a mídia foi capturada (não é aparição externa)Domínio: ui-flows-fixture.testFontes indisponíveis nesta consultagoogle_lens: SERPAPI_KEY nao configurada em .",
+    "provenanceText": "ProvenienciaAlvo do rastreamentoTexto da pagina: Fixture Fluxos de InterfaceImagem 1: logo com transparenciaPáginas que você encontrou (opcional, uma por linha)Rastrear proveniencia Data mais antiga comprovadaSem data comprovávelNenhuma data comprovávelNenhuma data comprovável nas fontes consultadas Linha do tempo (0)Nenhuma fonte com data comprovável nas consultas feitas.Aparições externas (0) + página de origem da capturaMais antigaMais recenteRelevânciaui-flows-fixture.testPágina de onde a mídia foi capturada (não é aparição externa)Domínio: ui-flows-fixture.test Buscar em outros buscadores",
+    "userUrlsField": 1,
+    "manualSearchLinks": [
+      "https://lens.google.com/uploadbyurl?url=https%3A%2F%2Fui-flows-fixture.test%2Flogo-alpha.png",
+      "https://tineye.com/search?url=https%3A%2F%2Fui-flows-fixture.test%2Flogo-alpha.png&sort=crawl_date&order=asc",
+      "https://yandex.com/images/search?rpt=imageview&url=https%3A%2F%2Fui-flows-fixture.test%2Flogo-alpha.png",
+      "https://www.bing.com/images/searchbyimage?cbir=sbi&imgurl=https%3A%2F%2Fui-flows-fixture.test%2Flogo-alpha.png"
+    ],
     "localOnlyNotice": 1,
     "trackDisabledLocalOnly": true,
     "lensBody": " Nenhum modelo de IA foi usado nesta resposta. Entidade Fixture Fluxos de Interface Nenhum contexto verificavel alem do titulo informado. Linha do Tempo Pagina de origem: Encontrada em ui-flows-fixture.test — URL: https://ui-flows-fixture.test/ Presença em Plataformas Google — Link de busca; resultados nao verificados pelo Nexus. Reddit — Link de busca; resultados nao verificados pelo Nexus. X / Twitter — Link de busca; resultados nao verificados pelo Nexus. Metadados Técnicos dimensions400x300aspectRatio4:3 Informações não disponíveis knowledge: Nenhum artigo da Wikipedia corresponde a \"Fixture Fluxos de Interface\"comments: Nenhum comentario foi coletado da pagina ou de fontes raspadassentiment: Analise de sentimento/topicos exige IA configurada e comentarios reaisaudience: Perfis de publ"

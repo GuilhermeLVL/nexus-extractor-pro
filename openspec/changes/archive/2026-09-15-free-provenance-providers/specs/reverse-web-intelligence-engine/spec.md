@@ -1,0 +1,43 @@
+## MODIFIED Requirements
+
+### Requirement: Rastreamento de Aparições via Busca Reversa Multi-Fonte
+O sistema SHALL integrar apenas adaptadores de uso automatizado permitido para localizar páginas públicas onde uma imagem ocorre: Wikimedia Commons (gratuito, sem chave), Google Lens via SerpApi (quando `SERPAPI_KEY` estiver configurada) e Google Cloud Vision Web Detection (quando `GOOGLE_VISION_API_KEY` estiver configurada). O sistema SHALL NOT consultar automaticamente sites de busca reversa cujo uso gratuito é restrito a pessoas (TinEye, Yandex, Bing); esses buscadores SHALL aparecer apenas como links para o usuário abrir no próprio navegador.
+
+#### Scenario: Rastreamento de imagem com ocorrências na web
+- **WHEN** o cliente submete a URL de uma imagem para o endpoint `/api/dossier/track`
+- **THEN** o sistema SHALL consultar os adaptadores disponíveis e retornar uma lista unificada de URLs, sem duplicatas, cada uma com seu tipo de correspondência e a fonte que a encontrou
+
+#### Scenario: Provedor sem chave ou indisponível
+- **WHEN** um adaptador não tem chave configurada, esgotou a cota ou falhou
+- **THEN** o sistema SHALL registrar o motivo em `unverifiedOrUnavailable` e SHALL NOT inventar aparições
+
+## ADDED Requirements
+
+### Requirement: Arquivo idêntico no Wikimedia Commons
+O sistema SHALL calcular o SHA-1 dos bytes da imagem baixada e consultar a API do Wikimedia Commons (`list=allimages&aisha1=`). Havendo arquivo idêntico, SHALL registrar a página do arquivo e a data de envio ao Commons com o nível `commons_upload`, e SHALL listar como `exact_image` os artigos (namespace 0) de wikis que usam o arquivo, limitado a 50 por consulta. As requisições SHALL ser feitas em série, com User-Agent descritivo que identifica a aplicação e um contato, e SHALL NOT copiar o User-Agent de um navegador.
+
+#### Scenario: Imagem idêntica a um arquivo do Commons
+- **WHEN** os bytes da imagem têm o mesmo SHA-1 de um arquivo do Wikimedia Commons
+- **THEN** o dossiê SHALL mostrar a página do arquivo com a data de envio rotulada "Enviado ao Wikimedia Commons (prova o envio deste arquivo, não a criação da imagem)" e os artigos que usam o arquivo como aparições `exact_image`
+
+#### Scenario: Imagem sem correspondência no Commons
+- **WHEN** nenhum arquivo do Commons tem o mesmo SHA-1
+- **THEN** o sistema SHALL NOT registrar aparições do Commons e SHALL NOT tratar a ausência como erro
+
+### Requirement: Cota gratuita do SerpApi
+Com `SERPAPI_KEY` configurada, o sistema SHALL consultar a Account API do SerpApi (que não consome busca) antes de chamar o Google Lens, SHALL NOT chamar o Lens quando `total_searches_left` for 0 e SHALL informar as buscas restantes no dossiê. O sistema SHALL reutilizar o resultado do Lens para a mesma URL de imagem durante a execução do servidor, sem gastar nova busca.
+
+#### Scenario: Cota esgotada
+- **WHEN** a Account API informa `total_searches_left` igual a 0
+- **THEN** o sistema SHALL registrar "cota gratuita do SerpApi esgotada" em `unverifiedOrUnavailable` e SHALL NOT chamar a busca do Lens
+
+#### Scenario: Mesma imagem consultada duas vezes
+- **WHEN** a mesma URL de imagem é rastreada de novo com o servidor em execução
+- **THEN** o sistema SHALL reutilizar o resultado anterior do Lens e SHALL NOT fazer nova chamada de busca ao SerpApi
+
+### Requirement: Busca manual assistida
+O dossiê SHALL oferecer links para o usuário abrir a busca reversa da imagem no Google Lens, TinEye, Yandex e Bing no próprio navegador. O endpoint `/api/dossier/track` SHALL aceitar `userProvidedUrls` (até 20 URLs http/https), enriquecê-las com raspagem e Internet Archive e marcá-las com a fonte "informada pelo usuário", sem tratá-las como resultado de busca automática.
+
+#### Scenario: Usuário cola uma página encontrada no TinEye
+- **WHEN** o usuário envia uma URL encontrada manualmente no campo de páginas informadas
+- **THEN** o dossiê SHALL listar a URL com o rótulo "Informada pelo usuário", com a data e a captura do Internet Archive quando existirem

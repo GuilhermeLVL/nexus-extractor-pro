@@ -12,6 +12,7 @@ import {
   parseDimensions,
   aspectRatioOf,
   KnowledgeLookupError,
+  buildReverseSearchLinks,
 } from "./src/services/liveOsintHarvester";
 import { trackAppearancesAcrossWeb } from "./src/services/dossier/reverseIntelligenceEngine";
 import { synthesizeNexusDossierV2 } from "./src/services/dossier/dossierSynthesizer";
@@ -597,7 +598,7 @@ ${text.slice(0, MAX_TEXT)}
           mimeType: "error" in image ? undefined : image.mimeType,
           sourceContextUrl: sourceUrl,
         },
-        { knownUrls, googleVisionKey: env.GOOGLE_VISION_API_KEY, serpApiKey: env.SERPAPI_KEY, fetchFn }
+        { knownUrls, googleVisionKey: env.GOOGLE_VISION_API_KEY, serpApiKey: env.SERPAPI_KEY, contact: env.NEXUS_CONTACT, fetchFn }
       );
       const unavailable = aiLimitation ? [...tracking.unavailable, aiLimitation] : tracking.unavailable;
       const dossierV2 = synthesizeNexusDossierV2({
@@ -616,6 +617,8 @@ ${text.slice(0, MAX_TEXT)}
         unavailable,
         provenanceProof: tracking.provenanceProof,
         durationMs: Date.now() - startTime,
+        manualSearchLinks: buildReverseSearchLinks(imageUrl),
+        providerQuota: tracking.providerQuota,
       });
       return { ...payload, dossierV2 };
     };
@@ -767,6 +770,7 @@ Responda somente JSON:
       textQuery,
       type = "image",
       knownUrls = [],
+      userProvidedUrls = [],
       sortCriteria = "chronological_asc",
       title,
       sourceUrl,
@@ -810,8 +814,11 @@ Responda somente JSON:
       },
       {
         knownUrls: allKnownUrls,
+        // Paginas que o usuario achou na busca manual; baixadas pelo guardedFetch (bloqueio de SSRF)
+        userProvidedUrls: Array.isArray(userProvidedUrls) ? userProvidedUrls.filter((u: unknown) => typeof u === "string") : [],
         googleVisionKey: env.GOOGLE_VISION_API_KEY,
         serpApiKey: env.SERPAPI_KEY,
+        contact: env.NEXUS_CONTACT,
         fetchFn,
       }
     );
@@ -836,6 +843,8 @@ Responda somente JSON:
       provenanceProof: trackingResult.provenanceProof,
       sortCriteria: sortCriteria as SortCriteria,
       durationMs: Date.now() - startTime,
+      manualSearchLinks: typeof imageUrl === "string" ? buildReverseSearchLinks(imageUrl) : undefined,
+      providerQuota: trackingResult.providerQuota,
     });
 
     res.json({

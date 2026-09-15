@@ -10,17 +10,26 @@
  * - Vision fullMatchingImages inclui copias redimensionadas: "full_match", nao "exact_image";
  * - Wayback da PAGINA nao prova a data do ativo ("archive_page_snapshot"); so a captura da URL
  *   do proprio ativo vira "verified_archive".
+ *
+ * Provedores gratuitos (openspec/changes/free-provenance-providers):
+ * - Wikimedia Commons (sem chave): arquivo com SHA-1 identico e artigos que o usam ("exact_image");
+ * - SerpApi Free (250 buscas/mes): cota consultada na Account API antes do Lens, resultado em cache;
+ * - URLs informadas pelo usuario (busca manual no TinEye/Lens/Yandex/Bing).
+ * Sites cujo uso gratuito e restrito a pessoas (TinEye, Yandex, Bing) nao sao consultados automaticamente.
  */
 
 import crypto from "crypto";
 import {
   WebAppearance,
   AppearanceMatchType,
+  AppearanceSource,
   DateConfidenceLevel,
+  ProviderQuota,
   UnverifiedLimitation,
 } from "../../types/dossier";
 import { queryEarliestArchiveSnapshot } from "./waybackArchiveService";
 import { scrapeForensicSource } from "./forensicSourceScraper";
+import { lookupCommonsBySha1 } from "./wikimediaCommonsService";
 
 export interface ReverseSearchTarget {
   type: "image" | "text" | "video";
@@ -42,15 +51,29 @@ export interface ReverseTrackingResult {
   appearances: WebAppearance[];
   unavailable: UnverifiedLimitation[];
   provenanceProof?: ProvenanceProof;
+  providerQuota?: ProviderQuota;
 }
 
-type Candidate = { url: string; title: string; matchType: AppearanceMatchType };
+type Candidate = {
+  url: string;
+  title: string;
+  matchType: AppearanceMatchType;
+  source: AppearanceSource;
+  /** Data conhecida pela propria fonte (ex.: envio ao Commons), usada quando a raspagem nao traz data */
+  knownDate?: string;
+  knownDateConfidence?: DateConfidenceLevel;
+};
+
+export const MAX_USER_PROVIDED_URLS = 20;
+/** Paginas enriquecidas com raspagem + Internet Archive por consulta (cada uma custa 2 requisicoes). */
+export const MAX_ENRICHED_CANDIDATES = 15;
 
 const PROOF_METHOD: Partial<Record<DateConfidenceLevel, (source: string) => string>> = {
   verified_archive: (s) => `Captura do próprio arquivo no Internet Archive (${s})`,
   archive_page_snapshot: (s) => `Captura da página no Internet Archive (${s}); não prova que o ativo já estava na página`,
   declared_metadata: (s) => `Data de publicação declarada pela página (${s})`,
   server_reported_modified: (s) => `Última modificação informada pelo servidor (${s}); não é data de publicação`,
+  commons_upload: (s) => `Envio do arquivo idêntico (mesmo SHA-1) ao Wikimedia Commons (${s}); não prova a criação da imagem`,
 };
 
 const RELEVANCE_BY_MATCH: Partial<Record<AppearanceMatchType, number>> = {
@@ -58,6 +81,7 @@ const RELEVANCE_BY_MATCH: Partial<Record<AppearanceMatchType, number>> = {
   full_match: 0.9,
   partial_crop: 0.8,
   visually_similar: 0.65,
+  mention: 0.5,
   source_page: 0,
 };
 
@@ -109,6 +133,7 @@ async function queryGoogleVisionWebDetection(
             url: page.url,
             title: page.pageTitle || new URL(page.url).hostname,
             matchType: page.fullMatchingImages?.length ? "full_match" : "partial_crop",
+            source: "google_vision",
           });
         }
       }
@@ -122,6 +147,7 @@ async function queryGoogleVisionWebDetection(
             url: item.url,
             title: "Arquivo de imagem com correspondência total (Vision)",
             matchType: "full_match",
+            source: "google_vision",
           });
         }
       }
@@ -134,16 +160,46 @@ async function queryGoogleVisionWebDetection(
 }
 
 /**
+ * Cota do SerpApi pela Account API, que "is free of charge, and using it will not be counted
+ * toward your monthly quota" (serpapi.com/account-api, 2026-09-15).
+ */
+export async function querySerpApiQuota(apiKey: string, fetchFn: typeof fetch = fetch): Promise<ProviderQuota> {
+  try {
+    const resp = await fetchFn(`https://serpapi.com/account.json?api_key=${encodeURIComponent(apiKey)}`, {
+      signal: AbortSignal.timeout(6000),
+    });
+    if (!resp.ok) return { provider: "serpapi", checked: false, reason: `Account API retornou HTTP ${resp.status}` };
+    const json: any = await resp.json();
+    const left = typeof json?.total_searches_left === "number" ? json.total_searches_left : json?.plan_searches_left;
+    return {
+      provider: "serpapi",
+      checked: true,
+      searchesLeft: typeof left === "number" ? left : undefined,
+      searchesPerMonth: typeof json?.searches_per_month === "number" ? json.searches_per_month : undefined,
+      renewalDate: typeof json?.plan_renewal_date === "string" ? json.plan_renewal_date : undefined,
+    };
+  } catch (err: any) {
+    return { provider: "serpapi", checked: false, reason: String(err?.message || err) };
+  }
+}
+
+// Resultado do Lens por URL da imagem durante a execucao do servidor (cada busca gasta cota gratuita)
+const lensCache = new Map<string, Candidate[]>();
+export const clearLensCache = () => lensCache.clear();
+
+/**
  * Consulta SERP / Google Lens via API pública ou wrapper se configurado.
  */
 async function querySerpLens(
   imageUrl?: string,
   apiKey?: string,
   fetchFn: typeof fetch = fetch
-): Promise<{ appearances: Candidate[]; error?: string }> {
+): Promise<{ appearances: Candidate[]; error?: string; fromCache?: boolean }> {
   if (!apiKey || !imageUrl || !/^https?:\/\//i.test(imageUrl)) {
     return { appearances: [], error: "SERP/Lens API Key ou URL pública ausente" };
   }
+  const cached = lensCache.get(imageUrl);
+  if (cached) return { appearances: cached, fromCache: true };
 
   const endpoint = `https://serpapi.com/search.json?engine=google_lens&url=${encodeURIComponent(imageUrl)}&api_key=${apiKey}`;
 
@@ -161,10 +217,12 @@ async function querySerpLens(
           url: item.link,
           title: item.title || item.source || "Google Lens Visual Match",
           matchType: "visually_similar",
+          source: "google_lens",
         });
       }
     }
 
+    lensCache.set(imageUrl, list);
     return { appearances: list };
   } catch (err: any) {
     return { appearances: [], error: String(err?.message || err) };
@@ -178,59 +236,140 @@ export async function trackAppearancesAcrossWeb(
   target: ReverseSearchTarget,
   options: {
     knownUrls?: string[];
+    userProvidedUrls?: string[];
     googleVisionKey?: string;
     serpApiKey?: string;
+    /** Contato enviado no User-Agent da Wikimedia (NEXUS_CONTACT) */
+    contact?: string;
     fetchFn?: typeof fetch;
   } = {}
 ): Promise<ReverseTrackingResult> {
   const fetchFn = options.fetchFn || fetch;
   const unavailable: UnverifiedLimitation[] = [];
   const candidates = new Map<string, Candidate>();
+  let providerQuota: ProviderQuota | undefined;
+  const addCandidate = (c: Candidate) => {
+    if (!candidates.has(c.url)) candidates.set(c.url, c);
+  };
 
   // 1. Paginas de onde a midia foi capturada: contexto, nao aparicao encontrada
   if (Array.isArray(options.knownUrls)) {
     for (const u of options.knownUrls) {
       const url = typeof u === "string" ? u.trim() : "";
       if (url && /^https?:\/\//i.test(url)) {
-        candidates.set(url, { url, title: "Página de origem da captura", matchType: "source_page" });
+        candidates.set(url, { url, title: "Página de origem da captura", matchType: "source_page", source: "source_page" });
       }
     }
   }
 
-  // 2. Google Cloud Vision Web Detection
+  // 2. Wikimedia Commons: arquivo com o mesmo SHA-1 (gratuito, sem chave)
+  if (target.type === "image" && target.imageBuffer) {
+    const commons = await lookupCommonsBySha1(target.imageBuffer, { fetchFn, contact: options.contact });
+    if (commons.status === "error") {
+      unavailable.push({ field: "wikimedia_commons", reason: commons.error });
+    } else if (commons.status === "found") {
+      const { match } = commons;
+      addCandidate({
+        url: match.descriptionUrl,
+        title: `Wikimedia Commons: ${match.fileName}${match.uploader ? ` (enviado por ${match.uploader})` : ""}`,
+        matchType: "exact_image",
+        source: "wikimedia_commons",
+        knownDate: match.firstUploadedAt,
+        knownDateConfidence: match.firstUploadedAt ? "commons_upload" : undefined,
+      });
+      for (const usage of match.usages) {
+        addCandidate({
+          url: usage.url,
+          title: `${usage.title} (${usage.wiki})`,
+          matchType: "exact_image",
+          source: "wikimedia_commons",
+        });
+      }
+      if (match.moreUsagesAvailable) {
+        unavailable.push({
+          field: "wikimedia_commons_usage",
+          reason: `O arquivo é usado em mais artigos do que os ${match.usages.length} listados; veja a página do arquivo no Commons`,
+        });
+      }
+    }
+  }
+
+  // 3. Google Cloud Vision Web Detection
   if (target.type === "image" && target.imageBuffer) {
     if (options.googleVisionKey) {
       const visionResult = await queryGoogleVisionWebDetection(target.imageBuffer, options.googleVisionKey, fetchFn);
       if (visionResult.error) {
         unavailable.push({ field: "google_vision", reason: visionResult.error });
       } else {
-        for (const app of visionResult.appearances) {
-          if (!candidates.has(app.url)) candidates.set(app.url, app);
-        }
+        visionResult.appearances.forEach(addCandidate);
       }
     } else {
-      unavailable.push({ field: "google_vision", reason: "GOOGLE_VISION_API_KEY nao configurada em .env.local" });
+      unavailable.push({ field: "google_vision", reason: "GOOGLE_VISION_API_KEY nao configurada em .env.local (opcional; exige conta de faturamento)" });
     }
   }
 
-  // 3. Google Lens via SERP API
+  // 4. Google Lens via SerpApi (plano gratuito): cota antes da busca, cache por URL
   if (target.type === "image" && target.imageUrl) {
     if (options.serpApiKey) {
-      const lensResult = await querySerpLens(target.imageUrl, options.serpApiKey, fetchFn);
-      if (lensResult.error) {
-        unavailable.push({ field: "google_lens", reason: lensResult.error });
+      const isCached = lensCache.has(target.imageUrl);
+      if (!isCached) providerQuota = await querySerpApiQuota(options.serpApiKey, fetchFn);
+      if (!isCached && providerQuota?.checked && providerQuota.searchesLeft === 0) {
+        unavailable.push({
+          field: "google_lens",
+          reason: `Cota gratuita do SerpApi esgotada${providerQuota.renewalDate ? ` (renova em ${providerQuota.renewalDate})` : ""}`,
+        });
       } else {
-        for (const app of lensResult.appearances) {
-          if (!candidates.has(app.url)) candidates.set(app.url, app);
+        const lensResult = await querySerpLens(target.imageUrl, options.serpApiKey, fetchFn);
+        if (lensResult.error) {
+          unavailable.push({ field: "google_lens", reason: lensResult.error });
+        } else {
+          lensResult.appearances.forEach(addCandidate);
         }
       }
     } else {
-      unavailable.push({ field: "google_lens", reason: "SERPAPI_KEY nao configurada em .env.local" });
+      unavailable.push({ field: "google_lens", reason: "SERPAPI_KEY nao configurada em .env.local (plano gratuito: 250 buscas/mes, sem cartao)" });
     }
   }
 
-  const targets = Array.from(candidates.values()).slice(0, 10);
-  const appearances: WebAppearance[] = [];
+  // 5. Paginas que o usuario encontrou na busca manual (TinEye, Lens, Yandex, Bing)
+  if (Array.isArray(options.userProvidedUrls)) {
+    for (const u of options.userProvidedUrls.slice(0, MAX_USER_PROVIDED_URLS)) {
+      const url = typeof u === "string" ? u.trim() : "";
+      if (url && /^https?:\/\//i.test(url)) {
+        addCandidate({ url, title: "Página informada pelo usuário", matchType: "mention", source: "user_provided" });
+      }
+    }
+  }
+
+  // Artigos que usam o arquivo do Commons: a data do artigo nao prova quando a imagem entrou nele
+  // (audit/research/01 §4), entao entram sem data e sem raspagem/Internet Archive.
+  const allCandidates = Array.from(candidates.values());
+  const commonsUsages = allCandidates.filter((c) => c.source === "wikimedia_commons" && !c.knownDate);
+  const enrichable = allCandidates.filter((c) => !(c.source === "wikimedia_commons" && !c.knownDate));
+  const targets = enrichable.slice(0, MAX_ENRICHED_CANDIDATES);
+  if (enrichable.length > targets.length) {
+    unavailable.push({
+      field: "enrichment_limit",
+      reason: `${enrichable.length - targets.length} página(s) encontrada(s) não foram enriquecidas com data e Internet Archive (limite de ${MAX_ENRICHED_CANDIDATES} por consulta)`,
+    });
+  }
+  const appearances: WebAppearance[] = commonsUsages.map((c, idx) => {
+    const domain = safeHostname(c.url) || "wikipedia";
+    return {
+      id: `app-${crypto.randomBytes(4).toString("hex")}`,
+      order: idx + 1,
+      url: c.url,
+      title: c.title,
+      domain,
+      dateConfidence: "indeterminate",
+      platform: domain,
+      matchType: c.matchType,
+      relevanceScore: RELEVANCE_BY_MATCH[c.matchType] ?? 0.5,
+      summaryExcerpt: "Artigo que usa o arquivo idêntico do Wikimedia Commons (a data em que a imagem entrou no artigo não é verificada)",
+      verifiedStatus: "unverified",
+      source: c.source,
+    };
+  });
   let proof: ProvenanceProof | undefined;
 
   const considerProof = (date: string | undefined, sourceUrl: string, confidence: DateConfidenceLevel, source: string) => {
@@ -246,7 +385,7 @@ export async function trackAppearancesAcrossWeb(
     }
   };
 
-  // 4. Captura do PROPRIO ativo no Internet Archive: unica data que prova existencia do arquivo
+  // 6. Captura do PROPRIO ativo no Internet Archive: unica data que prova existencia do arquivo
   if (target.imageUrl && /^https?:\/\//i.test(target.imageUrl)) {
     const assetArchive = await queryEarliestArchiveSnapshot(target.imageUrl, fetchFn, 5000);
     if (assetArchive.hasSnapshot && assetArchive.earliestRecord) {
@@ -261,7 +400,7 @@ export async function trackAppearancesAcrossWeb(
     }
   }
 
-  // 5. Enriquecimento forense de cada URL
+  // 7. Enriquecimento forense de cada URL
   for (let i = 0; i < targets.length; i++) {
     const candidate = targets[i];
     const scraped = await scrapeForensicSource(candidate.url, fetchFn, 6000);
@@ -271,6 +410,13 @@ export async function trackAppearancesAcrossWeb(
     let effectiveConfidence: DateConfidenceLevel = scraped.dateConfidence;
     let dateSource = scraped.dateSource || candidate.url;
     let archiveSnapshotUrl: string | undefined;
+
+    // Data conhecida pela propria fonte (envio ao Commons) vale mais que a raspagem da pagina do arquivo
+    if (candidate.knownDate && candidate.knownDateConfidence) {
+      effectiveDate = candidate.knownDate;
+      effectiveConfidence = candidate.knownDateConfidence;
+      dateSource = candidate.url;
+    }
 
     if (archiveResult.hasSnapshot && archiveResult.earliestRecord) {
       archiveSnapshotUrl = archiveResult.earliestRecord.archiveSnapshotUrl;
@@ -290,12 +436,12 @@ export async function trackAppearancesAcrossWeb(
       relevanceScore = Math.min(1.0, relevanceScore + 0.05);
     }
 
-    const domain = scraped.domain || "web";
+    const domain = scraped.domain || safeHostname(candidate.url) || "web";
     appearances.push({
       id: `app-${crypto.randomBytes(4).toString("hex")}`,
       order: i + 1,
       url: candidate.url,
-      title: scraped.title || candidate.title || domain,
+      title: candidate.source === "wikimedia_commons" ? candidate.title : scraped.title || candidate.title || domain,
       domain,
       datePublished: effectiveDate,
       dateConfidence: effectiveConfidence,
@@ -307,6 +453,7 @@ export async function trackAppearancesAcrossWeb(
       verifiedStatus: scraped.httpStatus === 200 ? "accessible_200" : scraped.status === "failed" ? "failed" : "unverified",
       httpStatus: scraped.httpStatus,
       archiveSnapshotUrl,
+      source: candidate.source,
     });
 
     // A pagina de captura nao entra no calculo de "data mais antiga" do ativo
@@ -315,5 +462,13 @@ export async function trackAppearancesAcrossWeb(
     }
   }
 
-  return { appearances, unavailable, provenanceProof: proof };
+  return { appearances, unavailable, provenanceProof: proof, providerQuota };
+}
+
+function safeHostname(url: string): string | undefined {
+  try {
+    return new URL(url).hostname.replace(/^www\./, "");
+  } catch {
+    return undefined;
+  }
 }

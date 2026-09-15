@@ -11,8 +11,20 @@ export const DATE_CONFIDENCE_LABELS: Record<DateConfidenceLevel, string> = {
   server_reported_modified: 'Última modificação informada pelo servidor (não é data de publicação)',
   verified_metadata: 'Metadado da página',
   serp_estimate: 'Estimativa do buscador',
+  commons_upload: 'Enviado ao Wikimedia Commons (prova o envio deste arquivo, não a criação da imagem)',
   indeterminate: 'Sem data comprovável',
 };
+
+export const APPEARANCE_SOURCE_LABELS: Record<string, string> = {
+  wikimedia_commons: 'Wikimedia Commons (arquivo idêntico)',
+  google_lens: 'Google Lens via SerpApi',
+  google_vision: 'Google Cloud Vision',
+  user_provided: 'Informada pelo usuário',
+  source_page: 'Página da captura',
+};
+
+export const appearanceSourceLabel = (source?: string): string =>
+  (source && APPEARANCE_SOURCE_LABELS[source]) || '';
 
 export const MATCH_TYPE_LABELS: Record<AppearanceMatchType, string> = {
   source_page: 'Página de onde a mídia foi capturada (não é aparição externa)',

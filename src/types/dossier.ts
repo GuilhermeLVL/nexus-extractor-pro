@@ -189,6 +189,7 @@ export type DateConfidenceLevel =
   | "server_reported_modified" // HTTP Last-Modified / og:updated_time: modificacao, nao publicacao
   | "verified_metadata"        // Legado: metadado de pagina sem distincao de origem
   | "serp_estimate"            // Snippet de buscador com data de indexacao
+  | "commons_upload"           // Envio do arquivo identico ao Wikimedia Commons (nao prova a criacao da imagem)
   | "indeterminate";           // Nao verificada / privada / desconhecida
 
 export type AppearanceMatchType =
@@ -229,6 +230,26 @@ export interface ProvenanceOrigin {
   verificationProof: string;
 }
 
+export type AppearanceSource = "wikimedia_commons" | "google_lens" | "google_vision" | "user_provided" | "source_page";
+
+/** Links para o usuario abrir a busca reversa no proprio navegador (uso manual permitido). */
+export interface ManualSearchLinks {
+  googleLens: string;
+  tineye: string;
+  yandex: string;
+  bingVisual: string;
+}
+
+/** Cota do plano gratuito do SerpApi (Account API, nao consome busca). */
+export interface ProviderQuota {
+  provider: "serpapi";
+  searchesLeft?: number;
+  searchesPerMonth?: number;
+  renewalDate?: string;
+  checked: boolean;
+  reason?: string;
+}
+
 export interface WebAppearance {
   id: string;
   order: number;
@@ -245,6 +266,8 @@ export interface WebAppearance {
   verifiedStatus: "accessible_200" | "failed" | "unverified";
   httpStatus?: number;
   archiveSnapshotUrl?: string;
+  /** Quem encontrou a aparicao (wikimedia_commons, google_lens, google_vision, user_provided, source_page) */
+  source?: AppearanceSource;
 }
 
 export interface TimelineEvent {
@@ -293,6 +316,9 @@ export interface NexusDossierV2 {
   webAppearances: WebAppearance[];
   knowledgeGraph: KnowledgeGraph;
   unverifiedOrUnavailable: UnverifiedLimitation[];
+  /** Busca manual no navegador do usuario (TinEye, Lens, Yandex, Bing) */
+  manualSearchLinks?: ManualSearchLinks;
+  providerQuota?: ProviderQuota;
   markdownExecutiveReport: string;
   stats: {
     totalAppearancesFound: number;

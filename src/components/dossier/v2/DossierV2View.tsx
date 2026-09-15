@@ -3,17 +3,25 @@
  * Usada pela aba Busca Reversa e pela aba Dossie do modal e pelo painel lateral
  * (openspec/changes/dossier-v2-completion). A ordenacao roda no cliente com o mesmo
  * servico puro do servidor (dossierRankingService).
+ * Busca manual e cota gratuita: openspec/changes/free-provenance-providers.
  */
 import React, { useMemo, useState } from 'react';
-import { Archive, ArrowUpDown, ArrowUpRight, Calendar, Copy } from 'lucide-react';
+import { Archive, ArrowUpDown, ArrowUpRight, Calendar, Copy, Search } from 'lucide-react';
 import type { NexusDossierV2, SortCriteria } from '../../../types/dossier';
 import { sortWebAppearances } from '../../../services/dossier/dossierRankingService';
-import { dateConfidenceLabel, isExternalAppearance, matchTypeLabel } from '../../../services/dossier/dossierLabels';
+import { appearanceSourceLabel, dateConfidenceLabel, isExternalAppearance, matchTypeLabel } from '../../../services/dossier/dossierLabels';
 
 const SORT_LABELS: Record<SortCriteria, string> = {
   chronological_asc: 'Mais antiga',
   chronological_desc: 'Mais recente',
   relevance_desc: 'Relevância',
+};
+
+const MANUAL_SEARCH_LABELS: Record<string, string> = {
+  googleLens: 'Google Lens',
+  tineye: 'TinEye',
+  yandex: 'Yandex',
+  bingVisual: 'Bing',
 };
 
 const formatDate = (iso?: string) => (iso ? new Date(iso).toISOString().split('T')[0] : '');
@@ -34,6 +42,7 @@ export const DossierV2View: React.FC<DossierV2ViewProps> = ({ dossier, onCopied,
   const externalCount = dossier.webAppearances.filter(isExternalAppearance).length;
   const hasSourcePage = dossier.webAppearances.some((a) => !isExternalAppearance(a));
   const origin = dossier.originProvenance;
+  const quota = dossier.providerQuota;
 
   const copyMarkdown = async () => {
     try {
@@ -139,6 +148,11 @@ export const DossierV2View: React.FC<DossierV2ViewProps> = ({ dossier, onCopied,
                   </span>
                 </div>
                 <ul className="list-disc pl-4 text-[11px] text-zinc-400 space-y-0.5">
+                  {app.source && app.source !== 'source_page' && (
+                    <li data-testid="v2-appearance-source" data-source={app.source}>
+                      Encontrada por: {appearanceSourceLabel(app.source)}
+                    </li>
+                  )}
                   <li>Domínio: {app.domain}</li>
                   {app.datePublished && (
                     <li>
@@ -161,6 +175,39 @@ export const DossierV2View: React.FC<DossierV2ViewProps> = ({ dossier, onCopied,
           </ul>
         )}
       </section>
+
+      {/* Busca manual no navegador do usuario (uso gratuito permitido a pessoas) */}
+      {dossier.manualSearchLinks && (
+        <section className="p-3 rounded-lg bg-zinc-950 border border-zinc-800 space-y-2" aria-label="Busca manual" data-testid="v2-manual-search">
+          <span className="font-bold text-zinc-50 flex items-center gap-1.5">
+            <Search className="w-3.5 h-3.5 text-zinc-300" aria-hidden="true" /> Buscar em outros buscadores
+          </span>
+          <p className="text-[11px] text-zinc-400">
+            Abre a busca reversa no seu navegador. O Nexus não lê esses resultados; cole as páginas encontradas no campo "Páginas que você encontrou" para incluí-las no dossiê.
+          </p>
+          <div className="flex flex-wrap gap-1.5">
+            {Object.entries(dossier.manualSearchLinks).map(([key, href]) => (
+              <a
+                key={key}
+                href={href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="px-2 py-1 rounded bg-zinc-900 border border-zinc-700 text-[11px] text-zinc-100 hover:bg-zinc-800 inline-flex items-center gap-1"
+              >
+                {MANUAL_SEARCH_LABELS[key] || key} <ArrowUpRight className="w-3 h-3" aria-hidden="true" />
+              </a>
+            ))}
+          </div>
+        </section>
+      )}
+
+      {quota && (
+        <p className="text-[11px] text-zinc-400" data-testid="v2-provider-quota">
+          {quota.checked && typeof quota.searchesLeft === 'number'
+            ? `SerpApi (Google Lens): ${quota.searchesLeft} busca(s) gratuita(s) restante(s) neste mês${quota.renewalDate ? `, renova em ${quota.renewalDate}` : ''}.`
+            : `Cota do SerpApi não verificada${quota.reason ? `: ${quota.reason}` : ''}.`}
+        </p>
+      )}
 
       {dossier.unverifiedOrUnavailable.length > 0 && (
         <section className="p-3 rounded-lg bg-zinc-950 border border-zinc-800 space-y-1" aria-label="Fontes indisponíveis">

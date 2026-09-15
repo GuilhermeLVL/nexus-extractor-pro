@@ -17,6 +17,13 @@ Sem chave o app continua funcionando, mas:
 
 Nenhuma rota devolve dados simulados quando a IA falha.
 
+### Aparicoes da imagem em outros sites (gratuito)
+
+- **Wikimedia Commons** (sempre ativo, sem chave): acha o arquivo identico pelo SHA-1, a data de envio ao Commons e os artigos das wikis que usam a imagem. Defina `NEXUS_CONTACT` (site ou e-mail) para o User-Agent exigido pela Wikimedia.
+- **Google Lens via SerpApi** (opcional): crie uma conta gratuita em serpapi.com (250 buscas/mes, sem cartao) e defina `SERPAPI_KEY`. O Nexus consulta a cota antes de buscar e reaproveita o resultado da mesma imagem.
+- **Busca manual:** o dossie traz links para Google Lens, TinEye, Yandex e Bing no seu navegador. Cole as paginas encontradas no campo "Paginas que voce encontrou" do painel de proveniencia; elas entram no dossie marcadas como "Informada pelo usuario".
+- **Google Cloud Vision** (`GOOGLE_VISION_API_KEY`) continua opcional: 1.000 unidades/mes gratis, mas exige conta de faturamento com cartao.
+
 ## Extensao
 
 1. `npm run build:extension`

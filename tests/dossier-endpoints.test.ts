@@ -138,6 +138,111 @@ async function run() {
     await server.close();
   }
 
+  // Provedores gratuitos (openspec/changes/free-provenance-providers) com fetch roteado por URL
+  const PAGE_HTML = '<html><head><title>Pagina de teste</title></head><body><p>Texto.</p></body></html>';
+  const scripted = (routes: Array<[RegExp, (url: string) => any]>, calls: string[]) =>
+    (async (url: any) => {
+      const u = String(url);
+      calls.push(u);
+      const route = routes.find(([re]) => re.test(u));
+      if (!route) throw new Error(`rota nao simulada: ${u}`);
+      const body = route[1](u);
+      if (typeof body === 'string') return new Response(body, { status: 200, headers: { 'content-type': 'text/html' } });
+      return new Response(JSON.stringify(body), { status: 200, headers: { 'content-type': 'application/json' } });
+    }) as unknown as typeof fetch;
+  const startWith = async (fetchFn: typeof fetch, env: Record<string, string>) => {
+    const app = createApp({ fetchFn, wikiFetch: offlineFetch, resolveAi: noAi, env });
+    const listener = app.listen(0, '127.0.0.1');
+    await new Promise<void>((r) => listener.once('listening', () => r()));
+    const { port } = listener.address() as AddressInfo;
+    return {
+      close: () => new Promise<void>((resolve) => { listener.closeAllConnections?.(); listener.close(() => resolve()); }),
+      post: async (route: string, body: unknown) => {
+        const res = await realFetch(`http://127.0.0.1:${port}${route}`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+        return { status: res.status, json: (await res.json()) as any };
+      },
+    };
+  };
+  const EXPECTED_SHA1 = crypto.createHash('sha1').update(Buffer.from(PNG_BASE64, 'base64')).digest('hex');
+
+  console.log('\n[dossier-endpoints] Wikimedia Commons + URLs do usuario');
+  {
+    const calls: string[] = [];
+    const fetchFn = scripted(
+      [
+        [/list=allimages/, () => ({ query: { allimages: [{ name: 'Pixel_teste.png', descriptionurl: 'https://commons.wikimedia.org/wiki/File:Pixel_teste.png', timestamp: '2020-01-01T00:00:00Z' }] } })],
+        [/prop=globalusage/, () => ({ query: { pages: [{ imageinfo: [{ timestamp: '2015-03-04T05:06:07Z', user: 'Autor' }], globalusage: [{ wiki: 'pt.wikipedia.org', title: 'Pixel', url: 'https://pt.wikipedia.org/wiki/Pixel' }] }] } })],
+        [/web\.archive\.org\/cdx/, () => []],
+        // Artigo declara data MAIS ANTIGA que o envio: nao pode virar data do ativo
+        [/^https:\/\/pt\.wikipedia\.org/, () => '<html><head><meta property="article:published_time" content="2001-01-01T00:00:00Z"><title>Pixel</title></head><body>x</body></html>'],
+        [/^https:\/\/(commons\.wikimedia\.org\/wiki|blog\.exemplo\.test)/, () => PAGE_HTML],
+      ],
+      calls
+    );
+    const srv = await startWith(fetchFn, { NEXUS_CONTACT: 'contato@exemplo.test' });
+    const r = await srv.post('/api/dossier/track', { imageUrl: DATA_URL, userProvidedUrls: ['https://blog.exemplo.test/post', 'javascript:alert(1)'] });
+    const d = r.json.dossier;
+    const apps: any[] = d?.webAppearances || [];
+    const commonsFile = apps.find((a) => a.url === 'https://commons.wikimedia.org/wiki/File:Pixel_teste.png');
+    check('commons: consulta pelo SHA-1 dos bytes', calls.some((u) => u.includes(`aisha1=${EXPECTED_SHA1}`)));
+    check('commons: pagina do arquivo como exact_image', commonsFile?.matchType === 'exact_image' && commonsFile?.source === 'wikimedia_commons', JSON.stringify(commonsFile));
+    check('commons: data do envio original rotulada commons_upload', commonsFile?.datePublished === '2015-03-04T05:06:07Z' && commonsFile?.dateConfidence === 'commons_upload');
+    const usage = apps.find((a) => a.url === 'https://pt.wikipedia.org/wiki/Pixel');
+    check('commons: artigo que usa o arquivo listado', usage?.source === 'wikimedia_commons');
+    check('commons: artigo sem data (data do artigo nao prova a imagem)', usage && !usage.datePublished && usage.dateConfidence === 'indeterminate', JSON.stringify(usage));
+    check('commons: artigo nao e raspado', !calls.some((u) => u.startsWith('https://pt.wikipedia.org')));
+    check('commons: origem = envio ao Commons (nao a data declarada do artigo)', d?.originProvenance?.dateConfidenceLevel === 'commons_upload' && String(d?.originProvenance?.earliestDetectedDate).startsWith('2015-03-04'), JSON.stringify(d?.originProvenance));
+    check('usuario: URL informada marcada user_provided', apps.some((a) => a.url === 'https://blog.exemplo.test/post' && a.source === 'user_provided'));
+    check('usuario: esquema nao http ignorado', !apps.some((a) => String(a.url).startsWith('javascript:')));
+    check('busca manual: links do TinEye e Lens ausentes para data: URL', d?.manualSearchLinks === undefined);
+    check('sem chave SerpApi: nenhuma chamada ao serpapi.com', !calls.some((u) => u.includes('serpapi.com')));
+    await srv.close();
+  }
+
+  console.log('\n[dossier-endpoints] SerpApi gratuito (cota e cache)');
+  {
+    // imagem em dominio .invalid: o download falha sem rede; o Lens so precisa da URL publica
+    const IMG = 'https://imagem.invalid/foto.jpg';
+    const callsZero: string[] = [];
+    const zero = scripted(
+      [
+        [/serpapi\.com\/account\.json/, () => ({ total_searches_left: 0, searches_per_month: 250, plan_renewal_date: '2026-10-01' })],
+        [/serpapi\.com\/search\.json/, () => ({ visual_matches: [] })],
+        [/web\.archive\.org\/cdx/, () => []],
+      ],
+      callsZero
+    );
+    const srv0 = await startWith(zero, { SERPAPI_KEY: 'chave-teste' });
+    const r0 = await srv0.post('/api/dossier/track', { imageUrl: IMG });
+    const d0 = r0.json.dossier;
+    check('cota 0: limitacao "esgotada" com data de renovacao', (d0?.unverifiedOrUnavailable || []).some((u: any) => u.field === 'google_lens' && /esgotada.*2026-10-01/.test(u.reason)), JSON.stringify(d0?.unverifiedOrUnavailable));
+    check('cota 0: nao chama a busca do Lens', !callsZero.some((u) => u.includes('search.json')));
+    check('cota 0: cota exposta no dossie', d0?.providerQuota?.searchesLeft === 0 && d0?.providerQuota?.checked === true);
+    check('busca manual: links para URL publica', /tineye\.com\/search/.test(d0?.manualSearchLinks?.tineye || '') && /lens\.google\.com/.test(d0?.manualSearchLinks?.googleLens || ''));
+    await srv0.close();
+
+    const callsLeft: string[] = [];
+    const left = scripted(
+      [
+        [/serpapi\.com\/account\.json/, () => ({ total_searches_left: 42 })],
+        [/serpapi\.com\/search\.json/, () => ({ visual_matches: [{ link: 'https://noticia.exemplo.test/materia', title: 'Materia' }] })],
+        [/web\.archive\.org\/cdx/, () => []],
+        [/noticia\.exemplo\.test/, () => PAGE_HTML],
+      ],
+      callsLeft
+    );
+    const srv1 = await startWith(left, { SERPAPI_KEY: 'chave-teste' });
+    const r1 = await srv1.post('/api/dossier/track', { imageUrl: IMG });
+    const r2 = await srv1.post('/api/dossier/track', { imageUrl: IMG });
+    const searches = callsLeft.filter((u) => u.includes('search.json')).length;
+    const accounts = callsLeft.filter((u) => u.includes('account.json')).length;
+    check('cota 42: aparicao do Lens rotulada google_lens', (r1.json.dossier?.webAppearances || []).some((a: any) => a.source === 'google_lens' && a.url === 'https://noticia.exemplo.test/materia'));
+    check('cache: segunda consulta da mesma imagem nao gasta busca', searches === 1, `buscas=${searches}`);
+    check('cache: segunda consulta nao consulta a cota de novo', accounts === 1, `account=${accounts}`);
+    check('cache: segunda consulta devolve a mesma aparicao', (r2.json.dossier?.webAppearances || []).some((a: any) => a.source === 'google_lens'));
+    await srv1.close();
+  }
+
   // Todo acesso externo passou pelo fetch injetado (que falha de proposito): nada saiu para a rede
   console.log(`  (tentativas de rede interceptadas pelo fetch do teste: ${networkCalls.length})`);
   console.log(`RESULTADO: ${passed} passaram, ${failed} falharam`);

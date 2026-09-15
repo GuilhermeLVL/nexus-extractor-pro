@@ -19,6 +19,8 @@ import {
   UnverifiedLimitation,
   SortCriteria,
   DateConfidenceLevel,
+  ManualSearchLinks,
+  ProviderQuota,
 } from "../../types/dossier";
 import { sortWebAppearances, sortTimelineEvents } from "./dossierRankingService";
 import { dateConfidenceLabel, matchTypeLabel, isExternalAppearance } from "./dossierLabels";
@@ -35,6 +37,8 @@ export interface SynthesizeDossierParams {
   };
   sortCriteria?: SortCriteria;
   durationMs: number;
+  manualSearchLinks?: ManualSearchLinks;
+  providerQuota?: ProviderQuota;
 }
 
 const ARCHIVE_LEVELS: DateConfidenceLevel[] = ["verified_archive", "archive_page_snapshot"];
@@ -185,7 +189,7 @@ function generateMarkdownReport(
  * Sintetiza o dossiê final em conformidade estrita com o schema NexusDossierV2.
  */
 export function synthesizeNexusDossierV2(params: SynthesizeDossierParams): NexusDossierV2 {
-  const { target, appearances, unavailable, provenanceProof, sortCriteria = "chronological_asc", durationMs } = params;
+  const { target, appearances, unavailable, provenanceProof, sortCriteria = "chronological_asc", durationMs, manualSearchLinks, providerQuota } = params;
 
   // 1. Aplica a ordenação selecionada
   const sortedAppearances = sortWebAppearances(appearances, sortCriteria);
@@ -258,6 +262,8 @@ export function synthesizeNexusDossierV2(params: SynthesizeDossierParams): Nexus
     webAppearances: sortedAppearances,
     knowledgeGraph,
     unverifiedOrUnavailable: unavailable,
+    ...(manualSearchLinks ? { manualSearchLinks } : {}),
+    ...(providerQuota ? { providerQuota } : {}),
     markdownExecutiveReport,
     stats: {
       totalAppearancesFound: external.length,

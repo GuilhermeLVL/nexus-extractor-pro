@@ -140,6 +140,8 @@ export const DossierSidePanel: React.FC<DossierSidePanelProps> = ({ onClose, isS
   const [provenanceBusy, setProvenanceBusy] = useState<boolean>(false);
   const [provenanceError, setProvenanceError] = useState<string | null>(null);
   const [provenanceImageIndex, setProvenanceImageIndex] = useState<number>(-1);
+  // Paginas achadas pelo usuario na busca manual (TinEye, Lens, Yandex, Bing), uma por linha
+  const [userFoundUrls, setUserFoundUrls] = useState<string>('');
 
   const handleTrackProvenance = async () => {
     if (privacyLocalOnly || !currentCapture) return;
@@ -158,6 +160,11 @@ export const DossierSidePanel: React.FC<DossierSidePanelProps> = ({ onClose, isS
           title: image?.alt || currentCapture.title,
           sourceUrl: pageUrl,
           knownUrls: pageUrl ? [pageUrl] : [],
+          userProvidedUrls: userFoundUrls
+            .split(/\s+/)
+            .map((u) => u.trim())
+            .filter((u) => /^https?:\/\//i.test(u))
+            .slice(0, 20),
         }),
       });
       if (!res.ok) {
@@ -1074,6 +1081,17 @@ ${currentCapture.content.slice(0, 10000)}
                         </option>
                       ))}
                     </select>
+                  </label>
+                  <label className="block text-[11px] text-zinc-400">
+                    Páginas que você encontrou (opcional, uma por linha)
+                    <textarea
+                      value={userFoundUrls}
+                      onChange={(e) => setUserFoundUrls(e.target.value)}
+                      rows={2}
+                      placeholder="https://... (ex.: resultados do TinEye ou Google Lens)"
+                      data-testid="provenance-user-urls"
+                      className="mt-1 w-full bg-zinc-900 border border-zinc-700 rounded px-2 py-1 text-[11px] text-zinc-100 placeholder:text-zinc-500"
+                    />
                   </label>
                   <button
                     type="button"
