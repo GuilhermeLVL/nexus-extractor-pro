@@ -39,6 +39,32 @@ Status alterados em relação às tabelas abaixo, que preservam o estado auditad
 | RNF-02 proxy aberto / bind 0.0.0.0 | real, alta | V | sondas ao vivo 400/415 e LAN recusada |
 | Acessibilidade da landing | 93 | 98 | `audit/evidence/lighthouse-after/` |
 
+## Atualização da entrega do núcleo (2026-09-15, commits 0673092 a 87f56e7)
+
+Evidências: `audit/reports/19-entrega-nucleo-completo-2026-09-15.md`, `audit/evidence/e2e/*.json`, changes `dossier-v2-completion`, `capture-frames-and-extension-ux`, `creator-and-dev-tools`, `video-hud-reliability`, `ui-tokens-and-honesty`.
+
+| Requisito | Antes | Agora | Evidência |
+|---|---|---|---|
+| C4 iframes de outra origem | P | V | `test:e2e-frames` 8/8; injeção `all_frames` sem dock em subframes |
+| RF-USR-02 ZIP / RNF-01 offscreen | P | V (sem offscreen) | ZIP no dock verificado; caminho offscreen morto removido e declarado |
+| RF-USR-03 WebP→PNG/JPG no lote | P | V | `test:e2e-creator` 5/5 (assinatura PNG, manifesto `image/png`) |
+| Exportação CSV | U | V | `tests/csv-export.test.ts` 11/11 (escape de fórmula) |
+| Dossiê v2 em `/api/dossier/generate` | P | V | `tests/dossier-endpoints.test.ts` 22/22 |
+| Timeline v2 no painel lateral (5.1) | M | V | `test:e2e-ui` checks 3 e 4 |
+| Limitações no Lens | P | V | `test:e2e-ui` check 5 |
+| RF-DEV-02 CSS→Tailwind | P | V | estilos computados reais (`borderRadius 16px`) |
+| RF-DEV-04 data URI / `<picture>` | P | V | dimensões medidas, sem proporção fixa |
+| RF-ART-01 paleta + ASE/CSS vars | P | V | `tests/palette-export.test.ts` 25/25; HSL real |
+| RF-ART-04 transparência | P | V | verificação de pixels no Inspector (`test:e2e-ui` check 2) |
+| HUD de vídeo | U | V | `test:e2e-video` 7/7 |
+| Arrastar/redimensionar 320x400 | P | V | `test:e2e-frames` check 4 |
+| Alt+X com foco no dock | P | V | `test:e2e-frames` check 3 |
+| Inspector único | M | V | `OverlayProvider` (change `unify-overlays`) |
+| Sistema visual único (tokens) | P | V | `@theme` com 15 tokens; `tests/design-tokens.test.ts` 13/13 |
+| RNF-03 shadow DOM fechado | M | V | `test:e2e-lens` 4/4 |
+| Dependências (npm audit) | 2 moderadas | 0 | `npm audit` |
+| CA-04 IA com chave, CA-06 SUS | não medido | não medido | sem `GEMINI_API_KEY`; sem usuários |
+
 ## Captura e extração
 
 | Requisito | Fonte | Status | Evidência |

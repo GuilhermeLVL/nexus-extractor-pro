@@ -3,14 +3,13 @@
 ## Purpose
 
 Ingerir e raspar URLs públicas de páginas onde a imagem ou ativo foi localizado, extraindo títulos canônicos, datas UTC, autores, parágrafos higienizados e comentários de usuários com timeout estrito de 7000ms e controle de concorrência.
-
 ## Requirements
 ### Requirement: Ingestão Resiliente e Web Scraping de Fontes Reversas
-O sistema SHALL ingerir URLs públicas de páginas onde a imagem ou ativo foi localizado, realizando raspagem de conteúdo assíncrona no backend (`POST /api/dossier/scrape-sources`) com timeout estrito de até 7000ms por requisição e controle de concorrência.
+O sistema SHALL ingerir URLs públicas de páginas onde a imagem ou ativo foi localizado, realizando raspagem de conteúdo assíncrona no backend (`POST /api/dossier/scrape-sources`) com timeout estrito de até 7000ms por requisição, controle de concorrência e extração de metadados forenses de publicação (`datePublished`, `Last-Modified`, Schema.org).
 
-#### Scenario: Raspagem de artigo e discussão em fórum ou Reddit
-- **WHEN** o usuário ou o motor de automação submete URLs de páginas externas (ex: Reddit, Wikipedia, blogs especializados)
-- **THEN** o sistema SHALL extrair o título canônico da página, data de publicação em formato UTC, nome do autor original, resumo dos parágrafos principais do artigo e lista de comentários de usuários estruturada com autor, corpo do texto e pontuação/upvotes.
+#### Scenario: Raspagem de artigo e discussão em fórum ou site de notícias
+- **WHEN** o usuário ou o motor de automação submete URLs de páginas externas
+- **THEN** o sistema SHALL extrair o título canônico da página, data de publicação em formato UTC e origem da data, nome do autor original, resumo dos parágrafos principais do artigo e lista de comentários de usuários estritamente reais, mantendo vazia a lista de comentários quando não houver seção de discussão.
 
 #### Scenario: Falha de conexão ou restrição de acesso a URL externa
 - **WHEN** uma das URLs fornecidas retorna erro HTTP (403, 404, 500) ou atinge o timeout de 7 segundos

@@ -28,9 +28,23 @@ IA local do navegador (Chrome/Edge Built-in AI: `LanguageModel`, `Summarizer`, `
 ## Testes
 
 - `npm run lint` — TypeScript
-- `npm test` — 7 suites unitarias e de integracao (sem rede)
+- `npm test` — suites unitarias e de integracao sem rede (inclui os endpoints do dossie via `createApp`, CSV, paleta `.ase`, controles de video e tokens de design)
 - `npm run test:e2e` — extensao real no Chromium do Playwright em sites publicos (requer `npm run build:extension` e `npm run dev`)
   - `E2E_SITES=pinterest,x` repete sites especificos; `E2E_ONLY=upload HEADED=1` testa so a busca reversa por upload com janela
+- Fixtures com a extensao real e paginas ficticias (sem rede externa; requerem `npm run build:extension`):
+
+| Comando | O que verifica |
+|---|---|
+| `npm run test:e2e-thumbs` | miniaturas do dock (srcset, hi-res, HLS, pixel de rastreamento) |
+| `npm run test:e2e-frames` | midias em iframes de outra origem, Alt+X com foco no dock, tamanho minimo, toggle do Dock |
+| `npm run test:e2e-creator` | ZIP com conversao WebP→PNG, `mimeType` no manifesto, estilos computados |
+| `npm run test:e2e-video` | HUD de video: quadro nativo, passo de quadro, boost seguro |
+| `npm run test:e2e-lens` | Lens com shadow DOM fechado (aberto so com a flag de teste `nexus_e2e`) |
+| `npm run test:e2e-ui` | Sniper, transparencia no Inspector, proveniencia no painel lateral, limitacoes do Lens (requer `npm run dev`) |
+
+Depois de alterar `src/` ou `extension/`, rode `npm run build:extension` e clique em "Recarregar" na extensao em `chrome://extensions`.
+
+Especificacoes e mudancas: `openspec/` (`openspec validate --all --strict`).
 
 ## Benchmarks (criterios de aceitacao do SPEC)
 
