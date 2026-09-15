@@ -1183,12 +1183,35 @@
     }
   }
 
+  // Descarta do mediaCache as entradas cujo elemento saiu do DOM (rolagem infinita: Instagram,
+  // Pinterest, feeds de noticias). Sem isso o Map cresce sem limite pela duracao da aba, ja que so era
+  // limpo por completo num re-scan manual (audit: investigacao de congelamento do navegador, 2026-09-15).
+  // Uma unica varredura (collectScanRoots + queryAllDeep) para todo o cache, nunca uma por item: cada
+  // chamada de findByNexusId refaz a varredura inteira do DOM, o que tornaria a "limpeza" mais cara que
+  // o vazamento que ela evita. So roda quando o cache ja passou de um tamanho que justifique o custo.
+  const MEDIA_CACHE_PRUNE_THRESHOLD = 300;
+  function pruneMediaCache() {
+    if (mediaCache.size < MEDIA_CACHE_PRUNE_THRESHOLD) return;
+    const roots = collectScanRoots();
+    const presentIds = new Set(queryAllDeep('[data-nexus-id]', roots).map((el) => el.getAttribute('data-nexus-id')));
+    let removed = 0;
+    for (const [key, item] of mediaCache) {
+      if (!item || !item.elementId) continue; // sem elementId: mantem (ex.: video de stream detectado por URL)
+      if (!presentIds.has(item.elementId)) {
+        mediaCache.delete(key);
+        removed++;
+      }
+    }
+    if (removed > 0) console.log(`[Nexus Extractor] Cache de mídias: ${removed} entrada(s) sem elemento na página removida(s).`);
+  }
+
   // MutationObserver for infinite scroll feeds (Scrolller, Instagram, Erome,   // 5. MutationObserver with intelligent debounce for SPAs
   let mutationTimeout = null;
   const observer = new MutationObserver(() => {
     if (isExtensionPaused || isExtensionDisabled) return;
     if (mutationTimeout) clearTimeout(mutationTimeout);
     mutationTimeout = setTimeout(() => {
+      pruneMediaCache();
       const newItems = scanPageDOM();
       if (newItems.length > 0) {
         postToDock('NEXUS_APPEND_MEDIA', { newItems });
