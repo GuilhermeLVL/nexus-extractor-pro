@@ -1,5 +1,5 @@
 {
-  "runAt": "2026-09-16T00:30:14.950Z",
+  "runAt": "2026-09-16T01:37:18.557Z",
   "checks": [
     [
       "1 botao \"Editar imagem\" abre o editor unificado",
@@ -11,6 +11,14 @@
     ],
     [
       "3 traço do pincel gera pixels nao transparentes no canvas de pintura",
+      true
+    ],
+    [
+      "3b ajuste local: pixel fora do traço continua colorido (quadrado azul)",
+      true
+    ],
+    [
+      "3c ajuste local: pixel dentro do traço fica bem mais proximo do cinza",
       true
     ],
     [
@@ -33,6 +41,8 @@
   "details": {
     "editButtonFound": true,
     "saturationValue": "80",
+    "maskedPixelSpread": 190,
+    "unmaskedBluePixelSpread": 255,
     "paintedPixels": 635,
     "cornerAlphaAfterRemoval": 0,
     "finalDims": {
@@ -43,6 +53,6 @@
       "width": 200,
       "height": 200
     },
-    "savedBytesLength": 2336
+    "savedBytesLength": 13127
   }
 }

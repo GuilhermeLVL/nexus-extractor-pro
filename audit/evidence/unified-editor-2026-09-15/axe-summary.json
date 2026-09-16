@@ -2,5 +2,6 @@
   "editor-adjust": [],
   "editor-crop": [],
   "editor-paint": [],
-  "editor-removebg": []
+  "editor-removebg": [],
+  "editor-adjust-local-mask": []
 }

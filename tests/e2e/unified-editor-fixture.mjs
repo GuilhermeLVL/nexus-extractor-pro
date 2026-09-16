@@ -119,6 +119,33 @@ async function main() {
     await page.waitForTimeout(400);
     details.saturationValue = await satSlider.inputValue().catch(() => null);
 
+    // 1b. Ajuste local (fase 2): adiciona Preto e branco só numa área pintada dentro do quadrado azul
+    // e confere que o pixel pintado fica quase cinza enquanto o pixel fora, ainda dentro do quadrado
+    // azul, continua colorido (a mascara localiza o efeito em vez de aplicar na imagem toda).
+    await editor.getByRole('button', { name: /Preto e branco/ }).click();
+    const grayscaleLayer = editor.getByTestId('adjust-layer-grayscale');
+    await grayscaleLayer.waitFor({ timeout: 5000 });
+    await grayscaleLayer.getByRole('button', { name: 'Só esta área' }).click();
+    await page.waitForTimeout(200);
+    const maskCanvas = editor.locator('canvas').nth(2);
+    const mBox = await maskCanvas.boundingBox();
+    // Traço dentro do quadrado azul (40..160 de 200), bem afastado do ponto de amostra "fora".
+    await page.mouse.move(mBox.x + mBox.width * 0.4, mBox.y + mBox.height * 0.4);
+    await page.mouse.down();
+    await page.mouse.move(mBox.x + mBox.width * 0.55, mBox.y + mBox.height * 0.55, { steps: 5 });
+    await page.mouse.up();
+    await page.waitForTimeout(400);
+    const previewCanvasEarly = editor.locator('canvas').nth(0);
+    const spread = async (x, y) => previewCanvasEarly.evaluate(
+      (c, [px, py]) => {
+        const d = c.getContext('2d').getImageData(px, py, 1, 1).data;
+        return Math.max(d[0], d[1], d[2]) - Math.min(d[0], d[1], d[2]);
+      },
+      [x, y]
+    );
+    details.maskedPixelSpread = await spread(95, 95); // dentro do traço pintado
+    details.unmaskedBluePixelSpread = await spread(150, 150); // dentro do quadrado azul, fora do traço
+
     // 2. Cortar e converter: 1:1 (a fixture ja e 200x200, entao so confirma que o corte 1:1 funciona)
     await editor.getByRole('tab', { name: 'Cortar e converter', exact: true }).click();
     await editor.getByRole('button', { name: '1:1 Quadrado' }).click();
@@ -172,6 +199,8 @@ async function main() {
       ['1 botao "Editar imagem" abre o editor unificado', details.editButtonFound === true],
       ['2 slider de intensidade da Saturação aceita valor (nao e liga/desliga)', Number(details.saturationValue) >= 50],
       ['3 traço do pincel gera pixels nao transparentes no canvas de pintura', details.paintedPixels > 0],
+      ['3b ajuste local: pixel fora do traço continua colorido (quadrado azul)', details.unmaskedBluePixelSpread > 60],
+      ['3c ajuste local: pixel dentro do traço fica bem mais proximo do cinza', details.maskedPixelSpread < details.unmaskedBluePixelSpread * 0.75],
       ['4 remover fundo torna o canto (fundo branco da fixture) transparente', details.cornerAlphaAfterRemoval < 40],
       ['5 corte 1:1 resulta em canvas quadrado', details.finalDims.w === details.finalDims.h && details.finalDims.w > 0],
       ['6 salvar gera um PNG com as dimensoes do canvas final', details.savedFile.width === details.finalDims.w && details.savedFile.height === details.finalDims.h],

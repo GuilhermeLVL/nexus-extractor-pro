@@ -41,6 +41,10 @@ Fonte única dos nomes, textos e ícones da interface do Nexus (extensão, pain�
 | Seção de proporção, escala e formato de arquivo | Cortar e converter | Recorte automático (sozinho), Otimizar & Recortar |
 | Seção de pincel livre | Pintar | Desenho, Ferramentas de Desenho |
 | Seção que apaga o fundo sólido da imagem | Remover fundo | Magic Cutout, Tratativas Pro, Tratativas de Ativos Pro |
+| Aplicar um ajuste na imagem inteira | Toda a imagem | Global |
+| Aplicar um ajuste só numa área pintada com o pincel | Só esta área | Local, Máscara, Região |
+| Intensidade de cada passada do pincel de máscara (passadas repetidas se acumulam) | Fluxo | Opacidade, Força do pincel |
+| Dureza da borda da área pintada com o pincel de máscara | Pluma | Suavização, Feather |
 | Gerador de favicon/ícones/logo branco (tela separada da edição) | Ícones e logo | Tratativas de Ativos Pro |
 | Código HTML/CSS/base64 da mídia | Código da mídia | Dev Tools, Dev Inspector & Code Generator |
 | Cores principais da imagem | Paleta de cores | Paleta Cromática Dominante |
@@ -80,7 +84,8 @@ Um ícone por conceito, sempre o mesmo em todas as telas.
 | Procurar de novo | `RefreshCw` |
 | Encontrar repetidas | `CopyMinus` |
 | Remover fundo | `Eraser` |
-| Pintar | `Brush` |
+| Pintar / Só esta área (pincel de máscara) | `Brush` |
+| Toda a imagem (ajuste sem máscara) | `Image` |
 | Editar imagem | `Pencil` |
 | Ícones e logo | `Package` |
 | Código da mídia | `Code` |

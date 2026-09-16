@@ -1,19 +1,24 @@
 /**
  * Editar imagem: tela única que substitui ArtStudioModal (pintura), ArtConverterModal (corte/
  * formato/escala) e a aba "Remover fundo" do AssetTreatmentsModal — o usuário combina as quatro
- * operações antes de um único salvamento (openspec/changes/unified-media-editor-phase1).
+ * operações antes de um único salvamento (openspec/changes/unified-media-editor-phase1, e para
+ * ajuste local por máscara, unified-media-editor-phase2).
  *
- * Duas camadas de canvas empilhadas, nunca uma recompondo a outra:
- *  - `previewCanvasRef`: imagem original -> corte -> remoção de fundo -> pilha de ajustes
- *    (recalculada do zero a cada mudança; nunca regrava a imagem-fonte antes de salvar).
+ * Três camadas de canvas empilhadas, nunca uma recompondo a outra:
+ *  - `previewCanvasRef`: imagem original -> corte -> remoção de fundo -> pilha de ajustes, cada um
+ *    global ou só numa área pintada (recalculada do zero a cada mudança; nunca regrava a imagem-
+ *    fonte antes de salvar).
+ *  - `maskOverlayCanvasRef`: só um indicador visual (nunca exportado) da área pintada da máscara da
+ *    camada de ajuste selecionada; ativo só na seção Ajustar, com uma camada em "só esta área".
  *  - `paintCanvasRef`: traços do pincel, por cima, só recebe o mouse quando a seção Pintar está
  *    ativa. Trocar um ajuste nunca apaga o que foi pintado (o ArtStudioModal antigo tinha esse bug).
- * Ao salvar, as duas camadas são compostas num canvas final e exportadas.
+ * Ao salvar, o preview e o traço do pincel são compostos num canvas final e exportados (a máscara de
+ * ajuste já está embutida no preview pela pilha de ajustes; o indicador visual não entra no arquivo).
  */
 import React, { useState, useRef, useEffect, useCallback } from 'react';
 import {
   X, Download, LoaderCircle, Palette, Crop, Check, Pencil, Brush,
-  SlidersHorizontal, Eraser, Undo, Trash2, Plus, Eye, EyeOff, FlipHorizontal, Contrast,
+  SlidersHorizontal, Eraser, Undo, Trash2, Plus, Eye, EyeOff, FlipHorizontal, Contrast, Image as ImageIcon,
 } from 'lucide-react';
 import { MediaItem } from '../../types';
 import { loadImageBlob } from '../../utils/imageFingerprint';
@@ -22,9 +27,16 @@ import {
   ADJUSTMENT_TYPES,
   AdjustmentLayer,
   AdjustmentType,
+  BrushStroke,
+  Point,
+  addStrokeToLayer,
   adjustmentLabel,
   applyAdjustmentStack,
+  buildMaskCanvas,
   createAdjustmentLayer,
+  setLayerScope,
+  setMaskFeather,
+  undoLastStroke,
 } from '../../utils/adjustmentPipeline';
 
 type EditorSection = 'adjust' | 'crop' | 'paint' | 'removebg';
@@ -82,6 +94,12 @@ export const UnifiedEditorModal: React.FC<UnifiedEditorModalProps> = ({ item, is
   const [layers, setLayers] = useState<AdjustmentLayer[]>([]);
   const [invert, setInvert] = useState<boolean>(false);
   const [mirror, setMirror] = useState<boolean>(false);
+  // Camada com a mascara de pincel ativa (so uma por vez): so-la que recebe o traco no canvas.
+  const [activeMaskLayerId, setActiveMaskLayerId] = useState<string | null>(null);
+  const [maskRadius, setMaskRadius] = useState<number>(30);
+  const [maskFlow, setMaskFlow] = useState<number>(50);
+  const isMaskDrawingRef = useRef<boolean>(false);
+  const pendingStrokeRef = useRef<Point[]>([]);
 
   // Pintar
   const [brushColor, setBrushColor] = useState<string>('#ef4444');
@@ -96,6 +114,7 @@ export const UnifiedEditorModal: React.FC<UnifiedEditorModalProps> = ({ item, is
 
   const sourceRef = useRef<ImageBitmap | null>(null);
   const previewCanvasRef = useRef<HTMLCanvasElement>(null);
+  const maskOverlayCanvasRef = useRef<HTMLCanvasElement>(null);
   const paintCanvasRef = useRef<HTMLCanvasElement>(null);
   const [dims, setDims] = useState<{ w: number; h: number }>({ w: 0, h: 0 });
 
@@ -189,6 +208,36 @@ export const UnifiedEditorModal: React.FC<UnifiedEditorModalProps> = ({ item, is
     if (prevData) paint.getContext('2d')?.putImageData(prevData, 0, 0);
   }, [dims]);
 
+  // Indicador visual (nunca exportado) da area da mascara da camada de ajuste ativa: um tingimento
+  // vermelho semi-transparente sobre onde o ajuste ja foi pintado, mais o traco em andamento.
+  const renderMaskOverlay = useCallback((pending?: Point[]) => {
+    const canvas = maskOverlayCanvasRef.current;
+    if (!canvas) return;
+    if (canvas.width !== dims.w || canvas.height !== dims.h) {
+      canvas.width = dims.w;
+      canvas.height = dims.h;
+    }
+    const ctx = canvas.getContext('2d');
+    if (!ctx || !dims.w) return;
+    ctx.clearRect(0, 0, dims.w, dims.h);
+    const layer = layers.find((l) => l.id === activeMaskLayerId);
+    if (!layer || layer.mask.kind !== 'brush') return;
+    const strokes = pending && pending.length > 0
+      ? [...layer.mask.strokes, { points: pending, radius: maskRadius, flow: maskFlow }]
+      : layer.mask.strokes;
+    if (strokes.length === 0) return;
+    const maskCanvas = buildMaskCanvas({ ...layer.mask, strokes }, dims.w, dims.h);
+    ctx.drawImage(maskCanvas, 0, 0);
+    ctx.globalCompositeOperation = 'source-in';
+    ctx.fillStyle = '#f43f5e';
+    ctx.globalAlpha = 0.5;
+    ctx.fillRect(0, 0, dims.w, dims.h);
+    ctx.globalCompositeOperation = 'source-over';
+    ctx.globalAlpha = 1;
+  }, [dims, layers, activeMaskLayerId, maskRadius, maskFlow]);
+
+  useEffect(() => { renderMaskOverlay(); }, [renderMaskOverlay]);
+
   useEffect(() => {
     if (!isOpen) return;
     const onKeyDown = (e: KeyboardEvent) => {
@@ -243,7 +292,49 @@ export const UnifiedEditorModal: React.FC<UnifiedEditorModalProps> = ({ item, is
   };
   const updateLayer = (id: string, patch: Partial<AdjustmentLayer>) =>
     setLayers((prev) => prev.map((l) => (l.id === id ? { ...l, ...patch } : l)));
-  const removeLayer = (id: string) => setLayers((prev) => prev.filter((l) => l.id !== id));
+  const removeLayer = (id: string) => {
+    setLayers((prev) => prev.filter((l) => l.id !== id));
+    if (activeMaskLayerId === id) setActiveMaskLayerId(null);
+  };
+
+  // --- Ajustar: escopo da mascara (toda a imagem / so esta area), pincel da mascara, desfazer ---
+  const setScope = (id: string, scope: 'global' | 'local') => {
+    setLayers((prev) => prev.map((l) => (l.id === id ? setLayerScope(l, scope) : l)));
+    setActiveMaskLayerId(scope === 'local' ? id : (activeMaskLayerId === id ? null : activeMaskLayerId));
+  };
+  const setFeather = (id: string, feather: number) =>
+    setLayers((prev) => prev.map((l) => (l.id === id ? setMaskFeather(l, feather) : l)));
+  const undoMaskStroke = (id: string) =>
+    setLayers((prev) => prev.map((l) => (l.id === id ? undoLastStroke(l) : l)));
+
+  const maskCanvasPoint = (e: React.MouseEvent<HTMLCanvasElement>): Point => {
+    const canvas = maskOverlayCanvasRef.current!;
+    const rect = canvas.getBoundingClientRect();
+    return {
+      x: (e.clientX - rect.left) * (canvas.width / rect.width),
+      y: (e.clientY - rect.top) * (canvas.height / rect.height),
+    };
+  };
+  const startMaskPaint = (e: React.MouseEvent<HTMLCanvasElement>) => {
+    if (section !== 'adjust' || !activeMaskLayerId) return;
+    isMaskDrawingRef.current = true;
+    pendingStrokeRef.current = [maskCanvasPoint(e)];
+    renderMaskOverlay(pendingStrokeRef.current);
+  };
+  const moveMaskPaint = (e: React.MouseEvent<HTMLCanvasElement>) => {
+    if (!isMaskDrawingRef.current || section !== 'adjust' || !activeMaskLayerId) return;
+    pendingStrokeRef.current = [...pendingStrokeRef.current, maskCanvasPoint(e)];
+    renderMaskOverlay(pendingStrokeRef.current);
+  };
+  const stopMaskPaint = () => {
+    if (!isMaskDrawingRef.current || !activeMaskLayerId) { isMaskDrawingRef.current = false; return; }
+    isMaskDrawingRef.current = false;
+    const points = pendingStrokeRef.current;
+    pendingStrokeRef.current = [];
+    if (points.length === 0) return;
+    const stroke: BrushStroke = { points, radius: maskRadius, flow: maskFlow };
+    setLayers((prev) => prev.map((l) => (l.id === activeMaskLayerId ? addStrokeToLayer(l, stroke) : l)));
+  };
 
   // --- Salvar: compoe preview (corte + fundo + ajustes) com o traco do pincel, no formato escolhido ---
   const handleSave = () => {
@@ -341,6 +432,19 @@ export const UnifiedEditorModal: React.FC<UnifiedEditorModalProps> = ({ item, is
                   className="absolute inset-0 w-full h-full"
                   style={{ pointerEvents: section === 'paint' ? 'auto' : 'none', cursor: section === 'paint' ? 'crosshair' : 'default' }}
                 />
+                {/* So um indicador visual de onde a mascara de ajuste ja vale; nunca vai para o arquivo salvo */}
+                <canvas
+                  ref={maskOverlayCanvasRef}
+                  onMouseDown={startMaskPaint}
+                  onMouseMove={moveMaskPaint}
+                  onMouseUp={stopMaskPaint}
+                  onMouseLeave={stopMaskPaint}
+                  className="absolute inset-0 w-full h-full"
+                  style={{
+                    pointerEvents: section === 'adjust' && activeMaskLayerId ? 'auto' : 'none',
+                    cursor: section === 'adjust' && activeMaskLayerId ? 'crosshair' : 'default',
+                  }}
+                />
               </div>
             )}
           </div>
@@ -354,7 +458,7 @@ export const UnifiedEditorModal: React.FC<UnifiedEditorModalProps> = ({ item, is
                     <p className="text-zinc-500">Nenhum ajuste aplicado. Adicione um abaixo.</p>
                   )}
                   {layers.map((layer) => (
-                    <div key={layer.id} className="p-2.5 rounded-xl bg-zinc-950 border border-white/10 space-y-1.5">
+                    <div key={layer.id} data-testid={`adjust-layer-${layer.type}`} className="p-2.5 rounded-xl bg-zinc-950 border border-white/10 space-y-1.5">
                       <div className="flex items-center justify-between gap-2">
                         <span className="font-semibold text-zinc-200">{adjustmentLabel(layer.type)}</span>
                         <div className="flex items-center gap-1">
@@ -385,9 +489,94 @@ export const UnifiedEditorModal: React.FC<UnifiedEditorModalProps> = ({ item, is
                         className="w-full accent-zinc-300 h-1 bg-zinc-800 rounded-full appearance-none disabled:opacity-40"
                       />
                       <div className="text-right text-zinc-500 font-mono">{layer.intensity}</div>
+
+                      {/* Abrangencia: toda a imagem (padrao) ou so a area pintada com o pincel */}
+                      <div className="grid grid-cols-2 gap-1 pt-1 border-t border-white/10">
+                        <button
+                          onClick={() => setScope(layer.id, 'global')}
+                          aria-pressed={layer.mask.kind === 'global'}
+                          className={`px-1.5 py-1 rounded-md flex items-center justify-center gap-1 cursor-pointer ${layer.mask.kind === 'global' ? 'bg-zinc-700 text-white' : 'bg-zinc-900 text-zinc-400 hover:text-white'}`}
+                        >
+                          <ImageIcon className="w-3 h-3" aria-hidden="true" /> Toda a imagem
+                        </button>
+                        <button
+                          onClick={() => setScope(layer.id, 'local')}
+                          aria-pressed={layer.mask.kind === 'brush'}
+                          className={`px-1.5 py-1 rounded-md flex items-center justify-center gap-1 cursor-pointer ${layer.mask.kind === 'brush' ? 'bg-zinc-700 text-white' : 'bg-zinc-900 text-zinc-400 hover:text-white'}`}
+                        >
+                          <Brush className="w-3 h-3" aria-hidden="true" /> Só esta área
+                        </button>
+                      </div>
+
+                      {layer.mask.kind === 'brush' && (
+                        <div className="pt-1.5 space-y-1.5">
+                          {activeMaskLayerId === layer.id ? (
+                            <p className="text-zinc-400">Pinte sobre a imagem para escolher onde este ajuste vale.</p>
+                          ) : (
+                            <button
+                              onClick={() => setActiveMaskLayerId(layer.id)}
+                              className="w-full py-1 rounded-md bg-zinc-900 hover:bg-zinc-800 text-zinc-300 hover:text-white font-medium cursor-pointer"
+                            >
+                              Continuar pintando esta área
+                            </button>
+                          )}
+                          <div>
+                            <label className="flex justify-between text-zinc-400">
+                              <span title="Intensidade de cada passada do pincel; passadas repetidas se acumulam">Fluxo</span>
+                              <span className="font-mono">{maskFlow}</span>
+                            </label>
+                            <input
+                              type="range" min={5} max={100}
+                              value={maskFlow}
+                              onChange={(e) => setMaskFlow(Number(e.target.value))}
+                              aria-label="Fluxo do pincel da máscara"
+                              className="w-full accent-zinc-300 h-1 bg-zinc-800 rounded-full appearance-none"
+                            />
+                          </div>
+                          <div>
+                            <label className="flex justify-between text-zinc-400">
+                              <span title="Dureza da borda da área pintada: 0 é nítida, 100 é bem suave">Pluma</span>
+                              <span className="font-mono">{layer.mask.feather}</span>
+                            </label>
+                            <input
+                              type="range" min={0} max={100}
+                              value={layer.mask.feather}
+                              onChange={(e) => setFeather(layer.id, Number(e.target.value))}
+                              aria-label="Pluma da máscara"
+                              className="w-full accent-zinc-300 h-1 bg-zinc-800 rounded-full appearance-none"
+                            />
+                          </div>
+                          <div className="flex items-center justify-between gap-2">
+                            <span className="text-zinc-500">{layer.mask.strokes.length} traço(s) pintado(s)</span>
+                            <button
+                              onClick={() => undoMaskStroke(layer.id)}
+                              disabled={layer.mask.strokes.length === 0}
+                              className="px-2 py-1 rounded-md bg-zinc-900 hover:bg-zinc-800 text-zinc-300 hover:text-white font-medium flex items-center gap-1 disabled:opacity-40 cursor-pointer"
+                            >
+                              <Undo className="w-3 h-3" aria-hidden="true" /> Desfazer traço
+                            </button>
+                          </div>
+                        </div>
+                      )}
                     </div>
                   ))}
                 </div>
+
+                {activeMaskLayerId && (
+                  <div>
+                    <label className="flex justify-between text-zinc-400">
+                      <span>Tamanho do pincel da máscara</span>
+                      <span className="font-mono">{maskRadius}px</span>
+                    </label>
+                    <input
+                      type="range" min={5} max={120}
+                      value={maskRadius}
+                      onChange={(e) => setMaskRadius(Number(e.target.value))}
+                      aria-label="Tamanho do pincel da máscara"
+                      className="w-full accent-zinc-300 h-1 bg-zinc-800 rounded-full appearance-none"
+                    />
+                  </div>
+                )}
 
                 <div className="space-y-1.5">
                   <span className="font-bold text-zinc-300">Adicionar ajuste</span>
