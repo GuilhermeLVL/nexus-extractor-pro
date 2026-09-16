@@ -95,21 +95,34 @@ export const WebSearchActions: React.FC<WebSearchActionsProps> = ({
           ? 'Abrir as buscas só funciona na extensão instalada.'
           : '');
 
-  const handleAssistedSearch = () => {
-    if (reason || !imageUrl) return;
-    extensionApi.runtime.sendMessage({ action: 'OPEN_ASSISTED_SEARCH', imageUrl }, (res: any) => {
-      const err = extensionApi.runtime.lastError?.message || (!res?.success ? res?.error || 'falha desconhecida' : '');
-      if (err) {
-        setAssistedSearchMessage({ text: `Não foi possível abrir as buscas: ${err}`, isError: true });
-        return;
-      }
-      const opened = (res?.tabs || []).map((t: any) => ENGINE_LABELS[t.engine] || t.engine);
-      const failed = (res?.failed || []).map((e: string) => ENGINE_LABELS[e] || e);
-      setAssistedSearchMessage(
-        failed.length > 0
-          ? { text: `Abertas ${opened.length} de ${opened.length + failed.length} abas (${opened.join(', ')}). Não abriu: ${failed.join(', ')}. Em cada resultado, clique em "Importar para o Nexus".`, isError: false }
-          : { text: `Abertas ${opened.length} abas (${opened.join(', ')}). Em cada resultado, clique em "Importar para o Nexus".`, isError: false }
-      );
+  /**
+   * Retorna uma Promise (nunca rejeita) que resolve quando a resposta chega ou o pedido e abortado.
+   * "Buscar em todos" espera essa Promise antes de tambem acionar o envio de arquivo: descobri, ao
+   * investigar "message port closed before a response was received" relatado pelo usuario, que
+   * disparar OPEN_ASSISTED_SEARCH e START_UPLOAD_REVERSE_SEARCH ao mesmo tempo (duas chamadas de
+   * chrome.runtime.sendMessage no mesmo clique) e o unico fator que muda entre "sempre funcionou"
+   * (cada acao isolada, como antes) e "as vezes falha" (as duas juntas) — sequenciar remove essa
+   * concorrencia sem custo perceptivel (a segunda comeca so ~50-100ms depois).
+   */
+  const handleAssistedSearch = (): Promise<void> => {
+    return new Promise((resolve) => {
+      if (reason || !imageUrl) { resolve(); return; }
+      extensionApi.runtime.sendMessage({ action: 'OPEN_ASSISTED_SEARCH', imageUrl }, (res: any) => {
+        const err = extensionApi.runtime.lastError?.message || (!res?.success ? res?.error || 'falha desconhecida' : '');
+        if (err) {
+          setAssistedSearchMessage({ text: `Não foi possível abrir as buscas: ${err}`, isError: true });
+          resolve();
+          return;
+        }
+        const opened = (res?.tabs || []).map((t: any) => ENGINE_LABELS[t.engine] || t.engine);
+        const failed = (res?.failed || []).map((e: string) => ENGINE_LABELS[e] || e);
+        setAssistedSearchMessage(
+          failed.length > 0
+            ? { text: `Abertas ${opened.length} de ${opened.length + failed.length} abas (${opened.join(', ')}). Não abriu: ${failed.join(', ')}. Em cada resultado, clique em "Importar para o Nexus".`, isError: false }
+            : { text: `Abertas ${opened.length} abas (${opened.join(', ')}). Em cada resultado, clique em "Importar para o Nexus".`, isError: false }
+        );
+        resolve();
+      });
     });
   };
 
@@ -134,8 +147,8 @@ export const WebSearchActions: React.FC<WebSearchActionsProps> = ({
   const ASSISTED_SEARCH_ENGINE_COUNT = 6;
   const totalEngineCount = (reason ? 0 : ASSISTED_SEARCH_ENGINE_COUNT) + (canUploadSearch ? uploadEngines.length : 0);
 
-  const handleSearchAll = () => {
-    if (!reason) handleAssistedSearch();
+  const handleSearchAll = async () => {
+    await handleAssistedSearch();
     if (canUploadSearch && onUploadSearch) {
       onUploadSearch(isHttpUrl(imageUrl) ? ['baidu', 'lenso'] : undefined);
     }
