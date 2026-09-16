@@ -125,8 +125,12 @@ async function runImageDossier(frame, page, sw, tabId, src, result, siteName) {
     result.errors.push('Menu de contexto: dossie de imagem nao abriu');
     return;
   }
+  // Este fluxo (menu de contexto) abre na aba "Buscar na web": o cabecalho com o nome da entidade
+  // (h3.text-lg) so existe na aba "Dossie" e nunca aparece aqui. O sinal de sucesso confiavel nesta
+  // aba e a secao "Consultar a Wikipedia", que so renderiza depois que o dossie termina de carregar
+  // (audit/reports/16 documentou o mesmo tipo de suposicao errada sobre qual aba mostra o que).
   const outcome = await Promise.race([
-    dockFrame.getByText('Base da identificacao', { exact: false }).first().waitFor({ timeout: 60000 }).then(() => 'dossier').catch(() => null),
+    dockFrame.getByText('Consultar a Wikipedia', { exact: false }).first().waitFor({ timeout: 60000 }).then(() => 'dossier').catch(() => null),
     dockFrame.getByText('Dossiê não gerado').first().waitFor({ timeout: 60000 }).then(() => 'error').catch(() => null),
     dockFrame.locator('h3.text-lg').first().waitFor({ timeout: 60000 }).then(() => 'dossier').catch(() => null),
   ]);
@@ -357,9 +361,9 @@ async function runSite(context, sw, site) {
       await dossierTab.first().click();
       await frame.getByRole('button', { name: 'Capturar página' }).click();
       // O toast dura 3 s e a aba muda para "Entender" apos a captura: observar o toast.
-      const captureToast = await pollToast(frame, /capturado com sucesso|Falha na captura|Nao foi possivel capturar|Nenhum texto util|Captura vazia/i, 12000);
+      const captureToast = await pollToast(frame, /Conteúdo capturado|Não foi possível capturar|Nenhum texto útil|Captura vazia/i, 12000);
       result.steps.captureToast = captureToast;
-      const captured = /capturado com sucesso/i.test(captureToast);
+      const captured = /Conteúdo capturado/i.test(captureToast);
       result.steps.captureOk = captured;
       if (captured) {
         await frame.getByRole('button', { name: /^Capturar$/ }).first().click().catch(() => {});
@@ -377,14 +381,14 @@ async function runSite(context, sw, site) {
 
       // Resumo: precisa gerar conteudo real OU erro explicito
       if (captured) {
-        await frame.getByRole('button', { name: /^Entender$/ }).first().click().catch(() => {});
+        await frame.getByRole('button', { name: /^Resumir$/ }).first().click().catch(() => {});
         await frame.getByRole('button', { name: /Gerar resumo/ }).click().catch(() => {});
-        const toast = await pollToast(frame, /Resumo pericial gerado|Falha ao resumir/i, 45000);
-        const summaries = await frame.getByText(/Resumos Produzidos \(\d+\)/).first().innerText().catch(() => '');
+        const toast = await pollToast(frame, /Resumo gerado|Não foi possível resumir/i, 45000);
+        const summaries = await frame.getByText(/Resumos gerados \(\d+\)/).first().innerText().catch(() => '');
         result.steps.summaryToast = toast;
         result.steps.summaryCounter = summaries;
-        const explicitError = /Falha ao resumir/i.test(toast) && toast.length > 'Falha ao resumir: '.length + 5;
-        const produced = /Resumo pericial gerado/i.test(toast) && !/\(0\)/.test(summaries);
+        const explicitError = /Não foi possível resumir/i.test(toast) && toast.length > 'Não foi possível resumir: '.length + 5;
+        const produced = /Resumo gerado/i.test(toast) && !/\(0\)/.test(summaries);
         result.steps.summaryHonest = explicitError || produced;
         if (!result.steps.summaryHonest) result.errors.push('Resumo sem resultado e sem erro explicito');
       }

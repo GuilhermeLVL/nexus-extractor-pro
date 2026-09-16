@@ -42,7 +42,12 @@ const cards = fs.readFileSync(path.resolve('src/components/FeatureCardsCompact.t
 check('card do laboratorio nao promete cenarios reais', !/cenários web reais/.test(cards));
 const faq = fs.readFileSync(path.resolve('src/components/FAQSection.tsx'), 'utf8');
 check('FAQ nao afirma leitura de historico de rede pela pagina', !/histórico de recursos de rede/.test(faq));
-check('FAQ cita o atalho real do dock (Alt+X)', /Alt\+X/.test(faq));
+// A fase 5 do redesenho encurtou o FAQ para privacidade/limites/IA e moveu o atalho real do painel
+// (Alt+X) para o Hero e para a pagina de boas-vindas (extension/welcome.html) - lugares mais visiveis
+// que o item 7 do FAQ antigo, que ainda por cima citava um atalho errado (Alt+D).
+const hero = fs.readFileSync(path.resolve('src/components/Hero.tsx'), 'utf8');
+const welcome = fs.readFileSync(path.resolve('extension/welcome.html'), 'utf8');
+check('atalho real do painel (Alt+X) citado no Hero ou nas boas-vindas', /Alt\+X/.test(hero) || /Alt\+X/.test(welcome));
 
 console.log(`RESULTADO: ${passed} passaram, ${failed} falharam`);
 if (failed > 0) process.exitCode = 1;
