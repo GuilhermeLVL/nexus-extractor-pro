@@ -23,7 +23,7 @@ Fonte única dos nomes, textos e ícones da interface do Nexus (extensão, pain�
 | Aba de mídias do painel | Mídias | Extrator de Mídias |
 | Aba de investigação do painel | Investigar | Dossiê de Investigação, Nexus Intelligence Suite |
 | Descobrir onde uma imagem aparece e desde quando | Descobrir origem | Proveniência, Metabusca Reversa, Dossiê Pericial, Rastrear Aparições, Busca Reversa (como título) |
-| Abrir a imagem nos buscadores Lens/TinEye/Yandex/Bing | Buscar na web | Busca Web, Busca Reversa Direta, Lens (sozinho) |
+| Abrir a imagem em todos os buscadores de uma vez (Google Lens, TinEye, Yandex, Bing, SauceNAO, IQDB, e Baidu/Lenso por envio de arquivo na extensão) — botão dentro da aba "Buscar na web" | Buscar em todos | Busca Web, Busca Reversa Direta, Lens (sozinho) |
 | Trazer os links da página de resultados | Importar resultados | — |
 | Tela de detalhes de uma mídia | Detalhes da mídia | Inspector Unificado, Inspetor, Inspector Artista |
 | Perfis da tela de detalhes | Básico · Criação · Código · Pesquisa | Usuário · Artista · Desenvolvedor · Busca/OSINT |
@@ -72,7 +72,7 @@ Um ícone por conceito, sempre o mesmo em todas as telas.
 |---|---|
 | Baixar | `Download` |
 | Descobrir origem | `ScanSearch` |
-| Buscar na web | `Globe` |
+| Buscar em todos | `Globe` |
 | Importar resultados | `ArrowDownToLine` |
 | Buscar texto e filtrar lista | `Search` |
 | Filtros (lista de mídias) / Ajustar (editor de imagem) | `SlidersHorizontal` |

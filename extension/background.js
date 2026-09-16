@@ -427,6 +427,8 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
       { engine: "tineye", url: `https://tineye.com/search?url=${enc}&sort=crawl_date&order=asc` },
       { engine: "yandex", url: `https://yandex.com/images/search?rpt=imageview&url=${enc}` },
       { engine: "bing", url: `https://www.bing.com/images/searchbyimage?cbir=sbi&imgurl=${enc}` },
+      { engine: "saucenao", url: `https://saucenao.com/search.php?url=${enc}` },
+      { engine: "iqdb", url: `https://iqdb.org/?url=${enc}` },
     ];
     // Promise.allSettled (nao Promise.all): antes, uma unica aba lenta a abrir fazia a resposta inteira
     // atrasar ou o canal de mensagem fechar antes dela chegar ("The message port closed before a

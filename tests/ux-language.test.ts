@@ -23,6 +23,7 @@ const EXTENSION_UI = [
   'src/components/NexusExtractorDock.tsx',
   'src/components/CommandPaletteModal.tsx',
   'src/components/dossier/DossierSidePanel.tsx',
+  'src/components/dossier/WebSearchActions.tsx',
   'src/components/dossier/v2/DossierV2View.tsx',
   'src/components/NexusUnifiedDossierModal.tsx',
   'src/components/UnifiedInspectorSheet.tsx',

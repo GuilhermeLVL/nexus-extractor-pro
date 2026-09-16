@@ -246,6 +246,10 @@ export function buildReverseSearchLinks(imageUrl: string) {
     tineye: `https://tineye.com/search?url=${encoded}&sort=crawl_date&order=asc`,
     yandex: `https://yandex.com/images/search?rpt=imageview&url=${encoded}`,
     bingVisual: `https://www.bing.com/images/searchbyimage?cbir=sbi&imgurl=${encoded}`,
+    // SauceNAO e IQDB: bons pra achar a fonte original de arte/anime/manga, mesmo esquema de link
+    // direto por URL dos quatro buscadores acima (sem envio de arquivo, sem passar pelo Nexus).
+    sauceNao: `https://saucenao.com/search.php?url=${encoded}`,
+    iqdb: `https://iqdb.org/?url=${encoded}`,
   };
 }
 
@@ -425,6 +429,10 @@ export function buildEvidenceDossier(
     md.push('#### Busca reversa (abrir manualmente)');
     md.push(`- Google Lens: ${directSearchLinks.googleLens}`);
     md.push(`- TinEye: ${directSearchLinks.tineye}`);
+    md.push(`- Yandex: ${directSearchLinks.yandex}`);
+    md.push(`- Bing: ${directSearchLinks.bingVisual}`);
+    md.push(`- SauceNAO: ${directSearchLinks.sauceNao}`);
+    md.push(`- IQDB: ${directSearchLinks.iqdb}`);
   }
   md.push('');
   md.push('#### Limitacoes');

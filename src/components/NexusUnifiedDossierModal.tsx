@@ -12,7 +12,7 @@ import { NexusDossierV2, SortCriteria } from '../types/dossier';
 import { apiUrl, readApiError } from '../services/apiBase';
 import { fingerprintImage, ImageFingerprint } from '../utils/imageFingerprint';
 import { DossierV2View } from './dossier/v2/DossierV2View';
-import { WebSearchActions } from './dossier/WebSearchActions';
+import { WebSearchActions, ENGINE_LABELS } from './dossier/WebSearchActions';
 import { useImportedResults } from '../hooks/useImportedResults';
 import { MAX_IMPORTED_LINKS } from '../services/dossier/importedLinks';
 import { limitationLabel, limitationReasonForUser } from '../services/dossier/dossierLabels';
@@ -363,16 +363,16 @@ export const NexusUnifiedDossierModal: React.FC<NexusUnifiedDossierModalProps> =
   const extensionRuntime = (globalThis as any).chrome?.runtime;
   const canUploadSearch = Boolean(extensionRuntime?.id && extensionRuntime?.sendMessage);
 
-  const handleUploadSearch = () => {
+  const handleUploadSearch = (engines?: Array<'tineye' | 'baidu' | 'lenso'>) => {
     if (!canUploadSearch || !targetUrl) return;
     setUploadSearchState({ busy: true, message: 'Preparando envio...' });
     const payload = targetUrl.startsWith('data:') ? { dataUrl: targetUrl } : { imageUrl: targetUrl };
-    extensionRuntime.sendMessage({ action: 'START_UPLOAD_REVERSE_SEARCH', ...payload }, (res: any) => {
+    extensionRuntime.sendMessage({ action: 'START_UPLOAD_REVERSE_SEARCH', ...payload, engines }, (res: any) => {
       const err = extensionRuntime.lastError?.message || (!res?.success ? res?.error || 'falha desconhecida' : '');
       setUploadSearchState(
         err
           ? { busy: false, isError: true, message: `Não foi possível enviar o arquivo: ${err}` }
-          : { busy: false, message: `Abertas ${res.engines.length} abas (${res.engines.join(', ')}). A imagem será colocada no campo de envio de cada site; confira cada aba. Alguns sites (ex.: Lenso) pedem que você aceite os termos antes de buscar — a extensão não aceita por você.` }
+          : { busy: false, message: `Abertas ${res.engines.length} abas (${res.engines.map((e: string) => ENGINE_LABELS[e] || e).join(', ')}). A imagem será colocada no campo de envio de cada site; confira cada aba. Alguns sites (ex.: Lenso) pedem que você aceite os termos antes de buscar — a extensão não aceita por você.` }
       );
     });
   };
