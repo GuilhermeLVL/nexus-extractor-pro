@@ -33,6 +33,7 @@ const EXTENSION_UI = [
   'src/components/ArtConverterModal.tsx',
   'src/components/AssetTreatmentsModal.tsx',
   'src/components/KnowledgeQuotesModal.tsx',
+  'src/components/editor/UnifiedEditorModal.tsx',
   'extension/popup.html',
 ];
 

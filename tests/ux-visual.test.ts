@@ -59,6 +59,7 @@ const EXTENSION_COMPONENTS = [
   'src/components/AssetTreatmentsModal.tsx',
   'src/components/KnowledgeQuotesModal.tsx',
   'src/components/ThemeSetting.tsx',
+  ...walk('src/components/editor', ['.tsx', '.ts']).map(rel),
   ...walk('src/components/dossier', ['.tsx', '.ts']).map(rel),
   ...walk('src/extension', ['.tsx', '.ts']).map(rel),
 ];

@@ -4,7 +4,7 @@ import { MediaItem } from '../types';
 import {
   X, ChevronLeft, ChevronRight, ChevronDown, Download, ExternalLink, Sparkles,
   Code, Check, Copy, Fingerprint, AlertTriangle, Play, Sun, Droplet,
-  LocateFixed, MonitorPlay, Volume2, ZoomIn, Ellipsis, Eraser, FileImage,
+  LocateFixed, MonitorPlay, Volume2, ZoomIn, Ellipsis, Package,
   Pencil, Info, FlipHorizontal, Contrast, ScanSearch, PictureInPicture2
 } from 'lucide-react';
 import { UniversalVideoController } from './UniversalVideoController';
@@ -12,9 +12,11 @@ import { UniversalVideoController } from './UniversalVideoController';
 // Code-splitting: sub-modais do Lightbox e hls.js viram chunks sob demanda.
 const loadHls = (): Promise<typeof Hls> => import('hls.js').then((m) => m.default);
 import { useOverlays } from './overlays/OverlayProvider';
-const ArtStudioModal = lazy(() => import('./ArtStudioModal').then((m) => ({ default: m.ArtStudioModal })));
-const ArtConverterModal = lazy(() =>
-  import('./ArtConverterModal').then((m) => ({ default: m.ArtConverterModal }))
+// ArtStudioModal e ArtConverterModal foram absorvidos pelo UnifiedEditorModal
+// (openspec/changes/unified-media-editor-phase1): uma tela so para pintar, cortar/converter,
+// ajustar com intensidade e remover fundo, em vez de tres modais sem comunicacao entre si.
+const UnifiedEditorModal = lazy(() =>
+  import('./editor/UnifiedEditorModal').then((m) => ({ default: m.UnifiedEditorModal }))
 );
 const DevToolsPanel = lazy(() => import('./DevToolsPanel').then((m) => ({ default: m.DevToolsPanel })));
 const AssetTreatmentsModal = lazy(() =>
@@ -78,8 +80,7 @@ export const LightboxModal: React.FC<LightboxModalProps> = ({
   const [capturedFrameSuccess, setCapturedFrameSuccess] = useState<boolean>(false);
   // Dossie e inspector no host unico de overlays (antes o Lightbox montava copias proprias)
   const overlays = useOverlays();
-  const [showArtStudio, setShowArtStudio] = useState<boolean>(false);
-  const [showConverter, setShowConverter] = useState<boolean>(false);
+  const [showUnifiedEditor, setShowUnifiedEditor] = useState<boolean>(false);
   const [showDevTools, setShowDevTools] = useState<boolean>(false);
   const [showAssetTreatmentsModal, setShowAssetTreatmentsModal] = useState<boolean>(false);
   const [showToolsMenu, setShowToolsMenu] = useState<boolean>(false);
@@ -366,12 +367,8 @@ export const LightboxModal: React.FC<LightboxModalProps> = ({
       if (e.key === 'ArrowRight') onNavigate(1);
       if (e.key === 'ArrowLeft') onNavigate(-1);
       if (e.key === 'Escape') {
-        if (showArtStudio) {
-          setShowArtStudio(false);
-          return;
-        }
-        if (showConverter) {
-          setShowConverter(false);
+        if (showUnifiedEditor) {
+          setShowUnifiedEditor(false);
           return;
         }
         if (showDevTools) {
@@ -400,7 +397,7 @@ export const LightboxModal: React.FC<LightboxModalProps> = ({
 
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [isOpen, onNavigate, onClose, showArtStudio, showConverter, showDevTools, showAssetTreatmentsModal, overlays, showToolsMenu]);
+  }, [isOpen, onNavigate, onClose, showUnifiedEditor, showDevTools, showAssetTreatmentsModal, overlays, showToolsMenu]);
 
   // Extração Cromática Real e Resiliente de Paleta Dominante
   useEffect(() => {
@@ -987,16 +984,16 @@ export const LightboxModal: React.FC<LightboxModalProps> = ({
           {/* Right: Primary Unified Actions & Smart Tools Dropdown */}
           <div className="flex items-center gap-2">
             
-            {/* Acao rapida: tratamentos de imagem */}
+            {/* Acao rapida: editor unificado (ajustar, cortar, pintar, remover fundo) */}
             {item.type === 'img' && (
               <button
-                onClick={() => setShowAssetTreatmentsModal(true)}
+                onClick={() => setShowUnifiedEditor(true)}
                 className="px-3 py-2 rounded-xl bg-neutral-900 hover:bg-neutral-800 border border-white/15 text-zinc-200 hover:text-white font-semibold text-xs flex items-center gap-1.5 transition-all hover:scale-105 active:scale-95 cursor-pointer shadow-sm"
-                aria-label="Remover fundo"
-                title="Remover fundo"
+                aria-label="Editar imagem"
+                title="Editar imagem"
               >
-                <Eraser className="w-3.5 h-3.5 text-zinc-300" />
-                <span className="hidden sm:inline">Remover fundo</span>
+                <Pencil className="w-3.5 h-3.5 text-zinc-300" />
+                <span className="hidden sm:inline">Editar imagem</span>
               </button>
             )}
 
@@ -1029,44 +1026,31 @@ export const LightboxModal: React.FC<LightboxModalProps> = ({
                     }`}
                   >
                     
-                    {/* Category: Edição & Criativo */}
-                    <div className="px-2.5 py-1 text-xs font-bold text-neutral-400">
-                      Editar
-                    </div>
+                    {/* Category: Edição & Criativo. Ajustar/cortar/pintar/remover fundo ficaram no
+                        botão "Editar imagem" da barra (mesmo UnifiedEditorModal); repetir aqui seria
+                        o mesmo destino duas vezes. */}
                     {item.type === 'img' && (
-                      <button
-                        onClick={() => {
-                          setShowConverter(true);
-                          setShowToolsMenu(false);
-                        }}
-                        className="w-full px-2.5 py-2 rounded-xl text-left text-xs font-medium text-neutral-200 hover:bg-neutral-800 hover:text-white flex items-center gap-2.5 transition-colors cursor-pointer"
-                      >
-                        <FileImage className="w-4 h-4 text-zinc-300" />
-                        <div>
-                          <div className="font-semibold">Converter e recortar</div>
-                          <div className="text-xs text-neutral-400">Salvar em WebP, PNG ou JPEG</div>
+                      <>
+                        <div className="px-2.5 py-1 text-xs font-bold text-neutral-400">
+                          Editar
                         </div>
-                      </button>
+                        <button
+                          onClick={() => {
+                            setShowAssetTreatmentsModal(true);
+                            setShowToolsMenu(false);
+                          }}
+                          className="w-full px-2.5 py-2 rounded-xl text-left text-xs font-medium text-neutral-200 hover:bg-neutral-800 hover:text-white flex items-center gap-2.5 transition-colors cursor-pointer"
+                        >
+                          <Package className="w-4 h-4 text-zinc-300" />
+                          <div>
+                            <div className="font-semibold">Ícones e logo</div>
+                            <div className="text-xs text-neutral-400">Favicon, ícones de app e logo branco</div>
+                          </div>
+                        </button>
+
+                        <div className="h-px bg-white/10 my-1" />
+                      </>
                     )}
-
-                    {item.type === 'img' && (
-                      <button
-                        onClick={() => {
-                          setShowArtStudio(true);
-                          setShowToolsMenu(false);
-                        }}
-                        className="w-full px-2.5 py-2 rounded-xl text-left text-xs font-medium text-neutral-200 hover:bg-neutral-800 hover:text-white flex items-center gap-2.5 transition-colors cursor-pointer"
-                      >
-                        <Pencil className="w-4 h-4 text-zinc-300" />
-                        <div>
-                          <div className="font-semibold">Editar imagem</div>
-                          <div className="text-xs text-neutral-400">Desenhar, escrever e exportar</div>
-                        </div>
-                      </button>
-                    )}
-
-
-                    <div className="h-px bg-white/10 my-1" />
 
                     {/* Category: Inteligência & Pesquisa */}
                     <div className="px-2.5 py-1 text-xs font-bold text-neutral-400">
@@ -1221,12 +1205,12 @@ export const LightboxModal: React.FC<LightboxModalProps> = ({
       </div>
       {/* Dossie e Inspector: renderizados pelo OverlayProvider */}
 
-      {showConverter && (
+      {showUnifiedEditor && (
         <Suspense fallback={<LightboxLazyLoading />}>
-          <ArtConverterModal
+          <UnifiedEditorModal
             item={item}
             isOpen={true}
-            onClose={() => setShowConverter(false)}
+            onClose={() => setShowUnifiedEditor(false)}
           />
         </Suspense>
       )}
@@ -1247,17 +1231,6 @@ export const LightboxModal: React.FC<LightboxModalProps> = ({
             item={item}
             isOpen={true}
             onClose={() => setShowAssetTreatmentsModal(false)}
-          />
-        </Suspense>
-      )}
-
-      {/* Art Studio Canvas Modal */}
-      {showArtStudio && item && item.type === 'img' && (
-        <Suspense fallback={<LightboxLazyLoading />}>
-          <ArtStudioModal
-            item={item}
-            isOpen={true}
-            onClose={() => setShowArtStudio(false)}
           />
         </Suspense>
       )}

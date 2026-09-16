@@ -1,0 +1,195 @@
+/**
+ * Editor unificado com a extensao real (openspec/changes/unified-media-editor-phase1).
+ *
+ * Fluxo completo numa unica sessao: abrir pela tela cheia, ajustar com intensidade, cortar,
+ * pintar, remover fundo e salvar — confere que os quatro efeitos ficam juntos no arquivo final.
+ *
+ * Uso: npm run build:extension && npm run dev (outro terminal) && node tests/e2e/unified-editor-fixture.mjs
+ */
+import { createRequire } from 'module';
+import fs from 'fs';
+import os from 'os';
+import path from 'path';
+import zlib from 'zlib';
+import { fileURLToPath } from 'url';
+
+const require = createRequire(import.meta.url);
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
+const extensionPath = path.join(root, 'extension');
+const outDir = path.join(root, 'audit', 'evidence', 'e2e');
+fs.mkdirSync(outDir, { recursive: true });
+
+function loadPlaywright() {
+  for (const c of [process.env.PLAYWRIGHT_MODULE, 'playwright', path.join(process.env.APPDATA || '', 'npm/node_modules/@playwright/mcp/node_modules/playwright')].filter(Boolean)) {
+    try { return require(c); } catch {}
+  }
+  throw new Error('Playwright nao encontrado');
+}
+function resolveChromium() {
+  const base = path.join(process.env.LOCALAPPDATA || '', 'ms-playwright');
+  if (!fs.existsSync(base)) return undefined;
+  const dirs = fs.readdirSync(base).filter((d) => /^chromium-\d+$/.test(d)).sort((a, b) => Number(b.split('-')[1]) - Number(a.split('-')[1]));
+  for (const d of dirs) {
+    const p = path.join(base, d, 'chrome-win64', 'chrome.exe');
+    if (fs.existsSync(p)) return p;
+  }
+  return undefined;
+}
+// PNG 200x200: um quadrado central colorido (40..160) sobre fundo branco solido nas bordas,
+// para verificar corte (1:1 ja e a proporcao) e remocao de fundo (branco nas bordas) com precisao.
+function fixturePng() {
+  const W = 200, H = 200;
+  const t = Array.from({ length: 256 }, (_, n) => { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1; return c >>> 0; });
+  const crc = (buf) => { let c = 0xffffffff; for (const x of buf) c = t[(c ^ x) & 255] ^ (c >>> 8); return (c ^ 0xffffffff) >>> 0; };
+  const chunk = (type, data) => { const l = Buffer.alloc(4); l.writeUInt32BE(data.length); const td = Buffer.concat([Buffer.from(type), data]); const c = Buffer.alloc(4); c.writeUInt32BE(crc(td)); return Buffer.concat([l, td, c]); };
+  const ih = Buffer.alloc(13); ih.writeUInt32BE(W, 0); ih.writeUInt32BE(H, 4); ih[8] = 8; ih[9] = 2;
+  const raw = Buffer.alloc((W * 3 + 1) * H);
+  for (let y = 0; y < H; y++) {
+    for (let x = 0; x < W; x++) {
+      const inCenter = x >= 40 && x < 160 && y >= 40 && y < 160;
+      const [r, g, b] = inCenter ? [40, 120, 200] : [255, 255, 255];
+      raw.set([r, g, b], y * (W * 3 + 1) + 1 + x * 3);
+    }
+  }
+  return Buffer.concat([Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]), chunk('IHDR', ih), chunk('IDAT', zlib.deflateSync(raw)), chunk('IEND', Buffer.alloc(0))]);
+}
+
+function readPngIHDR(buf) {
+  return { width: buf.readUInt32BE(16), height: buf.readUInt32BE(20) };
+}
+
+const SITE = 'https://unified-editor.test';
+
+async function main() {
+  const health = await fetch('http://127.0.0.1:3008/api/health').then((r) => r.ok).catch(() => false);
+  if (!health) throw new Error('servidor Nexus fora do ar em 127.0.0.1:3008 (rode npm run dev)');
+
+  const { chromium } = loadPlaywright();
+  const ctx = await chromium.launchPersistentContext(fs.mkdtempSync(path.join(os.tmpdir(), 'nx-editor-')), {
+    executablePath: resolveChromium(),
+    headless: true,
+    acceptDownloads: true,
+    viewport: { width: 1280, height: 800 },
+    args: [`--disable-extensions-except=${extensionPath}`, `--load-extension=${extensionPath}`],
+  });
+  const details = {};
+  try {
+    const PNG = fixturePng();
+    const PAGE = `<!doctype html><html lang="pt"><head><meta charset="utf-8"><title>Fixture editor</title></head><body style="margin:40px">
+      <img id="foto" src="${SITE}/foto.png" width="200" height="200" alt="Foto de teste">
+    </body></html>`;
+    await ctx.route(`${SITE}/`, (r) => r.fulfill({ status: 200, contentType: 'text/html; charset=utf-8', body: PAGE }));
+    await ctx.route(`${SITE}/foto.png`, (r) => r.fulfill({ status: 200, headers: { 'content-type': 'image/png', 'access-control-allow-origin': '*' }, body: PNG }));
+
+    let [sw] = ctx.serviceWorkers();
+    if (!sw) sw = await ctx.waitForEvent('serviceworker', { timeout: 20000 });
+
+    const page = await ctx.newPage();
+    await page.goto(`${SITE}/`, { waitUntil: 'load' });
+    await page.waitForTimeout(2000);
+
+    const tabId = await sw.evaluate(async () => (await chrome.tabs.query({})).find((t) => t.url?.startsWith('https://unified-editor.test'))?.id);
+    await sw.evaluate(async (id) => chrome.tabs.sendMessage(id, { action: 'openDock' }, { frameId: 0 }), tabId);
+    const frame = await (await page.waitForSelector('#nexus-dock-iframe', { state: 'attached', timeout: 15000 })).contentFrame();
+    await frame.getByTestId('media-card').first().waitFor({ timeout: 15000 });
+    await page.waitForTimeout(1000);
+
+    // Abre a tela cheia (clique no card) e depois "Editar imagem"
+    const card = frame.getByTestId('media-card').first();
+    const box = await card.boundingBox();
+    await page.mouse.click(box.x + box.width / 2, box.y + box.height * 0.75);
+    await frame.getByRole('button', { name: 'Editar imagem', exact: true }).waitFor({ timeout: 10000 });
+    details.editButtonFound = true;
+    await frame.getByRole('button', { name: 'Editar imagem', exact: true }).click();
+
+    // Escopo em unified-editor-modal: evita colidir com controles da tela cheia por baixo (z-[70])
+    const editor = frame.getByTestId('unified-editor-modal');
+    await editor.getByRole('tab', { name: 'Ajustar', exact: true }).waitFor({ timeout: 10000 });
+    await page.waitForTimeout(1200); // carregamento da imagem original (createImageBitmap)
+
+    // 1. Ajustar: adiciona Saturação e sobe a intensidade
+    await editor.getByRole('button', { name: /Saturação/ }).click();
+    const satSlider = editor.getByRole('slider', { name: 'Intensidade de Saturação' });
+    await satSlider.waitFor({ timeout: 5000 });
+    await satSlider.fill('80').catch(async () => {
+      // input range pode nao aceitar fill(): ajusta via teclado
+      await satSlider.focus();
+      for (let i = 0; i < 30; i++) await frame.locator('body').press('ArrowRight');
+    });
+    await page.waitForTimeout(400);
+    details.saturationValue = await satSlider.inputValue().catch(() => null);
+
+    // 2. Cortar e converter: 1:1 (a fixture ja e 200x200, entao so confirma que o corte 1:1 funciona)
+    await editor.getByRole('tab', { name: 'Cortar e converter', exact: true }).click();
+    await editor.getByRole('button', { name: '1:1 Quadrado' }).click();
+    await page.waitForTimeout(400);
+
+    // 3. Pintar: um traço no meio do canvas
+    await editor.getByRole('tab', { name: 'Pintar', exact: true }).click();
+    await page.waitForTimeout(300);
+    const paintCanvas = editor.locator('canvas').nth(1);
+    const pBox = await paintCanvas.boundingBox();
+    await page.mouse.move(pBox.x + pBox.width * 0.3, pBox.y + pBox.height * 0.3);
+    await page.mouse.down();
+    await page.mouse.move(pBox.x + pBox.width * 0.6, pBox.y + pBox.height * 0.6, { steps: 5 });
+    await page.mouse.up();
+    await page.waitForTimeout(300);
+    details.paintedPixels = await paintCanvas.evaluate((c) => {
+      const ctx = c.getContext('2d');
+      const d = ctx.getImageData(0, 0, c.width, c.height).data;
+      let nonTransparent = 0;
+      for (let i = 3; i < d.length; i += 4) if (d[i] > 0) nonTransparent++;
+      return nonTransparent;
+    });
+
+    // 4. Remover fundo: liga, mede a borda (branca na fixture) no canvas de preview
+    await editor.getByRole('tab', { name: 'Remover fundo', exact: true }).click();
+    await editor.getByRole('checkbox', { name: 'Remover fundo' }).check();
+    await page.waitForTimeout(500);
+    const previewCanvas = editor.locator('canvas').nth(0);
+    details.cornerAlphaAfterRemoval = await previewCanvas.evaluate((c) => {
+      const ctx = c.getContext('2d');
+      const d = ctx.getImageData(2, 2, 1, 1).data; // canto: era fundo branco na fixture
+      return d[3]; // alfa: deveria cair perto de 0
+    });
+
+    // Estado final do canvas de preview (dimensoes apos corte/escala)
+    details.finalDims = await previewCanvas.evaluate((c) => ({ w: c.width, h: c.height }));
+
+    // 5. Salvar
+    const downloadPromise = page.waitForEvent('download', { timeout: 15000 });
+    await editor.getByRole('button', { name: 'Baixar imagem editada', exact: true }).click();
+    const download = await downloadPromise;
+    const savedPath = path.join(outDir, 'unified-editor-saved.png');
+    await download.saveAs(savedPath);
+    const savedBytes = fs.readFileSync(savedPath);
+    details.savedFile = readPngIHDR(savedBytes);
+    details.savedBytesLength = savedBytes.length;
+
+    await page.screenshot({ path: path.join(outDir, 'unified-editor-fixture.png') });
+
+    const checks = [
+      ['1 botao "Editar imagem" abre o editor unificado', details.editButtonFound === true],
+      ['2 slider de intensidade da Saturação aceita valor (nao e liga/desliga)', Number(details.saturationValue) >= 50],
+      ['3 traço do pincel gera pixels nao transparentes no canvas de pintura', details.paintedPixels > 0],
+      ['4 remover fundo torna o canto (fundo branco da fixture) transparente', details.cornerAlphaAfterRemoval < 40],
+      ['5 corte 1:1 resulta em canvas quadrado', details.finalDims.w === details.finalDims.h && details.finalDims.w > 0],
+      ['6 salvar gera um PNG com as dimensoes do canvas final', details.savedFile.width === details.finalDims.w && details.savedFile.height === details.finalDims.h],
+      ['7 arquivo salvo nao esta vazio', details.savedBytesLength > 500],
+    ];
+    const passed = checks.filter(([, ok]) => ok).length;
+    checks.forEach(([name, ok]) => console.log(`  [${ok ? 'PASS' : 'FAIL'}] ${name}`));
+    console.log(JSON.stringify(details, null, 1));
+    fs.writeFileSync(path.join(outDir, 'unified-editor-fixture.json'), JSON.stringify({ runAt: new Date().toISOString(), checks, details }, null, 2));
+    console.log(`RESULTADO: ${passed} passaram, ${checks.length - passed} falharam`);
+    await ctx.close();
+    process.exit(passed === checks.length ? 0 : 1);
+  } catch (err) {
+    console.error('[unified-editor-fixture] erro fatal:', err);
+    console.log(JSON.stringify(details, null, 1));
+    await ctx.close();
+    process.exit(2);
+  }
+}
+
+main();

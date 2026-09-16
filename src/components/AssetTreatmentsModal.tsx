@@ -1,15 +1,14 @@
 import React, { useState, useEffect } from 'react';
 import { MediaItem } from '../types';
 import {
-  X, Eraser, Download, Package, Moon, AlertCircle, Info, CheckCircle2
+  X, Download, Package, Moon, AlertCircle, Info, CheckCircle2
 } from 'lucide-react';
 import JSZip from 'jszip';
-import { 
-  removeSolidBackground, 
-  invertLogoToWhite, 
+import {
+  invertLogoToWhite,
   generateFaviconPack,
   detectResolutionTier,
-  detectAspectCategory 
+  detectAspectCategory
 } from '../utils/forensicsAndProcessing';
 
 interface AssetTreatmentsModalProps {
@@ -18,41 +17,21 @@ interface AssetTreatmentsModalProps {
   onClose: () => void;
 }
 
+// Remover fundo saiu daqui: agora vive no UnifiedEditorModal, junto com ajustar, cortar e pintar
+// (openspec/changes/unified-media-editor-phase1). Este modal ficou só com ícones/favicon/logo/info.
 export const AssetTreatmentsModal: React.FC<AssetTreatmentsModalProps> = ({
   item,
   isOpen,
   onClose,
 }) => {
-  const [activeTab, setActiveTab] = useState<'cutout' | 'favicon' | 'darkmode' | 'inspector'>('cutout');
+  const [activeTab, setActiveTab] = useState<'favicon' | 'darkmode' | 'inspector'>('favicon');
   const [isProcessing, setIsProcessing] = useState<boolean>(false);
-  const [processedCutoutUrl, setProcessedCutoutUrl] = useState<string | null>(null);
-  const [cutoutTolerance, setCutoutTolerance] = useState<number>(40);
-  const [cutoutBgType, setCutoutBgType] = useState<'white' | 'black' | 'custom'>('white');
   const [processedInvertUrl, setProcessedInvertUrl] = useState<string | null>(null);
   const [faviconList, setFaviconList] = useState<{ name: string; size: number; dataUrl: string }[]>([]);
   const [copiedNotification, setCopiedNotification] = useState<string | null>(null);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
-  // 1. Processar Magic Cutout quando selecionado
-  const handleProcessCutout = async (tolerance = cutoutTolerance, bgType = cutoutBgType) => {
-    setIsProcessing(true);
-    setErrorMsg(null);
-    try {
-      const color = bgType === 'white' 
-        ? { r: 255, g: 255, b: 255 } 
-        : bgType === 'black' 
-          ? { r: 0, g: 0, b: 0 } 
-          : { r: 245, g: 245, b: 245 };
-      const transparentPng = await removeSolidBackground(item.src, color, tolerance);
-      setProcessedCutoutUrl(transparentPng);
-    } catch (err: any) {
-      setErrorMsg('Não foi possível remover o fundo desta imagem. O site pode ter bloqueado a leitura; tente outra imagem.');
-    } finally {
-      setIsProcessing(false);
-    }
-  };
-
-  // 2. Processar Inversão de Logo Dark Mode
+  // 1. Processar Inversão de Logo Dark Mode
   const handleProcessInvert = async () => {
     setIsProcessing(true);
     setErrorMsg(null);
@@ -82,9 +61,7 @@ export const AssetTreatmentsModal: React.FC<AssetTreatmentsModalProps> = ({
 
   useEffect(() => {
     if (!isOpen) return;
-    if (activeTab === 'cutout' && !processedCutoutUrl) {
-      handleProcessCutout();
-    } else if (activeTab === 'darkmode' && !processedInvertUrl) {
+    if (activeTab === 'darkmode' && !processedInvertUrl) {
       handleProcessInvert();
     } else if (activeTab === 'favicon' && faviconList.length === 0) {
       handleProcessFavicons();
@@ -154,11 +131,11 @@ export const AssetTreatmentsModal: React.FC<AssetTreatmentsModalProps> = ({
         <div className="px-5 py-4 bg-neutral-950 border-b border-neutral-800 flex items-center justify-between">
           <div className="flex items-center gap-3">
             <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-zinc-200 to-zinc-300 flex items-center justify-center text-white shadow-lg shadow-zinc-200/20">
-              <Eraser className="w-5 h-5" />
+              <Package className="w-5 h-5" />
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <h3 className="text-sm font-bold text-white">Remover fundo e ajustes</h3>
+                <h3 className="text-sm font-bold text-white">Ícones e logo</h3>
                 <span className="px-2 py-0.5 rounded-full text-xs font-bold bg-zinc-950 text-zinc-300 border border-zinc-800/60">
                   No seu navegador
                 </span>
@@ -178,18 +155,6 @@ export const AssetTreatmentsModal: React.FC<AssetTreatmentsModalProps> = ({
 
         {/* Tab Navigation */}
         <div className="flex border-b border-neutral-800 bg-neutral-950/60 px-4 pt-2 gap-2">
-          <button
-            onClick={() => setActiveTab('cutout')}
-            className={`px-3 py-2 text-xs font-semibold rounded-t-lg transition-colors flex items-center gap-2 cursor-pointer border-b-2 ${
-              activeTab === 'cutout'
-                ? 'text-zinc-300 border-zinc-300 bg-neutral-900'
-                : 'text-neutral-400 border-transparent hover:text-white hover:bg-neutral-800/40'
-            }`}
-          >
-            <Eraser className="w-3.5 h-3.5" />
-            <span>Remover fundo</span>
-          </button>
-
           <button
             onClick={() => setActiveTab('favicon')}
             className={`px-3 py-2 text-xs font-semibold rounded-t-lg transition-colors flex items-center gap-2 cursor-pointer border-b-2 ${
@@ -236,114 +201,7 @@ export const AssetTreatmentsModal: React.FC<AssetTreatmentsModalProps> = ({
             </div>
           )}
 
-          {/* TAB 1: MAGIC CUTOUT / FUNDO TRANSPARENTE */}
-          {activeTab === 'cutout' && (
-            <div className="space-y-4">
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                {/* Original Preview */}
-                <div className="flex flex-col gap-1.5">
-                  <span className="text-xs font-bold text-neutral-400">Original</span>
-                  <div className="aspect-square w-full rounded-xl bg-neutral-950 border border-neutral-800 p-2 flex items-center justify-center overflow-hidden">
-                    <img src={item.src} alt="Original" className="max-w-full max-h-full object-contain" />
-                  </div>
-                </div>
-
-                {/* Processed Transparent Cutout */}
-                <div className="flex flex-col gap-1.5">
-                  <div className="flex items-center justify-between">
-                    <span className="text-xs font-bold text-zinc-300 flex items-center gap-1">
-                      <Eraser className="w-3 h-3" />
-                      Imagem sem fundo (PNG)
-                    </span>
-                    {isProcessing && (
-                      <span className="text-xs text-zinc-300 animate-pulse font-mono">Processando...</span>
-                    )}
-                  </div>
-                  <div 
-                    className="aspect-square w-full rounded-xl border border-neutral-700/60 p-2 flex items-center justify-center overflow-hidden relative"
-                    style={{
-                      backgroundImage: 'radial-gradient(#333 1px, transparent 1px), radial-gradient(#333 1px, #18181b 1px)',
-                      backgroundSize: '16px 16px',
-                      backgroundPosition: '0 0, 8px 8px'
-                    }}
-                  >
-                    {processedCutoutUrl ? (
-                      <img src={processedCutoutUrl} alt="Imagem sem fundo"className="max-w-full max-h-full object-contain" />
-                    ) : (
-                      <div className="text-center p-4 text-xs text-neutral-400" role="status">
-                        {isProcessing ? 'Gerando o recorte...' : 'Não foi possível gerar o recorte desta imagem.'}
-                      </div>
-                    )}
-                  </div>
-                </div>
-              </div>
-
-              {/* Controls */}
-              <div className="p-3.5 rounded-xl bg-neutral-950 border border-neutral-800 space-y-3">
-                <div className="flex items-center justify-between text-xs">
-                  <span
-                    className="font-semibold text-neutral-300"
-                    title="Quanto maior, mais tons parecidos com a cor do fundo são removidos"
-                  >
-                    Tolerância do fundo:
-                  </span>
-                  <span className="font-mono text-zinc-300 font-bold">{cutoutTolerance}</span>
-                </div>
-                <input 
-                  type="range"
-                  min="10"
-                  max="90"
-                  value={cutoutTolerance}
-                  onChange={(e) => {
-                    const val = Number(e.target.value);
-                    setCutoutTolerance(val);
-                    handleProcessCutout(val, cutoutBgType);
-                  }}
-                  className="w-full accent-zinc-300 cursor-pointer h-1.5 bg-neutral-800 rounded-lg"
-                />
-
-                <div className="flex items-center justify-between gap-3 pt-1 border-t border-neutral-800/80">
-                  <div className="flex items-center gap-2 text-xs">
-                    <span className="text-neutral-400 text-xs">Cor do fundo:</span>
-                    <button
-                      onClick={() => {
-                        setCutoutBgType('white');
-                        handleProcessCutout(cutoutTolerance, 'white');
-                      }}
-                      className={`px-2 py-1 rounded-md text-xs font-semibold border ${
-                        cutoutBgType === 'white' ? 'bg-white text-neutral-950 border-white' : 'bg-neutral-900 text-neutral-300 border-neutral-700'
-                      }`}
-                    >
-                      Branco
-                    </button>
-                    <button
-                      onClick={() => {
-                        setCutoutBgType('black');
-                        handleProcessCutout(cutoutTolerance, 'black');
-                      }}
-                      className={`px-2 py-1 rounded-md text-xs font-semibold border ${
-                        cutoutBgType === 'black' ? 'bg-neutral-800 text-white border-neutral-600' : 'bg-neutral-900 text-neutral-300 border-neutral-700'
-                      }`}
-                    >
-                      Preto
-                    </button>
-                  </div>
-
-                  {processedCutoutUrl && (
-                    <button
-                      onClick={() => triggerDownload(processedCutoutUrl, `nexus_cutout_${item.id}.png`)}
-                      className="px-3.5 py-1.5 rounded-xl bg-zinc-200 hover:bg-zinc-300 text-neutral-950 font-bold text-xs flex items-center gap-1.5 shadow-lg shadow-zinc-200/20 cursor-pointer transition-transform active:scale-95"
-                    >
-                      <Download className="w-3.5 h-3.5" />
-                      <span>Baixar PNG</span>
-                    </button>
-                  )}
-                </div>
-              </div>
-            </div>
-          )}
-
-          {/* TAB 2: GERADOR DE FAVICON PACK */}
+          {/* GERADOR DE FAVICON PACK */}
           {activeTab === 'favicon' && (
             <div className="space-y-4">
               <div className="flex items-center justify-between">

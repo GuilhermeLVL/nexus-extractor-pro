@@ -562,25 +562,17 @@ function loadImageElement(src: string): Promise<HTMLImageElement> {
 }
 
 /**
- * Remove o fundo sólido de uma imagem (ex: fundo branco) transformando-o em PNG transparente
- * Utiliza distância de cor euclidiana com suavização de borda (antialiasing)
+ * Nucleo puro (sem carregar imagem nem canvas proprio) da remocao de fundo solido: muta o alfa dos
+ * pixels de `imageData` in-place por distancia de cor euclidiana, com suavizacao de borda
+ * (antialiasing). Extraido de removeSolidBackground para compor com um canvas de trabalho ja existente
+ * (ex.: depois de um corte, no editor unificado — openspec/changes/unified-media-editor-phase1).
  */
-export async function removeSolidBackground(
-  src: string,
+export function applySolidBackgroundRemoval(
+  imageData: ImageData,
   targetColor: { r: number; g: number; b: number } = { r: 255, g: 255, b: 255 },
   tolerance: number = 42
-): Promise<string> {
-  const img = await loadImageElement(src);
-  const canvas = document.createElement('canvas');
-  canvas.width = img.naturalWidth || img.width;
-  canvas.height = img.naturalHeight || img.height;
-  const ctx = canvas.getContext('2d');
-  if (!ctx) throw new Error('Não foi possível obter contexto 2D');
-
-  ctx.drawImage(img, 0, 0);
-  const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+): void {
   const d = imageData.data;
-
   const targetR = targetColor.r;
   const targetG = targetColor.g;
   const targetB = targetColor.b;
@@ -608,7 +600,27 @@ export async function removeSolidBackground(
       d[i + 3] = Math.round(a * Math.max(0, Math.min(1, factor)));
     }
   }
+}
 
+/**
+ * Remove o fundo sólido de uma imagem (ex: fundo branco) transformando-o em PNG transparente
+ * Utiliza distância de cor euclidiana com suavização de borda (antialiasing)
+ */
+export async function removeSolidBackground(
+  src: string,
+  targetColor: { r: number; g: number; b: number } = { r: 255, g: 255, b: 255 },
+  tolerance: number = 42
+): Promise<string> {
+  const img = await loadImageElement(src);
+  const canvas = document.createElement('canvas');
+  canvas.width = img.naturalWidth || img.width;
+  canvas.height = img.naturalHeight || img.height;
+  const ctx = canvas.getContext('2d');
+  if (!ctx) throw new Error('Não foi possível obter contexto 2D');
+
+  ctx.drawImage(img, 0, 0);
+  const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+  applySolidBackgroundRemoval(imageData, targetColor, tolerance);
   ctx.putImageData(imageData, 0, 0);
   return canvas.toDataURL('image/png');
 }

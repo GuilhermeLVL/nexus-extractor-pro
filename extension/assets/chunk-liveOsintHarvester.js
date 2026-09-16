@@ -1,4 +1,4 @@
-import{c as P,r as E,j as a,A as le,d as de,h as ue,E as me}from"./dock.js";import{C as pe}from"./chunk-chevron-right.js";import{G as he}from"./chunk-globe.js";/**
+import{c as P,r as E,j as a,A as le,f as de,h as ue,E as me}from"./dock.js";import{C as pe}from"./chunk-chevron-right.js";import{G as he}from"./chunk-globe.js";/**
  * @license lucide-react v0.546.0 - ISC
  *
  * This source code is licensed under the ISC license.

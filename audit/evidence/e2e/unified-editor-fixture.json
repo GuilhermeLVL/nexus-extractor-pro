@@ -1,0 +1,48 @@
+{
+  "runAt": "2026-09-16T00:30:14.950Z",
+  "checks": [
+    [
+      "1 botao \"Editar imagem\" abre o editor unificado",
+      true
+    ],
+    [
+      "2 slider de intensidade da Saturação aceita valor (nao e liga/desliga)",
+      true
+    ],
+    [
+      "3 traço do pincel gera pixels nao transparentes no canvas de pintura",
+      true
+    ],
+    [
+      "4 remover fundo torna o canto (fundo branco da fixture) transparente",
+      true
+    ],
+    [
+      "5 corte 1:1 resulta em canvas quadrado",
+      true
+    ],
+    [
+      "6 salvar gera um PNG com as dimensoes do canvas final",
+      true
+    ],
+    [
+      "7 arquivo salvo nao esta vazio",
+      true
+    ]
+  ],
+  "details": {
+    "editButtonFound": true,
+    "saturationValue": "80",
+    "paintedPixels": 635,
+    "cornerAlphaAfterRemoval": 0,
+    "finalDims": {
+      "w": 200,
+      "h": 200
+    },
+    "savedFile": {
+      "width": 200,
+      "height": 200
+    },
+    "savedBytesLength": 2336
+  }
+}

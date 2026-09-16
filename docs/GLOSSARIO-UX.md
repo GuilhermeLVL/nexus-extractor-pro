@@ -36,9 +36,12 @@ Fonte única dos nomes, textos e ícones da interface do Nexus (extensão, pain�
 | Baixar tudo que está visível | Baixar todas (N) | Baixar ZIP, Baixar Todos os Selecionados |
 | Baixar só as marcadas | Baixar selecionadas (N) | Baixar (n) |
 | Baixar uma mídia | Baixar | Baixar Alta Resolução, Salvar |
-| Converter formato ou recortar | Converter e recortar | Otimizar & Recortar (Crop), Conversão On-The-Fly |
-| Remover o fundo da imagem | Remover fundo | Magic Cutout, Tratativas Pro, Tratativas de Ativos Pro |
-| Desenhar ou escrever sobre a imagem | Editar imagem | Estúdio Canvas & Filtros, Art Studio |
+| Tela única de edição (ajustar, cortar, pintar, remover fundo) | Editar imagem | Estúdio Canvas & Filtros, Art Studio, Otimizar & Recortar |
+| Seção de filtros com intensidade (Brilho, Contraste, Saturação, Desfoque, Temperatura, Realce, Preto e branco) | Ajustar | Filtros, Ajustes de cor |
+| Seção de proporção, escala e formato de arquivo | Cortar e converter | Recorte automático (sozinho), Otimizar & Recortar |
+| Seção de pincel livre | Pintar | Desenho, Ferramentas de Desenho |
+| Seção que apaga o fundo sólido da imagem | Remover fundo | Magic Cutout, Tratativas Pro, Tratativas de Ativos Pro |
+| Gerador de favicon/ícones/logo branco (tela separada da edição) | Ícones e logo | Tratativas de Ativos Pro |
 | Código HTML/CSS/base64 da mídia | Código da mídia | Dev Tools, Dev Inspector & Code Generator |
 | Cores principais da imagem | Paleta de cores | Paleta Cromática Dominante |
 | Hash SHA-256 do arquivo | Impressão digital do arquivo | Custódia SHA-256, Hash Criptográfico |
@@ -63,7 +66,7 @@ Um ícone por conceito, sempre o mesmo em todas as telas.
 | Buscar na web | `Globe` |
 | Importar resultados | `ArrowDownToLine` |
 | Buscar texto e filtrar lista | `Search` |
-| Filtros | `SlidersHorizontal` |
+| Filtros (lista de mídias) / Ajustar (editor de imagem) | `SlidersHorizontal` |
 | Configurações | `Settings` |
 | Mais ações | `Ellipsis` |
 | Detalhes da mídia | `Info` |
@@ -71,14 +74,15 @@ Um ícone por conceito, sempre o mesmo em todas as telas.
 | Selecionar | `SquareCheck` |
 | Copiar | `Copy` |
 | Abrir em nova aba | `ExternalLink` |
-| Recortar tela | `Crop` |
+| Recortar tela (captura da página) / Cortar e converter (editor de imagem) | `Crop` |
 | Escolher na página | `MousePointerClick` |
 | Rolar e coletar | `ChevronsDown` |
 | Procurar de novo | `RefreshCw` |
 | Encontrar repetidas | `CopyMinus` |
-| Converter e recortar | `FileImage` |
 | Remover fundo | `Eraser` |
+| Pintar | `Brush` |
 | Editar imagem | `Pencil` |
+| Ícones e logo | `Package` |
 | Código da mídia | `Code` |
 | Paleta de cores | `Palette` |
 | Quadro de vídeo | `Camera` |
