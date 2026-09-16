@@ -1,9 +1,9 @@
 {
-  "runAt": "2026-09-16T03:53:00.418Z",
+  "runAt": "2026-09-16T04:09:33.098Z",
   "server": {
     "status": "ok",
     "version": "8.3.0",
-    "timestamp": "2026-09-16T03:47:34.648Z",
+    "timestamp": "2026-09-16T04:03:59.971Z",
     "aiEnabled": false,
     "model": "gemini-2.5-flash"
   },
@@ -15,7 +15,7 @@
         "httpStatus": 200,
         "finalUrl": "https://pt.wikipedia.org/wiki/Biblioteca_Nacional_do_Brasil",
         "pageTitle": "Biblioteca Nacional do Brasil – Wikipédia, a enciclopédia livre",
-        "tabId": 1501521819,
+        "tabId": 1205359349,
         "dockInjected": true,
         "badgeMediaCount": "26",
         "captureToast": "Conteúdo capturado (105 parágrafos).",
@@ -44,19 +44,19 @@
           "fabricationMarkerFound": false
         }
       },
-      "errors": [
-        "Imagem sem alt/legenda: dossie nao avisou que a entidade veio do titulo da pagina"
-      ],
-      "warnings": []
+      "errors": [],
+      "warnings": [
+        "Imagem sem alt/title/figcaption/heading; dossie nao avisou \"titulo da pagina\" (pode ser porque achou legenda por outro caminho do content.js, nao replicado aqui)"
+      ]
     },
     {
       "site": "reddit",
       "url": "https://www.reddit.com/r/EarthPorn/",
       "steps": {
         "httpStatus": 200,
-        "finalUrl": "https://www.reddit.com/r/EarthPorn/?solution=e24952641553e36be24952641553e36b&js_challenge=1&jsc_token=7afd7253fec22262ff1c52b1703fe9ec9ac1bfbd16e4ea1a74f297340277c717&jsc_orig_r=",
+        "finalUrl": "https://www.reddit.com/r/EarthPorn/?solution=19e56049212905f219e56049212905f2&js_challenge=1&jsc_token=7afd7253fec22262ff1c52b1703fe9ecc378435f354d91e0f4c0312108303772&jsc_orig_r=",
         "pageTitle": "",
-        "tabId": 1501521821,
+        "tabId": 1205359351,
         "dockInjected": true,
         "badgeMediaCount": "1",
         "captureToast": "Captura vazia: A página parece ser uma verificação anti-robô ou exige login: nenhum texto legível foi encontrado.",
@@ -76,7 +76,7 @@
         "httpStatus": 200,
         "finalUrl": "https://www.youtube.com/watch?v=jNQXAC9IVRw",
         "pageTitle": "Me at the zoo - YouTube",
-        "tabId": 1501521823,
+        "tabId": 1205359353,
         "dockInjected": true,
         "badgeMediaCount": "25",
         "captureToast": "Conteúdo capturado (5 parágrafos).",
@@ -86,7 +86,7 @@
         "summaryToast": "Não foi possível resumir: Nenhuma IA disponivel para \"summarize\". Local: unavailable. Servidor: sem GEMINI_API_KEY.",
         "summaryCounter": "Resumos gerados (0)",
         "summaryHonest": true,
-        "imageUnderTest": "https://i.ytimg.com/vi/X4zuEu9XggQ/hqdefault.jpg?sqp=-oaymwEnCNACELwBSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLBOq8ldqgIrz5KwbRNCfc21Tmf1cA",
+        "imageUnderTest": "https://i.ytimg.com/vi/NOZMdCVoFCI/hqdefault.jpg?sqp=-oaymwEnCNACELwBSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLCERpM8ydYJnqjEO2FGyStU83IXbA",
         "imageDossier": {
           "opened": true,
           "outcome": "dossier",
@@ -94,7 +94,7 @@
           "imageHasOwnText": false,
           "pageTitleWarning": false,
           "reverseTabClicked": true,
-          "pHash": "e9e7137c22e31ea0",
+          "pHash": "8ae2d713e58163e5",
           "pHashValid": true
         },
         "lens": {
@@ -105,10 +105,10 @@
           "fabricationMarkerFound": false
         }
       },
-      "errors": [
-        "Imagem sem alt/legenda: dossie nao avisou que a entidade veio do titulo da pagina"
-      ],
-      "warnings": []
+      "errors": [],
+      "warnings": [
+        "Imagem sem alt/title/figcaption/heading; dossie nao avisou \"titulo da pagina\" (pode ser porque achou legenda por outro caminho do content.js, nao replicado aqui)"
+      ]
     },
     {
       "site": "x",
@@ -117,7 +117,7 @@
         "httpStatus": 200,
         "finalUrl": "https://x.com/NASA",
         "pageTitle": "NASA (@NASA) / X",
-        "tabId": 1501521825,
+        "tabId": 1205359355,
         "dockInjected": true,
         "badgeMediaCount": "18",
         "captureToast": "Conteúdo capturado (5 parágrafos).",
@@ -155,7 +155,7 @@
         "httpStatus": 200,
         "finalUrl": "https://br.pinterest.com/ideas/",
         "pageTitle": "Explore o melhor do Pinterest",
-        "tabId": 1501521827,
+        "tabId": 1205359357,
         "dockInjected": true,
         "badgeMediaCount": "19",
         "captureToast": "Conteúdo capturado (1 parágrafos).",
@@ -184,10 +184,10 @@
           "fabricationMarkerFound": false
         }
       },
-      "errors": [
-        "Imagem sem alt/legenda: dossie nao avisou que a entidade veio do titulo da pagina"
-      ],
-      "warnings": []
+      "errors": [],
+      "warnings": [
+        "Imagem sem alt/title/figcaption/heading; dossie nao avisou \"titulo da pagina\" (pode ser porque achou legenda por outro caminho do content.js, nao replicado aqui)"
+      ]
     }
   ],
   "uploadSearch": {
@@ -196,7 +196,7 @@
       "tineye": {
         "finalUrl": "https://tineye.com/",
         "stored": {
-          "at": 1789530724857,
+          "at": 1789531717552,
           "status": "blocked-by-challenge",
           "url": "https://tineye.com/"
         },
@@ -205,9 +205,9 @@
         "title": "Um momento…"
       },
       "baidu": {
-        "finalUrl": "https://graph.baidu.com/s?card_key=&entrance=GENERAL&extUiData%5BisLogoShow%5D=1&f=all&isLogoShow=1&session_id=17674348092164372599&sign=1265b3b2e79c098fc570a01789530602&tpl_from=pc",
+        "finalUrl": "https://graph.baidu.com/s?card_key=&entrance=GENERAL&extUiData%5BisLogoShow%5D=1&f=all&isLogoShow=1&session_id=359348182732397137&sign=126633b2e79c098fc570a01789531594&tpl_from=pc",
         "stored": {
-          "at": 1789530718481,
+          "at": 1789531711142,
           "fileBytes": 44419,
           "fileName": "nexus_busca_reversa.jpg",
           "status": "injected",
@@ -220,7 +220,7 @@
       "lenso": {
         "finalUrl": "https://lenso.ai/",
         "stored": {
-          "at": 1789530724797,
+          "at": 1789531717670,
           "status": "blocked-by-challenge",
           "url": "https://lenso.ai/"
         },

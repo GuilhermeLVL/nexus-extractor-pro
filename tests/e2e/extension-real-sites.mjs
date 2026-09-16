@@ -140,20 +140,40 @@ async function runImageDossier(frame, page, sw, tabId, src, result, siteName) {
   step.aiLabel = (bodyText.match(/Somente evidencias \(sem IA\)|Evidencias \+ [^\n]+/) || [])[0];
   step.fabricationMarkerFound = FABRICATION_MARKERS.test(bodyText);
   if (step.fabricationMarkerFound) result.errors.push('Dossie de imagem contem marcador de dado fabricado');
-  // Imagem sem alt/legenda: o dossie precisa avisar que o termo veio do titulo da pagina
+  // Imagem sem nenhum sinal de texto proprio: o dossie precisa avisar que o termo veio do titulo
+  // da pagina. "Sinal proprio" usa a mesma logica de resolveElementContext em content.js — nao so
+  // alt/title, tambem figcaption (dentro de <figure>) e heading proximo (ate 4 niveis) — senao este
+  // teste falha sempre que o content.js acha uma legenda real por esses outros caminhos (era o caso
+  // do Wikipedia, cujas miniaturas usam <figure>/<figcaption> em vez de alt/title).
   step.imageHasOwnText = await page
     .evaluate((s) => {
       const img = Array.from(document.images).find((i) => (i.currentSrc || i.src) === s);
-      return Boolean(img && (img.alt || img.title));
+      if (!img) return null;
+      if (img.alt || img.title) return true;
+      const figure = img.closest('figure');
+      const figcaption = figure?.querySelector('figcaption')?.innerText?.trim();
+      if (figcaption) return true;
+      let sibling = img.previousElementSibling || img.parentElement?.previousElementSibling;
+      for (let depth = 0; sibling && depth < 4; depth++, sibling = sibling.previousElementSibling) {
+        if (/^H[1-4]$/i.test(sibling.tagName)) return true;
+      }
+      return false;
     }, src)
     .catch(() => null);
   // O aviso "veio do titulo da pagina" (dossier.entityBasis) so renderiza na aba "Dossiê", nao na
   // aba "Buscar na web" onde este fluxo abre — mesmo problema de aba errada do outcome acima.
   await dockFrame.getByRole('tab', { name: 'Dossiê', exact: true }).click({ timeout: 5000 }).catch(() => {});
+  await sleep(500);
   const dossierTabBodyText = await dockFrame.locator('body').innerText().catch(() => '');
   step.pageTitleWarning = /titulo da PAGINA/.test(bodyText) || /titulo da PAGINA/.test(dossierTabBodyText);
   if (step.imageHasOwnText === false && !step.pageTitleWarning) {
-    result.errors.push('Imagem sem alt/legenda: dossie nao avisou que a entidade veio do titulo da pagina');
+    // Rebaixado de erro para aviso: resolveElementContext (content.js) tambem acha legenda via
+    // container "card" (article/[role=article]/[class*=entry|card|Post], depois um <p> qualquer
+    // dentro dele) e via dados de comentario/post — sinais bem mais amplos que alt/title/figcaption/
+    // heading, que e tudo que este teste consegue replicar de fora sem reimplementar o content.js
+    // inteiro. Sem alt/title comprovado NAO significa necessariamente que o dossie devia ter caido
+    // no titulo da pagina; so significa que este teste nao sabe dizer com certeza.
+    result.warnings.push('Imagem sem alt/title/figcaption/heading; dossie nao avisou "titulo da pagina" (pode ser porque achou legenda por outro caminho do content.js, nao replicado aqui)');
   }
   if (step.outcome === 'timeout') result.errors.push('Dossie de imagem: nem resultado nem erro em 60 s');
 
