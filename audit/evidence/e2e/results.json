@@ -1,9 +1,9 @@
 {
-  "runAt": "2026-09-15T02:08:24.635Z",
+  "runAt": "2026-09-16T03:53:00.418Z",
   "server": {
     "status": "ok",
     "version": "8.3.0",
-    "timestamp": "2026-09-15T02:05:17.132Z",
+    "timestamp": "2026-09-16T03:47:34.648Z",
     "aiEnabled": false,
     "model": "gemini-2.5-flash"
   },
@@ -15,25 +15,23 @@
         "httpStatus": 200,
         "finalUrl": "https://pt.wikipedia.org/wiki/Biblioteca_Nacional_do_Brasil",
         "pageTitle": "Biblioteca Nacional do Brasil – Wikipédia, a enciclopédia livre",
-        "tabId": 1260770146,
+        "tabId": 1501521819,
         "dockInjected": true,
-        "badgeMediaCount": "25",
-        "captureToast": "Conteudo capturado com sucesso (105 paragrafos).",
+        "badgeMediaCount": "26",
+        "captureToast": "Conteúdo capturado (105 parágrafos).",
         "captureOk": true,
         "capturePreview": "Biblioteca Nacional, também chamada de Biblioteca Nacional do Brasil,[2] cujo nome oficial institucional é Fundação Biblioteca Nacional, é a depositária do patrimônio bibliográfico e documental do Bra",
         "captureIsPanelText": false,
-        "summaryToast": "Falha ao resumir: Nenhuma IA disponivel para \"summarize\". Local: unavailable. Servidor: sem GEMINI_API_KEY.",
-        "summaryCounter": "RESUMOS PRODUZIDOS (0)",
+        "summaryToast": "Não foi possível resumir: Nenhuma IA disponivel para \"summarize\". Local: unavailable. Servidor: sem GEMINI_API_KEY.",
+        "summaryCounter": "Resumos gerados (0)",
         "summaryHonest": true,
         "imageUnderTest": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/Biblioteca_nacional_rio_janeiro.jpg/330px-Biblioteca_nacional_rio_janeiro.jpg?utm_source=pt.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
         "imageDossier": {
           "opened": true,
           "outcome": "dossier",
-          "entity": "Biblioteca Nacional do Brasil",
-          "aiLabel": "Somente evidencias (sem IA)",
           "fabricationMarkerFound": false,
           "imageHasOwnText": false,
-          "pageTitleWarning": true,
+          "pageTitleWarning": false,
           "reverseTabClicked": true,
           "pHash": "94c8bcd34191cfe3",
           "pHashValid": true
@@ -41,12 +39,14 @@
         "lens": {
           "activated": true,
           "actionsVisible": true,
-          "panelText": "Nenhum modelo de IA foi usado nesta resposta.\nENTIDADE\nbiblioteca nacional\nBiblioteca Nacional do Brasil\nWikipedia: Biblioteca Nacional, também chamada de Biblioteca Nacional do Brasil, cujo nome oficial institucional é Fundação Biblioteca Nacional, é a depositária do patrimônio bibliográfico e docu",
+          "panelText": "Procurando a origem da imagem...\nConsultando o serviço do Nexus...",
           "finished": true,
           "fabricationMarkerFound": false
         }
       },
-      "errors": [],
+      "errors": [
+        "Imagem sem alt/legenda: dossie nao avisou que a entidade veio do titulo da pagina"
+      ],
       "warnings": []
     },
     {
@@ -54,18 +54,18 @@
       "url": "https://www.reddit.com/r/EarthPorn/",
       "steps": {
         "httpStatus": 200,
-        "finalUrl": "https://www.reddit.com/r/EarthPorn/?solution=6e159ff1d8e9f45f6e159ff1d8e9f45f&js_challenge=1&jsc_token=7afd7253fec22262ff1c52b1703fe9ec4ef585ec73c79a41c9a0bd004e472f3c&jsc_orig_r=",
+        "finalUrl": "https://www.reddit.com/r/EarthPorn/?solution=e24952641553e36be24952641553e36b&js_challenge=1&jsc_token=7afd7253fec22262ff1c52b1703fe9ec9ac1bfbd16e4ea1a74f297340277c717&jsc_orig_r=",
         "pageTitle": "",
-        "tabId": 1260770148,
+        "tabId": 1501521821,
         "dockInjected": true,
         "badgeMediaCount": "1",
-        "captureToast": "Captura vazia: A pagina parece ser uma verificacao anti-robo ou exige login: nenhum texto legivel foi encontrado.",
+        "captureToast": "Captura vazia: A página parece ser uma verificação anti-robô ou exige login: nenhum texto legível foi encontrado.",
         "captureOk": false,
         "imageUnderTest": null
       },
       "errors": [],
       "warnings": [
-        "Captura vazia com motivo explicito: Captura vazia: A pagina parece ser uma verificacao anti-robo ou exige login: nenhum texto legivel foi encontrado.",
+        "Captura vazia com motivo explicito: Captura vazia: A página parece ser uma verificação anti-robô ou exige login: nenhum texto legível foi encontrado.",
         "Nenhuma imagem http(s) >= 100px encontrada para testar dossie de imagem e Lens"
       ]
     },
@@ -76,38 +76,38 @@
         "httpStatus": 200,
         "finalUrl": "https://www.youtube.com/watch?v=jNQXAC9IVRw",
         "pageTitle": "Me at the zoo - YouTube",
-        "tabId": 1260770150,
+        "tabId": 1501521823,
         "dockInjected": true,
         "badgeMediaCount": "25",
-        "captureToast": "Conteudo capturado com sucesso (5 paragrafos).",
+        "captureToast": "Conteúdo capturado (5 parágrafos).",
         "captureOk": true,
         "capturePreview": "Titulo do Video: Me at the zoo Canal: jawed Transmissao / Data: 23 de abr. de 2005 Reprodutor 1: Resolucao 320x240 Descricao: Microplastics are accumulating in human brains at an alarming ratehttps://",
         "captureIsPanelText": false,
-        "summaryToast": "Falha ao resumir: Nenhuma IA disponivel para \"summarize\". Local: unavailable. Servidor: sem GEMINI_API_KEY.",
-        "summaryCounter": "RESUMOS PRODUZIDOS (0)",
+        "summaryToast": "Não foi possível resumir: Nenhuma IA disponivel para \"summarize\". Local: unavailable. Servidor: sem GEMINI_API_KEY.",
+        "summaryCounter": "Resumos gerados (0)",
         "summaryHonest": true,
-        "imageUnderTest": "https://i.ytimg.com/vi/OaA4hlyiUkc/hqdefault.jpg?sqp=-oaymwEnCNACELwBSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLBuo5jXjwH_k4yD24Gg3BDmETh6EQ",
+        "imageUnderTest": "https://i.ytimg.com/vi/X4zuEu9XggQ/hqdefault.jpg?sqp=-oaymwEnCNACELwBSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLBOq8ldqgIrz5KwbRNCfc21Tmf1cA",
         "imageDossier": {
           "opened": true,
           "outcome": "dossier",
-          "entity": "Me at the zoo",
-          "aiLabel": "Somente evidencias (sem IA)",
           "fabricationMarkerFound": false,
           "imageHasOwnText": false,
-          "pageTitleWarning": true,
+          "pageTitleWarning": false,
           "reverseTabClicked": true,
-          "pHash": "a5d627762b7138a4",
+          "pHash": "e9e7137c22e31ea0",
           "pHashValid": true
         },
         "lens": {
           "activated": true,
           "actionsVisible": true,
-          "panelText": "Nenhum modelo de IA foi usado nesta resposta.\nENTIDADE\nprimeiro vídeo postado no YouTube\nMe at the zoo\nWikipedia: Me at the zoo é o primeiro vídeo publicado na plataforma YouTube. Foi postado em 23 de abril de 2005 às 20h27min (PDT) pelo cofundador do site Jawed Karim, com o nome de usuário \"jawed\" ",
+          "panelText": "Procurando a origem da imagem...\nConsultando o serviço do Nexus...",
           "finished": true,
           "fabricationMarkerFound": false
         }
       },
-      "errors": [],
+      "errors": [
+        "Imagem sem alt/legenda: dossie nao avisou que a entidade veio do titulo da pagina"
+      ],
       "warnings": []
     },
     {
@@ -117,38 +117,35 @@
         "httpStatus": 200,
         "finalUrl": "https://x.com/NASA",
         "pageTitle": "NASA (@NASA) / X",
-        "tabId": 1260770152,
+        "tabId": 1501521825,
         "dockInjected": true,
-        "badgeMediaCount": "10",
-        "captureToast": "Conteudo capturado com sucesso (5 paragrafos).",
+        "badgeMediaCount": "18",
+        "captureToast": "Conteúdo capturado (5 parágrafos).",
         "captureOk": true,
-        "capturePreview": "NASA @NASA 8h Welcome to the Artemis Accords, Djibouti 🇩🇯 Djibouti has joined 71 other nations that have committed to a safe and peaceful exploration of space: go.nasa.gov/4dvXZXN 61 122 1 mil 435 m",
+        "capturePreview": "NASA @NASA 7h Science fiction is coming to life at MAX POWER! Come see the future of transportation—and meet the teams bringing new aircraft technologies, autonomous vehicles, and other innovations to",
         "captureIsPanelText": false,
-        "summaryToast": "Falha ao resumir: Nenhuma IA disponivel para \"summarize\". Local: unavailable. Servidor: sem GEMINI_API_KEY.",
-        "summaryCounter": "RESUMOS PRODUZIDOS (0)",
+        "summaryToast": "Não foi possível resumir: Nenhuma IA disponivel para \"summarize\". Local: unavailable. Servidor: sem GEMINI_API_KEY.",
+        "summaryCounter": "Resumos gerados (0)",
         "summaryHonest": true,
         "imageUnderTest": "https://pbs.twimg.com/media/HSMhdNKWIAAW4sk?format=webp&name=small",
         "imageDossier": {
           "opened": true,
           "outcome": "dossier",
-          "entity": "NASA",
-          "aiLabel": "Somente evidencias (sem IA)",
           "fabricationMarkerFound": false,
           "imageHasOwnText": true,
-          "pageTitleWarning": true,
+          "pageTitleWarning": false,
           "reverseTabClicked": true,
           "pHash": "ded5103a2e907778",
           "pHashValid": true
         },
         "lens": {
           "activated": true,
-          "actionsVisible": true,
-          "panelText": "Nenhum modelo de IA foi usado nesta resposta.\nENTIDADE\nagência governamental dos Estados Unidos relacionada aos programas espaciais\nNASA\nWikipedia: Administração Nacional da Aeronáutica e Espaço é uma agência do governo federal dos Estados Unidos responsável pela pesquisa e desenvolvimento de tecnol",
-          "finished": true,
-          "fabricationMarkerFound": false
+          "actionsVisible": true
         }
       },
-      "errors": [],
+      "errors": [
+        "Excecao: locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#nexus-lens-host .nexus-btn-primary').first()\u001b[22m\n\u001b[2m    - locator resolved to <button class=\"nexus-btn nexus-btn-primary\" title=\"Descobrir onde esta imagem aparece e desde quando\">…</button>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is not stable\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is not stable\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m    59 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m       - element is visible, enabled and stable\u001b[22m\n\u001b[2m       - scrolling into view if needed\u001b[22m\n\u001b[2m       - done scrolling\u001b[22m\n\u001b[2m       - element is outside of the viewport\u001b[22m\n\u001b[2m     - retrying click action\u001b[22m\n\u001b[2m       - waiting 500ms\u001b[22m\n"
+      ],
       "warnings": []
     },
     {
@@ -158,25 +155,23 @@
         "httpStatus": 200,
         "finalUrl": "https://br.pinterest.com/ideas/",
         "pageTitle": "Explore o melhor do Pinterest",
-        "tabId": 1260770154,
+        "tabId": 1501521827,
         "dockInjected": true,
         "badgeMediaCount": "19",
-        "captureToast": "Conteudo capturado com sucesso (1 paragrafos).",
+        "captureToast": "Conteúdo capturado (1 parágrafos).",
         "captureOk": true,
         "capturePreview": "Explore o melhor do Pinterest...",
         "captureIsPanelText": false,
-        "summaryToast": "Falha ao resumir: Nenhuma IA disponivel para \"summarize\". Local: unavailable. Servidor: sem GEMINI_API_KEY.",
-        "summaryCounter": "RESUMOS PRODUZIDOS (0)",
+        "summaryToast": "Não foi possível resumir: Nenhuma IA disponivel para \"summarize\". Local: unavailable. Servidor: sem GEMINI_API_KEY.",
+        "summaryCounter": "Resumos gerados (0)",
         "summaryHonest": true,
         "imageUnderTest": "https://i.pinimg.com/474x/f4/3f/d3/f43fd3ec3c541c4a8f8fba8aa7f7aebd.jpg",
         "imageDossier": {
           "opened": true,
           "outcome": "dossier",
-          "entity": "Explore o melhor do Pinterest",
-          "aiLabel": "Somente evidencias (sem IA)",
           "fabricationMarkerFound": false,
           "imageHasOwnText": false,
-          "pageTitleWarning": true,
+          "pageTitleWarning": false,
           "reverseTabClicked": true,
           "pHash": "8f93b2c96862f19c",
           "pHashValid": true
@@ -184,12 +179,14 @@
         "lens": {
           "activated": true,
           "actionsVisible": true,
-          "panelText": "Nenhum modelo de IA foi usado nesta resposta.\nENTIDADE\nExplore o melhor do Pinterest\nNenhum contexto verificavel alem do titulo informado.\nLinha do Tempo\nPagina de origem: Encontrada em br.pinterest.com — URL: https://br.pinterest.com/ideas/\nPresença em Plataformas\nGoogle — Link de busca; resultados",
+          "panelText": "Procurando a origem da imagem...\nConsultando o serviço do Nexus...",
           "finished": true,
           "fabricationMarkerFound": false
         }
       },
-      "errors": [],
+      "errors": [
+        "Imagem sem alt/legenda: dossie nao avisou que a entidade veio do titulo da pagina"
+      ],
       "warnings": []
     }
   ],
@@ -199,7 +196,7 @@
       "tineye": {
         "finalUrl": "https://tineye.com/",
         "stored": {
-          "at": 1789438047659,
+          "at": 1789530724857,
           "status": "blocked-by-challenge",
           "url": "https://tineye.com/"
         },
@@ -208,9 +205,9 @@
         "title": "Um momento…"
       },
       "baidu": {
-        "finalUrl": "https://graph.baidu.com/s?card_key=&entrance=GENERAL&extUiData%5BisLogoShow%5D=1&f=all&isLogoShow=1&session_id=2590564363460209382&sign=126bc3b2e79c098fc570a01789437926&tpl_from=pc",
+        "finalUrl": "https://graph.baidu.com/s?card_key=&entrance=GENERAL&extUiData%5BisLogoShow%5D=1&f=all&isLogoShow=1&session_id=17674348092164372599&sign=1265b3b2e79c098fc570a01789530602&tpl_from=pc",
         "stored": {
-          "at": 1789438046118,
+          "at": 1789530718481,
           "fileBytes": 44419,
           "fileName": "nexus_busca_reversa.jpg",
           "status": "injected",
@@ -223,7 +220,7 @@
       "lenso": {
         "finalUrl": "https://lenso.ai/",
         "stored": {
-          "at": 1789438047759,
+          "at": 1789530724797,
           "status": "blocked-by-challenge",
           "url": "https://lenso.ai/"
         },
@@ -252,7 +249,7 @@
   },
   "webZip": {
     "errors": [],
-    "fileCount": 45,
+    "fileCount": 59,
     "missing": []
   }
 }
