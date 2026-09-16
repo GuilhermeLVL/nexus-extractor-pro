@@ -147,7 +147,11 @@ async function runImageDossier(frame, page, sw, tabId, src, result, siteName) {
       return Boolean(img && (img.alt || img.title));
     }, src)
     .catch(() => null);
-  step.pageTitleWarning = /titulo da PAGINA/.test(bodyText);
+  // O aviso "veio do titulo da pagina" (dossier.entityBasis) so renderiza na aba "Dossiê", nao na
+  // aba "Buscar na web" onde este fluxo abre — mesmo problema de aba errada do outcome acima.
+  await dockFrame.getByRole('tab', { name: 'Dossiê', exact: true }).click({ timeout: 5000 }).catch(() => {});
+  const dossierTabBodyText = await dockFrame.locator('body').innerText().catch(() => '');
+  step.pageTitleWarning = /titulo da PAGINA/.test(bodyText) || /titulo da PAGINA/.test(dossierTabBodyText);
   if (step.imageHasOwnText === false && !step.pageTitleWarning) {
     result.errors.push('Imagem sem alt/legenda: dossie nao avisou que a entidade veio do titulo da pagina');
   }
@@ -166,6 +170,9 @@ async function runImageDossier(frame, page, sw, tabId, src, result, siteName) {
     });
   step.reverseTabClicked = reverseTabClicked;
   const phashLocator = dockFrame.locator('[data-testid="dossier-phash"]');
+  // O pHash fica dentro de um <details>/<summary> "Detalhes técnicos" recolhido por padrao: o
+  // conteudo de um <details> fechado nao tem innerText, entao fica sempre vazio sem expandir antes.
+  await phashLocator.locator('xpath=ancestor::details[1]//summary').first().click({ timeout: 5000 }).catch(() => {});
   const deadline = Date.now() + 20000;
   let phash = '';
   while (Date.now() < deadline) {
@@ -366,7 +373,8 @@ async function runSite(context, sw, site) {
       const captured = /Conteúdo capturado/i.test(captureToast);
       result.steps.captureOk = captured;
       if (captured) {
-        await frame.getByRole('button', { name: /^Capturar$/ }).first().click().catch(() => {});
+        // "Capturar" e as demais abas do dossie sao role="tab" (nao "button") em DossierSidePanel.tsx.
+        await frame.getByRole('tab', { name: /^Capturar$/ }).first().click().catch(() => {});
         const preview = await frame.locator('p.font-serif').first().innerText().catch(() => '');
         result.steps.capturePreview = preview.slice(0, 200);
         result.steps.captureIsPanelText = PANEL_OWN_TEXT.test(preview);
@@ -381,7 +389,7 @@ async function runSite(context, sw, site) {
 
       // Resumo: precisa gerar conteudo real OU erro explicito
       if (captured) {
-        await frame.getByRole('button', { name: /^Resumir$/ }).first().click().catch(() => {});
+        await frame.getByRole('tab', { name: /^Resumir$/ }).first().click().catch(() => {});
         await frame.getByRole('button', { name: /Gerar resumo/ }).click().catch(() => {});
         const toast = await pollToast(frame, /Resumo gerado|Não foi possível resumir/i, 45000);
         const summaries = await frame.getByText(/Resumos gerados \(\d+\)/).first().innerText().catch(() => '');
