@@ -40,22 +40,22 @@ export const OnboardingModal: React.FC<OnboardingModalProps> = ({
     {
       id: 'lab',
       title: 'Abrir o laboratório interativo',
-      caption: 'Experimente a desconstrução e extração em 6 websites simulados.',
+      caption: 'Experimente a extração de mídias em 6 páginas fictícias montadas para a demonstração.',
       icon: Play,
       targetSection: 'simulator',
       scenarioIndex: 0,
-      benefit: 'Acesso imediato à bancada de testes completa com atalhos e Lupa de até 20x.',
-      actionLabel: 'Entrar no Laboratório Agora',
+      benefit: 'Acesso imediato à bancada de testes completa, com atalhos e zoom de até 20x.',
+      actionLabel: 'Entrar no laboratório agora',
     },
     {
       id: 'explore',
-      title: 'Explorar o ecossistema e ferramentas',
-      caption: 'Conheça o modo feed, os recursos de inspeção e os atalhos de teclado.',
+      title: 'Ver como funciona',
+      caption: 'Conheça as três tarefas do app: baixar, descobrir origem e investigar a página.',
       icon: Compass,
-      targetSection: 'showcase',
+      targetSection: 'how-it-works',
       scenarioIndex: 0,
-      benefit: 'Visão panorâmica dos quatro fluxos principais sem sobrecarga de informação.',
-      actionLabel: 'Ver Demonstração Interativa',
+      benefit: 'Visão panorâmica das tarefas principais, sem sobrecarga de informação.',
+      actionLabel: 'Ver como funciona',
     },
     {
       id: 'create',
@@ -65,17 +65,17 @@ export const OnboardingModal: React.FC<OnboardingModalProps> = ({
       targetSection: 'simulator',
       scenarioIndex: 1,
       benefit: 'Baixe coleções completas em segundos sem disparar pop-ups do navegador.',
-      actionLabel: 'Iniciar Extração em Lote',
+      actionLabel: 'Iniciar extração em lote',
     },
     {
       id: 'demo',
-      title: 'Realizar auditoria forense com Lupa 20x',
-      caption: 'Inspecione sub-pixels e gere laudos com hash SHA-256 inviolável.',
+      title: 'Descobrir a origem de uma imagem',
+      caption: 'Veja como a busca reversa encontra onde uma imagem já apareceu antes.',
       icon: ShieldCheck,
       targetSection: 'simulator',
       scenarioIndex: 5,
-      benefit: 'Cadeia de custódia instantânea para jornalismo investigativo e perícia.',
-      actionLabel: 'Abrir Caso de Auditoria',
+      benefit: 'Abre a busca reversa nos próprios buscadores (Google Lens, TinEye, Yandex, Bing).',
+      actionLabel: 'Ver busca reversa',
     },
   ];
 
@@ -163,7 +163,7 @@ export const OnboardingModal: React.FC<OnboardingModalProps> = ({
                         <div className="font-display font-semibold text-sm">
                           {opt.title}
                         </div>
-                        <div className={`text-[11px] mt-0.5 leading-normal ${
+                        <div className={`text-[12px] mt-0.5 leading-normal ${
                           isSelected ? (isDark ? 'text-neutral-700' : 'text-neutral-300') : 'text-neutral-500'
                         }`}>
                           {opt.caption}
@@ -194,7 +194,7 @@ export const OnboardingModal: React.FC<OnboardingModalProps> = ({
               <div className={`p-4 rounded-xl border text-xs font-mono space-y-2 ${
                 isDark ? 'bg-neutral-950 border-neutral-800 text-neutral-300' : 'bg-neutral-50 border-neutral-200 text-neutral-700'
               }`}>
-                <div className="text-neutral-500 uppercase text-[10px]">Benefício Imediato:</div>
+                <div className="text-neutral-500 uppercase text-[12px]">Benefício Imediato:</div>
                 <div className="font-sans text-sm font-medium leading-relaxed">
                   {currentOptionData.benefit}
                 </div>

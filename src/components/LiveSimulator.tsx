@@ -400,7 +400,7 @@ export const LiveSimulator: React.FC = () => {
     <section 
       id="simulator" 
       className={`py-28 border-b transition-colors duration-200 ${
-        isDark ? 'bg-neutral-950 border-neutral-850 text-neutral-100' : 'bg-white border-neutral-200 text-neutral-900'
+        isDark ? 'bg-neutral-950 border-neutral-800 text-neutral-100' : 'bg-white border-neutral-200 text-neutral-900'
       }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -545,7 +545,7 @@ export const LiveSimulator: React.FC = () => {
 
           {/* Feedback de Estado / Notificação */}
           {actionNotice && (
-            <div className={`py-1.5 px-3 rounded-md border flex items-center justify-between text-[11px] ${
+            <div className={`py-1.5 px-3 rounded-md border flex items-center justify-between text-[12px] ${
               isDark ? 'bg-neutral-950 border-neutral-800 text-neutral-300' : 'bg-white border-neutral-300 text-neutral-800'
             }`}>
               <div className="flex items-center gap-2">
@@ -641,7 +641,7 @@ export const LiveSimulator: React.FC = () => {
                 >
                   <Crop className="w-3.5 h-3.5" />
                   <span>Lens</span>
-                  <span className="text-[9px] px-1 py-0.2 rounded bg-neutral-200 dark:bg-neutral-800 font-mono">Alt+S</span>
+                  <span className="text-[12px] px-1 py-0.2 rounded bg-neutral-200 dark:bg-neutral-800 font-mono">Alt+S</span>
                 </button>
               </div>
             </div>
@@ -802,7 +802,7 @@ export const LiveSimulator: React.FC = () => {
                                   sizeEstimate: '1.2 MB',
                                 });
                               }}
-                              className="p-1.5 rounded text-neutral-300 hover:text-white hover:bg-neutral-800 transition-colors flex items-center gap-1 text-[11px] font-mono"
+                              className="p-1.5 rounded text-neutral-300 hover:text-white hover:bg-neutral-800 transition-colors flex items-center gap-1 text-[12px] font-mono"
                               title="Investigar Origem & Dossiê"
                             >
                               <Shield className="w-3.5 h-3.5" />

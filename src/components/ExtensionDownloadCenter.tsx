@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import {
-  Copy, Check, FileCode, FolderArchive, Chrome, CheckCircle2, ShieldCheck, RefreshCw, AlertTriangle, Info,
+  Copy, Check, FileCode, FolderArchive, Chrome, CheckCircle2, ShieldCheck, RefreshCw, AlertTriangle, Info, Monitor,
 } from 'lucide-react';
 import JSZip from 'jszip';
 import { useTheme } from '../context/ThemeContext';
@@ -174,28 +174,42 @@ export const ExtensionDownloadCenter: React.FC<ExtensionDownloadCenterProps> = (
             isDark ? 'bg-neutral-900 border-neutral-800 text-neutral-300' : 'bg-neutral-50 border-neutral-200 text-neutral-600'
           }`}>
             <Chrome className="w-3.5 h-3.5" />
-            <span>Extensão Manifest V3</span>
+            <span>Extensão para Chrome, Edge e Brave</span>
           </div>
           <h2 className={`font-display text-4xl sm:text-5xl font-bold tracking-tight mb-6 ${
             isDark ? 'text-neutral-50' : 'text-neutral-900'
           }`}>
-            Instalação Direta
+            Instalar a extensão
           </h2>
           <p className={`text-lg leading-relaxed ${
             isDark ? 'text-neutral-400' : 'text-neutral-600'
           }`}>
-            Baixe o pacote da extensão, carregue no seu navegador em modo desenvolvedor e use com atalho global.
+            Baixe o pacote, carregue no seu navegador em quatro passos e o painel Nexus já aparece sobre qualquer página.
           </p>
 
-          <div className={`mt-8 mx-auto max-w-xl flex items-start gap-2 text-left text-xs leading-relaxed px-4 py-3 rounded-lg border ${
-            isDark ? 'bg-neutral-900 border-neutral-800 text-neutral-400' : 'bg-neutral-50 border-neutral-200 text-neutral-600'
-          }`}>
-            <Info className="w-4 h-4 shrink-0 mt-0.5" />
-            <span>
-              O ZIP é montado a partir da pasta <code className="font-mono">extension/</code> incluída neste site e reflete
-              o último <code className="font-mono">npm run build:extension</code> executado antes do build. Alterações
-              posteriores no código da extensão só aparecem após um novo build.
-            </span>
+          <div className="mt-8 mx-auto max-w-xl space-y-3 text-left">
+            <div className={`flex items-start gap-2 text-xs leading-relaxed px-4 py-3 rounded-lg border ${
+              isDark ? 'bg-amber-950/30 border-amber-900/50 text-amber-200' : 'bg-amber-50 border-amber-200 text-amber-800'
+            }`}>
+              <Monitor className="w-4 h-4 shrink-0 mt-0.5" />
+              <span>Funciona somente no computador (Chrome, Edge ou Brave). Não existe versão para celular.</span>
+            </div>
+            <div className={`flex items-start gap-2 text-xs leading-relaxed px-4 py-3 rounded-lg border ${
+              isDark ? 'bg-amber-950/30 border-amber-900/50 text-amber-200' : 'bg-amber-50 border-amber-200 text-amber-800'
+            }`}>
+              <RefreshCw className="w-4 h-4 shrink-0 mt-0.5" />
+              <span>Depois de instalar, recarregue as abas que já estavam abertas antes — elas não recebem a extensão automaticamente.</span>
+            </div>
+            <div className={`flex items-start gap-2 text-xs leading-relaxed px-4 py-3 rounded-lg border ${
+              isDark ? 'bg-neutral-900 border-neutral-800 text-neutral-400' : 'bg-neutral-50 border-neutral-200 text-neutral-600'
+            }`}>
+              <Info className="w-4 h-4 shrink-0 mt-0.5" />
+              <span>
+                O ZIP é montado a partir da pasta <code className="font-mono">extension/</code> incluída neste site e reflete
+                o último <code className="font-mono">npm run build:extension</code> executado antes do build. Alterações
+                posteriores no código da extensão só aparecem após um novo build.
+              </span>
+            </div>
           </div>
 
           <div className="mt-6 flex flex-wrap items-center justify-center gap-4">
@@ -240,12 +254,13 @@ export const ExtensionDownloadCenter: React.FC<ExtensionDownloadCenterProps> = (
           )}
         </div>
 
-        {/* 3-Step Visual Installation Guide */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-16">
+        {/* Guia de instalação em 4 passos */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6 mb-16">
           {[
-            { n: 1, title: 'Descompacte o ZIP', text: 'Extraia a pasta em qualquer diretório do seu PC.' },
-            { n: 2, title: 'Abra Extensões', text: 'No Chrome/Edge, acesse extensões e ative o "Modo do desenvolvedor".' },
-            { n: 3, title: 'Carregar Sem Compactação', text: 'Selecione a pasta descompactada que contém o manifest.json.' },
+            { n: 1, title: 'Baixar o arquivo', text: 'Clique no botão abaixo e descompacte o ZIP em qualquer pasta do seu computador.' },
+            { n: 2, title: 'Abrir extensões', text: 'No navegador, acesse chrome://extensions (ou edge://extensions).' },
+            { n: 3, title: 'Ativar o Modo do desenvolvedor', text: 'Ligue essa opção no canto da página de extensões.' },
+            { n: 4, title: 'Carregar sem compactação', text: 'Escolha a pasta que você descompactou, a mesma que contém o manifest.json.' },
           ].map((step) => (
             <div key={step.n} className={`p-8 rounded-2xl border transition-colors ${
               isDark ? 'bg-neutral-900 border-neutral-800' : 'bg-neutral-50 border-neutral-200'
@@ -295,7 +310,7 @@ export const ExtensionDownloadCenter: React.FC<ExtensionDownloadCenterProps> = (
               </div>
 
               <div className="flex items-center gap-2">
-                <span className={`text-[11px] hidden sm:inline ${isDark ? 'text-neutral-500' : 'text-neutral-400'}`}>
+                <span className={`text-[12px] hidden sm:inline ${isDark ? 'text-neutral-500' : 'text-neutral-400'}`}>
                   {FILE_DESCRIPTIONS[activePath] ?? ''}
                   {activeFile ? ` · ${formatBytes(activeFile.size)}` : ''}
                 </span>
@@ -323,9 +338,14 @@ export const ExtensionDownloadCenter: React.FC<ExtensionDownloadCenterProps> = (
               </div>
             </div>
 
-            <div className={`p-4 sm:p-6 overflow-x-auto max-h-[460px] font-mono text-xs leading-relaxed ${
-              isDark ? 'bg-neutral-950 text-neutral-300' : 'bg-neutral-50 text-neutral-600'
-            }`}>
+            <div
+              tabIndex={0}
+              role="region"
+              aria-label={`Código de ${activePath}`}
+              className={`p-4 sm:p-6 overflow-x-auto max-h-[460px] font-mono text-xs leading-relaxed ${
+                isDark ? 'bg-neutral-950 text-neutral-300' : 'bg-neutral-50 text-neutral-600'
+              }`}
+            >
               {loadError ? (
                 <p className="text-red-500">Erro ao carregar arquivo: {loadError}</p>
               ) : !activeFile ? (

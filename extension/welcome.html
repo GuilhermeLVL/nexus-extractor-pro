@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Bem-vindo ao Nexus Extractor Pro</title>
+<style>
+  /* Mesmas variaveis de tema do popup.html (openspec/changes/ux-phase4-visual-a11y, 1.3), aplicadas
+     por welcome.js via data-nx-theme, na mesma logica de src/hooks/useNexusTheme.ts. */
+  :root {
+    color-scheme: dark;
+    --bg: #09090b;
+    --text: #f4f4f5;
+    --text-strong: #ffffff;
+    --text-muted: #a1a1aa;
+    --surface: #121215;
+    --surface-hover: #18181b;
+    --border: rgba(255, 255, 255, 0.08);
+    --border-soft: rgba(255, 255, 255, 0.05);
+    --border-strong: rgba(255, 255, 255, 0.16);
+    --primary-bg: #ffffff;
+    --primary-text: #000000;
+    --primary-hover: #e4e4e7;
+    --kbd-bg: #000000;
+    --kbd-text: #ffffff;
+    --kbd-border: rgba(255, 255, 255, 0.15);
+    --logo-bg: #000000;
+    --logo-fg: #ffffff;
+    --logo-border: rgba(255, 255, 255, 0.16);
+    --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --font-mono: ui-monospace, "Cascadia Mono", "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  }
+  :root[data-nx-theme="light"] {
+    color-scheme: light;
+    --bg: #ffffff;
+    --text: #18181b;
+    --text-strong: #09090b;
+    --text-muted: #52525b;
+    --surface: #f4f4f5;
+    --surface-hover: #e4e4e7;
+    --border: rgba(0, 0, 0, 0.1);
+    --border-soft: rgba(0, 0, 0, 0.06);
+    --border-strong: rgba(0, 0, 0, 0.2);
+    --primary-bg: #18181b;
+    --primary-text: #ffffff;
+    --primary-hover: #3f3f46;
+    --kbd-bg: #ffffff;
+    --kbd-text: #09090b;
+    --kbd-border: rgba(0, 0, 0, 0.2);
+    --logo-bg: #09090b;
+    --logo-fg: #ffffff;
+    --logo-border: rgba(0, 0, 0, 0.2);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-sans);
+    font-size: 15px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    padding: 48px 20px 64px;
+  }
+  :focus-visible { outline: 2px solid var(--text-strong); outline-offset: 2px; }
+  main { width: 100%; max-width: 640px; }
+  .brand { display: flex; align-items: center; gap: 10px; margin-bottom: 40px; }
+  .logo-box {
+    width: 32px; height: 32px; border-radius: 10px;
+    background: var(--logo-bg); color: var(--logo-fg);
+    border: 1px solid var(--logo-border);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .brand-title { font-weight: 700; font-size: 15px; letter-spacing: -0.01em; }
+  h1 { font-size: 28px; font-weight: 700; letter-spacing: -0.01em; margin-bottom: 10px; }
+  .lead { color: var(--text-muted); font-size: 15px; margin-bottom: 36px; }
+  .steps { display: flex; flex-direction: column; gap: 14px; margin-bottom: 32px; }
+  .step {
+    display: flex; gap: 16px; align-items: flex-start;
+    padding: 18px; border-radius: 14px;
+    background: var(--surface); border: 1px solid var(--border);
+  }
+  .step-icon {
+    width: 36px; height: 36px; border-radius: 10px; flex-shrink: 0;
+    background: var(--surface-hover); border: 1px solid var(--border-strong);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--text-strong);
+  }
+  .step-title { font-weight: 600; font-size: 14px; margin-bottom: 4px; }
+  .step-text { color: var(--text-muted); font-size: 13px; line-height: 1.5; }
+  .kbd-pill {
+    display: inline-flex; align-items: center; padding: 2px 7px;
+    border-radius: 6px; background: var(--kbd-bg); color: var(--kbd-text);
+    border: 1px solid var(--kbd-border);
+    font-family: var(--font-mono); font-size: 12px; font-weight: 600;
+  }
+  .actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  button {
+    font-family: var(--font-sans); font-size: 13px; font-weight: 600;
+    border-radius: 10px; padding: 10px 18px; cursor: pointer;
+    border: 1px solid var(--border-strong);
+    background: var(--surface); color: var(--text);
+  }
+  button.primary {
+    background: var(--primary-bg); color: var(--primary-text); border-color: var(--primary-bg);
+  }
+  button.primary:hover { background: var(--primary-hover); }
+  button:hover { background: var(--surface-hover); }
+  #reloadStatus { font-size: 13px; color: var(--text-muted); margin-top: 12px; }
+  [role="status"][hidden] { display: none; }
+</style>
+</head>
+<body>
+<main>
+  <div class="brand">
+    <div class="logo-box">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd" clip-rule="evenodd" aria-hidden="true" focusable="false">
+        <path d="M12 3 19.794 7.5v9L12 21l-7.794-4.5v-9L12 3Zm0 6.25a2.75 2.75 0 1 0 0 5.5 2.75 2.75 0 0 0 0-5.5Z"/>
+      </svg>
+    </div>
+    <span class="brand-title">Nexus Extractor Pro</span>
+  </div>
+
+  <h1>A extensão está instalada.</h1>
+  <p class="lead">Três passos para começar a usar em qualquer página.</p>
+
+  <div class="steps">
+    <div class="step">
+      <div class="step-icon" aria-hidden="true">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 2v8m0 0-3 3m3-3 3 3M6 22h12l-1.5-6h-9L6 22Z"/>
+        </svg>
+      </div>
+      <div>
+        <div class="step-title">Fixe o ícone na barra do navegador</div>
+        <div class="step-text">Clique no ícone de peça de quebra-cabeça da barra de ferramentas e fixe o Nexus Extractor Pro, para ter sempre um clique de distância.</div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-icon" aria-hidden="true">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+        </svg>
+      </div>
+      <div>
+        <div class="step-title">Abra o painel Nexus</div>
+        <div class="step-text">Em qualquer página, use <span class="kbd-pill">Alt+X</span> ou clique no ícone da extensão. O painel aparece sobre a própria página, com as mídias já visíveis.</div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-icon" aria-hidden="true">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 4h6v6H4V4Zm10 10h6v6h-6v-6Z"/>
+          <path d="M10 7h4M7 10v4"/>
+        </svg>
+      </div>
+      <div>
+        <div class="step-title">Passe o mouse sobre uma imagem ou vídeo</div>
+        <div class="step-text">Um botão de baixar aparece sobre a mídia. Clique para baixar na hora, ou abra o painel para selecionar várias e baixar juntas em um ZIP.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="actions">
+    <button type="button" class="primary" id="btnReload">Recarregar abas abertas</button>
+    <button type="button" id="btnClose">Fechar esta página</button>
+  </div>
+  <p id="reloadStatus" role="status" aria-live="polite" hidden></p>
+</main>
+<script src="welcome.js"></script>
+</body>
+</html>

@@ -19,7 +19,6 @@ export const Navbar: React.FC<NavbarProps> = ({
   const [mobileMenuOpen, setMobileMenuOpen] = useState<boolean>(false);
 
   const navLinks = [
-    { label: 'Em ação', id: 'showcase' },
     { label: 'Como funciona', id: 'how-it-works' },
     { label: 'Recursos', id: 'features' },
     { label: 'Laboratório', id: 'simulator' },
@@ -35,7 +34,7 @@ export const Navbar: React.FC<NavbarProps> = ({
   return (
     <header className={`sticky top-0 z-30 backdrop-blur-md border-b transition-colors duration-200 ${
       isDark 
-        ? 'bg-neutral-950/85 border-neutral-850 text-neutral-50' 
+        ? 'bg-neutral-950/85 border-neutral-800 text-neutral-50' 
         : 'bg-white/85 border-neutral-200 text-neutral-900'
     }`}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
@@ -53,7 +52,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             <span className="font-display font-bold text-sm tracking-tight">
               NEXUS
             </span>
-            <span className={`text-[10px] font-mono px-1.5 py-0.2 rounded border ${
+            <span className={`text-[12px] font-mono px-1.5 py-0.2 rounded border ${
               isDark 
                 ? 'bg-neutral-900 text-neutral-400 border-neutral-800' 
                 : 'bg-neutral-100 text-neutral-600 border-neutral-300'
@@ -140,7 +139,7 @@ export const Navbar: React.FC<NavbarProps> = ({
       {/* Menu Mobile Retrátil */}
       {mobileMenuOpen && (
         <div className={`md:hidden px-4 pt-3 pb-6 border-b space-y-2 font-mono text-xs ${
-          isDark ? 'bg-neutral-950 border-neutral-850' : 'bg-white border-neutral-200'
+          isDark ? 'bg-neutral-950 border-neutral-800' : 'bg-white border-neutral-200'
         }`}>
           {navLinks.map((link) => (
             <button
@@ -153,7 +152,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               {link.label}
             </button>
           ))}
-          <div className="pt-2 border-t border-neutral-200 dark:border-neutral-850">
+          <div className="pt-2 border-t border-neutral-200 dark:border-neutral-800">
             <button
               onClick={() => {
                 setMobileMenuOpen(false);
@@ -161,7 +160,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               }}
               className="w-full py-2 rounded-lg border text-center text-xs font-mono"
             >
-              Começar Agora
+              Começar agora
             </button>
           </div>
         </div>

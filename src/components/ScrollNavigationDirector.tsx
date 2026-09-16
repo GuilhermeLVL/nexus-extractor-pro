@@ -20,8 +20,8 @@ export const ScrollNavigationDirector: React.FC<ScrollNavigationDirectorProps> =
 
   const sections = [
     { id: 'hero', label: 'Início' },
-    { id: 'showcase', label: 'Em ação' },
-    { id: 'impact', label: 'Benefícios' },
+    { id: 'extension', label: 'Instalar' },
+    { id: 'how-it-works', label: 'Como funciona' },
     { id: 'features', label: 'Recursos' },
     { id: 'simulator', label: 'Laboratório' },
     { id: 'final-cta', label: 'Começar' },
@@ -83,7 +83,7 @@ export const ScrollNavigationDirector: React.FC<ScrollNavigationDirectorProps> =
                 className="group flex items-center justify-end gap-2 py-1 px-1.5 rounded transition-all text-right"
                 title={`Ir para ${sec.label}`}
               >
-                <span className={`text-[10px] font-mono tracking-tight opacity-0 group-hover:opacity-100 transition-opacity duration-150 ${
+                <span className={`text-[12px] font-mono tracking-tight opacity-0 group-hover:opacity-100 transition-opacity duration-150 ${
                   isActive 
                     ? isDark ? 'text-white opacity-100 font-bold' : 'text-black opacity-100 font-bold' 
                     : isDark ? 'text-neutral-400' : 'text-neutral-600'

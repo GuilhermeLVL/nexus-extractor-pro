@@ -64,6 +64,24 @@ const EXTENSION_COMPONENTS = [
   ...walk('src/extension', ['.tsx', '.ts']).map(rel),
 ];
 
+// Landing (openspec/changes/ux-phase5-landing-first-use): mesmo piso de 12 px, sem a classe
+// inexistente border-neutral-850 e sem ancora interna (onScrollTo/href="#...") sem destino.
+const LANDING_FILES = [
+  'src/App.tsx',
+  'src/components/Navbar.tsx',
+  'src/components/Hero.tsx',
+  'src/components/HowItWorksSection.tsx',
+  'src/components/FeatureCardsCompact.tsx',
+  'src/components/FAQSection.tsx',
+  'src/components/FinalCTASection.tsx',
+  'src/components/ExtensionDownloadCenter.tsx',
+  'src/components/BookmarkletSection.tsx',
+  'src/components/Footer.tsx',
+  'src/components/ScrollNavigationDirector.tsx',
+  'src/components/OnboardingModal.tsx',
+  'src/components/LiveSimulator.tsx',
+];
+
 /** Tamanho em px de um valor com unidade px ou rem (rem = 16 px); null para unidades relativas. */
 function toPx(value: string, unit: string | undefined): number | null {
   const n = Number(value);
@@ -85,7 +103,7 @@ function smallTextInComponent(src: string): string[] {
   return hits;
 }
 
-for (const file of EXTENSION_COMPONENTS) {
+for (const file of [...EXTENSION_COMPONENTS, ...LANDING_FILES]) {
   if (!fs.existsSync(file)) {
     console.log(`  [info] ${file} nao existe (ignorado)`);
     continue;
@@ -222,6 +240,43 @@ const lightBlocks = [...appCss.matchAll(/\[data-nx-theme=["']light["']\][^{]*\{(
 check('src/index.css tem bloco [data-nx-theme="light"]', lightBlocks.length > 0);
 check('tema claro redefine --color-zinc-*', /--color-zinc-\d+\s*:/.test(lightBlocks));
 check('tema claro redefine --color-white', /--color-white\s*:/.test(lightBlocks));
+
+// ---------------------------------------------------------------------------------------------
+console.log('\n[ux-visual] g) landing sem a classe inexistente border-neutral-850');
+for (const file of LANDING_FILES) {
+  if (!fs.existsSync(file)) continue;
+  const src = read(file);
+  const hits = [...src.matchAll(/border-neutral-850/g)].map((m) => `L${lineOf(src, m.index!)}`);
+  check(`sem border-neutral-850 em ${file}`, hits.length === 0, report(hits));
+}
+
+// ---------------------------------------------------------------------------------------------
+console.log('\n[ux-visual] h) ancoras internas da landing sem destino (onScrollTo / href="#...")');
+{
+  const ANCHOR_FILES = [...LANDING_FILES, 'src/components/LiveSimulator.tsx'];
+  const definedIds = new Set<string>();
+  const referencedTargets: { id: string; file: string; line: number }[] = [];
+  for (const file of ANCHOR_FILES) {
+    if (!fs.existsSync(file)) continue;
+    const src = read(file);
+    for (const m of src.matchAll(/\bid\s*=\s*['"{`]+\s*['"]?([a-z0-9-]+)['"]?/g)) definedIds.add(m[1]);
+    for (const m of src.matchAll(/(?:onScrollTo|scrollTo|onNavigateToSection)\(\s*['"]([a-z0-9-]+)['"]/g)) {
+      referencedTargets.push({ id: m[1], file, line: lineOf(src, m.index!) });
+    }
+    for (const m of src.matchAll(/targetSection:\s*['"]([a-z0-9-]+)['"]/g)) {
+      referencedTargets.push({ id: m[1], file, line: lineOf(src, m.index!) });
+    }
+    for (const m of src.matchAll(/href=["']#([a-z0-9-]+)["']/g)) {
+      referencedTargets.push({ id: m[1], file, line: lineOf(src, m.index!) });
+    }
+  }
+  const dangling = referencedTargets.filter((t) => !definedIds.has(t.id));
+  check(
+    'toda ancora interna da landing aponta para um id existente',
+    dangling.length === 0,
+    report(dangling.map((d) => `L${d.line} ${d.file} -> #${d.id}`))
+  );
+}
 
 console.log(`RESULTADO: ${passed} passaram, ${failed} falharam`);
 if (failed > 0) process.exitCode = 1;

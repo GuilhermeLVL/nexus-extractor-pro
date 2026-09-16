@@ -143,12 +143,17 @@ if (chrome.contextMenus?.onClicked) {
   });
 }
 
-chrome.runtime.onInstalled.addListener(() => {
+chrome.runtime.onInstalled.addListener((details) => {
   console.log("Nexus Extractor Pro inicializado.");
   clearLegacyNetRules();
   setupContextMenus();
   if (chrome.sidePanel?.setPanelBehavior) {
     chrome.sidePanel.setPanelBehavior({ openPanelOnActionClick: false }).catch(() => {});
+  }
+  // Boas-vindas so na primeira instalacao, nunca em atualizacao/recarregamento
+  // (openspec/changes/ux-phase5-landing-first-use, 2.2).
+  if (details.reason === "install") {
+    chrome.tabs.create({ url: chrome.runtime.getURL("welcome.html") });
   }
 });
 

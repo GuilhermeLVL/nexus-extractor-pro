@@ -14,7 +14,7 @@ export const Footer: React.FC<FooterProps> = ({ onScrollTo, onOpenExtensionModal
 
   return (
     <footer className={`border-t transition-colors duration-200 py-16 ${
-      isDark ? 'bg-neutral-950 border-neutral-850 text-neutral-400' : 'bg-white border-neutral-200 text-neutral-600'
+      isDark ? 'bg-neutral-950 border-neutral-800 text-neutral-400' : 'bg-white border-neutral-200 text-neutral-600'
     }`}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
@@ -31,15 +31,15 @@ export const Footer: React.FC<FooterProps> = ({ onScrollTo, onOpenExtensionModal
               }`}>
                 NEXUS EXTRACTOR PRO
               </span>
-              <span className={`px-1.5 py-0.2 rounded text-[10px] font-mono border ${
+              <span className={`px-1.5 py-0.2 rounded text-[12px] font-mono border ${
                 isDark ? 'bg-neutral-900 border-neutral-800 text-neutral-400' : 'bg-neutral-100 border-neutral-300 text-neutral-600'
               }`}>
-                v8.2 SOTA
+                v8.2
               </span>
             </div>
 
             <p className="max-w-md leading-relaxed text-xs sm:text-sm">
-              Plataforma de alta precisão para desconstrução e perícia de mídias na web. Desenvolvida para superar restrições de Shadow DOM, virtualização de lista e compressão destrutiva com processamento estritamente local.
+              Encontre, baixe e descubra a origem de imagens e vídeos de qualquer página, com processamento local no seu navegador.
             </p>
 
             <div className="flex items-center gap-2 text-xs font-mono">
@@ -57,51 +57,35 @@ export const Footer: React.FC<FooterProps> = ({ onScrollTo, onOpenExtensionModal
             </h4>
             <ul className="space-y-2.5 text-xs font-mono">
               <li>
-                <button 
-                  onClick={() => onScrollTo('what-is')} 
-                  className={`transition-colors ${isDark ? 'hover:text-white' : 'hover:text-black'}`}
-                >
-                  O que é
-                </button>
-              </li>
-              <li>
-                <button 
-                  onClick={() => onScrollTo('how-it-works')} 
+                <button
+                  onClick={() => onScrollTo('how-it-works')}
                   className={`transition-colors ${isDark ? 'hover:text-white' : 'hover:text-black'}`}
                 >
                   Como funciona
                 </button>
               </li>
               <li>
-                <button 
-                  onClick={() => onScrollTo('simulator')} 
+                <button
+                  onClick={() => onScrollTo('simulator')}
                   className={`transition-colors ${isDark ? 'hover:text-white' : 'hover:text-black'}`}
                 >
-                  Laboratório Interativo
+                  Laboratório interativo
                 </button>
               </li>
               <li>
-                <button 
-                  onClick={() => onScrollTo('features')} 
+                <button
+                  onClick={() => onScrollTo('features')}
                   className={`transition-colors ${isDark ? 'hover:text-white' : 'hover:text-black'}`}
                 >
-                  Catálogo de Recursos
+                  Catálogo de recursos
                 </button>
               </li>
               <li>
-                <button 
-                  onClick={() => onScrollTo('practical-examples')} 
+                <button
+                  onClick={() => onScrollTo('faq')}
                   className={`transition-colors ${isDark ? 'hover:text-white' : 'hover:text-black'}`}
                 >
-                  Exemplos Práticos
-                </button>
-              </li>
-              <li>
-                <button 
-                  onClick={() => onScrollTo('faq')} 
-                  className={`transition-colors ${isDark ? 'hover:text-white' : 'hover:text-black'}`}
-                >
-                  FAQ & Ajuda
+                  FAQ & ajuda
                 </button>
               </li>
             </ul>
@@ -131,7 +115,7 @@ export const Footer: React.FC<FooterProps> = ({ onScrollTo, onOpenExtensionModal
                 onClick={() => onScrollTo('bookmarklet')}
                 className={`w-full py-2 px-3 rounded-lg border flex items-center justify-center gap-2 transition-colors ${
                   isDark 
-                    ? 'bg-neutral-950 border-neutral-850 hover:bg-neutral-900 text-neutral-300' 
+                    ? 'bg-neutral-950 border-neutral-800 hover:bg-neutral-900 text-neutral-300' 
                     : 'bg-white border-neutral-200 hover:bg-neutral-50 text-neutral-700'
                 }`}
               >
@@ -144,7 +128,7 @@ export const Footer: React.FC<FooterProps> = ({ onScrollTo, onOpenExtensionModal
 
         {/* Linha Final de Créditos e Metadados */}
         <div className={`pt-8 border-t flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono ${
-          isDark ? 'border-neutral-850 text-neutral-500' : 'border-neutral-200 text-neutral-500'
+          isDark ? 'border-neutral-800 text-neutral-500' : 'border-neutral-200 text-neutral-500'
         }`}>
           <div>
             Nexus Extractor Pro · Licença de Código Aberto para Pesquisa e Desenvolvimento.

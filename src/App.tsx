@@ -1,8 +1,6 @@
 import React, { useState } from 'react';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
-import { ProductShowcaseSection } from './components/ProductShowcaseSection';
-import { ImpactStatementsSection } from './components/ImpactStatementsSection';
 import { FeatureCardsCompact } from './components/FeatureCardsCompact';
 import { LiveSimulator } from './components/LiveSimulator';
 import { FinalCTASection } from './components/FinalCTASection';
@@ -54,57 +52,42 @@ export default function App() {
         onStartOnboarding={handleStartOnboarding}
       />
 
-      {/* Conteúdo da Landing Page em 6 Momentos Marcantes e Visuais */}
+      {/* Conteúdo da Landing Page */}
       <main className="flex-1">
-        {/* Momento 1: Hero - Apresentação do Ecossistema Completo com Entrada Cinematográfica */}
+        {/* Momento 1: Hero - o que o app faz, com "Instalar" como botão principal */}
         <Hero
-          onScrollToSimulator={() => scrollTo('simulator')}
           onOpenExtensionModal={handleOpenExtension}
-          onScrollToHowItWorks={() => scrollTo('showcase')}
-          onStartOnboarding={handleStartOnboarding}
+          onScrollToHowItWorks={() => scrollTo('how-it-works')}
         />
 
-        {/* Momento 2: Demonstração Interativa dos 4 Fluxos ("Veja o Produto em Ação") */}
-        <ProductShowcaseSection
-          id="showcase"
-          onExploreSimulator={() => scrollTo('simulator')}
-        />
+        {/* Instalação do Pacote da Extensão (.ZIP): logo depois do topo, como o proprio botao "Instalar" pede */}
+        <ExtensionDownloadCenter id="extension" />
 
-        {/* Como Funciona: Visão Passo a Passo da Arquitetura e Engenharia */}
+        {/* Como Funciona: as 3 tarefas do app (Baixar, Descobrir origem, Investigar a página) */}
         <HowItWorksSection
           id="how-it-works"
-          onOpenExtensionModal={handleOpenExtension}
           onScrollToSimulator={() => scrollTo('simulator')}
           onStartOnboarding={handleStartOnboarding}
         />
 
-        {/* Momento 3: Benefícios em Frases Curtas com Alto Contraste */}
-        <ImpactStatementsSection
-          id="impact"
-          onNavigateToSimulator={() => scrollTo('simulator')}
-        />
-
-        {/* Momento 4: Recursos em Cards Compactos com Micro-Previews e Hover Dinâmico */}
+        {/* Recursos em Cards Compactos com Micro-Previews e Hover Dinâmico */}
         <FeatureCardsCompact
           id="features"
           onNavigateToSimulator={() => scrollTo('simulator')}
         />
 
-        {/* Momento 5: Laboratório Vivo - A Estação de Trabalho Navegável */}
+        {/* Laboratório Vivo - A Estação de Trabalho Navegável */}
         <LiveSimulator />
 
-        {/* Perguntas Frequentes (FAQ): Esclarecimentos Técnicos e Funcionais */}
+        {/* Perguntas Frequentes (FAQ): privacidade, limites e IA */}
         <FAQSection id="faq" />
 
-        {/* Momento 6: Chamada para Ação Final & Condução Limpa */}
+        {/* Chamada para Ação Final */}
         <FinalCTASection
           id="final-cta"
           onScrollToSimulator={() => scrollTo('simulator')}
           onOpenExtensionModal={handleOpenExtension}
         />
-
-        {/* Instalação do Pacote da Extensão (.ZIP) */}
-        <ExtensionDownloadCenter id="extension" />
 
         {/* Bookmarklet de Acesso Rápido */}
         <BookmarkletSection id="bookmarklet" />

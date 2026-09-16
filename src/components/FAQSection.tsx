@@ -21,32 +21,16 @@ export const FAQSection: React.FC<FAQSectionProps> = ({ id = 'faq' }) => {
 
   const faqs = [
     {
-      question: 'Como posso começar a usar o Nexus Extractor imediatamente?',
-      answer: 'Você pode começar de duas maneiras: (1) Experimentando o Laboratório desta página, uma demonstração com páginas fictícias; ou (2) Instalando a extensão Manifest V3 descompactada (.ZIP) no Google Chrome, Brave, Edge ou Opera. O modo bookmarklet não é suportado, pois a extração depende de APIs exclusivas de extensão.',
+      question: 'A extensão envia minhas imagens ou dados para algum servidor?',
+      answer: 'Não é preciso criar conta. Baixar mídias, aplicar zoom, ver a paleta de cores e calcular o hash do arquivo (SHA-256) acontecem só no seu navegador. A busca reversa abre nos próprios buscadores (Google Lens, TinEye, Yandex, Bing) — quem recebe a imagem é o buscador escolhido, não o Nexus. "Descobrir origem" e o resumo com IA, quando usados, consultam um serviço próprio do Nexus só com o que você pediu, nunca seu histórico de navegação.',
     },
     {
-      question: 'É necessário criar conta ou fornecer dados pessoais para utilizar?',
-      answer: 'Não. O Nexus Extractor funciona 100% no lado do cliente (client-side). Toda a computação, análise forense de pixels, cálculo de hash SHA-256 e compactação ZIP acontecem exclusivamente na memória do seu próprio navegador. Nenhum histórico de navegação, URL ou imagem é transmitido para servidores de terceiros.',
+      question: 'Quais são os limites da extensão?',
+      answer: 'Sites com verificação anti-robô ou que exigem login podem bloquear a captura; quando isso acontece, a extensão avisa o motivo em vez de falhar em silêncio. Vídeos protegidos por DRM (como Widevine ou FairPlay, usados por serviços de streaming) não são extraídos. A extensão funciona somente no computador (Chrome, Edge ou Brave); não há versão para celular.',
     },
     {
-      question: 'Como funciona a Lupa Forense de até 20x no Lightbox?',
-      answer: 'Ao abrir qualquer mídia no visualizador, você pode aplicar ampliações ópticas de até 2000% com interpolação de pixel vizinho mais próximo. Isso permite analisar blocos de compressão JPEG, descontinuidades de difusão geradas por modelos de inteligência artificial generativa, artefatos de montagem e marcas d’água ocultas com filtros monocromáticos de alto contraste.',
-    },
-    {
-      question: 'Como o extrator acessa imagens que estão protegidas contra o botão direito?',
-      answer: 'A extensão não depende do botão direito: ela percorre o DOM da página, shadow DOM (aberto e fechado, via API da extensão), iframes e os vídeos detectados na rede. Isso ignora camadas transparentes e scripts que bloqueiam o menu de contexto. Conteúdo com DRM, páginas atrás de verificação anti-robô e iframes que o navegador não permite acessar continuam fora de alcance.',
-    },
-    {
-      question: 'Como funciona a exportação em lote de arquivos .ZIP sem disparar pop-ups?',
-      answer: 'Em vez de acionar dezenas de gatilhos de download no navegador (o que acionaria o bloqueio anti-spam do Chrome), o extrator baixa os buffers binários de forma assíncrona na memória RAM, empacota tudo em um único container ZIP utilizando a biblioteca JSZip e dispara um único download limpo para o usuário.',
-    },
-    {
-      question: 'O aplicativo consegue extrair vídeos protegidos por DRM comercial?',
-      answer: 'O Nexus extrai vídeos HTML5 nativos, fluxos MP4/WebM e transmissões HLS sem proteção. No entanto, fluxos de vídeo criptografados por sistemas DRM de chave protegida por hardware (como Widevine L1 ou FairPlay de serviços como Netflix ou Disney+) possuem chaves de descriptografia restritas no nível do sistema operacional e não são decifrados por respeito à integridade de direitos autorais.',
-    },
-    {
-      question: 'Como funcionam os atalhos de navegação de teclado?',
-      answer: 'A interface do Nexus foi projetada para produtividade sem mouse: pressione ⌘K ou Ctrl+K para abrir a Paleta de Comandos; pressione Alt+S para acionar o recorte de tela do Nexus Lens; pressione Alt+X para abrir ou fechar o Dock; e Alt+D para baixar as mídias filtradas em ZIP.',
+      question: 'Preciso de uma chave de IA para usar o Nexus?',
+      answer: 'Não. Baixar mídias, descobrir a origem por busca reversa e ver detalhes técnicos funcionam sem nenhuma configuração de IA. Alguns recursos opcionais, como resumir uma página, usam a IA local do navegador quando disponível ou uma chave de IA configurada por você; sem isso, aparecem como indisponíveis, com o motivo explicado, em vez de mostrar um resultado inventado.',
     },
   ];
 
@@ -54,7 +38,7 @@ export const FAQSection: React.FC<FAQSectionProps> = ({ id = 'faq' }) => {
     <section 
       id={id} 
       className={`py-28 border-b transition-colors duration-200 ${
-        isDark ? 'bg-neutral-950 border-neutral-850 text-neutral-100' : 'bg-white border-neutral-200 text-neutral-900'
+        isDark ? 'bg-neutral-950 border-neutral-800 text-neutral-100' : 'bg-white border-neutral-200 text-neutral-900'
       }`}
     >
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -68,13 +52,13 @@ export const FAQSection: React.FC<FAQSectionProps> = ({ id = 'faq' }) => {
           </div>
 
           <h2 className="text-3xl sm:text-4xl font-bold font-display tracking-tight">
-            Esclarecimento técnico e documentação inicial.
+            Privacidade, limites e IA.
           </h2>
 
           <p className={`text-base leading-relaxed ${
             isDark ? 'text-neutral-400' : 'text-neutral-600'
           }`}>
-            Respostas diretas sobre privacidade, instalação, arquitetura e limites de uso da plataforma.
+            As três perguntas que mais importam antes de instalar.
           </p>
         </div>
 

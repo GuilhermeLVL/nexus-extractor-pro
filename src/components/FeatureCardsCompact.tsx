@@ -19,80 +19,80 @@ export const FeatureCardsCompact: React.FC<FeatureCardsCompactProps> = ({
 
   const cards = [
     {
-      title: 'Laboratório Interativo',
+      title: 'Laboratório interativo',
       description: 'Experimente o fluxo em páginas fictícias de demonstração, sem instalar nada.',
       icon: Play,
-      tag: 'Playground',
+      tag: 'Demonstração',
       miniVisual: (
-        <div className="flex items-center gap-2 font-mono text-[10px] text-neutral-400">
+        <div className="flex items-center gap-2 font-mono text-[12px] text-neutral-400">
           <span className="w-1.5 h-1.5 rounded-full bg-neutral-400 animate-pulse" />
-          <span>6 CENÁRIOS ATIVOS</span>
+          <span>6 cenários ativos</span>
         </div>
       ),
-      action: 'Abrir Bancada',
+      action: 'Abrir bancada',
     },
     {
-      title: 'Deep Miner Seguro',
-      description: 'Desenterre anexos e comentários ocultos sem navegar para fora da página.',
+      title: 'Rolar e coletar',
+      description: 'Role a página automaticamente para juntar mídias de feeds e listas longas.',
       icon: Bot,
       tag: 'Automação',
       miniVisual: (
-        <div className="flex items-center gap-1 font-mono text-[10px] text-neutral-400">
-          <span>&gt; expand_comments(depth=3)</span>
+        <div className="flex items-center gap-1 font-mono text-[12px] text-neutral-400">
+          <span>&gt; rolando a página...</span>
         </div>
       ),
-      action: 'Ver Mineração',
+      action: 'Ver rolagem',
     },
     {
-      title: 'Lupa Forense de até 20x',
-      description: 'Examine cada pixel com ampliação de até 2000% e filtros monocromáticos.',
+      title: 'Zoom de até 20x',
+      description: 'Examine cada pixel com ampliação de até 2000% e filtros de contraste.',
       icon: Eye,
-      tag: 'Perícia',
+      tag: 'Inspeção',
       miniVisual: (
-        <div className="flex items-center gap-2 font-mono text-[10px] text-neutral-400">
-          <span>ZOOM: 2000%</span>
+        <div className="flex items-center gap-2 font-mono text-[12px] text-neutral-400">
+          <span>Zoom: 2000%</span>
           <span>·</span>
           <span>#2B313D</span>
         </div>
       ),
-      action: 'Auditar Pixels',
+      action: 'Ver detalhes',
     },
     {
-      title: 'Paleta de Comandos (⌘K)',
+      title: 'Paleta de comandos (⌘K)',
       description: 'Navegue, filtre formatos e execute tarefas na velocidade do pensamento.',
       icon: Terminal,
       tag: 'Produtividade',
       miniVisual: (
-        <div className="flex items-center gap-1 font-mono text-[10px]">
+        <div className="flex items-center gap-1 font-mono text-[12px]">
           <kbd className="px-1 py-0.5 rounded border border-neutral-700 bg-neutral-800 text-neutral-300">⌘K</kbd>
           <kbd className="px-1 py-0.5 rounded border border-neutral-700 bg-neutral-800 text-neutral-300">Alt+S</kbd>
         </div>
       ),
-      action: 'Explorar Atalhos',
+      action: 'Explorar atalhos',
     },
     {
-      title: 'Custódia SHA-256',
-      description: 'Gere assinaturas criptográficas instantâneas diretamente no cliente.',
+      title: 'Impressão digital do arquivo',
+      description: 'Gere o hash SHA-256 do arquivo instantaneamente, direto no seu navegador.',
       icon: ShieldCheck,
       tag: 'Integridade',
       miniVisual: (
-        <div className="font-mono text-[10px] text-neutral-400 truncate">
-          SHA: 4e0f16d3f23b7a...
+        <div className="font-mono text-[12px] text-neutral-400 truncate">
+          SHA-256: 4e0f16d3f23b7a...
         </div>
       ),
-      action: 'Ver Laudo',
+      action: 'Ver detalhes',
     },
     {
-      title: 'Download em Lote (.ZIP)',
+      title: 'Download em lote (.ZIP)',
       description: 'Baixe dezenas de mídias de uma vez sem disparar pop-ups no navegador.',
       icon: Archive,
       tag: 'Compactação',
       miniVisual: (
-        <div className="font-mono text-[10px] text-neutral-400">
+        <div className="font-mono text-[12px] text-neutral-400">
           ZIP em RAM · 0 pop-ups
         </div>
       ),
-      action: 'Ver Exportação',
+      action: 'Ver exportação',
     },
   ];
 
@@ -100,7 +100,7 @@ export const FeatureCardsCompact: React.FC<FeatureCardsCompactProps> = ({
     <section 
       id={id} 
       className={`py-24 border-b transition-colors duration-200 ${
-        isDark ? 'bg-neutral-950 border-neutral-850 text-neutral-100' : 'bg-white border-neutral-200 text-neutral-900'
+        isDark ? 'bg-neutral-950 border-neutral-800 text-neutral-100' : 'bg-white border-neutral-200 text-neutral-900'
       }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -141,7 +141,7 @@ export const FeatureCardsCompact: React.FC<FeatureCardsCompactProps> = ({
                       <Icon className="w-4 h-4" />
                     </div>
 
-                    <span className="text-[10px] font-mono uppercase tracking-wider text-neutral-500 border border-neutral-200 dark:border-neutral-800 px-2 py-0.5 rounded">
+                    <span className="text-[12px] font-mono uppercase tracking-wider text-neutral-500 border border-neutral-200 dark:border-neutral-800 px-2 py-0.5 rounded">
                       {card.tag}
                     </span>
                   </div>
