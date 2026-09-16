@@ -1,5 +1,5 @@
 {
-  "runAt": "2026-09-16T01:37:18.557Z",
+  "runAt": "2026-09-16T02:02:24.908Z",
   "checks": [
     [
       "1 botao \"Editar imagem\" abre o editor unificado",
@@ -36,6 +36,34 @@
     [
       "7 arquivo salvo nao esta vazio",
       true
+    ],
+    [
+      "8 camada de conteudo: retangulo aparece na posicao padrao (canvas de camadas)",
+      true
+    ],
+    [
+      "9 camada de conteudo: mover tira o retangulo da posicao antiga",
+      true
+    ],
+    [
+      "10 camada de conteudo: mover coloca o retangulo na posicao nova",
+      true
+    ],
+    [
+      "11 reabrir o editor (fechar + \"Editar imagem\" de novo) comeca sem camadas de conteudo",
+      true
+    ],
+    [
+      "12 abrir projeto restaura a camada de conteudo salva",
+      true
+    ],
+    [
+      "13 abrir projeto restaura a posicao exata da camada (nao volta pro padrao)",
+      true
+    ],
+    [
+      "14 baixar imagem editada compoe a camada de conteudo no arquivo achatado final",
+      true
     ]
   ],
   "details": {
@@ -49,10 +77,43 @@
       "w": 200,
       "h": 200
     },
+    "rectAtDefaultSpotBeforeMove": [
+      239,
+      68,
+      68,
+      255
+    ],
+    "rectAtOldSpotAfterMove": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "rectAtNewSpotAfterMove": [
+      239,
+      68,
+      68,
+      255
+    ],
+    "projectFileBytesLength": 923,
+    "layerListEmptyAfterReopenFresh": 0,
+    "layerCountAfterOpenProject": 1,
+    "rectAtNewSpotAfterReopenProject": [
+      239,
+      68,
+      68,
+      255
+    ],
     "savedFile": {
       "width": 200,
       "height": 200
     },
-    "savedBytesLength": 13127
+    "savedBytesLength": 11647,
+    "savedFilePixelAtRectNewSpot": [
+      239,
+      68,
+      68,
+      255
+    ]
   }
 }

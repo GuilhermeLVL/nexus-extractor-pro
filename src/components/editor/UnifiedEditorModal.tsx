@@ -19,6 +19,8 @@ import React, { useState, useRef, useEffect, useCallback } from 'react';
 import {
   X, Download, LoaderCircle, Palette, Crop, Check, Pencil, Brush,
   SlidersHorizontal, Eraser, Undo, Trash2, Plus, Eye, EyeOff, FlipHorizontal, Contrast, Image as ImageIcon,
+  Layers, Type as TypeIcon, Square, Circle, Group, Ungroup, ChevronUp, ChevronDown, GripVertical,
+  ImagePlus, Bold, AlignLeft, AlignCenter, AlignRight, Save, FolderOpen, Copy,
 } from 'lucide-react';
 import { MediaItem } from '../../types';
 import { loadImageBlob } from '../../utils/imageFingerprint';
@@ -38,8 +40,23 @@ import {
   setMaskFeather,
   undoLastStroke,
 } from '../../utils/adjustmentPipeline';
+import {
+  ContentLayer,
+  ShapeKind,
+  createImageLayer,
+  createShapeLayer,
+  createTextLayer,
+  deleteLayer as deleteContentLayer,
+  duplicateLayer as duplicateContentLayerFn,
+  groupLayers,
+  moveLayer as moveContentLayer,
+  moveLayerToIndex,
+  reorderLayer,
+  resizeLayer as resizeContentLayer,
+  ungroupLayers,
+} from '../../utils/contentLayers';
 
-type EditorSection = 'adjust' | 'crop' | 'paint' | 'removebg';
+type EditorSection = 'adjust' | 'crop' | 'paint' | 'layers' | 'removebg';
 type AspectPreset = 'original' | '1:1' | '16:9' | '9:16' | '4:5';
 type ExportFormat = 'png' | 'jpeg' | 'webp';
 
@@ -54,6 +71,7 @@ const SECTIONS: { key: EditorSection; label: string; icon: typeof SlidersHorizon
   { key: 'adjust', label: 'Ajustar', icon: SlidersHorizontal },
   { key: 'crop', label: 'Cortar e converter', icon: Crop },
   { key: 'paint', label: 'Pintar', icon: Brush },
+  { key: 'layers', label: 'Camadas', icon: Layers },
   { key: 'removebg', label: 'Remover fundo', icon: Eraser },
 ];
 
@@ -75,6 +93,55 @@ function cropRect(origW: number, origH: number, aspect: AspectPreset) {
     else { const targetH = Math.round(origW * (5 / 4)); y = (origH - targetH) / 2; h = targetH; }
   }
   return { x, y, w, h };
+}
+
+/** Desenha as camadas de conteúdo (texto/forma/imagem) na ordem da lista — reusada tanto no canvas
+ * de trabalho (com a seleção por cima) quanto na composição final achatada (sem seleção). */
+function drawContentLayers(ctx: CanvasRenderingContext2D, layers: ContentLayer[], images: Map<string, HTMLImageElement>): void {
+  for (const layer of layers) {
+    if (!layer.visible) continue;
+    ctx.save();
+    ctx.globalAlpha = layer.opacity;
+    if (layer.type === 'text') {
+      ctx.font = `${layer.bold ? 'bold ' : ''}${layer.fontSize}px system-ui, sans-serif`;
+      ctx.fillStyle = layer.color;
+      ctx.textBaseline = 'top';
+      ctx.textAlign = layer.align;
+      const lineHeight = layer.fontSize * 1.25;
+      const tx = layer.align === 'center' ? layer.x + layer.width / 2 : layer.align === 'right' ? layer.x + layer.width : layer.x;
+      layer.text.split('\n').forEach((line, i) => ctx.fillText(line, tx, layer.y + i * lineHeight));
+    } else if (layer.type === 'shape') {
+      ctx.fillStyle = layer.fill;
+      if (layer.shapeKind === 'rect') {
+        ctx.fillRect(layer.x, layer.y, layer.width, layer.height);
+        if (layer.strokeWidth > 0) { ctx.strokeStyle = layer.stroke; ctx.lineWidth = layer.strokeWidth; ctx.strokeRect(layer.x, layer.y, layer.width, layer.height); }
+      } else {
+        ctx.beginPath();
+        ctx.ellipse(layer.x + layer.width / 2, layer.y + layer.height / 2, Math.max(1, layer.width / 2), Math.max(1, layer.height / 2), 0, 0, Math.PI * 2);
+        ctx.fill();
+        if (layer.strokeWidth > 0) { ctx.strokeStyle = layer.stroke; ctx.lineWidth = layer.strokeWidth; ctx.stroke(); }
+      }
+    } else {
+      const img = images.get(layer.id);
+      if (img) ctx.drawImage(img, layer.x, layer.y, layer.width, layer.height);
+    }
+    ctx.restore();
+  }
+}
+
+/** Caixa de seleção + alça de redimensionar da camada de conteúdo ativa — só um indicador visual,
+ * nunca entra na composição final (mesmo princípio da fase 2 para a máscara de ajuste). */
+function drawContentSelection(ctx: CanvasRenderingContext2D, layer: ContentLayer): void {
+  ctx.save();
+  ctx.strokeStyle = '#38bdf8';
+  ctx.lineWidth = 2;
+  ctx.setLineDash([6, 4]);
+  ctx.strokeRect(layer.x, layer.y, layer.width, layer.height);
+  ctx.setLineDash([]);
+  ctx.fillStyle = '#38bdf8';
+  const hs = 10;
+  ctx.fillRect(layer.x + layer.width - hs / 2, layer.y + layer.height - hs / 2, hs, hs);
+  ctx.restore();
 }
 
 export const UnifiedEditorModal: React.FC<UnifiedEditorModalProps> = ({ item, isOpen, onClose, initialSection = 'adjust' }) => {
@@ -105,6 +172,19 @@ export const UnifiedEditorModal: React.FC<UnifiedEditorModalProps> = ({ item, is
   const [brushColor, setBrushColor] = useState<string>('#ef4444');
   const [brushSize, setBrushSize] = useState<number>(6);
   const isDrawingRef = useRef<boolean>(false);
+
+  // Camadas (fase 3): objetos de conteúdo posicionáveis (texto, forma, imagem), independentes da
+  // pilha de ajustes e do traço de pintura.
+  const [contentLayers, setContentLayers] = useState<ContentLayer[]>([]);
+  const [activeContentLayerId, setActiveContentLayerId] = useState<string | null>(null);
+  const [groupSelection, setGroupSelection] = useState<Set<string>>(new Set());
+  const [projectError, setProjectError] = useState<string | null>(null);
+  const contentCanvasRef = useRef<HTMLCanvasElement>(null);
+  const contentImagesRef = useRef<Map<string, HTMLImageElement>>(new Map());
+  const contentDragRef = useRef<{ mode: 'move' | 'resize'; id: string; lastX: number; lastY: number } | null>(null);
+  const dragRowIdRef = useRef<string | null>(null);
+  const layerFileInputRef = useRef<HTMLInputElement>(null);
+  const projectFileInputRef = useRef<HTMLInputElement>(null);
 
   // Remover fundo
   const [bgRemovalOn, setBgRemovalOn] = useState<boolean>(false);
@@ -238,6 +318,38 @@ export const UnifiedEditorModal: React.FC<UnifiedEditorModalProps> = ({ item, is
 
   useEffect(() => { renderMaskOverlay(); }, [renderMaskOverlay]);
 
+  // Camadas de conteúdo: redesenha do estado a cada mudança (nunca acumula traço, é sempre vetorial),
+  // com a caixa de seleção da camada ativa por cima quando a seção Camadas está aberta.
+  const renderContentCanvas = useCallback(() => {
+    const canvas = contentCanvasRef.current;
+    if (!canvas || dims.w === 0) return;
+    if (canvas.width !== dims.w || canvas.height !== dims.h) {
+      canvas.width = dims.w;
+      canvas.height = dims.h;
+    }
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+    ctx.clearRect(0, 0, dims.w, dims.h);
+    drawContentLayers(ctx, contentLayers, contentImagesRef.current);
+    if (section === 'layers') {
+      const active = contentLayers.find((l) => l.id === activeContentLayerId);
+      if (active) drawContentSelection(ctx, active);
+    }
+  }, [dims, contentLayers, activeContentLayerId, section]);
+
+  useEffect(() => { renderContentCanvas(); }, [renderContentCanvas]);
+
+  // Carrega (uma vez) a imagem de cada camada do tipo "imagem" a partir do data URL guardado nela.
+  useEffect(() => {
+    contentLayers.forEach((layer) => {
+      if (layer.type === 'image' && !contentImagesRef.current.has(layer.id)) {
+        const img = new Image();
+        img.onload = () => { contentImagesRef.current.set(layer.id, img); renderContentCanvas(); };
+        img.src = layer.src;
+      }
+    });
+  }, [contentLayers, renderContentCanvas]);
+
   useEffect(() => {
     if (!isOpen) return;
     const onKeyDown = (e: KeyboardEvent) => {
@@ -336,7 +448,109 @@ export const UnifiedEditorModal: React.FC<UnifiedEditorModalProps> = ({ item, is
     setLayers((prev) => prev.map((l) => (l.id === activeMaskLayerId ? addStrokeToLayer(l, stroke) : l)));
   };
 
-  // --- Salvar: compoe preview (corte + fundo + ajustes) com o traco do pincel, no formato escolhido ---
+  // --- Camadas: adicionar, mover/redimensionar por arrastar, duplicar, reordenar, agrupar ---
+  const activeContentLayer = contentLayers.find((l) => l.id === activeContentLayerId);
+
+  const addTextLayer = () => {
+    const layer = createTextLayer('Texto', 40, 40);
+    setContentLayers((prev) => [...prev, layer]);
+    setActiveContentLayerId(layer.id);
+  };
+  const addShapeLayerOfKind = (kind: ShapeKind) => {
+    const layer = createShapeLayer(kind, 40, 40);
+    setContentLayers((prev) => [...prev, layer]);
+    setActiveContentLayerId(layer.id);
+  };
+  const handleAddImageLayerFile = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      const layer = createImageLayer(String(reader.result), 40, 40);
+      setContentLayers((prev) => [...prev, layer]);
+      setActiveContentLayerId(layer.id);
+    };
+    reader.readAsDataURL(file);
+    e.target.value = '';
+  };
+  const updateContentLayer = (id: string, patch: Record<string, unknown>) =>
+    setContentLayers((prev) => prev.map((l) => (l.id === id ? ({ ...l, ...patch } as ContentLayer) : l)));
+  const removeContentLayer = (id: string) => {
+    setContentLayers((prev) => deleteContentLayer(prev, id));
+    if (activeContentLayerId === id) setActiveContentLayerId(null);
+    setGroupSelection((prev) => { const next = new Set(prev); next.delete(id); return next; });
+    contentImagesRef.current.delete(id);
+  };
+  const duplicateContentLayer = (id: string) => setContentLayers((prev) => duplicateContentLayerFn(prev, id));
+  const reorderContentLayer = (id: string, dir: 'up' | 'down') => setContentLayers((prev) => reorderLayer(prev, id, dir));
+  const toggleGroupSelection = (id: string) => setGroupSelection((prev) => {
+    const next = new Set(prev);
+    if (next.has(id)) next.delete(id); else next.add(id);
+    return next;
+  });
+  const groupSelected = () => {
+    setContentLayers((prev) => groupLayers(prev, Array.from(groupSelection)));
+    setGroupSelection(new Set());
+  };
+  const ungroupActive = () => {
+    if (activeContentLayer?.groupId) setContentLayers((prev) => ungroupLayers(prev, activeContentLayer.groupId as string));
+  };
+  const startRowDrag = (id: string) => { dragRowIdRef.current = id; };
+  const dropRowOn = (targetId: string) => {
+    const dragId = dragRowIdRef.current;
+    dragRowIdRef.current = null;
+    if (!dragId || dragId === targetId) return;
+    const targetIndex = contentLayers.findIndex((l) => l.id === targetId);
+    setContentLayers((prev) => moveLayerToIndex(prev, dragId, targetIndex));
+  };
+
+  const contentCanvasPoint = (e: React.MouseEvent<HTMLCanvasElement>): Point => {
+    const canvas = contentCanvasRef.current!;
+    const rect = canvas.getBoundingClientRect();
+    return {
+      x: (e.clientX - rect.left) * (canvas.width / rect.width),
+      y: (e.clientY - rect.top) * (canvas.height / rect.height),
+    };
+  };
+  const RESIZE_HANDLE_TOLERANCE = 14;
+  const startContentDrag = (e: React.MouseEvent<HTMLCanvasElement>) => {
+    if (section !== 'layers') return;
+    const pt = contentCanvasPoint(e);
+    if (activeContentLayer) {
+      const hx = activeContentLayer.x + activeContentLayer.width;
+      const hy = activeContentLayer.y + activeContentLayer.height;
+      if (Math.abs(pt.x - hx) <= RESIZE_HANDLE_TOLERANCE && Math.abs(pt.y - hy) <= RESIZE_HANDLE_TOLERANCE) {
+        contentDragRef.current = { mode: 'resize', id: activeContentLayer.id, lastX: pt.x, lastY: pt.y };
+        return;
+      }
+    }
+    for (let i = contentLayers.length - 1; i >= 0; i--) {
+      const l = contentLayers[i];
+      if (l.visible && pt.x >= l.x && pt.x <= l.x + l.width && pt.y >= l.y && pt.y <= l.y + l.height) {
+        setActiveContentLayerId(l.id);
+        contentDragRef.current = { mode: 'move', id: l.id, lastX: pt.x, lastY: pt.y };
+        return;
+      }
+    }
+    setActiveContentLayerId(null);
+  };
+  const moveContentDrag = (e: React.MouseEvent<HTMLCanvasElement>) => {
+    const drag = contentDragRef.current;
+    if (!drag || section !== 'layers') return;
+    const pt = contentCanvasPoint(e);
+    const dx = pt.x - drag.lastX;
+    const dy = pt.y - drag.lastY;
+    contentDragRef.current = { ...drag, lastX: pt.x, lastY: pt.y };
+    if (drag.mode === 'move') {
+      setContentLayers((prev) => moveContentLayer(prev, drag.id, dx, dy));
+    } else {
+      const layer = contentLayers.find((l) => l.id === drag.id);
+      if (layer) setContentLayers((prev) => resizeContentLayer(prev, drag.id, layer.width + dx, layer.height + dy));
+    }
+  };
+  const stopContentDrag = () => { contentDragRef.current = null; };
+
+  // --- Salvar: compoe preview (corte + fundo + ajustes) + camadas de conteudo + traco do pincel ---
   const handleSave = () => {
     const preview = previewCanvasRef.current;
     const paint = paintCanvasRef.current;
@@ -347,6 +561,7 @@ export const UnifiedEditorModal: React.FC<UnifiedEditorModalProps> = ({ item, is
     const octx = out.getContext('2d');
     if (!octx) return;
     octx.drawImage(preview, 0, 0);
+    drawContentLayers(octx, contentLayers, contentImagesRef.current);
     if (paint) octx.drawImage(paint, 0, 0);
     const mime = `image/${format}`;
     const dataUrl = out.toDataURL(mime, quality);
@@ -354,6 +569,50 @@ export const UnifiedEditorModal: React.FC<UnifiedEditorModalProps> = ({ item, is
     a.href = dataUrl;
     a.download = `nexus_editado_${item.id}.${format}`;
     a.click();
+  };
+
+  // --- Projeto: preserva a estrutura de camadas (ajustes + camadas de conteudo) para reabrir depois ---
+  const handleSaveProject = () => {
+    const project = {
+      version: 1, aspect, scale, format, quality,
+      layers, invert, mirror, bgRemovalOn, bgTolerance, bgColor,
+      contentLayers,
+    };
+    const blob = new Blob([JSON.stringify(project)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `nexus_projeto_${item.id}.json`;
+    a.click();
+    URL.revokeObjectURL(url);
+  };
+  const handleOpenProjectFile = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      try {
+        const project = JSON.parse(String(reader.result));
+        setAspect(project.aspect ?? 'original');
+        setScale(project.scale ?? 1);
+        setFormat(project.format ?? 'png');
+        setQuality(project.quality ?? 0.92);
+        setLayers(Array.isArray(project.layers) ? project.layers : []);
+        setInvert(!!project.invert);
+        setMirror(!!project.mirror);
+        setBgRemovalOn(!!project.bgRemovalOn);
+        setBgTolerance(project.bgTolerance ?? 40);
+        setBgColor(project.bgColor === 'black' ? 'black' : 'white');
+        contentImagesRef.current.clear();
+        setContentLayers(Array.isArray(project.contentLayers) ? project.contentLayers : []);
+        setActiveContentLayerId(null);
+        setProjectError(null);
+      } catch {
+        setProjectError('Não foi possível abrir este projeto: o arquivo não é um projeto válido deste editor.');
+      }
+    };
+    reader.readAsText(file);
+    e.target.value = '';
   };
 
   const copyColor = (hex: string) => {
@@ -422,9 +681,24 @@ export const UnifiedEditorModal: React.FC<UnifiedEditorModalProps> = ({ item, is
               </div>
             ) : (
               <div className="relative max-w-full max-h-full" style={{ aspectRatio: dims.w && dims.h ? `${dims.w}/${dims.h}` : undefined }}>
-                <canvas ref={previewCanvasRef} className="max-w-full max-h-[calc(90vh-160px)] object-contain shadow-2xl border border-white/10 block" />
+                <canvas ref={previewCanvasRef} data-testid="editor-preview-canvas" className="max-w-full max-h-[calc(90vh-160px)] object-contain shadow-2xl border border-white/10 block" />
+                {/* Camadas de conteúdo (texto/forma/imagem) + caixa de seleção quando a seção Camadas está aberta */}
+                <canvas
+                  ref={contentCanvasRef}
+                  data-testid="editor-content-canvas"
+                  onMouseDown={startContentDrag}
+                  onMouseMove={moveContentDrag}
+                  onMouseUp={stopContentDrag}
+                  onMouseLeave={stopContentDrag}
+                  className="absolute inset-0 w-full h-full"
+                  style={{
+                    pointerEvents: section === 'layers' ? 'auto' : 'none',
+                    cursor: section === 'layers' ? 'move' : 'default',
+                  }}
+                />
                 <canvas
                   ref={paintCanvasRef}
+                  data-testid="editor-paint-canvas"
                   onMouseDown={startPaint}
                   onMouseMove={movePaint}
                   onMouseUp={stopPaint}
@@ -435,6 +709,7 @@ export const UnifiedEditorModal: React.FC<UnifiedEditorModalProps> = ({ item, is
                 {/* So um indicador visual de onde a mascara de ajuste ja vale; nunca vai para o arquivo salvo */}
                 <canvas
                   ref={maskOverlayCanvasRef}
+                  data-testid="editor-mask-canvas"
                   onMouseDown={startMaskPaint}
                   onMouseMove={moveMaskPaint}
                   onMouseUp={stopMaskPaint}
@@ -758,6 +1033,181 @@ export const UnifiedEditorModal: React.FC<UnifiedEditorModalProps> = ({ item, is
               </>
             )}
 
+            {section === 'layers' && (
+              <>
+                <div className="space-y-1.5">
+                  <span className="font-bold text-zinc-300">Adicionar camada</span>
+                  <div className="grid grid-cols-2 gap-1.5">
+                    <button onClick={addTextLayer} className="px-2 py-1.5 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-zinc-200 font-medium flex items-center gap-1 cursor-pointer">
+                      <TypeIcon className="w-3.5 h-3.5" aria-hidden="true" /> Texto
+                    </button>
+                    <button onClick={() => addShapeLayerOfKind('rect')} className="px-2 py-1.5 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-zinc-200 font-medium flex items-center gap-1 cursor-pointer">
+                      <Square className="w-3.5 h-3.5" aria-hidden="true" /> Retângulo
+                    </button>
+                    <button onClick={() => addShapeLayerOfKind('ellipse')} className="px-2 py-1.5 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-zinc-200 font-medium flex items-center gap-1 cursor-pointer">
+                      <Circle className="w-3.5 h-3.5" aria-hidden="true" /> Elipse
+                    </button>
+                    <button onClick={() => layerFileInputRef.current?.click()} className="px-2 py-1.5 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-zinc-200 font-medium flex items-center gap-1 cursor-pointer">
+                      <ImagePlus className="w-3.5 h-3.5" aria-hidden="true" /> Imagem
+                    </button>
+                    <input ref={layerFileInputRef} type="file" accept="image/*" className="hidden" onChange={handleAddImageLayerFile} aria-label="Escolher arquivo de imagem para a camada" />
+                  </div>
+                </div>
+
+                <div className="space-y-1.5">
+                  {contentLayers.length === 0 && (
+                    <p className="text-zinc-500">Nenhuma camada de conteúdo. Adicione texto, forma ou imagem.</p>
+                  )}
+                  {[...contentLayers].reverse().map((layer) => {
+                    const Icon = layer.type === 'text' ? TypeIcon : layer.type === 'shape' ? (layer.shapeKind === 'rect' ? Square : Circle) : ImageIcon;
+                    const name = layer.type === 'text' ? (layer.text || 'Texto') : layer.type === 'shape' ? (layer.shapeKind === 'rect' ? 'Retângulo' : 'Elipse') : 'Imagem';
+                    return (
+                      <div
+                        key={layer.id}
+                        data-testid={`content-layer-${layer.type}`}
+                        draggable
+                        onDragStart={() => startRowDrag(layer.id)}
+                        onDragOver={(e) => e.preventDefault()}
+                        onDrop={() => dropRowOn(layer.id)}
+                        onClick={() => setActiveContentLayerId(layer.id)}
+                        className={`p-2 rounded-xl border space-y-1 cursor-pointer ${activeContentLayerId === layer.id ? 'bg-zinc-800 border-zinc-500' : 'bg-zinc-950 border-white/10'}`}
+                      >
+                        <div className="flex items-center gap-1.5">
+                          <GripVertical className="w-3 h-3 text-zinc-600 shrink-0" aria-hidden="true" />
+                          <input
+                            type="checkbox"
+                            checked={groupSelection.has(layer.id)}
+                            onChange={() => toggleGroupSelection(layer.id)}
+                            onClick={(e) => e.stopPropagation()}
+                            aria-label={`Selecionar ${name} para agrupar`}
+                            className="w-3.5 h-3.5 accent-zinc-300 cursor-pointer"
+                          />
+                          <Icon className="w-3.5 h-3.5 text-zinc-400 shrink-0" aria-hidden="true" />
+                          <span className="flex-1 truncate font-medium text-zinc-200">{name}{layer.groupId ? ' (grupo)' : ''}</span>
+                          <button onClick={(e) => { e.stopPropagation(); updateContentLayer(layer.id, { visible: !layer.visible }); }} aria-label={layer.visible ? `Ocultar ${name}` : `Mostrar ${name}`} title={layer.visible ? 'Ocultar' : 'Mostrar'} className="p-1 rounded text-zinc-400 hover:text-white cursor-pointer">
+                            {layer.visible ? <Eye className="w-3 h-3" aria-hidden="true" /> : <EyeOff className="w-3 h-3" aria-hidden="true" />}
+                          </button>
+                          <button onClick={(e) => { e.stopPropagation(); duplicateContentLayer(layer.id); }} aria-label={`Duplicar ${name}`} title="Duplicar" className="p-1 rounded text-zinc-400 hover:text-white cursor-pointer">
+                            <Copy className="w-3 h-3" aria-hidden="true" />
+                          </button>
+                          <button onClick={(e) => { e.stopPropagation(); reorderContentLayer(layer.id, 'up'); }} aria-label={`Subir ${name}`} title="Subir" className="p-1 rounded text-zinc-400 hover:text-white cursor-pointer">
+                            <ChevronUp className="w-3 h-3" aria-hidden="true" />
+                          </button>
+                          <button onClick={(e) => { e.stopPropagation(); reorderContentLayer(layer.id, 'down'); }} aria-label={`Descer ${name}`} title="Descer" className="p-1 rounded text-zinc-400 hover:text-white cursor-pointer">
+                            <ChevronDown className="w-3 h-3" aria-hidden="true" />
+                          </button>
+                          <button onClick={(e) => { e.stopPropagation(); removeContentLayer(layer.id); }} aria-label={`Excluir ${name}`} title="Excluir" className="p-1 rounded text-zinc-400 hover:text-red-300 cursor-pointer">
+                            <X className="w-3 h-3" aria-hidden="true" />
+                          </button>
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+
+                <div className="flex gap-1.5">
+                  <button
+                    onClick={groupSelected}
+                    disabled={groupSelection.size < 2}
+                    className="flex-1 py-1.5 rounded-lg bg-zinc-800 hover:bg-zinc-700 disabled:opacity-40 text-zinc-200 font-medium flex items-center justify-center gap-1 cursor-pointer"
+                  >
+                    <Group className="w-3.5 h-3.5" aria-hidden="true" /> Agrupar
+                  </button>
+                  <button
+                    onClick={ungroupActive}
+                    disabled={!activeContentLayer?.groupId}
+                    className="flex-1 py-1.5 rounded-lg bg-zinc-800 hover:bg-zinc-700 disabled:opacity-40 text-zinc-200 font-medium flex items-center justify-center gap-1 cursor-pointer"
+                  >
+                    <Ungroup className="w-3.5 h-3.5" aria-hidden="true" /> Desagrupar
+                  </button>
+                </div>
+
+                {activeContentLayer && (
+                  <div className="pt-2 border-t border-white/10 space-y-1.5" data-testid="content-layer-properties">
+                    {activeContentLayer.type === 'text' && (
+                      <>
+                        <div className="space-y-1.5">
+                          <label className="text-zinc-300 block">Texto</label>
+                          <textarea
+                            value={activeContentLayer.text}
+                            onChange={(e) => updateContentLayer(activeContentLayer.id, { text: e.target.value })}
+                            aria-label="Conteúdo do texto"
+                            rows={2}
+                            className="w-full p-1.5 rounded-lg bg-zinc-950 border border-white/10 text-zinc-200 resize-none"
+                          />
+                        </div>
+                        <div>
+                          <label className="flex justify-between text-zinc-400">
+                            <span>Tamanho da fonte</span>
+                            <span className="font-mono">{activeContentLayer.fontSize}px</span>
+                          </label>
+                          <input
+                            type="range" min={10} max={72}
+                            value={activeContentLayer.fontSize}
+                            onChange={(e) => updateContentLayer(activeContentLayer.id, { fontSize: Number(e.target.value) })}
+                            aria-label="Tamanho da fonte"
+                            className="w-full accent-zinc-300 h-1 bg-zinc-800 rounded-full appearance-none"
+                          />
+                        </div>
+                        <div className="flex items-center gap-1.5">
+                          <input type="color" value={activeContentLayer.color} onChange={(e) => updateContentLayer(activeContentLayer.id, { color: e.target.value })} aria-label="Cor do texto" title="Cor do texto" className="w-6 h-6 rounded cursor-pointer border-0 p-0" />
+                          <button onClick={() => updateContentLayer(activeContentLayer.id, { bold: !activeContentLayer.bold })} aria-pressed={activeContentLayer.bold} aria-label="Negrito" title="Negrito" className={`p-1.5 rounded-lg cursor-pointer ${activeContentLayer.bold ? 'bg-zinc-200 text-zinc-950' : 'bg-zinc-800 text-zinc-300'}`}>
+                            <Bold className="w-3.5 h-3.5" aria-hidden="true" />
+                          </button>
+                          {([['left', AlignLeft, 'à esquerda'], ['center', AlignCenter, 'ao centro'], ['right', AlignRight, 'à direita']] as const).map(([al, AlignIcon, desc]) => (
+                            <button key={al} onClick={() => updateContentLayer(activeContentLayer.id, { align: al })} aria-pressed={activeContentLayer.align === al} aria-label={`Alinhar ${desc}`} title={`Alinhar ${desc}`} className={`p-1.5 rounded-lg cursor-pointer ${activeContentLayer.align === al ? 'bg-zinc-200 text-zinc-950' : 'bg-zinc-800 text-zinc-300'}`}>
+                              <AlignIcon className="w-3.5 h-3.5" aria-hidden="true" />
+                            </button>
+                          ))}
+                        </div>
+                      </>
+                    )}
+                    {activeContentLayer.type === 'shape' && (
+                      <>
+                        <div className="flex items-center gap-1.5">
+                          <button onClick={() => updateContentLayer(activeContentLayer.id, { shapeKind: 'rect' })} aria-pressed={activeContentLayer.shapeKind === 'rect'} aria-label="Retângulo" title="Retângulo" className={`p-1.5 rounded-lg cursor-pointer ${activeContentLayer.shapeKind === 'rect' ? 'bg-zinc-200 text-zinc-950' : 'bg-zinc-800 text-zinc-300'}`}>
+                            <Square className="w-3.5 h-3.5" aria-hidden="true" />
+                          </button>
+                          <button onClick={() => updateContentLayer(activeContentLayer.id, { shapeKind: 'ellipse' })} aria-pressed={activeContentLayer.shapeKind === 'ellipse'} aria-label="Elipse" title="Elipse" className={`p-1.5 rounded-lg cursor-pointer ${activeContentLayer.shapeKind === 'ellipse' ? 'bg-zinc-200 text-zinc-950' : 'bg-zinc-800 text-zinc-300'}`}>
+                            <Circle className="w-3.5 h-3.5" aria-hidden="true" />
+                          </button>
+                          <input type="color" value={activeContentLayer.fill} onChange={(e) => updateContentLayer(activeContentLayer.id, { fill: e.target.value })} aria-label="Cor de preenchimento" title="Cor de preenchimento" className="w-6 h-6 rounded cursor-pointer border-0 p-0" />
+                          <input type="color" value={activeContentLayer.stroke} onChange={(e) => updateContentLayer(activeContentLayer.id, { stroke: e.target.value })} aria-label="Cor da borda" title="Cor da borda" className="w-6 h-6 rounded cursor-pointer border-0 p-0" />
+                        </div>
+                        <div>
+                          <label className="flex justify-between text-zinc-400">
+                            <span>Espessura da borda</span>
+                            <span className="font-mono">{activeContentLayer.strokeWidth}px</span>
+                          </label>
+                          <input
+                            type="range" min={0} max={12}
+                            value={activeContentLayer.strokeWidth}
+                            onChange={(e) => updateContentLayer(activeContentLayer.id, { strokeWidth: Number(e.target.value) })}
+                            aria-label="Espessura da borda"
+                            className="w-full accent-zinc-300 h-1 bg-zinc-800 rounded-full appearance-none"
+                          />
+                        </div>
+                      </>
+                    )}
+                    <div>
+                      <label className="flex justify-between text-zinc-400">
+                        <span>Opacidade</span>
+                        <span className="font-mono">{Math.round(activeContentLayer.opacity * 100)}%</span>
+                      </label>
+                      <input
+                        type="range" min={0} max={100}
+                        value={Math.round(activeContentLayer.opacity * 100)}
+                        onChange={(e) => updateContentLayer(activeContentLayer.id, { opacity: Number(e.target.value) / 100 })}
+                        aria-label="Opacidade da camada"
+                        className="w-full accent-zinc-300 h-1 bg-zinc-800 rounded-full appearance-none"
+                      />
+                    </div>
+                  </div>
+                )}
+                <p className="text-zinc-500">Arraste o corpo da camada selecionada para mover, ou a alça no canto para redimensionar.</p>
+              </>
+            )}
+
             {section === 'removebg' && (
               <>
                 <label className="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-zinc-950 border border-white/10 cursor-pointer">
@@ -799,10 +1249,30 @@ export const UnifiedEditorModal: React.FC<UnifiedEditorModalProps> = ({ item, is
         </div>
 
         {/* Rodape */}
-        <div className="px-5 py-3 bg-zinc-950 border-t border-white/10 flex items-center justify-between shrink-0">
-          <span className="text-zinc-500">{dims.w > 0 ? `${dims.w}×${dims.h}px` : ''}</span>
-          <div className="flex items-center gap-2">
-            <button onClick={onClose} className="px-4 py-2 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-zinc-300 font-semibold cursor-pointer">
+        <div className="px-5 py-3 bg-zinc-950 border-t border-white/10 flex items-center justify-between shrink-0 gap-3">
+          <div className="flex items-center gap-3 min-w-0">
+            <span className="text-zinc-500 shrink-0">{dims.w > 0 ? `${dims.w}×${dims.h}px` : ''}</span>
+            {projectError && <span className="text-red-300 truncate" role="alert">{projectError}</span>}
+          </div>
+          <div className="flex items-center gap-2 shrink-0">
+            <input ref={projectFileInputRef} type="file" accept="application/json" className="hidden" onChange={handleOpenProjectFile} aria-label="Escolher arquivo de projeto para abrir" />
+            <button
+              onClick={() => projectFileInputRef.current?.click()}
+              className="px-3 py-2 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-zinc-300 font-semibold flex items-center gap-1.5 cursor-pointer"
+              title="Abrir projeto" aria-label="Abrir projeto"
+            >
+              <FolderOpen className="w-4 h-4" aria-hidden="true" />
+              <span>Abrir projeto</span>
+            </button>
+            <button
+              onClick={handleSaveProject}
+              className="px-3 py-2 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-zinc-300 font-semibold flex items-center gap-1.5 cursor-pointer"
+              title="Salvar projeto" aria-label="Salvar projeto"
+            >
+              <Save className="w-4 h-4" aria-hidden="true" />
+              <span>Salvar projeto</span>
+            </button>
+            <button onClick={onClose} data-testid="editor-footer-close-button" className="px-4 py-2 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-zinc-300 font-semibold cursor-pointer">
               Fechar
             </button>
             <button

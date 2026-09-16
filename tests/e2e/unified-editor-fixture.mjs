@@ -127,7 +127,7 @@ async function main() {
     await grayscaleLayer.waitFor({ timeout: 5000 });
     await grayscaleLayer.getByRole('button', { name: 'Só esta área' }).click();
     await page.waitForTimeout(200);
-    const maskCanvas = editor.locator('canvas').nth(2);
+    const maskCanvas = editor.getByTestId('editor-mask-canvas');
     const mBox = await maskCanvas.boundingBox();
     // Traço dentro do quadrado azul (40..160 de 200), bem afastado do ponto de amostra "fora".
     await page.mouse.move(mBox.x + mBox.width * 0.4, mBox.y + mBox.height * 0.4);
@@ -135,7 +135,7 @@ async function main() {
     await page.mouse.move(mBox.x + mBox.width * 0.55, mBox.y + mBox.height * 0.55, { steps: 5 });
     await page.mouse.up();
     await page.waitForTimeout(400);
-    const previewCanvasEarly = editor.locator('canvas').nth(0);
+    const previewCanvasEarly = editor.getByTestId('editor-preview-canvas');
     const spread = async (x, y) => previewCanvasEarly.evaluate(
       (c, [px, py]) => {
         const d = c.getContext('2d').getImageData(px, py, 1, 1).data;
@@ -154,7 +154,7 @@ async function main() {
     // 3. Pintar: um traço no meio do canvas
     await editor.getByRole('tab', { name: 'Pintar', exact: true }).click();
     await page.waitForTimeout(300);
-    const paintCanvas = editor.locator('canvas').nth(1);
+    const paintCanvas = editor.getByTestId('editor-paint-canvas');
     const pBox = await paintCanvas.boundingBox();
     await page.mouse.move(pBox.x + pBox.width * 0.3, pBox.y + pBox.height * 0.3);
     await page.mouse.down();
@@ -173,7 +173,7 @@ async function main() {
     await editor.getByRole('tab', { name: 'Remover fundo', exact: true }).click();
     await editor.getByRole('checkbox', { name: 'Remover fundo' }).check();
     await page.waitForTimeout(500);
-    const previewCanvas = editor.locator('canvas').nth(0);
+    const previewCanvas = editor.getByTestId('editor-preview-canvas');
     details.cornerAlphaAfterRemoval = await previewCanvas.evaluate((c) => {
       const ctx = c.getContext('2d');
       const d = ctx.getImageData(2, 2, 1, 1).data; // canto: era fundo branco na fixture
@@ -182,6 +182,54 @@ async function main() {
 
     // Estado final do canvas de preview (dimensoes apos corte/escala)
     details.finalDims = await previewCanvas.evaluate((c) => ({ w: c.width, h: c.height }));
+
+    // 4b. Camadas de conteudo (fase 3): adiciona um retangulo, confere que aparece na posicao padrao,
+    // arrasta para outra posicao e confere que o retangulo "andou" (nao ficou nos dois lugares).
+    await editor.getByRole('tab', { name: 'Camadas', exact: true }).click();
+    await page.waitForTimeout(200);
+    await editor.getByRole('button', { name: 'Retângulo', exact: true }).click();
+    const contentCanvas = editor.getByTestId('editor-content-canvas');
+    await page.waitForTimeout(200);
+    const pixelAt = async (canvas, fx, fy) => canvas.evaluate(
+      (c, [px, py]) => Array.from(c.getContext('2d').getImageData(px, py, 1, 1).data),
+      [Math.round(fx * 200), Math.round(fy * 200)]
+    );
+    const isRedDominant = (d) => d[3] > 0 && d[0] > d[1] + 30 && d[0] > d[2] + 30;
+    details.rectAtDefaultSpotBeforeMove = await pixelAt(contentCanvas, 0.5, 0.35); // (100,70): dentro do retangulo padrao (40..200, 40..100)
+    const cBox = await contentCanvas.boundingBox();
+    await page.mouse.move(cBox.x + cBox.width * 0.5, cBox.y + cBox.height * 0.35);
+    await page.mouse.down();
+    await page.mouse.move(cBox.x + cBox.width * 0.5, cBox.y + cBox.height * 0.85, { steps: 5 }); // desloca +100px em y
+    await page.mouse.up();
+    await page.waitForTimeout(300);
+    details.rectAtOldSpotAfterMove = await pixelAt(contentCanvas, 0.5, 0.35);
+    details.rectAtNewSpotAfterMove = await pixelAt(contentCanvas, 0.5, 0.85);
+
+    // Salva o projeto (preserva a camada movida), fecha o editor e reabre para conferir que a camada
+    // volta com a mesma posicao — unica forma de reabrir para editar depois (o PNG achatado nao guarda isso).
+    const projectDownloadPromise = page.waitForEvent('download', { timeout: 15000 });
+    await editor.getByRole('button', { name: 'Salvar projeto', exact: true }).click();
+    const projectDownload = await projectDownloadPromise;
+    const projectPath = path.join(outDir, 'unified-editor-project.json');
+    await projectDownload.saveAs(projectPath);
+    details.projectFileBytesLength = fs.statSync(projectPath).size;
+
+    await editor.getByTestId('editor-footer-close-button').click();
+    await page.waitForTimeout(300);
+    await frame.getByRole('button', { name: 'Editar imagem', exact: true }).click();
+    await editor.getByRole('tab', { name: 'Camadas', exact: true }).waitFor({ timeout: 10000 });
+    await page.waitForTimeout(1200);
+    await editor.getByRole('tab', { name: 'Camadas', exact: true }).click();
+    details.layerListEmptyAfterReopenFresh = await editor.getByTestId('content-layer-shape').count();
+
+    const [fileChooser] = await Promise.all([
+      page.waitForEvent('filechooser'),
+      editor.getByRole('button', { name: 'Abrir projeto', exact: true }).click(),
+    ]);
+    await fileChooser.setFiles(projectPath);
+    await page.waitForTimeout(500);
+    details.layerCountAfterOpenProject = await editor.getByTestId('content-layer-shape').count();
+    details.rectAtNewSpotAfterReopenProject = await pixelAt(editor.getByTestId('editor-content-canvas'), 0.5, 0.85);
 
     // 5. Salvar
     const downloadPromise = page.waitForEvent('download', { timeout: 15000 });
@@ -192,6 +240,17 @@ async function main() {
     const savedBytes = fs.readFileSync(savedPath);
     details.savedFile = readPngIHDR(savedBytes);
     details.savedBytesLength = savedBytes.length;
+    // Decodifica o PNG achatado final no proprio navegador pra confirmar que o retangulo (movido,
+    // depois restaurado por "Abrir projeto") foi mesmo composto no arquivo, na posicao nova.
+    details.savedFilePixelAtRectNewSpot = await page.evaluate(async ([b64, px, py]) => {
+      const img = new Image();
+      await new Promise((resolve, reject) => { img.onload = resolve; img.onerror = reject; img.src = `data:image/png;base64,${b64}`; });
+      const canvas = document.createElement('canvas');
+      canvas.width = img.naturalWidth; canvas.height = img.naturalHeight;
+      const ctx = canvas.getContext('2d');
+      ctx.drawImage(img, 0, 0);
+      return Array.from(ctx.getImageData(px, py, 1, 1).data);
+    }, [savedBytes.toString('base64'), Math.round(0.5 * 200), Math.round(0.85 * 200)]);
 
     await page.screenshot({ path: path.join(outDir, 'unified-editor-fixture.png') });
 
@@ -205,6 +264,13 @@ async function main() {
       ['5 corte 1:1 resulta em canvas quadrado', details.finalDims.w === details.finalDims.h && details.finalDims.w > 0],
       ['6 salvar gera um PNG com as dimensoes do canvas final', details.savedFile.width === details.finalDims.w && details.savedFile.height === details.finalDims.h],
       ['7 arquivo salvo nao esta vazio', details.savedBytesLength > 500],
+      ['8 camada de conteudo: retangulo aparece na posicao padrao (canvas de camadas)', isRedDominant(details.rectAtDefaultSpotBeforeMove)],
+      ['9 camada de conteudo: mover tira o retangulo da posicao antiga', !isRedDominant(details.rectAtOldSpotAfterMove)],
+      ['10 camada de conteudo: mover coloca o retangulo na posicao nova', isRedDominant(details.rectAtNewSpotAfterMove)],
+      ['11 reabrir o editor (fechar + "Editar imagem" de novo) comeca sem camadas de conteudo', details.layerListEmptyAfterReopenFresh === 0],
+      ['12 abrir projeto restaura a camada de conteudo salva', details.layerCountAfterOpenProject === 1],
+      ['13 abrir projeto restaura a posicao exata da camada (nao volta pro padrao)', isRedDominant(details.rectAtNewSpotAfterReopenProject)],
+      ['14 baixar imagem editada compoe a camada de conteudo no arquivo achatado final', isRedDominant(details.savedFilePixelAtRectNewSpot)],
     ];
     const passed = checks.filter(([, ok]) => ok).length;
     checks.forEach(([name, ok]) => console.log(`  [${ok ? 'PASS' : 'FAIL'}] ${name}`));

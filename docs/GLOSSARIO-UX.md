@@ -40,6 +40,11 @@ Fonte única dos nomes, textos e ícones da interface do Nexus (extensão, pain�
 | Seção de filtros com intensidade (Brilho, Contraste, Saturação, Desfoque, Temperatura, Realce, Preto e branco) | Ajustar | Filtros, Ajustes de cor |
 | Seção de proporção, escala e formato de arquivo | Cortar e converter | Recorte automático (sozinho), Otimizar & Recortar |
 | Seção de pincel livre | Pintar | Desenho, Ferramentas de Desenho |
+| Seção de camadas de conteúdo posicionáveis (texto, forma, imagem) | Camadas | Layers, Objetos, Elementos |
+| Unir duas ou mais camadas de conteúdo para mover/redimensionar juntas | Agrupar | Combinar, Unir camadas |
+| Devolver as camadas de um grupo ao controle independente | Desagrupar | Separar, Dividir grupo |
+| Baixar a estrutura de ajustes e camadas para reabrir depois (não é a imagem final) | Salvar projeto | Exportar projeto, Salvar sessão |
+| Reabrir um projeto salvo para continuar editando | Abrir projeto | Importar projeto, Carregar sessão |
 | Seção que apaga o fundo sólido da imagem | Remover fundo | Magic Cutout, Tratativas Pro, Tratativas de Ativos Pro |
 | Aplicar um ajuste na imagem inteira | Toda a imagem | Global |
 | Aplicar um ajuste só numa área pintada com o pincel | Só esta área | Local, Máscara, Região |
@@ -86,6 +91,11 @@ Um ícone por conceito, sempre o mesmo em todas as telas.
 | Remover fundo | `Eraser` |
 | Pintar / Só esta área (pincel de máscara) | `Brush` |
 | Toda a imagem (ajuste sem máscara) | `Image` |
+| Camadas | `Layers` |
+| Agrupar | `Group` |
+| Desagrupar | `Ungroup` |
+| Salvar projeto | `Save` |
+| Abrir projeto | `FolderOpen` |
 | Editar imagem | `Pencil` |
 | Ícones e logo | `Package` |
 | Código da mídia | `Code` |
