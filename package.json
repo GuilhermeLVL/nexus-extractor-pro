@@ -26,6 +26,8 @@
     "bench:phash": "node tests/e2e/phash-benchmark.mjs 1000",
     "test:e2e": "node tests/e2e/extension-real-sites.mjs",
     "test:e2e-thumbs": "node tests/e2e/dock-thumbnails-fixture.mjs",
+    "test:e2e-ai-bg": "node tests/e2e/ai-background-removal-fixture.mjs",
+    "test:e2e-semsearch": "node tests/e2e/semantic-search-fixture.mjs",
     "eval:ai": "npx tsx scripts/eval-ai-pipeline.ts",
     "eval:stats": "npx tsx scripts/eval-dossier-statistical.ts",
     "eval:audit": "npx tsx scripts/eval-comprehensive-audit.ts",
@@ -38,6 +40,7 @@
   },
   "dependencies": {
     "@google/genai": "^2.4.0",
+    "@huggingface/transformers": "^4.3.0",
     "@tailwindcss/vite": "^4.1.14",
     "@types/jszip": "^3.4.1",
     "@types/three": "^0.185.4",

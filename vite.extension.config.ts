@@ -7,6 +7,12 @@ export default defineConfig({
   plugins: [react(), tailwindcss()],
   root: path.resolve(__dirname, 'src/extension'),
   base: './',
+  worker: {
+    // visionWorker.ts é instanciado com { type: 'module' } e usa import() dinâmico (polyfill do
+    // `chrome` antes de carregar @huggingface/transformers); o formato padrão do Vite para workers
+    // (iife) não suporta múltiplos chunks/import dinâmico, então precisa ser 'es' explicitamente.
+    format: 'es',
+  },
   build: {
     outDir: path.resolve(__dirname, 'extension'),
     emptyOutDir: false,

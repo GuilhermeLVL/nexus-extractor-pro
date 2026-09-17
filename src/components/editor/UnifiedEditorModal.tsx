@@ -20,11 +20,12 @@ import {
   X, Download, LoaderCircle, Palette, Crop, Check, Pencil, Brush,
   SlidersHorizontal, Eraser, Undo, Trash2, Plus, Eye, EyeOff, FlipHorizontal, Contrast, Image as ImageIcon,
   Layers, Type as TypeIcon, Square, Circle, Group, Ungroup, ChevronUp, ChevronDown, GripVertical,
-  ImagePlus, Bold, AlignLeft, AlignCenter, AlignRight, Save, FolderOpen, Copy,
+  ImagePlus, Bold, AlignLeft, AlignCenter, AlignRight, Save, FolderOpen, Copy, Sparkles,
 } from 'lucide-react';
 import { MediaItem } from '../../types';
 import { loadImageBlob } from '../../utils/imageFingerprint';
 import { extractColorsFromImageData, applySolidBackgroundRemoval } from '../../utils/forensicsAndProcessing';
+import { removeBackground } from '../../services/ai/visionService';
 import {
   ADJUSTMENT_TYPES,
   AdjustmentLayer,
@@ -188,9 +189,13 @@ export const UnifiedEditorModal: React.FC<UnifiedEditorModalProps> = ({ item, is
 
   // Remover fundo
   const [bgRemovalOn, setBgRemovalOn] = useState<boolean>(false);
+  const [bgMode, setBgMode] = useState<'solid' | 'ai'>('solid');
   const [bgTolerance, setBgTolerance] = useState<number>(40);
   const [bgColor, setBgColor] = useState<'white' | 'black'>('white');
   const [bgError, setBgError] = useState<string | null>(null);
+  const [bgAiLoading, setBgAiLoading] = useState<boolean>(false);
+  const [bgAiProgress, setBgAiProgress] = useState<string>('');
+  const aiMaskedBitmapRef = useRef<ImageBitmap | null>(null);
 
   const sourceRef = useRef<ImageBitmap | null>(null);
   const previewCanvasRef = useRef<HTMLCanvasElement>(null);
@@ -245,14 +250,24 @@ export const UnifiedEditorModal: React.FC<UnifiedEditorModalProps> = ({ item, is
     bctx.drawImage(src, rect.x, rect.y, rect.w, rect.h, 0, 0, w, h);
 
     if (bgRemovalOn) {
-      try {
-        const imgData = bctx.getImageData(0, 0, w, h);
-        const target = bgColor === 'white' ? { r: 255, g: 255, b: 255 } : { r: 0, g: 0, b: 0 };
-        applySolidBackgroundRemoval(imgData, target, bgTolerance);
-        bctx.putImageData(imgData, 0, 0);
+      if (bgMode === 'ai' && aiMaskedBitmapRef.current) {
+        bctx.clearRect(0, 0, w, h);
+        if (format === 'jpeg') {
+          bctx.fillStyle = '#ffffff';
+          bctx.fillRect(0, 0, w, h);
+        }
+        bctx.drawImage(aiMaskedBitmapRef.current, 0, 0, w, h);
         setBgError(null);
-      } catch (err: any) {
-        setBgError('Não foi possível remover o fundo desta imagem. O site pode ter bloqueado a leitura; tente outra imagem.');
+      } else {
+        try {
+          const imgData = bctx.getImageData(0, 0, w, h);
+          const target = bgColor === 'white' ? { r: 255, g: 255, b: 255 } : { r: 0, g: 0, b: 0 };
+          applySolidBackgroundRemoval(imgData, target, bgTolerance);
+          bctx.putImageData(imgData, 0, 0);
+          setBgError(null);
+        } catch (err: any) {
+          setBgError('Não foi possível remover o fundo desta imagem. O site pode ter bloqueado a leitura; tente outra imagem.');
+        }
       }
     }
 
@@ -270,7 +285,7 @@ export const UnifiedEditorModal: React.FC<UnifiedEditorModalProps> = ({ item, is
         setPalette(colors.map((c) => c.hex));
       }
     } catch { /* amostra de paleta e so cosmetica */ }
-  }, [aspect, scale, format, bgRemovalOn, bgTolerance, bgColor, layers, invert, mirror]);
+  }, [aspect, scale, format, bgRemovalOn, bgMode, bgTolerance, bgColor, layers, invert, mirror]);
 
   useEffect(() => {
     if (!isProcessing && sourceRef.current) redraw();
@@ -619,6 +634,28 @@ export const UnifiedEditorModal: React.FC<UnifiedEditorModalProps> = ({ item, is
     navigator.clipboard.writeText(hex);
     setCopiedColor(hex);
     setTimeout(() => setCopiedColor(null), 2000);
+  };
+
+  const handleTriggerAiRemoval = async () => {
+    setBgAiLoading(true);
+    setBgError(null);
+    try {
+      const res = await removeBackground(item.src, (msg) => setBgAiProgress(msg));
+      if (res && res.dataUrl) {
+        const { blob } = await loadImageBlob(res.dataUrl);
+        const bmp = await createImageBitmap(blob);
+        aiMaskedBitmapRef.current = bmp;
+        setBgMode('ai');
+        setBgRemovalOn(true);
+      } else {
+        throw new Error('Retorno inválido do modelo de visão.');
+      }
+    } catch (err: any) {
+      setBgError(`Falha ao remover fundo via IA: ${err?.message || 'Erro no Web Worker'}`);
+    } finally {
+      setBgAiLoading(false);
+      setBgAiProgress('');
+    }
   };
 
   return (
@@ -1214,35 +1251,86 @@ export const UnifiedEditorModal: React.FC<UnifiedEditorModalProps> = ({ item, is
                   <span className="font-semibold text-zinc-200">Remover fundo</span>
                   <input type="checkbox" checked={bgRemovalOn} onChange={(e) => setBgRemovalOn(e.target.checked)} className="w-4 h-4 accent-zinc-300 cursor-pointer" />
                 </label>
-                {bgError && <p className="text-red-300" role="alert">{bgError}</p>}
+
+                {bgError && <p className="text-red-300 text-xs" role="alert">{bgError}</p>}
+
                 {bgRemovalOn && (
                   <>
-                    <div className="space-y-1.5">
-                      <div className="flex justify-between">
-                        <span className="text-zinc-300" title="Quanto maior, mais tons parecidos com a cor do fundo são removidos">Tolerância do fundo</span>
-                        <span className="font-mono text-zinc-300">{bgTolerance}</span>
+                    <div className="flex gap-1.5 p-1 bg-zinc-950 rounded-xl border border-white/10">
+                      <button
+                        onClick={() => setBgMode('ai')}
+                        className={`flex-1 py-1.5 px-2 rounded-lg text-xs font-semibold flex items-center justify-center gap-1.5 transition-all ${bgMode === 'ai' ? 'bg-zinc-200 text-zinc-950 shadow-sm' : 'text-zinc-400 hover:text-white'}`}
+                      >
+                        <Sparkles className="w-3.5 h-3.5" />
+                        IA
+                      </button>
+                      <button
+                        onClick={() => setBgMode('solid')}
+                        className={`flex-1 py-1.5 px-2 rounded-lg text-xs font-semibold flex items-center justify-center gap-1.5 transition-all ${bgMode === 'solid' ? 'bg-zinc-200 text-zinc-950 shadow-sm' : 'text-zinc-400 hover:text-white'}`}
+                      >
+                        <Eraser className="w-3.5 h-3.5" />
+                        Cor sólida
+                      </button>
+                    </div>
+
+                    {bgMode === 'ai' ? (
+                      <div className="p-3 bg-zinc-950/60 rounded-xl border border-white/10 space-y-2">
+                        <button
+                          onClick={handleTriggerAiRemoval}
+                          disabled={bgAiLoading}
+                          className="w-full py-2 px-3 rounded-lg bg-zinc-200 hover:bg-white text-zinc-950 font-bold text-xs flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 transition-all"
+                        >
+                          {bgAiLoading ? (
+                            <>
+                              <LoaderCircle className="w-3.5 h-3.5 animate-spin" />
+                              <span>{bgAiProgress || 'Processando imagem...'}</span>
+                            </>
+                          ) : (
+                            <>
+                              <Sparkles className="w-3.5 h-3.5 text-zinc-900" />
+                              <span>{aiMaskedBitmapRef.current ? 'Recalcular com IA' : 'Recortar com IA'}</span>
+                            </>
+                          )}
+                        </button>
+                        <details className="text-xs text-zinc-500">
+                          <summary className="cursor-pointer">Detalhes técnicos</summary>
+                          <p className="mt-1 text-zinc-400">
+                            Modelo: BEN2 (executa localmente no navegador via aceleração gráfica
+                            WebGPU quando disponível, ou WASM como alternativa; nenhum dado sai do
+                            seu computador).
+                          </p>
+                        </details>
                       </div>
-                      <input
-                        type="range" min={10} max={90} value={bgTolerance}
-                        onChange={(e) => setBgTolerance(Number(e.target.value))}
-                        aria-label="Tolerância do fundo"
-                        className="w-full accent-zinc-300 h-1.5 bg-zinc-800 rounded-lg"
-                      />
-                    </div>
-                    <div className="flex items-center gap-2">
-                      <span className="text-zinc-400">Cor do fundo:</span>
-                      <button
-                        onClick={() => setBgColor('white')}
-                        className={`px-2 py-1 rounded-md font-semibold border ${bgColor === 'white' ? 'bg-white text-zinc-950 border-white' : 'bg-zinc-900 text-zinc-300 border-white/10'}`}
-                      >Branco</button>
-                      <button
-                        onClick={() => setBgColor('black')}
-                        className={`px-2 py-1 rounded-md font-semibold border ${bgColor === 'black' ? 'bg-zinc-800 text-white border-zinc-600' : 'bg-zinc-900 text-zinc-300 border-white/10'}`}
-                      >Preto</button>
-                    </div>
+                    ) : (
+                      <>
+                        <div className="space-y-1.5">
+                          <div className="flex justify-between">
+                            <span className="text-zinc-300 text-xs" title="Quanto maior, mais tons parecidos com a cor do fundo são removidos">Tolerância do fundo</span>
+                            <span className="font-mono text-zinc-300 text-xs">{bgTolerance}</span>
+                          </div>
+                          <input
+                            type="range" min={10} max={90} value={bgTolerance}
+                            onChange={(e) => setBgTolerance(Number(e.target.value))}
+                            aria-label="Tolerância do fundo"
+                            className="w-full accent-zinc-300 h-1.5 bg-zinc-800 rounded-lg"
+                          />
+                        </div>
+                        <div className="flex items-center gap-2">
+                          <span className="text-zinc-400 text-xs">Cor do fundo:</span>
+                          <button
+                            onClick={() => setBgColor('white')}
+                            className={`px-2 py-1 rounded-md text-xs font-semibold border ${bgColor === 'white' ? 'bg-white text-zinc-950 border-white' : 'bg-zinc-900 text-zinc-300 border-white/10'}`}
+                          >Branco</button>
+                          <button
+                            onClick={() => setBgColor('black')}
+                            className={`px-2 py-1 rounded-md text-xs font-semibold border ${bgColor === 'black' ? 'bg-zinc-800 text-white border-zinc-600' : 'bg-zinc-900 text-zinc-300 border-white/10'}`}
+                          >Preto</button>
+                        </div>
+                      </>
+                    )}
                   </>
                 )}
-                <p className="text-zinc-500">A imagem é processada aqui e não é enviada para nenhum servidor.</p>
+                <p className="text-zinc-500 text-xs">A imagem é processada localmente e não é enviada para nenhum servidor.</p>
               </>
             )}
           </div>

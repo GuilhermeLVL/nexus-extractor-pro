@@ -1,0 +1,27 @@
+{
+  "runAt": "2026-09-17T14:50:26.456Z",
+  "checks": [
+    [
+      "1 botao \"IA\" mostra \"Detalhes técnicos\" (nao expõe nome de modelo cru na tela principal)",
+      true
+    ],
+    [
+      "2 nenhum erro de pagina (pageerror) durante o processo",
+      true
+    ],
+    [
+      "3 recorte por IA concluiu sem erro declarado na tela",
+      true
+    ],
+    [
+      "4 canto que era fundo solido na fixture ficou transparente (alfa baixo) apos o recorte por IA",
+      true
+    ]
+  ],
+  "details": {
+    "detalhesTecnicosPresent": 1,
+    "lastError": null,
+    "cornerAlphaAfterAiRemoval": 0,
+    "pageErrors": []
+  }
+}

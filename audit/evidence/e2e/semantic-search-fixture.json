@@ -1,0 +1,34 @@
+{
+  "runAt": "2026-09-17T14:50:52.705Z",
+  "checks": [
+    [
+      "1 dois itens capturados",
+      true
+    ],
+    [
+      "2 nenhum erro de pagina",
+      true
+    ],
+    [
+      "3 busca por conceito (\"small furry feline pet that purrs\") traz o item do gato primeiro, sem nenhuma dessas palavras aparecer no alt",
+      true
+    ],
+    [
+      "4 busca de texto simples por \"car\" ainda funciona (filtra so o item do carro)",
+      true
+    ]
+  ],
+  "details": {
+    "itemCount": 2,
+    "semanticOrder": [
+      "orange cat sleeping on the couch"
+    ],
+    "lastAltsSeen": [
+      "orange cat sleeping on the couch"
+    ],
+    "textSearchAlts": [
+      "blue sports car on the highway"
+    ],
+    "pageErrors": []
+  }
+}

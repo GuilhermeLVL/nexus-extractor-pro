@@ -36,6 +36,29 @@ if (fs.existsSync(jszipSource)) {
 }
 
 // ---------------------------------------------------------------------------
+// 1b. Arquivos ".mjs" do ONNX Runtime Web (glue code do WASM)
+//
+// O onnxruntime-web (usado por @huggingface/transformers em visionWorker.ts/semanticSearch.ts)
+// referencia seu arquivo ".mjs" companheiro do ".wasm" via uma string montada em runtime
+// (env.backends.onnx.wasm.wasmPaths + o nome do arquivo), não via um import()/new URL() estático
+// que o Vite conseguiria detectar — por isso ele nunca entra automaticamente no bundle. Sem
+// copiar aqui, o carregamento falha com "Failed to fetch dynamically imported module".
+const ortAssetsDir = path.join(rootDir, 'node_modules', 'onnxruntime-web', 'dist');
+const assetsOutDir = path.join(extensionDir, 'assets');
+if (fs.existsSync(ortAssetsDir)) {
+  fs.mkdirSync(assetsOutDir, { recursive: true });
+  const ortFiles = fs
+    .readdirSync(ortAssetsDir)
+    .filter((f) => f.startsWith('ort-wasm-simd-threaded') && f.endsWith('.mjs'));
+  for (const f of ortFiles) {
+    fs.copyFileSync(path.join(ortAssetsDir, f), path.join(assetsOutDir, f));
+  }
+  console.log(`[sync-extension] ${ortFiles.length} arquivo(s) .mjs do onnxruntime-web copiado(s) para assets/.`);
+} else {
+  console.warn('[sync-extension] AVISO: node_modules/onnxruntime-web/dist nao encontrado (rode npm install).');
+}
+
+// ---------------------------------------------------------------------------
 // 2. PNG encoder minimo
 // ---------------------------------------------------------------------------
 const CRC_TABLE: Uint32Array = (() => {

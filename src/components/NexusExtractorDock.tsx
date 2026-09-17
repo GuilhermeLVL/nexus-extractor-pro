@@ -18,9 +18,23 @@ import { hostTargetOrigin } from '../extension/hostMessaging';
 
 // Code-splitting: bibliotecas pesadas e modais so sao baixados quando usados.
 // hls.js (~1,4 MB nao minificado) so carrega ao reproduzir um stream .m3u8;
-// jszip so carrega no download em lote com ZIP.
+// jszip so carrega no download em lote com ZIP;
+// semanticSearch.ts (Transformers.js + onnxruntime-web, varios MB) so carrega quando a
+// busca semantica por IA e ativada.
 const loadHls = (): Promise<typeof Hls> => import('hls.js').then((m) => m.default);
 const loadJSZip = () => import('jszip').then((m) => m.default);
+let semanticSearchModuleLoaded = false;
+const loadSemanticSearch = () =>
+  import('../services/ai/semanticSearch').then((m) => {
+    semanticSearchModuleLoaded = true;
+    return m.searchMediaSemantically;
+  });
+// So invalida o cache de embeddings se o modulo ja foi carregado (evita baixar o modulo so
+// para limpar um cache que, se nunca foi usado, ja esta vazio).
+const invalidateSemanticCacheIfLoaded = (id?: string | number) => {
+  if (!semanticSearchModuleLoaded) return;
+  import('../services/ai/semanticSearch').then((m) => m.invalidateEmbeddingCache(id));
+};
 
 import { useOverlays } from './overlays/OverlayProvider';
 import { ThemeSetting } from './ThemeSetting';
@@ -353,6 +367,9 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
   const [viewMode, setViewMode] = useState<ViewMode>('gallery');
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [isSearchOpen, setIsSearchOpen] = useState<boolean>(false);
+  const [isSemanticSearchOn, setIsSemanticSearchOn] = useState<boolean>(false);
+  const [semanticScores, setSemanticScores] = useState<Map<string | number, number>>(new Map());
+  const [isSearchingSemantics, setIsSearchingSemantics] = useState<boolean>(false);
   const [showPowerMenu, setShowPowerMenu] = useState<boolean>(false);
   const [currentFilter, setCurrentFilter] = useState<string>('all');
   const [gridSize, setGridSize] = useState<number>(140);
@@ -804,7 +821,10 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
   }, [isDragging, resizingDirection, isEmbedded]);
 
   // Multi-dimensional Filtering
-  const baseFilteredList = mediaList.filter((m) => {
+  // Memoizado: referencia estavel entre renders, necessaria porque o efeito de busca semantica
+  // (abaixo) depende desta lista — sem useMemo, uma nova referencia a cada render reacionaria
+  // o efeito indefinidamente (setSemanticScores -> re-render -> nova referencia -> efeito de novo).
+  const baseFilteredList = useMemo(() => mediaList.filter((m) => {
     if (!matchesTypeFilter(m, currentFilter)) return false;
     if (m.width && m.height && (m.width < config.minSize || m.height < config.minSize)) return false;
 
@@ -837,7 +857,7 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
     }
 
     return true;
-  });
+  }), [mediaList, currentFilter, config.minSize, resolutionFilter, aspectFilter, onlyTransparentFilter, dominantHueFilter]);
 
   const hasPaletteData = mediaList.some((m) => (m.aiAnalysis?.palette || []).length > 0);
 
@@ -856,12 +876,71 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
     setConfig((prev) => ({ ...prev, minSize: 0 }));
   };
 
-  const searchFilteredList = searchQuery.trim()
-    ? baseFilteredList.filter((m) =>
-        // Texto, formato (extensao/MIME/sinonimos), tipo e resolucao: src/utils/mediaSearch.ts
-        matchesMediaQuery(m, searchQuery, { tier: m.width && m.height ? detectResolutionTier(m.width, m.height) : '' })
-      )
-    : baseFilteredList;
+  // Invalida vetores de embeddings de itens que saíram da lista (removidos ou nova varredura),
+  // para o cache de semanticSearch.ts não acumular lixo indefinidamente numa sessão longa do dock.
+  const prevMediaIdsRef = useRef<Set<string | number>>(new Set());
+  useEffect(() => {
+    const currentIds = new Set(mediaList.map((m) => m.id));
+    const prevIds = prevMediaIdsRef.current;
+    if (currentIds.size === 0 && prevIds.size > 0) {
+      invalidateSemanticCacheIfLoaded();
+    } else {
+      for (const prevId of prevIds) {
+        if (!currentIds.has(prevId)) invalidateSemanticCacheIfLoaded(prevId);
+      }
+    }
+    prevMediaIdsRef.current = currentIds;
+  }, [mediaList]);
+
+  // Efeito de busca semântica (vetorização via Transformers.js local)
+  useEffect(() => {
+    if (!isSemanticSearchOn || !searchQuery.trim()) {
+      setSemanticScores(new Map());
+      setIsSearchingSemantics(false);
+      return;
+    }
+
+    let cancelled = false;
+    const timer = setTimeout(async () => {
+      setIsSearchingSemantics(true);
+      try {
+        const search = await loadSemanticSearch();
+        const results = await search(searchQuery, baseFilteredList, 0.18);
+        if (!cancelled) {
+          setSemanticScores(new Map(results.map((r) => [r.id, r.score])));
+        }
+      } catch (err) {
+        console.warn('[Semantic Search] Erro na busca vetorial:', err);
+      } finally {
+        if (!cancelled) setIsSearchingSemantics(false);
+      }
+    }, 280);
+
+    return () => {
+      cancelled = true;
+      clearTimeout(timer);
+    };
+  }, [searchQuery, isSemanticSearchOn, baseFilteredList]);
+
+  const searchFilteredList = useMemo(() => {
+    const q = searchQuery.trim();
+    if (!q) return baseFilteredList;
+
+    if (isSemanticSearchOn) {
+      if (semanticScores.size > 0) {
+        return baseFilteredList
+          .filter((m) => semanticScores.has(m.id))
+          .sort((a, b) => (semanticScores.get(b.id) || 0) - (semanticScores.get(a.id) || 0));
+      }
+      return baseFilteredList.filter((m) =>
+        matchesMediaQuery(m, q, { tier: m.width && m.height ? detectResolutionTier(m.width, m.height) : '' })
+      );
+    }
+
+    return baseFilteredList.filter((m) =>
+      matchesMediaQuery(m, q, { tier: m.width && m.height ? detectResolutionTier(m.width, m.height) : '' })
+    );
+  }, [baseFilteredList, searchQuery, isSemanticSearchOn, semanticScores]);
 
   // Ordenação inteligente
   const filteredList = [...searchFilteredList].sort((a, b) => {
@@ -1612,10 +1691,18 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
       {/* Inline Search Bar (Smooth Progressive Disclosure) */}
       {isSearchOpen && (
         <div className="px-4 py-2 bg-neutral-950/95 border-b border-white/5 flex items-center gap-2 shrink-0 animate-in fade-in slide-in-from-top-1">
-          <Search className="w-3.5 h-3.5 text-zinc-400 shrink-0" />
+          {isSearchingSemantics ? (
+            <LoaderCircle className="w-3.5 h-3.5 text-zinc-300 animate-spin shrink-0" />
+          ) : (
+            <Search className="w-3.5 h-3.5 text-zinc-400 shrink-0" />
+          )}
           <input
             type="text"
-            placeholder="Buscar por título, formato ou tamanho"
+            placeholder={
+              isSemanticSearchOn
+                ? "Busca por IA (ex: animal felino, código, interface moderna)..."
+                : "Buscar por título, formato ou tamanho"
+            }
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             autoFocus
@@ -1631,6 +1718,24 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
               <X className="w-3 h-3" />
             </button>
           )}
+          <button
+            onClick={() => setIsSemanticSearchOn(!isSemanticSearchOn)}
+            aria-pressed={isSemanticSearchOn}
+            className={`px-2 py-1 rounded-md text-xs font-semibold flex items-center gap-1.5 transition-all cursor-pointer border shrink-0 ${
+              isSemanticSearchOn
+                ? 'bg-zinc-200 text-zinc-950 border-white shadow-xs font-bold'
+                : 'bg-zinc-900 text-zinc-400 border-white/10 hover:text-white'
+            }`}
+            title="Buscar por conceito usando IA local, além do texto exato (ex.: 'gato' encontra 'felino')"
+          >
+            <Sparkles className="w-3 h-3" />
+            <span className="hidden sm:inline">IA semântica</span>
+          </button>
+        </div>
+      )}
+      {isSearchOpen && isSemanticSearchOn && searchQuery.trim() && !isSearchingSemantics && semanticScores.size === 0 && (
+        <div className="px-4 py-1 bg-neutral-950/95 border-b border-white/5 text-xs text-zinc-500 shrink-0">
+          Nenhum resultado por conceito; mostrando busca por texto exato.
         </div>
       )}
 
@@ -1849,6 +1954,14 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
                             className="w-3.5 h-3.5 accent-white cursor-pointer"
                           />
                         </label>
+
+                        {/* Badge de Relevância Semântica */}
+                        {isSemanticSearchOn && semanticScores.has(item.id) && (
+                          <div className="absolute top-2 left-9 z-10 px-1.5 py-0.5 rounded-full bg-black/70 backdrop-blur-md border border-white/20 text-xs font-mono text-zinc-200 shadow-sm flex items-center gap-1 pointer-events-none">
+                            <Sparkles className="w-2.5 h-2.5 text-zinc-300" />
+                            <span>{Math.round((semanticScores.get(item.id) || 0) * 100)}%</span>
+                          </div>
+                        )}
 
                         {/* Tipo da midia: da lugar as acoes no hover/foco */}
                         <div className="absolute top-2 right-2 z-10 px-2 py-0.5 rounded-full bg-black/60 backdrop-blur-md border border-white/10 text-xs font-medium text-zinc-300 whitespace-nowrap shadow-sm flex items-center gap-1 pointer-events-none transition-opacity group-hover:opacity-0 group-focus-within:opacity-0">
