@@ -2,7 +2,50 @@ export type MediaType = 'img' | 'gif' | 'video' | 'svg' | 'audio';
 export type ViewMode = 'gallery' | 'feed' | 'table';
 export type WorkspaceProfile = 'user' | 'artist' | 'dev' | 'developer' | 'researcher';
 
+/**
+ * De onde veio o link associado a uma midia (extension/content.js, resolveElementContext).
+ * `self` e a ancora que envolve a propria midia (a imagem que e, na verdade, um link);
+ * `post` e o permalink da publicacao; `profile` e o perfil de quem publicou;
+ * `card` sao os demais links do mesmo cartao. "Externo" nao e um kind: e derivavel
+ * comparando o hostname do link com `item.sourceDomain`.
+ */
+export type MediaLinkKind = 'self' | 'post' | 'profile' | 'card';
+
+export interface MediaLink {
+  /** URL absoluta, http(s), sem fragmento. Ate 300 caracteres. */
+  url: string;
+  /** Texto da ancora; sem texto, o dominio. Ate 60 caracteres. */
+  label: string;
+  kind: MediaLinkKind;
+}
+
+/** Uma copia de uma imagem repetida (src/utils/repostClusters.ts). */
+export interface RepostCopy {
+  id: number;
+  authorName?: string;
+  profileUrl?: string;
+  postUrl?: string;
+  /** Data de publicacao em formato de maquina; ausente quando a pagina so mostrava texto ("3 h"). */
+  publishedAtIso?: string;
+  isEarliest: boolean;
+}
+
+/**
+ * Copias visualmente iguais desta midia NA LISTA CAPTURADA. Derivado pela acao "Encontrar
+ * repetidas" (pHash); nao e capturado nem prova autoria original na internet.
+ */
+export interface RepostGroup {
+  size: number;
+  distinctAuthors: number;
+  /** Quantas copias tem data comparavel. Com menos de 2, nao da para dizer qual veio primeiro. */
+  datedCount: number;
+  earliestId: number | null;
+  copies: RepostCopy[];
+}
+
 export interface MediaItem {
+  /** Presente depois de "Encontrar repetidas", quando a midia tem copias na lista. */
+  repostGroup?: RepostGroup;
   /** true quando `title` foi herdado do titulo da pagina (imagem sem legenda/alt/title). */
   titleFromPage?: boolean;
   id: number;
@@ -48,7 +91,11 @@ export interface MediaItem {
       name: string;
       handle?: string;
       avatar?: string;
+      /** Link do perfil de quem publicou (a ancora do autor dentro do cartao). */
+      profileUrl?: string;
     };
+    /** Links associados a esta midia, ja deduplicados e em ordem de prioridade. Ate 5. */
+    links?: MediaLink[];
     publishedAt?: {
       raw?: string;
       isoDate?: string;

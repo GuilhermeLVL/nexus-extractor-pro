@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef, useMemo } from 'react';
-import { MediaItem, ViewMode, MediaType, ExtractorConfig } from '../types';
+import { MediaItem, ViewMode, MediaType, ExtractorConfig, RepostGroup } from '../types';
 import {
   Settings, X, Download, ExternalLink, SquareCheck,
   FileSpreadsheet, FileJson, Sparkles, SlidersHorizontal, RefreshCw, RotateCcw, LoaderCircle,
@@ -7,11 +7,21 @@ import {
   Table, Rows3, LayoutGrid, Activity, ShieldCheck,
   ChevronDown, ChevronsDown,
   Play, Search, ScanSearch, ArrowUpDown, Info, LocateFixed, Pencil,
-  CopyMinus, Ellipsis, MousePointerClick, PictureInPicture2, ImageOff
+  CopyMinus, Ellipsis, MousePointerClick, PictureInPicture2, ImageOff,
+  Link as LinkIcon
 } from 'lucide-react';
 import type Hls from 'hls.js';
-import { fingerprintImage, hammingDistanceHex } from '../utils/imageFingerprint';
+import { fingerprintImage } from '../utils/imageFingerprint';
 import { matchesMediaQuery, matchesTypeFilter, mediaKind, fileExtension } from '../utils/mediaSearch';
+import { groupMediaByAuthor, type AuthorGroup } from '../utils/authorIdentity';
+import { buildRepostGroups } from '../utils/repostClusters';
+import {
+  groupMediaByDestination,
+  countDestinationGroups,
+  destinationOf,
+  DESTINATION_GROUP_LABELS,
+  type DestinationGroup,
+} from '../utils/linkDestination';
 import { convertBlobToFormat, extensionForMime, isConvertibleModernFormat } from '../utils/imageConvert';
 import { toCsv } from '../utils/csvExport';
 import { hostTargetOrigin } from '../extension/hostMessaging';
@@ -345,6 +355,153 @@ const FeedVideoPlayer: React.FC<FeedVideoPlayerProps> = ({
   );
 };
 
+type GroupMode = 'none' | 'author' | 'destination' | 'reposts';
+
+/** Um bloco da grade/tabela: sem cabecalho (lista plana) ou com o cabecalho do seu agrupamento. */
+type MediaBlock = {
+  key: string;
+  items: MediaItem[];
+  header:
+    | null
+    | { kind: 'author'; group: AuthorGroup }
+    | { kind: 'no-author' }
+    | { kind: 'destination'; group: DestinationGroup }
+    | { kind: 'repost'; group: RepostGroup }
+    | { kind: 'no-repost' };
+};
+
+/** data-testid do cabecalho de cada tipo de bloco (usado pelos testes de ponta a ponta). */
+function blockTestId(header: NonNullable<MediaBlock['header']>): string {
+  if (header.kind === 'author') return 'author-group';
+  if (header.kind === 'no-author') return 'author-group-none';
+  if (header.kind === 'repost') return 'repost-group';
+  if (header.kind === 'no-repost') return 'repost-group-none';
+  return 'destination-group';
+}
+
+function blockLabel(header: NonNullable<MediaBlock['header']>): string {
+  if (header.kind === 'author') return header.group.label;
+  if (header.kind === 'no-author') return 'Sem autor identificado';
+  if (header.kind === 'repost') return `Mesma imagem, ${header.group.size} vezes`;
+  if (header.kind === 'no-repost') return 'Sem cópia nesta lista';
+  return header.group.kind === 'external' ? header.group.site : DESTINATION_GROUP_LABELS[header.group.kind];
+}
+
+/** Conteudo do cabecalho de um grupo; a grade e a tabela so mudam o invólucro. */
+const BlockHeaderContent: React.FC<{ block: MediaBlock }> = ({ block }) => {
+  const header = block.header;
+  if (!header) return null;
+  const label = blockLabel(header);
+  const count = <span className="text-xs text-neutral-500 shrink-0 ml-auto">{block.items.length} mídia(s)</span>;
+
+  if (header.kind === 'no-author' || header.kind === 'no-repost') {
+    return (
+      <>
+        <span className="text-xs font-semibold text-neutral-400 truncate">{label}</span>
+        {count}
+      </>
+    );
+  }
+
+  if (header.kind === 'repost') {
+    const group = header.group;
+    const earliest = group.copies.find((c) => c.isEarliest);
+    return (
+      <>
+        <CopyMinus className="w-3.5 h-3.5 text-zinc-300 shrink-0" aria-hidden="true" />
+        <span className="text-xs font-semibold text-neutral-100 truncate">{label}</span>
+        <span className="text-xs text-neutral-500 truncate">
+          {group.distinctAuthors > 0 ? `${group.distinctAuthors} autor(es)` : 'autor não identificado'}
+        </span>
+        <span
+          className="text-xs text-neutral-400 truncate"
+          title="Entre as mídias capturadas nesta lista. Não prova quem publicou primeiro na internet."
+        >
+          {earliest
+            ? `Mais antiga: ${earliest.authorName || 'autor não identificado'}`
+            : 'Não dá para saber quem postou primeiro'}
+        </span>
+        {count}
+      </>
+    );
+  }
+
+  if (header.kind === 'author') {
+    const group = header.group;
+    return (
+      <>
+        {group.avatar ? (
+          <img src={group.avatar} alt="" className="w-5 h-5 rounded-full object-cover border border-white/10 shrink-0" />
+        ) : (
+          <div className="w-5 h-5 rounded-full bg-neutral-800 border border-neutral-700 flex items-center justify-center text-neutral-300 text-xs font-bold shrink-0">
+            {(label || 'U').trim()[0] || 'U'}
+          </div>
+        )}
+        <span className="text-xs font-semibold text-neutral-100 truncate" title={label}>{label}</span>
+        {group.handle && <span className="text-xs text-neutral-500 font-mono truncate">{group.handle}</span>}
+        {count}
+        {group.profileUrl && (
+          <a
+            href={group.profileUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`Abrir perfil de ${label}`}
+            title={`Abrir perfil de ${label}`}
+            className="text-neutral-400 hover:text-white shrink-0"
+          >
+            <ExternalLink className="w-3 h-3" />
+          </a>
+        )}
+      </>
+    );
+  }
+
+  const group = header.group;
+  // Encurtador esconde o destino final; seguir o redirecionamento exigiria acessar a rede.
+  const hint = group.kind === 'shortener'
+    ? 'O destino final fica escondido pelo encurtador'
+    : group.kind === 'internal'
+      ? 'Links para outras páginas deste mesmo site'
+      : group.kind === 'none'
+        ? 'Mídias que não levam a lugar nenhum'
+        : `Mídias que levam a ${group.site}`;
+  return (
+    <>
+      <LinkIcon className={`w-3.5 h-3.5 shrink-0 ${group.kind === 'external' ? 'text-zinc-300' : 'text-neutral-500'}`} aria-hidden="true" />
+      <span
+        className={`text-xs font-semibold truncate ${group.kind === 'external' ? 'text-neutral-100 font-mono' : 'text-neutral-400'}`}
+        title={hint}
+      >
+        {label}
+      </span>
+      {group.trackedCount > 0 && (
+        <span
+          className="text-xs text-amber-300 shrink-0"
+          title="O link tem parâmetro de rastreamento (utm, fbclid...). Isso não prova que é anúncio."
+        >
+          {group.trackedCount} com rastreamento
+        </span>
+      )}
+      {count}
+    </>
+  );
+};
+
+/** Cabecalho de grupo na grade. */
+const GroupHeader: React.FC<{ block: MediaBlock }> = ({ block }) => {
+  if (!block.header) return null;
+  return (
+    <div
+      data-testid={blockTestId(block.header)}
+      role="group"
+      aria-label={`Mídias: ${blockLabel(block.header)}`}
+      className="flex items-center gap-2 mb-2 pb-1.5 border-b border-white/5"
+    >
+      <BlockHeaderContent block={block} />
+    </div>
+  );
+};
+
 export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
   mediaList: rawMediaList,
   isOpen,
@@ -365,6 +522,8 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
   viewSwitcher,
 }) => {
   const [viewMode, setViewMode] = useState<ViewMode>('gallery');
+  // Um agrupamento por vez: autor e destino juntos aninhariam grupos e nao cabem num painel de 640px.
+  const [groupMode, setGroupMode] = useState<GroupMode>('none');
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [isSearchOpen, setIsSearchOpen] = useState<boolean>(false);
   const [isSemanticSearchOn, setIsSemanticSearchOn] = useState<boolean>(false);
@@ -414,12 +573,17 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
   const [aiAnalysisById, setAiAnalysisById] = useState<Record<string, MediaItem['aiAnalysis']>>({});
   const [aiSourceById, setAiSourceById] = useState<Record<string, string>>({});
   const [aiError, setAiError] = useState<{ message: string; code?: string } | null>(null);
+  // Copias da mesma imagem, calculadas por "Encontrar repetidas" (derivado, nao capturado).
+  const [repostById, setRepostById] = useState<Map<number, RepostGroup>>(() => new Map());
   const mediaList = useMemo<MediaItem[]>(
     () =>
-      rawMediaList.map((m) =>
-        aiAnalysisById[m.id] ? { ...m, aiAnalysis: aiAnalysisById[m.id] } : m
-      ),
-    [rawMediaList, aiAnalysisById]
+      rawMediaList.map((m) => {
+        const analysis = aiAnalysisById[m.id];
+        const repost = repostById.get(m.id);
+        if (!analysis && !repost) return m;
+        return { ...m, ...(analysis ? { aiAnalysis: analysis } : {}), ...(repost ? { repostGroup: repost } : {}) };
+      }),
+    [rawMediaList, aiAnalysisById, repostById]
   );
   const activeAiAnalysis = activeAiMedia
     ? aiAnalysisById[activeAiMedia.id] ?? activeAiMedia.aiAnalysis
@@ -583,18 +747,19 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
     };
     await Promise.all(Array.from({ length: 4 }, worker));
 
-    const representatives: string[] = [];
-    for (const h of hashed) {
-      if (!representatives.some((rep) => 5 >= hammingDistanceHex(rep, h.pHash))) {
-        representatives.push(h.pHash);
-      }
-    }
-    const duplicates = hashed.length - representatives.length;
+    // Antes o resultado virava so um aviso com a contagem; agora cada copia fica marcada no card,
+    // com quem mais a publicou e qual copia e a mais antiga entre as capturadas.
+    const groups = buildRepostGroups(candidates, hashed);
+    setRepostById(groups);
+    const clusterCount = new Set(groups.values()).size;
+    const duplicates = groups.size - clusterCount;
     const unreadableNote = unreadable > 0 ? ` ${unreadable} não puderam ser lidas (o site bloqueou o acesso).` : '';
     setDedupNotification(
       hashed.length === 0
         ? `Nenhuma imagem pôde ser lida: o site bloqueou o acesso.${candidates.length > 0 ? ' Inicie o servidor Nexus e tente de novo.' : ''}`
-        : `${duplicates} imagem(ns) repetida(s) entre ${hashed.length} analisadas. Nada foi removido.${unreadableNote}`
+        : clusterCount === 0
+          ? `Nenhuma imagem repetida entre ${hashed.length} analisadas.${unreadableNote}`
+          : `${duplicates} cópia(s) de ${clusterCount} imagem(ns) entre ${hashed.length} analisadas, marcadas com "Repetida". Nada foi removido.${unreadableNote}`
     );
     setIsDeduplicating(false);
     setTimeout(() => setDedupNotification(null), 7000);
@@ -968,6 +1133,71 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
     (dominantHueFilter !== null ? 1 : 0) +
     (sortBy !== 'default' ? 1 : 0);
 
+  // Rastreabilidade por autor: a mesma pessoa costuma publicar varias vezes na mesma pagina.
+  const authorGrouping = useMemo(() => groupMediaByAuthor(filteredList), [filteredList]);
+  const authorCount = authorGrouping.groups.length;
+  // Para onde a pagina leva: o link que envolve cada midia, agrupado por site.
+  const destinationGroups = useMemo(() => groupMediaByDestination(filteredList), [filteredList]);
+  const destinationCount = countDestinationGroups(destinationGroups);
+
+  // Um agrupamento que ficou sem dados (filtro, nova varredura) volta a lista plana em vez de
+  // mostrar um unico grupo "sem autor"/"sem destino" com tudo dentro.
+  // Copias da mesma imagem na lista visivel, na ordem do primeiro item de cada conjunto.
+  const repostBlocks = useMemo(() => {
+    const byGroup = new Map<RepostGroup, MediaItem[]>();
+    const alone: MediaItem[] = [];
+    for (const item of filteredList) {
+      if (!item.repostGroup) {
+        alone.push(item);
+        continue;
+      }
+      const list = byGroup.get(item.repostGroup) || [];
+      list.push(item);
+      byGroup.set(item.repostGroup, list);
+    }
+    return { groups: [...byGroup.entries()], alone };
+  }, [filteredList]);
+  const repostCount = repostBlocks.groups.length;
+
+  const effectiveGroupMode: GroupMode =
+    groupMode === 'author' && authorCount > 0 ? 'author'
+      : groupMode === 'destination' && destinationCount > 0 ? 'destination'
+        : groupMode === 'reposts' && repostCount > 0 ? 'reposts'
+          : 'none';
+
+  /**
+   * Blocos da grade e da tabela. Desagrupado e um unico bloco com a lista inteira, entao a
+   * renderizacao do card nao muda. Invariante: a soma dos itens dos blocos = filteredList.length.
+   */
+  const galleryBlocks = useMemo((): MediaBlock[] => {
+    if (effectiveGroupMode === 'author') {
+      const blocks: MediaBlock[] = authorGrouping.groups.map((group) => ({
+        key: group.key,
+        items: group.items,
+        header: { kind: 'author', group },
+      }));
+      if (authorGrouping.ungrouped.length > 0) {
+        blocks.push({ key: 'sem-autor', items: authorGrouping.ungrouped, header: { kind: 'no-author' } });
+      }
+      return blocks;
+    }
+    if (effectiveGroupMode === 'destination') {
+      return destinationGroups.map((group) => ({ key: group.key, items: group.items, header: { kind: 'destination', group } }));
+    }
+    if (effectiveGroupMode === 'reposts') {
+      const blocks: MediaBlock[] = repostBlocks.groups.map(([group, items]) => ({
+        key: `repost-${items[0].id}`,
+        items,
+        header: { kind: 'repost', group },
+      }));
+      if (repostBlocks.alone.length > 0) {
+        blocks.push({ key: 'sem-copia', items: repostBlocks.alone, header: { kind: 'no-repost' } });
+      }
+      return blocks;
+    }
+    return [{ key: 'all', items: filteredList, header: null }];
+  }, [effectiveGroupMode, authorGrouping, destinationGroups, repostBlocks, filteredList]);
+
   // Busca nova: volta ao topo da area rolavel
   useEffect(() => {
     if (gridScrollRef.current) gridScrollRef.current.scrollTop = 0;
@@ -1215,8 +1445,27 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
   const handleExportCSV = () => {
     // Escapa aspas (RFC 4180) e neutraliza formulas (=, +, -, @) ao abrir no Excel/Sheets
     const csv = toCsv(
-      ['ID', 'Tipo', 'Largura', 'Altura', 'Alt', 'Titulo', 'URL', 'Pagina'],
-      filteredList.map((m) => [m.id, m.type, m.width, m.height, m.alt, m.titleFromPage ? '' : m.title, m.src, m.sourceUrl])
+      ['ID', 'Tipo', 'Largura', 'Altura', 'Alt', 'Titulo', 'URL', 'Pagina', 'Autor', 'Perfil do autor', 'Publicacao', 'Links', 'Destino'],
+      filteredList.map((m) => [
+        m.id,
+        m.type,
+        m.width,
+        m.height,
+        m.alt,
+        m.titleFromPage ? '' : m.title,
+        m.src,
+        m.sourceUrl,
+        m.contextualData?.author?.name || m.contextualData?.author?.handle || '',
+        m.contextualData?.author?.profileUrl || '',
+        m.postUrl || '',
+        (m.contextualData?.links || []).map((l) => `${l.label}: ${l.url}`).join(' | '),
+        (() => {
+          const d = destinationOf(m);
+          if (d.kind === 'none') return '';
+          const base = d.kind === 'external' ? d.site : `${DESTINATION_GROUP_LABELS[d.kind]} (${d.site})`;
+          return d.trackingParams.length ? `${base} [rastreamento: ${d.trackingParams.join(', ')}]` : base;
+        })(),
+      ])
     );
     const blob = new Blob(['﻿', csv], { type: 'text/csv;charset=utf-8;' });
     const url = URL.createObjectURL(blob);
@@ -1606,6 +1855,72 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
               {/* Filtra pelo formato; a verificacao real de pixels transparentes fica nos Detalhes da midia */}
               <span title="PNG, WebP, GIF e SVG podem ter transparência; os detalhes da mídia verificam os pixels">Com transparência</span>
             </button>
+
+            {/* Agrupar nao e filtro, nao esconde nada: nao entra em activeFiltersCount nem em
+                "Limpar filtros". Fica aqui porque o cabecalho e uma barra unica de 44px. */}
+            <div role="group" aria-label="Agrupar mídias" className="flex items-center gap-1">
+              <span className="text-xs font-bold text-zinc-500">Agrupar:</span>
+              {([
+                { mode: 'none', label: 'Nada', count: 0, testId: 'group-by-none', unavailable: '', hint: 'Lista na ordem escolhida, sem grupos' },
+                {
+                  mode: 'author', label: 'Autor', count: authorCount, testId: 'group-by-author',
+                  unavailable: 'Indisponível: nenhuma mídia desta lista tem autor identificado',
+                  hint: 'Reúne as mídias publicadas pela mesma pessoa',
+                },
+                {
+                  mode: 'destination', label: 'Destino', count: destinationCount, testId: 'group-by-destination',
+                  unavailable: 'Indisponível: nenhuma mídia desta lista é um link para outra página',
+                  hint: 'Reúne as mídias pelo site para onde levam quando clicadas',
+                },
+                {
+                  mode: 'reposts', label: 'Repetidas', count: repostCount, testId: 'group-by-reposts',
+                  unavailable: repostById.size === 0
+                    ? 'Indisponível: use "Encontrar repetidas" primeiro'
+                    : 'Indisponível: nenhuma imagem desta lista tem cópia',
+                  hint: 'Reúne as cópias da mesma imagem e mostra a mais antiga entre as capturadas',
+                },
+              ] as const).map((opt) => {
+                const disabled = opt.mode !== 'none' && opt.count === 0;
+                const active = effectiveGroupMode === opt.mode;
+                return (
+                  <button
+                    key={opt.mode}
+                    type="button"
+                    onClick={() => setGroupMode(opt.mode)}
+                    aria-pressed={active}
+                    data-testid={opt.testId}
+                    disabled={disabled}
+                    title={disabled ? opt.unavailable : opt.hint}
+                    className={`px-2.5 py-1 rounded-lg border text-xs font-semibold flex items-center gap-1.5 transition-colors ${
+                      disabled
+                        ? 'bg-zinc-900 border-white/5 text-zinc-600 cursor-not-allowed'
+                        : active
+                          ? 'bg-white text-black border-white shadow-xs cursor-pointer'
+                          : 'bg-zinc-900 border-white/5 text-zinc-400 hover:text-white cursor-pointer'
+                    }`}
+                  >
+                    <span>{opt.label}</span>
+                    {opt.count > 0 && <span className="font-mono">{opt.count}</span>}
+                  </button>
+                );
+              })}
+            </div>
+            {(() => {
+              const reasons = [
+                authorCount === 0 ? 'Autor: nenhuma mídia tem autor identificado' : '',
+                destinationCount === 0 ? 'Destino: nenhuma mídia é link para outra página' : '',
+                repostCount === 0
+                  ? repostById.size === 0
+                    ? 'Repetidas: use "Encontrar repetidas" primeiro'
+                    : 'Repetidas: nenhuma cópia nesta lista'
+                  : '',
+              ].filter(Boolean);
+              return reasons.length > 0 ? (
+                <span className="text-xs text-zinc-500 basis-full" data-testid="group-unavailable-reason">
+                  {reasons.join(' · ')}
+                </span>
+              ) : null;
+            })()}
           </div>
 
           <div className="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-white/5">
@@ -1838,6 +2153,9 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
                   ) : null}
                 </div>
               ) : (
+                galleryBlocks.map((block) => (
+                <div key={block.key} className={block.header ? 'mb-4' : ''}>
+                  <GroupHeader block={block} />
                 <div
                   style={{
                     display: 'grid',
@@ -1845,7 +2163,7 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
                     gap: '10px',
                   }}
                 >
-                  {filteredList.map((item) => {
+                  {block.items.map((item) => {
                     const isSelected = selectedIds.has(item.id);
                     const cardLabel = item.title || 'mídia';
                     return (
@@ -1955,6 +2273,26 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
                           />
                         </label>
 
+                        {/* Copias da mesma imagem na lista (depois de "Encontrar repetidas") */}
+                        {item.repostGroup && (
+                          <div
+                            data-testid="repost-badge"
+                            className="absolute bottom-8 left-1.5 z-10 flex items-center gap-1 pointer-events-none"
+                          >
+                            <span className="px-1.5 py-0.5 rounded-full bg-black/70 backdrop-blur-md border border-white/20 text-xs text-zinc-200">
+                              Repetida ({item.repostGroup.size})
+                            </span>
+                            {item.repostGroup.earliestId === item.id && (
+                              <span
+                                data-testid="repost-earliest"
+                                className="px-1.5 py-0.5 rounded-full bg-white text-black text-xs font-semibold"
+                              >
+                                Mais antiga
+                              </span>
+                            )}
+                          </div>
+                        )}
+
                         {/* Badge de Relevância Semântica */}
                         {isSemanticSearchOn && semanticScores.has(item.id) && (
                           <div className="absolute top-2 left-9 z-10 px-1.5 py-0.5 rounded-full bg-black/70 backdrop-blur-md border border-white/20 text-xs font-mono text-zinc-200 shadow-sm flex items-center gap-1 pointer-events-none">
@@ -2013,18 +2351,41 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
                             {item.contextualData?.isCommentAttachment && (
                               <span className="w-1.5 h-1.5 rounded-full bg-white/80 shrink-0 inline-block animate-pulse" title="Foto em comentário de resposta" />
                             )}
-                            {item.contextualData?.author?.name ? `@${item.contextualData.author.name.slice(0, 12)}` : (item.width && item.height ? `${item.width}×${item.height}` : (item.sourceDomain || item.type.toUpperCase()))}
+                            {/* Autor e dimensoes conviviam de forma excludente: capturar mais autores
+                                apagava as dimensoes de metade da grade. Agora aparecem os dois. */}
+                            {(() => {
+                              const author = item.contextualData?.author;
+                              // O "@" so entra com handle de verdade: "@Fulano da Silva" mentiria
+                              // sobre o que aquele texto e.
+                              const who = author?.handle
+                                ? (author.handle.startsWith('@') ? author.handle : `@${author.handle}`)
+                                : (author?.name || '');
+                              const dims = item.width && item.height ? `${item.width}×${item.height}` : '';
+                              if (who && dims) return `${who.slice(0, 14)} · ${dims}`;
+                              if (who) return who.slice(0, 18);
+                              return dims || item.sourceDomain || item.type.toUpperCase();
+                            })()}
                           </span>
-                          {item.type === 'video' && (
-                            <span className="text-white font-mono font-bold text-xs">
-                              {item.originTag === 'youtube_video' ? 'YouTube' : 'HD'}
-                            </span>
-                          )}
+                          <span className="flex items-center gap-1 shrink-0">
+                            {item.contextualData?.links?.length ? (
+                              <LinkIcon
+                                className="w-3 h-3 text-zinc-300"
+                                aria-label={`${item.contextualData.links.length} link(s) associados`}
+                              />
+                            ) : null}
+                            {item.type === 'video' && (
+                              <span className="text-white font-mono font-bold text-xs">
+                                {item.originTag === 'youtube_video' ? 'YouTube' : 'HD'}
+                              </span>
+                            )}
+                          </span>
                         </div>
                       </div>
                   );
                 })}
               </div>
+                </div>
+                ))
             )}
             </div>
         ) : viewMode === 'table' ? (
@@ -2041,17 +2402,30 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
                       </th>
                       <th className="p-3 w-16">Miniatura</th>
                       <th className="p-3">Título</th>
+                      <th className="p-3 w-32">Autor</th>
+                      <th className="p-3 w-14 text-center">Links</th>
                       <th className="p-3 w-20">Tipo</th>
                       <th className="p-3 w-24">Dimensões</th>
                       <th className="p-3 w-28 text-right">Ações</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-neutral-800/60 font-mono text-xs">
-                    {filteredList.map((item) => {
+                    {galleryBlocks.map((block) => (
+                    <React.Fragment key={block.key}>
+                    {block.header && (
+                      <tr data-testid={blockTestId(block.header)} className="bg-neutral-950/60">
+                        <td colSpan={8} className="px-3 py-1.5">
+                          <div className="flex items-center gap-2 font-sans">
+                            <BlockHeaderContent block={block} />
+                          </div>
+                        </td>
+                      </tr>
+                    )}
+                    {block.items.map((item) => {
                     const isSelected = selectedIds.has(item.id);
                     return (
-                      <tr 
-                        key={item.id} 
+                      <tr
+                        key={item.id}
                         className={`hover:bg-neutral-800/40 transition-colors cursor-pointer ${isSelected ? 'bg-zinc-950/30' : ''}`}
                         onClick={() => onOpenLightbox(item)}
                       >
@@ -2079,6 +2453,36 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
                         </td>
                         <td className="p-3 font-sans truncate max-w-xs text-neutral-200">
                           {item.title || item.alt || 'Mídia sem título'}
+                          {item.repostGroup && (
+                            <span className="block text-xs text-neutral-400">
+                              Repetida ({item.repostGroup.size}){item.repostGroup.earliestId === item.id ? ' · mais antiga' : ''}
+                            </span>
+                          )}
+                        </td>
+                        <td className="p-3 font-sans truncate text-neutral-300">
+                          {(() => {
+                            const author = item.contextualData?.author;
+                            const name = author?.name || author?.handle || '';
+                            if (!name) return <span className="text-neutral-600">—</span>;
+                            return author?.profileUrl ? (
+                              <a
+                                href={author.profileUrl}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                onClick={(e) => e.stopPropagation()}
+                                title={`Abrir perfil de ${name}`}
+                                className="hover:text-white hover:underline inline-flex items-center gap-1 truncate"
+                              >
+                                <span className="truncate">{name}</span>
+                                <ExternalLink className="w-2.5 h-2.5 shrink-0" />
+                              </a>
+                            ) : (
+                              <span className="truncate" title={name}>{name}</span>
+                            );
+                          })()}
+                        </td>
+                        <td className="p-3 text-center text-neutral-400">
+                          {item.contextualData?.links?.length || <span className="text-neutral-600">—</span>}
                         </td>
                         <td className="p-3">
                           <span className="px-2 py-0.5 rounded whitespace-nowrap bg-neutral-800 text-neutral-300 text-xs font-bold">
@@ -2130,6 +2534,8 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
                       </tr>
                     );
                   })}
+                    </React.Fragment>
+                    ))}
                 </tbody>
               </table>
             </div>
@@ -2244,7 +2650,9 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
                     )}
 
                     <a
-                      href={item.postUrl || item.videoUrl || item.src}
+                      // O link "self" e a ancora que envolve a midia na pagina: e para onde o
+                      // usuario iria se clicasse nela, entao vem antes do permalink deduzido.
+                      href={item.contextualData?.links?.find((l) => l.kind === 'self')?.url || item.postUrl || item.videoUrl || item.src}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="w-9 h-9 rounded-full bg-neutral-900/80 hover:bg-neutral-800 border border-neutral-700 text-neutral-300 flex items-center justify-center shadow-sm transition-transform hover:scale-105"
@@ -2258,10 +2666,21 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
                   {/* Bottom caption in feed */}
                   <div className="absolute bottom-4 inset-x-4 p-3 rounded-xl bg-neutral-900/90 backdrop-blur-md border border-neutral-800 flex items-center justify-between text-xs shadow-xl">
                     <div className="truncate max-w-[70%]">
+                      {/* A lista e uma coluna de tela cheia item a item: cabecalho de grupo nao
+                          tem onde viver aqui, entao o autor aparece na propria legenda. */}
                       <div className="flex items-center gap-2">
                         <span className="font-semibold text-neutral-100">Mídia {item.id + 1}</span>
                         <span className="text-neutral-500 text-xs">{typeLabel(item.type)}</span>
                         {item.width && <span className="text-neutral-500 text-xs">{item.width}x{item.height}</span>}
+                        {(item.contextualData?.author?.handle || item.contextualData?.author?.name) && (
+                          <span className="text-neutral-400 text-xs truncate">
+                            {item.contextualData.author.handle
+                              ? (item.contextualData.author.handle.startsWith('@')
+                                  ? item.contextualData.author.handle
+                                  : `@${item.contextualData.author.handle}`)
+                              : item.contextualData.author.name}
+                          </span>
+                        )}
                       </div>
                       <p className="text-neutral-400 text-xs truncate mt-0.5">{item.title || item.alt || 'Mídia sem título'}</p>
                     </div>

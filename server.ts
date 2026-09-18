@@ -19,6 +19,9 @@ import { synthesizeNexusDossierV2 } from "./src/services/dossier/dossierSynthesi
 import { sortWebAppearances } from "./src/services/dossier/dossierRankingService";
 import { SortCriteria, DossierV2Target, WebAppearance } from "./src/types/dossier";
 import { createGuardedFetch } from "./src/services/security/urlGuard";
+import { isScrapingAllowed } from "./src/services/security/robotsGuard";
+import { politeFetch } from "./src/services/security/politeScrapeFetch";
+import { extractSchemaOrgComments } from "./src/utils/schemaOrgComments";
 
 // .env.local tem prioridade (README orienta usar .env.local); .env continua aceito.
 dotenv.config({ path: [".env.local", ".env"] });
@@ -28,8 +31,10 @@ const GEMINI_MODEL = process.env.GEMINI_MODEL || "gemini-2.5-flash";
 const BROWSER_UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36";
 // Escuta so na maquina local por padrao: rotas que buscam URLs nao podem ficar expostas na rede
 const HOST = process.env.HOST || "127.0.0.1";
-// Toda URL vinda do cliente passa por aqui: bloqueia rede privada/loopback/metadados de nuvem (SSRF)
-const guardedFetch = createGuardedFetch(fetch);
+// Toda URL vinda do cliente passa por aqui: bloqueia rede privada/loopback/metadados de nuvem (SSRF).
+// Sem argumento: usa o fetch/Agent do proprio pacote undici (nao o fetch global do Node), exigido
+// pelo dispatcher pinado contra DNS rebinding (urlGuard.ts) — ver comentario no topo daquele arquivo.
+const guardedFetch = createGuardedFetch();
 const MAX_PROXY_BYTES = 50 * 1024 * 1024;
 
 // Helper: Detect media format from URL
@@ -451,10 +456,14 @@ ${text.slice(0, MAX_TEXT)}
     }
 
     try {
-      const resp = await fetchFn(targetUrl, {
-        headers: { "User-Agent": BROWSER_UA, Accept: "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8" },
-        signal: AbortSignal.timeout(7000),
-      });
+      const allowed = await isScrapingAllowed(targetUrl, BROWSER_UA, fetchFn);
+      if (!allowed) return failedSource(targetUrl, domain, "robots.txt do dominio desautoriza a raspagem deste caminho");
+
+      const resp = await politeFetch(
+        targetUrl,
+        { headers: { "User-Agent": BROWSER_UA, Accept: "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8" }, signal: AbortSignal.timeout(7000) },
+        { fetchImpl: fetchFn }
+      );
       if (!resp.ok) return failedSource(targetUrl, domain, `HTTP ${resp.status}`);
 
       const html = await resp.text();
@@ -470,16 +479,22 @@ ${text.slice(0, MAX_TEXT)}
         if (paragraphs.length >= 6) break;
       }
 
-      // Somente blocos marcados como comentario no HTML; paragrafos do artigo nao viram "comentarios".
-      const comments: any[] = [];
-      let cIdx = 1;
-      const quoteRe = /<(?:blockquote|li|div)\b[^>]*(?:class|id)=["'][^"']*(?:comment|reply|review)[^"']*["'][^>]*>([\s\S]*?)<\/(?:blockquote|li|div)>/gi;
-      for (const q of html.matchAll(quoteRe)) {
-        const cText = cleanHtmlTags(q[1]);
-        if (cText.length > 25 && cText.length < 500) {
-          comments.push({ id: `cmt-${cIdx++}`, author: "", text: cText, platform: domain });
+      // Comentarios: Schema.org JSON-LD primeiro (relatorio 02 §7), regex de classe CSS como
+      // fallback (paragrafos do artigo nao viram "comentarios" em nenhum dos dois caminhos).
+      let comments: any[] = [];
+      const schemaComments = extractSchemaOrgComments(html, 5);
+      if (schemaComments.length > 0) {
+        comments = schemaComments.map((c, i) => ({ id: `cmt-schema-${i + 1}`, author: c.author, text: c.text, platform: domain, upvotes: c.upvotes }));
+      } else {
+        let cIdx = 1;
+        const quoteRe = /<(?:blockquote|li|div)\b[^>]*(?:class|id)=["'][^"']*(?:comment|reply|review)[^"']*["'][^>]*>([\s\S]*?)<\/(?:blockquote|li|div)>/gi;
+        for (const q of html.matchAll(quoteRe)) {
+          const cText = cleanHtmlTags(q[1]);
+          if (cText.length > 25 && cText.length < 500) {
+            comments.push({ id: `cmt-${cIdx++}`, author: "", text: cText, platform: domain });
+          }
+          if (comments.length >= 5) break;
         }
-        if (comments.length >= 5) break;
       }
 
       return {

@@ -17,11 +17,14 @@ export interface PlatformExtractedData {
   platformName: string;
   title: string;
   author?: string;
+  /** Link do perfil do autor. Ate 2026-09 todo adaptador lia o TEXTO do autor e descartava o href. */
+  authorProfileUrl?: string;
   publishedAt?: string;
   content: string;
   cleanParagraphs: string[];
   headings: string[];
-  mediaUrls: Array<{ src: string; type: 'img' | 'video'; alt?: string }>;
+  /** `author`/`authorProfileUrl` por midia: no Facebook a autoria por post ja estava em escopo e era perdida. */
+  mediaUrls: Array<{ src: string; type: 'img' | 'video'; alt?: string; author?: string; authorProfileUrl?: string; postUrl?: string }>;
   links: Array<{ text: string; url: string }>;
 }
 
@@ -105,6 +108,7 @@ function extractTwitterData(doc: Document, url: string): PlatformExtractedData |
   const paragraphs: string[] = [];
   const mediaUrls: Array<{ src: string; type: 'img' | 'video'; alt?: string }> = [];
   let mainAuthor = '';
+  let mainAuthorProfileUrl = '';
   let mainDate = '';
   let mainTweetText = '';
 
@@ -112,6 +116,10 @@ function extractTwitterData(doc: Document, url: string): PlatformExtractedData |
     // Autor
     const userEl = tweet.querySelector('[data-testid="User-Name"]');
     const userText = (userEl?.textContent || '').replace(/\s+/g, ' ').trim();
+    if (idx === 0) {
+      const userLink = tweet.querySelector('[data-testid="User-Name"] a[href]') as HTMLAnchorElement | null;
+      mainAuthorProfileUrl = userLink?.href || '';
+    }
 
     // Texto do Tweet
     const textEl = tweet.querySelector('[data-testid="tweetText"]');
@@ -155,6 +163,7 @@ function extractTwitterData(doc: Document, url: string): PlatformExtractedData |
     platformName: 'X (Twitter)',
     title,
     author: mainAuthor || undefined,
+    authorProfileUrl: mainAuthorProfileUrl || undefined,
     publishedAt: mainDate || undefined,
     content: paragraphs.join('\n\n') || mainTweetText,
     cleanParagraphs: paragraphs.length > 0 ? paragraphs : [mainTweetText].filter(Boolean),
@@ -226,6 +235,7 @@ function extractYouTubeData(doc: Document, url: string): PlatformExtractedData |
     platformName: 'YouTube',
     title,
     author,
+    authorProfileUrl: (channelEl as HTMLAnchorElement)?.href || undefined,
     publishedAt: infoText || undefined,
     content: paragraphs.join('\n\n'),
     cleanParagraphs: paragraphs,
@@ -245,6 +255,8 @@ function extractRedditData(doc: Document, url: string): PlatformExtractedData | 
 
   const authorEl = doc.querySelector('a[href*="/user/"], [author]');
   const author = authorEl?.textContent?.trim() || undefined;
+  // O seletor ja era uma ancora e o href era jogado fora.
+  const authorProfileUrl = (authorEl as HTMLAnchorElement | null)?.href || undefined;
 
   const postBodyEl = doc.querySelector('div[slot="text-body"], .post-body, [data-click-id="text"]');
   const bodyText = postBodyEl?.textContent?.trim() || '';
@@ -282,6 +294,7 @@ function extractRedditData(doc: Document, url: string): PlatformExtractedData | 
     platformName: 'Reddit',
     title,
     author,
+    authorProfileUrl,
     content: paragraphs.join('\n\n'),
     cleanParagraphs: paragraphs,
     headings: [title, 'Principais Comentarios e Debates'],
@@ -310,6 +323,10 @@ function extractInstagramData(doc: Document, url: string): PlatformExtractedData
   // Autor
   const authorEl = doc.querySelector('header h2, header a, a[class*="username"]');
   const author = authorEl?.textContent?.trim() || undefined;
+  // So querySelector/href: os adaptadores ficam no subconjunto de DOM que o MockDOM dos testes
+  // (tests/real-platforms-pipeline.test.ts) implementa. `closest` quebraria esse harness.
+  const authorLink = doc.querySelector('header a[href], a[class*="username"]') as HTMLAnchorElement | null;
+  const authorProfileUrl = authorLink?.href || undefined;
 
   if (!caption && !author) {
     return null;
@@ -324,6 +341,7 @@ function extractInstagramData(doc: Document, url: string): PlatformExtractedData
     platformName: 'Instagram',
     title: author ? `Post do Instagram por ${author}` : (doc.title || '').trim(),
     author,
+    authorProfileUrl,
     content: paragraphs.join('\n\n'),
     cleanParagraphs: paragraphs,
     headings: ['Publicacao Instagram'],
@@ -376,14 +394,25 @@ function extractPinterestData(doc: Document, url: string): PlatformExtractedData
 function extractFacebookData(doc: Document, url: string): PlatformExtractedData | null {
   const feedPosts = Array.from(doc.querySelectorAll('[role="feed"] [role="article"], div[data-pagelet*="FeedUnit"], div[role="article"]'));
   const paragraphs: string[] = [];
-  const mediaUrls: Array<{ src: string; type: 'img' | 'video'; alt?: string }> = [];
+  const mediaUrls: PlatformExtractedData['mediaUrls'] = [];
   let mainAuthor = '';
+  let mainAuthorProfileUrl = '';
 
   // Procurar autores e textos de posts
   feedPosts.slice(0, 10).forEach((post, idx) => {
     const authorEl = post.querySelector('h2 strong, h3 strong, h4 strong, a[role="link"] strong');
     const authorText = authorEl?.textContent?.trim() || '';
-    if (idx === 0 && authorText) mainAuthor = authorText;
+    // A autoria por post ja estava aqui e era descartada: as midias iam para uma lista plana
+    // sem registrar de quem eram.
+    // So querySelector (sem closest): mesmo subconjunto de DOM que o MockDOM dos testes suporta.
+    const authorLink = post.querySelector('h2 a[href], h3 a[href], h4 a[href]') as HTMLAnchorElement | null;
+    const authorProfileUrl = authorLink?.href || '';
+    const postLink = post.querySelector('a[href*="/posts/"], a[href*="/photo"], a[href*="story_fbid"]') as HTMLAnchorElement | null;
+    const postUrl = postLink?.href || '';
+    if (idx === 0 && authorText) {
+      mainAuthor = authorText;
+      mainAuthorProfileUrl = authorProfileUrl;
+    }
 
     // Texto do post
     const textEls = post.querySelectorAll('div[dir="auto"]');
@@ -403,18 +432,19 @@ function extractFacebookData(doc: Document, url: string): PlatformExtractedData 
     post.querySelectorAll('img[src*="fbcdn.net"], img[src*="facebook.com"]').forEach((img) => {
       const src = (img as HTMLImageElement).src;
       if (src && !src.includes('avatar') && !src.includes('16x16') && !src.includes('32x32')) {
-        mediaUrls.push({ src, type: 'img', alt: img.getAttribute('alt') || 'Foto Facebook' });
+        mediaUrls.push({ src, type: 'img', alt: img.getAttribute('alt') || 'Foto Facebook', author: authorText || undefined, authorProfileUrl: authorProfileUrl || undefined, postUrl: postUrl || undefined });
       }
     });
 
     post.querySelectorAll('video').forEach((vid) => {
       const poster = vid.poster || '';
       const vSrc = vid.currentSrc || vid.src || '';
+      const attribution = { author: authorText || undefined, authorProfileUrl: authorProfileUrl || undefined, postUrl: postUrl || undefined };
       if (poster && !poster.startsWith('data:')) {
-        mediaUrls.push({ src: poster, type: 'img', alt: 'Miniatura de Video Facebook' });
+        mediaUrls.push({ src: poster, type: 'img', alt: 'Miniatura de Video Facebook', ...attribution });
       }
       if (vSrc && !vSrc.startsWith('blob:')) {
-        mediaUrls.push({ src: vSrc, type: 'video', alt: 'Video Facebook' });
+        mediaUrls.push({ src: vSrc, type: 'video', alt: 'Video Facebook', ...attribution });
       }
     });
   });
@@ -430,6 +460,7 @@ function extractFacebookData(doc: Document, url: string): PlatformExtractedData 
     platformName: 'Facebook',
     title,
     author: mainAuthor || undefined,
+    authorProfileUrl: mainAuthorProfileUrl || undefined,
     content: paragraphs.join('\n\n'),
     cleanParagraphs: paragraphs,
     headings: [title, 'Publicacoes'],
@@ -448,6 +479,7 @@ function extractPornhubData(doc: Document, url: string): PlatformExtractedData |
 
   const authorEl = doc.querySelector('.usernameWrap a, a.bolded, .userInfo a, .author a');
   const author = authorEl?.textContent?.trim() || undefined;
+  const authorProfileUrl = (authorEl as HTMLAnchorElement | null)?.href || undefined;
 
   const viewsEl = doc.querySelector('.views .count, .views');
   const views = viewsEl?.textContent?.trim() || '';
@@ -513,6 +545,7 @@ function extractPornhubData(doc: Document, url: string): PlatformExtractedData |
     platformName: 'Streaming Adulto',
     title,
     author,
+    authorProfileUrl,
     content: paragraphs.join('\n\n'),
     cleanParagraphs: paragraphs,
     headings: [title, 'Metadados e Tags'],

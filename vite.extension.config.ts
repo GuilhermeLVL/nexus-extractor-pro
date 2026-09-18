@@ -19,8 +19,20 @@ export default defineConfig({
     rollupOptions: {
       input: {
         dock: path.resolve(__dirname, 'src/extension/dock.html'),
+        // Entrada extra (nao HTML): so para expor os adapters de plataforma como chunk
+        // independente, carregavel via import() dinamico a partir de extension/content.js — que
+        // roda fora do grafo de modulos do dock.html. Faz content.js parar de manter uma copia
+        // manual da logica de extracao por site (relatorio 02 §2/item estrategico 1); ver
+        // extractHostPageForDossier em content.js, que usa isto com fallback para a logica local
+        // se o import falhar ou o site nao for reconhecido.
+        socialAndMediaPlatformAdapters: path.resolve(__dirname, 'src/services/capture/socialAndMediaPlatformAdapters.ts'),
       },
       output: {
+        // O entry point socialAndMediaPlatformAdapters e importado dinamicamente por
+        // extension/content.js, fora do grafo do Rollup — sem isso, o Rollup acha que os
+        // exports desse entry nao tem consumidor no build e renomeia (minifica) os nomes
+        // exportados, quebrando o import() por nome em content.js.
+        minifyInternalExports: false,
         // Entrada fixa (dock.html referencia assets/dock.js).
         entryFileNames: 'assets/[name].js',
         // Chunks de code-splitting (modais, hls.js, jszip...). Prefixo "chunk-" garante

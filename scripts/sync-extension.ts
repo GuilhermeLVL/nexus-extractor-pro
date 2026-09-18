@@ -59,6 +59,24 @@ if (fs.existsSync(ortAssetsDir)) {
 }
 
 // ---------------------------------------------------------------------------
+// 1c. WASM + worker do @contentauth/c2pa-web (verificacao de proveniencia C2PA no dossie)
+//
+// Mesmo motivo do onnxruntime-web acima: c2paVerification.ts monta as URLs desses dois
+// arquivos em runtime via chrome.runtime.getURL(), entao o Vite nao os detecta estaticamente.
+// ---------------------------------------------------------------------------
+const c2paPkgDir = path.join(rootDir, 'node_modules', '@contentauth', 'c2pa-web', 'dist');
+const c2paWasmSrc = path.join(c2paPkgDir, 'resources', 'c2pa_bg.wasm');
+const c2paWorkerSrc = path.join(c2paPkgDir, 'c2pa_worker.js');
+if (fs.existsSync(c2paWasmSrc) && fs.existsSync(c2paWorkerSrc)) {
+  fs.mkdirSync(assetsOutDir, { recursive: true });
+  fs.copyFileSync(c2paWasmSrc, path.join(assetsOutDir, 'c2pa_bg.wasm'));
+  fs.copyFileSync(c2paWorkerSrc, path.join(assetsOutDir, 'c2pa_worker.js'));
+  console.log('[sync-extension] c2pa_bg.wasm e c2pa_worker.js copiados para assets/.');
+} else {
+  console.warn('[sync-extension] AVISO: node_modules/@contentauth/c2pa-web/dist nao encontrado (rode npm install).');
+}
+
+// ---------------------------------------------------------------------------
 // 2. PNG encoder minimo
 // ---------------------------------------------------------------------------
 const CRC_TABLE: Uint32Array = (() => {
@@ -205,6 +223,7 @@ for (const size of [16, 48, 128]) {
 const required = [
   'manifest.json', 'background.js', 'content.js', 'jszip.min.js', 'styles.css',
   'popup.html', 'popup.js', 'dock.html', 'mediaUrlRules.js', 'videoControls.js', 'searchResultLinks.js',
+  'offscreen.html', 'offscreen.js',
   'assets/dock.js', 'assets/dock.css',
 ];
 const missing = required.filter((f) => !fs.existsSync(path.join(extensionDir, f)));

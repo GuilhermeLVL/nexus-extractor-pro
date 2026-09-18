@@ -21,6 +21,16 @@ async function initExtractor() {
     console.log('[Semantic Search] Inicializando modelo de embeddings (all-MiniLM-L6-v2)...');
     // q8 preserva a precisão do embedding melhor que q4 para modelos classe BERT/MiniLM,
     // com tamanho de download ainda pequeno.
+    //
+    // Testado como candidato de upgrade (relatorio 02 §5): Xenova/bge-small-en-v1.5 (mesma
+    // dimensao 384, MIT). Resultado de um teste comparativo real (10 pares query/legenda,
+    // rotulados manualmente relevante/irrelevante, mesmo cenario de uso desta funcao): os dois
+    // modelos acertaram a ordenacao relevante > irrelevante em 5/5 casos, mas o BGE produziu
+    // score MEDIO mais alto tanto para pares relevantes quanto irrelevantes (ex.: irrelevante
+    // ~0.54 vs ~0.29 do MiniLM) — separacao (gap) MENOR que o MiniLM neste teste, e acima do
+    // `minScore=0.2` hoje hardcoded em `searchMediaSemantically`, o que exigiria recalibrar o
+    // limiar antes de trocar (peculiaridade conhecida da familia BGE: cosine-sim roda numa
+    // escala mais alta). Sem ganho claro nesta amostra pequena: mantido o MiniLM por ora.
     featureExtractionPipeline = await pipeline('feature-extraction', 'Xenova/all-MiniLM-L6-v2', {
       dtype: 'q8'
     });

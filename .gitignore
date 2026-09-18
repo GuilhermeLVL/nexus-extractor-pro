@@ -7,3 +7,6 @@ coverage/
 .env*
 !.env.example
 audit/evidence/bench/cache/
+test-results/
+playwright-report/
+playwright/.cache/

@@ -6,6 +6,19 @@
  */
 
 import { DateConfidenceLevel } from "../../types/dossier";
+import { isScrapingAllowed } from "../security/robotsGuard";
+import { politeFetch, ScrapeRateLimitedError } from "../security/politeScrapeFetch";
+import { extractSchemaOrgComments } from "../../utils/schemaOrgComments";
+
+/**
+ * User-Agent de navegador desktop real, usado apenas no fallback HTML abaixo quando a fonte nao
+ * tem API propria (como a do Reddit, chamada com "NexusExtractorOSINT/2.0" acima). Paginas de
+ * noticia/blog frequentemente bloqueiam User-Agents de bot mesmo para leitura de metadados
+ * publicos (Schema.org/OpenGraph) que este scraper extrai — nao ha coleta de conteudo pago ou
+ * autenticado. Antes de cada requisicao, `isScrapingAllowed` confere o robots.txt do dominio.
+ */
+const FALLBACK_USER_AGENT =
+  "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36";
 
 export interface ForensicScrapedSource {
   url: string;
@@ -202,13 +215,33 @@ export async function scrapeForensicSource(
   }
 
   try {
-    const resp = await fetchFn(cleanUrl, {
-      headers: {
-        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",
-        Accept: "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+    const allowed = await isScrapingAllowed(cleanUrl, FALLBACK_USER_AGENT, fetchFn);
+    if (!allowed) {
+      return {
+        url: cleanUrl,
+        domain,
+        title: domain,
+        dateConfidence: "indeterminate",
+        httpStatus: 0,
+        mainTextExcerpt: "",
+        commentsCount: 0,
+        comments: [],
+        status: "failed",
+        error: "robots.txt do dominio desautoriza a raspagem deste caminho",
+      };
+    }
+
+    const resp = await politeFetch(
+      cleanUrl,
+      {
+        headers: {
+          "User-Agent": FALLBACK_USER_AGENT,
+          Accept: "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+        },
+        signal: AbortSignal.timeout(timeoutMs),
       },
-      signal: AbortSignal.timeout(timeoutMs),
-    });
+      { fetchImpl: fetchFn }
+    );
 
     const httpStatus = resp.status;
     const lastModHeader = resp.headers.get("last-modified") || undefined;
@@ -264,16 +297,29 @@ export async function scrapeForensicSource(
       if (paragraphs.length >= 8) break;
     }
 
-    // 5. Comentarios reais (somente se marcados com seletores especificos de comentario)
-    const comments: any[] = [];
-    let cIdx = 1;
-    const commentRegex = /<(?:blockquote|li|div)\b[^>]*(?:class|id)=["'][^"']*(?:comment-body|comment-text|user-review|reply-text)[^"']*["'][^>]*>([\s\S]*?)<\/(?:blockquote|li|div)>/gi;
-    for (const q of html.matchAll(commentRegex)) {
-      const cText = cleanHtml(q[1]);
-      if (cText.length > 25 && cText.length < 500) {
-        comments.push({ id: `cmt-${cIdx++}`, author: "usuario", text: cText, platform: domain });
+    // 5. Comentarios: primeiro Schema.org JSON-LD (Comment/DiscussionForumPosting), mais confiavel
+    // por nao depender de nome de classe CSS do site (relatorio 02 §7); regex de classe so entra
+    // quando o JSON-LD nao tiver nada.
+    let comments: any[] = [];
+    const schemaComments = extractSchemaOrgComments(html, 6);
+    if (schemaComments.length > 0) {
+      comments = schemaComments.map((c, i) => ({
+        id: `cmt-schema-${i + 1}`,
+        author: c.author,
+        text: c.text,
+        platform: domain,
+        upvotes: c.upvotes,
+      }));
+    } else {
+      let cIdx = 1;
+      const commentRegex = /<(?:blockquote|li|div)\b[^>]*(?:class|id)=["'][^"']*(?:comment-body|comment-text|user-review|reply-text)[^"']*["'][^>]*>([\s\S]*?)<\/(?:blockquote|li|div)>/gi;
+      for (const q of html.matchAll(commentRegex)) {
+        const cText = cleanHtml(q[1]);
+        if (cText.length > 25 && cText.length < 500) {
+          comments.push({ id: `cmt-${cIdx++}`, author: "usuario", text: cText, platform: domain });
+        }
+        if (comments.length >= 6) break;
       }
-      if (comments.length >= 6) break;
     }
 
     return {

@@ -22,7 +22,8 @@ O usuário extrai e investiga mídias numa página aberta: o dock vive num paine
 
 - **Raio:** `rounded-lg` para controles, `rounded-xl` para superfícies, `rounded-full` só para pílulas e indicadores.
 - **Cabeçalho:** o do dock tem uma única barra de até 44 px. Nenhum controle primário (busca, filtros, modo de visualização incluindo tabela, paleta de comandos, fechar) pode sumir por largura: abaixo de 560 px os rótulos viram só ícone.
-- **Camadas:** dropdown < sticky < lightbox (`z-[70]`) < inspector (`z-[75]`) < modal (`z-[80]`) < paleta (`z-[100]`) < toast. Não criar valores novos fora dessa escala.
+- **Camadas:** dropdown < sticky < inspector (`z-[75]`) < paleta (`z-[100]`) < toast. Não criar valores novos fora dessa escala.
+- **Modais de tela cheia/cartão** (Lightbox, editor de imagem unificado, ícones/favicon/logo) usam `<dialog>` nativo (`showModal()`, hook `useModalDialog`) em vez de z-index: o elemento ativo entra no *top layer* do navegador, sempre acima de qualquer stacking context — isso é o que resolveu a colisão de `z-[80]` entre múltiplos modais concorrentes. Não recriar esses modais como `<div className="fixed inset-0 z-[...]">`; usar `useModalDialog` (`src/hooks/useModalDialog.ts`).
 
 ## Acessibilidade
 

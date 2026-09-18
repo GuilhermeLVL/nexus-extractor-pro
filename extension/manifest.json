@@ -11,7 +11,9 @@
     "storage",
     "webRequest",
     "contextMenus",
-    "sidePanel"
+    "sidePanel",
+    "tabCapture",
+    "offscreen"
   ],
   "side_panel": {
     "default_path": "dock.html"

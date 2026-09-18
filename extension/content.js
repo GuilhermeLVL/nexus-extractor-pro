@@ -412,6 +412,103 @@
       }
     }
 
+    // --- Links associados a cada midia --------------------------------------------------
+    // Ate 2026-09 a ancora que envolve a imagem era descartada: uma <img> dentro de
+    // <a href="youtube.com/watch?v=..."> perdia esse link por completo. Estes helpers
+    // preservam os links sem deixar o payload crescer sem limite.
+    const MAX_LINKS_PER_ITEM = 5;
+    const MAX_CARD_LINKS = 3;
+    const JUNK_LINK_RE = /^(javascript:|mailto:|tel:|data:|blob:|about:|#|\s*$)/i;
+    const IMAGE_FILE_LINK_RE = /\.(jpe?g|png|webp|gif|avif|svg)(\?|#|$)/i;
+    const PAGE_URL_KEY = window.location.href.replace(/#.*$/, '').replace(/\/$/, '');
+
+    /** URL absoluta http(s), sem fragmento; '' quando o link nao leva a lugar nenhum. */
+    function normalizeLinkUrl(raw) {
+      if (!raw || JUNK_LINK_RE.test(String(raw).trim())) return '';
+      let abs;
+      try {
+        abs = new URL(toAbsolute(raw), window.location.href);
+      } catch {
+        return '';
+      }
+      if (abs.protocol !== 'http:' && abs.protocol !== 'https:') return '';
+      abs.hash = '';
+      const out = abs.href.replace(/\/$/, '');
+      if (!out || out === PAGE_URL_KEY) return '';
+      return out.length > 300 ? out.slice(0, 300) : out;
+    }
+
+    function linkLabelOf(anchor, url) {
+      const text = (anchor?.innerText || anchor?.getAttribute?.('aria-label') || anchor?.title || '')
+        .replace(/\s+/g, ' ')
+        .trim();
+      if (text) return text.slice(0, 60);
+      try {
+        return new URL(url).hostname.replace(/^www\./, '');
+      } catch {
+        return url.slice(0, 60);
+      }
+    }
+
+    /** Insere sem repetir. A ORDEM DE CHAMADA define a prioridade: self > post > profile > card. */
+    function pushLink(list, seen, url, label, kind) {
+      if (!url || seen.has(url) || list.length >= MAX_LINKS_PER_ITEM) return;
+      seen.add(url);
+      list.push({ url, label, kind });
+    }
+
+    // A parte cara do contexto (autor, comentarios, links e texto do cartao) e a mesma para todas
+    // as imagens do mesmo post: sem esta cache, uma pagina com 15 fotos de um autor recalcularia
+    // tudo 15 vezes.
+    const cardContextCache = new WeakMap();
+    const COMMENT_NODE_SEL = 'div[data-testid*="comment"], div[class*="comment"], li[class*="comment"]';
+    // querySelectorAll no documento inteiro por item e O(n^2) quando a midia nao esta num cartao.
+    let docCommentNodesCache = null;
+    function docCommentNodes() {
+      if (!docCommentNodesCache) docCommentNodesCache = document.querySelectorAll(COMMENT_NODE_SEL);
+      return docCommentNodesCache;
+    }
+
+    // Esquema JSON-LD da pagina: um unico parse por varredura, nunca por item.
+    let pageSchemaCache;
+    function readPageSchema() {
+      if (pageSchemaCache !== undefined) return pageSchemaCache;
+      pageSchemaCache = null;
+      try {
+        for (const script of document.querySelectorAll('script[type="application/ld+json"]')) {
+          let data;
+          try {
+            data = JSON.parse(script.textContent || 'null');
+          } catch {
+            continue;
+          }
+          const nodes = [].concat(data?.['@graph'] || data || []);
+          for (const node of nodes) {
+            if (!node || typeof node !== 'object') continue;
+            const types = [].concat(node['@type'] || []).join(' ');
+            if (!/Article|NewsArticle|BlogPosting|VideoObject|SocialMediaPosting/i.test(types)) continue;
+            const keywords = []
+              .concat(node.keywords || [])
+              .join(',')
+              .split(',')
+              .map((k) => String(k).trim())
+              .filter(Boolean)
+              .slice(0, 10);
+            pageSchemaCache = {
+              headline: String(node.headline || node.name || '').slice(0, 200) || undefined,
+              datePublished: node.datePublished || undefined,
+              publisher: node.publisher?.name || (typeof node.publisher === 'string' ? node.publisher : undefined),
+              keywords: keywords.length ? keywords : undefined,
+            };
+            return pageSchemaCache;
+          }
+        }
+      } catch {
+        pageSchemaCache = null;
+      }
+      return pageSchemaCache;
+    }
+
     // Helper to resolve the highest resolution source
     // URL parece imagem? Rejeita paginas, scripts, streams e hosts de rastreamento.
     // Antes: qualquer data-url/data-full virava "imagem" (muitas vezes o link do post) e quebrava no dock.
@@ -504,8 +601,190 @@
       return resolveImageSources(el).src;
     }
 
+    // Ancoras do autor, em dois niveis. "Papel": a pagina marca o elemento COMO autor (confiavel,
+    // mesmo com mencoes a outras pessoas no texto). "Caminho": so o formato do link sugere perfil
+    // (/user/, /@...), o que tambem pega mencoes — por isso so vale quando nao ha marcacao de papel.
+    const AUTHOR_ROLE_SEL = [
+      'a[data-testid="User-Name"]',
+      '[data-testid="User-Name"] a[href]',
+      'a[rel="author"]',
+      'a[class*="author"]',
+      'a[class*="username"]',
+      'a[class*="userName"]',
+      'a[class*="user-name"]',
+    ].join(', ');
+    const AUTHOR_PATH_SEL = [
+      'a[href*="/user/"]',
+      'a[href*="/users/"]',
+      'a[href^="/u/"]',
+      'a[href*="/@"]',
+      'a[href^="/in/"]',
+      'a[href*="/channel/"]',
+      'a[href*="/profile.php"]',
+    ].join(', ');
+    // Sem `[class*="user"]` puro: casava por substring com qualquer classe contendo "user". No
+    // YouTube pegava o tooltip de velocidade do player (`ytp-speedmaster-user-edu`, texto "2x") e
+    // o agrupamento afirmava que 13 miniaturas eram "da mesma pessoa" (verificado em 2026-09-17).
+    const AUTHOR_TEXT_SEL = '[data-testid="User-Name"], [rel="author"], span[class*="author"], [class*="username"], [class*="userName"], [class*="user-name"], [class*="user_name"]';
+
+    /**
+     * Texto de interface nao e nome de pessoa: velocidade ("2x"), duracao ("10:32"), contadores.
+     * Um autor falso e pior que nenhum: vira grupo de rastreabilidade inventado.
+     */
+    function isPlausibleAuthorName(name) {
+      const t = (name || '').trim();
+      if (t.length < 2 || t.length > 80) return false;
+      if (/^\d+(\.\d+)?\s*[x×]$/i.test(t)) return false;
+      if (/^\d{1,2}:\d{2}(:\d{2})?$/.test(t)) return false;
+      if (/^[\d\s.,:%+\-]+$/.test(t)) return false;
+      return true;
+    }
+    const POST_LINK_SEL = 'a[href*="/status/"], a[href*="/p/"], a[href*="/reel/"], a[href*="/comments/"], a[href*="/posts/"], a[href*="/photo/"], a[href*="/video/"], a[href*="watch?v="], a[href*="/shorts/"]';
+    const CARD_SEL = 'article, [role="article"], div[data-testid*="tweet"], div[data-testid*="post"], div[class*="Post"], div[class*="entry"], div[class*="card"]';
+
+    /**
+     * Autores distintos dentro de um no (ate 2: so importa se e 0, 1 ou "varios"). Usa o nivel
+     * mais forte disponivel: papel, depois caminho, depois texto.
+     */
+    const authorIdentityCache = new WeakMap();
+    function authorIdentities(node) {
+      const cached = authorIdentityCache.get(node);
+      if (cached) return cached;
+      const ids = new Set();
+      const collectAnchors = (sel) => {
+        for (const a of node.querySelectorAll(sel)) {
+          const u = normalizeLinkUrl(a.getAttribute('href') || a.href);
+          if (u) ids.add(`u:${u}`);
+          if (ids.size > 1) return;
+        }
+      };
+      collectAnchors(AUTHOR_ROLE_SEL);
+      if (ids.size === 0) collectAnchors(AUTHOR_PATH_SEL);
+      if (ids.size === 0) {
+        for (const t of node.querySelectorAll(AUTHOR_TEXT_SEL)) {
+          const txt = (t.innerText || '').split('\n')[0].trim();
+          if (isPlausibleAuthorName(txt)) ids.add(`t:${txt.toLowerCase()}`);
+          if (ids.size > 1) break;
+        }
+      }
+      authorIdentityCache.set(node, ids);
+      return ids;
+    }
+
+    /**
+     * O cartao de UMA publicacao. `closest(CARD_SEL)` casa por substring de classe e as vezes
+     * devolve um conteiner com varias publicacoes: no YouTube, o player inteiro (classes ytp-cards-*)
+     * com as 13 sugestoes do fim do video, de canais diferentes. Tratar isso como um post dava a todas
+     * o primeiro autor achado — e o agrupamento dizia que eram "da mesma pessoa" (verificado ao vivo
+     * em 2026-09-17). Regra: post tem um autor. Com varios, procura entre a midia e o conteiner o
+     * menor ancestral com exatamente um; sem ele, a midia fica sem cartao (sem autor), nunca com o
+     * autor de outra.
+     */
+    function resolvePostCard(el) {
+      const card = el.closest(CARD_SEL);
+      if (!card) return null;
+      if (authorIdentities(card).size <= 1) return card;
+      let node = el.parentElement;
+      while (node && node !== card) {
+        const n = authorIdentities(node).size;
+        if (n === 1) return node;
+        if (n > 1) return null;
+        node = node.parentElement;
+      }
+      return null;
+    }
+
+    /** Parte cara e compartilhada do contexto: vale por cartao, nao por midia. */
+    function resolveCardContext(card) {
+      const cached = cardContextCache.get(card);
+      if (cached) return cached;
+
+      let author = null;
+      let publishedAt = null;
+      let postUrl = '';
+      let caption = '';
+
+      // Papel antes de caminho: querySelector com os dois juntos devolveria o primeiro em ordem de
+      // documento, e uma mencao a outra pessoa no texto poderia vencer o autor real.
+      const authorAnchor = card.querySelector(AUTHOR_ROLE_SEL) || card.querySelector(AUTHOR_PATH_SEL);
+      const authorEl = authorAnchor
+        || Array.from(card.querySelectorAll(AUTHOR_TEXT_SEL)).find((t) => isPlausibleAuthorName((t.innerText || '').split('\n')[0]));
+      if (authorEl) {
+        const lines = (authorEl.innerText || '').split('\n').map((s) => s.trim()).filter(Boolean);
+        const rawName = lines[0] || '';
+        const name = isPlausibleAuthorName(rawName) ? rawName : '';
+        const handle = lines.find((l) => l.startsWith('@') && isPlausibleAuthorName(l)) || '';
+        // A ancora pode ser o proprio elemento, uma ancestral, ou uma interna (o nome costuma
+        // estar num <span> dentro do <a>).
+        const anchor = authorAnchor || authorEl.closest('a[href]') || authorEl.querySelector('a[href]');
+        const profileUrl = anchor ? normalizeLinkUrl(anchor.getAttribute('href') || anchor.href) : '';
+        const avatarImg = (anchor && anchor.querySelector('img'))
+          || card.querySelector('img[alt*="avatar"], img[class*="avatar"], img[src*="profile_images"]');
+        // Sem nome, handle nem perfil nao ha autor: o antigo fallback literal "Autor" criava uma
+        // pessoa fantasma que juntaria midias de gente diferente no mesmo grupo.
+        if (name || handle || profileUrl) {
+          author = { name: name || handle || '', handle, avatar: avatarImg ? avatarImg.src : '', profileUrl };
+        }
+      }
+
+      const timeEl = card.querySelector('time[datetime], [class*="time"], [class*="date"]');
+      if (timeEl) {
+        publishedAt = {
+          raw: timeEl.innerText?.trim() || '',
+          isoDate: timeEl.getAttribute('datetime') || '',
+        };
+      }
+
+      // Em X, Mastodon e Facebook o permalink e a ancora que envolve o horario da publicacao.
+      const timeAnchor = timeEl ? timeEl.closest('a[href]') : null;
+      const postLink = card.querySelector(POST_LINK_SEL);
+      postUrl = normalizeLinkUrl(timeAnchor?.getAttribute('href') || timeAnchor?.href || postLink?.getAttribute('href') || postLink?.href || '');
+
+      const textEl = card.querySelector('[data-testid="tweetText"], [class*="caption"], [class*="content"], [class*="post-body"], p');
+      if (textEl) caption = textEl.innerText?.trim() || '';
+
+      const cardText = (card.innerText || '').replace(/\s+/g, ' ').trim();
+      let surroundingText = '';
+      if (cardText) {
+        const flatCaption = caption ? caption.replace(/\s+/g, ' ').trim() : '';
+        const rest = flatCaption ? cardText.replace(flatCaption, ' ').replace(/\s+/g, ' ').trim() : cardText;
+        surroundingText = rest.slice(0, 300);
+      }
+
+      const cardLinks = [];
+      for (const anchor of card.querySelectorAll('a[href]')) {
+        if (cardLinks.length >= MAX_CARD_LINKS) break;
+        const url = normalizeLinkUrl(anchor.getAttribute('href') || anchor.href);
+        if (!url || url === postUrl || url === author?.profileUrl) continue;
+        const label = linkLabelOf(anchor, url);
+        if (label.length < 2) continue; // ancora so de icone
+        if (cardLinks.some((l) => l.url === url)) continue;
+        cardLinks.push({ url, label, kind: 'card' });
+      }
+
+      const commentNodes = card.querySelectorAll(COMMENT_NODE_SEL);
+      const commentsSample = collectCommentsSample(commentNodes);
+
+      const context = { author, publishedAt, postUrl, caption, surroundingText, cardLinks, commentsCount: commentNodes.length, commentsSample };
+      cardContextCache.set(card, context);
+      return context;
+    }
+
+    function collectCommentsSample(commentNodes) {
+      const commentsSample = [];
+      for (let i = 0; i < Math.min(commentNodes.length, 3); i++) {
+        const cNode = commentNodes[i];
+        const cAuthor = cNode.querySelector('[class*="author"], [class*="user"]')?.innerText?.trim() || 'Usuário';
+        const cText = cNode.querySelector('p, [class*="text"], [class*="body"]')?.innerText?.trim() || '';
+        if (cText && cText.length > 3) {
+          commentsSample.push({ id: `comment-${i}`, author: cAuthor, text: cText.slice(0, 140) });
+        }
+      }
+      return commentsSample;
+    }
+
     // Helper to extract rich contextual metadata surrounding any media element in the DOM
-    function resolveElementContext(el) {
+    function resolveElementContext(el, opts = {}) {
       if (!el) return null;
       try {
         const alt = el.alt || el.getAttribute('alt') || '';
@@ -528,53 +807,45 @@
           depth++;
         }
 
-        // 3. Social / Card container
-        const card = el.closest('article, [role="article"], div[data-testid*="tweet"], div[data-testid*="post"], div[class*="Post"], div[class*="entry"], div[class*="card"]');
-        let author = null;
-        let caption = figcaption || '';
-        let publishedAt = null;
-        let postUrl = '';
-
-        if (card) {
-          // Author
-          const authorEl = card.querySelector('[data-testid="User-Name"], [rel="author"], a[class*="author"], span[class*="author"], [class*="user"], [class*="username"]');
-          if (authorEl) {
-            const lines = (authorEl.innerText || '').split('\n').map((s) => s.trim()).filter(Boolean);
-            const name = lines[0] || 'Autor';
-            const handle = lines.find((l) => l.startsWith('@')) || '';
-            const avatarImg = card.querySelector('img[alt*="avatar"], img[class*="avatar"], img[src*="profile_images"]');
-            author = {
-              name,
-              handle,
-              avatar: avatarImg ? avatarImg.src : '',
-            };
-          }
-
-          // Timestamp
-          const timeEl = card.querySelector('time[datetime], [class*="time"], [class*="date"]');
-          if (timeEl) {
-            publishedAt = {
-              raw: timeEl.innerText?.trim() || '',
-              isoDate: timeEl.getAttribute('datetime') || '',
-            };
-          }
-
-          // Caption / Post Body
-          if (!caption) {
-            const textEl = card.querySelector('[data-testid="tweetText"], [class*="caption"], [class*="content"], [class*="post-body"], p');
-            if (textEl) {
-              caption = textEl.innerText?.trim() || '';
-            }
-          }
-
-          // Post Permalink
-          const postLink = card.querySelector('a[href*="/status/"], a[href*="/p/"], a[href*="/reel/"], a[href*="/comments/"]');
-          if (postLink && postLink.href) {
-            postUrl = toAbsolute(postLink.href);
+        // 3. A ancora que envolve a propria midia: e o link que o usuario clicaria na pagina
+        // (o caso "esta imagem e, na verdade, um link para o YouTube").
+        const links = [];
+        const seenLinks = new Set();
+        const selfAnchor = el.closest('a[href]');
+        if (selfAnchor) {
+          const selfUrl = normalizeLinkUrl(selfAnchor.getAttribute('href') || selfAnchor.href);
+          // Link para o arquivo de imagem em si e ampliacao de galeria, nao informacao nova:
+          // resolveImageSources ja o aproveita como src de maior resolucao.
+          if (selfUrl && !IMAGE_FILE_LINK_RE.test(selfUrl) && selfUrl !== opts.selfUrl) {
+            pushLink(links, seenLinks, selfUrl, linkLabelOf(selfAnchor, selfUrl), 'self');
           }
         }
 
-        // 4. Check if image is an attachment inside a comment/reply
+        // 4. O cartao da publicacao desta midia (nunca um conteiner com varios autores).
+        const card = resolvePostCard(el);
+        const cardCtx = card ? resolveCardContext(card) : null;
+        const author = cardCtx?.author || null;
+        let caption = figcaption || cardCtx?.caption || '';
+        const publishedAt = cardCtx?.publishedAt || null;
+        const postUrl = cardCtx?.postUrl || '';
+        let surroundingText = cardCtx?.surroundingText || '';
+
+        if (cardCtx) {
+          pushLink(links, seenLinks, postUrl, 'Publicação original', 'post');
+          if (author?.profileUrl) {
+            pushLink(links, seenLinks, author.profileUrl, author.name || author.handle || 'Perfil do autor', 'profile');
+          }
+          for (const cardLink of cardCtx.cardLinks) {
+            pushLink(links, seenLinks, cardLink.url, cardLink.label, 'card');
+          }
+        } else {
+          // Blog, noticia e galeria nao tem cartao: ate 2026-09 essas paginas ficavam sem contexto.
+          const block = el.closest('figure, section, article, main, li, div');
+          const blockText = (block?.innerText || '').replace(/\s+/g, ' ').trim();
+          if (blockText.length > 10) surroundingText = blockText.slice(0, 300);
+        }
+
+        // 5. Check if image is an attachment inside a comment/reply
         const commentContainer = el.closest('div[data-testid*="comment"], div[class*="comment"], li[class*="comment"], div[class*="reply"]');
         const isCommentAttachment = Boolean(commentContainer);
         let parentCommentText = '';
@@ -583,28 +854,19 @@
           parentCommentText = commentP?.innerText?.trim() || '';
         }
 
-        // 5. Sample comments on the page/post
-        const commentsSample = [];
-        const commentNodes = (card || document).querySelectorAll('div[data-testid*="comment"], div[class*="comment"], li[class*="comment"]');
-        for (let i = 0; i < Math.min(commentNodes.length, 3); i++) {
-          const cNode = commentNodes[i];
-          const cAuthor = cNode.querySelector('[class*="author"], [class*="user"]')?.innerText?.trim() || 'Usuário';
-          const cText = cNode.querySelector('p, [class*="text"], [class*="body"]')?.innerText?.trim() || '';
-          if (cText && cText.length > 3) {
-            commentsSample.push({
-              id: `comment-${i}`,
-              author: cAuthor,
-              text: cText.slice(0, 140),
-            });
-          }
-        }
+        // 6. Sample comments on the page/post
+        const commentsCount = cardCtx ? cardCtx.commentsCount : docCommentNodes().length;
+        const commentsSample = cardCtx ? cardCtx.commentsSample : collectCommentsSample(docCommentNodes());
 
         return {
           author,
           caption: caption || headingText || alt || title,
           publishedAt,
           nearbyHeadings: headingText ? [headingText] : [],
-          commentsCount: commentNodes.length,
+          surroundingText: surroundingText || undefined,
+          structuredSchema: readPageSchema() || undefined,
+          links: links.length ? links : undefined,
+          commentsCount,
           commentsSample,
           isCommentAttachment,
           parentCommentText,
@@ -652,7 +914,7 @@
       }
       const elementId = img.getAttribute('data-nexus-id');
 
-      const context = resolveElementContext(img);
+      const context = resolveElementContext(img, { selfUrl: src });
       const isGif = src.includes('.gif') || src.toLowerCase().endsWith('.gif');
       const item = {
         id: idCounter++,
@@ -670,12 +932,16 @@
         height: h || undefined,
         elementId,
         originTag: 'img',
-        postUrl: context?.parentPostUrl || '',
+        // Sem cartao (blog, galeria), a ancora que envolve a imagem e o permalink mais honesto.
+        postUrl: context?.parentPostUrl || context?.links?.find((l) => l.kind === 'self')?.url || '',
         sourceDomain: window.location.hostname,
         sourceUrl: window.location.href,
         sourceTitle: document.title,
         contextualData: context,
       };
+      // Limitacao conhecida: a cache e chaveada por src, entao a MESMA imagem em dois posts guarda
+      // so o contexto do primeiro. Irrelevante para o caso comum (posts com imagens diferentes) e
+      // ate desejavel para avatar repetido; registrar um array de ocorrencias seria inventar dado.
       mediaCache.set(src, item);
       newItems.push(item);
     });
@@ -719,6 +985,7 @@
             height: h,
             elementId,
             originTag: 'canvas',
+            contextualData: resolveElementContext(cv, { selfUrl: '' }),
           };
           mediaCache.set(dataUrl, item);
           newItems.push(item);
@@ -799,6 +1066,51 @@
       return { postUrl, posterImg };
     }
 
+    /**
+     * Contexto do YouTube: o canal esta na pagina (player) ou no cartao do feed, mas ate 2026-09
+     * nome e link do canal eram ignorados nos dois casos.
+     * @param {ParentNode} root player (document) ou o cartao do video
+     * @param {string} watchUrl URL do video, que e o link da propria midia
+     */
+    function youTubeOwnerContext(root, watchUrl) {
+      try {
+        // Nome e link em buscas separadas: o primeiro <a> do dono costuma ser o do avatar, que nao
+        // tem texto (verificado ao vivo: o perfil vinha, mas o nome do canal saia vazio).
+        const nameEl = root.querySelector('#owner #channel-name a, ytd-channel-name a, #channel-name #text a, #channel-name a, ytd-channel-name #text');
+        const channelName = (nameEl?.innerText || nameEl?.textContent || '').trim();
+        const linkEl = (nameEl && nameEl.getAttribute && nameEl.getAttribute('href'))
+          ? nameEl
+          : root.querySelector('ytd-video-owner-renderer a[href], ytd-channel-name a[href], a[href^="/@"], a[href*="/channel/"]');
+        const profileUrl = linkEl ? normalizeLinkUrl(linkEl.getAttribute('href') || linkEl.href) : '';
+        const avatarImg = root.querySelector('#owner img, ytd-video-owner-renderer img, yt-img-shadow img');
+        const descEl = root.querySelector('#description-inline-expander, #description');
+        const caption = descEl?.innerText?.replace(/\s+/g, ' ').trim().slice(0, 300) || '';
+
+        const links = [];
+        const seen = new Set();
+        pushLink(links, seen, normalizeLinkUrl(watchUrl), 'Assistir no YouTube', 'self');
+        if (profileUrl) pushLink(links, seen, profileUrl, channelName || 'Canal', 'profile');
+
+        if (!channelName && !profileUrl && !caption) return null;
+        return {
+          author: channelName || profileUrl
+            ? { name: channelName, handle: '', avatar: avatarImg?.src || '', profileUrl }
+            : null,
+          caption,
+          nearbyHeadings: [],
+          links: links.length ? links : undefined,
+          structuredSchema: readPageSchema() || undefined,
+          commentsCount: 0,
+          commentsSample: [],
+          isCommentAttachment: false,
+          parentCommentText: '',
+          parentPostUrl: normalizeLinkUrl(watchUrl),
+        };
+      } catch {
+        return null;
+      }
+    }
+
     // C. Scan <video> elements & YouTube Cards
     const isYouTube = matchesHost(window.location.hostname, 'youtube.com');
     const currentScrollY = Math.round(window.scrollY || document.documentElement.scrollTop || 0);
@@ -834,9 +1146,22 @@
               scrollOffset: currentScrollY,
               originTag: 'youtube_video',
               isProtectedStream: true,
+              contextualData: youTubeOwnerContext(document, ytWatchUrl),
             };
             mediaCache.set(ytThumb, ytItem);
             newItems.push(ytItem);
+          } else {
+            // O YouTube renderiza o bloco do canal depois do player: se a primeira varredura veio
+            // cedo, o item ficava para sempre sem autor (visto ao vivo: "jawed" numa rodada, nada
+            // na outra). Completa o item em cache assim que o canal aparece, como a miniatura lazy.
+            const existing = mediaCache.get(ytThumb);
+            if (existing && !existing.contextualData?.author) {
+              const ctx = youTubeOwnerContext(document, ytWatchUrl);
+              if (ctx?.author) {
+                existing.contextualData = ctx;
+                postToDock('NEXUS_UPDATE_MEDIA_CONTEXT', { id: existing.id, contextualData: ctx, postUrl: existing.postUrl });
+              }
+            }
           }
         }
       } catch {}
@@ -867,12 +1192,15 @@
           }
           const elementId = card.getAttribute('data-nexus-id');
 
+          const cardWatchUrl = `https://www.youtube.com/watch?v=${vId}`;
           const cardItem = {
-            id: idCounter,
+            // Era `id: idCounter` sem incrementar: o proximo item recebia o mesmo id, e o dock
+            // usa o id como chave de React e de selecao (dois cards marcavam juntos).
+            id: idCounter++,
             src: thumb,
             thumbSrc: thumb,
-            videoUrl: `https://www.youtube.com/watch?v=${vId}`,
-            postUrl: `https://www.youtube.com/watch?v=${vId}`,
+            videoUrl: cardWatchUrl,
+            postUrl: cardWatchUrl,
             type: 'video',
             title: titleText,
             alt: titleText,
@@ -882,6 +1210,7 @@
             scrollOffset: currentScrollY,
             originTag: 'youtube_video',
             isProtectedStream: true,
+            contextualData: youTubeOwnerContext(card, cardWatchUrl),
           };
           mediaCache.set(thumb, cardItem);
           newItems.push(cardItem);
@@ -964,6 +1293,7 @@
           scrollOffset: currentScrollY,
           originTag: isProtected ? 'social_protected_video' : 'video',
           isProtectedStream: isProtected,
+          contextualData: resolveElementContext(vid, { selfUrl: finalSrc }),
         };
 
         // If thumbnail is still buffering, attach a one-time hook to update the existing item's thumb
@@ -1021,6 +1351,7 @@
             height: h,
             elementId,
             originTag: 'background',
+            contextualData: resolveElementContext(el, { selfUrl: src }),
           };
           mediaCache.set(src, item);
           newItems.push(item);
@@ -1052,6 +1383,7 @@
         height: h,
         elementId: el.getAttribute('data-nexus-id'),
         originTag: 'svg-image',
+        contextualData: resolveElementContext(el, { selfUrl: src }),
         sourceDomain: window.location.hostname,
         sourceUrl: window.location.href,
         sourceTitle: document.title,
@@ -1079,6 +1411,8 @@
             height: 720,
             elementId: link.getAttribute('data-nexus-id'),
             originTag: 'a',
+            // selfUrl = abs: o proprio arquivo de video nao deve virar "link associado".
+            contextualData: resolveElementContext(link, { selfUrl: abs }),
           };
           mediaCache.set(abs, item);
           newItems.push(item);
@@ -1113,6 +1447,15 @@
         });
       }
     });
+
+    // Origem em todos os itens: so <img> e SVG a preenchiam. Sem ela, "Destino" tratava os videos do
+    // YouTube na propria pagina do YouTube como link externo (visto ao vivo: 17 de 28), e a chave de
+    // autor por handle/nome perdia o site que a escopa.
+    for (const item of newItems) {
+      if (!item.sourceUrl) item.sourceUrl = window.location.href;
+      if (!item.sourceDomain) item.sourceDomain = window.location.hostname;
+      if (!item.sourceTitle) item.sourceTitle = document.title;
+    }
 
     // Subframe: envia itens novos ao frame principal (o background repassa ao frame 0)
     if (!IS_TOP) {
@@ -1933,12 +2276,13 @@
   }
 
   // 12b. Extrator de Alta Precisao para Dossie Investigativo no Contexto da Pagina Host
-  function extractHostPageForDossier(method = 'main-content', customSelectionText = '') {
+  async function extractHostPageForDossier(method = 'main-content', customSelectionText = '') {
     try {
       const currentUrl = window.location.href;
       const hostname = window.location.hostname.toLowerCase();
       let title = document.title || 'Pagina sem titulo';
       let author = '';
+      let authorProfileUrl = '';
       let publishedAt = '';
       let cleanParagraphs = [];
       let headings = [];
@@ -1952,11 +2296,46 @@
           cleanParagraphs = selText.split('\n\n').map(p => p.trim()).filter(p => p.length > 10);
         }
       } else {
-        // 2. Extracao especializada por plataforma real
-        // SINCRONIA: estes ramos espelham src/services/capture/socialAndMediaPlatformAdapters.ts
+        // 2. Extracao especializada por plataforma real: tenta primeiro o modulo compartilhado
+        // (src/services/capture/socialAndMediaPlatformAdapters.ts, mesmo usado pelo modo
+        // simulador web) via import() dinamico do chunk gerado pelo Vite — assim os dois modos
+        // param de precisar manter duas copias manuais da mesma logica em sincronia (relatorio
+        // 02 §2). Se o import falhar (ex.: chunk ausente numa extensao instalada de outra forma)
+        // ou o site nao for reconhecido pelo modulo, cai para a logica local abaixo, inalterada:
+        // zero risco de regressao mesmo se o modulo compartilhado tiver algum problema.
+        let sharedAdapterMatched = false;
+        try {
+          const sharedModuleUrl = chrome.runtime.getURL('assets/socialAndMediaPlatformAdapters.js');
+          const sharedAdapters = await import(sharedModuleUrl);
+          const shared = sharedAdapters.extractFromSpecializedPlatform(document, currentUrl);
+          if (shared && shared.isPlatformMatched) {
+            title = shared.title || title;
+            author = shared.author || author;
+            authorProfileUrl = shared.authorProfileUrl || authorProfileUrl;
+            publishedAt = shared.publishedAt || publishedAt;
+            cleanParagraphs = shared.cleanParagraphs || [];
+            headings = shared.headings || [];
+            // Mantem a autoria por midia (o Facebook a fornece por post); antes so src/alt passavam.
+            mediaUrls = (shared.mediaUrls || []).map((m) => ({
+              src: m.src,
+              alt: m.alt,
+              author: m.author,
+              authorProfileUrl: m.authorProfileUrl,
+              postUrl: m.postUrl,
+            }));
+            sharedAdapterMatched = true;
+          }
+        } catch (err) {
+          console.warn('[Nexus Content] Adapter compartilhado indisponivel, usando logica local:', err);
+        }
+
+        // SINCRONIA (fallback local, so roda se o modulo compartilhado nao pegou o site acima):
+        // estes ramos espelham src/services/capture/socialAndMediaPlatformAdapters.ts
         // (extractFromSpecializedPlatform / extractGenericStreamingData). Qualquer mudanca de
         // seletor, dominio ou regra de fallback deve ser aplicada nos dois arquivos.
-        if (matchesHost(hostname, 'twitter.com') || matchesHost(hostname, 'x.com')) {
+        if (sharedAdapterMatched) {
+          // já preenchido acima pelo módulo compartilhado
+        } else if (matchesHost(hostname, 'twitter.com') || matchesHost(hostname, 'x.com')) {
           const tweets = Array.from(document.querySelectorAll('article[data-testid="tweet"]'));
           tweets.forEach((tweet, idx) => {
             const userEl = tweet.querySelector('[data-testid="User-Name"]');
@@ -1968,6 +2347,7 @@
 
             if (idx === 0) {
               author = userText;
+              authorProfileUrl = tweet.querySelector('[data-testid="User-Name"] a[href]')?.href || '';
               publishedAt = timeStr;
               if (tweetText) title = `Publicacao no X: "${tweetText.slice(0, 80)}..."`;
             }
@@ -1990,6 +2370,7 @@
           if (titleEl) title = titleEl.innerText?.trim() || title;
           const channelEl = document.querySelector('#channel-name a, #owner #text a, ytd-channel-name a');
           author = channelEl?.innerText?.trim() || '';
+          authorProfileUrl = channelEl?.href || '';
           const descEl = document.querySelector('#description-inline-expander, #description');
           const descText = descEl?.innerText?.trim() || '';
           const infoEl = document.querySelector('#info-strings yt-formatted-string, #metadata-line');
@@ -2021,6 +2402,7 @@
           if (postTitle) title = postTitle;
           const authorEl = document.querySelector('a[href*="/user/"], [author]');
           author = authorEl?.innerText?.trim() || '';
+          authorProfileUrl = authorEl?.href || '';
           const postBodyEl = document.querySelector('div[slot="text-body"], .post-body');
           const bodyText = postBodyEl?.innerText?.trim() || '';
 
@@ -2043,7 +2425,10 @@
           posts.forEach((post, idx) => {
             const authorEl = post.querySelector('h2 strong, h3 strong, h4 strong, a[role="link"] strong');
             const authorText = authorEl?.innerText?.trim() || '';
-            if (idx === 0 && authorText) author = authorText;
+            if (idx === 0 && authorText) {
+              author = authorText;
+              authorProfileUrl = (authorEl?.closest('a[href]') || post.querySelector('h2 a[href], h3 a[href], h4 a[href]'))?.href || '';
+            }
 
             const postTexts = [];
             post.querySelectorAll('div[dir="auto"]').forEach(el => {
@@ -2060,6 +2445,7 @@
           const caption = captionEl?.innerText?.trim() || '';
           const authorEl = document.querySelector('header h2, header a, a[class*="username"]');
           author = authorEl?.innerText?.trim() || '';
+          authorProfileUrl = (authorEl?.href || authorEl?.closest('a[href]')?.href || authorEl?.querySelector('a[href]')?.href) || '';
           if (caption || author) {
             if (author) {
               title = `Publicacao Instagram por ${author}`;
@@ -2113,6 +2499,7 @@
           if (titleEl) title = titleEl.innerText?.trim() || title;
           const authorEl = document.querySelector('.usernameWrap a, a.bolded, .userInfo a');
           author = authorEl?.innerText?.trim() || '';
+          authorProfileUrl = authorEl?.href || '';
           const viewsEl = document.querySelector('.views .count');
           const views = viewsEl?.innerText?.trim() || '';
           cleanParagraphs.push(`Titulo: ${title}`);
@@ -2196,6 +2583,7 @@
         emptyReason,
         title: title || document.title || '',
         author: author || undefined,
+        authorProfileUrl: authorProfileUrl || undefined,
         publishedAt: publishedAt || undefined,
         domain: hostname,
         url: currentUrl,
@@ -2228,12 +2616,13 @@
 
     switch (data.type) {
       case 'NEXUS_REQUEST_PAGE_CAPTURE': {
-        const payload = extractHostPageForDossier(data.method || 'main-content', data.customSelectionText);
-        postToDock('NEXUS_PAGE_CAPTURED_DATA', {
-          payload,
-          requestId: data.requestId,
-          reason: payload?.emptyReason,
-          success: Boolean(payload && payload.content && payload.content.length > 10),
+        extractHostPageForDossier(data.method || 'main-content', data.customSelectionText).then((payload) => {
+          postToDock('NEXUS_PAGE_CAPTURED_DATA', {
+            payload,
+            requestId: data.requestId,
+            reason: payload?.emptyReason,
+            success: Boolean(payload && payload.content && payload.content.length > 10),
+          });
         });
         break;
       }
@@ -3716,13 +4105,14 @@
     }
 
     if (msg.action === 'NEXUS_REQUEST_PAGE_CAPTURE') {
-      const payload = extractHostPageForDossier(msg.method || 'main-content', msg.customSelectionText);
-      sendResponse({
-        success: Boolean(payload && payload.content && payload.content.length > 10),
-        reason: payload?.emptyReason,
-        payload,
+      extractHostPageForDossier(msg.method || 'main-content', msg.customSelectionText).then((payload) => {
+        sendResponse({
+          success: Boolean(payload && payload.content && payload.content.length > 10),
+          reason: payload?.emptyReason,
+          payload,
+        });
       });
-      return true;
+      return true; // mantem o canal aberto: sendResponse chega de forma assincrona acima
     }
     if (msg.action === 'GET_QUICK_MEDIA_STATS') {
       // Mesma varredura do dock (antes contava todo <img>/<svg>, inclusive icones e pixels)
@@ -3934,6 +4324,9 @@
           elementId: '',
           originTag: isHls ? 'hls_stream' : 'network_video',
           isProtectedStream: false,
+          sourceUrl: window.location.href,
+          sourceDomain: window.location.hostname,
+          sourceTitle: document.title,
         };
         mediaCache.set(streamKey, item);
         postToDock('NEXUS_APPEND_MEDIA', { newItems: [item] });

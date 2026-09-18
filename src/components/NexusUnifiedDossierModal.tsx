@@ -11,6 +11,7 @@ import { MediaItem, NexusOriginDossier } from '../types';
 import { NexusDossierV2, SortCriteria } from '../types/dossier';
 import { apiUrl, readApiError } from '../services/apiBase';
 import { fingerprintImage, ImageFingerprint } from '../utils/imageFingerprint';
+import { verifyC2paManifest, C2paSummary } from '../services/dossier/c2paVerification';
 import { DossierV2View } from './dossier/v2/DossierV2View';
 import { WebSearchActions, ENGINE_LABELS } from './dossier/WebSearchActions';
 import { useImportedResults } from '../hooks/useImportedResults';
@@ -95,6 +96,8 @@ export const NexusUnifiedDossierModal: React.FC<NexusUnifiedDossierModalProps> =
   // Impressao digital calculada no navegador sobre os pixels/bytes reais
   const [fingerprint, setFingerprint] = useState<ImageFingerprint | null>(null);
   const [fingerprintError, setFingerprintError] = useState<string | null>(null);
+  // Proveniencia C2PA (c2pa.org) do arquivo original, quando o site publica manifesto embutido
+  const [c2paSummary, setC2paSummary] = useState<C2paSummary | null>(null);
   // Motivo quando o dossie foi montado no navegador por falta do servidor
   const [offlineReason, setOfflineReason] = useState<string | null>(null);
   // Busca reversa por upload (somente dentro da extensao, via background)
@@ -355,6 +358,16 @@ export const NexusUnifiedDossierModal: React.FC<NexusUnifiedDossierModalProps> =
     fingerprintImage(targetUrl)
       .then((fp) => active && setFingerprint(fp))
       .catch((err) => active && setFingerprintError(err?.message || 'Falha ao ler a imagem'));
+    return () => {
+      active = false;
+    };
+  }, [isOpen, targetUrl]);
+
+  useEffect(() => {
+    if (!isOpen || !targetUrl) return;
+    let active = true;
+    setC2paSummary(null);
+    verifyC2paManifest(targetUrl).then((summary) => active && setC2paSummary(summary));
     return () => {
       active = false;
     };
@@ -860,6 +873,35 @@ export const NexusUnifiedDossierModal: React.FC<NexusUnifiedDossierModalProps> =
                       </TechnicalDetails>
                     </div>
                     {fingerprintError && <p className="text-xs text-amber-300/90">Não foi possível calcular a impressão digital no navegador: {fingerprintError}</p>}
+
+                    <div className="p-3 rounded-xl bg-zinc-900/80 border border-white/10 space-y-1 text-xs">
+                      <span className="text-zinc-400 text-xs font-bold flex items-center gap-1.5">
+                        <Shield className="w-3.5 h-3.5" aria-hidden="true" /> Proveniência C2PA
+                      </span>
+                      {c2paSummary === null ? (
+                        <span className="text-zinc-200 text-xs block">Verificando manifesto de proveniência...</span>
+                      ) : c2paSummary.error ? (
+                        <span className="text-amber-300/90 text-xs block">Indisponível: {c2paSummary.error}</span>
+                      ) : !c2paSummary.hasManifest ? (
+                        <span className="text-zinc-200 text-xs block">
+                          Sem manifesto C2PA embutido (comum — a maioria dos arquivos na web ainda não publica isso). Ausência de manifesto não indica que a imagem é falsa, só que não há proveniência C2PA verificável aqui.
+                        </span>
+                      ) : (
+                        <>
+                          <span className="text-white text-xs block">
+                            Manifesto encontrado
+                            {c2paSummary.validationState ? ` — validação: ${c2paSummary.validationState}` : ''}
+                          </span>
+                          <TechnicalDetails>
+                            {c2paSummary.claimGenerator && <p>Gerado por: {c2paSummary.claimGenerator}</p>}
+                            {c2paSummary.actions.length > 0 && <p>Ações declaradas: {c2paSummary.actions.join(', ')}</p>}
+                            {c2paSummary.signatureIssuer && <p>Assinado por: {c2paSummary.signatureIssuer}</p>}
+                            {c2paSummary.signedAt && <p>Data da assinatura: {c2paSummary.signedAt}</p>}
+                            <p>Fonte: manifesto C2PA embutido no arquivo (c2pa.org). Complementar à busca reversa e à impressão digital acima, não um substituto.</p>
+                          </TechnicalDetails>
+                        </>
+                      )}
+                    </div>
 
                     {palette.length > 0 && (
                       <div className="pt-2 border-t border-white/10 space-y-1.5">

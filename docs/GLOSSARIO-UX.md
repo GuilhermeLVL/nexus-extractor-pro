@@ -33,6 +33,18 @@ Fonte única dos nomes, textos e ícones da interface do Nexus (extensão, pain�
 | Recortar uma área da tela | Recortar tela | Nexus Lens (como ação), Lupa |
 | Varrer a página de novo | Procurar de novo | Scan Rápido, Escanear Página, Forçar Re-Scan, Varredura no DOM |
 | Encontrar imagens repetidas (conta, não apaga) | Encontrar repetidas | pHash Deduplicação, Encontrar repetidas |
+| Escolha única de agrupamento da lista (gaveta de filtros; não esconde nada) | Agrupar: Nada · Autor · Destino | Agrupar (sozinho — é das camadas do editor), Cluster, Clusterizar |
+| Reunir as mídias publicadas pela mesma pessoa | Autor (em "Agrupar") | Agrupar por usuário, Perfis |
+| Reunir as mídias pelo site para onde levam quando clicadas | Destino (em "Agrupar") | Outbound, Links externos, Saídas |
+| Mídias que levam a outra página do mesmo site | Dentro deste site | Links internos, Interno |
+| Mídias que levam a um encurtador (bit.ly, t.co...) | Link encurtado | Shortener, URL curta |
+| Mídias que não levam a lugar nenhum | Sem destino | Sem link, Nenhum |
+| Parâmetro que identifica a origem do clique (utm, fbclid...) | Rastreamento | Tracking, Afiliado, Anúncio (não é prova disso) |
+| Mídias cujo autor a página não informou | Sem autor identificado | Anônimo, Desconhecido, Autor |
+| Links que a página mostrava junto da mídia | Links desta mídia | Links relacionados, Outbound, Âncoras |
+| A âncora que envolve a própria mídia | Esta mídia leva a | Link próprio, Self |
+| Link do perfil de quem publicou | Perfil de quem publicou | Profile URL, Perfil do usuário |
+| Texto do cartão em volta da mídia | Texto ao redor | Contexto, Surrounding text |
 | Baixar tudo que está visível | Baixar todas (N) | Baixar ZIP, Baixar Todos os Selecionados |
 | Baixar só as marcadas | Baixar selecionadas (N) | Baixar (n) |
 | Baixar uma mídia | Baixar | Baixar Alta Resolução, Salvar |

@@ -3,9 +3,13 @@
  *
  * Suportado: VOD sem criptografia, playlist mestre (escolhe a variante de maior BANDWIDTH) ou de midia,
  *   - segmentos fMP4 (#EXT-X-MAP): concatena init + segmentos;
- *   - segmentos MPEG-TS: remux para MP4 fragmentado com mux.js (audio e video no mesmo arquivo).
- * Nao suportado (erro explicito, nunca arquivo falso): transmissao ao vivo, EXT-X-KEY (AES/DRM),
- * EXT-X-BYTERANGE e audio em playlist separada (EXT-X-MEDIA TYPE=AUDIO com URI).
+ *   - segmentos MPEG-TS: remux para MP4 fragmentado com mux.js (audio e video no mesmo arquivo);
+ *   - EXT-X-BYTERANGE (segmento e/ou #EXT-X-MAP referenciando um intervalo de bytes do mesmo arquivo,
+ *     comum em CDNs que empacotam varios segmentos num unico recurso): busca via header HTTP `Range`;
+ *     se o servidor/proxy ignorar o `Range` e devolver o arquivo inteiro (200 em vez de 206), recorta
+ *     o intervalo manualmente a partir da resposta completa.
+ * Nao suportado (erro explicito, nunca arquivo falso): transmissao ao vivo, EXT-X-KEY (AES/DRM)
+ * e audio em playlist separada (EXT-X-MEDIA TYPE=AUDIO com URI).
  */
 
 import { apiUrl } from '../services/apiBase';
@@ -19,11 +23,17 @@ export class HlsConversionError extends Error {
   }
 }
 
+export interface HlsByteRange {
+  offset: number;
+  length: number;
+}
+
 export interface HlsPlaylistInfo {
   mediaPlaylistUrl: string;
   variant?: { bandwidth?: number; resolution?: string; codecs?: string };
-  segments: { url: string; duration: number }[];
+  segments: { url: string; duration: number; byterange?: HlsByteRange }[];
   initSegmentUrl?: string;
+  initSegmentByterange?: HlsByteRange;
   totalDuration: number;
   container: 'ts' | 'fmp4';
 }
@@ -58,16 +68,33 @@ const attr = (line: string, name: string): string | undefined => {
   return m ? m[2] ?? m[1] : undefined;
 };
 
+/**
+ * Parseia o valor de BYTERANGE ("<length>" ou "<length>@<offset>"). Quando o offset e omitido, o HLS
+ * (RFC 8216 §4.3.2.2) define que o intervalo comeca logo apos o ultimo byte do intervalo anterior do
+ * mesmo recurso — por isso recebe `previousEnd` como padrao.
+ */
+const parseByteRange = (value: string, previousEnd: number): HlsByteRange => {
+  const [lengthStr, offsetStr] = value.split('@');
+  const length = parseInt(lengthStr, 10) || 0;
+  const offset = offsetStr !== undefined ? parseInt(offsetStr, 10) || 0 : previousEnd;
+  return { offset, length };
+};
+
 /** Baixa com fallback para o proxy do servidor quando o CORS bloqueia (web app). */
-async function fetchWithFallback(url: string, fetchImpl: typeof fetch, signal?: AbortSignal): Promise<Response> {
+async function fetchWithFallback(
+  url: string,
+  fetchImpl: typeof fetch,
+  signal?: AbortSignal,
+  headers?: Record<string, string>
+): Promise<Response> {
   try {
-    const res = await fetchImpl(url, { signal, credentials: 'omit' });
+    const res = await fetchImpl(url, { signal, credentials: 'omit', headers });
     if (res.ok) return res;
     throw new HlsConversionError('HTTP', `HTTP ${res.status} em ${url}`);
   } catch (err: any) {
     if (err?.name === 'AbortError') throw err;
     if (err instanceof HlsConversionError) throw err;
-    const proxied = await fetchImpl(apiUrl(`/api/proxy-media?url=${encodeURIComponent(url)}`), { signal });
+    const proxied = await fetchImpl(apiUrl(`/api/proxy-media?url=${encodeURIComponent(url)}`), { signal, headers });
     if (!proxied.ok) throw new HlsConversionError('FETCH_FAILED', `Falha ao baixar ${url} (CORS/rede; proxy HTTP ${proxied.status})`);
     return proxied;
   }
@@ -121,20 +148,25 @@ export async function resolveHlsPlaylist(url: string, options: HlsConversionOpti
   if (key && attr(key, 'METHOD') !== 'NONE') {
     throw new HlsConversionError('ENCRYPTED', `Conteudo criptografado (${attr(key, 'METHOD')}); conversao nao suportada`);
   }
-  if (lines.some((l) => l.startsWith('#EXT-X-BYTERANGE'))) {
-    throw new HlsConversionError('BYTERANGE', 'Segmentos por intervalo de bytes (EXT-X-BYTERANGE) nao suportados');
-  }
-
   const mapLine = lines.find((l) => l.startsWith('#EXT-X-MAP'));
   const initUri = mapLine ? attr(mapLine, 'URI') : undefined;
-  const segments: { url: string; duration: number }[] = [];
+  const mapByteRangeAttr = mapLine ? attr(mapLine, 'BYTERANGE') : undefined;
+  const initSegmentByterange = mapByteRangeAttr ? parseByteRange(mapByteRangeAttr, 0) : undefined;
+
+  const segments: { url: string; duration: number; byterange?: HlsByteRange }[] = [];
   let pendingDuration = 0;
+  let pendingByteRange: HlsByteRange | undefined;
+  let byteRangeCursor = 0;
   for (const line of lines) {
     if (line.startsWith('#EXTINF:')) {
       pendingDuration = parseFloat(line.slice(8)) || 0;
+    } else if (line.startsWith('#EXT-X-BYTERANGE:')) {
+      pendingByteRange = parseByteRange(line.slice('#EXT-X-BYTERANGE:'.length), byteRangeCursor);
+      byteRangeCursor = pendingByteRange.offset + pendingByteRange.length;
     } else if (!line.startsWith('#')) {
-      segments.push({ url: new URL(line, url).href, duration: pendingDuration });
+      segments.push({ url: new URL(line, url).href, duration: pendingDuration, byterange: pendingByteRange });
       pendingDuration = 0;
+      pendingByteRange = undefined;
     }
   }
   if (segments.length === 0) throw new HlsConversionError('NO_SEGMENTS', 'Playlist sem segmentos');
@@ -144,6 +176,7 @@ export async function resolveHlsPlaylist(url: string, options: HlsConversionOpti
     mediaPlaylistUrl: url,
     segments,
     initSegmentUrl: initUri ? new URL(initUri, url).href : undefined,
+    initSegmentByterange,
     totalDuration: segments.reduce((s, x) => s + x.duration, 0),
     container: initUri || segments.every((s) => /\.(m4s|mp4|m4v|cmfv)(\?|$)/i.test(s.url)) ? 'fmp4' : 'ts',
   };
@@ -231,27 +264,41 @@ const concatBytes = (parts: Uint8Array[]): Uint8Array => {
   return out;
 };
 
-async function downloadSegments(urls: string[], options: HlsConversionOptions): Promise<Uint8Array[]> {
+interface SegmentDescriptor {
+  url: string;
+  byterange?: HlsByteRange;
+}
+
+async function downloadSegments(descriptors: SegmentDescriptor[], options: HlsConversionOptions): Promise<Uint8Array[]> {
   const fetchImpl = options.fetchImpl || fetch;
   const maxBytes = options.maxBytes ?? 600 * 1024 * 1024;
-  const out: Uint8Array[] = new Array(urls.length);
+  const out: Uint8Array[] = new Array(descriptors.length);
   let cursor = 0;
   let done = 0;
   let total = 0;
   const worker = async () => {
-    while (cursor < urls.length) {
+    while (cursor < descriptors.length) {
       const index = cursor++;
-      const res = await fetchWithFallback(urls[index], fetchImpl, options.signal);
-      const bytes = new Uint8Array(await res.arrayBuffer());
+      const { url, byterange } = descriptors[index];
+      const headers = byterange
+        ? { Range: `bytes=${byterange.offset}-${byterange.offset + byterange.length - 1}` }
+        : undefined;
+      const res = await fetchWithFallback(url, fetchImpl, options.signal, headers);
+      let bytes = new Uint8Array(await res.arrayBuffer());
+      if (byterange && res.status !== 206) {
+        // Servidor/proxy ignorou o header Range e devolveu o recurso inteiro: recorta manualmente
+        // pelo mesmo intervalo (os offsets do BYTERANGE sao sempre relativos ao arquivo completo).
+        bytes = bytes.slice(byterange.offset, byterange.offset + byterange.length);
+      }
       total += bytes.byteLength;
       if (total > maxBytes) {
         throw new HlsConversionError('TOO_LARGE', `Video excede o limite de ${Math.round(maxBytes / 1048576)} MB em memoria`);
       }
       out[index] = bytes;
-      options.onProgress?.(++done, urls.length);
+      options.onProgress?.(++done, descriptors.length);
     }
   };
-  await Promise.all(Array.from({ length: Math.min(options.concurrency ?? 4, urls.length) }, worker));
+  await Promise.all(Array.from({ length: Math.min(options.concurrency ?? 4, descriptors.length) }, worker));
   return out;
 }
 
@@ -259,8 +306,11 @@ export async function convertHlsToMp4(playlistUrl: string, options: HlsConversio
   const info = await resolveHlsPlaylist(playlistUrl, options);
 
   if (info.container === 'fmp4') {
-    const urls = [...(info.initSegmentUrl ? [info.initSegmentUrl] : []), ...info.segments.map((s) => s.url)];
-    const parts = await downloadSegments(urls, options);
+    const descriptors: SegmentDescriptor[] = [
+      ...(info.initSegmentUrl ? [{ url: info.initSegmentUrl, byterange: info.initSegmentByterange }] : []),
+      ...info.segments.map((s) => ({ url: s.url, byterange: s.byterange })),
+    ];
+    const parts = await downloadSegments(descriptors, options);
     const { bytes: rebasedFmp4 } = rebaseFragmentedMp4(concatBytes(parts));
     const blob = new Blob([rebasedFmp4 as BlobPart], { type: 'video/mp4' });
     return {
@@ -274,7 +324,10 @@ export async function convertHlsToMp4(playlistUrl: string, options: HlsConversio
     };
   }
 
-  const tsParts = await downloadSegments(info.segments.map((s) => s.url), options);
+  const tsParts = await downloadSegments(
+    info.segments.map((s) => ({ url: s.url, byterange: s.byterange })),
+    options
+  );
   const muxModule: any = await import('mux.js');
   const muxjs = muxModule.default ?? muxModule;
   // Tempos da fonte (antes do remux): permitem provar que a conversao nao altera o deslocamento A/V

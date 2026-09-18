@@ -1,5 +1,5 @@
 {
-  "runAt": "2026-09-16T00:32:16.035Z",
+  "runAt": "2026-09-18T02:48:49.057Z",
   "checks": [
     [
       "1 Sniper: Adicionar responde (Adicionado)",
@@ -41,13 +41,15 @@
     "provenanceView": 1,
     "provenanceOriginConfidence": "",
     "noOriginSignal": 1,
-    "provenanceText": " Descobrir origemO que investigarTexto da página: Fixture Fluxos de InterfaceImagem 1: logo com transparencia (ícone/logo)Buscar na webAbre a imagem no Google Lens, TinEye, Yandex e Bing, cada um em uma aba.Ou abra só um buscador:Google LensTinEyeYandexBingPáginas que você encontrou (opcional, uma por linha)Descobrir origemNenhuma data comprovável nem fonte na linha do tempo nas consultas feitas.0 aparição(ões) externa(s) em 0 site(s) + página de origem da capturaMais antigaMais recenteRelevânciaAgrupar por siteSomente outras fontesui-flows-fixture.test1 página(s)ui-flows-fixture.testPágina de",
+    "provenanceText": " Descobrir origemO que investigarTexto da página: Fixture Fluxos de InterfaceImagem 1: logo com transparencia (ícone/logo)Buscar em todos (6)Abre todos os buscadores de uma vez, cada um já com esta imagem pronta pra buscar.Ou abra só um buscador:Google LensTinEyeYandexBingSauceNAOIQDBPáginas que você encontrou (opcional, uma por linha)Descobrir origemNenhuma data comprovável nem fonte na linha do tempo nas consultas feitas.0 aparição(ões) externa(s) em 0 site(s) + página de origem da capturaMais antigaMais recenteRelevânciaAgrupar por siteSomente outras fontesui-flows-fixture.test1 página(s)ui",
     "userUrlsField": 1,
     "manualSearchLinks": [
       "https://lens.google.com/uploadbyurl?url=https%3A%2F%2Fui-flows-fixture.test%2Flogo-alpha.png",
       "https://tineye.com/search?url=https%3A%2F%2Fui-flows-fixture.test%2Flogo-alpha.png&sort=crawl_date&order=asc",
       "https://yandex.com/images/search?rpt=imageview&url=https%3A%2F%2Fui-flows-fixture.test%2Flogo-alpha.png",
-      "https://www.bing.com/images/searchbyimage?cbir=sbi&imgurl=https%3A%2F%2Fui-flows-fixture.test%2Flogo-alpha.png"
+      "https://www.bing.com/images/searchbyimage?cbir=sbi&imgurl=https%3A%2F%2Fui-flows-fixture.test%2Flogo-alpha.png",
+      "https://saucenao.com/search.php?url=https%3A%2F%2Fui-flows-fixture.test%2Flogo-alpha.png",
+      "https://iqdb.org/?url=https%3A%2F%2Fui-flows-fixture.test%2Flogo-alpha.png"
     ],
     "localOnlyNotice": 1,
     "trackDisabledLocalOnly": true,

@@ -72,6 +72,11 @@ function setupContextMenus() {
         contexts: ["page"],
       });
       chrome.contextMenus.create({
+        id: "nexus-record-tab-audio",
+        title: "Gravar áudio desta aba",
+        contexts: ["page"],
+      });
+      chrome.contextMenus.create({
         id: "nexus-open-sidepanel",
         title: "Abrir no painel lateral do Chrome",
         contexts: ["action", "page"],
@@ -138,6 +143,31 @@ if (chrome.contextMenus?.onClicked) {
       chrome.tabs.sendMessage(tab.id, {
         action: "NEXUS_SCAN_REQUEST",
       }).catch(() => {});
+      return;
+    }
+
+    if (info.menuItemId === "nexus-record-tab-audio") {
+      if (activeAudioCaptureTabs.has(tab.id)) {
+        stopTabAudioCapture(tab.id)
+          .then((result) => {
+            chrome.contextMenus.update("nexus-record-tab-audio", { title: "Gravar áudio desta aba" });
+            chrome.tabs.sendMessage(tab.id, { action: "NEXUS_AUDIO_CAPTURE_DONE", ...result }).catch(() => {});
+          })
+          .catch((err) => {
+            console.warn("[Nexus Audio] Falha ao finalizar gravação:", err);
+            chrome.tabs.sendMessage(tab.id, { action: "NEXUS_AUDIO_CAPTURE_ERROR", error: String(err?.message || err) }).catch(() => {});
+          });
+      } else {
+        startTabAudioCapture(tab.id)
+          .then(() => {
+            chrome.contextMenus.update("nexus-record-tab-audio", { title: "Parar gravação de áudio (clique de novo)" });
+            chrome.tabs.sendMessage(tab.id, { action: "NEXUS_AUDIO_CAPTURE_STARTED" }).catch(() => {});
+          })
+          .catch((err) => {
+            console.warn("[Nexus Audio] Falha ao iniciar gravação:", err);
+            chrome.tabs.sendMessage(tab.id, { action: "NEXUS_AUDIO_CAPTURE_ERROR", error: String(err?.message || err) }).catch(() => {});
+          });
+      }
       return;
     }
   });
@@ -602,4 +632,43 @@ self.startUploadReverseSearch = startUploadReverseSearch;
 
 // O ZIP em lote roda no iframe do dock (extensao), fora da thread da pagina. O caminho via
 // offscreen document nao tinha nenhum remetente e foi removido (openspec/changes/creator-and-dev-tools).
+
+// 7. Gravacao do audio da aba (chrome.tabCapture + Offscreen Document + WebAudio).
+// Diferente do "ZIP em lote" acima, este offscreen document tem um remetente de verdade: e o
+// unico jeito de obter o MediaStream real a partir do streamId de chrome.tabCapture, que so
+// existe na service worker mas nao tem navigator.mediaDevices (relatorio 02, item estrategico 3
+// — hoje audio so existe como subproduto da captura de video).
+const activeAudioCaptureTabs = new Set();
+
+async function ensureOffscreenDocumentForAudio() {
+  if (!chrome.offscreen) throw new Error('API "offscreen" indisponível neste navegador.');
+  const hasDoc = await chrome.offscreen.hasDocument();
+  if (hasDoc) return;
+  await chrome.offscreen.createDocument({
+    url: 'offscreen.html',
+    reasons: ['USER_MEDIA'],
+    justification: 'Gravar o áudio da aba ativa para extração (chrome.tabCapture exige um documento; a service worker não tem navigator.mediaDevices).',
+  });
+}
+
+async function startTabAudioCapture(tabId) {
+  if (!chrome.tabCapture) throw new Error('API "tabCapture" indisponível neste navegador.');
+  await ensureOffscreenDocumentForAudio();
+  const streamId = await chrome.tabCapture.getMediaStreamId({ targetTabId: tabId });
+  const response = await chrome.runtime.sendMessage({ action: 'NEXUS_OFFSCREEN_START_CAPTURE', streamId });
+  if (!response?.success) throw new Error(response?.error || 'Falha ao iniciar a gravação de áudio.');
+  activeAudioCaptureTabs.add(tabId);
+}
+
+async function stopTabAudioCapture(tabId) {
+  const response = await chrome.runtime.sendMessage({ action: 'NEXUS_OFFSCREEN_STOP_CAPTURE' });
+  activeAudioCaptureTabs.delete(tabId);
+  await chrome.offscreen.closeDocument().catch(() => {});
+  if (!response?.success) throw new Error(response?.error || 'Falha ao finalizar a gravação de áudio.');
+  return { bytes: response.bytes, filename: response.filename };
+}
+
+// Exposto para testes E2E (service worker), mesmo padrao de startUploadReverseSearch acima.
+self.startTabAudioCapture = startTabAudioCapture;
+self.stopTabAudioCapture = stopTabAudioCapture;
 

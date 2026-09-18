@@ -26,6 +26,7 @@ import { MediaItem } from '../../types';
 import { loadImageBlob } from '../../utils/imageFingerprint';
 import { extractColorsFromImageData, applySolidBackgroundRemoval } from '../../utils/forensicsAndProcessing';
 import { removeBackground } from '../../services/ai/visionService';
+import { useModalDialog } from '../../hooks/useModalDialog';
 import {
   ADJUSTMENT_TYPES,
   AdjustmentLayer,
@@ -658,15 +659,18 @@ export const UnifiedEditorModal: React.FC<UnifiedEditorModalProps> = ({ item, is
     }
   };
 
+  const { dialogRef, onBackdropClick } = useModalDialog(isOpen);
+
   return (
-    <div
-      className="fixed inset-0 z-[80] bg-black/85 backdrop-blur-md flex items-center justify-center p-4 select-none animate-in fade-in duration-200"
-      onClick={(e) => { if (e.target === e.currentTarget) onClose(); }}
+    <dialog
+      ref={dialogRef}
+      className="m-auto w-full max-w-5xl h-[90vh] p-4 border-0 bg-transparent backdrop:bg-black/85 backdrop:backdrop-blur-md select-none animate-in fade-in duration-200"
+      onClick={onBackdropClick(onClose)}
     >
       <div
         onClick={(e) => e.stopPropagation()}
         data-testid="unified-editor-modal"
-        className="w-full max-w-5xl h-[90vh] bg-zinc-900 border border-white/15 rounded-2xl shadow-2xl overflow-hidden flex flex-col"
+        className="w-full h-full bg-zinc-900 border border-white/15 rounded-2xl shadow-2xl overflow-hidden flex flex-col"
       >
         {/* Header */}
         <div className="px-5 py-3.5 bg-zinc-950 border-b border-white/10 flex items-center justify-between shrink-0">
@@ -1374,6 +1378,6 @@ export const UnifiedEditorModal: React.FC<UnifiedEditorModalProps> = ({ item, is
           </div>
         </div>
       </div>
-    </div>
+    </dialog>
   );
 };

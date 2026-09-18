@@ -1,10 +1,10 @@
 import React, { useState, useEffect } from 'react';
-import { MediaItem, WorkspaceProfile } from '../types';
+import { MediaItem, MediaLinkKind, WorkspaceProfile } from '../types';
 import {
   X, Copy, Check, Sparkles, Download, Code, Layers,
   Search, Fingerprint, FileText, Palette, Globe,
   ExternalLink, PictureInPicture2, Cpu,
-  MessageSquare, User, BookOpen, Quote, Pipette, FolderDown
+  MessageSquare, User, BookOpen, Quote, Pipette, FolderDown, Link as LinkIcon
 } from 'lucide-react';
 import { 
   pickScreenColor, 
@@ -23,6 +23,27 @@ import {
 import { convertBlobToFormat, detectAlpha } from '../utils/imageConvert';
 import { hexToHsl, paletteToAse, paletteToCssVariables } from '../utils/paletteExport';
 import { postToHostPage } from '../extension/hostMessaging';
+import { trackingParamsOf } from '../utils/linkDestination';
+
+/** Rotulo do link pela origem: o usuario precisa saber POR QUE aquele link esta ali. */
+const MEDIA_LINK_LABELS: Record<MediaLinkKind, string> = {
+  self: 'Esta mídia leva a',
+  post: 'Publicação original',
+  profile: 'Perfil de quem publicou',
+  card: 'Também nesta publicação',
+};
+
+/** "https://www.youtube.com/watch?v=abc" -> "youtube.com/watch". Deixa o destino obvio. */
+function hostAndPathOf(url: string): string {
+  try {
+    const parsed = new URL(url);
+    const host = parsed.hostname.replace(/^www\./, '');
+    const path = parsed.pathname.replace(/\/$/, '');
+    return path && path !== '/' ? `${host}${path}` : host;
+  } catch {
+    return url;
+  }
+}
 
 interface UnifiedInspectorSheetProps {
   item: MediaItem | null;
@@ -48,6 +69,7 @@ export const UnifiedInspectorSheet: React.FC<UnifiedInspectorSheetProps> = ({
   onOpenKnowledgeModal,
 }) => {
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
+  const [showAllMediaLinks, setShowAllMediaLinks] = useState(false);
   const [sha256, setSha256] = useState<string>('Calculando...');
   const [svgOpt, setSvgOpt] = useState<SvgOptimizationResult | null>(null);
   const [svgError, setSvgError] = useState<string | null>(null);
@@ -112,6 +134,7 @@ export const UnifiedInspectorSheet: React.FC<UnifiedInspectorSheetProps> = ({
 
   useEffect(() => {
     if (!item) return;
+    setShowAllMediaLinks(false);
 
     // 1. SHA-256 dos BYTES da midia (antes: hash da string da URL rotulado como custodia)
     if (item.type === 'video') {
@@ -347,6 +370,70 @@ export const UnifiedInspectorSheet: React.FC<UnifiedInspectorSheetProps> = ({
 
       {/* 4. Body Content — Adaptável por Perfil */}
       <div className="flex-1 overflow-y-auto p-4 space-y-4">
+
+        {/* Cópias da mesma imagem na lista (depois de "Encontrar repetidas"), em todos os perfis */}
+        {item.repostGroup && (
+          <div className="p-3 rounded-xl bg-neutral-900/80 border border-white/10 space-y-2" data-testid="repost-details">
+            <h5 className="text-xs font-bold text-white">
+              Esta imagem aparece {item.repostGroup.size} vezes nesta lista
+            </h5>
+            <p className="text-xs text-neutral-400 leading-relaxed">
+              {item.repostGroup.earliestId !== null
+                ? 'A mais antiga é só entre as mídias capturadas aqui; isso não prova quem publicou primeiro na internet.'
+                : item.repostGroup.datedCount < 2
+                  ? 'Não dá para saber quem postou primeiro: a página não mostrou data comparável em ao menos duas cópias.'
+                  : 'Não dá para saber quem postou primeiro: as cópias mais antigas têm a mesma data.'}
+            </p>
+            <ul className="space-y-1.5">
+              {item.repostGroup.copies.map((copy) => (
+                <li
+                  key={copy.id}
+                  className={`p-2 rounded-lg border text-xs flex items-start gap-2 ${
+                    copy.id === item.id ? 'bg-white/5 border-white/20' : 'bg-black/40 border-white/5'
+                  }`}
+                >
+                  <div className="min-w-0 flex-1">
+                    <div className="flex items-center gap-1.5 flex-wrap">
+                      {copy.profileUrl ? (
+                        <a
+                          href={copy.profileUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="font-semibold text-neutral-100 hover:underline truncate"
+                        >
+                          {copy.authorName || 'Autor não identificado'}
+                        </a>
+                      ) : (
+                        <span className="font-semibold text-neutral-300 truncate">{copy.authorName || 'Autor não identificado'}</span>
+                      )}
+                      {copy.isEarliest && (
+                        <span className="px-1.5 rounded-full bg-white text-black font-semibold">Mais antiga</span>
+                      )}
+                      {copy.id === item.id && <span className="text-neutral-500">esta</span>}
+                    </div>
+                    <span className="text-neutral-500 block">
+                      {copy.publishedAtIso
+                        ? new Date(copy.publishedAtIso).toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' })
+                        : 'Sem data comparável'}
+                    </span>
+                  </div>
+                  {copy.postUrl && (
+                    <a
+                      href={copy.postUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label="Abrir publicação"
+                      title="Abrir publicação"
+                      className="w-6 h-6 rounded-md hover:bg-white/10 text-neutral-400 hover:text-white flex items-center justify-center shrink-0"
+                    >
+                      <ExternalLink className="w-3 h-3" />
+                    </a>
+                  )}
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
 
         {/* WORKSPACE: USUÁRIO GERAL */}
         {workspace === 'user' && (
@@ -682,31 +769,47 @@ export const UnifiedInspectorSheet: React.FC<UnifiedInspectorSheetProps> = ({
                 </div>
 
                 {/* Autor & Timestamp */}
-                {item.contextualData?.author && (
-                  <div className="flex items-center gap-2 pt-0.5">
-                    {item.contextualData.author.avatar ? (
-                      <img
-                        src={item.contextualData.author.avatar}
-                        alt="Foto do autor"
-                        className="w-6 h-6 rounded-full object-cover border border-white/10"
-                      />
-                    ) : (
-                      <div className="w-6 h-6 rounded-full bg-neutral-800 border border-neutral-700 flex items-center justify-center text-neutral-300 text-xs font-bold">
-                        {item.contextualData.author.name[0] || 'U'}
-                      </div>
-                    )}
-                    <div className="truncate">
-                      <span className="text-xs font-semibold text-white truncate block">
-                        {item.contextualData.author.name}
-                      </span>
-                      {item.contextualData.author.handle && (
-                        <span className="text-xs text-neutral-400 block font-mono">
-                          {item.contextualData.author.handle}
-                        </span>
+                {item.contextualData?.author && (() => {
+                  const author = item.contextualData.author;
+                  const displayName = author.name || author.handle || 'Autor não identificado';
+                  const initial = (author.name || author.handle || 'U').trim()[0] || 'U';
+                  const identity = (
+                    <>
+                      {author.avatar ? (
+                        <img
+                          src={author.avatar}
+                          alt="Foto do autor"
+                          className="w-6 h-6 rounded-full object-cover border border-white/10"
+                        />
+                      ) : (
+                        <div className="w-6 h-6 rounded-full bg-neutral-800 border border-neutral-700 flex items-center justify-center text-neutral-300 text-xs font-bold">
+                          {initial}
+                        </div>
                       )}
-                    </div>
-                  </div>
-                )}
+                      <div className="truncate">
+                        <span className="text-xs font-semibold text-white truncate block">{displayName}</span>
+                        {author.handle && (
+                          <span className="text-xs text-neutral-400 block font-mono">{author.handle}</span>
+                        )}
+                      </div>
+                    </>
+                  );
+                  // Sem perfil capturado o autor continua texto: link morto seria pior que nada.
+                  return author.profileUrl ? (
+                    <a
+                      href={author.profileUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      title={`Abrir perfil de ${displayName}`}
+                      className="flex items-center gap-2 pt-0.5 hover:bg-white/5 rounded-lg -mx-1 px-1 py-0.5 transition-colors"
+                    >
+                      {identity}
+                      <ExternalLink className="w-3 h-3 text-neutral-500 shrink-0 ml-auto" />
+                    </a>
+                  ) : (
+                    <div className="flex items-center gap-2 pt-0.5">{identity}</div>
+                  );
+                })()}
 
                 {/* Badge se for anexo de comentário */}
                 {item.contextualData?.isCommentAttachment && (
@@ -729,6 +832,102 @@ export const UnifiedInspectorSheet: React.FC<UnifiedInspectorSheetProps> = ({
                       {item.contextualData.caption}
                     </p>
                   </div>
+                )}
+
+                {/* Links associados à mídia */}
+                {item.contextualData?.links && item.contextualData.links.length > 0 && (
+                  <div className="space-y-1.5 pt-1 border-t border-white/5" data-testid="media-links">
+                    <span className="text-xs text-neutral-400 font-medium flex items-center gap-1">
+                      <LinkIcon className="w-3 h-3 text-zinc-300" />
+                      <span>Links desta mídia ({item.contextualData.links.length})</span>
+                    </span>
+                    <div className="space-y-1.5">
+                      {(showAllMediaLinks ? item.contextualData.links : item.contextualData.links.slice(0, 3)).map((link) => (
+                        <div
+                          key={link.url}
+                          data-testid="media-link"
+                          className="p-2 rounded-lg bg-black/40 border border-white/5 flex items-start gap-2"
+                        >
+                          <div className="min-w-0 flex-1">
+                            <span className="text-xs text-neutral-400 block">{MEDIA_LINK_LABELS[link.kind]}</span>
+                            <span className="text-xs text-neutral-200 block truncate" title={link.label}>
+                              {link.label}
+                            </span>
+                            <span className="text-xs text-neutral-500 font-mono block truncate" title={link.url}>
+                              {hostAndPathOf(link.url)}
+                            </span>
+                            {(() => {
+                              const params = trackingParamsOf(link.url);
+                              return params.length > 0 ? (
+                                <span
+                                  className="text-xs text-amber-300 block"
+                                  title="Parâmetro que identifica de onde veio o clique. Não prova que é anúncio."
+                                >
+                                  Rastreamento: {params.join(', ')}
+                                </span>
+                              ) : null;
+                            })()}
+                          </div>
+                          <div className="flex items-center gap-1 shrink-0">
+                            <button
+                              type="button"
+                              onClick={() => handleCopy(link.url, `link-${link.url}`)}
+                              aria-label="Copiar link"
+                              title="Copiar link"
+                              className="w-6 h-6 rounded-md hover:bg-white/10 text-neutral-400 hover:text-white flex items-center justify-center transition-colors"
+                            >
+                              {copiedKey === `link-${link.url}` ? <Check className="w-3 h-3" /> : <Copy className="w-3 h-3" />}
+                            </button>
+                            <a
+                              href={link.url}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              aria-label="Abrir link em nova aba"
+                              title="Abrir em nova aba"
+                              className="w-6 h-6 rounded-md hover:bg-white/10 text-neutral-400 hover:text-white flex items-center justify-center transition-colors"
+                            >
+                              <ExternalLink className="w-3 h-3" />
+                            </a>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                    {item.contextualData.links.length > 3 && (
+                      <button
+                        type="button"
+                        onClick={() => setShowAllMediaLinks((v) => !v)}
+                        aria-expanded={showAllMediaLinks}
+                        className="text-xs text-neutral-400 hover:text-white hover:underline"
+                      >
+                        {showAllMediaLinks
+                          ? 'Ver menos'
+                          : `Ver mais ${item.contextualData.links.length - 3} link(s)`}
+                      </button>
+                    )}
+                  </div>
+                )}
+
+                {/* Texto ao redor da mídia na página */}
+                {item.contextualData?.surroundingText && (
+                  <details className="pt-1 border-t border-white/5">
+                    <summary className="text-xs text-neutral-400 font-medium cursor-pointer hover:text-neutral-200">
+                      Texto ao redor
+                    </summary>
+                    <p className="mt-1.5 text-xs text-neutral-300 bg-black/60 p-2.5 rounded-lg border border-white/5 max-h-24 overflow-y-auto leading-relaxed select-text">
+                      {item.contextualData.surroundingText}
+                    </p>
+                  </details>
+                )}
+
+                {/* Honestidade: bloco existe porque há domínio, mas a página não trouxe contexto algum. */}
+                {!item.contextualData?.author
+                  && !item.contextualData?.caption
+                  && !item.contextualData?.links?.length
+                  && !item.contextualData?.commentsSample?.length
+                  && !item.contextualData?.surroundingText && (
+                  <p className="text-xs text-neutral-500 leading-relaxed">
+                    Esta página não trazia autor nem links junto desta mídia.
+                  </p>
                 )}
 
                 {/* Comentários da Comunidade */}
@@ -879,9 +1078,14 @@ export const UnifiedInspectorSheet: React.FC<UnifiedInspectorSheetProps> = ({
               <button
                 onClick={() => {
                   const authorStr = item.contextualData?.author ? `\n- **Autor da publicação:** ${item.contextualData.author.name} (${item.contextualData.author.handle || ''})` : '';
+                  const profileStr = item.contextualData?.author?.profileUrl ? `\n- **Perfil de quem publicou:** ${item.contextualData.author.profileUrl}` : '';
                   const captionStr = item.contextualData?.caption ? `\n- **Legenda original:** ${item.contextualData.caption}` : '';
                   const commentNotice = item.contextualData?.isCommentAttachment ? `\n- **Comentário:** foto enviada em resposta de usuário: "${item.contextualData.parentCommentText}"` : '';
-                  const mdReport = `### Relatório de origem: ${item.title || 'Mídia sem título'}\n- **Link de origem:** ${item.sourceUrl || item.src}\n- **Domínio:** ${item.sourceDomain || 'N/A'}${authorStr}${captionStr}${commentNotice}\n- **Impressão digital (SHA-256):** \`${sha256}\`\n- **Resolução:** ${item.width || 'N/A'}x${item.height || 'N/A'}\n- **Data da coleta (UTC):** ${new Date().toISOString()}\n\n![Mídia](${item.src})`;
+                  const linksStr = item.contextualData?.links?.length
+                    ? `\n- **Links desta mídia:**${item.contextualData.links.map((l) => `\n  - ${MEDIA_LINK_LABELS[l.kind]}: [${l.label}](${l.url})`).join('')}`
+                    : '';
+                  const surroundingStr = item.contextualData?.surroundingText ? `\n- **Texto ao redor:** ${item.contextualData.surroundingText}` : '';
+                  const mdReport = `### Relatório de origem: ${item.title || 'Mídia sem título'}\n- **Link de origem:** ${item.sourceUrl || item.src}\n- **Domínio:** ${item.sourceDomain || 'N/A'}${authorStr}${profileStr}${captionStr}${commentNotice}${linksStr}${surroundingStr}\n- **Impressão digital (SHA-256):** \`${sha256}\`\n- **Resolução:** ${item.width || 'N/A'}x${item.height || 'N/A'}\n- **Data da coleta (UTC):** ${new Date().toISOString()}\n\n![Mídia](${item.src})`;
                   handleCopy(mdReport, 'dossier');
                 }}
                 className="w-full py-2 rounded-lg bg-white hover:bg-neutral-200 text-black text-xs font-semibold border border-white flex items-center justify-center gap-2 transition-all cursor-pointer"

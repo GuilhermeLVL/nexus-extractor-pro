@@ -8,6 +8,7 @@
  */
 
 import { MediaItem } from '../types';
+import { authorKeyOf } from './authorIdentity';
 
 export interface BoundingBox {
   x: number;      // 0..1 (normalizado)
@@ -413,8 +414,12 @@ export async function scanMediaListForSamePerson(
 ): Promise<CorrelatedMediaMatch[]> {
   const matches: CorrelatedMediaMatch[] = [];
 
+  // Autor da midia investigada: sem isto a comparacao abaixo nao tem com o que comparar.
+  const sourceItem = mediaList.find(m => m.src === sourceMediaUrl || m.thumbSrc === sourceMediaUrl);
+  const sourceAuthorKey = sourceItem ? authorKeyOf(sourceItem) : '';
+
   // Filtra itens validos de imagem ou video
-  const candidates = mediaList.filter(m => 
+  const candidates = mediaList.filter(m =>
     m.src && 
     m.src !== sourceMediaUrl &&
     (m.type === 'img' || m.type === 'video' || m.src?.includes('.m3u8'))
@@ -428,10 +433,12 @@ export async function scanMediaListForSamePerson(
     let similarityScore = 0.50; // base inicial neutra
     const reasons: string[] = [];
 
-    // 1. Mesmo autor ou mesmo autor contextual
-    if (item.contextualData?.author?.handle && item.contextualData?.author?.handle === item.contextualData?.author?.handle) {
+    // 1. Mesmo autor da midia investigada.
+    // Antes a condicao comparava o item consigo mesmo (sempre verdadeira), entao qualquer item com
+    // handle recebia o bonus e a frase "Mesmo autor" era exibida sem ser verdade.
+    if (sourceAuthorKey && authorKeyOf(item) === sourceAuthorKey) {
       similarityScore += 0.20;
-      reasons.push('Mesmo autor/perfil da postagem');
+      reasons.push('Mesmo autor da publicacao');
     }
 
     // 2. Proporcao de retrato compativel

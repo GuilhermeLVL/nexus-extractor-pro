@@ -3,7 +3,7 @@
  * Execucao: npx tsx tests/hls-to-mp4.test.ts
  */
 
-import { resolveHlsPlaylist, HlsConversionError, isHlsUrl, rebaseFragmentedMp4 } from '../src/utils/hlsToMp4';
+import { resolveHlsPlaylist, HlsConversionError, isHlsUrl, rebaseFragmentedMp4, convertHlsToMp4 } from '../src/utils/hlsToMp4';
 
 // --- construtor minimo de caixas MP4 para o teste de rebase ---
 const u32 = (n: number) => [(n >>> 24) & 255, (n >>> 16) & 255, (n >>> 8) & 255, n & 255];
@@ -48,6 +48,21 @@ const fakeFetch = (files: Record<string, string>) =>
   (async (url: string) => {
     const body = files[String(url)];
     return body === undefined ? new Response('not found', { status: 404 }) : new Response(body, { status: 200 });
+  }) as unknown as typeof fetch;
+
+/** Simula um servidor que respeita (ou, com `ignoreRange`, ignora) o header HTTP Range. */
+const fakeRangeFetch = (files: Record<string, string>, opts: { ignoreRange?: boolean } = {}) =>
+  (async (url: string, init?: RequestInit) => {
+    const body = files[String(url)];
+    if (body === undefined) return new Response('not found', { status: 404 });
+    const rangeHeader = (init?.headers as Record<string, string> | undefined)?.Range;
+    const match = !opts.ignoreRange && rangeHeader?.match(/bytes=(\d+)-(\d+)/);
+    if (match) {
+      const start = Number(match[1]);
+      const end = Number(match[2]);
+      return new Response(body.slice(start, end + 1), { status: 206 });
+    }
+    return new Response(body, { status: 200 });
   }) as unknown as typeof fetch;
 
 async function expectCode(promise: Promise<unknown>, code: string, name: string) {
@@ -162,6 +177,54 @@ low/index.m3u8`;
     assert(v0 === 0, 'video passa a comecar em 0');
     assert(Math.abs((a0 - v0) * 1000 - 95.78) < 0.03, `deslocamento audio-video preservado (${((a0 - v0) * 1000).toFixed(3)} ms)`);
     assert(Math.abs(v1 - 2) < 1e-9, 'fragmentos seguintes da mesma trilha mantem a distancia (2 s)');
+  }
+
+  console.log('\n[7] EXT-X-BYTERANGE: offset explicito, implicito e #EXT-X-MAP');
+  {
+    const byterangePlaylist = `#EXTM3U
+#EXT-X-MAP:URI="init.m4s",BYTERANGE="800@0"
+#EXTINF:4.0,
+#EXT-X-BYTERANGE:1000@0
+segment.m4s
+#EXTINF:4.0,
+#EXT-X-BYTERANGE:1500
+segment.m4s
+#EXT-X-ENDLIST`;
+    const info = await resolveHlsPlaylist('https://v.example.com/br.m3u8', {
+      fetchImpl: fakeFetch({ 'https://v.example.com/br.m3u8': byterangePlaylist }),
+    });
+    assert(info.container === 'fmp4', 'ainda reconhece fMP4 com BYTERANGE');
+    assert(info.initSegmentByterange?.offset === 0 && info.initSegmentByterange?.length === 800, 'BYTERANGE do EXT-X-MAP parseado');
+    assert(info.segments[0].byterange?.offset === 0 && info.segments[0].byterange?.length === 1000, 'primeiro segmento: offset explicito');
+    assert(
+      info.segments[1].byterange?.offset === 1000 && info.segments[1].byterange?.length === 1500,
+      `segundo segmento: offset implicito = fim do anterior (${JSON.stringify(info.segments[1].byterange)})`
+    );
+  }
+
+  console.log('\n[8] Conversao ponta a ponta com EXT-X-BYTERANGE (servidor honra e ignora Range)');
+  {
+    const playlist = `#EXTM3U
+#EXT-X-MAP:URI="init.m4s"
+#EXTINF:2,
+#EXT-X-BYTERANGE:3@0
+combined.m4s
+#EXTINF:2,
+#EXT-X-BYTERANGE:3
+combined.m4s
+#EXT-X-ENDLIST`;
+    const files = {
+      'https://v.example.com/e2e.m3u8': playlist,
+      'https://v.example.com/init.m4s': 'INIT',
+      'https://v.example.com/combined.m4s': 'ABCDEFGHIJ',
+    };
+    const honoring = await convertHlsToMp4('https://v.example.com/e2e.m3u8', { fetchImpl: fakeRangeFetch(files) });
+    assert((await honoring.blob.text()) === 'INITABCDEF', 'servidor honra Range (206): so os bytes pedidos');
+
+    const ignoring = await convertHlsToMp4('https://v.example.com/e2e.m3u8', {
+      fetchImpl: fakeRangeFetch(files, { ignoreRange: true }),
+    });
+    assert((await ignoring.blob.text()) === 'INITABCDEF', 'servidor ignora Range (200 completo): recorte manual produz o mesmo resultado');
   }
 
   console.log('\n[6] Deteccao de URL');

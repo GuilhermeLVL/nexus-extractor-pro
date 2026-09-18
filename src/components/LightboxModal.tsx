@@ -5,9 +5,12 @@ import {
   X, ChevronLeft, ChevronRight, ChevronDown, Download, ExternalLink, Sparkles,
   Code, Check, Copy, Fingerprint, AlertTriangle, Play, Sun, Droplet,
   LocateFixed, MonitorPlay, Volume2, ZoomIn, Ellipsis, Package,
-  Pencil, Info, FlipHorizontal, Contrast, ScanSearch, PictureInPicture2
+  Pencil, Info, FlipHorizontal, Contrast, ScanSearch, PictureInPicture2, RefreshCw,
+  Link as LinkIcon, User
 } from 'lucide-react';
 import { UniversalVideoController } from './UniversalVideoController';
+import { useModalDialog } from '../hooks/useModalDialog';
+import { transcribeAudio } from '../services/ai/transcriptionService';
 
 // Code-splitting: sub-modais do Lightbox e hls.js viram chunks sob demanda.
 const loadHls = (): Promise<typeof Hls> => import('hls.js').then((m) => m.default);
@@ -75,6 +78,7 @@ export const LightboxModal: React.FC<LightboxModalProps> = ({
   const [copiedState, setCopiedState] = useState<string | null>(null);
   const [sha256Hash, setSha256Hash] = useState<string>('Calculando...');
   const [videoError, setVideoError] = useState<boolean>(false);
+  const [playYoutubeInline, setPlayYoutubeInline] = useState<boolean>(false);
   const [imgError, setImgError] = useState<boolean>(false);
   const [playbackSpeed, setPlaybackSpeed] = useState<number>(1);
   const [capturedFrameSuccess, setCapturedFrameSuccess] = useState<boolean>(false);
@@ -88,6 +92,10 @@ export const LightboxModal: React.FC<LightboxModalProps> = ({
   const toolsButtonRef = useRef<HTMLDivElement | null>(null);
   const [livePalette, setLivePalette] = useState<string[]>([]);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
+  // Transcricao de audio (Whisper tiny, local no navegador) — relatorio 02, item disruptivo 1
+  const [transcription, setTranscription] = useState<
+    { status: 'idle' } | { status: 'loading'; message?: string } | { status: 'done'; text: string } | { status: 'error'; error: string }
+  >({ status: 'idle' });
 
   // Lente Magnifier & Ferramentas Forenses de Imagem (Padrão InVID/WeVerify OSINT)
   const [isLoupeActive, setIsLoupeActive] = useState<boolean>(false);
@@ -433,6 +441,13 @@ export const LightboxModal: React.FC<LightboxModalProps> = ({
     };
   }, [isOpen, item?.src, item?.type]);
 
+  const { dialogRef } = useModalDialog(isOpen);
+
+  useEffect(() => {
+    setTranscription({ status: 'idle' });
+    setPlayYoutubeInline(false);
+  }, [item?.id]);
+
   if (!isOpen || !item) return null;
 
   const copyToClipboard = async (text: string, label: string, feedbackName?: string) => {
@@ -472,6 +487,18 @@ export const LightboxModal: React.FC<LightboxModalProps> = ({
     }, 2800);
   };
 
+  const handleTranscribe = () => {
+    if (!item.src) return;
+    setTranscription({ status: 'loading' });
+    transcribeAudio(item.src, (message) => setTranscription({ status: 'loading', message }))
+      .then((result) => {
+        setTranscription({ status: 'done', text: result.text || 'Nenhuma fala detectada no áudio.' });
+      })
+      .catch((err: any) => {
+        setTranscription({ status: 'error', error: err?.message || 'Falha ao transcrever.' });
+      });
+  };
+
   const activePalette = (item.aiAnalysis?.palette && item.aiAnalysis.palette.length > 0)
     ? item.aiAnalysis.palette
     : livePalette;
@@ -494,9 +521,15 @@ export const LightboxModal: React.FC<LightboxModalProps> = ({
     : 'high aesthetic, 8k resolution, cinematic lighting, photorealistic textures';
 
   return (
-    <div 
-      className="fixed inset-0 z-[70] bg-black/95 backdrop-blur-2xl flex flex-col items-center justify-between select-none animate-in fade-in duration-200"
+    <dialog
+      ref={dialogRef}
+      data-testid="fullscreen-viewer"
+      className="m-0 p-0 w-screen h-screen max-w-none max-h-none border-0 bg-black/95 backdrop:bg-black/95 backdrop-blur-2xl flex flex-col items-center justify-between select-none animate-in fade-in duration-200"
       onClick={(e) => {
+        // Este dialog preenche a tela inteira (nao encolhe ao conteudo como os outros dois
+        // migrados) — os "espacos vazios" clicaveis ficam DENTRO da propria caixa do dialog
+        // (entre os elementos flex), entao o alvo direto (nao um filho) e o teste certo aqui,
+        // diferente do `onBackdropClick` do hook (pensado para dialog do tamanho do conteudo).
         if (e.target === e.currentTarget) onClose();
       }}
     >
@@ -551,16 +584,28 @@ export const LightboxModal: React.FC<LightboxModalProps> = ({
             </button>
           )}
 
-          <a
-            href={item.postUrl || item.videoUrl || item.src}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="w-8 h-8 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-zinc-400 hover:text-white flex items-center justify-center transition-all border border-white/10"
-            aria-label="Abrir em nova aba"
-            title="Abrir em nova aba"
-          >
-            <ExternalLink className="w-3.5 h-3.5 text-zinc-300" />
-          </a>
+          {(() => {
+            // O link "self" e a ancora que envolve a midia na pagina: e para onde o usuario iria
+            // se clicasse nela, entao vale mais que o permalink deduzido.
+            const selfLink = item.contextualData?.links?.find((l) => l.kind === 'self')?.url;
+            const target = selfLink || item.postUrl || item.videoUrl || item.src;
+            let destino = '';
+            try {
+              destino = new URL(target).hostname.replace(/^www\./, '');
+            } catch { destino = ''; }
+            return (
+              <a
+                href={target}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-8 h-8 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-zinc-400 hover:text-white flex items-center justify-center transition-all border border-white/10"
+                aria-label={destino ? `Abrir ${destino} em nova aba` : 'Abrir em nova aba'}
+                title={destino ? `Abrir ${destino} em nova aba` : 'Abrir em nova aba'}
+              >
+                <ExternalLink className="w-3.5 h-3.5 text-zinc-300" />
+              </a>
+            );
+          })()}
 
           <button aria-label="Fechar"
             onClick={onClose}
@@ -603,15 +648,40 @@ export const LightboxModal: React.FC<LightboxModalProps> = ({
               const ytMatch = (item.videoUrl || item.src).match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|shorts\/))([a-zA-Z0-9_-]{11})/);
               const ytId = ytMatch ? ytMatch[1] : null;
               if (ytId) {
+                const ytThumb = item.thumbSrc || `https://i.ytimg.com/vi/${ytId}/hqdefault.jpg`;
                 return (
                   <div className="flex flex-col items-center gap-3">
-                    <iframe
-                      src={`https://www.youtube-nocookie.com/embed/${ytId}?autoplay=1&rel=0`}
-                      title={item.title || "Vídeo do YouTube"}
-                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                      allowFullScreen
-                      className="w-[88vw] max-w-4xl h-[62vh] rounded-xl shadow-2xl border border-white/10 bg-black"
-                    />
+                    {playYoutubeInline ? (
+                      <iframe
+                        src={`https://www.youtube-nocookie.com/embed/${ytId}?autoplay=1&rel=0`}
+                        title={item.title || "Vídeo do YouTube"}
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                        allowFullScreen
+                        className="w-[88vw] max-w-4xl h-[62vh] rounded-xl shadow-2xl border border-white/10 bg-black"
+                      />
+                    ) : (
+                      // Miniatura + botão de play em vez de incorporar o player direto: o dono do
+                      // vídeo pode ter desativado a incorporação (fora do nosso controle), e nesse
+                      // caso o iframe mostraria a própria tela de erro do YouTube. Assim o estado
+                      // padrão sempre parece intencional; o embed real só carrega com clique explícito.
+                      <button
+                        onClick={() => setPlayYoutubeInline(true)}
+                        aria-label="Reproduzir vídeo do YouTube"
+                        className="group relative w-[88vw] max-w-4xl h-[62vh] rounded-xl overflow-hidden border border-white/10 shadow-2xl bg-black cursor-pointer"
+                      >
+                        <img
+                          src={ytThumb}
+                          alt={item.title || "Miniatura do vídeo do YouTube"}
+                          className="absolute inset-0 w-full h-full object-contain"
+                        />
+                        <div className="absolute inset-0 bg-black/30 group-hover:bg-black/45 transition-colors" />
+                        <div className="relative z-10 w-full h-full flex items-center justify-center">
+                          <div className="w-16 h-16 rounded-full bg-zinc-200 group-hover:bg-zinc-300 text-neutral-950 flex items-center justify-center shadow-[0_0_35px_rgba(0,210,255,0.6)] transform group-hover:scale-110 transition-all">
+                            <Play className="w-8 h-8 fill-current ml-1" />
+                          </div>
+                        </div>
+                      </button>
+                    )}
                     <div className="flex items-center gap-2">
                       <a
                         href={`https://www.youtube.com/watch?v=${ytId}`}
@@ -1052,6 +1122,61 @@ export const LightboxModal: React.FC<LightboxModalProps> = ({
                       </>
                     )}
 
+                {item.type === 'video' && (
+                      <>
+                        <div className="px-2.5 py-1 text-xs font-bold text-neutral-400">
+                          Áudio
+                        </div>
+                        {transcription.status === 'done' ? (
+                          <div className="px-2.5 py-2 space-y-1.5">
+                            <div className="max-h-32 overflow-y-auto text-xs text-neutral-200 bg-neutral-800/60 rounded-lg p-2 leading-relaxed">
+                              {transcription.text}
+                            </div>
+                            <div className="flex gap-1.5">
+                              <button
+                                onClick={() => copyToClipboard(transcription.text, 'transcricao', 'transcrição')}
+                                className="flex-1 px-2 py-1.5 rounded-lg bg-neutral-800/80 hover:bg-neutral-700 text-neutral-300 text-xs font-medium cursor-pointer"
+                              >
+                                Copiar texto
+                              </button>
+                              <button
+                                onClick={handleTranscribe}
+                                className="px-2 py-1.5 rounded-lg bg-neutral-800/80 hover:bg-neutral-700 text-neutral-300 text-xs font-medium cursor-pointer"
+                                title="Transcrever de novo"
+                              >
+                                <RefreshCw className="w-3.5 h-3.5" />
+                              </button>
+                            </div>
+                          </div>
+                        ) : transcription.status === 'error' ? (
+                          <div className="px-2.5 py-2 space-y-1.5">
+                            <p className="text-xs text-amber-300/90">Não foi possível transcrever: {transcription.error}</p>
+                            <button
+                              onClick={handleTranscribe}
+                              className="w-full px-2.5 py-1.5 rounded-lg bg-neutral-800/80 hover:bg-neutral-700 text-neutral-300 text-xs font-medium cursor-pointer"
+                            >
+                              Tentar de novo
+                            </button>
+                          </div>
+                        ) : (
+                          <button
+                            onClick={handleTranscribe}
+                            disabled={transcription.status === 'loading'}
+                            className="w-full px-2.5 py-2 rounded-xl text-left text-xs font-medium text-neutral-200 hover:bg-neutral-800 hover:text-white flex items-center gap-2.5 transition-colors cursor-pointer disabled:opacity-60 disabled:cursor-wait"
+                          >
+                            <Volume2 className="w-4 h-4 text-zinc-300 shrink-0" />
+                            <div>
+                              <div className="font-semibold">
+                                {transcription.status === 'loading' ? (transcription.message || 'Transcrevendo...') : 'Transcrever áudio'}
+                              </div>
+                              <div className="text-xs text-neutral-400">Whisper local no navegador, sem enviar a nenhum servidor</div>
+                            </div>
+                          </button>
+                        )}
+                        <div className="h-px bg-white/10 my-1" />
+                      </>
+                    )}
+
                     {/* Category: Inteligência & Pesquisa */}
                     <div className="px-2.5 py-1 text-xs font-bold text-neutral-400">
                       Pesquisar
@@ -1074,6 +1199,50 @@ export const LightboxModal: React.FC<LightboxModalProps> = ({
                       </div>
                     </button>
 
+                    {/* Links e perfil vindos da própria página, quando a captura os encontrou. */}
+                    <button
+                      disabled={!item.contextualData?.links?.length}
+                      onClick={() => {
+                        const texto = (item.contextualData?.links || []).map((l) => `${l.label}: ${l.url}`).join('\n');
+                        navigator.clipboard.writeText(texto);
+                        setToastMessage('Links copiados');
+                        setShowToolsMenu(false);
+                      }}
+                      title={item.contextualData?.links?.length ? undefined : 'Indisponível: esta página não trazia links junto da mídia'}
+                      className={`w-full px-2.5 py-2 rounded-xl text-left text-xs font-medium flex items-center gap-2.5 transition-colors ${
+                        item.contextualData?.links?.length
+                          ? 'text-neutral-200 hover:bg-neutral-800 hover:text-white cursor-pointer'
+                          : 'text-neutral-600 cursor-not-allowed'
+                      }`}
+                    >
+                      <LinkIcon className="w-4 h-4 shrink-0" />
+                      <div>
+                        <div className="font-semibold">Copiar links da mídia</div>
+                        <div className="text-xs text-neutral-400">
+                          {item.contextualData?.links?.length
+                            ? `${item.contextualData.links.length} link(s) encontrados na página`
+                            : 'Esta página não trazia links junto da mídia'}
+                        </div>
+                      </div>
+                    </button>
+
+                    {item.contextualData?.author?.profileUrl && (
+                      <a
+                        href={item.contextualData.author.profileUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={() => setShowToolsMenu(false)}
+                        className="w-full px-2.5 py-2 rounded-xl text-left text-xs font-medium text-neutral-200 hover:bg-neutral-800 hover:text-white flex items-center gap-2.5 transition-colors cursor-pointer"
+                      >
+                        <User className="w-4 h-4 text-zinc-300 shrink-0" />
+                        <div>
+                          <div className="font-semibold">Abrir perfil de quem publicou</div>
+                          <div className="text-xs text-neutral-400 truncate">
+                            {item.contextualData.author.name || item.contextualData.author.handle}
+                          </div>
+                        </div>
+                      </a>
+                    )}
 
                     <div className="h-px bg-white/10 my-1" />
 
@@ -1235,6 +1404,6 @@ export const LightboxModal: React.FC<LightboxModalProps> = ({
         </Suspense>
       )}
 
-    </div>
+    </dialog>
   );
 };

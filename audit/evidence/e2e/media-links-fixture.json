@@ -1,0 +1,390 @@
+{
+  "runAt": "2026-09-18T02:53:46.358Z",
+  "checks": [
+    {
+      "n": "itens capturados com contexto",
+      "ok": true,
+      "d": "itens=14"
+    },
+    {
+      "n": "imagem-link para o YouTube vira link \"self\"",
+      "ok": true,
+      "d": "[{\"url\":\"https://www.youtube.com/watch?v=abc12345678\",\"label\":\"youtube.com\",\"kind\":\"self\"}]"
+    },
+    {
+      "n": "link para o arquivo de imagem NAO vira link associado",
+      "ok": true,
+      "d": "[]"
+    },
+    {
+      "n": "perfil do autor capturado",
+      "ok": true,
+      "d": "{\"name\":\"Fulano da Silva\",\"handle\":\"\",\"avatar\":\"\",\"profileUrl\":\"https://nexus-links.test/user/fulano\"}"
+    },
+    {
+      "n": "perfil aparece na lista de links",
+      "ok": true,
+      "d": "[{\"url\":\"https://nexus-links.test/user/fulano/comments/1\",\"label\":\"Publicação original\",\"kind\":\"post\"},{\"url\":\"https://nexus-links.test/user/fulano\",\"label\":\"Fulano da Silva\",\"kind\":\"profile\"}]"
+    },
+    {
+      "n": "javascript: e # filtrados",
+      "ok": true,
+      "d": "ok"
+    },
+    {
+      "n": "texto ao redor preenchido",
+      "ok": true,
+      "d": "Fulano da Silva 1 set acao sem destino ancora vazia"
+    },
+    {
+      "n": "controle de agrupar existe",
+      "ok": true,
+      "d": "{\"groupChip\":true,\"groupChipDisabled\":false,\"groupChipText\":\"Autor 4\",\"flatCount\":14}"
+    },
+    {
+      "n": "agrupar reune os 4 itens de Fulano em 1 grupo",
+      "ok": true,
+      "d": "[\"F Fulano da Silva 4 mídia(s)\",\"B Beltrana 1 mídia(s)\",\"Canal A 2 mídia(s)\",\"Canal B 1 mídia(s)\"]"
+    },
+    {
+      "n": "sugestao do Canal A atribuida ao Canal A",
+      "ok": true,
+      "d": "{\"name\":\"Canal A\",\"handle\":\"\",\"avatar\":\"https://nexus-links.test/img/s1.png\",\"profileUrl\":\"https://nexus-links.test/watch?v=s1\"}"
+    },
+    {
+      "n": "sugestao do Canal B atribuida ao Canal B (nao ao primeiro do conteiner)",
+      "ok": true,
+      "d": "{\"name\":\"Canal B\",\"handle\":\"\",\"avatar\":\"https://nexus-links.test/img/s3.png\",\"profileUrl\":\"https://nexus-links.test/watch?v=s3\"}"
+    },
+    {
+      "n": "imagem solta no conteiner fica sem autor",
+      "ok": true,
+      "d": "null"
+    },
+    {
+      "n": "tooltip \"2x\" do player nunca vira autor",
+      "ok": true,
+      "d": "ok"
+    },
+    {
+      "n": "Canal A agrupa 2, nao engole o conteiner",
+      "ok": true,
+      "d": "[\"F Fulano da Silva 4 mídia(s)\",\"B Beltrana 1 mídia(s)\",\"Canal A 2 mídia(s)\",\"Canal B 1 mídia(s)\"]"
+    },
+    {
+      "n": "quatro autores distintos (Fulano, Beltrana, Canal A, Canal B)",
+      "ok": true,
+      "d": "[\"F Fulano da Silva 4 mídia(s)\",\"B Beltrana 1 mídia(s)\",\"Canal A 2 mídia(s)\",\"Canal B 1 mídia(s)\"]"
+    },
+    {
+      "n": "nada se perde ao agrupar",
+      "ok": true,
+      "d": "{\"agrupado\":14,\"plano\":14}"
+    },
+    {
+      "n": "opcao Destino habilitada",
+      "ok": true,
+      "d": "{\"disabled\":false,\"text\":\"Destino 4\"}"
+    },
+    {
+      "n": "agrupar por destino troca o agrupamento (sem cabecalhos de autor)",
+      "ok": true,
+      "d": "{\"groups\":[\"youtube.com 1 mídia(s)\",\"loja.test 1 com rastreamento 1 mídia(s)\",\"Link encurtado 1 mídia(s)\",\"Dentro deste site 4 mídia(s)\",\"Sem destino 7 mídia(s)\"],\"authorHeaders\":0,\"cardsTotal\":14}"
+    },
+    {
+      "n": "imagem-link do YouTube no grupo youtube.com",
+      "ok": true,
+      "d": "youtube.com 1 mídia(s)"
+    },
+    {
+      "n": "loja externa marcada com rastreamento",
+      "ok": true,
+      "d": "loja.test 1 com rastreamento 1 mídia(s)"
+    },
+    {
+      "n": "encurtador em \"Link encurtado\"",
+      "ok": true,
+      "d": "Link encurtado 1 mídia(s)"
+    },
+    {
+      "n": "links para o proprio site em \"Dentro deste site\" (3 sugestoes + 1 interno)",
+      "ok": true,
+      "d": "Dentro deste site 4 mídia(s)"
+    },
+    {
+      "n": "externos antes dos grupos especiais",
+      "ok": true,
+      "d": "[\"youtube.com 1 mídia(s)\",\"loja.test 1 com rastreamento 1 mídia(s)\",\"Link encurtado 1 mídia(s)\",\"Dentro deste site 4 mídia(s)\",\"Sem destino 7 mídia(s)\"]"
+    },
+    {
+      "n": "nada se perde ao agrupar por destino",
+      "ok": true,
+      "d": "{\"destino\":14,\"plano\":14}"
+    }
+  ],
+  "state": {
+    "groupChip": true,
+    "groupChipDisabled": false,
+    "groupChipText": "Autor 4",
+    "flatCount": 14
+  },
+  "grouped": {
+    "groups": [
+      "F Fulano da Silva 4 mídia(s)",
+      "B Beltrana 1 mídia(s)",
+      "Canal A 2 mídia(s)",
+      "Canal B 1 mídia(s)"
+    ],
+    "ungrouped": 1,
+    "cardsTotal": 14,
+    "chipPressed": "true",
+    "headerBoxes": [
+      {
+        "w": 612,
+        "h": 27,
+        "top": 184,
+        "display": "flex",
+        "visibility": "visible",
+        "opacity": "1"
+      },
+      {
+        "w": 612,
+        "h": 27,
+        "top": 375,
+        "display": "flex",
+        "visibility": "visible",
+        "opacity": "1"
+      },
+      {
+        "w": 612,
+        "h": 27,
+        "top": 566,
+        "display": "flex",
+        "visibility": "visible",
+        "opacity": "1"
+      },
+      {
+        "w": 612,
+        "h": 27,
+        "top": 757,
+        "display": "flex",
+        "visibility": "visible",
+        "opacity": "1"
+      }
+    ],
+    "firstCardAlt": "f1",
+    "cardOrder": [
+      "f1",
+      "f2",
+      "f3",
+      "f4",
+      "b1",
+      "sug-a1",
+      "sug-a2",
+      "sug-b1",
+      "capa do video",
+      "miniatura",
+      "solta",
+      "loja1",
+      "curto",
+      "interno"
+    ]
+  },
+  "items": [
+    {
+      "alt": "capa do video",
+      "links": [
+        {
+          "url": "https://www.youtube.com/watch?v=abc12345678",
+          "label": "youtube.com",
+          "kind": "self"
+        }
+      ],
+      "author": null
+    },
+    {
+      "alt": "f1",
+      "links": [
+        {
+          "url": "https://nexus-links.test/user/fulano/comments/1",
+          "label": "Publicação original",
+          "kind": "post"
+        },
+        {
+          "url": "https://nexus-links.test/user/fulano",
+          "label": "Fulano da Silva",
+          "kind": "profile"
+        }
+      ],
+      "author": {
+        "name": "Fulano da Silva",
+        "handle": "",
+        "avatar": "",
+        "profileUrl": "https://nexus-links.test/user/fulano"
+      }
+    },
+    {
+      "alt": "f2",
+      "links": [
+        {
+          "url": "https://nexus-links.test/user/fulano/comments/1",
+          "label": "Publicação original",
+          "kind": "post"
+        },
+        {
+          "url": "https://nexus-links.test/user/fulano",
+          "label": "Fulano da Silva",
+          "kind": "profile"
+        }
+      ],
+      "author": {
+        "name": "Fulano da Silva",
+        "handle": "",
+        "avatar": "",
+        "profileUrl": "https://nexus-links.test/user/fulano"
+      }
+    },
+    {
+      "alt": "f3",
+      "links": [
+        {
+          "url": "https://nexus-links.test/user/fulano/comments/1",
+          "label": "Publicação original",
+          "kind": "post"
+        },
+        {
+          "url": "https://nexus-links.test/user/fulano",
+          "label": "Fulano da Silva",
+          "kind": "profile"
+        }
+      ],
+      "author": {
+        "name": "Fulano da Silva",
+        "handle": "",
+        "avatar": "",
+        "profileUrl": "https://nexus-links.test/user/fulano"
+      }
+    },
+    {
+      "alt": "f4",
+      "links": [
+        {
+          "url": "https://nexus-links.test/user/fulano",
+          "label": "Fulano da Silva",
+          "kind": "profile"
+        }
+      ],
+      "author": {
+        "name": "Fulano da Silva",
+        "handle": "",
+        "avatar": "",
+        "profileUrl": "https://nexus-links.test/user/fulano"
+      }
+    },
+    {
+      "alt": "b1",
+      "links": [
+        {
+          "url": "https://nexus-links.test/user/beltrana",
+          "label": "Beltrana",
+          "kind": "profile"
+        }
+      ],
+      "author": {
+        "name": "Beltrana",
+        "handle": "",
+        "avatar": "",
+        "profileUrl": "https://nexus-links.test/user/beltrana"
+      }
+    },
+    {
+      "alt": "miniatura",
+      "author": null
+    },
+    {
+      "alt": "sug-a1",
+      "links": [
+        {
+          "url": "https://nexus-links.test/watch?v=s1",
+          "label": "Canal A",
+          "kind": "self"
+        }
+      ],
+      "author": {
+        "name": "Canal A",
+        "handle": "",
+        "avatar": "https://nexus-links.test/img/s1.png",
+        "profileUrl": "https://nexus-links.test/watch?v=s1"
+      }
+    },
+    {
+      "alt": "sug-a2",
+      "links": [
+        {
+          "url": "https://nexus-links.test/watch?v=s2",
+          "label": "Canal A",
+          "kind": "self"
+        }
+      ],
+      "author": {
+        "name": "Canal A",
+        "handle": "",
+        "avatar": "https://nexus-links.test/img/s2.png",
+        "profileUrl": "https://nexus-links.test/watch?v=s2"
+      }
+    },
+    {
+      "alt": "sug-b1",
+      "links": [
+        {
+          "url": "https://nexus-links.test/watch?v=s3",
+          "label": "Canal B",
+          "kind": "self"
+        }
+      ],
+      "author": {
+        "name": "Canal B",
+        "handle": "",
+        "avatar": "https://nexus-links.test/img/s3.png",
+        "profileUrl": "https://nexus-links.test/watch?v=s3"
+      }
+    },
+    {
+      "alt": "solta",
+      "author": null
+    },
+    {
+      "alt": "loja1",
+      "links": [
+        {
+          "url": "https://loja.test/produto?utm_source=ig&utm_medium=post",
+          "label": "loja.test",
+          "kind": "self"
+        }
+      ],
+      "author": null
+    },
+    {
+      "alt": "curto",
+      "links": [
+        {
+          "url": "https://bit.ly/abc123",
+          "label": "bit.ly",
+          "kind": "self"
+        }
+      ],
+      "author": null
+    },
+    {
+      "alt": "interno",
+      "links": [
+        {
+          "url": "https://nexus-links.test/outra-pagina",
+          "label": "nexus-links.test",
+          "kind": "self"
+        }
+      ],
+      "author": null
+    }
+  ]
+}

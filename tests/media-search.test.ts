@@ -55,6 +55,45 @@ console.log('\n[media-search] Texto (B2)');
 expectIds('"brasil" nao casa imagem sem alt que herdou o titulo da pagina', byQuery('brasil'), [7]);
 expectIds('"montanha" casa o alt', byQuery('montanha'), [2]);
 
+// Fixture propria: a de cima enumera ids exatos nos filtros, entao acrescentar itens la quebraria
+// as assercoes existentes.
+const CONTEXTO: Item[] = [
+  {
+    id: 10,
+    type: 'img',
+    src: 'https://cdn.exemplo.com/a.jpg',
+    title: '',
+    alt: '',
+    contextualData: {
+      author: { name: 'Fulano da Silva', handle: '@fulano', profileUrl: 'https://x.com/fulano' },
+      caption: 'protesto na avenida central',
+      links: [{ url: 'https://www.youtube.com/watch?v=abc', label: 'Assista aqui', kind: 'self' }],
+      commentsSample: [{ id: 'c0', author: 'Beltrana', text: 'que foto incrivel' }],
+    },
+  },
+  {
+    id: 11,
+    type: 'img',
+    src: 'https://cdn.exemplo.com/b.jpg',
+    title: 'reportagem sobre fulano',
+    alt: '',
+    contextualData: { author: { name: 'Sicrano', handle: '@sicrano' }, surroundingText: 'texto longo do cartao com protesto e muitas outras palavras' },
+  },
+  { id: 12, type: 'img', src: 'https://cdn.exemplo.com/c.jpg', title: '', alt: '' },
+];
+const byContexto = (q: string) => CONTEXTO.filter((m) => matchesMediaQuery(m, q, {})).map((m) => m.id);
+
+console.log('\n[media-search] Contexto da publicacao');
+expectIds('nome do autor e pesquisavel', byContexto('fulano da silva'), [10]);
+expectIds('legenda da publicacao e pesquisavel', byContexto('avenida'), [10]);
+expectIds('texto de comentario e pesquisavel', byContexto('incrivel'), [10]);
+expectIds('rotulo do link e pesquisavel', byContexto('assista'), [10]);
+expectIds('dominio do link e pesquisavel', byContexto('youtube.com'), [10]);
+expectIds('"@fulano" casa so o autor, nao o titulo que contem "fulano"', byContexto('@fulano'), [10]);
+expectIds('"@sicrano" casa pelo handle', byContexto('@sicrano'), [11]);
+expectIds('"@" de autor inexistente nao casa nada', byContexto('@ninguem'), []);
+expectIds('texto ao redor NAO entra no indice (evita casar tudo)', byContexto('muitas outras palavras'), []);
+
 console.log('\n[media-search] Utilitarios');
 expectIds('mediaKind de data URI SVG', [mediaKind(FIXTURE[4]) === 'svg' ? 5 : 0], [5]);
 expectIds('fileExtension normaliza jpeg -> jpg', [fileExtension(FIXTURE[0]) === 'jpg' ? 1 : 0], [1]);

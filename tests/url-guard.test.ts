@@ -1,7 +1,8 @@
 /**
  * Protecao SSRF das rotas que buscam URLs do cliente (audit/reports/17 §7).
  */
-import { isPrivateAddress, assertPublicHttpUrl, createGuardedFetch, UnsafeUrlError } from '../src/services/security/urlGuard';
+import { isPrivateAddress, assertPublicHttpUrl, createGuardedFetch, pinnedConnectOptions, UnsafeUrlError } from '../src/services/security/urlGuard';
+import { Agent } from 'undici';
 
 let passed = 0;
 let failed = 0;
@@ -60,6 +61,24 @@ async function run() {
   const okFetch = (async () => new Response('ok', { status: 200 })) as unknown as typeof fetch;
   const okResponse = await createGuardedFetch(okFetch, lookupTo('93.184.216.34'))('https://example.com/ok.jpg');
   check('destino publico retorna a resposta', okResponse.status === 200);
+
+  console.log('\n[url-guard] Pin de DNS rebinding');
+  {
+    const opts = pinnedConnectOptions({ hostname: 'example.com', protocol: 'https:', port: '443' } as any, 'example.com', '93.184.216.34');
+    check('hostname de conexao trocado pelo IP validado', opts.hostname === '93.184.216.34', JSON.stringify(opts));
+    check('servername preservado para SNI/certificado (nao vira o IP)', opts.servername === 'example.com', JSON.stringify(opts));
+
+    const optsWithExplicitServername = pinnedConnectOptions({ hostname: 'example.com', servername: 'ja-definido.example.com', protocol: 'https:', port: '443' } as any, 'example.com', '93.184.216.34');
+    check('servername explicito (ex.: CDN) nao e sobrescrito', optsWithExplicitServername.servername === 'ja-definido.example.com');
+
+    let capturedDispatcher: unknown;
+    const dispatcherCapturingFetch = (async (_url: string, init?: any) => {
+      capturedDispatcher = init?.dispatcher;
+      return new Response('ok', { status: 200 });
+    }) as unknown as typeof fetch;
+    await createGuardedFetch(dispatcherCapturingFetch, lookupTo('93.184.216.34'))('https://example.com/pin.jpg');
+    check('cada requisicao pina a conexao num Agent (dispatcher) dedicado, nao no fetch global', capturedDispatcher instanceof Agent);
+  }
 
   console.log(`RESULTADO: ${passed} passaram, ${failed} falharam`);
   if (failed > 0) process.exit(1);

@@ -35,7 +35,11 @@ function loadPlaywright() {
 function resolveChromium() {
   const base = path.join(process.env.LOCALAPPDATA || '', 'ms-playwright');
   if (!fs.existsSync(base)) return undefined;
-  const dirs = fs.readdirSync(base).filter((d) => /^chromium-\d+$/.test(d)).sort((a, b) => Number(b.split('-')[1]) - Number(a.split('-')[1]));
+  // Builds novas de Chromium podem nao ativar o service worker da extensao em modo headless
+  // (confirmado com "chromium-1243" em 2026-09-17: timeout esperando o evento "serviceworker";
+  // funciona normal com --headed). Evita builds com esse problema ja conhecido.
+  const BROKEN_HEADLESS_REVISIONS = new Set(['1243']);
+  const dirs = fs.readdirSync(base).filter((d) => /^chromium-\d+$/.test(d) && !BROKEN_HEADLESS_REVISIONS.has(d.split('-')[1])).sort((a, b) => Number(b.split('-')[1]) - Number(a.split('-')[1]));
   for (const d of dirs) {
     const p = path.join(base, d, 'chrome-win64', 'chrome.exe');
     if (fs.existsSync(p)) return p;

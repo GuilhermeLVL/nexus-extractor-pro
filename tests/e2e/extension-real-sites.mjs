@@ -46,11 +46,21 @@ function loadPlaywright() {
 /**
  * Usa o Chromium esperado pelo Playwright se existir; senao o mais recente ja baixado em
  * ms-playwright (evita download). Chrome estavel nao aceita --load-extension desde a v137.
+ *
+ * Builds novas de Chromium OSS tambem podem ter esse problema em modo headless (confirmado com
+ * "chromium-1243" em 2026-09-17: timeout esperando o evento "serviceworker"; funciona normal com
+ * --headed) — por isso o default do Playwright so e aceito se a revisao dele nao estiver na lista
+ * de builds ja conhecidas com esse problema, e a busca em ms-playwright tambem as evita.
  */
+const BROKEN_HEADLESS_CHROMIUM_REVISIONS = new Set(['1243']);
+
 function resolveChromium(chromium) {
   if (process.env.CHROMIUM_PATH) return process.env.CHROMIUM_PATH;
   try {
-    if (fs.existsSync(chromium.executablePath())) return undefined;
+    const defaultPath = chromium.executablePath();
+    const revisionMatch = defaultPath.match(/chromium-(\d+)/);
+    const isKnownBroken = revisionMatch && BROKEN_HEADLESS_CHROMIUM_REVISIONS.has(revisionMatch[1]);
+    if (fs.existsSync(defaultPath) && !isKnownBroken) return undefined;
   } catch {
     // executablePath indisponivel
   }
@@ -58,7 +68,7 @@ function resolveChromium(chromium) {
   if (!fs.existsSync(base)) return undefined;
   const dirs = fs
     .readdirSync(base)
-    .filter((d) => /^chromium-\d+$/.test(d))
+    .filter((d) => /^chromium-\d+$/.test(d) && !BROKEN_HEADLESS_CHROMIUM_REVISIONS.has(d.split('-')[1]))
     .sort((a, b) => Number(b.split('-')[1]) - Number(a.split('-')[1]));
   for (const d of dirs) {
     for (const rel of ['chrome-win64/chrome.exe', 'chrome-win/chrome.exe', 'chrome-linux/chrome', 'chrome-mac/Chromium.app/Contents/MacOS/Chromium']) {

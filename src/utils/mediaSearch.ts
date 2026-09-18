@@ -14,6 +14,15 @@ export type MediaKind = 'img' | 'gif' | 'svg' | 'video';
 type SearchableMedia = Pick<MediaItem, 'type' | 'src' | 'mimeType' | 'alt' | 'title' | 'width' | 'height'> & {
   titleFromPage?: boolean;
   aiAnalysis?: { tags?: string[]; caption?: string } | null;
+  contextualData?: MediaItem['contextualData'] | null;
+};
+
+const hostOf = (url = '') => {
+  try {
+    return new URL(url).hostname.replace(/^www\./, '');
+  } catch {
+    return '';
+  }
 };
 
 const pathOf = (src = '') => src.split(/[?#]/)[0].toLowerCase();
@@ -80,6 +89,15 @@ export function matchesMediaQuery(m: SearchableMedia, rawQuery: string, opts: { 
   const q = rawQuery.trim().toLowerCase();
   if (!q) return true;
 
+  // "@fulano" busca a pessoa, nao o texto: e o atalho de rastreabilidade ("tudo deste autor").
+  if (q.startsWith('@') && q.length > 1) {
+    const needle = q.slice(1);
+    const author = m.contextualData?.author;
+    if (!author) return false;
+    const handle = (author.handle || '').toLowerCase().replace(/^@+/, '');
+    return handle.includes(needle) || (author.name || '').toLowerCase().includes(needle);
+  }
+
   const kindWord = KIND_WORDS[q];
   if (kindWord) return mediaKind(m) === kindWord;
 
@@ -100,11 +118,19 @@ export function matchesMediaQuery(m: SearchableMedia, rawQuery: string, opts: { 
     if (dims.includes(q.replace(/\s*[×x*]\s*/g, 'x'))) return true;
   }
 
+  // surroundingText fica DE FORA de proposito: sao 300 caracteres do cartao inteiro por item,
+  // entao quase toda busca casaria com quase tudo. Ele continua visivel nos Detalhes da midia.
   const text = [
     m.aiAnalysis?.tags?.join(' '),
     m.aiAnalysis?.caption,
     m.alt,
     m.titleFromPage ? '' : m.title,
+    m.contextualData?.author?.name,
+    m.contextualData?.author?.handle,
+    m.contextualData?.caption,
+    m.contextualData?.parentCommentText,
+    m.contextualData?.commentsSample?.map((c) => `${c.author} ${c.text}`).join(' '),
+    m.contextualData?.links?.map((l) => `${l.label} ${hostOf(l.url)}`).join(' '),
   ]
     .filter(Boolean)
     .join('\n')

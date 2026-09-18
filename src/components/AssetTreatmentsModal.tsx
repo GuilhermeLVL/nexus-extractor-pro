@@ -10,6 +10,7 @@ import {
   detectResolutionTier,
   detectAspectCategory
 } from '../utils/forensicsAndProcessing';
+import { useModalDialog } from '../hooks/useModalDialog';
 
 interface AssetTreatmentsModalProps {
   item: MediaItem;
@@ -113,6 +114,8 @@ export const AssetTreatmentsModal: React.FC<AssetTreatmentsModalProps> = ({
     return () => window.removeEventListener('keydown', handleKeyDown, true);
   }, [isOpen, onClose]);
 
+  const { dialogRef, onBackdropClick } = useModalDialog(isOpen);
+
   if (!isOpen) return null;
 
   const resolutionTier = detectResolutionTier(item.width, item.height);
@@ -120,13 +123,12 @@ export const AssetTreatmentsModal: React.FC<AssetTreatmentsModalProps> = ({
   const displayRatio = (item.width && item.height) ? (item.width / item.height).toFixed(2) : '1.00';
 
   return (
-    <div 
-      className="fixed inset-0 z-[80] bg-black/80 backdrop-blur-md flex items-center justify-center p-4 animate-in fade-in duration-200 select-text"
-      onClick={(e) => {
-        if (e.target === e.currentTarget) onClose();
-      }}
+    <dialog
+      ref={dialogRef}
+      className="m-auto w-full max-w-2xl max-h-[92vh] p-4 border-0 bg-transparent backdrop:bg-black/80 backdrop:backdrop-blur-md animate-in fade-in duration-200 select-text"
+      onClick={onBackdropClick(onClose)}
     >
-      <div className="w-full max-w-2xl bg-neutral-900 border border-neutral-800 rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[92vh] animate-in zoom-in-95 duration-200">
+      <div className="w-full max-h-full bg-neutral-900 border border-neutral-800 rounded-2xl shadow-2xl overflow-hidden flex flex-col animate-in zoom-in-95 duration-200">
         {/* Header */}
         <div className="px-5 py-4 bg-neutral-950 border-b border-neutral-800 flex items-center justify-between">
           <div className="flex items-center gap-3">
@@ -342,6 +344,6 @@ export const AssetTreatmentsModal: React.FC<AssetTreatmentsModalProps> = ({
           </button>
         </div>
       </div>
-    </div>
+    </dialog>
   );
 };

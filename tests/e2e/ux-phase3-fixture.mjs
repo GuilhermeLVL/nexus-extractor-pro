@@ -38,7 +38,11 @@ function loadPlaywright() {
 function resolveChromium() {
   const base = path.join(process.env.LOCALAPPDATA || '', 'ms-playwright');
   if (!fs.existsSync(base)) return undefined;
-  const dirs = fs.readdirSync(base).filter((d) => /^chromium-\d+$/.test(d)).sort((a, b) => Number(b.split('-')[1]) - Number(a.split('-')[1]));
+  // Builds novas de Chromium podem nao ativar o service worker da extensao em modo headless
+  // (confirmado com "chromium-1243" em 2026-09-17: timeout esperando o evento "serviceworker";
+  // funciona normal com --headed). Evita builds com esse problema ja conhecido.
+  const BROKEN_HEADLESS_REVISIONS = new Set(['1243']);
+  const dirs = fs.readdirSync(base).filter((d) => /^chromium-\d+$/.test(d) && !BROKEN_HEADLESS_REVISIONS.has(d.split('-')[1])).sort((a, b) => Number(b.split('-')[1]) - Number(a.split('-')[1]));
   for (const d of dirs) {
     const p = path.join(base, d, 'chrome-win64', 'chrome.exe');
     if (fs.existsSync(p)) return p;
@@ -150,8 +154,10 @@ async function main() {
   await firstCard.hover();
   await firstCard.getByTestId('card-download').click().catch((e) => (details.downloadClickError = e.message));
   details.downloadStarted = (await downloadEvent) || (await sw.evaluate(() => self.__nexusDownloads.length)) > 0;
-  // Tela cheia = sobreposicao fixa z-[70] (o rodape do painel tambem tem um "Mais ações", entao o nome nao basta)
-  const fsOverlay = frame.locator('div.fixed.inset-0.z-\\[70\\]');
+  // Tela cheia pelo data-testid (o rodape do painel tambem tem um "Mais ações", entao o nome nao basta).
+  // Antes era `div.fixed.inset-0.z-[70]`: quebrou quando a tela cheia virou <dialog> nativo, e o passo 3
+  // (que afirma que baixar NAO abre a tela cheia) passou a passar sempre, sem testar nada.
+  const fsOverlay = frame.getByTestId('fullscreen-viewer');
   details.lightboxAfterDownload = (await fsOverlay.count()) > 0;
 
   // 4. clique no card abre a tela cheia

@@ -15,8 +15,10 @@ import {
 const LightboxModal = lazy(() =>
   import('../components/LightboxModal').then((m) => ({ default: m.LightboxModal }))
 );
-const ArtStudioModal = lazy(() =>
-  import('../components/ArtStudioModal').then((m) => ({ default: m.ArtStudioModal }))
+// ArtStudioModal foi absorvido pelo UnifiedEditorModal (mesma consolidacao de
+// LightboxModal.tsx) — mantinha uma segunda implementacao de "pintura" viva em paralelo.
+const UnifiedEditorModal = lazy(() =>
+  import('../components/editor/UnifiedEditorModal').then((m) => ({ default: m.UnifiedEditorModal }))
 );
 const DossierSidePanel = lazy(() =>
   import('../components/dossier/DossierSidePanel').then((m) => ({ default: m.DossierSidePanel }))
@@ -208,6 +210,20 @@ function deduplicateMediaList(items: MediaItem[]): MediaItem[] {
               return { ...m, src: data.src, thumbSrc: data.src };
             };
             setMediaList((prev) => prev.map(patch));
+          }
+          break;
+
+        case 'NEXUS_UPDATE_MEDIA_CONTEXT':
+          // O autor/links carregaram depois da primeira varredura (paginas que renderizam o dono do
+          // conteudo com atraso, como o YouTube): completa o item que ja estava no painel.
+          if (data.id !== undefined && data.contextualData) {
+            setMediaList((prev) =>
+              prev.map((m) =>
+                m.id === data.id
+                  ? { ...m, contextualData: data.contextualData, postUrl: m.postUrl || data.postUrl }
+                  : m
+              )
+            );
           }
           break;
 
@@ -422,10 +438,10 @@ function deduplicateMediaList(items: MediaItem[]): MediaItem[] {
         </Suspense>
       )}
 
-      {/* Art Studio Modal */}
+      {/* Editor de imagem unificado (ex-Art Studio Modal) */}
       {activeArtMedia && (
         <Suspense fallback={<OverlayLoading />}>
-          <ArtStudioModal
+          <UnifiedEditorModal
             item={activeArtMedia}
             isOpen={true}
             onClose={() => setActiveArtMedia(null)}
