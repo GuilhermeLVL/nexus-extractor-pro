@@ -33,7 +33,12 @@ Fonte única dos nomes, textos e ícones da interface do Nexus (extensão, pain�
 | Recortar uma área da tela | Recortar tela | Nexus Lens (como ação), Lupa |
 | Varrer a página de novo | Procurar de novo | Scan Rápido, Escanear Página, Forçar Re-Scan, Varredura no DOM |
 | Encontrar imagens repetidas (conta, não apaga) | Encontrar repetidas | pHash Deduplicação, Encontrar repetidas |
-| Escolha única de agrupamento da lista (gaveta de filtros; não esconde nada) | Agrupar: Nada · Autor · Destino | Agrupar (sozinho — é das camadas do editor), Cluster, Clusterizar |
+| Escolha única de agrupamento da lista (gaveta de filtros; não esconde nada) | Agrupar: Nada · Autor · Destino · Repetidas | Agrupar (sozinho — é das camadas do editor), Cluster, Clusterizar |
+| Reunir as cópias da mesma imagem (depois de "Encontrar repetidas") | Repetidas (em "Agrupar") | Duplicatas, Reposts, pHash |
+| Selo de uma mídia que tem cópias na lista | Repetida (N) | Duplicada, Repost |
+| A cópia com a data de publicação mais cedo entre as capturadas (não prova origem na internet) | Mais antiga | Original, Primeira postagem, Fonte |
+| Quando não há ao menos duas datas comparáveis, ou elas empatam | Não dá para saber quem postou primeiro | Desconhecido, Indefinido |
+| Mídias sem nenhuma cópia na lista | Sem cópia nesta lista | Únicas, Originais |
 | Reunir as mídias publicadas pela mesma pessoa | Autor (em "Agrupar") | Agrupar por usuário, Perfis |
 | Reunir as mídias pelo site para onde levam quando clicadas | Destino (em "Agrupar") | Outbound, Links externos, Saídas |
 | Mídias que levam a outra página do mesmo site | Dentro deste site | Links internos, Interno |

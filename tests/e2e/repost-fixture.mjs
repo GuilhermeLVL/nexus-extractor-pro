@@ -201,6 +201,7 @@ async function main() {
     groups: Array.from(document.querySelectorAll('[data-testid="repost-group"]')).map((g) => g.innerText.replace(/\s+/g, ' ').trim()),
     none: Array.from(document.querySelectorAll('[data-testid="repost-group-none"]')).map((g) => g.innerText.replace(/\s+/g, ' ').trim()),
     cardsTotal: document.querySelectorAll('button[aria-label="Ver em tela cheia"]').length,
+    pressed: Object.fromEntries(['none', 'author', 'destination', 'reposts'].map((k) => [k, document.querySelector(`[data-testid="group-by-${k}"]`)?.getAttribute('aria-pressed')])),
   }));
   await page.setViewportSize({ width: 1441, height: 901 });
   await page.waitForTimeout(1200);
@@ -230,6 +231,7 @@ async function main() {
     ['agrupar mostra 1 conjunto de 3 com a mais antiga', grouped.groups.length === 1 && /3 vezes/.test(grouped.groups[0]) && /Mais antiga: Beltrana/.test(grouped.groups[0]), JSON.stringify(grouped.groups)],
     ['resto em "Sem cópia nesta lista"', grouped.none.length === 1 && /Sem cópia/.test(grouped.none[0]), JSON.stringify(grouped.none)],
     ['nada se perde ao agrupar', grouped.cardsTotal === flatCount, JSON.stringify({ agrupado: grouped.cardsTotal, plano: flatCount })],
+    ['so "Repetidas" marcada no seletor', grouped.pressed.reposts === 'true' && grouped.pressed.none === 'false', JSON.stringify(grouped.pressed)],
     ['Detalhes listam as 3 copias', Boolean(details && /aparece 3 vezes/.test(details) && /Fulano/.test(details) && /Beltrana/.test(details) && /Sicrano/.test(details)), String(details)],
     ['copia sem data aparece como "Sem data comparável"', Boolean(details && /Sem data comparável/.test(details)), String(details)],
     ['Detalhes avisam que nao prova a origem na internet', Boolean(details && /não prova quem publicou primeiro na internet/.test(details)), String(details)],

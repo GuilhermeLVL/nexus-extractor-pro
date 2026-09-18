@@ -2275,21 +2275,23 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
 
                         {/* Copias da mesma imagem na lista (depois de "Encontrar repetidas") */}
                         {item.repostGroup && (
+                          // Empilhados (nao lado a lado): em cards estreitos os dois selos na mesma
+                          // linha quebravam o texto ao meio. Ancorado embaixo, a pilha cresce para cima.
                           <div
                             data-testid="repost-badge"
-                            className="absolute bottom-8 left-1.5 z-10 flex items-center gap-1 pointer-events-none"
+                            className="absolute bottom-8 left-1.5 z-10 flex flex-col items-start gap-1 pointer-events-none"
                           >
-                            <span className="px-1.5 py-0.5 rounded-full bg-black/70 backdrop-blur-md border border-white/20 text-xs text-zinc-200">
-                              Repetida ({item.repostGroup.size})
-                            </span>
                             {item.repostGroup.earliestId === item.id && (
                               <span
                                 data-testid="repost-earliest"
-                                className="px-1.5 py-0.5 rounded-full bg-white text-black text-xs font-semibold"
+                                className="px-1.5 py-0.5 rounded-full bg-white text-black text-xs font-semibold whitespace-nowrap"
                               >
                                 Mais antiga
                               </span>
                             )}
+                            <span className="px-1.5 py-0.5 rounded-full bg-black/70 backdrop-blur-md border border-white/20 text-xs text-zinc-200 whitespace-nowrap">
+                              Repetida ({item.repostGroup.size})
+                            </span>
                           </div>
                         )}
 

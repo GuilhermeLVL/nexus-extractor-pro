@@ -1,5 +1,5 @@
 {
-  "runAt": "2026-09-18T02:53:46.358Z",
+  "runAt": "2026-09-18T03:13:57.039Z",
   "checks": [
     {
       "n": "itens capturados com contexto",
@@ -142,7 +142,7 @@
       {
         "w": 612,
         "h": 27,
-        "top": 184,
+        "top": 208,
         "display": "flex",
         "visibility": "visible",
         "opacity": "1"
@@ -150,7 +150,7 @@
       {
         "w": 612,
         "h": 27,
-        "top": 375,
+        "top": 399,
         "display": "flex",
         "visibility": "visible",
         "opacity": "1"
@@ -158,7 +158,7 @@
       {
         "w": 612,
         "h": 27,
-        "top": 566,
+        "top": 590,
         "display": "flex",
         "visibility": "visible",
         "opacity": "1"
@@ -166,7 +166,7 @@
       {
         "w": 612,
         "h": 27,
-        "top": 757,
+        "top": 781,
         "display": "flex",
         "visibility": "visible",
         "opacity": "1"

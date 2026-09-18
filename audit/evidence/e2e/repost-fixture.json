@@ -1,0 +1,34 @@
+{
+  "runAt": "2026-09-18T03:14:16.425Z",
+  "before": {
+    "disabled": true,
+    "reason": "Destino: nenhuma mídia é link para outra página · Repetidas: use \"Encontrar repetidas\" primeiro"
+  },
+  "afterRun": {
+    "badged": [
+      "copia-fulano",
+      "copia-beltrana",
+      "copia-sicrano"
+    ],
+    "earliest": [
+      "copia-beltrana"
+    ],
+    "notice": "Repetidas"
+  },
+  "grouped": {
+    "groups": [
+      "Mesma imagem, 3 vezes 3 autor(es) Mais antiga: Beltrana 3 mídia(s)"
+    ],
+    "none": [
+      "Sem cópia nesta lista 5 mídia(s)"
+    ],
+    "cardsTotal": 8,
+    "pressed": {
+      "none": "false",
+      "author": "false",
+      "destination": "false",
+      "reposts": "true"
+    }
+  },
+  "details": "Esta imagem aparece 3 vezes nesta lista A mais antiga é só entre as mídias capturadas aqui; isso não prova quem publicou primeiro na internet. Fulano 03/09/2026, 07:00 Beltrana Mais antiga 01/09/2026, 05:00 Sicrano esta Sem data comparável"
+}

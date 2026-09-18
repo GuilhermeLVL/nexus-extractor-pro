@@ -1,0 +1,3306 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nexus Metropolis • Design Urbano Monocromático & Level Design 3D</title>
+  
+  <!-- Tipografia Monumental e Técnica -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=JetBrains+Mono:wght@300;400;500;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg-void: #020204;
+      --panel-bg: rgba(6, 6, 10, 0.88);
+      --panel-border: rgba(255, 255, 255, 0.16);
+      --panel-border-bright: rgba(255, 255, 255, 0.45);
+      --text-main: #f5f5fa;
+      --text-muted: #808092;
+      --accent-white: #ffffff;
+      --accent-silver: #d0d0dc;
+      --font-display: 'Cinzel', serif;
+      --font-ui: 'Plus Jakarta Sans', sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    body, html {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: var(--bg-void);
+      color: var(--text-main);
+      font-family: var(--font-ui);
+      font-size: 13px;
+    }
+
+    #webgl-canvas-container {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+    }
+
+    /* Vinheta de Alto Contraste (Chiaroscuro) */
+    .cinematic-vignette {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 2;
+      background: radial-gradient(circle at 50% 50%, transparent 40%, rgba(0, 0, 0, 0.75) 86%, #000 100%);
+      box-shadow: inset 0 0 150px rgba(0, 0, 0, 0.98);
+    }
+
+    .cinematic-vignette::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: repeating-linear-gradient(0deg, rgba(255,255,255,0.012) 0px, rgba(255,255,255,0.012) 1px, transparent 1px, transparent 3px);
+      opacity: 0.3;
+    }
+
+    .hud-layer {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 10;
+      pointer-events: none;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 24px 30px;
+    }
+
+    .interactive {
+      pointer-events: auto;
+    }
+
+    .glass-card {
+      background: var(--panel-bg);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border: 1px solid var(--panel-border);
+      border-radius: 6px;
+      box-shadow: 0 24px 54px rgba(0, 0, 0, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .glass-card:hover {
+      border-color: var(--panel-border-bright);
+    }
+
+    /* Cabeçalho */
+    .world-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+    }
+
+    .title-block {
+      padding: 14px 22px;
+      border-left: 3px solid #ffffff;
+    }
+
+    .world-main-title {
+      font-family: var(--font-display);
+      font-size: 17px;
+      letter-spacing: 0.28em;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .world-sub-title {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.24em;
+      color: var(--text-muted);
+      margin-top: 4px;
+      text-transform: uppercase;
+    }
+
+    .world-manifesto {
+      font-size: 11px;
+      line-height: 1.45;
+      color: #9c9cb0;
+      max-width: 520px;
+      margin-top: 8px;
+      font-weight: 300;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      padding-top: 6px;
+    }
+
+    /* Navegador de Vistas e Cenários */
+    .scenario-navigator {
+      display: flex;
+      gap: 6px;
+      padding: 6px;
+      border-radius: 8px;
+      flex-wrap: wrap;
+      max-width: 780px;
+    }
+
+    .scenario-pill {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: var(--text-muted);
+      padding: 7px 11px;
+      border-radius: 4px;
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .scenario-pill:hover {
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+      border-color: rgba(255, 255, 255, 0.35);
+      transform: translateY(-1px);
+    }
+
+    .scenario-pill.active {
+      background: #ffffff;
+      color: #000000;
+      border-color: #ffffff;
+      font-weight: 700;
+      box-shadow: 0 0 20px rgba(255, 255, 255, 0.5);
+    }
+
+    /* Barra Lateral */
+    .side-stack {
+      position: absolute;
+      top: 135px;
+      left: 30px;
+      width: 320px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      max-height: calc(100vh - 215px);
+      overflow-y: auto;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(255,255,255,0.2) transparent;
+    }
+
+    .section-header {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--text-muted);
+      padding-bottom: 6px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .param-row {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-top: 10px;
+    }
+
+    .param-label {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: #c4c4d6;
+    }
+
+    .param-label span:last-child {
+      color: #fff;
+      font-weight: 600;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      height: 4px;
+      background: rgba(255, 255, 255, 0.15);
+      border-radius: 2px;
+      outline: none;
+      -webkit-appearance: none;
+      appearance: none;
+      cursor: pointer;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 12px;
+      height: 12px;
+      border-radius: 2px;
+      background: #ffffff;
+      cursor: pointer;
+      box-shadow: 0 0 10px rgba(255, 255, 255, 0.9);
+    }
+
+    .btn {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: var(--text-main);
+      padding: 9px 12px;
+      border-radius: 4px;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-transform: uppercase;
+      transition: all 0.2s ease;
+    }
+
+    .btn:hover {
+      background: rgba(255, 255, 255, 0.16);
+      border-color: rgba(255, 255, 255, 0.45);
+      color: #fff;
+    }
+
+    .btn-solid {
+      background: #ffffff;
+      color: #000000;
+      border-color: #ffffff;
+      font-weight: 700;
+    }
+
+    .btn-solid:hover {
+      background: #e6e6ee;
+      box-shadow: 0 0 20px rgba(255, 255, 255, 0.45);
+      color: #000;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .seed-box {
+      display: flex;
+      gap: 6px;
+      margin-top: 6px;
+    }
+
+    .seed-input {
+      flex: 1;
+      background: rgba(0,0,0,0.5);
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 4px;
+      color: #fff;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      padding: 6px 10px;
+      outline: none;
+    }
+
+    .level-design-features {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .feature-item {
+      background: rgba(0,0,0,0.4);
+      border: 1px solid rgba(255,255,255,0.08);
+      padding: 7px 10px;
+      border-radius: 4px;
+      font-size: 10px;
+      font-family: var(--font-mono);
+      display: flex;
+      justify-content: space-between;
+      color: #bbb;
+    }
+
+    .feature-item strong {
+      color: #fff;
+    }
+
+    .footer-dock {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 20px;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .telemetry-tag {
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    .fps-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255,255,255,0.08);
+      padding: 2px 8px;
+      border-radius: 4px;
+      border: 1px solid rgba(255,255,255,0.15);
+      color: #ffffff;
+      font-weight: 700;
+    }
+
+    .status-dot {
+      display: inline-block;
+      width: 7px;
+      height: 7px;
+      background: #ffffff;
+      border-radius: 50%;
+      box-shadow: 0 0 10px #ffffff;
+      animation: pulse-beacon 2s infinite ease-in-out;
+    }
+
+    @keyframes pulse-beacon {
+      0%, 100% { opacity: 0.35; transform: scale(0.85); }
+      50% { opacity: 1; transform: scale(1.2); }
+    }
+
+    .camera-hint {
+      position: absolute;
+      bottom: 58px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      color: rgba(255, 255, 255, 0.5);
+      text-transform: uppercase;
+      pointer-events: none;
+      background: rgba(0,0,0,0.65);
+      padding: 5px 14px;
+      border-radius: 20px;
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+
+    /* Retículo e Banner de Primeira Pessoa */
+    #walk-crosshair {
+      display: none;
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 14px;
+      height: 14px;
+      pointer-events: none;
+      z-index: 100;
+    }
+    #walk-crosshair::before, #walk-crosshair::after {
+      content: '';
+      position: absolute;
+      background: #ffffff;
+      box-shadow: 0 0 6px rgba(255,255,255,0.9);
+    }
+    #walk-crosshair::before {
+      top: 6px; left: 0; width: 14px; height: 2px;
+    }
+    #walk-crosshair::after {
+      top: 0; left: 6px; width: 2px; height: 14px;
+    }
+
+    #walk-banner {
+      display: none;
+      position: absolute;
+      top: 80px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(4, 4, 8, 0.92);
+      border: 1px solid #ffffff;
+      padding: 8px 18px;
+      border-radius: 4px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: #ffffff;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      z-index: 100;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.8);
+      pointer-events: none;
+    }
+
+    .btn.active-weather {
+      background: #ffffff !important;
+      color: #000000 !important;
+      border-color: #ffffff !important;
+      font-weight: 700;
+      box-shadow: 0 0 12px rgba(255, 255, 255, 0.4);
+    }
+
+    /* Modo Cinema (Ocultação Imersiva da HUD) */
+    body.cinema-mode .hud-layer,
+    body.cinema-mode .camera-hint {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    #cinema-exit-hint {
+      display: none;
+      position: absolute;
+      top: 18px;
+      right: 24px;
+      z-index: 250;
+      background: rgba(4, 4, 8, 0.88);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      backdrop-filter: blur(16px);
+      padding: 7px 16px;
+      border-radius: 4px;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: #fff;
+      cursor: pointer;
+      letter-spacing: 0.12em;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.8);
+      transition: all 0.2s ease;
+    }
+    #cinema-exit-hint:hover {
+      background: #ffffff;
+      color: #000000;
+    }
+    body.cinema-mode #cinema-exit-hint {
+      display: block;
+    }
+
+    /* Gaveta de Tour Arquitetônico & Histórico da Praça Sete */
+    .tour-drawer {
+      position: absolute;
+      top: 0;
+      right: -480px;
+      width: 440px;
+      height: 100%;
+      background: rgba(6, 6, 12, 0.94);
+      backdrop-filter: blur(28px);
+      -webkit-backdrop-filter: blur(28px);
+      border-left: 1px solid rgba(255, 255, 255, 0.18);
+      z-index: 220;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      box-shadow: -24px 0 60px rgba(0, 0, 0, 0.95);
+      transition: right 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+      overflow-y: auto;
+      pointer-events: auto;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(255,255,255,0.2) transparent;
+    }
+    .tour-drawer.open {
+      right: 0;
+    }
+    .tour-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+      padding-bottom: 12px;
+    }
+    .tour-title {
+      font-family: var(--font-display);
+      font-size: 15px;
+      letter-spacing: 0.18em;
+      color: #ffffff;
+      text-transform: uppercase;
+      font-weight: 700;
+    }
+    .tour-close-btn {
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #ffffff;
+      padding: 5px 12px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      transition: all 0.2s ease;
+    }
+    .tour-close-btn:hover {
+      background: rgba(255, 255, 255, 0.2);
+    }
+    .tour-cards-container {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+    .tour-card {
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 6px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .tour-card:hover {
+      border-color: rgba(255, 255, 255, 0.38);
+      background: rgba(255, 255, 255, 0.065);
+      transform: translateY(-1px);
+    }
+    .tour-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+    .tour-card-name {
+      font-family: var(--font-ui);
+      font-weight: 700;
+      font-size: 13px;
+      color: #ffffff;
+    }
+    .tour-card-badge {
+      font-family: var(--font-mono);
+      font-size: 9px;
+      color: #c0c0d2;
+      background: rgba(255, 255, 255, 0.08);
+      padding: 2px 7px;
+      border-radius: 3px;
+      white-space: nowrap;
+      letter-spacing: 0.08em;
+    }
+    .tour-card-author {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: #9c9cb4;
+    }
+    .tour-card-desc {
+      font-size: 11px;
+      line-height: 1.5;
+      color: #b0b0c4;
+    }
+    .tour-card-curiosity {
+      font-size: 10.5px;
+      line-height: 1.45;
+      color: #d8d8e8;
+      background: rgba(0, 0, 0, 0.4);
+      padding: 8px 10px;
+      border-radius: 4px;
+      border-left: 2px solid #ffffff;
+      font-style: italic;
+    }
+    .tour-card-action {
+      align-self: flex-start;
+      margin-top: 4px;
+      padding: 5px 12px;
+      font-size: 9.5px;
+    }
+  </style>
+
+  <!-- Three.js Oficial via UNPKG -->
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+
+  <!-- Viewport WebGL -->
+  <div id="webgl-canvas-container"></div>
+  <div class="cinematic-vignette"></div>
+
+  <!-- Botão Discreto de Saída do Modo Cinema -->
+  <div id="cinema-exit-hint">✕ SAIR DO MODO CINEMA (Z)</div>
+  
+  <!-- Elementos de HUD para Modo Caminhada / Explorador 1ª Pessoa -->
+  <div id="walk-crosshair"></div>
+  <div id="walk-banner">
+    🚶 MODO EXPLORADOR ATIVO • [W A S D / SETAS]: ANDAR • [MOUSE]: OLHAR • [ESC OU C]: SAIR
+  </div>
+
+  <!-- Gaveta de Tour Histórico e Arquitetônico da Praça 7 -->
+  <aside class="tour-drawer" id="tour-drawer">
+    <div class="tour-header">
+      <div>
+        <div class="tour-title">Tour Histórico • BH</div>
+        <div style="font-family: var(--font-mono); font-size: 10px; color: var(--text-muted); margin-top: 2px;">
+          PATRIMÔNIO ARQUITETÔNICO DA PRAÇA 7
+        </div>
+      </div>
+      <button class="tour-close-btn" id="btn-close-tour">✕ FECHAR [T]</button>
+    </div>
+    <div class="tour-cards-container" id="tour-cards-list">
+      <!-- Injetado dinamicamente via JavaScript -->
+    </div>
+  </aside>
+
+  <!-- Camada HUD -->
+  <div class="hud-layer">
+    
+    <!-- Cabeçalho -->
+    <header class="world-header interactive">
+      <div class="glass-card title-block">
+        <h1 class="world-main-title">
+          <span>Praça Sete • Belo Horizonte</span>
+          <span style="font-size: 10px; font-family: var(--font-mono); border: 1px solid #fff; color: #fff; padding: 2px 6px; border-radius: 3px; font-weight: 500;">MONOCHROME BH</span>
+        </h1>
+        <div class="world-sub-title">Coração da Capital Mineira • Eixo Afonso Pena & Amazonas</div>
+        <p class="world-manifesto">
+          "Recriação fidedigna do marco zero de BH: o icônico Pirulito da Independência (1924), as quatro esquinas históricas (Cine Theatro Brasil, P7 Criativo de Niemeyer, Ed. Mariana e Banco da Lavoura), o Edifício Acaiaca e a Serra do Curral ao fundo."
+        </p>
+      </div>
+
+      <!-- Navegador de Vistas da Praça Sete -->
+      <nav class="glass-card scenario-navigator" id="scenario-nav">
+        <button class="scenario-pill active" data-view="general">
+          <span>◈</span> 1. Panorâmica Praça 7
+        </button>
+        <button class="scenario-pill" data-view="canyon">
+          <span>═</span> 2. Av. Afonso Pena & Acaiaca
+        </button>
+        <button class="scenario-pill" data-view="esplanade">
+          <span>🏛</span> 3. Cine Theatro Brasil
+        </button>
+        <button class="scenario-pill" data-view="kiosks">
+          <span>🌀</span> 4. P7 Criativo (Niemeyer)
+        </button>
+        <button class="scenario-pill" data-view="plaza">
+          <span>✦</span> 5. O Pirulito (Obelisco)
+        </button>
+        <button class="scenario-pill" data-view="park">
+          <span>▲</span> 6. Quarteirões Fechados
+        </button>
+      </nav>
+    </header>
+
+    <!-- Barra Lateral de Controles -->
+    <div class="side-stack interactive">
+      
+      <!-- Painel de Performance & Seeds -->
+      <div class="glass-card" style="padding: 16px;">
+        <div class="section-header">
+          <span>Semente do Mundo (Seed)</span>
+          <span id="seed-badge" style="color:#fff;">SEED: 94821</span>
+        </div>
+
+        <div class="seed-box">
+          <input type="number" id="input-seed" class="seed-input" value="94821" />
+          <button class="btn btn-solid" id="btn-apply-seed" style="padding: 6px 12px;">OK</button>
+          <button class="btn" id="btn-random-seed" title="Seed Aleatória">🎲</button>
+        </div>
+
+        <div class="param-row">
+          <div class="param-label">
+            <span>População Urbana</span>
+            <span id="val-pop">Metrópole Ativa</span>
+          </div>
+          <input type="range" id="slider-pop" min="1" max="3" value="2" step="1" />
+        </div>
+
+        <div class="param-row">
+          <div class="param-label">
+            <span>Luzes das Janelas (Blink)</span>
+            <span id="val-blink">Orgânico (1.0x)</span>
+          </div>
+          <input type="range" id="slider-blink" min="0" max="25" value="10" step="1" />
+        </div>
+
+        <div class="param-row">
+          <div class="param-label">
+            <span>Contraste Chiaroscuro</span>
+            <span id="val-contrast">100% (Puro P&B)</span>
+          </div>
+          <input type="range" id="slider-contrast" min="50" max="150" value="100" step="5" />
+        </div>
+
+        <div class="grid-2" style="margin-top: 14px;">
+          <button class="btn" id="btn-toggle-rotate">
+            Giro: ON
+          </button>
+          <button class="btn" id="btn-drone-cam">
+            Drone Auto
+          </button>
+        </div>
+      </div>
+
+      <!-- Atmosfera, Clima & Imersão Cinematográfica -->
+      <div class="glass-card" style="padding: 16px;">
+        <div class="section-header">
+          <span>Atmosfera & Clima Noir</span>
+          <span id="badge-weather" style="color:#fff; font-size: 10px;">NOITE LIMPA</span>
+        </div>
+
+        <div class="grid-2" style="margin-top: 10px;">
+          <button class="btn active-weather" id="btn-weather-clear">🌑 Noite</button>
+          <button class="btn" id="btn-weather-rain">🌧️ Chuva</button>
+          <button class="btn" id="btn-weather-fog">🌫️ Bruma</button>
+          <button class="btn" id="btn-weather-storm">⚡ Tempestade</button>
+        </div>
+
+        <div style="margin-top: 10px;">
+          <button class="btn" id="btn-audio-toggle" style="width: 100%;">
+            <span id="audio-icon">🔈</span> <span id="audio-label">Áudio Noir: Desativado</span>
+          </button>
+        </div>
+
+        <div style="margin-top: 8px;" class="grid-2">
+          <button class="btn btn-solid" id="btn-walk-mode">
+            🚶 Andar (C)
+          </button>
+          <button class="btn btn-solid" id="btn-open-tour">
+            🏛️ Tour (T)
+          </button>
+        </div>
+
+        <div style="margin-top: 8px;" class="grid-2">
+          <button class="btn" id="btn-toggle-cinema">
+            🎬 Cinema (Z)
+          </button>
+          <button class="btn" id="btn-chime-pirulito">
+            🔔 Sino P7
+          </button>
+        </div>
+      </div>
+
+      <!-- Marcos Arquitetônicos de Belo Horizonte -->
+      <div class="glass-card" style="padding: 16px;">
+        <div class="section-header">
+          <span>Marcos Históricos da Praça 7</span>
+          <span style="color:#fff;">BELO HORIZONTE</span>
+        </div>
+
+        <div class="level-design-features">
+          <div class="feature-item" style="cursor: pointer;" onclick="document.getElementById('btn-open-tour').click();">
+            <strong>O Pirulito (1924)</strong>
+            <span>Obelisco Granito 13,57m ↗</span>
+          </div>
+          <div class="feature-item" style="cursor: pointer;" onclick="document.getElementById('btn-open-tour').click();">
+            <strong>Cine Theatro Brasil</strong>
+            <span>Art Déco 1932 & Marquise ↗</span>
+          </div>
+          <div class="feature-item" style="cursor: pointer;" onclick="document.getElementById('btn-open-tour').click();">
+            <strong>P7 Criativo (1953)</strong>
+            <span>Curvas de Oscar Niemeyer ↗</span>
+          </div>
+          <div class="feature-item" style="cursor: pointer;" onclick="document.getElementById('btn-open-tour').click();">
+            <strong>Edifício Acaiaca</strong>
+            <span>120m & Carrancas Indígenas ↗</span>
+          </div>
+          <div class="feature-item" style="cursor: pointer;" onclick="document.getElementById('btn-open-tour').click();">
+            <strong>4 Quarteirões Fechados</strong>
+            <span>Krenak, Pataxó, Maxakali, Xacriabá ↗</span>
+          </div>
+          <div class="feature-item" style="cursor: pointer;" onclick="document.getElementById('btn-open-tour').click();">
+            <strong>Serra do Curral</strong>
+            <span>Cordilheira no Horizonte Sul ↗</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="camera-hint">
+      Arraste: orbitar • [1-6]: Marcos de BH • [C]: Caminhar • [T]: Tour Histórico • [Z]: Modo Cinema • [Espaço]: Seed
+    </div>
+
+    <!-- Rodapé -->
+    <footer class="glass-card footer-dock interactive">
+      <div style="display:flex; align-items:center; gap: 10px;">
+        <span class="status-dot"></span>
+        <span>PRAÇA SETE DE SETEMBRO (BELO HORIZONTE, MG) • PALETA 100% MONOCROMÁTICA • 60+ FPS</span>
+      </div>
+      <div>
+        <span>VÉRTICES: <span class="telemetry-tag" id="hud-verts">0</span> • ENTIDADES: <span class="telemetry-tag" id="hud-objs">0</span> • TAXA: <span class="fps-badge" id="hud-fps">60 FPS</span></span>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- SCRIPT THREE.JS COM LEVEL DESIGN PROFISSIONAL E PALETA MONOCROMÁTICA PURA -->
+  <script type="module">
+    import * as THREE from 'three';
+    import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+    // ----------------------------------------------------
+    // ESTADO E PALETA MONOCROMÁTICA PURA (SEM CORES DISPERSAS)
+    // ----------------------------------------------------
+    const WORLD_STATE = {
+      seed: 94821,
+      speedFactor: 1.0,
+      blinkFactor: 1.0,
+      autoRotate: true,
+      droneCam: false,
+      currentView: 'general',
+      popDensity: 2,
+      weather: 'clear', // 'clear', 'rain', 'fog', 'storm'
+      walkMode: false,
+      audioActive: false,
+      maglevSpeed: 1.0
+    };
+
+    // Paleta Estritamente Preto, Branco e Escala de Grafites Arquitetônicos
+    const PALETTE = {
+      voidBg: 0x020204,
+      floorAsphalt: 0x08080e,
+      pavingDark: 0x101018,
+      concretePlate: 0x1a1a24,
+      concreteMedium: 0x30303e,
+      concreteLight: 0x68687a,
+      facadeWhite: 0xf5f5fa,
+      wirePureWhite: 0xffffff,
+      wireSubtle: 0x484858,
+      windowLitWhite: 0xffffff,
+      windowLitSilver: 0xbbbbcc,
+      windowDark: 0x090912
+    };
+
+    // Setup do Renderer
+    const container = document.getElementById('webgl-canvas-container');
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(PALETTE.voidBg);
+    scene.fog = new THREE.FogExp2(PALETTE.voidBg, 0.0025);
+
+    const camera = new THREE.PerspectiveCamera(46, window.innerWidth / window.innerHeight, 0.8, 3500);
+    camera.position.set(0, 24, 135);
+
+    const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.15;
+    
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    renderer.shadowMap.autoUpdate = true;
+    container.appendChild(renderer.domElement);
+
+    const controls = new OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.045;
+    controls.maxPolarAngle = Math.PI / 2 - 0.01;
+    controls.minDistance = 4;
+    controls.maxDistance = 750;
+    controls.target.set(0, 16, 0);
+    controls.autoRotate = WORLD_STATE.autoRotate;
+    controls.autoRotateSpeed = 0.45;
+
+    // Iluminação Hierárquica Chiaroscuro
+    const ambientLight = new THREE.AmbientLight(0xffffff, 0.44);
+    scene.add(ambientLight);
+
+    const sunLight = new THREE.DirectionalLight(0xffffff, 1.4);
+    sunLight.position.set(130, 260, 110);
+    sunLight.castShadow = true;
+    sunLight.shadow.mapSize.width = 1024;
+    sunLight.shadow.mapSize.height = 1024;
+    sunLight.shadow.camera.near = 20;
+    sunLight.shadow.camera.far = 600;
+    const sBox = 160;
+    sunLight.shadow.camera.left = -sBox;
+    sunLight.shadow.camera.right = sBox;
+    sunLight.shadow.camera.top = sBox;
+    sunLight.shadow.camera.bottom = -sBox;
+    sunLight.shadow.bias = -0.0006;
+    scene.add(sunLight);
+
+    const fillLight = new THREE.DirectionalLight(0x757590, 0.5);
+    fillLight.position.set(-140, 160, -100);
+    scene.add(fillLight);
+
+    const centerGlowLight = new THREE.PointLight(0xffffff, 3.5, 220, 1.2);
+    centerGlowLight.position.set(0, 32, 0);
+    scene.add(centerGlowLight);
+
+    // Gerador Procedural de Textura de Pedra Portuguesa em Ondas (Padrão Calçadão BH)
+    function createPortuguesePavementTexture() {
+      const c = document.createElement('canvas');
+      c.width = 128; c.height = 128;
+      const ctx = c.getContext('2d');
+      ctx.fillStyle = '#0e0e14'; // basalto escuro
+      ctx.fillRect(0, 0, 128, 128);
+      ctx.strokeStyle = '#dedee8'; // calcita clara
+      ctx.lineWidth = 12;
+      for (let y = -32; y <= 160; y += 32) {
+        ctx.beginPath();
+        for (let x = 0; x <= 128; x += 8) {
+          const wy = y + Math.sin((x / 128) * Math.PI * 2) * 12;
+          if (x === 0) ctx.moveTo(x, wy); else ctx.lineTo(x, wy);
+        }
+        ctx.stroke();
+      }
+      const tex = new THREE.CanvasTexture(c);
+      tex.wrapS = THREE.RepeatWrapping;
+      tex.wrapT = THREE.RepeatWrapping;
+      tex.repeat.set(16, 16);
+      return tex;
+    }
+
+    // Textura Procedural Dinâmica do Relógio Digital do Edifício Mariana
+    let marianaClockTexture = null;
+    let marianaClockCtx = null;
+    let lastClockUpdate = 0;
+
+    function createDynamicMarianaClockTexture() {
+      const c = document.createElement('canvas');
+      c.width = 256;
+      c.height = 128;
+      marianaClockCtx = c.getContext('2d');
+      marianaClockTexture = new THREE.CanvasTexture(c);
+      marianaClockTexture.minFilter = THREE.LinearFilter;
+      updateMarianaClockDisplay();
+      return marianaClockTexture;
+    }
+
+    function updateMarianaClockDisplay() {
+      if (!marianaClockCtx) return;
+      const ctx = marianaClockCtx;
+      ctx.fillStyle = '#06060c';
+      ctx.fillRect(0, 0, 256, 128);
+
+      // Moldura Luminosa LED
+      ctx.strokeStyle = '#ffffff';
+      ctx.lineWidth = 4;
+      ctx.strokeRect(6, 6, 244, 116);
+
+      ctx.fillStyle = '#ffffff';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+
+      const now = new Date();
+      const seconds = now.getSeconds();
+      const showTemp = Math.floor(seconds / 4) % 2 === 1;
+
+      if (!showTemp) {
+        const hh = String(now.getHours()).padStart(2, '0');
+        const mm = String(now.getMinutes()).padStart(2, '0');
+        const ss = String(now.getSeconds()).padStart(2, '0');
+        ctx.font = 'bold 44px "JetBrains Mono", monospace';
+        ctx.fillText(`${hh}:${mm}:${ss}`, 128, 54);
+        ctx.font = '500 15px "JetBrains Mono", monospace';
+        ctx.fillStyle = '#9c9cb0';
+        ctx.fillText('BELO HORIZONTE', 128, 96);
+      } else {
+        ctx.font = 'bold 46px "JetBrains Mono", monospace';
+        ctx.fillText('22°C', 128, 54);
+        ctx.font = '500 15px "JetBrains Mono", monospace';
+        ctx.fillStyle = '#9c9cb0';
+        ctx.fillText('PRAÇA SETE • MG', 128, 96);
+      }
+
+      if (marianaClockTexture) marianaClockTexture.needsUpdate = true;
+    }
+
+    // Cache Global de Materiais Monocromáticos Puros (Praça Sete BH)
+    const Mat = {
+      whiteBrutal: new THREE.MeshStandardMaterial({ color: PALETTE.facadeWhite, roughness: 0.35, metalness: 0.1, flatShading: true }),
+      silverBrutal: new THREE.MeshStandardMaterial({ color: 0xd8d8e2, roughness: 0.45, metalness: 0.15, flatShading: true }),
+      midGreyBrutal: new THREE.MeshStandardMaterial({ color: PALETTE.concreteLight, roughness: 0.5, metalness: 0.2, flatShading: true }),
+      darkGreyBrutal: new THREE.MeshStandardMaterial({ color: PALETTE.concreteMedium, roughness: 0.65, metalness: 0.3, flatShading: true }),
+      charcoalBrutal: new THREE.MeshStandardMaterial({ color: PALETTE.concretePlate, roughness: 0.75, metalness: 0.35, flatShading: true }),
+      asphaltPlaza: new THREE.MeshStandardMaterial({ color: PALETTE.floorAsphalt, roughness: 0.18, metalness: 0.8, flatShading: true }),
+      boulevardPave: new THREE.MeshStandardMaterial({ color: PALETTE.pavingDark, roughness: 0.24, metalness: 0.65, flatShading: true }),
+      
+      // ELEMENTOS HISTÓRICOS DE BELO HORIZONTE
+      pedraPortuguesa: new THREE.MeshStandardMaterial({ map: createPortuguesePavementTexture(), roughness: 0.52, metalness: 0.18 }),
+      granitePirulito: new THREE.MeshStandardMaterial({ color: 0x242430, roughness: 0.68, metalness: 0.25, flatShading: true }),
+      bronzeTablet: new THREE.MeshStandardMaterial({ color: 0x484856, roughness: 0.35, metalness: 0.7, flatShading: true }),
+      ficusCanopy: new THREE.MeshStandardMaterial({ color: 0x181a20, roughness: 0.85, metalness: 0.05, flatShading: true }),
+      busMetal: new THREE.MeshStandardMaterial({ color: 0x14141e, roughness: 0.3, metalness: 0.6, flatShading: true }),
+      marianaClock: new THREE.MeshBasicMaterial({ map: createDynamicMarianaClockTexture() }),
+
+      // JANELAS MONOCROMÁTICAS PURAS (BRANCO ACESO E GRAFITE APAGADO)
+      windowLitPure: new THREE.MeshBasicMaterial({ color: PALETTE.windowLitWhite }),
+      windowLitSoft: new THREE.MeshBasicMaterial({ color: PALETTE.windowLitSilver }),
+      windowDark: new THREE.MeshStandardMaterial({ color: PALETTE.windowDark, roughness: 0.9, metalness: 0.1 }),
+
+      // ESTRUTURAS URBANAS E VIDROS
+      glassFrosted: new THREE.MeshStandardMaterial({ color: 0x12121c, roughness: 0.12, metalness: 0.85, transparent: true, opacity: 0.85 }),
+      cloudMat: new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.65, metalness: 0.05, flatShading: true, transparent: true, opacity: 0.88 }),
+      glowWhite: new THREE.MeshBasicMaterial({ color: 0xffffff }),
+      wireWhite: new THREE.LineBasicMaterial({ color: PALETTE.wirePureWhite, transparent: true, opacity: 0.95 }),
+      wireSubtle: new THREE.LineBasicMaterial({ color: PALETTE.wireSubtle, transparent: true, opacity: 0.45 }),
+      beamGlow: new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.75, side: THREE.DoubleSide }),
+      beamOuter: new THREE.MeshBasicMaterial({ color: 0xd8e8f8, transparent: true, opacity: 0.15, side: THREE.BackSide })
+    };
+
+    const worldGroup = new THREE.Group();
+    scene.add(worldGroup);
+
+    const updateLoopList = [];
+    const blinkingWindows = [];
+
+    class SeededRNG {
+      constructor(seed) {
+        this.s = seed % 2147483647;
+        if (this.s <= 0) this.s += 2147483646;
+      }
+      next() {
+        this.s = (this.s * 16807) % 2147483647;
+        return (this.s - 1) / 2147483646;
+      }
+      range(min, max) { return min + this.next() * (max - min); }
+      choice(arr) { return arr[Math.floor(this.next() * arr.length)]; }
+    }
+
+    let rng = new SeededRNG(WORLD_STATE.seed);
+
+    function makeHybrid(geo, solidMat, wireMat = Mat.wireWhite, edgeAngle = 26, castShadow = true) {
+      const g = new THREE.Group();
+      const m = new THREE.Mesh(geo, solidMat);
+      m.castShadow = castShadow;
+      m.receiveShadow = true;
+      g.add(m);
+
+      const edges = new THREE.EdgesGeometry(geo, edgeAngle);
+      const lines = new THREE.LineSegments(edges, wireMat);
+      g.add(lines);
+
+      g.userData = { mesh: m, lines };
+      return g;
+    }
+
+    // ----------------------------------------------------
+    // SINTETIZADOR DE ÁUDIO PROCEDURAL WEB AUDIO API (NOIR)
+    // ----------------------------------------------------
+    let audioCtx = null;
+    let masterGain = null;
+    let windGain = null;
+    let rainGain = null;
+
+    function initAudioNoir() {
+      if (audioCtx) return;
+      try {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        audioCtx = new AudioContextClass();
+        masterGain = audioCtx.createGain();
+        masterGain.gain.setValueAtTime(0.28, audioCtx.currentTime);
+        masterGain.connect(audioCtx.destination);
+
+        // Sub Drone 55Hz (nota Lá grave analógica)
+        const oscSub = audioCtx.createOscillator();
+        oscSub.type = 'sine';
+        oscSub.frequency.setValueAtTime(55, audioCtx.currentTime);
+        const subGain = audioCtx.createGain();
+        subGain.gain.setValueAtTime(0.18, audioCtx.currentTime);
+        oscSub.connect(subGain);
+        subGain.connect(masterGain);
+        oscSub.start();
+
+        // Oscilador harmônico desintonizado (vento e vazio arquitetônico)
+        const oscHarm = audioCtx.createOscillator();
+        oscHarm.type = 'sawtooth';
+        oscHarm.frequency.setValueAtTime(54.6, audioCtx.currentTime);
+        const harmFilter = audioCtx.createBiquadFilter();
+        harmFilter.type = 'lowpass';
+        harmFilter.frequency.setValueAtTime(115, audioCtx.currentTime);
+        const harmGain = audioCtx.createGain();
+        harmGain.gain.setValueAtTime(0.06, audioCtx.currentTime);
+        oscHarm.connect(harmFilter);
+        harmFilter.connect(harmGain);
+        harmGain.connect(masterGain);
+        oscHarm.start();
+
+        // Gerador de ruído para vento urbano e chuva
+        const bSize = audioCtx.sampleRate * 2;
+        const noiseBuf = audioCtx.createBuffer(1, bSize, audioCtx.sampleRate);
+        const out = noiseBuf.getChannelData(0);
+        for (let i = 0; i < bSize; i++) out[i] = Math.random() * 2 - 1;
+
+        const noiseSrc = audioCtx.createBufferSource();
+        noiseSrc.buffer = noiseBuf;
+        noiseSrc.loop = true;
+
+        // Filtro de vento nos cânions
+        const windFilter = audioCtx.createBiquadFilter();
+        windFilter.type = 'bandpass';
+        windFilter.frequency.setValueAtTime(240, audioCtx.currentTime);
+        windFilter.Q.setValueAtTime(2.5, audioCtx.currentTime);
+        windGain = audioCtx.createGain();
+        windGain.gain.setValueAtTime(0.07, audioCtx.currentTime);
+        noiseSrc.connect(windFilter);
+        windFilter.connect(windGain);
+        windGain.connect(masterGain);
+
+        // Filtro de chuva cyber
+        const rainFilter = audioCtx.createBiquadFilter();
+        rainFilter.type = 'highpass';
+        rainFilter.frequency.setValueAtTime(950, audioCtx.currentTime);
+        rainGain = audioCtx.createGain();
+        rainGain.gain.setValueAtTime(WORLD_STATE.weather === 'rain' || WORLD_STATE.weather === 'storm' ? 0.08 : 0.0001, audioCtx.currentTime);
+        noiseSrc.connect(rainFilter);
+        rainFilter.connect(rainGain);
+        rainGain.connect(masterGain);
+
+        noiseSrc.start();
+        WORLD_STATE.audioActive = true;
+      } catch (e) {
+        console.warn('Web Audio API indisponível', e);
+      }
+    }
+
+    function triggerThunderRumble() {
+      if (!audioCtx || !WORLD_STATE.audioActive) return;
+      try {
+        const bSize = audioCtx.sampleRate * 1.6;
+        const buf = audioCtx.createBuffer(1, bSize, audioCtx.sampleRate);
+        const d = buf.getChannelData(0);
+        for (let i = 0; i < bSize; i++) d[i] = (Math.random() * 2 - 1) * Math.exp(-i / (bSize * 0.35));
+        const src = audioCtx.createBufferSource();
+        src.buffer = buf;
+        const f = audioCtx.createBiquadFilter();
+        f.type = 'lowpass';
+        f.frequency.setValueAtTime(110, audioCtx.currentTime);
+        const g = audioCtx.createGain();
+        g.gain.setValueAtTime(0.32, audioCtx.currentTime);
+        g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 1.5);
+        src.connect(f);
+        f.connect(g);
+        g.connect(masterGain);
+        src.start();
+      } catch (e) {}
+    }
+
+    // Badaladas do Carrilhão do Pirulito da Praça Sete (Web Audio Aditivo)
+    function playPirulitoChime() {
+      if (!audioCtx) {
+        initAudioNoir();
+      }
+      if (!audioCtx) return;
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+
+      const tones = [523.25, 659.25, 587.33, 392.0]; // Sequência Westminster / Carrilhão clássico (C5, E5, D5, G4)
+      tones.forEach((freq, idx) => {
+        const startTime = audioCtx.currentTime + idx * 0.42;
+        const osc = audioCtx.createOscillator();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, startTime);
+
+        const oscHarm = audioCtx.createOscillator();
+        oscHarm.type = 'triangle';
+        oscHarm.frequency.setValueAtTime(freq * 2.76, startTime);
+
+        const gain = audioCtx.createGain();
+        gain.gain.setValueAtTime(0.0001, startTime);
+        gain.gain.exponentialRampToValueAtTime(0.18, startTime + 0.03);
+        gain.gain.exponentialRampToValueAtTime(0.0001, startTime + 1.8);
+
+        osc.connect(gain);
+        oscHarm.connect(gain);
+        gain.connect(masterGain);
+
+        osc.start(startTime);
+        oscHarm.start(startTime);
+        osc.stop(startTime + 1.85);
+        oscHarm.stop(startTime + 1.85);
+      });
+    }
+
+    // ----------------------------------------------------
+    // SISTEMA DE CLIMA DINÂMICO NOIR (CHUVA, BRUMA, RELÂMPAGOS)
+    // ----------------------------------------------------
+    let rainSystem = null;
+    let lightningTimer = 0;
+
+    function createRainSystem() {
+      const count = 2800;
+      const geo = new THREE.BufferGeometry();
+      const pos = new Float32Array(count * 6); // 2 vértices por traço de chuva
+
+      for (let i = 0; i < count; i++) {
+        const x = (Math.random() - 0.5) * 450;
+        const y = Math.random() * 160;
+        const z = (Math.random() - 0.5) * 450;
+        const l = 3.5 + Math.random() * 2.5;
+
+        const idx = i * 6;
+        pos[idx] = x; pos[idx + 1] = y; pos[idx + 2] = z;
+        pos[idx + 3] = x; pos[idx + 4] = y - l; pos[idx + 5] = z;
+      }
+
+      geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+      const rainMat = new THREE.LineBasicMaterial({
+        color: 0xffffff,
+        transparent: true,
+        opacity: WORLD_STATE.weather === 'rain' || WORLD_STATE.weather === 'storm' ? 0.45 : 0.0
+      });
+      const lines = new THREE.LineSegments(geo, rainMat);
+      lines.visible = WORLD_STATE.weather === 'rain' || WORLD_STATE.weather === 'storm';
+
+      updateLoopList.push(() => {
+        if (!lines.visible) return;
+        const arr = geo.attributes.position.array;
+        for (let i = 0; i < count; i++) {
+          const idx = i * 6;
+          arr[idx + 1] -= 3.8 * WORLD_STATE.speedFactor;
+          arr[idx + 4] -= 3.8 * WORLD_STATE.speedFactor;
+          if (arr[idx + 1] < 0) {
+            const ny = 140 + Math.random() * 20;
+            const l = 3.5 + Math.random() * 2.5;
+            arr[idx + 1] = ny;
+            arr[idx + 4] = ny - l;
+          }
+        }
+        geo.attributes.position.needsUpdate = true;
+      });
+
+      rainSystem = { mesh: lines, mat: rainMat };
+      return lines;
+    }
+
+    function setWeatherMode(mode) {
+      WORLD_STATE.weather = mode;
+      document.querySelectorAll('.grid-2 .btn').forEach(b => {
+        if (b.id && b.id.startsWith('btn-weather-')) {
+          b.classList.toggle('active-weather', b.id === `btn-weather-${mode}`);
+        }
+      });
+
+      const badge = document.getElementById('badge-weather');
+      if (mode === 'clear') {
+        badge.textContent = 'NOITE LIMPA';
+        scene.fog.density = 0.0025;
+        scene.fog.color.setHex(PALETTE.voidBg);
+        Mat.asphaltPlaza.roughness = 0.18;
+        Mat.asphaltPlaza.metalness = 0.8;
+        if (rainSystem) { rainSystem.mesh.visible = false; rainSystem.mat.opacity = 0; }
+        if (rainGain && audioCtx) rainGain.gain.setValueAtTime(0.0001, audioCtx.currentTime);
+      } else if (mode === 'rain') {
+        badge.textContent = 'CHUVA CYBER';
+        scene.fog.density = 0.0035;
+        scene.fog.color.setHex(0x06060c);
+        // Asfalto molhado super reflexivo
+        Mat.asphaltPlaza.roughness = 0.03;
+        Mat.asphaltPlaza.metalness = 0.95;
+        if (rainSystem) { rainSystem.mesh.visible = true; rainSystem.mat.opacity = 0.55; }
+        if (rainGain && audioCtx) rainGain.gain.setValueAtTime(0.09, audioCtx.currentTime);
+      } else if (mode === 'fog') {
+        badge.textContent = 'BRUMA DENSA';
+        scene.fog.density = 0.0075;
+        scene.fog.color.setHex(0x0c0c16);
+        Mat.asphaltPlaza.roughness = 0.15;
+        Mat.asphaltPlaza.metalness = 0.85;
+        if (rainSystem) { rainSystem.mesh.visible = false; rainSystem.mat.opacity = 0; }
+        if (rainGain && audioCtx) rainGain.gain.setValueAtTime(0.0001, audioCtx.currentTime);
+      } else if (mode === 'storm') {
+        badge.textContent = 'TEMPESTADE';
+        scene.fog.density = 0.0045;
+        scene.fog.color.setHex(0x05050a);
+        Mat.asphaltPlaza.roughness = 0.02;
+        Mat.asphaltPlaza.metalness = 0.98;
+        if (rainSystem) { rainSystem.mesh.visible = true; rainSystem.mat.opacity = 0.75; }
+        if (rainGain && audioCtx) rainGain.gain.setValueAtTime(0.12, audioCtx.currentTime);
+      }
+    }
+
+    // ----------------------------------------------------
+    // MODO EXPLORADOR EM PRIMEIRA PESSOA (FPS WALK MODE)
+    // ----------------------------------------------------
+    const walkState = {
+      active: false,
+      pos: new THREE.Vector3(0, 1.8, 65),
+      yaw: Math.PI,
+      pitch: 0.05,
+      speed: 0.65,
+      isMouseDown: false,
+      lastMouseX: 0,
+      lastMouseY: 0
+    };
+
+    const keys = { w: false, a: false, s: false, d: false, Shift: false };
+
+    function toggleWalkMode(forceState) {
+      walkState.active = forceState !== undefined ? forceState : !walkState.active;
+      WORLD_STATE.walkMode = walkState.active;
+
+      const crosshair = document.getElementById('walk-crosshair');
+      const banner = document.getElementById('walk-banner');
+      const btn = document.getElementById('btn-walk-mode');
+
+      if (walkState.active) {
+        controls.enabled = false;
+        controls.autoRotate = false;
+        crosshair.style.display = 'block';
+        banner.style.display = 'block';
+        btn.textContent = '✕ Sair da Caminhada';
+        btn.classList.add('active-weather');
+        
+        walkState.pos.set(0, 1.83, 26);
+        walkState.yaw = Math.PI;
+        walkState.pitch = 0.08;
+        camera.position.copy(walkState.pos);
+      } else {
+        controls.enabled = true;
+        controls.autoRotate = WORLD_STATE.autoRotate;
+        crosshair.style.display = 'none';
+        banner.style.display = 'none';
+        btn.textContent = '🚶 Modo Explorador (1ª Pessoa)';
+        btn.classList.remove('active-weather');
+        setCameraView(WORLD_STATE.currentView);
+      }
+    }
+
+    window.addEventListener('keydown', (e) => {
+      const k = e.key.toLowerCase();
+      if (k === 'w' || e.key === 'ArrowUp') keys.w = true;
+      if (k === 's' || e.key === 'ArrowDown') keys.s = true;
+      if (k === 'a' || e.key === 'ArrowLeft') keys.a = true;
+      if (k === 'd' || e.key === 'ArrowRight') keys.d = true;
+      if (e.key === 'Shift') keys.Shift = true;
+      if (k === 'c') toggleWalkMode();
+      if (e.key === 'Escape' && walkState.active) toggleWalkMode(false);
+    });
+
+    window.addEventListener('keyup', (e) => {
+      const k = e.key.toLowerCase();
+      if (k === 'w' || e.key === 'ArrowUp') keys.w = false;
+      if (k === 's' || e.key === 'ArrowDown') keys.s = false;
+      if (k === 'a' || e.key === 'ArrowLeft') keys.a = false;
+      if (k === 'd' || e.key === 'ArrowRight') keys.d = false;
+      if (e.key === 'Shift') keys.Shift = false;
+    });
+
+    window.addEventListener('mousedown', (e) => {
+      if (!walkState.active) return;
+      walkState.isMouseDown = true;
+      walkState.lastMouseX = e.clientX;
+      walkState.lastMouseY = e.clientY;
+    });
+
+    window.addEventListener('mouseup', () => {
+      walkState.isMouseDown = false;
+    });
+
+    window.addEventListener('mousemove', (e) => {
+      if (!walkState.active || !walkState.isMouseDown) return;
+      const dx = e.clientX - walkState.lastMouseX;
+      const dy = e.clientY - walkState.lastMouseY;
+      walkState.lastMouseX = e.clientX;
+      walkState.lastMouseY = e.clientY;
+
+      walkState.yaw -= dx * 0.003;
+      walkState.pitch -= dy * 0.003;
+      walkState.pitch = Math.max(-Math.PI / 2.5, Math.min(Math.PI / 2.5, walkState.pitch));
+    });
+
+    function updateWalkMode() {
+      if (!walkState.active) return;
+
+      const forward = new THREE.Vector3(-Math.sin(walkState.yaw), 0, -Math.cos(walkState.yaw));
+      const right = new THREE.Vector3(Math.cos(walkState.yaw), 0, -Math.sin(walkState.yaw));
+
+      const spd = walkState.speed * (keys.Shift ? 1.8 : 1.0);
+
+      if (keys.w) walkState.pos.addScaledVector(forward, spd);
+      if (keys.s) walkState.pos.addScaledVector(forward, -spd);
+      if (keys.d) walkState.pos.addScaledVector(right, spd);
+      if (keys.a) walkState.pos.addScaledVector(right, -spd);
+
+      const dist = Math.hypot(walkState.pos.x, walkState.pos.z);
+      if (dist > 190) {
+        const factor = 190 / dist;
+        walkState.pos.x *= factor;
+        walkState.pos.z *= factor;
+      }
+
+      // Detecção de Elevação Topográfica da Praça Sete (Rotatória do Pirulito vs Quarteirões Fechados vs Pistas)
+      const distFromCenter = Math.hypot(walkState.pos.x, walkState.pos.z);
+      let groundLevel = 0.03;
+      if (distFromCenter < 13.5) {
+        groundLevel = 0.35; // Rotatória do Pirulito
+      } else if (Math.abs(walkState.pos.x) > 17 && Math.abs(walkState.pos.z) > 14) {
+        groundLevel = 0.22; // Calçadões dos Quarteirões Fechados em Pedra Portuguesa
+      }
+      const targetHeight = groundLevel + 1.8;
+      walkState.pos.y += (targetHeight - walkState.pos.y) * 0.15;
+
+      camera.position.copy(walkState.pos);
+
+      const lookTarget = new THREE.Vector3(
+        walkState.pos.x - Math.sin(walkState.yaw) * Math.cos(walkState.pitch) * 10,
+        walkState.pos.y + Math.sin(walkState.pitch) * 10,
+        walkState.pos.z - Math.cos(walkState.yaw) * Math.cos(walkState.pitch) * 10
+      );
+      camera.lookAt(lookTarget);
+    }
+
+    // ----------------------------------------------------
+    // 1. TOPOGRAFIA DA PRAÇA SETE & CRUZAMENTO EM X
+    // ----------------------------------------------------
+    function createStructuredUrbanTopography() {
+      const group = new THREE.Group();
+
+      // Piso Base de Asfalto Urbano
+      const baseMesh = new THREE.Mesh(new THREE.CircleGeometry(450, 64).rotateX(-Math.PI / 2), Mat.asphaltPlaza);
+      baseMesh.position.y = -0.05;
+      baseMesh.receiveShadow = true;
+      group.add(baseMesh);
+
+      // Grid CAD monocromático
+      const grid = new THREE.GridHelper(900, 90, 0xffffff, PALETTE.wireSubtle);
+      grid.position.y = 0.02;
+      grid.material.transparent = true;
+      grid.material.opacity = 0.18;
+      group.add(grid);
+
+      // AVENIDA AFONSO PENA (EIXO PRINCIPAL NORTE-SUL, 34m DE LARGURA)
+      const apLength = 400;
+      const apWidth = 34;
+      const avAfonsoPena = new THREE.Mesh(new THREE.PlaneGeometry(apWidth, apLength).rotateX(-Math.PI / 2), Mat.boulevardPave);
+      avAfonsoPena.position.set(0, 0.03, 0);
+      avAfonsoPena.receiveShadow = true;
+      group.add(avAfonsoPena);
+
+      // Faixas de rolamento da Afonso Pena (Luzes de demarcação branca)
+      [-apWidth / 2, -apWidth / 4, apWidth / 4, apWidth / 2].forEach(x => {
+        const strip = new THREE.Mesh(new THREE.BoxGeometry(0.25, 0.06, apLength), Mat.glowWhite);
+        strip.position.set(x, 0.05, 0);
+        group.add(strip);
+      });
+
+      // Canteiro Central da Afonso Pena com Ficus podados de BH
+      const canteiroW = 3.2;
+      [-140, 140].forEach(cz => {
+        const cant = makeHybrid(new THREE.BoxGeometry(canteiroW, 0.35, 120), Mat.charcoalBrutal, Mat.wireWhite);
+        cant.position.set(0, 0.18, cz);
+        group.add(cant);
+
+        // Ficus tradicionais de BH no canteiro
+        for (let f = -50; f <= 50; f += 25) {
+          const ficus = new THREE.Group();
+          const trunk = makeHybrid(new THREE.CylinderGeometry(0.22, 0.35, 3.2, 6), Mat.charcoalBrutal, Mat.wireSubtle);
+          trunk.position.y = 1.6;
+          ficus.add(trunk);
+
+          const crown = makeHybrid(new THREE.CylinderGeometry(2.2, 2.0, 3.2, 8), Mat.ficusCanopy, Mat.wireWhite);
+          crown.position.y = 4.2;
+          ficus.add(crown);
+
+          ficus.position.set(0, 0.35, cz + f);
+          group.add(ficus);
+        }
+      });
+
+      // AVENIDA AMAZONAS (EIXO LESTE-OESTE, 28m DE LARGURA)
+      const amLength = 400;
+      const amWidth = 28;
+      const avAmazonas = new THREE.Mesh(new THREE.PlaneGeometry(amLength, amWidth).rotateX(-Math.PI / 2), Mat.boulevardPave);
+      avAmazonas.position.set(0, 0.035, 0);
+      avAmazonas.receiveShadow = true;
+      group.add(avAmazonas);
+
+      [-amWidth / 2, amWidth / 2].forEach(z => {
+        const strip = new THREE.Mesh(new THREE.BoxGeometry(amLength, 0.06, 0.25), Mat.glowWhite);
+        strip.position.set(0, 0.05, z);
+        group.add(strip);
+      });
+
+      // ROTATÓRIA CENTRAL DO PIRULITO (REFÚGIO CIRCULAR DE TRÂNSITO)
+      const rotaryRadius = 13.5;
+      const rotaryBase = makeHybrid(new THREE.CylinderGeometry(rotaryRadius, rotaryRadius * 1.02, 0.35, 36), Mat.charcoalBrutal, Mat.wireWhite);
+      rotaryBase.position.y = 0.18;
+      group.add(rotaryBase);
+
+      const rotaryRing = new THREE.Mesh(new THREE.RingGeometry(rotaryRadius - 0.2, rotaryRadius + 0.2, 48).rotateX(-Math.PI / 2), Mat.glowWhite);
+      rotaryRing.position.y = 0.36;
+      group.add(rotaryRing);
+
+      // Balizadores de granito ao redor do Pirulito
+      const numBollards = 16;
+      for (let b = 0; b < numBollards; b++) {
+        const bAng = (b / numBollards) * Math.PI * 2;
+        const bx = Math.cos(bAng) * (rotaryRadius - 1.0);
+        const bz = Math.sin(bAng) * (rotaryRadius - 1.0);
+        const bollard = makeHybrid(new THREE.CylinderGeometry(0.22, 0.26, 0.85, 8), Mat.silverBrutal, Mat.wireWhite);
+        bollard.position.set(bx, 0.6, bz);
+        group.add(bollard);
+      }
+
+      // FAIXAS DE PEDESTRES ZEBRADAS (LIGANDO AS 4 ESQUINAS À ROTATÓRIA)
+      const addZebra = (x, z, rotY) => {
+        const zg = new THREE.Group();
+        zg.position.set(x, 0.06, z);
+        zg.rotation.y = rotY;
+        for (let s = -4; s <= 4; s++) {
+          const stripe = new THREE.Mesh(new THREE.PlaneGeometry(1.2, 6.5).rotateX(-Math.PI / 2), Mat.glowWhite);
+          stripe.position.set(s * 1.6, 0, 0);
+          zg.add(stripe);
+        }
+        return zg;
+      };
+
+      group.add(addZebra(0, 22, 0));
+      group.add(addZebra(0, -22, 0));
+      group.add(addZebra(22, 0, Math.PI / 2));
+      group.add(addZebra(-22, 0, Math.PI / 2));
+
+      // OS 4 QUARTEIRÕES FECHADOS (CALÇADÕES PEDONAIS EM PEDRA PORTUGUESA)
+      const quadSize = 58;
+      const quadH = 0.22;
+      const quarteiroes = [
+        { name: 'Krenak', x: -44, z: 44 },
+        { name: 'Pataxó', x: 44, z: 44 },
+        { name: 'Maxakali', x: 44, z: -44 },
+        { name: 'Xacriabá', x: -44, z: -44 }
+      ];
+
+      quarteiroes.forEach(q => {
+        const qMesh = makeHybrid(new THREE.BoxGeometry(quadSize, quadH, quadSize), Mat.charcoalBrutal, Mat.wireWhite);
+        qMesh.position.set(q.x, quadH / 2, q.z);
+        group.add(qMesh);
+
+        // Mosaico Ondulado de Pedra Portuguesa
+        const pave = new THREE.Mesh(new THREE.PlaneGeometry(quadSize - 0.4, quadSize - 0.4).rotateX(-Math.PI / 2), Mat.pedraPortuguesa);
+        pave.position.set(q.x, quadH + 0.01, q.z);
+        pave.receiveShadow = true;
+        group.add(pave);
+
+        // Placas Indicativas de Esquina (Postes de Ferro Esmaltados de BH)
+        const pole = makeHybrid(new THREE.CylinderGeometry(0.08, 0.1, 3.4, 6), Mat.darkGreyBrutal, Mat.wireSubtle);
+        const signX = q.x > 0 ? q.x - quadSize / 2 + 3 : q.x + quadSize / 2 - 3;
+        const signZ = q.z > 0 ? q.z - quadSize / 2 + 3 : q.z + quadSize / 2 - 3;
+        pole.position.set(signX, 1.7, signZ);
+        group.add(pole);
+
+        const plateA = makeHybrid(new THREE.BoxGeometry(1.6, 0.32, 0.08), Mat.whiteBrutal, Mat.wireWhite);
+        plateA.position.set(signX, 3.1, signZ);
+        group.add(plateA);
+
+        const plateB = makeHybrid(new THREE.BoxGeometry(0.08, 0.32, 1.6), Mat.whiteBrutal, Mat.wireWhite);
+        plateB.position.set(signX, 2.7, signZ);
+        group.add(plateB);
+      });
+
+      return group;
+    }
+
+    // ----------------------------------------------------
+    // 2. O PIRULITO DA PRAÇA SETE (OBELISCO REAL DE 13,57m)
+    // ----------------------------------------------------
+    function createPirulitoObelisk() {
+      const group = new THREE.Group();
+      group.position.set(0, 0.35, 0); // Repousa sobre a rotatória central
+
+      // 1. Plinto Base Tier 1 (7,60m x 7,60m x 0,70m em Granito de Betim)
+      const b1 = makeHybrid(new THREE.BoxGeometry(7.6, 0.7, 7.6), Mat.granitePirulito, Mat.wireWhite);
+      b1.position.y = 0.35;
+      group.add(b1);
+
+      // 2. Plinto Tier 2 (5,00m x 5,00m x 0,53m)
+      const b2 = makeHybrid(new THREE.BoxGeometry(5.0, 0.53, 5.0), Mat.granitePirulito, Mat.wireWhite);
+      b2.position.y = 0.7 + 0.265;
+      group.add(b2);
+
+      // 3. Pedestal Tier 3 com Moldura Curva (1,85m x 1,85m x 2,40m)
+      const pBase = makeHybrid(new THREE.BoxGeometry(2.1, 0.35, 2.1), Mat.granitePirulito, Mat.wireWhite);
+      pBase.position.y = 1.23 + 0.175;
+      group.add(pBase);
+
+      const pBody = makeHybrid(new THREE.BoxGeometry(1.85, 2.05, 1.85), Mat.granitePirulito, Mat.wireWhite);
+      pBody.position.y = 1.58 + 1.025;
+      group.add(pBody);
+
+      // 4 Placas Comemorativas de Bronze (Francisco de Paula Rocha)
+      [ [0, 0.94], [0, -0.94], [0.94, 0], [-0.94, 0] ].forEach((pos, idx) => {
+        const plate = makeHybrid(new THREE.BoxGeometry(idx < 2 ? 1.2 : 0.06, 0.85, idx < 2 ? 0.06 : 1.2), Mat.bronzeTablet, Mat.wireWhite);
+        plate.position.set(pos[0], 2.4, pos[1]);
+        group.add(plate);
+      });
+
+      // 4 Luminárias Coloniais de Ferro (João Amadeu Mucchiut, 1924) nos 4 cantos da base
+      const lampCorner = 3.3;
+      [ [-lampCorner, -lampCorner], [lampCorner, -lampCorner], [-lampCorner, lampCorner], [lampCorner, lampCorner] ].forEach(c => {
+        const lampPost = new THREE.Group();
+        lampPost.position.set(c[0], 0.7, c[1]);
+
+        const column = makeHybrid(new THREE.CylinderGeometry(0.12, 0.2, 3.2, 8), Mat.darkGreyBrutal, Mat.wireSubtle);
+        column.position.y = 1.6;
+        lampPost.add(column);
+
+        const globe = new THREE.Mesh(new THREE.SphereGeometry(0.42, 16, 16), Mat.glowWhite);
+        globe.position.y = 3.4;
+        lampPost.add(globe);
+
+        group.add(lampPost);
+      });
+
+      // Relógio Quadrangular de 4 Mostradores (altura ~4,0m)
+      const clockBox = makeHybrid(new THREE.BoxGeometry(1.6, 0.95, 1.6), Mat.whiteBrutal, Mat.wireWhite);
+      clockBox.position.y = 4.1;
+      group.add(clockBox);
+
+      // Mostradores Circulares de Relógio com ponteiros pretos
+      [ [0, 0.81, 0], [0, -0.81, Math.PI], [0.81, 0, Math.PI / 2], [-0.81, 0, -Math.PI / 2] ].forEach(cp => {
+        const dial = new THREE.Mesh(new THREE.CircleGeometry(0.38, 16), Mat.glowWhite);
+        dial.position.set(cp[0], 4.1, cp[1]);
+        dial.rotation.y = cp[2];
+        group.add(dial);
+
+        const hand = new THREE.Mesh(new THREE.BoxGeometry(0.04, 0.22, 0.02), Mat.charcoalBrutal);
+        hand.position.set(cp[0], 4.15, cp[1] + (cp[1] > 0 ? 0.02 : (cp[1] < 0 ? -0.02 : 0)));
+        hand.rotation.y = cp[2];
+        hand.rotation.z = -0.6;
+        group.add(hand);
+      });
+
+      // Agulha Piramidal do Obelisco (7,0m de Cantaria, atingindo 13,57m)
+      const needleH = 7.0;
+      const needleGeo = new THREE.CylinderGeometry(0.65, 1.35, needleH, 4);
+      needleGeo.rotateY(Math.PI / 4);
+      const needle = makeHybrid(needleGeo, Mat.granitePirulito, Mat.wireWhite);
+      needle.position.y = 4.58 + needleH / 2;
+      group.add(needle);
+
+      // Ápice Piramidal Pontiagudo (Cume do Obelisco)
+      const apexGeo = new THREE.ConeGeometry(0.65 * 1.414, 1.4, 4);
+      apexGeo.rotateY(Math.PI / 4);
+      const apex = makeHybrid(apexGeo, Mat.whiteBrutal, Mat.wireWhite);
+      apex.position.y = 4.58 + needleH + 0.7;
+      group.add(apex);
+
+      // Projetor Uplight Suave da Base
+      const upLight = new THREE.PointLight(0xffffff, 2.8, 45, 1.4);
+      upLight.position.set(0, 1.5, 0);
+      group.add(upLight);
+
+      // 4 Projetores Uplight de Solo focados na Agulha de 13,57m e Placas de Bronze
+      [ [-2.9, -2.9], [2.9, -2.9], [-2.9, 2.9], [2.9, 2.9] ].forEach(c => {
+        const uplight = new THREE.SpotLight(0xffffff, 6.2, 32, Math.PI / 6.5, 0.35, 1.1);
+        uplight.position.set(c[0], 0.75, c[1]);
+        uplight.target.position.set(0, 8.5, 0);
+        group.add(uplight);
+        group.add(uplight.target);
+
+        const fixture = makeHybrid(new THREE.CylinderGeometry(0.24, 0.32, 0.35, 8), Mat.whiteBrutal, Mat.wireWhite);
+        fixture.position.set(c[0], 0.85, c[1]);
+        group.add(fixture);
+      });
+
+      return group;
+    }
+
+    // ----------------------------------------------------
+    // 3. CINE THEATRO BRASIL VALLOUREC (ART DÉCO 1932)
+    // ----------------------------------------------------
+    function createCineTheatroBrasil() {
+      const group = new THREE.Group();
+      // Esquina Noroeste: Amazonas com Carijós
+      group.position.set(-40, 0, 38);
+
+      const bW = 28;
+      const bD = 28;
+      const bH = 46; // 11 andares
+
+      // Bloco Base com Fachada Curva Aerodinâmica na Esquina voltada para a Praça
+      const baseH = 12;
+      const baseBlock = makeHybrid(new THREE.BoxGeometry(bW, baseH, bD), Mat.charcoalBrutal, Mat.wireWhite);
+      baseBlock.position.set(0, baseH / 2, 0);
+      group.add(baseBlock);
+
+      // Marquise Monumental Iluminada ("CINE THEATRO BRASIL") voltada para a Praça (-Z)
+      const marquee = makeHybrid(new THREE.BoxGeometry(bW * 0.85, 0.45, 3.8), Mat.silverBrutal, Mat.wireWhite);
+      marquee.position.set(0, 5.2, -bD / 2 - 1.9);
+      group.add(marquee);
+
+      // Letreiro com Tipografia Art Déco Oficial
+      const ctCanvas = document.createElement('canvas');
+      ctCanvas.width = 512; ctCanvas.height = 64;
+      const ctCtx = ctCanvas.getContext('2d');
+      ctCtx.fillStyle = '#06060c';
+      ctCtx.fillRect(0, 0, 512, 64);
+      ctCtx.strokeStyle = '#ffffff';
+      ctCtx.lineWidth = 3;
+      ctCtx.strokeRect(4, 4, 504, 56);
+      ctCtx.fillStyle = '#ffffff';
+      ctCtx.font = 'bold 26px "Cinzel", serif';
+      ctCtx.textAlign = 'center';
+      ctCtx.textBaseline = 'middle';
+      ctCtx.fillText('CINE THEATRO BRASIL', 256, 32);
+      const ctTex = new THREE.CanvasTexture(ctCanvas);
+
+      const marqueeSign = new THREE.Mesh(new THREE.BoxGeometry(bW * 0.72, 0.65, 0.1), new THREE.MeshBasicMaterial({ map: ctTex }));
+      marqueeSign.position.set(0, 5.8, -bD / 2 - 3.8);
+      group.add(marqueeSign);
+
+      // Corpo Art Déco com Frisos Verticais Escalonados (Pó de Pedra)
+      const towerH = bH - baseH;
+      const tower = makeHybrid(new THREE.BoxGeometry(bW * 0.92, towerH, bD * 0.92), Mat.midGreyBrutal, Mat.wireWhite);
+      tower.position.set(0, baseH + towerH / 2, 0);
+      group.add(tower);
+
+      // Frisos e Aletas Verticais Art Déco na Fachada da Praça
+      for (let f = -4; f <= 4; f++) {
+        const fin = makeHybrid(new THREE.BoxGeometry(0.35, towerH, 0.6), Mat.whiteBrutal, Mat.wireWhite);
+        fin.position.set(f * (bW * 0.1), baseH + towerH / 2, -bD * 0.46 - 0.3);
+        group.add(fin);
+      }
+
+      // Coroa Escalonada Ziggurat no Topo
+      [ [bW * 0.75, bD * 0.75, 3.5], [bW * 0.55, bD * 0.55, 2.8], [bW * 0.35, bD * 0.35, 2.2] ].forEach((step, sIdx) => {
+        const ziggurat = makeHybrid(new THREE.BoxGeometry(step[0], step[2], step[1]), sIdx === 2 ? Mat.whiteBrutal : Mat.charcoalBrutal, Mat.wireWhite);
+        ziggurat.position.set(0, bH + sIdx * 2.8 + step[2] / 2, 0);
+        group.add(ziggurat);
+      });
+
+      // Letreiro Vertical Art Déco na Esquina voltada para o centro
+      const vertSign = new THREE.Mesh(new THREE.BoxGeometry(0.6, 22, 0.6), Mat.glowWhite);
+      vertSign.position.set(bW * 0.44, baseH + 12, -bD * 0.44);
+      group.add(vertSign);
+
+      return group;
+    }
+
+    // ----------------------------------------------------
+    // 4. P7 CRIATIVO (ANTIGO BANCO MINEIRO - OSCAR NIEMEYER 1953)
+    // ----------------------------------------------------
+    function createP7CriativoNiemeyer() {
+      const group = new THREE.Group();
+      // Esquina Nordeste: Amazonas com Rio de Janeiro
+      group.position.set(40, 0, 38);
+
+      const height = 82; // 25 andares
+      const baseR = 16;
+
+      // Torre Triangular com Curvas Orgânicas e Extremidades Arredondadas (Niemeyer)
+      const towerShape = new THREE.Shape();
+      towerShape.moveTo(-baseR, -baseR * 0.6);
+      towerShape.quadraticCurveTo(0, -baseR * 0.85, baseR, -baseR * 0.6);
+      towerShape.quadraticCurveTo(baseR * 0.85, 0, baseR * 0.6, baseR);
+      towerShape.quadraticCurveTo(0, baseR * 0.65, -baseR * 0.6, baseR);
+      towerShape.quadraticCurveTo(-baseR * 0.85, 0, -baseR, -baseR * 0.6);
+
+      const extrudeSettings = { depth: height, bevelEnabled: true, bevelSegments: 3, steps: 1, bevelSize: 0.8, bevelThickness: 0.8 };
+      const towerGeo = new THREE.ExtrudeGeometry(towerShape, extrudeSettings);
+      towerGeo.rotateX(-Math.PI / 2);
+
+      const p7Tower = makeHybrid(towerGeo, Mat.midGreyBrutal, Mat.wireWhite);
+      group.add(p7Tower);
+
+      // Grelhas Horizontais de Brise-Soleil de Concreto Branco
+      const numBrises = 22;
+      for (let b = 1; b <= numBrises; b++) {
+        const by = (b / (numBrises + 1)) * height;
+        const briseRing = new THREE.Line(
+          new THREE.BufferGeometry().setFromPoints(towerShape.getPoints(36).map(p => new THREE.Vector3(p.x * 1.04, by, -p.y * 1.04))),
+          Mat.wireWhite
+        );
+        group.add(briseRing);
+      }
+
+      // Terraço Panorâmico na Cobertura com Marquise Escultural Sinuosa
+      const roofCanopyGeo = new THREE.CylinderGeometry(baseR * 0.7, baseR * 0.8, 1.2, 16);
+      const canopy = makeHybrid(roofCanopyGeo, Mat.whiteBrutal, Mat.wireWhite);
+      canopy.position.set(0, height + 2.5, 0);
+      group.add(canopy);
+
+      const beacon = new THREE.Mesh(new THREE.SphereGeometry(0.8, 8, 8), Mat.glowWhite);
+      beacon.position.set(0, height + 4.5, 0);
+      group.add(beacon);
+
+      return group;
+    }
+
+    // ----------------------------------------------------
+    // 5. EDIFÍCIO ACAIACA (1947 - 120m, CARRANCAS INDÍGENAS)
+    // ----------------------------------------------------
+    function createEdificioAcaiaca() {
+      const group = new THREE.Group();
+      // Localizado na Avenida Afonso Pena, erguendo-se sobre a perspectiva sul
+      group.position.set(0, 0, -95);
+
+      const aW = 38;
+      const aD = 30;
+      const aH = 120; // 30 andares
+
+      // 1. Corpo Principal com 4 Escalonamentos Art Déco
+      const tiers = [
+        { h: 65, w: aW, d: aD, y: 0 },
+        { h: 28, w: aW * 0.82, d: aD * 0.82, y: 65 },
+        { h: 18, w: aW * 0.62, d: aD * 0.62, y: 93 },
+        { h: 9, w: aW * 0.38, d: aD * 0.38, y: 111 }
+      ];
+
+      tiers.forEach(tr => {
+        const block = makeHybrid(new THREE.BoxGeometry(tr.w, tr.h, tr.d), Mat.silverBrutal, Mat.wireWhite);
+        block.position.set(0, tr.y + tr.h / 2, 0);
+        group.add(block);
+      });
+
+      // 2. As Duas Monumentais Carrancas Indígenas (Esculturas da Tribo Acaiaca)
+      // Voltadas de frente para a Avenida Afonso Pena e Praça Sete (+Z)
+      const faceY = 54;
+      [-aW * 0.28, aW * 0.28].forEach(fx => {
+        const faceGroup = new THREE.Group();
+        faceGroup.position.set(fx, faceY, aD / 2 + 0.6);
+
+        // Geometria Facetada dos Rostos Indígenas
+        const head = makeHybrid(new THREE.BoxGeometry(4.2, 5.8, 1.8), Mat.whiteBrutal, Mat.wireWhite);
+        faceGroup.add(head);
+
+        const brow = makeHybrid(new THREE.BoxGeometry(4.4, 1.0, 2.2), Mat.charcoalBrutal, Mat.wireWhite);
+        brow.position.set(0, 1.4, 0.2);
+        faceGroup.add(brow);
+
+        const nose = makeHybrid(new THREE.ConeGeometry(0.8, 2.2, 3).rotateX(Math.PI / 2), Mat.whiteBrutal, Mat.wireWhite);
+        nose.position.set(0, 0.2, 1.1);
+        faceGroup.add(nose);
+
+        const chin = makeHybrid(new THREE.BoxGeometry(3.2, 1.2, 1.6), Mat.whiteBrutal, Mat.wireWhite);
+        chin.position.set(0, -1.8, 0.2);
+        faceGroup.add(chin);
+
+        group.add(faceGroup);
+
+        // Projetor Cênico Teatral iluminando a Carranca de baixo para cima (Chiaroscuro Puro)
+        const carrancaSpot = new THREE.SpotLight(0xffffff, 4.8, 38, Math.PI / 4.8, 0.38, 1.2);
+        carrancaSpot.position.set(fx, 34, aD / 2 + 4.8);
+        carrancaSpot.target.position.set(fx, faceY + 0.5, aD / 2 + 0.8);
+        group.add(carrancaSpot);
+        group.add(carrancaSpot.target);
+
+        const spotFixture = makeHybrid(new THREE.BoxGeometry(1.2, 0.8, 1.0), Mat.charcoalBrutal, Mat.wireWhite);
+        spotFixture.position.set(fx, 34, aD / 2 + 4.8);
+        group.add(spotFixture);
+      });
+
+      // 3. Agulha Flutuante e Mastro Art Déco no Topo
+      const spire = makeHybrid(new THREE.CylinderGeometry(0.35, 1.2, 18, 4), Mat.whiteBrutal, Mat.wireWhite);
+      spire.position.y = aH + 9;
+      group.add(spire);
+
+      const beacon = new THREE.Mesh(new THREE.SphereGeometry(0.95, 8, 8), Mat.glowWhite);
+      beacon.position.y = aH + 18;
+      group.add(beacon);
+
+      // Matriz de Janelas Verticais Chiaroscuro do Acaiaca
+      const floors = 24;
+      const cols = 7;
+      for (let fl = 2; fl <= floors; fl++) {
+        const wy = fl * 4.4;
+        if (wy > 105) continue;
+        for (let c = 0; c < cols; c++) {
+          const wx = -aW * 0.36 + c * (aW * 0.12);
+          const isLit = Math.sin(fl * 1.5 + c * 3.2) > 0.1;
+          const win = new THREE.Mesh(new THREE.PlaneGeometry(1.6, 2.4), isLit ? Mat.windowLitPure : Mat.windowDark);
+          win.position.set(wx, wy, aD / 2 + 0.08);
+          group.add(win);
+        }
+      }
+
+      return group;
+    }
+
+    // ----------------------------------------------------
+    // 6. EDIFÍCIO MARIANA & BANCO DA LAVOURA
+    // ----------------------------------------------------
+    function createEdificiosMarianaELavoura() {
+      const group = new THREE.Group();
+
+      // ESQUINA SUDOESTE: EDIFÍCIO MARIANA (ECLÉTICO COM ARCOS E RELÓGIO DIGITAL)
+      const mariana = new THREE.Group();
+      mariana.position.set(-40, 0, -38);
+      const mH = 42;
+      const mBody = makeHybrid(new THREE.BoxGeometry(28, mH, 28), Mat.silverBrutal, Mat.wireWhite);
+      mBody.position.y = mH / 2;
+      mariana.add(mBody);
+
+      // Cornija Neoclássica
+      const cornice = makeHybrid(new THREE.BoxGeometry(30, 1.6, 30), Mat.whiteBrutal, Mat.wireWhite);
+      cornice.position.y = mH + 0.8;
+      mariana.add(cornice);
+
+      // Torre do Relógio Digital Icônico no Topo
+      const clockTower = makeHybrid(new THREE.BoxGeometry(10, 7, 8), Mat.charcoalBrutal, Mat.wireWhite);
+      clockTower.position.set(0, mH + 5, 4);
+      mariana.add(clockTower);
+
+      // Tela com Mostrador Digital Procedural em Tempo Real (Horário & Temperatura)
+      const clockScreen = new THREE.Mesh(new THREE.BoxGeometry(8.5, 3.8, 0.2), Mat.marianaClock);
+      clockScreen.position.set(0, mH + 5, 8.1);
+      mariana.add(clockScreen);
+
+      group.add(mariana);
+
+      // ESQUINA SUDESTE: BANCO DA LAVOURA / CLEMENTE FARIA (ÁLVARO VITAL BRASIL 1946)
+      const lavoura = new THREE.Group();
+      lavoura.position.set(40, 0, -38);
+      const lH = 54;
+      const lBody = makeHybrid(new THREE.BoxGeometry(28, lH, 28), Mat.midGreyBrutal, Mat.wireWhite);
+      lBody.position.y = lH / 2;
+      lavoura.add(lBody);
+
+      // Pilotis Duplos no Térreo
+      for (let p = -10; p <= 10; p += 5) {
+        const pil = makeHybrid(new THREE.CylinderGeometry(0.45, 0.55, 6.5, 8), Mat.whiteBrutal, Mat.wireWhite);
+        pil.position.set(p, 3.25, 14.2);
+        lavoura.add(pil);
+      }
+
+      // Janelas em fita horizontal modernista
+      for (let f = 3; f <= 11; f++) {
+        const ribbon = new THREE.Mesh(new THREE.BoxGeometry(28.2, 1.4, 0.2), Mat.windowLitPure);
+        ribbon.position.set(0, f * 4.2, 14.1);
+        lavoura.add(ribbon);
+      }
+
+      group.add(lavoura);
+
+      return group;
+    }
+
+    // ----------------------------------------------------
+    // 7. QUARTEIRÕES FECHADOS & VIDA URBANA DE BH
+    // ----------------------------------------------------
+    function createQuarteiroesFechadosBH() {
+      const group = new THREE.Group();
+
+      // Bancas de Revista Tradicionais de BH
+      [ [-32, 38], [32, 38], [-32, -38] ].forEach(pos => {
+        const banca = new THREE.Group();
+        banca.position.set(pos[0], 0.22, pos[1]);
+
+        const body = makeHybrid(new THREE.BoxGeometry(4.2, 2.6, 2.8), Mat.charcoalBrutal, Mat.wireWhite);
+        body.position.y = 1.3;
+        banca.add(body);
+
+        const roof = makeHybrid(new THREE.BoxGeometry(4.8, 0.3, 3.4), Mat.whiteBrutal, Mat.wireWhite);
+        roof.position.set(0, 2.75, 0);
+        banca.add(roof);
+
+        const banner = new THREE.Mesh(new THREE.BoxGeometry(3.6, 0.45, 0.1), Mat.glowWhite);
+        banner.position.set(0, 2.4, 1.45);
+        banca.add(banner);
+
+        group.add(banca);
+      });
+
+      // Postos de Engraxates da Praça Sete
+      [ [-42, 32], [42, -32] ].forEach(pos => {
+        const shine = new THREE.Group();
+        shine.position.set(pos[0], 0.22, pos[1]);
+
+        const chair = makeHybrid(new THREE.BoxGeometry(1.4, 1.6, 1.4), Mat.silverBrutal, Mat.wireWhite);
+        chair.position.y = 0.8;
+        shine.add(chair);
+
+        const footrest = makeHybrid(new THREE.CylinderGeometry(0.15, 0.2, 0.6, 6), Mat.whiteBrutal, Mat.wireWhite);
+        footrest.position.set(0, 0.3, 1.1);
+        shine.add(footrest);
+
+        group.add(shine);
+      });
+
+      // Mesinhas de Café de Rua e Guarda-Sóis
+      [ [-48, 52], [-42, 58], [48, 52], [42, 58] ].forEach(pos => {
+        const cafe = new THREE.Group();
+        cafe.position.set(pos[0], 0.22, pos[1]);
+
+        const table = makeHybrid(new THREE.CylinderGeometry(0.85, 0.75, 0.8, 6), Mat.whiteBrutal, Mat.wireWhite);
+        table.position.y = 0.4;
+        cafe.add(table);
+
+        const parasol = makeHybrid(new THREE.ConeGeometry(2.2, 0.8, 6), Mat.whiteBrutal, Mat.wireWhite);
+        parasol.position.set(0, 2.4, 0);
+        cafe.add(parasol);
+
+        group.add(cafe);
+      });
+
+      // Totens dos 4 Povos Indígenas nos Quarteirões Fechados (Krenak, Pataxó, Maxakali, Xacriabá)
+      const totems = [
+        { name: 'QUARTEIRÃO KRENAK', x: -22, z: 22, sub: 'RUA RIO DE JANEIRO' },
+        { name: 'QUARTEIRÃO PATAXÓ', x: 22, z: 22, sub: 'RUA DOS CARIJÓS' },
+        { name: 'QUARTEIRÃO MAXAKALI', x: 22, z: -22, sub: 'RUA RIO DE JANEIRO' },
+        { name: 'QUARTEIRÃO XACRIABÁ', x: -22, z: -22, sub: 'RUA DOS CARIJÓS' }
+      ];
+
+      totems.forEach(t => {
+        const totem = new THREE.Group();
+        totem.position.set(t.x, 0.22, t.z);
+
+        // Pilar monolítico de cantaria escura de granito
+        const pylon = makeHybrid(new THREE.BoxGeometry(1.4, 4.4, 0.5), Mat.granitePirulito, Mat.wireWhite);
+        pylon.position.y = 2.2;
+        totem.add(pylon);
+
+        // Placa de Inscrição em relevo luminoso
+        const bannerCanvas = document.createElement('canvas');
+        bannerCanvas.width = 128; bannerCanvas.height = 128;
+        const bCtx = bannerCanvas.getContext('2d');
+        bCtx.fillStyle = '#06060c';
+        bCtx.fillRect(0, 0, 128, 128);
+        bCtx.strokeStyle = '#ffffff';
+        bCtx.lineWidth = 4;
+        bCtx.strokeRect(4, 4, 120, 120);
+        bCtx.fillStyle = '#ffffff';
+        bCtx.font = 'bold 14px "JetBrains Mono", monospace';
+        bCtx.textAlign = 'center';
+        bCtx.fillText(t.name.split(' ')[0], 64, 42);
+        bCtx.fillText(t.name.split(' ')[1], 64, 64);
+        bCtx.font = '10px "JetBrains Mono", monospace';
+        bCtx.fillStyle = '#aaaaaa';
+        bCtx.fillText(t.sub, 64, 95);
+        const bTex = new THREE.CanvasTexture(bannerCanvas);
+        const bMat = new THREE.MeshBasicMaterial({ map: bTex });
+
+        const plaqueMesh = new THREE.Mesh(new THREE.PlaneGeometry(1.2, 1.5), bMat);
+        plaqueMesh.position.set(0, 2.7, 0.28);
+        totem.add(plaqueMesh);
+
+        const plaqueMeshBack = new THREE.Mesh(new THREE.PlaneGeometry(1.2, 1.5), bMat);
+        plaqueMeshBack.position.set(0, 2.7, -0.28);
+        plaqueMeshBack.rotation.y = Math.PI;
+        totem.add(plaqueMeshBack);
+
+        // Facho de iluminação no topo do totem
+        const topLamp = new THREE.Mesh(new THREE.SphereGeometry(0.18, 8, 8), Mat.glowWhite);
+        topLamp.position.set(0, 4.5, 0);
+        totem.add(topLamp);
+
+        group.add(totem);
+      });
+
+      // Estações / Abrigos de Passageiros do Move na Afonso Pena
+      [-75, 75].forEach(stationZ => {
+        const station = new THREE.Group();
+        station.position.set(stationZ > 0 ? 11.5 : -11.5, 0.04, stationZ);
+
+        // Plataforma elevada de concreto
+        const plat = makeHybrid(new THREE.BoxGeometry(3.6, 0.45, 18), Mat.charcoalBrutal, Mat.wireWhite);
+        plat.position.y = 0.225;
+        station.add(plat);
+
+        // Pilares metálicos da cobertura
+        [-6, 0, 6].forEach(py => {
+          const col = makeHybrid(new THREE.CylinderGeometry(0.08, 0.1, 3.2, 6), Mat.whiteBrutal, Mat.wireSubtle);
+          col.position.set(0, 1.6, py);
+          station.add(col);
+        });
+
+        // Cobertura translúcida aerodinâmica
+        const canopy = makeHybrid(new THREE.BoxGeometry(4.2, 0.15, 19), Mat.glassFrosted, Mat.wireWhite);
+        canopy.position.set(0, 3.2, 0);
+        canopy.rotation.z = stationZ > 0 ? -0.06 : 0.06;
+        station.add(canopy);
+
+        // Totem Informativo Move na cabeceira da estação
+        const totemSt = makeHybrid(new THREE.BoxGeometry(0.5, 2.8, 0.8), Mat.whiteBrutal, Mat.wireWhite);
+        totemSt.position.set(0, 1.4, 8.2);
+        station.add(totemSt);
+
+        const totemScreen = new THREE.Mesh(new THREE.BoxGeometry(0.52, 0.8, 0.65), Mat.glowWhite);
+        totemScreen.position.set(0, 2.0, 8.2);
+        station.add(totemScreen);
+
+        group.add(station);
+      });
+
+      return group;
+    }
+
+    // ----------------------------------------------------
+    // 7.1. SISTEMA MOVE / BRT METROPOLITANO DE BH (ARTICULADO)
+    // ----------------------------------------------------
+    function createBHMovetransit() {
+      const group = new THREE.Group();
+
+      function buildMoveBus(routeLabel) {
+        const bus = new THREE.Group();
+
+        // 1. Módulo Dianteiro (Cavalo do Move)
+        const frontLength = 9.2;
+        const busW = 3.2;
+        const busH = 3.4;
+        const frontBody = makeHybrid(new THREE.BoxGeometry(busW, busH, frontLength), Mat.busMetal, Mat.wireWhite);
+        frontBody.position.set(0, busH / 2 + 0.45, frontLength / 2);
+        bus.add(frontBody);
+
+        // Para-brisa panorâmico
+        const windshield = new THREE.Mesh(new THREE.BoxGeometry(busW * 0.94, 1.6, 0.2), Mat.glassFrosted);
+        windshield.position.set(0, busH / 2 + 0.8, frontLength + 0.05);
+        bus.add(windshield);
+
+        // Letreiro Digital LED do Move
+        const signCanvas = document.createElement('canvas');
+        signCanvas.width = 256; signCanvas.height = 64;
+        const sCtx = signCanvas.getContext('2d');
+        sCtx.fillStyle = '#000000';
+        sCtx.fillRect(0, 0, 256, 64);
+        sCtx.fillStyle = '#ffffff';
+        sCtx.font = 'bold 22px "JetBrains Mono", monospace';
+        sCtx.textAlign = 'center';
+        sCtx.textBaseline = 'middle';
+        sCtx.fillText(routeLabel, 128, 32);
+        const signTex = new THREE.CanvasTexture(signCanvas);
+        const signMat = new THREE.MeshBasicMaterial({ map: signTex });
+
+        const destSign = new THREE.Mesh(new THREE.BoxGeometry(busW * 0.86, 0.55, 0.1), signMat);
+        destSign.position.set(0, busH + 0.05, frontLength + 0.06);
+        bus.add(destSign);
+
+        // Janelas laterais
+        const sideWindowsL = new THREE.Mesh(new THREE.BoxGeometry(0.1, 1.2, frontLength * 0.75), Mat.windowLitPure);
+        sideWindowsL.position.set(-busW / 2 - 0.02, busH / 2 + 0.5, frontLength / 2);
+        const sideWindowsR = new THREE.Mesh(new THREE.BoxGeometry(0.1, 1.2, frontLength * 0.75), Mat.windowLitPure);
+        sideWindowsR.position.set(busW / 2 + 0.02, busH / 2 + 0.5, frontLength / 2);
+        bus.add(sideWindowsL, sideWindowsR);
+
+        // 2. Fole de Articulação Sanfonada do Move (Accordion bellow)
+        const bellow = makeHybrid(new THREE.BoxGeometry(busW * 0.96, busH * 0.92, 1.6), Mat.charcoalBrutal, Mat.wireSubtle);
+        bellow.position.set(0, busH / 2 + 0.45, 0);
+        bus.add(bellow);
+
+        // 3. Módulo Traseiro (Reboque do Move)
+        const rearLength = 8.4;
+        const rearBody = makeHybrid(new THREE.BoxGeometry(busW, busH, rearLength), Mat.busMetal, Mat.wireWhite);
+        rearBody.position.set(0, busH / 2 + 0.45, -rearLength / 2);
+        bus.add(rearBody);
+
+        const rearWindowsL = new THREE.Mesh(new THREE.BoxGeometry(0.1, 1.2, rearLength * 0.75), Mat.windowLitPure);
+        rearWindowsL.position.set(-busW / 2 - 0.02, busH / 2 + 0.5, -rearLength / 2);
+        const rearWindowsR = new THREE.Mesh(new THREE.BoxGeometry(0.1, 1.2, rearLength * 0.75), Mat.windowLitPure);
+        rearWindowsR.position.set(busW / 2 + 0.02, busH / 2 + 0.5, -rearLength / 2);
+        bus.add(rearWindowsL, rearWindowsR);
+
+        // Rodas do Move
+        const wheelGeo = new THREE.CylinderGeometry(0.48, 0.48, 0.4, 12);
+        wheelGeo.rotateZ(Math.PI / 2);
+        [
+          [-busW / 2, 0.48, frontLength - 1.8], [busW / 2, 0.48, frontLength - 1.8],
+          [-busW / 2, 0.48, 2.0], [busW / 2, 0.48, 2.0],
+          [-busW / 2, 0.48, -rearLength + 1.8], [busW / 2, 0.48, -rearLength + 1.8]
+        ].forEach(wp => {
+          const wheel = makeHybrid(wheelGeo, Mat.charcoalBrutal, Mat.wireWhite, 20, false);
+          wheel.position.set(wp[0], wp[1], wp[2]);
+          bus.add(wheel);
+        });
+
+        // Faróis dianteiros (LED branco puro)
+        [-busW / 2 + 0.4, busW / 2 - 0.4].forEach(hx => {
+          const hl = new THREE.Mesh(new THREE.BoxGeometry(0.45, 0.3, 0.1), Mat.glowWhite);
+          hl.position.set(hx, 0.85, frontLength + 0.08);
+          bus.add(hl);
+        });
+
+        // Lanternas traseiras
+        [-busW / 2 + 0.4, busW / 2 - 0.4].forEach(hx => {
+          const tl = new THREE.Mesh(new THREE.BoxGeometry(0.45, 0.35, 0.1), Mat.whiteBrutal);
+          tl.position.set(hx, 0.9, -rearLength - 0.08);
+          bus.add(tl);
+        });
+
+        // Unidades de Ar-Condicionado no Teto
+        [frontLength * 0.6, -rearLength * 0.5].forEach(az => {
+          const ac = makeHybrid(new THREE.BoxGeometry(busW * 0.6, 0.4, 2.2), Mat.silverBrutal, Mat.wireSubtle);
+          ac.position.set(0, busH + 0.65, az);
+          bus.add(ac);
+        });
+
+        return bus;
+      }
+
+      // Ônibus Move circulando pelas duas avenidas
+      const moveBuses = [
+        { mesh: buildMoveBus('MOVE 50 • CENTRO DIRETA'), axis: 'z', dir: -1, offset: 8.5, speed: 0.44, min: -230, max: 230, pos: 90 },
+        { mesh: buildMoveBus('MOVE 83P • EST. SÃO GABRIEL'), axis: 'z', dir: 1, offset: -8.5, speed: 0.42, min: -230, max: 230, pos: -120 },
+        { mesh: buildMoveBus('MOVE 51 • HOSPITAIS'), axis: 'x', dir: -1, offset: 7.0, speed: 0.40, min: -230, max: 230, pos: 140 },
+        { mesh: buildMoveBus('MOVE 82 • CENTRO'), axis: 'x', dir: 1, offset: -7.0, speed: 0.38, min: -230, max: 230, pos: -80 }
+      ];
+
+      moveBuses.forEach(b => {
+        group.add(b.mesh);
+      });
+
+      updateLoopList.push((t) => {
+        moveBuses.forEach(b => {
+          b.pos += b.dir * b.speed * WORLD_STATE.speedFactor;
+          if (b.dir < 0 && b.pos < b.min) b.pos = b.max;
+          if (b.dir > 0 && b.pos > b.max) b.pos = b.min;
+
+          if (b.axis === 'z') {
+            b.mesh.position.set(b.offset, 0.04, b.pos);
+            b.mesh.rotation.y = b.dir < 0 ? Math.PI : 0;
+          } else {
+            b.mesh.position.set(b.pos, 0.04, b.offset);
+            b.mesh.rotation.y = b.dir < 0 ? -Math.PI / 2 : Math.PI / 2;
+          }
+        });
+      });
+
+      return group;
+    }
+
+    // ----------------------------------------------------
+    // 7.2. TRÁFEGO DE VEÍCULOS & TÁXIS DE BELO HORIZONTE
+    // ----------------------------------------------------
+    function createUrbanTrafficFleet() {
+      const group = new THREE.Group();
+
+      function buildCar(isTaxi = false) {
+        const car = new THREE.Group();
+        const cW = 1.9;
+        const cH = 1.35;
+        const cL = 4.6;
+
+        const body = makeHybrid(new THREE.BoxGeometry(cW, cH * 0.55, cL), Mat.charcoalBrutal, Mat.wireWhite);
+        body.position.y = cH * 0.275 + 0.25;
+        car.add(body);
+
+        const cabin = makeHybrid(new THREE.BoxGeometry(cW * 0.85, cH * 0.45, cL * 0.52), isTaxi ? Mat.whiteBrutal : Mat.darkGreyBrutal, Mat.wireWhite);
+        cabin.position.set(0, cH * 0.75 + 0.25, -0.2);
+        car.add(cabin);
+
+        if (isTaxi) {
+          const taxiSign = new THREE.Mesh(new THREE.BoxGeometry(0.6, 0.18, 0.25), Mat.glowWhite);
+          taxiSign.position.set(0, cH + 0.35, -0.2);
+          car.add(taxiSign);
+        }
+
+        // Faróis e lanternas
+        [-cW / 2 + 0.25, cW / 2 - 0.25].forEach(fx => {
+          const hl = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.18, 0.1), Mat.glowWhite);
+          hl.position.set(fx, 0.5, cL / 2 + 0.05);
+          car.add(hl);
+
+          const tl = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.18, 0.1), Mat.whiteBrutal);
+          tl.position.set(fx, 0.55, -cL / 2 - 0.05);
+          car.add(tl);
+        });
+
+        // 4 Rodas
+        const wGeo = new THREE.CylinderGeometry(0.32, 0.32, 0.25, 8);
+        wGeo.rotateZ(Math.PI / 2);
+        [
+          [-cW / 2, 0.32, cL / 2 - 0.8], [cW / 2, 0.32, cL / 2 - 0.8],
+          [-cW / 2, 0.32, -cL / 2 + 0.8], [cW / 2, 0.32, -cL / 2 + 0.8]
+        ].forEach(wp => {
+          const w = makeHybrid(wGeo, Mat.charcoalBrutal, Mat.wireSubtle, 20, false);
+          w.position.set(wp[0], wp[1], wp[2]);
+          car.add(w);
+        });
+
+        return car;
+      }
+
+      const cars = [
+        { mesh: buildCar(true), axis: 'z', dir: -1, offset: 13.5, speed: 0.72, min: -230, max: 230, pos: 30 },
+        { mesh: buildCar(false), axis: 'z', dir: -1, offset: 13.5, speed: 0.65, min: -230, max: 230, pos: 160 },
+        { mesh: buildCar(false), axis: 'z', dir: 1, offset: -13.5, speed: 0.68, min: -230, max: 230, pos: -40 },
+        { mesh: buildCar(true), axis: 'z', dir: 1, offset: -13.5, speed: 0.75, min: -230, max: 230, pos: -170 },
+        { mesh: buildCar(false), axis: 'x', dir: -1, offset: 11.2, speed: 0.70, min: -230, max: 230, pos: 70 },
+        { mesh: buildCar(true), axis: 'x', dir: -1, offset: 11.2, speed: 0.74, min: -230, max: 230, pos: 190 },
+        { mesh: buildCar(false), axis: 'x', dir: 1, offset: -11.2, speed: 0.66, min: -230, max: 230, pos: -20 },
+        { mesh: buildCar(false), axis: 'x', dir: 1, offset: -11.2, speed: 0.71, min: -230, max: 230, pos: -150 }
+      ];
+
+      cars.forEach(c => group.add(c.mesh));
+
+      updateLoopList.push((t) => {
+        cars.forEach(c => {
+          c.pos += c.dir * c.speed * WORLD_STATE.speedFactor;
+          if (c.dir < 0 && c.pos < c.min) c.pos = c.max;
+          if (c.dir > 0 && c.pos > c.max) c.pos = c.min;
+
+          if (c.axis === 'z') {
+            c.mesh.position.set(c.offset, 0.04, c.pos);
+            c.mesh.rotation.y = c.dir < 0 ? Math.PI : 0;
+          } else {
+            c.mesh.position.set(c.pos, 0.04, c.offset);
+            c.mesh.rotation.y = c.dir < 0 ? -Math.PI / 2 : Math.PI / 2;
+          }
+        });
+      });
+
+      return group;
+    }
+
+    // ----------------------------------------------------
+    // 7.3. SEMÁFOROS PROCEDURAIS DA PRAÇA SETE
+    // ----------------------------------------------------
+    function createTrafficSignals() {
+      const group = new THREE.Group();
+
+      const positions = [
+        { x: -17, z: 14, rotY: 0 },
+        { x: 17, z: 14, rotY: -Math.PI / 2 },
+        { x: 17, z: -14, rotY: Math.PI },
+        { x: -17, z: -14, rotY: Math.PI / 2 }
+      ];
+
+      const signalLamps = [];
+
+      positions.forEach(p => {
+        const mast = new THREE.Group();
+        mast.position.set(p.x, 0, p.z);
+        mast.rotation.y = p.rotY;
+
+        // Coluna Vertical
+        const pole = makeHybrid(new THREE.CylinderGeometry(0.14, 0.18, 6.4, 8), Mat.darkGreyBrutal, Mat.wireSubtle);
+        pole.position.y = 3.2;
+        mast.add(pole);
+
+        // Braço Projetado Cantilever
+        const arm = makeHybrid(new THREE.BoxGeometry(5.2, 0.22, 0.22), Mat.darkGreyBrutal, Mat.wireSubtle);
+        arm.position.set(2.6, 6.0, 0);
+        mast.add(arm);
+
+        // Caixa Semafórica de 3 Lentes
+        const box = makeHybrid(new THREE.BoxGeometry(0.65, 1.8, 0.45), Mat.charcoalBrutal, Mat.wireWhite);
+        box.position.set(4.5, 5.7, 0);
+        mast.add(box);
+
+        // Lentes monocromáticas (Pare / Siga)
+        const lampTop = new THREE.Mesh(new THREE.CircleGeometry(0.2, 12), Mat.glowWhite);
+        lampTop.position.set(4.5, 6.2, 0.24);
+        mast.add(lampTop);
+
+        const lampBottom = new THREE.Mesh(new THREE.CircleGeometry(0.2, 12), Mat.windowDark);
+        lampBottom.position.set(4.5, 5.2, 0.24);
+        mast.add(lampBottom);
+
+        signalLamps.push({ lampTop, lampBottom });
+        group.add(mast);
+      });
+
+      let signalCycleTimer = 0;
+      updateLoopList.push(() => {
+        signalCycleTimer += 0.015 * WORLD_STATE.speedFactor;
+        const phase = Math.floor(signalCycleTimer) % 2;
+        signalLamps.forEach((sl, idx) => {
+          const isGreen = (phase === 0 && (idx % 2 === 0)) || (phase === 1 && (idx % 2 === 1));
+          sl.lampTop.material = isGreen ? Mat.windowDark : Mat.glowWhite;
+          sl.lampBottom.material = isGreen ? Mat.glowWhite : Mat.windowDark;
+        });
+      });
+
+      return group;
+    }
+
+    // ----------------------------------------------------
+    // 8. CORDILHEIRA REAL DA SERRA DO CURRAL (HORIZONTE SUL)
+    // ----------------------------------------------------
+    function createSerraDoCurralHorizon() {
+      const group = new THREE.Group();
+      // A serra estende-se pelo horizonte sul (Z: -250 a -320)
+      const numPeaks = 32;
+      const span = 680;
+
+      for (let p = 0; p < numPeaks; p++) {
+        const px = -span / 2 + (p / numPeaks) * span;
+        const pz = -250 - Math.sin((p / numPeaks) * Math.PI) * 50;
+
+        // Perfil característico da Serra do Curral: Crista inclinada com escarpa íngreme
+        const isCentralPeak = Math.abs(p - numPeaks * 0.48) < 4;
+        const pH = isCentralPeak ? 135 + Math.sin(p) * 20 : 85 + Math.sin(p * 0.8) * 35;
+        const pW = 42 + (p % 3) * 12;
+
+        const geo = new THREE.ConeGeometry(pW, pH, 4);
+        geo.rotateY(0.45);
+        geo.scale(1.2, 1.0, 0.75); // Perfil de crista de serra
+
+        const ridge = makeHybrid(geo, Mat.charcoalBrutal, Mat.wireWhite, 22, false);
+        ridge.position.set(px, pH / 2 - 8, pz);
+        group.add(ridge);
+      }
+
+      return group;
+    }
+
+    function createCitizen(x, z, angle, speed = 0) {
+      const citizen = new THREE.Group();
+      citizen.position.set(x, 0, z);
+      citizen.rotation.y = angle;
+
+      const legL = makeHybrid(new THREE.BoxGeometry(0.16, 0.75, 0.18), Mat.darkGreyBrutal, Mat.wireSubtle);
+      legL.position.set(-0.13, 0.38, 0);
+      const legR = makeHybrid(new THREE.BoxGeometry(0.16, 0.75, 0.18), Mat.darkGreyBrutal, Mat.wireSubtle);
+      legR.position.set(0.13, 0.38, 0);
+      citizen.add(legL, legR);
+
+      const torso = makeHybrid(new THREE.BoxGeometry(0.5, 0.7, 0.32), Mat.midGreyBrutal, Mat.wireWhite);
+      torso.position.set(0, 1.05, 0);
+      citizen.add(torso);
+
+      const head = makeHybrid(new THREE.DodecahedronGeometry(0.2, 0), Mat.whiteBrutal, Mat.wireWhite);
+      head.position.set(0, 1.55, 0);
+      citizen.add(head);
+
+      // Visor Monocromático Branco Puro
+      const visor = new THREE.Mesh(new THREE.BoxGeometry(0.26, 0.07, 0.12), Mat.glowWhite);
+      visor.position.set(0, 1.55, 0.15);
+      citizen.add(visor);
+
+      if (speed > 0) {
+        updateLoopList.push((t) => {
+          const walkPhase = t * speed * 6;
+          legL.rotation.x = Math.sin(walkPhase) * 0.4;
+          legR.rotation.x = -Math.sin(walkPhase) * 0.4;
+          citizen.position.z += Math.cos(citizen.rotation.y) * speed * 0.08;
+          citizen.position.x += Math.sin(citizen.rotation.y) * speed * 0.08;
+
+          if (Math.abs(citizen.position.x) > 160 || Math.abs(citizen.position.z) > 160) {
+            citizen.position.set(x, 0, z);
+          }
+        });
+      }
+
+      return citizen;
+    }
+
+    function createCyberDog(x, z, angle) {
+      const dog = new THREE.Group();
+      dog.position.set(x, 0, z);
+      dog.rotation.y = angle;
+
+      const body = makeHybrid(new THREE.BoxGeometry(0.8, 0.35, 0.4), Mat.darkGreyBrutal, Mat.wireWhite);
+      body.position.y = 0.45;
+      dog.add(body);
+
+      [ [-0.28, 0.18, 0.15], [-0.28, 0.18, -0.15], [0.28, 0.18, 0.15], [0.28, 0.18, -0.15] ].forEach(pos => {
+        const leg = makeHybrid(new THREE.BoxGeometry(0.1, 0.35, 0.1), Mat.midGreyBrutal, Mat.wireWhite);
+        leg.position.set(pos[0], pos[1], pos[2]);
+        dog.add(leg);
+      });
+
+      const head = makeHybrid(new THREE.BoxGeometry(0.32, 0.28, 0.26), Mat.whiteBrutal, Mat.wireWhite);
+      head.position.set(0.48, 0.65, 0);
+      dog.add(head);
+
+      const sensor = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.06, 0.18), Mat.glowWhite);
+      sensor.position.set(0.62, 0.65, 0);
+      dog.add(sensor);
+
+      const tail = makeHybrid(new THREE.CylinderGeometry(0.02, 0.04, 0.35, 3), Mat.whiteBrutal, Mat.wireWhite);
+      tail.position.set(-0.45, 0.65, 0);
+      tail.rotation.z = -0.5;
+      dog.add(tail);
+
+      updateLoopList.push((t) => {
+        tail.rotation.z = -0.5 + Math.sin(t * 5) * 0.2;
+      });
+
+      return dog;
+    }
+
+    function createBirdFlock(birdCount = 28) {
+      const flockGroup = new THREE.Group();
+      const birds = [];
+
+      for (let i = 0; i < birdCount; i++) {
+        const bird = new THREE.Group();
+        const body = makeHybrid(new THREE.ConeGeometry(0.35, 1.2, 3).rotateX(Math.PI / 2), Mat.whiteBrutal, Mat.wireWhite, 20, false);
+        bird.add(body);
+
+        const wingL = new THREE.Mesh(new THREE.BufferGeometry().setAttribute('position', new THREE.BufferAttribute(new Float32Array([0,0,0, -1.2,0,-0.4, 0,0,-0.8]), 3)), Mat.whiteBrutal);
+        const wingR = new THREE.Mesh(new THREE.BufferGeometry().setAttribute('position', new THREE.BufferAttribute(new Float32Array([0,0,0, 1.2,0,-0.4, 0,0,-0.8]), 3)), Mat.whiteBrutal);
+        bird.add(wingL, wingR);
+
+        const row = Math.floor(i / 2);
+        const side = i % 2 === 0 ? 1 : -1;
+        bird.position.set(side * row * 3.8 + (Math.random() - 0.5) * 2, 60 + (Math.random() - 0.5) * 10, -row * 4.5);
+        flockGroup.add(bird);
+
+        birds.push({ bird, wingL, wingR, flapSpeed: 8 + Math.random() * 3, offset: Math.random() * Math.PI });
+      }
+
+      updateLoopList.push((t) => {
+        flockGroup.rotation.y = t * 0.12 * WORLD_STATE.speedFactor;
+        birds.forEach(b => {
+          const flap = Math.sin(t * b.flapSpeed + b.offset) * 0.45;
+          b.wingL.rotation.z = flap;
+          b.wingR.rotation.z = -flap;
+        });
+      });
+
+      return flockGroup;
+    }
+
+    // ----------------------------------------------------
+    // 9. MAGLEV TRANSIT & VIADUTO ELEVADO MONOCROMÁTICO
+    // ----------------------------------------------------
+    function createElevatedMaglevTransit() {
+      const group = new THREE.Group();
+      const radius = 135;
+      const height = 16.5;
+
+      // 1. Pilares Brutalistas de Sustentação
+      const numPylons = 16;
+      for (let i = 0; i < numPylons; i++) {
+        const theta = (i / numPylons) * Math.PI * 2;
+        const px = Math.cos(theta) * radius;
+        const pz = Math.sin(theta) * radius;
+
+        const pilar = makeHybrid(new THREE.BoxGeometry(4.0, height, 4.0), Mat.charcoalBrutal, Mat.wireSubtle);
+        pilar.position.set(px, height / 2, pz);
+        group.add(pilar);
+
+        const arm = makeHybrid(new THREE.BoxGeometry(7.5, 1.4, 3.2), Mat.darkGreyBrutal, Mat.wireWhite);
+        arm.position.set(px, height - 0.7, pz);
+        arm.rotation.y = -theta;
+        group.add(arm);
+
+        const beacon = new THREE.Mesh(new THREE.BoxGeometry(0.8, 0.4, 0.8), Mat.glowWhite);
+        beacon.position.set(px, 1.2, pz);
+        group.add(beacon);
+      }
+
+      // 2. Trilho Guia Estrutural
+      const railGeo = new THREE.RingGeometry(radius - 2.2, radius + 2.2, 96);
+      railGeo.rotateX(-Math.PI / 2);
+      const railMesh = new THREE.Mesh(railGeo, Mat.darkGreyBrutal);
+      railMesh.position.y = height + 0.1;
+      railMesh.receiveShadow = true;
+      group.add(railMesh);
+
+      // Fitas de LED nos Trilhos
+      const edgeOuter = new THREE.Line(
+        new THREE.BufferGeometry().setFromPoints(new THREE.EllipseCurve(0, 0, radius + 2.1, radius + 2.1, 0, Math.PI * 2).getPoints(96).map(p => new THREE.Vector3(p.x, height + 0.15, p.y))),
+        Mat.wireWhite
+      );
+      const edgeInner = new THREE.Line(
+        new THREE.BufferGeometry().setFromPoints(new THREE.EllipseCurve(0, 0, radius - 2.1, radius - 2.1, 0, Math.PI * 2).getPoints(96).map(p => new THREE.Vector3(p.x, height + 0.15, p.y))),
+        Mat.wireWhite
+      );
+      group.add(edgeOuter);
+      group.add(edgeInner);
+
+      // 3. Trem Bala Maglev (4 Vagões Aerodinâmicos)
+      const trainGroup = new THREE.Group();
+      const carCount = 4;
+      const carLength = 8.5;
+      const carWidth = 3.2;
+      const carHeight = 2.4;
+      const carMeshes = [];
+
+      for (let c = 0; c < carCount; c++) {
+        const car = new THREE.Group();
+        const bodyGeo = new THREE.BoxGeometry(carWidth, carHeight, carLength);
+        const body = makeHybrid(bodyGeo, Mat.charcoalBrutal, Mat.wireWhite);
+        car.add(body);
+
+        const winGeo = new THREE.BoxGeometry(carWidth + 0.1, 0.6, carLength - 1.5);
+        const win = new THREE.Mesh(winGeo, Mat.windowLitPure);
+        win.position.y = 0.25;
+        car.add(win);
+
+        if (c === 0) {
+          const noseGeo = new THREE.ConeGeometry(carWidth * 0.55, 3.8, 4);
+          noseGeo.rotateX(Math.PI / 2);
+          const nose = makeHybrid(noseGeo, Mat.charcoalBrutal, Mat.wireWhite);
+          nose.position.z = carLength / 2 + 1.9;
+          car.add(nose);
+
+          const headlight = new THREE.Mesh(new THREE.BoxGeometry(1.6, 0.4, 0.4), Mat.glowWhite);
+          headlight.position.set(0, -0.2, carLength / 2 + 3.4);
+          car.add(headlight);
+        }
+
+        trainGroup.add(car);
+        carMeshes.push(car);
+      }
+
+      group.add(trainGroup);
+
+      let trainAngle = 0;
+      updateLoopList.push(() => {
+        trainAngle += 0.0035 * WORLD_STATE.maglevSpeed * WORLD_STATE.speedFactor;
+        const totalCars = carMeshes.length;
+        const angularSpacing = (carLength + 1.2) / radius;
+
+        for (let i = 0; i < totalCars; i++) {
+          const cAngle = trainAngle - i * angularSpacing;
+          const cx = Math.cos(cAngle) * radius;
+          const cz = Math.sin(cAngle) * radius;
+          carMeshes[i].position.set(cx, height + 1.6, cz);
+          carMeshes[i].rotation.y = -cAngle + Math.PI / 2;
+          carMeshes[i].rotation.z = -0.06;
+        }
+      });
+
+      return group;
+    }
+
+    // ----------------------------------------------------
+    // 10. DRONES DE PATRULHA & HOLOFOTES VOLUMÉTRICOS
+    // ----------------------------------------------------
+    function createReconPatrolDrones() {
+      const group = new THREE.Group();
+      const drones = [
+        { radius: 65, alt: 36, speed: 0.22, phase: 0.0 },
+        { radius: 95, alt: 48, speed: -0.16, phase: 1.8 },
+        { radius: 42, alt: 28, speed: 0.28, phase: 3.4 },
+        { radius: 110, alt: 54, speed: -0.12, phase: 4.9 }
+      ];
+
+      drones.forEach((cfg) => {
+        const drone = new THREE.Group();
+
+        const bodyGeo = new THREE.OctahedronGeometry(1.6, 0);
+        const body = makeHybrid(bodyGeo, Mat.charcoalBrutal, Mat.wireWhite);
+        body.scale.set(1.4, 0.6, 1.4);
+        drone.add(body);
+
+        for (let a = 0; a < 4; a++) {
+          const armAng = (a * Math.PI) / 2 + Math.PI / 4;
+          const armMesh = new THREE.Mesh(new THREE.BoxGeometry(0.3, 0.2, 2.2), Mat.darkGreyBrutal);
+          armMesh.position.set(Math.cos(armAng) * 1.5, 0, Math.sin(armAng) * 1.5);
+          armMesh.rotation.y = -armAng;
+          drone.add(armMesh);
+
+          const rotor = new THREE.Mesh(new THREE.CylinderGeometry(1.1, 1.1, 0.05, 12), Mat.glassFrosted);
+          rotor.position.set(Math.cos(armAng) * 2.5, 0.2, Math.sin(armAng) * 2.5);
+          drone.add(rotor);
+        }
+
+        const eye = new THREE.Mesh(new THREE.SphereGeometry(0.4, 8, 8), Mat.glowWhite);
+        eye.position.set(0, -0.4, 0.6);
+        drone.add(eye);
+
+        // Feixe Cônico de Holofote para Baixo
+        const coneGeo = new THREE.ConeGeometry(5.5, 26, 16, 1, true);
+        coneGeo.translate(0, -13, 0);
+        const beamCone = new THREE.Mesh(coneGeo, new THREE.MeshBasicMaterial({
+          color: 0xffffff,
+          transparent: true,
+          opacity: 0.08,
+          side: THREE.DoubleSide,
+          depthWrite: false
+        }));
+        drone.add(beamCone);
+
+        // Spot no Chão (Círculo de Luz)
+        const spotDisc = new THREE.Mesh(
+          new THREE.RingGeometry(0.1, 4.5, 16).rotateX(-Math.PI / 2),
+          new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.15, side: THREE.DoubleSide })
+        );
+        group.add(spotDisc);
+
+        group.add(drone);
+
+        updateLoopList.push((t) => {
+          const ang = t * cfg.speed + cfg.phase;
+          const dx = Math.cos(ang) * cfg.radius + Math.sin(t * 0.6 + cfg.phase) * 6;
+          const dz = Math.sin(ang) * cfg.radius;
+          const dy = cfg.alt + Math.sin(t * 1.2 + cfg.phase) * 3;
+
+          drone.position.set(dx, dy, dz);
+          drone.rotation.y = -ang + Math.PI / 2;
+          drone.rotation.x = Math.sin(t * 0.8) * 0.08;
+          drone.rotation.z = Math.cos(t * 0.8) * 0.08;
+
+          spotDisc.position.set(dx, 0.15, dz);
+        });
+      });
+
+      return group;
+    }
+
+    // ----------------------------------------------------
+    // 11. ARRANHA-CÉUS MONOCROMÁTICOS DA PERIFERIA URBANA DE BH
+    // ----------------------------------------------------
+    function createCityPerimeterTower(w, d, h, seedMod = 0) {
+      const group = new THREE.Group();
+      const bRng = new SeededRNG(WORLD_STATE.seed + seedMod + 101);
+
+      const tiers = 2 + Math.floor(bRng.range(1, 3.2));
+      let currY = 0;
+      let currW = w;
+      let currD = d;
+
+      for (let t = 0; t < tiers; t++) {
+        const tierH = (h / tiers) * bRng.range(0.85, 1.15);
+        const mat = t === 0 ? Mat.charcoalBrutal : (t === tiers - 1 ? Mat.whiteBrutal : Mat.midGreyBrutal);
+        const box = makeHybrid(new THREE.BoxGeometry(currW, tierH, currD), mat, Mat.wireWhite);
+        box.position.y = currY + tierH / 2;
+        group.add(box);
+
+        // Faixa de iluminação no topo do tier
+        const edgeBand = new THREE.Mesh(new THREE.BoxGeometry(currW * 1.02, 0.45, currD * 1.02), Mat.glowWhite);
+        edgeBand.position.y = currY + tierH;
+        group.add(edgeBand);
+
+        currY += tierH;
+        currW *= 0.78;
+        currD *= 0.78;
+      }
+
+      // Mastro de telecomunicações no topo
+      const spireH = bRng.range(12, 22);
+      const spire = makeHybrid(new THREE.CylinderGeometry(0.18, 0.55, spireH, 4), Mat.whiteBrutal, Mat.wireWhite);
+      spire.position.y = currY + spireH / 2;
+      group.add(spire);
+
+      const beacon = new THREE.Mesh(new THREE.SphereGeometry(0.75, 8, 8), Mat.glowWhite);
+      beacon.position.y = currY + spireH;
+      group.add(beacon);
+
+      return group;
+    }
+
+    // ----------------------------------------------------
+    // MONTAGEM GERAL: PRAÇA SETE DE SETEMBRO (BELO HORIZONTE)
+    // ----------------------------------------------------
+    function buildStructuredMetropolis() {
+      worldGroup.clear();
+      updateLoopList.length = 0;
+      blinkingWindows.length = 0;
+
+      rng = new SeededRNG(WORLD_STATE.seed);
+
+      // 1. Topografia da Praça Sete: Cruzamento Afonso Pena / Amazonas & Quarteirões Fechados
+      worldGroup.add(createStructuredUrbanTopography());
+
+      // 2. O Monumental Pirulito da Praça Sete (Obelisco de 13,57m, 4 Relógios, Cantaria de Betim)
+      worldGroup.add(createPirulitoObelisk());
+
+      // 3. Cine Theatro Brasil Vallourec (Art Déco 1932, Marquise Iluminada, Frisos Verticais)
+      worldGroup.add(createCineTheatroBrasil());
+
+      // 4. P7 Criativo (Oscar Niemeyer 1953, Torre Triangular com Brises Horizontais)
+      worldGroup.add(createP7CriativoNiemeyer());
+
+      // 5. Edifício Acaiaca (1947, 120m, As Duas Monumentais Carrancas Indígenas voltadas para a Praça)
+      worldGroup.add(createEdificioAcaiaca());
+
+      // 6. Edifícios Históricos: Mariana (Neoclássico com Relógio Digital) e Lavoura/Clemente Faria (Modernista com Pilotis)
+      worldGroup.add(createEdificiosMarianaELavoura());
+
+      // 7. Quarteirões Fechados (Bancas Tradicionais de BH, Postos de Engraxate, Mesas de Café)
+      worldGroup.add(createQuarteiroesFechadosBH());
+
+      // 8. Silhueta Real da Cordilheira da Serra do Curral (Horizonte Sul de BH)
+      worldGroup.add(createSerraDoCurralHorizon());
+
+      // 9. Arranha-Céus de Fundo e Periferia Urbana do Hipercentro de BH
+      const buildingsGroup = new THREE.Group();
+      const numTowers = 24;
+      for (let b = 0; b < numTowers; b++) {
+        // Distribuídos em arco periférico deixando os eixos das avenidas livres
+        const ang = -Math.PI * 0.88 + (b / numTowers) * Math.PI * 1.76;
+        // Evita sobrepor os eixos Afonso Pena (Norte/Sul) e Amazonas (Leste/Oeste)
+        const dist = 175 + rng.range(-10, 35);
+        const bx = Math.cos(ang) * dist;
+        const bz = Math.sin(ang) * dist;
+
+        const bW = rng.range(20, 30);
+        const bD = rng.range(20, 30);
+        const bH = rng.range(80, 160);
+
+        const tower = createCityPerimeterTower(bW, bD, bH, b * 31);
+        tower.position.set(bx, 0, bz);
+        buildingsGroup.add(tower);
+      }
+      worldGroup.add(buildingsGroup);
+
+      // 10. População e Vida Urbana nos Calçadões e Avenidas de BH
+      const popCount = WORLD_STATE.popDensity === 1 ? 22 : (WORLD_STATE.popDensity === 2 ? 45 : 75);
+      const citizensGroup = new THREE.Group();
+      for (let c = 0; c < popCount; c++) {
+        const areaChoice = c % 3;
+        let cx, cz, ang, spd;
+
+        if (areaChoice === 0) {
+          // Caminhando ao longo da Afonso Pena
+          cx = rng.range(-12, 12);
+          cz = rng.range(-130, 130);
+          ang = cz > 0 ? 0 : Math.PI;
+          spd = rng.range(0.6, 1.2);
+        } else if (areaChoice === 1) {
+          // Caminhando ao longo da Amazonas
+          cz = rng.range(-10, 10);
+          cx = rng.range(-130, 130);
+          ang = cx > 0 ? -Math.PI / 2 : Math.PI / 2;
+          spd = rng.range(0.6, 1.2);
+        } else {
+          // Circulando nos Quarteirões Fechados (Krenak, Pataxó, Maxakali, Xacriabá)
+          const qx = rng.choice([-44, 44]);
+          const qz = rng.choice([-44, 44]);
+          cx = qx + rng.range(-22, 22);
+          cz = qz + rng.range(-22, 22);
+          ang = rng.range(0, Math.PI * 2);
+          spd = rng.range(0, 0.5);
+        }
+
+        const person = createCitizen(cx, cz, ang, spd);
+        citizensGroup.add(person);
+
+        if (c % 5 === 0) {
+          const dog = createCyberDog(cx + 1.2, cz + 0.6, ang);
+          citizensGroup.add(dog);
+        }
+      }
+      worldGroup.add(citizensGroup);
+
+      // 11. Bando de Pássaros em Formação sobre a Praça
+      worldGroup.add(createBirdFlock(28));
+
+      // 12. Nuvens Baixas de Bruma sobre os Picos da Serra do Curral
+      const cloudsGroup = new THREE.Group();
+      for (let i = 0; i < 12; i++) {
+        const cloud = new THREE.Mesh(new THREE.IcosahedronGeometry(rng.range(14, 26), 1), Mat.cloudMat);
+        cloud.position.set(rng.range(-240, 240), rng.range(75, 125), rng.range(-280, -180));
+        cloudsGroup.add(cloud);
+      }
+      updateLoopList.push((t) => { cloudsGroup.rotation.y = t * 0.012; });
+      worldGroup.add(cloudsGroup);
+
+      // 13. Poeira Atmosférica / Partículas Chiaroscuro
+      const snowCount = 800;
+      const snowGeo = new THREE.BufferGeometry();
+      const snowPos = new Float32Array(snowCount * 3);
+      for (let s = 0; s < snowCount * 3; s += 3) {
+        snowPos[s] = (Math.random() - 0.5) * 500;
+        snowPos[s + 1] = Math.random() * 180;
+        snowPos[s + 2] = (Math.random() - 0.5) * 500;
+      }
+      snowGeo.setAttribute('position', new THREE.BufferAttribute(snowPos, 3));
+      worldGroup.add(new THREE.Points(snowGeo, new THREE.PointsMaterial({ color: 0xffffff, size: 1.3, transparent: true, opacity: 0.8 })));
+
+      updateLoopList.push(() => {
+        const arr = snowGeo.attributes.position.array;
+        for (let s = 1; s < snowCount * 3; s += 3) {
+          arr[s] -= 0.08 * WORLD_STATE.speedFactor;
+          if (arr[s] < 0) arr[s] = 180;
+        }
+        snowGeo.attributes.position.needsUpdate = true;
+      });
+
+      // 14. Ônibus Move BRT Articulado de Belo Horizonte
+      worldGroup.add(createBHMovetransit());
+
+      // 15. Frota Urbana de Automóveis e Táxis de BH
+      worldGroup.add(createUrbanTrafficFleet());
+
+      // 16. Semáforos nos Cruzamentos
+      worldGroup.add(createTrafficSignals());
+
+      // 17. Maglev Transit Elevado Monocromático
+      worldGroup.add(createElevatedMaglevTransit());
+
+      // 18. Drones de Patrulha com Holofotes
+      worldGroup.add(createReconPatrolDrones());
+
+      // 19. Sistema de Chuva Noir & Reflexos de Asfalto
+      worldGroup.add(createRainSystem());
+
+      updateStats();
+    }
+
+    // ----------------------------------------------------
+    // PRESETS DE CÂMERA COM FOCO NOS PONTOS ICÔNICOS DA PRAÇA 7
+    // ----------------------------------------------------
+    const CAMERA_VIEWS = {
+      general: { pos: new THREE.Vector3(45, 36, 68), target: new THREE.Vector3(0, 6.5, 0) },
+      canyon: { pos: new THREE.Vector3(0, 4.2, 22), target: new THREE.Vector3(0, 46, -95) },
+      esplanade: { pos: new THREE.Vector3(-16, 12, 68), target: new THREE.Vector3(-40, 18, 38) },
+      kiosks: { pos: new THREE.Vector3(16, 16, 68), target: new THREE.Vector3(40, 28, 38) },
+      plaza: { pos: new THREE.Vector3(12, 4.8, 12), target: new THREE.Vector3(0, 5.8, 0) },
+      park: { pos: new THREE.Vector3(-14, 5.5, 20), target: new THREE.Vector3(-36, 1.8, 42) }
+    };
+
+    let isTransitioningCam = false;
+    let targetCamPos = new THREE.Vector3();
+    let targetCamLook = new THREE.Vector3();
+
+    function setCameraView(viewKey, immediate = false) {
+      const v = CAMERA_VIEWS[viewKey];
+      if (!v) return;
+
+      WORLD_STATE.currentView = viewKey;
+      if (immediate) {
+        camera.position.copy(v.pos);
+        controls.target.copy(v.target);
+        controls.update();
+        isTransitioningCam = false;
+      } else {
+        targetCamPos.copy(v.pos);
+        targetCamLook.copy(v.target);
+        isTransitioningCam = true;
+      }
+
+      document.querySelectorAll('.scenario-pill').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.view === viewKey);
+      });
+    }
+
+    function updateStats() {
+      let vertices = 0;
+      let objects = 0;
+
+      worldGroup.traverse(node => {
+        objects++;
+        if (node.geometry && node.geometry.attributes && node.geometry.attributes.position) {
+          vertices += node.geometry.attributes.position.count;
+        }
+      });
+
+      document.getElementById('hud-verts').textContent = vertices.toLocaleString('pt-BR');
+      document.getElementById('hud-objs').textContent = objects.toLocaleString('pt-BR');
+      document.getElementById('seed-badge').textContent = `SEED: ${WORLD_STATE.seed}`;
+      document.getElementById('input-seed').value = WORLD_STATE.seed;
+    }
+
+    // ----------------------------------------------------
+    // BINDINGS DA UI
+    // ----------------------------------------------------
+    document.querySelectorAll('.scenario-pill').forEach(btn => {
+      btn.addEventListener('click', () => {
+        if (walkState.active) toggleWalkMode(false);
+        setCameraView(btn.dataset.view);
+      });
+    });
+
+    // Seletor de Clima Noir
+    document.getElementById('btn-weather-clear').addEventListener('click', () => setWeatherMode('clear'));
+    document.getElementById('btn-weather-rain').addEventListener('click', () => setWeatherMode('rain'));
+    document.getElementById('btn-weather-fog').addEventListener('click', () => setWeatherMode('fog'));
+    document.getElementById('btn-weather-storm').addEventListener('click', () => setWeatherMode('storm'));
+
+    // Alternar Áudio Procedural
+    const btnAudio = document.getElementById('btn-audio-toggle');
+    const audioIcon = document.getElementById('audio-icon');
+    const audioLabel = document.getElementById('audio-label');
+
+    btnAudio.addEventListener('click', () => {
+      if (!audioCtx) {
+        initAudioNoir();
+        btnAudio.classList.add('active-weather');
+        audioIcon.textContent = '🔊';
+        audioLabel.textContent = 'Áudio Noir: Ativo';
+      } else {
+        if (audioCtx.state === 'suspended') {
+          audioCtx.resume();
+          WORLD_STATE.audioActive = true;
+          btnAudio.classList.add('active-weather');
+          audioIcon.textContent = '🔊';
+          audioLabel.textContent = 'Áudio Noir: Ativo';
+        } else if (audioCtx.state === 'running') {
+          audioCtx.suspend();
+          WORLD_STATE.audioActive = false;
+          btnAudio.classList.remove('active-weather');
+          audioIcon.textContent = '🔈';
+          audioLabel.textContent = 'Áudio Noir: Mudo';
+        }
+      }
+    });
+
+    // Botão Modo Caminhada
+    document.getElementById('btn-walk-mode').addEventListener('click', () => {
+      toggleWalkMode();
+    });
+
+    document.getElementById('btn-apply-seed').addEventListener('click', () => {
+      const val = parseInt(document.getElementById('input-seed').value);
+      if (!isNaN(val)) {
+        WORLD_STATE.seed = val;
+        buildStructuredMetropolis();
+      }
+    });
+
+    document.getElementById('btn-random-seed').addEventListener('click', () => {
+      WORLD_STATE.seed = Math.floor(Math.random() * 900000) + 10000;
+      buildStructuredMetropolis();
+    });
+
+    document.getElementById('slider-pop').addEventListener('input', (e) => {
+      WORLD_STATE.popDensity = parseInt(e.target.value);
+      const labels = ['População Tranquila', 'Metrópole Ativa', 'Superpovoada'];
+      document.getElementById('val-pop').textContent = labels[WORLD_STATE.popDensity - 1];
+      buildStructuredMetropolis();
+    });
+
+    document.getElementById('slider-blink').addEventListener('input', (e) => {
+      WORLD_STATE.blinkFactor = parseFloat(e.target.value) / 10;
+      document.getElementById('val-blink').textContent = WORLD_STATE.blinkFactor === 0 ? 'Fixo (Estático)' : `Orgânico (${WORLD_STATE.blinkFactor.toFixed(1)}x)`;
+    });
+
+    document.getElementById('slider-contrast').addEventListener('input', (e) => {
+      const pct = parseInt(e.target.value);
+      renderer.toneMappingExposure = (pct / 100) * 1.15;
+      document.getElementById('val-contrast').textContent = `${pct}% (Puro P&B)`;
+    });
+
+    document.getElementById('btn-toggle-rotate').addEventListener('click', (e) => {
+      WORLD_STATE.autoRotate = !WORLD_STATE.autoRotate;
+      controls.autoRotate = WORLD_STATE.autoRotate;
+      e.target.textContent = WORLD_STATE.autoRotate ? 'Giro: ON' : 'Giro: OFF';
+    });
+
+    document.getElementById('btn-drone-cam').addEventListener('click', (e) => {
+      if (walkState.active) toggleWalkMode(false);
+      WORLD_STATE.droneCam = !WORLD_STATE.droneCam;
+      e.target.textContent = WORLD_STATE.droneCam ? 'Drone: ATIVO' : 'Drone Auto';
+    });
+
+    // ----------------------------------------------------
+    // DOSSIÊ HISTÓRICO & ARQUITETÔNICO DA PRAÇA SETE (BH)
+    // ----------------------------------------------------
+    const LANDMARK_DOSSIERS = [
+      {
+        id: 'pirulito',
+        name: 'O Pirulito da Praça Sete',
+        badge: '1924 • MONUMENTO HISTÓRICO',
+        author: 'Antônio Rego (Arquiteto) & Antônio Gravatá (Engenheiro)',
+        view: 'plaza',
+        desc: 'Obelisco comemorativo de 13,57 metros esculpido em cantaria de granito escuro da pedreira de Betim para celebrar o centenário da Independência do Brasil. Base em três tiers com quatro placas de bronze moldadas por Francisco de Paula Rocha e luminárias de ferro fundido de João Amadeu Mucchiut.',
+        curiosity: 'Curiosidade: Foi transferido para a Praça da Savassi em 1963 durante reformas viárias e retornou ao seu ponto original em 1980 sob grande comemoração dos belo-horizontinos.'
+      },
+      {
+        id: 'acaiaca',
+        name: 'Edifício Acaiaca',
+        badge: '1947 • ART DÉCO 120M',
+        author: 'Arquiteto Luiz Pinto Coelho',
+        view: 'canyon',
+        desc: 'Monumental arranha-céu de 30 andares e 120 metros erguido na Avenida Afonso Pena. Sua fachada escalonada exibe duas imponentes esculturas em alto-relevo das carrancas indígenas Acaiaca vigiando o horizonte central de BH.',
+        curiosity: 'Curiosidade: Construído com abrigo antiaéreo no subsolo durante a Segunda Guerra Mundial, foi sede da lendária TV Itacolomi nos anos 1950.'
+      },
+      {
+        id: 'theatro_brasil',
+        name: 'Cine Theatro Brasil Vallourec',
+        badge: '1932 • PIONEIRO ART DÉCO',
+        author: 'Arquiteto Ângelo Alberto Murgel',
+        view: 'esplanade',
+        desc: 'Edifício emblemático de 11 andares revestido em pó de pedra na esquina de Amazonas com Carijós. Possui fachada curva aerodinâmica, marquise monumental com iluminação noturna, frisos verticais e coroamento ziggurat escalonado.',
+        curiosity: 'Curiosidade: Na data de inauguração, contava com o maior salão de cinema do Brasil e foi pioneiro em concreto armado na capital mineira.'
+      },
+      {
+        id: 'p7_criativo',
+        name: 'P7 Criativo (Antigo Banco Mineiro)',
+        badge: '1953 • MODERNISMO NIEMEYER',
+        author: 'Oscar Niemeyer (Arquiteto)',
+        view: 'kiosks',
+        desc: 'Torre triangular com vértices arredondados de 25 andares (82m) projetada por Oscar Niemeyer na esquina com Rua Rio de Janeiro. Destaca-se pelas grelhas horizontais de brise-soleil de concreto e terraço panorâmico escultural na cobertura.',
+        curiosity: 'Curiosidade: O edifício passou por retrofit completo e hoje abriga o hub estadual de economia criativa e tecnologia de Minas Gerais.'
+      },
+      {
+        id: 'ed_mariana',
+        name: 'Edifício Mariana',
+        badge: '1897 / 1930s • RELÓGIO PÚBLICO',
+        author: 'Arquiteto Luis Olivieri',
+        view: 'general',
+        desc: 'Prédio histórico de proporções neoclássicas na esquina de Amazonas com São Paulo. Coroado pelo célebre relógio e termômetro digital luminoso que dita a rotina e o clima para quem transita no coração de BH.',
+        curiosity: 'Curiosidade: O relógio do Mariana é o ponto de encontro e referência de horário mais famoso do hipercentro mineiro há décadas.'
+      },
+      {
+        id: 'ed_lavoura',
+        name: 'Edifício Clemente Faria (Banco da Lavoura)',
+        badge: '1946 • MODERNISMO PURO',
+        author: 'Arquiteto Álvaro Vital Brasil',
+        view: 'general',
+        desc: 'Obra modernista autêntica com pilotis duplos livres no pavimento térreo e janelas em fita horizontal contínua na esquina com Rua Espírito Santo. Marca o início da expansão financeira de Minas Gerais.',
+        curiosity: 'Curiosidade: Foi a sede principal do Grupo Real / Banco da Lavoura de Minas Gerais, marco da história bancária do estado.'
+      },
+      {
+        id: 'quarteiroes',
+        name: 'Os 4 Quarteirões Fechados',
+        badge: 'PATRIMÔNIO INDÍGENA & URBANO',
+        author: 'Krenak • Pataxó • Maxakali • Xacriabá',
+        view: 'park',
+        desc: 'Calçadões pedonais com mosaico de pedra portuguesa em ondas pretas e brancas. Batizados em honra aos povos indígenas originários de Minas Gerais, concentram os tradicionais postos de engraxates, bancas de revista e cafés de rua.',
+        curiosity: 'Curiosidade: São considerados a ágora política e cultural da capital, onde transeuntes de todas as origens debatem os rumos da cidade.'
+      },
+      {
+        id: 'serra_curral',
+        name: 'Cordilheira da Serra do Curral',
+        badge: 'PATRIMÔNIO NATURAL TOMBADO',
+        author: 'Formação Geológica do Quadrilátero Ferrífero',
+        view: 'canyon',
+        desc: 'Cadeia de montanhas escarpadas que emoldura e fecha com grandiosidade o horizonte sul da Avenida Afonso Pena, integrando a natureza majestosa à malha ortogonal de Aarão Reis.',
+        curiosity: 'Curiosidade: Escolhida em plebiscito popular como o símbolo visual e afetivo definitivo de Belo Horizonte.'
+      }
+    ];
+
+    // Renderização dos Cards do Tour
+    const tourContainer = document.getElementById('tour-cards-list');
+    if (tourContainer) {
+      LANDMARK_DOSSIERS.forEach(item => {
+        const card = document.createElement('div');
+        card.className = 'tour-card';
+        card.innerHTML = `
+          <div class="tour-card-header">
+            <div class="tour-card-name">${item.name}</div>
+            <div class="tour-card-badge">${item.badge}</div>
+          </div>
+          <div class="tour-card-author">${item.author}</div>
+          <div class="tour-card-desc">${item.desc}</div>
+          <div class="tour-card-curiosity">${item.curiosity}</div>
+          <button class="btn btn-solid tour-card-action" data-tour-view="${item.view}">
+            FOCAR CÂMERA ↗
+          </button>
+        `;
+        tourContainer.appendChild(card);
+      });
+
+      tourContainer.querySelectorAll('.tour-card-action').forEach(b => {
+        b.addEventListener('click', (e) => {
+          const v = e.target.dataset.tourView;
+          if (v) {
+            setCameraView(v);
+            if (v === 'plaza') playPirulitoChime();
+          }
+        });
+      });
+    }
+
+    // Controle da Gaveta de Tour
+    const tourDrawer = document.getElementById('tour-drawer');
+    function toggleTourDrawer(force) {
+      const open = force !== undefined ? force : !tourDrawer.classList.contains('open');
+      tourDrawer.classList.toggle('open', open);
+    }
+
+    document.getElementById('btn-open-tour').addEventListener('click', () => toggleTourDrawer(true));
+    document.getElementById('btn-close-tour').addEventListener('click', () => toggleTourDrawer(false));
+
+    // Controle do Modo Cinema
+    function toggleCinemaMode() {
+      document.body.classList.toggle('cinema-mode');
+    }
+
+    document.getElementById('btn-toggle-cinema').addEventListener('click', toggleCinemaMode);
+    document.getElementById('cinema-exit-hint').addEventListener('click', toggleCinemaMode);
+
+    // Botão de Badaladas do Sino da Praça 7
+    document.getElementById('btn-chime-pirulito').addEventListener('click', () => {
+      playPirulitoChime();
+    });
+
+    // Teclas de Atalho
+    window.addEventListener('keydown', (e) => {
+      const map = { '1': 'general', '2': 'canyon', '3': 'esplanade', '4': 'kiosks', '5': 'plaza', '6': 'park' };
+      if (!walkState.active && map[e.key]) {
+        setCameraView(map[e.key]);
+        if (e.key === '5') playPirulitoChime();
+      }
+      if (e.key === 't' || e.key === 'T') {
+        toggleTourDrawer();
+      }
+      if (e.key === 'z' || e.key === 'Z') {
+        toggleCinemaMode();
+      }
+      if (e.code === 'Space' && !walkState.active) {
+        e.preventDefault();
+        document.getElementById('btn-random-seed').click();
+      }
+    });
+
+    window.addEventListener('resize', () => {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+    });
+
+    // ----------------------------------------------------
+    // LOOP PRINCIPAL DE 60 FPS COM ALTERNÂNCIA MONOCROMÁTICA
+    // ----------------------------------------------------
+    let lastTime = performance.now();
+    let frameCount = 0;
+    const hudFps = document.getElementById('hud-fps');
+
+    function animate(now) {
+      requestAnimationFrame(animate);
+
+      frameCount++;
+      if (now - lastTime >= 1000) {
+        const fps = frameCount;
+        frameCount = 0;
+        lastTime = now;
+        hudFps.textContent = `${fps} FPS`;
+      }
+
+      const tSec = now * 0.001;
+
+      // Atualização periódica do relógio digital do Edifício Mariana
+      if (now - lastClockUpdate > 750) {
+        lastClockUpdate = now;
+        updateMarianaClockDisplay();
+      }
+
+      for (let i = 0; i < updateLoopList.length; i++) {
+        updateLoopList[i](tSec);
+      }
+
+      if (WORLD_STATE.blinkFactor > 0) {
+        blinkingWindows.forEach(bw => {
+          const wave = Math.sin((tSec * WORLD_STATE.blinkFactor + bw.phase) / bw.period);
+          bw.mesh.material = wave > 0 ? bw.litMat : bw.darkMat;
+        });
+      }
+
+      if (walkState.active) {
+        updateWalkMode();
+      } else if (WORLD_STATE.droneCam) {
+        camera.position.x = Math.sin(tSec * 0.22) * 125;
+        camera.position.z = Math.cos(tSec * 0.22) * 125;
+        camera.position.y = 28 + Math.sin(tSec * 0.35) * 14;
+        controls.target.set(0, 16, 0);
+      } else if (isTransitioningCam) {
+        camera.position.lerp(targetCamPos, 0.08);
+        controls.target.lerp(targetCamLook, 0.08);
+        camera.lookAt(controls.target);
+        if (camera.position.distanceTo(targetCamPos) < 0.35) {
+          camera.position.copy(targetCamPos);
+          controls.target.copy(targetCamLook);
+          isTransitioningCam = false;
+        }
+      }
+
+      // Efeito de Relâmpago em Tempestade
+      if (WORLD_STATE.weather === 'storm') {
+        lightningTimer++;
+        if (lightningTimer > 350 + Math.random() * 260) {
+          lightningTimer = 0;
+          sunLight.intensity = 4.2;
+          ambientLight.intensity = 1.4;
+          triggerThunderRumble();
+          setTimeout(() => {
+            sunLight.intensity = 1.4;
+            ambientLight.intensity = 0.44;
+          }, 85);
+        }
+      }
+
+      if (!walkState.active && !isTransitioningCam) {
+        controls.update();
+      }
+      renderer.render(scene, camera);
+    }
+
+    buildStructuredMetropolis();
+    animate(performance.now());
+  </script>
+</body>
+</html>

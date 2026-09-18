@@ -1,0 +1,1920 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nexus 3D • Gerador Procedural de Árvores & Cidades</title>
+  
+  <!-- Fontes Premium -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;700&family=Plus+Jakarta+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg-black: #050507;
+      --panel-bg: rgba(10, 10, 14, 0.78);
+      --panel-border: rgba(255, 255, 255, 0.14);
+      --panel-border-glow: rgba(255, 255, 255, 0.28);
+      --text-main: #f0f0f4;
+      --text-muted: #8e8e9c;
+      --accent-white: #ffffff;
+      --accent-wire: rgba(255, 255, 255, 0.95);
+      --accent-subtle: rgba(255, 255, 255, 0.08);
+      --accent-active: #ffffff;
+      --font-ui: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    body, html {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: var(--bg-black);
+      color: var(--text-main);
+      font-family: var(--font-ui);
+      font-size: 13px;
+    }
+
+    #webgl-container {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+    }
+
+    /* Scanline & Vignette Overlay */
+    .viewport-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 2;
+      background: radial-gradient(circle at center, transparent 55%, rgba(0, 0, 0, 0.75) 100%);
+      box-shadow: inset 0 0 100px rgba(0, 0, 0, 0.9);
+    }
+
+    .viewport-overlay::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.02), rgba(0, 255, 0, 0.01), rgba(0, 0, 255, 0.02));
+      background-size: 100% 3px, 6px 100%;
+      opacity: 0.35;
+    }
+
+    /* UI Layout Containers */
+    .ui-layer {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 10;
+      pointer-events: none;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 24px;
+    }
+
+    .interactive {
+      pointer-events: auto;
+    }
+
+    /* Glass Panels */
+    .panel {
+      background: var(--panel-bg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--panel-border);
+      border-radius: 8px;
+      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .panel:hover {
+      border-color: var(--panel-border-glow);
+    }
+
+    /* Header Bar */
+    .header-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 18px;
+    }
+
+    .brand-icon {
+      width: 24px;
+      height: 24px;
+      border: 1.5px solid #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-family: var(--font-mono);
+      font-weight: 700;
+      position: relative;
+    }
+
+    .brand-icon::after {
+      content: '';
+      position: absolute;
+      width: 8px;
+      height: 8px;
+      background: #fff;
+    }
+
+    .brand-title {
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #ffffff;
+    }
+
+    .brand-tag {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--text-muted);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      padding: 2px 6px;
+      border-radius: 3px;
+    }
+
+    /* Mode Navigation Tabs */
+    .mode-nav {
+      display: flex;
+      gap: 6px;
+      padding: 6px;
+    }
+
+    .mode-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--text-muted);
+      padding: 8px 16px;
+      border-radius: 6px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.2s ease;
+    }
+
+    .mode-btn:hover {
+      color: #fff;
+      background: var(--accent-subtle);
+      border-color: rgba(255, 255, 255, 0.15);
+    }
+
+    .mode-btn.active {
+      color: #000;
+      background: #fff;
+      border-color: #fff;
+      font-weight: 700;
+      box-shadow: 0 0 18px rgba(255, 255, 255, 0.35);
+    }
+
+    /* Main Floating Sidebar Controls */
+    .main-grid {
+      display: grid;
+      grid-template-columns: 320px 1fr 300px;
+      gap: 20px;
+      align-items: start;
+      margin-top: 16px;
+      height: calc(100% - 130px);
+    }
+
+    .sidebar {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      max-height: 100%;
+      overflow-y: auto;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(255, 255, 255, 0.2) transparent;
+    }
+
+    .sidebar::-webkit-scrollbar {
+      width: 4px;
+    }
+    .sidebar::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.2);
+      border-radius: 2px;
+    }
+
+    .section-title {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      padding-bottom: 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .control-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .control-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      color: #c4c4cf;
+      font-family: var(--font-mono);
+    }
+
+    .control-label span:last-child {
+      color: #fff;
+      font-weight: 600;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      height: 4px;
+      background: rgba(255, 255, 255, 0.15);
+      border-radius: 2px;
+      outline: none;
+      -webkit-appearance: none;
+      cursor: pointer;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 12px;
+      height: 12px;
+      border-radius: 2px;
+      background: #ffffff;
+      cursor: pointer;
+      box-shadow: 0 0 8px rgba(255, 255, 255, 0.6);
+      transition: transform 0.15s ease;
+    }
+
+    input[type="range"]::-webkit-slider-thumb:hover {
+      transform: scale(1.25);
+    }
+
+    /* Buttons */
+    .btn {
+      background: var(--accent-subtle);
+      border: 1px solid var(--panel-border);
+      color: var(--text-main);
+      padding: 10px 14px;
+      border-radius: 6px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: all 0.2s ease;
+    }
+
+    .btn:hover {
+      background: rgba(255, 255, 255, 0.16);
+      border-color: rgba(255, 255, 255, 0.4);
+      color: #fff;
+    }
+
+    .btn-primary {
+      background: #ffffff;
+      color: #000000;
+      border-color: #ffffff;
+      font-weight: 700;
+      box-shadow: 0 0 16px rgba(255, 255, 255, 0.25);
+    }
+
+    .btn-primary:hover {
+      background: #e2e2e8;
+      box-shadow: 0 0 24px rgba(255, 255, 255, 0.45);
+      color: #000;
+    }
+
+    .btn-group-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    /* Aesthetic Mode Selector */
+    .pill-selector {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4px;
+      background: rgba(0, 0, 0, 0.4);
+      padding: 3px;
+      border-radius: 6px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .pill-item {
+      padding: 6px 4px;
+      text-align: center;
+      font-size: 10px;
+      font-family: var(--font-mono);
+      color: var(--text-muted);
+      border-radius: 4px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .pill-item.active {
+      background: rgba(255, 255, 255, 0.15);
+      color: #ffffff;
+      font-weight: 700;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    /* Right Telemetry Panel */
+    .telemetry-card {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      font-family: var(--font-mono);
+    }
+
+    .telemetry-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      border-bottom: 1px dashed rgba(255, 255, 255, 0.08);
+      padding-bottom: 6px;
+    }
+
+    .telemetry-label {
+      color: var(--text-muted);
+    }
+
+    .telemetry-value {
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    /* Center Model Inspector Info (Showcase Mode) */
+    .center-info-card {
+      position: absolute;
+      bottom: 84px;
+      left: 50%;
+      transform: translateX(-50%);
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      border-radius: 30px;
+      transition: opacity 0.3s ease;
+    }
+
+    .model-badge {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .model-type {
+      font-size: 9px;
+      font-family: var(--font-mono);
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--text-muted);
+    }
+
+    .model-name {
+      font-size: 14px;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .nav-arrow-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(255, 255, 255, 0.05);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .nav-arrow-btn:hover {
+      background: #fff;
+      color: #000;
+    }
+
+    /* Footer Telemetry Bar */
+    .footer-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 18px;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--text-muted);
+    }
+
+    .status-indicator {
+      display: inline-block;
+      width: 6px;
+      height: 6px;
+      background: #ffffff;
+      border-radius: 50%;
+      margin-right: 6px;
+      box-shadow: 0 0 8px #ffffff;
+      animation: pulse 2s infinite ease-in-out;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 0.3; transform: scale(0.9); }
+      50% { opacity: 1; transform: scale(1.2); }
+    }
+
+    /* Quick Action Pill Bar at Top Right */
+    .top-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .action-chip {
+      padding: 6px 12px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      background: rgba(0, 0, 0, 0.5);
+      border-radius: 20px;
+      cursor: pointer;
+      color: #c0c0cc;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s ease;
+    }
+
+    .action-chip:hover {
+      color: #fff;
+      border-color: #fff;
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    /* Tooltip helper */
+    .help-hint {
+      position: absolute;
+      top: 90px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: rgba(255, 255, 255, 0.4);
+      pointer-events: none;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      animation: fadeInOut 6s forwards;
+    }
+
+    @keyframes fadeInOut {
+      0% { opacity: 0; transform: translate(-50%, -8px); }
+      20% { opacity: 1; transform: translate(-50%, 0); }
+      80% { opacity: 1; }
+      100% { opacity: 0; }
+    }
+
+    @media (max-width: 900px) {
+      .main-grid {
+        grid-template-columns: 1fr;
+      }
+      .telemetry-card {
+        display: none;
+      }
+    }
+  </style>
+
+  <!-- Importmap para Three.js & Controles oficiais direto do unpkg -->
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+
+  <!-- WebGL Render Viewport -->
+  <div id="webgl-container"></div>
+  <div class="viewport-overlay"></div>
+
+  <!-- UI Overlay Layer -->
+  <div class="ui-layer">
+    
+    <!-- Header -->
+    <header class="header-bar interactive">
+      <div class="brand panel">
+        <div class="brand-icon">3D</div>
+        <div>
+          <div class="brand-title">Nexus Matrix • Voxel/Wireframe</div>
+          <div style="display: flex; gap: 6px; align-items: center; margin-top: 2px;">
+            <span class="brand-tag">v3.8-PRO</span>
+            <span class="brand-tag" style="color: #fff; border-color: rgba(255,255,255,0.4);">UNPKG THREE.JS</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Navigation Tabs -->
+      <nav class="mode-nav panel" id="mode-nav">
+        <button class="mode-btn active" id="btn-mode-city" data-mode="city">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-4M9 9h1M9 13h1M9 17h1M15 13h1M15 17h1"/></svg>
+          Cenário Urbano
+        </button>
+        <button class="mode-btn" id="btn-mode-trees" data-mode="trees">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22v-7M12 15l-5-5h3L8 6h3L12 2l1 4h3l-2 4h3z"/></svg>
+          Galeria de Árvores
+        </button>
+        <button class="mode-btn" id="btn-mode-buildings" data-mode="buildings">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h.01M16 6h.01M12 6h.01M12 10h.01M12 14h.01M16 10h.01M16 14h.01M8 10h.01M8 14h.01"/></svg>
+          Galeria de Prédios
+        </button>
+      </nav>
+
+      <!-- Action Chips -->
+      <div class="top-actions">
+        <button class="action-chip" id="btn-cam-reset" title="Restaurar Visão">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+          Reset Câmera
+        </button>
+        <button class="action-chip" id="btn-autorotate" title="Alternar Rotação Cinemática">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/></svg>
+          Auto Giro [ON]
+        </button>
+      </div>
+    </header>
+
+    <div class="help-hint">Arraste para orbitar • Scroll para zoom • Botão direito para transladar</div>
+
+    <!-- Main Workspace Grid -->
+    <div class="main-grid">
+      
+      <!-- Left Controls Sidebar -->
+      <aside class="sidebar panel interactive">
+        
+        <div class="section-title">
+          <span>Estética Visual</span>
+          <span style="font-size: 9px; opacity: 0.6;">MONOCHROME</span>
+        </div>
+
+        <div class="control-group">
+          <label class="control-label"><span>Renderização Geométrica</span></label>
+          <div class="pill-selector" id="style-selector">
+            <div class="pill-item active" data-style="hybrid">Híbrido</div>
+            <div class="pill-item" data-style="wireframe">Wireframe</div>
+            <div class="pill-item" data-style="solid">Sólido</div>
+          </div>
+        </div>
+
+        <div class="control-group">
+          <div class="control-label">
+            <span>Domo Geodésico Orbital</span>
+            <span id="label-dome">ATIVO</span>
+          </div>
+          <button class="btn" id="btn-toggle-dome">
+            Alternar Domo Celestial
+          </button>
+        </div>
+
+        <div class="section-title">
+          <span>Parâmetros Procedurais</span>
+          <span id="active-seed">SEED: 84920</span>
+        </div>
+
+        <div class="control-group" id="group-city-controls">
+          <div class="control-label">
+            <span>Densidade de Prédios</span>
+            <span id="val-density">7x7 (49 quadras)</span>
+          </div>
+          <input type="range" id="slider-density" min="4" max="10" value="7" step="1" />
+        </div>
+
+        <div class="control-group" id="group-tree-controls">
+          <div class="control-label">
+            <span>Concentração Arbórea</span>
+            <span id="val-trees">Normal</span>
+          </div>
+          <input type="range" id="slider-trees" min="1" max="4" value="2" step="1" />
+        </div>
+
+        <div class="control-group">
+          <div class="control-label">
+            <span>Velocidade de Pulso / Giro</span>
+            <span id="val-speed">1.0x</span>
+          </div>
+          <input type="range" id="slider-speed" min="0" max="3" value="1" step="0.2" />
+        </div>
+
+        <div class="btn-group-grid" style="margin-top: 6px;">
+          <button class="btn btn-primary" id="btn-randomize">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21.5 2v6h-6M2.5 22v-6h6M2 11.5a10 10 0 0 1 18.8-4.3M22 12.5a10 10 0 0 1-18.8 4.2"/></svg>
+            Regenerar
+          </button>
+          <button class="btn" id="btn-cinematic-cam">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>
+            Câmera Drone
+          </button>
+        </div>
+
+        <div class="section-title" style="margin-top: 10px;">
+          <span>Variações em Exibição</span>
+        </div>
+
+        <div style="font-size: 11px; line-height: 1.6; color: var(--text-muted);">
+          <p>• <strong>5 Variações Arbóreas</strong>: Pinheiro Geométrico, Carvalho Geodésico, Salgueiro Fractal, Bonsai Minimalista e Palmeira Prisma.</p>
+          <p style="margin-top: 4px;">• <strong>Arquitetura Brutalista & Cyber</strong>: Megatorre Apex, Obelisco Escalonado, Complexo Modular e Arcologia.</p>
+        </div>
+
+      </aside>
+
+      <!-- Center Spacer / Showcase Model Indicator -->
+      <div style="position: relative; height: 100%; pointer-events: none;">
+        <div class="center-info-card panel interactive" id="showcase-card" style="display: none;">
+          <button class="nav-arrow-btn" id="btn-prev-model">◀</button>
+          <div class="model-badge">
+            <span class="model-type" id="info-model-type">ESPÉCIE PROCEDURAL 01</span>
+            <span class="model-name" id="info-model-name">Pinheiro Fractal (Cone Wireframe)</span>
+          </div>
+          <button class="nav-arrow-btn" id="btn-next-model">▶</button>
+        </div>
+      </div>
+
+      <!-- Right Telemetry Panel -->
+      <aside class="telemetry-card panel interactive">
+        <div class="section-title">
+          <span>Telemetria em Tempo Real</span>
+          <span>HUD-CAD</span>
+        </div>
+
+        <div class="telemetry-row">
+          <span class="telemetry-label">Taxa de Quadros (FPS)</span>
+          <span class="telemetry-value" id="hud-fps">60 FPS</span>
+        </div>
+        <div class="telemetry-row">
+          <span class="telemetry-label">Total de Vértices</span>
+          <span class="telemetry-value" id="hud-vertices">0</span>
+        </div>
+        <div class="telemetry-row">
+          <span class="telemetry-label">Contagem de Entidades</span>
+          <span class="telemetry-value" id="hud-entities">0</span>
+        </div>
+        <div class="telemetry-row">
+          <span class="telemetry-label">Geometrias em Cache</span>
+          <span class="telemetry-value" id="hud-drawcalls">12</span>
+        </div>
+        <div class="telemetry-row">
+          <span class="telemetry-label">Coordenadas da Câmera</span>
+          <span class="telemetry-value" id="hud-cam-pos">X:0 Y:35 Z:70</span>
+        </div>
+
+        <div style="margin-top: 10px; border-top: 1px solid rgba(255,255,255,0.08); padding-top: 10px;">
+          <span style="font-size: 10px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.1em; display: block; margin-bottom: 6px;">Atalhos Rápidos:</span>
+          <div style="font-size: 10.5px; color: #a0a0b0; display: flex; flex-direction: column; gap: 4px;">
+            <div><kbd style="background: rgba(255,255,255,0.1); padding: 1px 5px; border-radius: 3px; color: #fff;">1</kbd> Cidade 3D</div>
+            <div><kbd style="background: rgba(255,255,255,0.1); padding: 1px 5px; border-radius: 3px; color: #fff;">2</kbd> Galeria Árvores</div>
+            <div><kbd style="background: rgba(255,255,255,0.1); padding: 1px 5px; border-radius: 3px; color: #fff;">3</kbd> Galeria Prédios</div>
+            <div><kbd style="background: rgba(255,255,255,0.1); padding: 1px 5px; border-radius: 3px; color: #fff;">ESPAÇO</kbd> Regenerar Seed</div>
+          </div>
+        </div>
+      </aside>
+
+    </div>
+
+    <!-- Footer Bar -->
+    <footer class="footer-bar panel interactive">
+      <div>
+        <span class="status-indicator"></span>
+        <span>MOTOR PROCEDURAL WEBGL ATIVO • ESTÉTICA WIREFRAME MONOCROMÁTICA</span>
+      </div>
+      <div>
+        <span>RENDERER: THREE.JS R160 VIA UNPKG • ESTILO CAD RETRO-FUTURISTA</span>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- Script Principal de Geração 3D -->
+  <script type="module">
+    import * as THREE from 'three';
+    import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+    // ----------------------------------------------------
+    // CONFIGURAÇÃO GERAL & ESTADO
+    // ----------------------------------------------------
+    const STATE = {
+      mode: 'city', // 'city' | 'trees' | 'buildings'
+      style: 'hybrid', // 'hybrid' | 'wireframe' | 'solid'
+      seed: 84920,
+      autoRotate: true,
+      showDome: true,
+      cityGridSize: 7,
+      treeDensity: 2,
+      speedFactor: 1.0,
+      showcaseIndex: 0,
+      cinematicCam: false
+    };
+
+    // Cores e Estética Monocromática (Inspirada no Frame do Usuário)
+    const PALETTE = {
+      bg: 0x050507,
+      solidWhite: 0xf2f2f6,
+      solidLightGrey: 0xd6d6dc,
+      solidMidGrey: 0x8a8a96,
+      solidDarkGrey: 0x222228,
+      solidDeepBlack: 0x0c0c10,
+      wirePureWhite: 0xffffff,
+      wireSubtle: 0x666677,
+      gridAccent: 0x3a3a44,
+      roadMarking: 0xffffff,
+      pulseLight: 0xffffff
+    };
+
+    // Cache de materiais para desempenho máximo
+    const Materials = {
+      // Materiais Sólidos com sombreamento Flat para look brutalista/low-poly
+      whiteFlat: new THREE.MeshLambertMaterial({
+        color: PALETTE.solidWhite,
+        flatShading: true
+      }),
+      lightGreyFlat: new THREE.MeshLambertMaterial({
+        color: PALETTE.solidLightGrey,
+        flatShading: true
+      }),
+      midGreyFlat: new THREE.MeshLambertMaterial({
+        color: PALETTE.solidMidGrey,
+        flatShading: true
+      }),
+      darkGreyFlat: new THREE.MeshLambertMaterial({
+        color: PALETTE.solidDarkGrey,
+        flatShading: true
+      }),
+      blackFlat: new THREE.MeshLambertMaterial({
+        color: PALETTE.solidDeepBlack,
+        flatShading: true
+      }),
+      translucentCore: new THREE.MeshLambertMaterial({
+        color: 0x181820,
+        flatShading: true,
+        transparent: true,
+        opacity: 0.85
+      }),
+
+      // Wireframes
+      wireWhite: new THREE.LineBasicMaterial({
+        color: PALETTE.wirePureWhite,
+        linewidth: 1.5,
+        transparent: true,
+        opacity: 0.95
+      }),
+      wireFaint: new THREE.LineBasicMaterial({
+        color: PALETTE.wireSubtle,
+        linewidth: 1,
+        transparent: true,
+        opacity: 0.4
+      }),
+      wireDashed: new THREE.LineDashedMaterial({
+        color: PALETTE.wirePureWhite,
+        linewidth: 1,
+        scale: 1,
+        dashSize: 3,
+        gapSize: 2
+      }),
+      gridMaterial: new THREE.LineBasicMaterial({
+        color: PALETTE.gridAccent,
+        transparent: true,
+        opacity: 0.35
+      })
+    };
+
+    // ----------------------------------------------------
+    // SETUP DO CENÁRIO THREE.JS
+    // ----------------------------------------------------
+    const container = document.getElementById('webgl-container');
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(PALETTE.bg);
+    scene.fog = new THREE.FogExp2(PALETTE.bg, 0.0055);
+
+    const camera = new THREE.PerspectiveCamera(
+      48,
+      window.innerWidth / window.innerHeight,
+      0.5,
+      2000
+    );
+    camera.position.set(0, 42, 84);
+
+    const renderer = new THREE.WebGLRenderer({
+      antialias: true,
+      powerPreference: 'high-performance'
+    });
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.1;
+    container.appendChild(renderer.domElement);
+
+    const controls = new OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.05;
+    controls.maxPolarAngle = Math.PI / 2 - 0.02; // Não atravessar o chão
+    controls.minDistance = 6;
+    controls.maxDistance = 450;
+    controls.autoRotate = STATE.autoRotate;
+    controls.autoRotateSpeed = 0.8;
+
+    // Iluminação de Alto Contraste (Estilo Gráfico / CAD)
+    const ambientLight = new THREE.AmbientLight(0xffffff, 0.45);
+    scene.add(ambientLight);
+
+    const keyLight = new THREE.DirectionalLight(0xffffff, 1.4);
+    keyLight.position.set(60, 100, 50);
+    scene.add(keyLight);
+
+    const fillLight = new THREE.DirectionalLight(0x9090a0, 0.6);
+    fillLight.position.set(-70, 50, -60);
+    scene.add(fillLight);
+
+    const rimLight = new THREE.DirectionalLight(0xffffff, 0.9);
+    rimLight.position.set(0, -30, -80);
+    scene.add(rimLight);
+
+    // Grupo raiz que contém todos os objetos gerados
+    const worldGroup = new THREE.Group();
+    scene.add(worldGroup);
+
+    // Grupo do Domo Geodésico e Esferas no céu (como no frame do usuário)
+    const skyDomeGroup = new THREE.Group();
+    scene.add(skyDomeGroup);
+
+    // Sistema de Pulso e Animações
+    const animatables = [];
+
+    // Gerador de Números Pseudo-Aleatórios Baseado em Seed
+    class PseudoRandom {
+      constructor(seed) {
+        this.s = seed % 2147483647;
+        if (this.s <= 0) this.s += 2147483646;
+      }
+      next() {
+        this.s = (this.s * 16807) % 2147483647;
+        return (this.s - 1) / 2147483646;
+      }
+      range(min, max) {
+        return min + this.next() * (max - min);
+      }
+      choice(arr) {
+        return arr[Math.floor(this.next() * arr.length)];
+      }
+    }
+
+    let rng = new PseudoRandom(STATE.seed);
+
+    // Função utilitária para aplicar o efeito Híbrido (Mesh Sólido + Edges Wireframe)
+    function createHybridMesh(geometry, solidMaterial, wireMaterial = Materials.wireWhite) {
+      const group = new THREE.Group();
+
+      // Mesh Sólido
+      const mesh = new THREE.Mesh(geometry, solidMaterial);
+      mesh.castShadow = false;
+      mesh.receiveShadow = false;
+      group.add(mesh);
+
+      // Linhas dos contornos geométricos afiados (EdgesGeometry)
+      const edges = new THREE.EdgesGeometry(geometry, 28);
+      const line = new THREE.LineSegments(edges, wireMaterial);
+      group.add(line);
+
+      group.userData = { mesh, line, baseSolidMat: solidMaterial, baseWireMat: wireMaterial };
+      return group;
+    }
+
+    // ----------------------------------------------------
+    // 1. GERADORES DE ÁRVORES PROCEDURAIS (5 VARIAÇÕES)
+    // ----------------------------------------------------
+    const TreeLibrary = {
+      // Variação A: Pinheiro Geométrico (Cones Escalonados Low-Poly)
+      createConifer: (scale = 1.0, seedMod = 0) => {
+        const group = new THREE.Group();
+        const treeRng = new PseudoRandom(STATE.seed + seedMod + 101);
+        
+        const trunkH = 3.5 * scale;
+        const trunkR = 0.35 * scale;
+        const trunkGeo = new THREE.CylinderGeometry(trunkR * 0.7, trunkR, trunkH, 6);
+        const trunk = createHybridMesh(trunkGeo, Materials.darkGreyFlat, Materials.wireSubtle);
+        trunk.position.y = trunkH / 2;
+        group.add(trunk);
+
+        // 3 a 4 camadas de folhagem piramidal escalonada
+        const layers = 3 + Math.floor(treeRng.next() * 2);
+        let currY = trunkH * 0.7;
+        let baseRadius = 2.4 * scale;
+
+        for (let i = 0; i < layers; i++) {
+          const coneH = (3.0 - i * 0.45) * scale;
+          const coneR = (baseRadius - i * 0.5) * (0.9 + treeRng.next() * 0.2);
+          const segments = 6 + (i % 2); // Hexágono / Heptágono
+          const coneGeo = new THREE.ConeGeometry(coneR, coneH, segments);
+          
+          const foliage = createHybridMesh(coneGeo, Materials.whiteFlat, Materials.wireWhite);
+          foliage.position.y = currY + coneH / 2;
+          foliage.rotation.y = treeRng.next() * Math.PI;
+          group.add(foliage);
+
+          currY += coneH * 0.55;
+        }
+
+        group.userData.type = 'Pinheiro Geométrico (Faceted Pine)';
+        group.userData.description = 'Pirâmides e cones de 6-8 faces com contornos wireframe de alto contraste.';
+        return group;
+      },
+
+      // Variação B: Carvalho Geodésico (Foliage feita de Icosaedros e Tronco Bifurcado)
+      createOak: (scale = 1.0, seedMod = 0) => {
+        const group = new THREE.Group();
+        const treeRng = new PseudoRandom(STATE.seed + seedMod + 202);
+
+        // Tronco angular estilizado
+        const trunkH = 4.2 * scale;
+        const trunkGeo = new THREE.CylinderGeometry(0.3 * scale, 0.6 * scale, trunkH, 5);
+        const trunk = createHybridMesh(trunkGeo, Materials.darkGreyFlat, Materials.wireSubtle);
+        trunk.position.y = trunkH / 2;
+        group.add(trunk);
+
+        // Galhos angulares saindo do tronco
+        const numBranches = 3;
+        for (let b = 0; b < numBranches; b++) {
+          const branchAngle = (b / numBranches) * Math.PI * 2 + treeRng.next() * 0.5;
+          const branchGeo = new THREE.CylinderGeometry(0.18 * scale, 0.25 * scale, 2.2 * scale, 4);
+          const branch = createHybridMesh(branchGeo, Materials.darkGreyFlat, Materials.wireSubtle);
+          branch.position.set(
+            Math.cos(branchAngle) * 0.6 * scale,
+            trunkH * 0.75,
+            Math.sin(branchAngle) * 0.6 * scale
+          );
+          branch.rotation.z = Math.cos(branchAngle) * 0.7;
+          branch.rotation.x = Math.sin(branchAngle) * 0.7;
+          group.add(branch);
+        }
+
+        // Cúpulas de folhagem em Icosaedros (Geodésica pura como no frame de referência!)
+        const clusters = [
+          { x: 0, y: trunkH + 1.2 * scale, z: 0, r: 2.1 * scale, detail: 1 },
+          { x: -1.2 * scale, y: trunkH * 0.9, z: 0.8 * scale, r: 1.4 * scale, detail: 0 },
+          { x: 1.1 * scale, y: trunkH * 0.95, z: -0.7 * scale, r: 1.5 * scale, detail: 0 },
+          { x: 0.3 * scale, y: trunkH * 1.1, z: -1.1 * scale, r: 1.3 * scale, detail: 0 }
+        ];
+
+        clusters.forEach((c) => {
+          const icoGeo = new THREE.IcosahedronGeometry(c.r, c.detail);
+          const mat = c.detail === 1 ? Materials.whiteFlat : Materials.lightGreyFlat;
+          const cluster = createHybridMesh(icoGeo, mat, Materials.wireWhite);
+          cluster.position.set(c.x, c.y, c.z);
+          cluster.rotation.set(treeRng.next() * 3, treeRng.next() * 3, 0);
+          group.add(cluster);
+        });
+
+        group.userData.type = 'Carvalho Geodésico (Geodesic Oak)';
+        group.userData.description = 'Copas formadas por icosaedros multifacetados inspirados em cúpulas geodésicas.';
+        return group;
+      },
+
+      // Variação C: Salgueiro Cristalino / Ciber-Salgueiro (Cascata Angular)
+      createWillow: (scale = 1.0, seedMod = 0) => {
+        const group = new THREE.Group();
+        const treeRng = new PseudoRandom(STATE.seed + seedMod + 303);
+
+        const trunkH = 5.0 * scale;
+        const trunkGeo = new THREE.CylinderGeometry(0.25 * scale, 0.7 * scale, trunkH, 6);
+        const trunk = createHybridMesh(trunkGeo, Materials.darkGreyFlat, Materials.wireSubtle);
+        trunk.position.y = trunkH / 2;
+        group.add(trunk);
+
+        // Domo central superior
+        const crownGeo = new THREE.DodecahedronGeometry(1.6 * scale);
+        const crown = createHybridMesh(crownGeo, Materials.whiteFlat, Materials.wireWhite);
+        crown.position.y = trunkH + 0.5 * scale;
+        group.add(crown);
+
+        // Ramos suspensos em cascata poligonal (wireframe puro + gemas)
+        const tendrilCount = 8;
+        for (let i = 0; i < tendrilCount; i++) {
+          const theta = (i / tendrilCount) * Math.PI * 2;
+          const tendrilGroup = new THREE.Group();
+          
+          const segGeo = new THREE.CylinderGeometry(0.08 * scale, 0.15 * scale, 3.2 * scale, 4);
+          const tendril = createHybridMesh(segGeo, Materials.lightGreyFlat, Materials.wireWhite);
+          tendril.position.y = -1.6 * scale;
+          tendrilGroup.add(tendril);
+
+          // Pêndulo de ponta (cristal)
+          const tipGeo = new THREE.OctahedronGeometry(0.4 * scale);
+          const tip = createHybridMesh(tipGeo, Materials.whiteFlat, Materials.wireWhite);
+          tip.position.y = -3.4 * scale;
+          tendrilGroup.add(tip);
+
+          tendrilGroup.position.set(
+            Math.cos(theta) * 1.8 * scale,
+            trunkH + 0.4 * scale,
+            Math.sin(theta) * 1.8 * scale
+          );
+          tendrilGroup.rotation.z = Math.cos(theta) * 0.25;
+          tendrilGroup.rotation.x = Math.sin(theta) * 0.25;
+
+          group.add(tendrilGroup);
+        }
+
+        group.userData.type = 'Salgueiro Cristalino (Cyber Willow)';
+        group.userData.description = 'Pêndulos geométricos suspensos com nós em octaedro de alta precisão.';
+        return group;
+      },
+
+      // Variação D: Bonsai Zen Futurista (Tronco Torcido & Pratos Platônicos)
+      createBonsai: (scale = 1.0, seedMod = 0) => {
+        const group = new THREE.Group();
+        const treeRng = new PseudoRandom(STATE.seed + seedMod + 404);
+
+        // Vaso / Base Octogonal Escalonada
+        const potGeo = new THREE.CylinderGeometry(1.8 * scale, 1.2 * scale, 0.7 * scale, 8);
+        const pot = createHybridMesh(potGeo, Materials.blackFlat, Materials.wireWhite);
+        pot.position.y = 0.35 * scale;
+        group.add(pot);
+
+        // Tronco em zigue-zague angular (3 segmentos inclinados)
+        let currP = new THREE.Vector3(0, 0.7 * scale, 0);
+        const segs = [
+          { dir: new THREE.Vector3(0.5, 1.2, 0.2), len: 1.8 * scale },
+          { dir: new THREE.Vector3(-0.4, 1.0, -0.3), len: 1.6 * scale },
+          { dir: new THREE.Vector3(0.3, 0.9, 0.2), len: 1.4 * scale }
+        ];
+
+        segs.forEach((s, idx) => {
+          const segGeo = new THREE.CylinderGeometry(
+            (0.35 - idx * 0.08) * scale,
+            (0.45 - idx * 0.08) * scale,
+            s.len,
+            5
+          );
+          const segMesh = createHybridMesh(segGeo, Materials.darkGreyFlat, Materials.wireSubtle);
+          segMesh.position.copy(currP).addScaledVector(s.dir, 0.5);
+          segMesh.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), s.dir.clone().normalize());
+          group.add(segMesh);
+
+          // Nuvens horizontais de folhagem achatada em cada curva
+          const cloudGeo = new THREE.CylinderGeometry(
+            (1.3 - idx * 0.2) * scale,
+            (1.5 - idx * 0.2) * scale,
+            0.35 * scale,
+            6
+          );
+          const cloud = createHybridMesh(cloudGeo, Materials.whiteFlat, Materials.wireWhite);
+          cloud.position.copy(currP).add(s.dir);
+          group.add(cloud);
+
+          currP.add(s.dir);
+        });
+
+        group.userData.type = 'Bonsai Futurista (Minimalist Bonsai)';
+        group.userData.description = 'Segmentos torcidos em ângulos fechados com plataformas de copa nuvem.';
+        return group;
+      },
+
+      // Variação E: Palmeira Prisma / Neo-Palmeira (Frondes Radiais de Polígonos)
+      createPalm: (scale = 1.0, seedMod = 0) => {
+        const group = new THREE.Group();
+        const treeRng = new PseudoRandom(STATE.seed + seedMod + 505);
+
+        // Tronco anelado alto e fino
+        const rings = 6;
+        const trunkH = 5.8 * scale;
+        for (let r = 0; r < rings; r++) {
+          const ringGeo = new THREE.CylinderGeometry(
+            (0.35 - r * 0.02) * scale,
+            (0.42 - r * 0.02) * scale,
+            (trunkH / rings) * 0.95,
+            5
+          );
+          const ring = createHybridMesh(ringGeo, Materials.darkGreyFlat, Materials.wireSubtle);
+          ring.position.y = (r + 0.5) * (trunkH / rings);
+          ring.rotation.y = r * 0.4;
+          group.add(ring);
+        }
+
+        // Folhas radiais em leque
+        const frondCount = 7;
+        const crownY = trunkH;
+        for (let f = 0; f < frondCount; f++) {
+          const angle = (f / frondCount) * Math.PI * 2;
+          const frondGeo = new THREE.ConeGeometry(0.55 * scale, 3.2 * scale, 4);
+          frondGeo.translate(0, 1.6 * scale, 0);
+          
+          const frond = createHybridMesh(frondGeo, Materials.whiteFlat, Materials.wireWhite);
+          frond.position.set(0, crownY, 0);
+          frond.rotation.y = angle;
+          frond.rotation.x = 1.15 + treeRng.next() * 0.2;
+          group.add(frond);
+        }
+
+        group.userData.type = 'Palmeira Prisma (Prism Palm)';
+        group.userData.description = 'Tronco cilíndrico anelado e frondes radiais afiadas em pirâmides tetraédricas.';
+        return group;
+      }
+    };
+
+    // ----------------------------------------------------
+    // 2. GERADORES DE PRÉDIOS E ARQUITETURA BRUTALISTA
+    // ----------------------------------------------------
+    const BuildingLibrary = {
+      // Tipo 1: Megatorre Apex com Recuos Escalonados e Antenas
+      createMegatower: (w = 6, d = 6, baseH = 28, seedMod = 0) => {
+        const group = new THREE.Group();
+        const bRng = new PseudoRandom(STATE.seed + seedMod + 601);
+
+        // Andar base largo
+        const tiers = 3 + Math.floor(bRng.next() * 2);
+        let currY = 0;
+        let currW = w;
+        let currD = d;
+
+        for (let t = 0; t < tiers; t++) {
+          const tierH = (baseH / tiers) * (0.85 + bRng.next() * 0.3);
+          const boxGeo = new THREE.BoxGeometry(currW, tierH, currD);
+          const mat = t === 0 ? Materials.darkGreyFlat : (t === tiers - 1 ? Materials.whiteFlat : Materials.lightGreyFlat);
+          const box = createHybridMesh(boxGeo, mat, Materials.wireWhite);
+          box.position.y = currY + tierH / 2;
+          group.add(box);
+
+          // Detalhe de faixas de luz/linhas de piso
+          const edgeRingGeo = new THREE.BoxGeometry(currW * 1.02, 0.3, currD * 1.02);
+          const edgeRing = createHybridMesh(edgeRingGeo, Materials.whiteFlat, Materials.wireWhite);
+          edgeRing.position.y = currY + tierH;
+          group.add(edgeRing);
+
+          currY += tierH;
+          currW *= 0.72;
+          currD *= 0.72;
+        }
+
+        // Antena / Spire no topo com esfera geodésica
+        const spireH = 5 + bRng.next() * 6;
+        const spireGeo = new THREE.CylinderGeometry(0.1, 0.4, spireH, 4);
+        const spire = createHybridMesh(spireGeo, Materials.whiteFlat, Materials.wireWhite);
+        spire.position.y = currY + spireH / 2;
+        group.add(spire);
+
+        const tipOrbGeo = new THREE.IcosahedronGeometry(0.5, 0);
+        const tipOrb = createHybridMesh(tipOrbGeo, Materials.whiteFlat, Materials.wireWhite);
+        tipOrb.position.y = currY + spireH;
+        group.add(tipOrb);
+
+        group.userData.type = 'Megatorre Apex (Tiered Skyscraper)';
+        group.userData.description = 'Estrutura piramidal escalonada com recuos assimétricos e mastro de telecomunicações.';
+        return group;
+      },
+
+      // Tipo 2: Complexo Modular Brutalista (Blocos Interconectados)
+      createModularComplex: (w = 8, d = 8, maxH = 18, seedMod = 0) => {
+        const group = new THREE.Group();
+        const bRng = new PseudoRandom(STATE.seed + seedMod + 702);
+
+        const subBlocks = 4 + Math.floor(bRng.next() * 4);
+        for (let i = 0; i < subBlocks; i++) {
+          const bw = (w * 0.4) + bRng.next() * (w * 0.4);
+          const bd = (d * 0.4) + bRng.next() * (d * 0.4);
+          const bh = (maxH * 0.3) + bRng.next() * (maxH * 0.7);
+
+          const offsetX = (bRng.next() - 0.5) * (w - bw);
+          const offsetZ = (bRng.next() - 0.5) * (d - bd);
+
+          const boxGeo = new THREE.BoxGeometry(bw, bh, bd);
+          const mat = i % 2 === 0 ? Materials.midGreyFlat : Materials.lightGreyFlat;
+          const block = createHybridMesh(boxGeo, mat, Materials.wireWhite);
+          block.position.set(offsetX, bh / 2, offsetZ);
+          group.add(block);
+
+          // Heliponto ou Caixa de Máquinas no topo de blocos altos
+          if (bh > maxH * 0.6) {
+            const hGeo = new THREE.CylinderGeometry(bw * 0.35, bw * 0.35, 0.3, 8);
+            const helipad = createHybridMesh(hGeo, Materials.whiteFlat, Materials.wireWhite);
+            helipad.position.set(offsetX, bh + 0.15, offsetZ);
+            group.add(helipad);
+          }
+        }
+
+        group.userData.type = 'Complexo Brutalista Modular';
+        group.userData.description = 'Composição de volumes cúbicos conectados em balanço assimétrico.';
+        return group;
+      },
+
+      // Tipo 3: Obelisco Monolítico / Torre Prisma Hexagonal
+      createObelisk: (r = 4, h = 26, seedMod = 0) => {
+        const group = new THREE.Group();
+        const bRng = new PseudoRandom(STATE.seed + seedMod + 803);
+
+        const sides = 6;
+        const towerGeo = new THREE.CylinderGeometry(r * 0.6, r, h, sides);
+        const tower = createHybridMesh(towerGeo, Materials.whiteFlat, Materials.wireWhite);
+        tower.position.y = h / 2;
+        group.add(tower);
+
+        // Núcleo interno translúcido visível
+        const coreGeo = new THREE.CylinderGeometry(r * 0.7, r * 0.7, h * 0.9, sides);
+        const core = new THREE.Mesh(coreGeo, Materials.translucentCore);
+        core.position.y = h / 2;
+        group.add(core);
+
+        // Anéis de reforço externos
+        for (let i = 1; i <= 3; i++) {
+          const ringGeo = new THREE.TorusGeometry(r * 0.85, 0.12, 4, sides);
+          ringGeo.rotateX(Math.PI / 2);
+          const ring = new THREE.LineSegments(new THREE.WireframeGeometry(ringGeo), Materials.wireWhite);
+          ring.position.y = (h / 4) * i;
+          group.add(ring);
+        }
+
+        group.userData.type = 'Obelisco Prisma (Hex Monolith)';
+        group.userData.description = 'Torre hexagonal facetada com exoesqueleto de anéis e núcleo estrutural.';
+        return group;
+      },
+
+      // Tipo 4: Arcologia Cilíndrica com Terraços
+      createArcology: (r = 5, h = 20, seedMod = 0) => {
+        const group = new THREE.Group();
+        const bRng = new PseudoRandom(STATE.seed + seedMod + 904);
+
+        const levels = 4;
+        let currY = 0;
+        let currR = r;
+
+        for (let l = 0; l < levels; l++) {
+          const lH = h / levels;
+          const cylGeo = new THREE.CylinderGeometry(currR * 0.85, currR, lH, 10);
+          const cyl = createHybridMesh(cylGeo, Materials.lightGreyFlat, Materials.wireWhite);
+          cyl.position.y = currY + lH / 2;
+          group.add(cyl);
+
+          // Anel de terraço em wireframe puro
+          const balconyGeo = new THREE.RingGeometry(currR * 0.9, currR * 1.15, 10);
+          balconyGeo.rotateX(-Math.PI / 2);
+          const balcony = new THREE.LineSegments(new THREE.WireframeGeometry(balconyGeo), Materials.wireWhite);
+          balcony.position.y = currY + lH;
+          group.add(balcony);
+
+          currY += lH;
+          currR *= 0.82;
+        }
+
+        group.userData.type = 'Arcologia Piramidal em Terraços';
+        group.userData.description = 'Cilindros decrescentes com terraços radiais suspensos em wireframe.';
+        return group;
+      }
+    };
+
+    // ----------------------------------------------------
+    // 3. O DOMO GEODÉSICO ORBITAL & ESFERA DO FRAME ORIGINAL
+    // ----------------------------------------------------
+    function createCelestialGeodesics() {
+      skyDomeGroup.clear();
+
+      // Esfera Geodésica Gigante Celestial (Exatamente como o frame de referência do usuário)
+      // Icosaedro subdividido em Wireframe puro brilhante
+      const domeRadius = 140;
+      const domeGeo = new THREE.IcosahedronGeometry(domeRadius, 2);
+      const domeWire = new THREE.LineSegments(new THREE.WireframeGeometry(domeGeo), Materials.wireWhite);
+      domeWire.position.set(0, 0, 0);
+      skyDomeGroup.add(domeWire);
+
+      // Cubo Central Dentro da Esfera Flutuante (Recriando a cena do usuário!)
+      const floatingCoreGroup = new THREE.Group();
+      floatingCoreGroup.position.set(0, 65, 0);
+
+      // Esfera menor em volta do cubo flutuante
+      const localSphereGeo = new THREE.IcosahedronGeometry(12, 1);
+      const localSphere = new THREE.LineSegments(new THREE.WireframeGeometry(localSphereGeo), Materials.wireWhite);
+      floatingCoreGroup.add(localSphere);
+
+      // Cubo sólido com arestas brancas nítidas
+      const coreCubeGeo = new THREE.BoxGeometry(6, 6, 6);
+      const coreCube = createHybridMesh(coreCubeGeo, Materials.whiteFlat, Materials.wireWhite);
+      floatingCoreGroup.add(coreCube);
+
+      skyDomeGroup.add(floatingCoreGroup);
+
+      // Anéis Orbitais Lentos
+      const ringGeo = new THREE.TorusGeometry(domeRadius * 0.6, 0.4, 4, 64);
+      ringGeo.rotateX(Math.PI / 3);
+      const ring = new THREE.LineSegments(new THREE.WireframeGeometry(ringGeo), Materials.wireFaint);
+      skyDomeGroup.add(ring);
+
+      animatables.push((time) => {
+        domeWire.rotation.y = time * 0.02 * STATE.speedFactor;
+        domeWire.rotation.x = Math.sin(time * 0.01) * 0.05;
+        floatingCoreGroup.rotation.y = time * 0.25 * STATE.speedFactor;
+        floatingCoreGroup.rotation.x = time * 0.15 * STATE.speedFactor;
+        ring.rotation.z = time * 0.015 * STATE.speedFactor;
+      });
+    }
+
+    // ----------------------------------------------------
+    // 4. CONSTRUÇÃO DO CENÁRIO URBANO COMPLETO (CITY MODE)
+    // ----------------------------------------------------
+    function buildFullCity() {
+      worldGroup.clear();
+      animatables.length = 0;
+      createCelestialGeodesics();
+
+      const gridN = STATE.cityGridSize;
+      const blockSize = 14;
+      const roadWidth = 4;
+      const step = blockSize + roadWidth;
+      const halfSize = (gridN * step) / 2;
+
+      // 1. Chão com Grid Matrix Monocromático
+      const groundSize = gridN * step * 1.8;
+      const gridHelper = new THREE.GridHelper(groundSize, gridN * 4, PALETTE.wirePureWhite, PALETTE.gridAccent);
+      gridHelper.position.y = 0.01;
+      gridHelper.material.transparent = true;
+      gridHelper.material.opacity = 0.35;
+      worldGroup.add(gridHelper);
+
+      // Placa de chão sólida escura
+      const groundPlaneGeo = new THREE.PlaneGeometry(groundSize, groundSize);
+      groundPlaneGeo.rotateX(-Math.PI / 2);
+      const groundMesh = new THREE.Mesh(groundPlaneGeo, Materials.blackFlat);
+      groundMesh.position.y = -0.05;
+      worldGroup.add(groundMesh);
+
+      // Pulso de tráfego / Feixes de dados nas estradas
+      const trafficPoints = [];
+      const cityRng = new PseudoRandom(STATE.seed);
+
+      // Iterar pelas quadras da cidade
+      for (let ix = 0; ix < gridN; ix++) {
+        for (let iz = 0; iz < gridN; iz++) {
+          const cx = (ix * step) - halfSize + step / 2;
+          const cz = (iz * step) - halfSize + step / 2;
+
+          // Distância ao centro da cidade
+          const distFromCenter = Math.sqrt(cx * cx + cz * cz);
+          const maxDist = halfSize * 1.2;
+          const centerFactor = 1.0 - Math.min(distFromCenter / maxDist, 0.95);
+
+          // Decidir tipo de quadra: Praça Verde, Comercial, Megatorre ou Residencial
+          const isCentralPlaza = (ix === Math.floor(gridN / 2) && iz === Math.floor(gridN / 2));
+          const isParkBlock = !isCentralPlaza && (cityRng.next() < 0.22);
+
+          // Base da Quadra (Calçada elevada em low-poly)
+          const lotGeo = new THREE.BoxGeometry(blockSize, 0.4, blockSize);
+          const lotMat = isParkBlock ? Materials.darkGreyFlat : Materials.blackFlat;
+          const lot = createHybridMesh(lotGeo, lotMat, Materials.wireSubtle);
+          lot.position.set(cx, 0.2, cz);
+          worldGroup.add(lot);
+
+          if (isCentralPlaza) {
+            // PRAÇA CENTRAL CIBERNÉTICA COM CÚPULA E COLEÇÃO DE ÁRVORES
+            const plazaGeo = new THREE.CylinderGeometry(blockSize * 0.42, blockSize * 0.45, 0.6, 12);
+            const plazaCenter = createHybridMesh(plazaGeo, Materials.lightGreyFlat, Materials.wireWhite);
+            plazaCenter.position.set(cx, 0.5, cz);
+            worldGroup.add(plazaCenter);
+
+            // Obelisco central ou escultura holográfica
+            const holoGeo = new THREE.IcosahedronGeometry(2.5, 1);
+            const holoOrb = createHybridMesh(holoGeo, Materials.whiteFlat, Materials.wireWhite);
+            holoOrb.position.set(cx, 5.0, cz);
+            worldGroup.add(holoOrb);
+
+            animatables.push((time) => {
+              holoOrb.rotation.y = time * 0.6;
+              holoOrb.position.y = 5.0 + Math.sin(time * 2.0) * 0.5;
+            });
+
+            // 4 Árvores emblemáticas nos quatro cantos da praça
+            const offsets = [
+              [-blockSize * 0.32, -blockSize * 0.32],
+              [blockSize * 0.32, -blockSize * 0.32],
+              [-blockSize * 0.32, blockSize * 0.32],
+              [blockSize * 0.32, blockSize * 0.32]
+            ];
+
+            offsets.forEach((off, idx) => {
+              const treeGenerators = [
+                TreeLibrary.createOak,
+                TreeLibrary.createConifer,
+                TreeLibrary.createBonsai,
+                TreeLibrary.createWillow
+              ];
+              const tree = treeGenerators[idx % treeGenerators.length](0.8, idx * 37);
+              tree.position.set(cx + off[0], 0.4, cz + off[1]);
+              worldGroup.add(tree);
+            });
+
+          } else if (isParkBlock) {
+            // QUADRA DE PARQUE / JARDIM PROCEDURAL (Multiplas Variações Arbóreas)
+            const numTreesInPark = 3 + Math.floor(cityRng.next() * 3 * STATE.treeDensity);
+            
+            // Camadas de pedras / lajes do parque
+            for (let p = 0; p < 2; p++) {
+              const slabGeo = new THREE.CylinderGeometry(2 + cityRng.next() * 2, 2.5, 0.3, 6);
+              const slab = createHybridMesh(slabGeo, Materials.darkGreyFlat, Materials.wireSubtle);
+              slab.position.set(
+                cx + (cityRng.next() - 0.5) * (blockSize * 0.5),
+                0.45,
+                cz + (cityRng.next() - 0.5) * (blockSize * 0.5)
+              );
+              worldGroup.add(slab);
+            }
+
+            for (let t = 0; t < numTreesInPark; t++) {
+              const tx = cx + (cityRng.next() - 0.5) * (blockSize * 0.72);
+              const tz = cz + (cityRng.next() - 0.5) * (blockSize * 0.72);
+              const treeTypeIndex = Math.floor(cityRng.next() * 5);
+              const scale = 0.65 + cityRng.next() * 0.45;
+
+              let tree;
+              switch (treeTypeIndex) {
+                case 0: tree = TreeLibrary.createConifer(scale, t * 13); break;
+                case 1: tree = TreeLibrary.createOak(scale, t * 29); break;
+                case 2: tree = TreeLibrary.createWillow(scale, t * 47); break;
+                case 3: tree = TreeLibrary.createBonsai(scale, t * 61); break;
+                default: tree = TreeLibrary.createPalm(scale, t * 83); break;
+              }
+
+              tree.position.set(tx, 0.4, tz);
+              worldGroup.add(tree);
+            }
+
+          } else {
+            // QUADRA DE EDIFÍCIOS & ARQUITETURA
+            const buildingType = Math.floor(cityRng.next() * 4);
+            const baseH = (12 + centerFactor * 32) * (0.8 + cityRng.next() * 0.5);
+
+            let building;
+            const bWidth = blockSize * (0.65 + cityRng.next() * 0.25);
+            const bDepth = blockSize * (0.65 + cityRng.next() * 0.25);
+
+            switch (buildingType) {
+              case 0:
+                building = BuildingLibrary.createMegatower(bWidth, bDepth, baseH, ix * 7 + iz);
+                break;
+              case 1:
+                building = BuildingLibrary.createModularComplex(bWidth, bDepth, baseH * 0.8, ix * 11 + iz);
+                break;
+              case 2:
+                building = BuildingLibrary.createObelisk(bWidth * 0.4, baseH * 1.1, ix * 13 + iz);
+                break;
+              default:
+                building = BuildingLibrary.createArcology(bWidth * 0.45, baseH * 0.9, ix * 17 + iz);
+                break;
+            }
+
+            building.position.set(cx, 0.4, cz);
+            worldGroup.add(building);
+
+            // Adicionar arborização de calçada em volta do prédio
+            if (cityRng.next() < 0.6) {
+              const curbOffsets = [
+                [-blockSize * 0.42, -blockSize * 0.42],
+                [blockSize * 0.42, blockSize * 0.42]
+              ];
+              curbOffsets.forEach((coff, cIdx) => {
+                const curbTree = TreeLibrary.createConifer(0.5, ix * 20 + iz + cIdx);
+                curbTree.position.set(cx + coff[0], 0.4, cz + coff[1]);
+                worldGroup.add(curbTree);
+              });
+            }
+          }
+        }
+      }
+
+      // Sistema de Partículas de Fluxo nas Ruas (Luzes Monocromáticas de Tráfego)
+      const particleCount = 280;
+      const particleGeo = new THREE.BufferGeometry();
+      const posArray = new Float32Array(particleCount * 3);
+
+      for (let i = 0; i < particleCount; i++) {
+        // Gerar linhas pelas ruas
+        const isHorizontal = Math.random() > 0.5;
+        const streetIdx = Math.floor(Math.random() * (gridN + 1));
+        const streetCoord = (streetIdx * step) - halfSize - roadWidth / 2;
+
+        if (isHorizontal) {
+          posArray[i * 3] = (Math.random() - 0.5) * halfSize * 2.2;
+          posArray[i * 3 + 1] = 0.3;
+          posArray[i * 3 + 2] = streetCoord;
+        } else {
+          posArray[i * 3] = streetCoord;
+          posArray[i * 3 + 1] = 0.3;
+          posArray[i * 3 + 2] = (Math.random() - 0.5) * halfSize * 2.2;
+        }
+      }
+
+      particleGeo.setAttribute('position', new THREE.BufferAttribute(posArray, 3));
+      const particleMat = new THREE.PointsMaterial({
+        color: 0xffffff,
+        size: 1.2,
+        transparent: true,
+        opacity: 0.9
+      });
+      const trafficSystem = new THREE.Points(particleGeo, particleMat);
+      worldGroup.add(trafficSystem);
+
+      animatables.push((time) => {
+        const positions = particleGeo.attributes.position.array;
+        const speed = 18 * STATE.speedFactor;
+        for (let i = 0; i < particleCount; i++) {
+          positions[i * 3] += (i % 2 === 0 ? 1 : -1) * 0.15 * STATE.speedFactor;
+          if (Math.abs(positions[i * 3]) > halfSize * 1.1) {
+            positions[i * 3] = -positions[i * 3] * 0.9;
+          }
+        }
+        particleGeo.attributes.position.needsUpdate = true;
+      });
+
+      updateTelemetryStats();
+    }
+
+    // ----------------------------------------------------
+    // 5. MODO GALERIA: INSPEÇÃO DE ÁRVORES OU PRÉDIOS
+    // ----------------------------------------------------
+    const TREE_SPECIES = [
+      { name: 'Pinheiro Geométrico (Conifer Prism)', fn: TreeLibrary.createConifer },
+      { name: 'Carvalho Geodésico (Geodesic Oak)', fn: TreeLibrary.createOak },
+      { name: 'Salgueiro Cristalino (Cyber Willow)', fn: TreeLibrary.createWillow },
+      { name: 'Bonsai Futurista (Minimalist Bonsai)', fn: TreeLibrary.createBonsai },
+      { name: 'Palmeira Prisma (Radial Palm)', fn: TreeLibrary.createPalm }
+    ];
+
+    const BUILDING_SPECIES = [
+      { name: 'Megatorre Apex (Tiered Skyscraper)', fn: (s, m) => BuildingLibrary.createMegatower(8, 8, 24, m) },
+      { name: 'Complexo Modular Brutalista', fn: (s, m) => BuildingLibrary.createModularComplex(9, 9, 18, m) },
+      { name: 'Obelisco Monolítico Hexagonal', fn: (s, m) => BuildingLibrary.createObelisk(4.5, 25, m) },
+      { name: 'Arcologia Piramidal em Terraços', fn: (s, m) => BuildingLibrary.createArcology(5.5, 22, m) }
+    ];
+
+    function buildShowcase(type = 'trees') {
+      worldGroup.clear();
+      animatables.length = 0;
+      createCelestialGeodesics();
+
+      const items = type === 'trees' ? TREE_SPECIES : BUILDING_SPECIES;
+      const count = items.length;
+      const spacing = type === 'trees' ? 14 : 22;
+      const startX = -((count - 1) * spacing) / 2;
+
+      // Pedestal / Plataforma de Inspeção Contínua
+      const platformGeo = new THREE.BoxGeometry(count * spacing + 10, 0.8, 18);
+      const platform = createHybridMesh(platformGeo, Materials.darkGreyFlat, Materials.wireWhite);
+      platform.position.set(0, -0.4, 0);
+      worldGroup.add(platform);
+
+      // Grid de laboratório
+      const labGrid = new THREE.GridHelper(count * spacing + 20, count * 4, PALETTE.wirePureWhite, PALETTE.gridAccent);
+      labGrid.position.y = 0.05;
+      worldGroup.add(labGrid);
+
+      items.forEach((item, index) => {
+        const posX = startX + index * spacing;
+        
+        // Pedestal individual cilíndrico
+        const pedGeo = new THREE.CylinderGeometry(4.5, 5, 0.6, 8);
+        const ped = createHybridMesh(pedGeo, Materials.blackFlat, Materials.wireWhite);
+        ped.position.set(posX, 0.3, 0);
+        worldGroup.add(ped);
+
+        // Modelo Gerado
+        const scale = type === 'trees' ? 1.4 : 0.8;
+        const model = item.fn(scale, index * 79);
+        model.position.set(posX, 0.6, 0);
+        worldGroup.add(model);
+
+        // Halo orbital ao redor do modelo selecionado
+        const haloGeo = new THREE.TorusGeometry(5.2, 0.08, 4, 16);
+        haloGeo.rotateX(Math.PI / 2);
+        const halo = new THREE.LineSegments(new THREE.WireframeGeometry(haloGeo), Materials.wireWhite);
+        halo.position.set(posX, 0.65, 0);
+        worldGroup.add(halo);
+
+        animatables.push((time) => {
+          model.rotation.y = time * 0.4 * STATE.speedFactor;
+          halo.rotation.z = time * 0.3 * STATE.speedFactor;
+        });
+      });
+
+      // Atualizar info no card central
+      updateShowcaseCard();
+      updateTelemetryStats();
+    }
+
+    function updateShowcaseCard() {
+      const card = document.getElementById('showcase-card');
+      if (STATE.mode === 'city') {
+        card.style.display = 'none';
+        return;
+      }
+
+      card.style.display = 'flex';
+      const items = STATE.mode === 'trees' ? TREE_SPECIES : BUILDING_SPECIES;
+      const current = items[STATE.showcaseIndex % items.length];
+
+      document.getElementById('info-model-type').textContent = `${STATE.mode.toUpperCase()} • ITEM ${ (STATE.showcaseIndex % items.length) + 1 } / ${items.length}`;
+      document.getElementById('info-model-name').textContent = current.name;
+    }
+
+    // ----------------------------------------------------
+    // 6. ATUALIZAÇÃO DE ESTILOS (HÍBRIDO / WIRE / SÓLIDO)
+    // ----------------------------------------------------
+    function applyStyle(styleName) {
+      STATE.style = styleName;
+      
+      worldGroup.traverse((child) => {
+        if (child.userData && child.userData.mesh && child.userData.line) {
+          const { mesh, line } = child.userData;
+          if (styleName === 'wireframe') {
+            mesh.visible = false;
+            line.visible = true;
+          } else if (styleName === 'solid') {
+            mesh.visible = true;
+            line.visible = false;
+          } else { // hybrid
+            mesh.visible = true;
+            line.visible = true;
+          }
+        }
+      });
+    }
+
+    // ----------------------------------------------------
+    // 7. CÂMERAS & CONTROLES DINÂMICOS
+    // ----------------------------------------------------
+    function switchMode(newMode) {
+      STATE.mode = newMode;
+      document.querySelectorAll('.mode-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.mode === newMode);
+      });
+
+      if (newMode === 'city') {
+        document.getElementById('group-city-controls').style.display = 'flex';
+        document.getElementById('group-tree-controls').style.display = 'flex';
+        controls.target.set(0, 5, 0);
+        camera.position.set(0, 48, 88);
+        buildFullCity();
+      } else if (newMode === 'trees') {
+        document.getElementById('group-city-controls').style.display = 'none';
+        document.getElementById('group-tree-controls').style.display = 'none';
+        STATE.showcaseIndex = 0;
+        controls.target.set(0, 6, 0);
+        camera.position.set(0, 16, 42);
+        buildShowcase('trees');
+      } else if (newMode === 'buildings') {
+        document.getElementById('group-city-controls').style.display = 'none';
+        document.getElementById('group-tree-controls').style.display = 'none';
+        STATE.showcaseIndex = 0;
+        controls.target.set(0, 12, 0);
+        camera.position.set(0, 26, 65);
+        buildShowcase('buildings');
+      }
+
+      applyStyle(STATE.style);
+    }
+
+    // Telemetria
+    function updateTelemetryStats() {
+      let vertexCount = 0;
+      let objectCount = 0;
+
+      worldGroup.traverse((obj) => {
+        objectCount++;
+        if (obj.geometry && obj.geometry.attributes && obj.geometry.attributes.position) {
+          vertexCount += obj.geometry.attributes.position.count;
+        }
+      });
+
+      document.getElementById('hud-vertices').textContent = vertexCount.toLocaleString('pt-BR');
+      document.getElementById('hud-entities').textContent = objectCount.toLocaleString('pt-BR');
+      document.getElementById('active-seed').textContent = `SEED: ${STATE.seed}`;
+    }
+
+    // ----------------------------------------------------
+    // 8. BINDINGS DA UI INTERATIVA
+    // ----------------------------------------------------
+    // Tabs de Navegação
+    document.getElementById('btn-mode-city').addEventListener('click', () => switchMode('city'));
+    document.getElementById('btn-mode-trees').addEventListener('click', () => switchMode('trees'));
+    document.getElementById('btn-mode-buildings').addEventListener('click', () => switchMode('buildings'));
+
+    // Alternar Estética (Híbrido / Wireframe / Sólido)
+    document.querySelectorAll('#style-selector .pill-item').forEach(pill => {
+      pill.addEventListener('click', (e) => {
+        document.querySelectorAll('#style-selector .pill-item').forEach(p => p.classList.remove('active'));
+        pill.classList.add('active');
+        applyStyle(pill.dataset.style);
+      });
+    });
+
+    // Domo Celestial
+    document.getElementById('btn-toggle-dome').addEventListener('click', () => {
+      STATE.showDome = !STATE.showDome;
+      skyDomeGroup.visible = STATE.showDome;
+      document.getElementById('label-dome').textContent = STATE.showDome ? 'ATIVO' : 'DESLIGADO';
+    });
+
+    // Sliders
+    document.getElementById('slider-density').addEventListener('input', (e) => {
+      STATE.cityGridSize = parseInt(e.target.value);
+      document.getElementById('val-density').textContent = `${STATE.cityGridSize}x${STATE.cityGridSize} (${STATE.cityGridSize * STATE.cityGridSize} quadras)`;
+      if (STATE.mode === 'city') buildFullCity();
+    });
+
+    document.getElementById('slider-trees').addEventListener('input', (e) => {
+      STATE.treeDensity = parseInt(e.target.value);
+      const labels = ['Rara', 'Normal', 'Densa', 'Floresta Urbana'];
+      document.getElementById('val-trees').textContent = labels[STATE.treeDensity - 1];
+      if (STATE.mode === 'city') buildFullCity();
+    });
+
+    document.getElementById('slider-speed').addEventListener('input', (e) => {
+      STATE.speedFactor = parseFloat(e.target.value);
+      document.getElementById('val-speed').textContent = `${STATE.speedFactor.toFixed(1)}x`;
+      controls.autoRotateSpeed = 0.8 * STATE.speedFactor;
+    });
+
+    // Botão de Regeneração Aleatória
+    document.getElementById('btn-randomize').addEventListener('click', () => {
+      STATE.seed = Math.floor(Math.random() * 900000) + 10000;
+      rng = new PseudoRandom(STATE.seed);
+      if (STATE.mode === 'city') buildFullCity();
+      else buildShowcase(STATE.mode);
+      applyStyle(STATE.style);
+    });
+
+    // Reset Câmera
+    document.getElementById('btn-cam-reset').addEventListener('click', () => {
+      if (STATE.mode === 'city') {
+        camera.position.set(0, 42, 84);
+        controls.target.set(0, 0, 0);
+      } else if (STATE.mode === 'trees') {
+        camera.position.set(0, 16, 42);
+        controls.target.set(0, 6, 0);
+      } else {
+        camera.position.set(0, 26, 65);
+        controls.target.set(0, 12, 0);
+      }
+    });
+
+    // Auto Rotação
+    document.getElementById('btn-autorotate').addEventListener('click', (e) => {
+      STATE.autoRotate = !STATE.autoRotate;
+      controls.autoRotate = STATE.autoRotate;
+      e.target.textContent = STATE.autoRotate ? 'Auto Giro [ON]' : 'Auto Giro [OFF]';
+    });
+
+    // Câmera Drone / Cinemática
+    document.getElementById('btn-cinematic-cam').addEventListener('click', () => {
+      STATE.cinematicCam = !STATE.cinematicCam;
+      if (STATE.cinematicCam) {
+        camera.position.set(50, 18, 50);
+      }
+    });
+
+    // Navegação Showcase
+    document.getElementById('btn-prev-model').addEventListener('click', () => {
+      const items = STATE.mode === 'trees' ? TREE_SPECIES : BUILDING_SPECIES;
+      STATE.showcaseIndex = (STATE.showcaseIndex - 1 + items.length) % items.length;
+      focusShowcaseItem(STATE.showcaseIndex, items.length);
+      updateShowcaseCard();
+    });
+
+    document.getElementById('btn-next-model').addEventListener('click', () => {
+      const items = STATE.mode === 'trees' ? TREE_SPECIES : BUILDING_SPECIES;
+      STATE.showcaseIndex = (STATE.showcaseIndex + 1) % items.length;
+      focusShowcaseItem(STATE.showcaseIndex, items.length);
+      updateShowcaseCard();
+    });
+
+    function focusShowcaseItem(index, total) {
+      const spacing = STATE.mode === 'trees' ? 14 : 22;
+      const startX = -((total - 1) * spacing) / 2;
+      const targetX = startX + index * spacing;
+      
+      // Suave interpolação de mira dos controles
+      controls.target.set(targetX, STATE.mode === 'trees' ? 6 : 12, 0);
+      camera.position.x = targetX;
+    }
+
+    // Teclas de Atalho
+    window.addEventListener('keydown', (e) => {
+      if (e.key === '1') switchMode('city');
+      if (e.key === '2') switchMode('trees');
+      if (e.key === '3') switchMode('buildings');
+      if (e.code === 'Space') {
+        e.preventDefault();
+        document.getElementById('btn-randomize').click();
+      }
+    });
+
+    // Responsividade da Janela
+    window.addEventListener('resize', () => {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+    });
+
+    // ----------------------------------------------------
+    // 9. LOOP PRINCIPAL DE ANIMAÇÃO & RENDER
+    // ----------------------------------------------------
+    let lastTime = performance.now();
+    let frameCount = 0;
+    let fps = 60;
+    const hudFps = document.getElementById('hud-fps');
+    const hudCamPos = document.getElementById('hud-cam-pos');
+
+    function animate(currentTime) {
+      requestAnimationFrame(animate);
+
+      const delta = (currentTime - lastTime) / 1000;
+      frameCount++;
+
+      if (currentTime - lastTime >= 1000) {
+        fps = frameCount;
+        frameCount = 0;
+        lastTime = currentTime;
+        hudFps.textContent = `${fps} FPS`;
+      }
+
+      const timeSec = currentTime * 0.001;
+
+      // Executar todas as animações registradas
+      for (let i = 0; i < animatables.length; i++) {
+        animatables[i](timeSec);
+      }
+
+      // Câmera cinematográfica em modo Drone
+      if (STATE.cinematicCam) {
+        const camDist = 65;
+        camera.position.x = Math.sin(timeSec * 0.25) * camDist;
+        camera.position.z = Math.cos(timeSec * 0.25) * camDist;
+        camera.position.y = 22 + Math.sin(timeSec * 0.4) * 8;
+        controls.target.set(0, 6, 0);
+      }
+
+      controls.update();
+      renderer.render(scene, camera);
+
+      // Atualizar coordenadas no HUD a cada 10 quadros
+      if (frameCount % 10 === 0) {
+        hudCamPos.textContent = `X:${Math.round(camera.position.x)} Y:${Math.round(camera.position.y)} Z:${Math.round(camera.position.z)}`;
+      }
+    }
+
+    // Inicialização
+    buildFullCity();
+    applyStyle(STATE.style);
+    animate(performance.now());
+  </script>
+</body>
+</html>
