@@ -172,7 +172,7 @@ async function runImageDossier(frame, page, sw, tabId, src, result, siteName) {
     .catch(() => null);
   // O aviso "veio do titulo da pagina" (dossier.entityBasis) so renderiza na aba "Dossiê", nao na
   // aba "Buscar na web" onde este fluxo abre — mesmo problema de aba errada do outcome acima.
-  await dockFrame.getByRole('tab', { name: 'Dossiê', exact: true }).click({ timeout: 5000 }).catch(() => {});
+  await dockFrame.getByRole('tab', { name: 'Detalhes', exact: true }).click({ timeout: 5000 }).catch(() => {});
   await sleep(500);
   const dossierTabBodyText = await dockFrame.locator('body').innerText().catch(() => '');
   step.pageTitleWarning = /titulo da PAGINA/.test(bodyText) || /titulo da PAGINA/.test(dossierTabBodyText);
@@ -190,7 +190,8 @@ async function runImageDossier(frame, page, sw, tabId, src, result, siteName) {
   // A aba mostra "Buscar" abaixo de lg (dock de 640 px) e "Buscar na web" em telas largas.
   // Antes o clique falhava em silencio e o pHash nunca era lido (audit/reports/16).
   const reverseTabClicked = await dockFrame
-    .getByRole('tab', { name: /^Buscar( na web)?/ })
+    // pHash fica na aba "Detalhes" desde o redesenho de 2026-09-23 (antes: "Buscar na web")
+    .getByRole('tab', { name: 'Detalhes', exact: true })
     .first()
     .click({ timeout: 5000 })
     .then(() => true)

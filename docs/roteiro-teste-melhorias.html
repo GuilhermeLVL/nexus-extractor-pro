@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Roteiro de teste — Nexus</title>
+<style>
+  :root { --bg:#09090b; --surface:#18181b; --line:#3f3f46; --ink:#fafafa; --muted:#a1a1aa; --ok:#34d399; --warn:#fbbf24; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:15px/1.55 "Segoe UI", system-ui, sans-serif; }
+  main { max-width: 860px; margin: 0 auto; padding: 32px 16px 64px; }
+  h1 { font-size: 24px; margin: 0 0 4px; }
+  .sub { color: var(--muted); margin: 0 0 20px; }
+  .bar { position: sticky; top: 0; background: var(--bg); padding: 10px 0; border-bottom: 1px solid var(--line); margin-bottom: 20px; display:flex; gap:12px; align-items:center; }
+  .track { flex:1; height:8px; background:var(--surface); border-radius:99px; overflow:hidden; }
+  .fill { height:100%; width:0; background:var(--ok); transition: width .2s; }
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; margin: 0 0 14px; }
+  .card.done { border-color: #065f46; }
+  .head { display:flex; gap:12px; align-items:flex-start; }
+  .head input { width:20px; height:20px; margin-top:3px; accent-color: var(--ok); flex-shrink:0; }
+  h2 { font-size: 16px; margin: 0; }
+  ol { margin: 10px 0 0; padding-left: 22px; }
+  li { margin: 3px 0; }
+  .expect { margin-top: 10px; padding: 8px 12px; border-left: 3px solid var(--ok); background: #0f1f17; border-radius: 0 8px 8px 0; }
+  .if { margin-top: 8px; padding: 8px 12px; border-left: 3px solid var(--warn); background: #1f1a0b; border-radius: 0 8px 8px 0; color: #fde68a; font-size: 14px; }
+  kbd, code { font-family: "JetBrains Mono", Consolas, monospace; font-size: 13px; background:#27272a; border:1px solid var(--line); border-radius:6px; padding: 1px 6px; }
+  a { color: #e4e4e7; }
+  textarea { width:100%; margin-top:10px; background:#0c0c0e; color:var(--ink); border:1px solid var(--line); border-radius:8px; padding:8px; font:inherit; font-size:14px; min-height: 44px; }
+  .tag { font-size: 12px; color: var(--muted); border:1px solid var(--line); border-radius: 99px; padding: 0 8px; margin-left: 6px; white-space: nowrap; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Roteiro de teste: melhorias do Nexus</h1>
+  <p class="sub">Navegador de teste separado do seu Chrome, com o Nexus carregado. A aba ao lado já tem a página "Gato" da Wikipédia. Marque cada item ao testar e anote o que achar. As marcações ficam salvas nesta página.</p>
+
+  <div class="bar"><div class="track"><div class="fill" id="fill"></div></div><span id="count">0/9</span></div>
+
+  <section class="card" data-id="t1">
+    <div class="head"><input type="checkbox" aria-label="Concluído"><h2>1. O servidor e a rota de modelos</h2></div>
+    <ol>
+      <li>Abra <a href="http://localhost:3008/api/health" target="_blank">localhost:3008/api/health</a>.</li>
+    </ol>
+    <div class="expect"><code>"aiEnabled": true</code>. Em <code>routes.text</code>: <code>groq:openai/gpt-oss-20b</code> primeiro (o mais barato). Em <code>routes.vision</code>: <code>groq:qwen/qwen3.8-27b</code>. <code>"observability": "langfuse"</code>.</div>
+    <textarea placeholder="Anotações"></textarea>
+  </section>
+
+  <section class="card" data-id="t2">
+    <div class="head"><input type="checkbox" aria-label="Concluído"><h2>2. Abrir o dock</h2></div>
+    <ol>
+      <li>Vá para a aba <b>Gato – Wikipédia</b>.</li>
+      <li>Aperte <kbd>Alt</kbd>+<kbd>X</kbd> (ou clique no ícone do Nexus na barra, se precisar fixe pelo ícone de quebra-cabeça).</li>
+    </ol>
+    <div class="expect">O painel abre ao lado da página e lista as imagens do artigo.</div>
+    <textarea placeholder="Anotações"></textarea>
+  </section>
+
+  <section class="card" data-id="t3">
+    <div class="head"><input type="checkbox" aria-label="Concluído"><h2>3. Busca por conceito em português <span class="tag">novo modelo multilíngue</span></h2></div>
+    <ol>
+      <li>No dock, clique na lupa (<b>Buscar mídias</b>) e ligue <b>IA semântica</b>.</li>
+      <li>Digite <code>felino doméstico</code>. Depois teste <code>esqueleto</code> e <code>mapa</code>.</li>
+      <li>Digite uma palavra que aparece literalmente numa legenda (ex.: <code>gato</code>).</li>
+    </ol>
+    <div class="expect">A 1ª busca baixa o modelo (~120 MB, pode levar 1 min). As imagens aparecem ordenadas por relevância, com uma % de 0 a 100 (não é mais o cosseno cru). Quem contém a palavra digitada nunca some.</div>
+    <div class="if">Se aparecer em amarelo "Busca por conceito indisponível": o modelo não carregou (rede). A busca por texto continua funcionando.</div>
+    <textarea placeholder="Anotações"></textarea>
+  </section>
+
+  <section class="card" data-id="t4">
+    <div class="head"><input type="checkbox" aria-label="Concluído"><h2>4. Análise de imagem com IA <span class="tag">Groq + schema Zod</span></h2></div>
+    <ol>
+      <li>Clique numa foto de gato no dock para abrir o Inspector.</li>
+      <li>Clique em <b>Analisar com IA</b>.</li>
+      <li>Olhe o terminal do servidor: aparece uma linha <code>[LLM]</code> com modelo e <code>costUsd</code>.</li>
+    </ol>
+    <div class="expect">Legenda em português com acentos, tags, paleta em #HEX. Prompt Midjourney terminando em <code>--ar … --v 6.0 --style raw</code> e prompt Flux em frases. Custo perto de US$ 0,002.</div>
+    <div class="if">"Limite do plano atingido (HTTP 429)": o modelo de visão do Groq aceita ~1.000 tokens de saída por minuto. Espere 1 minuto. Confira também se a legenda inventa quantidades (defeito conhecido do modelo).</div>
+    <textarea placeholder="Anotações"></textarea>
+  </section>
+
+  <section class="card" data-id="t5">
+    <div class="head"><input type="checkbox" aria-label="Concluído"><h2>5. Descobrir origem <span class="tag">redesenhado</span></h2></div>
+    <ol>
+      <li>Na página da Wikipédia, clique com o botão direito numa foto e escolha <b>Descobrir origem desta imagem</b>.</li>
+      <li>Não clique em nada: a busca começa sozinha na aba <b>Origem</b>.</li>
+      <li>Em cada página encontrada, teste <b>Abrir</b> e <b>Copiar link</b>.</li>
+      <li>Abra <b>Prova da data e linha do tempo</b> e depois a aba <b>Detalhes</b>.</li>
+    </ol>
+    <div class="expect">"Procurando onde esta imagem aparece…" com o tempo contando. Em seguida o resumo "Encontrada em N páginas externas", com a data mais antiga comprovada e "ver fonte". A lista de links vem logo abaixo, com as páginas externas primeiro e a página da captura no fim. Nada de <code>[[…]]</code>, <code>{{…}}</code> ou <code>&lt;br /&gt;</code> nos trechos.</div>
+    <textarea placeholder="Anotações"></textarea>
+  </section>
+
+  <section class="card" data-id="t6">
+    <div class="head"><input type="checkbox" aria-label="Concluído"><h2>6. Árvore de comentários e exportação <span class="tag">RF-SRC-03</span></h2></div>
+    <ol>
+      <li>Abra <a href="https://www.reddit.com/r/brasil/" target="_blank">reddit.com/r/brasil</a>, entre num post com vários comentários e copie o endereço.</li>
+      <li>No mesmo painel do item 5, aba <b>Origem</b>, desça até <b>Adicionar uma página que você encontrou</b>, cole e clique <b>Adicionar</b>.</li>
+      <li>Clique em <b>MD</b> e em <b>JSON</b> ao lado da página lida; veja também a aba <b>Comentários</b>.</li>
+    </ol>
+    <div class="expect">"N comentário(s)" ao lado da página. O Markdown traz as respostas indentadas sob quem responderam, com data UTC e votos; o JSON tem <code>replies</code> aninhados.</div>
+    <div class="if">Se aparecer "não foi possível ler": o Reddit às vezes bloqueia leitura automática. Tente outro post.</div>
+    <textarea placeholder="Anotações"></textarea>
+  </section>
+
+  <section class="card" data-id="t7">
+    <div class="head"><input type="checkbox" aria-label="Concluído"><h2>7. ZIP com pares para dataset (LoRA) <span class="tag">RF-DEV-03</span></h2></div>
+    <ol>
+      <li>Analise 2 imagens com IA (item 4).</li>
+      <li>Selecione essas 2 e mais 2 sem análise e use <b>Baixar em ZIP</b> (a opção de ZIP precisa estar ligada nas configurações do dock).</li>
+      <li>Abra o ZIP, pasta <code>imagens/</code>.</li>
+    </ol>
+    <div class="expect">As 2 analisadas têm um <code>.txt</code> de mesmo nome com legenda e tags. As outras 2 não têm <code>.txt</code>, porque nada é inventado. O aviso diz "2 com legenda .txt pareada".</div>
+    <textarea placeholder="Anotações"></textarea>
+  </section>
+
+  <section class="card" data-id="t8">
+    <div class="head"><input type="checkbox" aria-label="Concluído"><h2>8. Resumo da página e cache <span class="tag">modelo mais barato</span></h2></div>
+    <ol>
+      <li>No painel lateral do Nexus (botão direito → <b>Abrir no painel lateral do Chrome</b>), aba <b>Resumir</b>, clique em <b>Resumir página</b>.</li>
+      <li>Resuma de novo a mesma página.</li>
+    </ol>
+    <div class="expect">Resumo em português em menos de 2 s, via <code>groq:openai/gpt-oss-20b</code> (≈ US$ 0,00003). Na 2ª vez, o terminal mostra <code>"cached":true</code>, sem custo.</div>
+    <div class="if">Se o resumo vier do "Modelo local do navegador", a IA embutida do Chrome atendeu primeiro. O servidor só entra quando ela não está disponível.</div>
+    <textarea placeholder="Anotações"></textarea>
+  </section>
+
+  <section class="card" data-id="t9">
+    <div class="head"><input type="checkbox" aria-label="Concluído"><h2>9. Observabilidade no Langfuse</h2></div>
+    <ol>
+      <li>Abra <a href="https://cloud.langfuse.com" target="_blank">cloud.langfuse.com</a> (projeto H-Q-MAS) → Tracing, ambiente <b>development</b>.</li>
+    </ol>
+    <div class="expect">Uma linha por chamada feita nos itens 4, 5 e 8, com modelo, tokens e latência. O texto das páginas e as imagens não aparecem (privacidade). O custo fica vazio até os preços dos modelos Groq serem registrados no Langfuse.</div>
+    <textarea placeholder="Anotações"></textarea>
+  </section>
+</main>
+<script>
+  const KEY = 'nexus-roteiro-v2';
+  let state = {};
+  try { state = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch {}
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch {} };
+  const cards = [...document.querySelectorAll('.card')];
+  const update = () => {
+    const done = cards.filter((c) => c.querySelector('input').checked).length;
+    document.getElementById('count').textContent = `${done}/${cards.length}`;
+    document.getElementById('fill').style.width = `${(done / cards.length) * 100}%`;
+  };
+  for (const card of cards) {
+    const id = card.dataset.id, box = card.querySelector('input'), notes = card.querySelector('textarea');
+    box.checked = Boolean(state[id]?.done);
+    notes.value = state[id]?.notes || '';
+    card.classList.toggle('done', box.checked);
+    box.addEventListener('change', () => { state[id] = { ...state[id], done: box.checked }; card.classList.toggle('done', box.checked); save(); update(); });
+    notes.addEventListener('input', () => { state[id] = { ...state[id], notes: notes.value }; save(); });
+  }
+  update();
+</script>
+</body>
+</html>

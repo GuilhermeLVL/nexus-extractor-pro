@@ -36,6 +36,7 @@ const LightboxLazyLoading: React.FC = () => (
   </div>
 );
 import { extractDominantColorsFromSrc } from '../utils/forensicsAndProcessing';
+import { displayTitleOf } from '../utils/mediaTitle';
 
 interface LightboxModalProps {
   item: MediaItem | null;
@@ -560,8 +561,8 @@ export const LightboxModal: React.FC<LightboxModalProps> = ({
         </div>
 
         {/* Center: Clean Title / Context */}
-        <div className="hidden sm:flex items-center gap-2 max-w-md truncate text-xs text-zinc-400 font-medium">
-          <span className="truncate text-zinc-200 font-medium">{item.title || item.alt || 'Mídia sem título'}</span>
+        <div className="hidden sm:flex items-center gap-2 min-w-0 flex-1 justify-center text-xs text-zinc-400 font-medium">
+          <span className="truncate text-zinc-200 font-medium" title={displayTitleOf(item)}>{displayTitleOf(item)}</span>
           {item.sourceDomain && (
             <span className="text-zinc-500 font-mono text-xs shrink-0">• {item.sourceDomain}</span>
           )}

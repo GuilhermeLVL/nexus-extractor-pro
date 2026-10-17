@@ -142,7 +142,8 @@ async function main() {
       return { id: -1, url: opts.url };
     };
   });
-  await panel.getByRole('button', { name: 'Buscar na web', exact: true }).click();
+  // O botao se chama "Buscar em todos (N)" desde c0b8a4f (antes "Buscar na web")
+  await panel.getByRole('button', { name: /^Buscar em todos/ }).click();
   await page.waitForTimeout(1500);
   details.openedTabs = await sw.evaluate(() => self.__nexusCreatedTabs);
   const opened = [];

@@ -228,6 +228,10 @@ export interface RawScrapedComment {
   timestamp?: string;
   upvotes?: number;
   platform?: string;
+  /** Comentario ao qual este responde (arvore, RF-SRC-03); ausente = primeiro nivel. */
+  parentId?: string;
+  /** Profundidade na discussao (0 = primeiro nivel). */
+  depth?: number;
 }
 
 export interface ScrapedSourceData {
@@ -302,10 +306,13 @@ export type DossierDataOrigin = 'page-context' | 'scraped-source' | 'wikipedia' 
 
 export interface NexusOriginDossier {
   success?: boolean;
-  /** true somente quando o Gemini respondeu de fato. */
+  /** true somente quando o modelo (Gemini ou Ollama) respondeu de fato. */
   aiUsed?: boolean;
   aiModel?: string;
   aiError?: string;
+  /** Primeira etapa: so evidencias; a inferencia de IA vem numa segunda chamada. */
+  aiPending?: boolean;
+  aiPendingModel?: string;
   source?: string;
   latencyMs?: number;
   entityName: string;

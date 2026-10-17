@@ -18,6 +18,22 @@ export type VisionResult = {
  * Inicializa e retorna a instância do worker. 
  * Em Vite/Webpack, usamos a sintaxe especial de importação de Worker.
  */
+// O modelo de remocao de fundo (BEN2) ocupa centenas de MB: o worker e encerrado apos
+// inatividade para devolver a memoria (antes ficava vivo ate fechar o painel).
+const VISION_IDLE_MS = 60_000;
+let idleTimer: ReturnType<typeof setTimeout> | null = null;
+let activeTasks = 0;
+
+function scheduleIdleStop() {
+    if (idleTimer) clearTimeout(idleTimer);
+    idleTimer = setTimeout(() => {
+        if (activeTasks === 0 && visionWorker) {
+            visionWorker.terminate();
+            visionWorker = null;
+        }
+    }, VISION_IDLE_MS);
+}
+
 function getWorker(): Worker {
     if (!visionWorker) {
         // Assume Vite syntax. Adjust for standard Webpack if necessary
@@ -41,6 +57,11 @@ export async function removeBackground(
     return new Promise((resolve, reject) => {
         const worker = getWorker();
         const taskId = ++currentId;
+        activeTasks++;
+        const finish = () => {
+            activeTasks = Math.max(0, activeTasks - 1);
+            scheduleIdleStop();
+        };
 
         // Listener temporário para esta tarefa específica
         const handleMessage = (e: MessageEvent) => {
@@ -55,9 +76,11 @@ export async function removeBackground(
                 }
             } else if (data.status === 'complete') {
                 worker.removeEventListener('message', handleMessage);
+                finish();
                 resolve(data.result);
             } else if (data.status === 'error') {
                 worker.removeEventListener('message', handleMessage);
+                finish();
                 reject(new Error(data.error));
             }
         };

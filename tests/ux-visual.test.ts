@@ -54,8 +54,6 @@ const EXTENSION_COMPONENTS = [
   'src/components/LightboxModal.tsx',
   'src/components/UniversalVideoController.tsx',
   'src/components/DevToolsPanel.tsx',
-  'src/components/ArtStudioModal.tsx',
-  'src/components/ArtConverterModal.tsx',
   'src/components/AssetTreatmentsModal.tsx',
   'src/components/KnowledgeQuotesModal.tsx',
   'src/components/ThemeSetting.tsx',

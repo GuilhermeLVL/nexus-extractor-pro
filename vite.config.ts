@@ -72,6 +72,11 @@ export default defineConfig(() => {
         '@': path.resolve(__dirname, '.'),
       },
     },
+    // Workers (visao, transcricao) usam import() dinamico de @huggingface/transformers;
+    // o formato padrao 'iife' nao suporta code-splitting e quebrava `npm run build`.
+    worker: {
+      format: 'es' as const,
+    },
     build: {
       rollupOptions: {
         output: {

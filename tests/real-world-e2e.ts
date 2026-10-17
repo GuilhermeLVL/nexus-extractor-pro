@@ -32,7 +32,7 @@ async function runRealWorldTest() {
     throw new Error(`Falha ao carregar site publico: status ${response.status}`);
   }
 
-  const rawHtml = await response.text();
+  const rawHtml: string = await response.text();
   console.log(`  [OK] HTML recebido com sucesso (${(rawHtml.length / 1024).toFixed(1)} KB)`);
 
   // [2/5] Extracao e Higienizacao de Conteudo Real
@@ -50,7 +50,7 @@ async function runRealWorldTest() {
     .replace(/<div id="catlinks"[\s\S]*?<\/div>/gi, '');
 
   // 3. Extrair paragrafos reais (<p ...>...</p>)
-  const pMatches = cleanHtml.match(/<p\b[^>]*>([\s\S]*?)<\/p>/gi) || [];
+  const pMatches: string[] = cleanHtml.match(/<p\b[^>]*>([\s\S]*?)<\/p>/gi) || [];
   const paragraphs: string[] = [];
 
   pMatches.forEach((pTag) => {

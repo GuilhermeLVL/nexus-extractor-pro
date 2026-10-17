@@ -704,6 +704,9 @@
         <button class="scenario-pill" data-view="park">
           <span>▲</span> 6. Quarteirões Fechados
         </button>
+        <button class="scenario-pill" data-view="commerce">
+          <span>🏷</span> 7. Comércio & Compro Ouro
+        </button>
       </nav>
     </header>
 
@@ -751,9 +754,22 @@
           <button class="btn" id="btn-toggle-rotate">
             Giro: ON
           </button>
-          <button class="btn" id="btn-drone-cam">
-            Drone Auto
+          <button class="btn" id="btn-toggle-lights">
+            Luzes Janelas: ON
           </button>
+        </div>
+      </div>
+
+      <!-- Perfis de Desempenho & Otimização Mobile/Desktop -->
+      <div class="glass-card" style="padding: 16px;">
+        <div class="section-header">
+          <span>Perfil de Desempenho</span>
+          <span id="badge-quality" style="color:#fff; font-size: 10px;">EQUILIBRADO</span>
+        </div>
+        <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; margin-top: 10px;">
+          <button class="btn" id="btn-perf-mobile" title="Otimização extrema para celulares e notebooks">⚡ Mobile</button>
+          <button class="btn active-weather" id="btn-perf-balanced" title="60 FPS equilibrado (Padrão recomendado)">⚖️ Normal</button>
+          <button class="btn" id="btn-perf-ultra" title="Fidelidade máxima para PCs potentes">✨ Ultra</button>
         </div>
       </div>
 
@@ -828,13 +844,21 @@
             <strong>Serra do Curral</strong>
             <span>Cordilheira no Horizonte Sul ↗</span>
           </div>
+          <div class="feature-item" style="cursor: pointer;" onclick="document.getElementById('btn-open-tour').click();">
+            <strong>Café Nice & Araújo</strong>
+            <span>Comércio Tradicional de BH ↗</span>
+          </div>
+          <div class="feature-item" style="cursor: pointer;" onclick="document.getElementById('btn-open-tour').click();">
+            <strong>O Homem "Compro Ouro"</strong>
+            <span>Folclore Vivo da Praça 7 ↗</span>
+          </div>
         </div>
       </div>
 
     </div>
 
     <div class="camera-hint">
-      Arraste: orbitar • [1-6]: Marcos de BH • [C]: Caminhar • [T]: Tour Histórico • [Z]: Modo Cinema • [Espaço]: Seed
+      Arraste: orbitar • [1-7]: Marcos de BH • [C]: Caminhar • [T]: Tour Histórico • [Z]: Modo Cinema • [Espaço]: Seed
     </div>
 
     <!-- Rodapé -->
@@ -863,9 +887,10 @@
       speedFactor: 1.0,
       blinkFactor: 1.0,
       autoRotate: true,
-      droneCam: false,
+      windowLights: true,
       currentView: 'general',
       popDensity: 2,
+      performanceProfile: 'balanced', // 'mobile', 'balanced', 'ultra'
       weather: 'clear', // 'clear', 'rain', 'fog', 'storm'
       walkMode: false,
       audioActive: false,
@@ -917,6 +942,10 @@
     controls.target.set(0, 16, 0);
     controls.autoRotate = WORLD_STATE.autoRotate;
     controls.autoRotateSpeed = 0.45;
+
+    window.__WORLD_CAMERA = camera;
+    window.__WORLD_CONTROLS = controls;
+    window.__WORLD_SCENE = scene;
 
     // Iluminação Hierárquica Chiaroscuro
     const ambientLight = new THREE.AmbientLight(0xffffff, 0.44);
@@ -1024,6 +1053,82 @@
       if (marianaClockTexture) marianaClockTexture.needsUpdate = true;
     }
 
+    // Gerador Procedimental de Fachadas Art Déco com Janelas e Pilastras para Torres
+    function createArtDecoTowerFacadeTexture(seedVariant = 0) {
+      const canvas = document.createElement('canvas');
+      canvas.width = 256;
+      canvas.height = 512;
+      const ctx = canvas.getContext('2d');
+
+      // Fundo grafite/concreto escuro brutalista
+      ctx.fillStyle = '#14141e';
+      ctx.fillRect(0, 0, 256, 512);
+
+      // Pilastras verticais Art Déco
+      const numBays = 4;
+      const colW = 256 / numBays;
+
+      for (let b = 0; b <= numBays; b++) {
+        ctx.fillStyle = '#323242';
+        ctx.fillRect(b * colW - 3, 0, 6, 512);
+        ctx.fillStyle = '#f0f0fa';
+        ctx.fillRect(b * colW - 1, 0, 2, 512);
+      }
+
+      // Pavimentos e janelas com iluminação Chiaroscuro
+      const numFloors = 16;
+      const floorH = 512 / numFloors;
+
+      let rSeed = 1337 + seedVariant * 97;
+      function pRng() {
+        rSeed = (rSeed * 9301 + 49297) % 233280;
+        return rSeed / 233280;
+      }
+
+      for (let fl = 0; fl < numFloors; fl++) {
+        const y = fl * floorH;
+
+        // Cornija / Friso horizontal de concreto entre pavimentos
+        ctx.fillStyle = '#222230';
+        ctx.fillRect(0, y, 256, 4);
+        ctx.fillStyle = '#5a5a6c';
+        ctx.fillRect(0, y + 4, 256, 2);
+
+        for (let bi = 0; bi < numBays; bi++) {
+          const x = bi * colW + 8;
+          const winW = colW - 16;
+          const winH = floorH - 12;
+
+          // Moldura escura da janela
+          ctx.fillStyle = '#0a0a14';
+          ctx.fillRect(x, y + 8, winW, winH);
+
+          // Peitoril em cantaria branca
+          ctx.fillStyle = '#e8e8f2';
+          ctx.fillRect(x - 1, y + 8 + winH - 2, winW + 2, 3);
+
+          // Vidro com variação de iluminação Chiaroscuro
+          const isLit = pRng() > 0.45;
+          if (isLit) {
+            ctx.fillStyle = pRng() > 0.6 ? '#ffffff' : '#b0b0c2';
+            ctx.fillRect(x + 2, y + 10, winW - 4, winH - 6);
+            // Esquadria / Mullion vertical central
+            ctx.fillStyle = '#181824';
+            ctx.fillRect(x + Math.floor(winW / 2) - 1, y + 10, 2, winH - 6);
+          } else {
+            ctx.fillStyle = '#06060c';
+            ctx.fillRect(x + 2, y + 10, winW - 4, winH - 6);
+          }
+        }
+      }
+
+      const tex = new THREE.CanvasTexture(canvas);
+      tex.wrapS = THREE.RepeatWrapping;
+      tex.wrapT = THREE.RepeatWrapping;
+      tex.minFilter = THREE.LinearMipmapLinearFilter;
+      return tex;
+    }
+
     // Cache Global de Materiais Monocromáticos Puros (Praça Sete BH)
     const Mat = {
       whiteBrutal: new THREE.MeshStandardMaterial({ color: PALETTE.facadeWhite, roughness: 0.35, metalness: 0.1, flatShading: true }),
@@ -1041,6 +1146,11 @@
       ficusCanopy: new THREE.MeshStandardMaterial({ color: 0x181a20, roughness: 0.85, metalness: 0.05, flatShading: true }),
       busMetal: new THREE.MeshStandardMaterial({ color: 0x14141e, roughness: 0.3, metalness: 0.6, flatShading: true }),
       marianaClock: new THREE.MeshBasicMaterial({ map: createDynamicMarianaClockTexture() }),
+
+      // FACHADAS ART DÉCO PROCEDIMENTAIS PARA ARRANHA-CÉUS PERIFÉRICOS (LOD OTIMIZADO)
+      facadeTex1: new THREE.MeshStandardMaterial({ map: createArtDecoTowerFacadeTexture(1), roughness: 0.48, metalness: 0.12 }),
+      facadeTex2: new THREE.MeshStandardMaterial({ map: createArtDecoTowerFacadeTexture(2), roughness: 0.48, metalness: 0.12 }),
+      facadeTex3: new THREE.MeshStandardMaterial({ map: createArtDecoTowerFacadeTexture(3), roughness: 0.48, metalness: 0.12 }),
 
       // JANELAS MONOCROMÁTICAS PURAS (BRANCO ACESO E GRAFITE APAGADO)
       windowLitPure: new THREE.MeshBasicMaterial({ color: PALETTE.windowLitWhite }),
@@ -1324,6 +1434,54 @@
         if (rainSystem) { rainSystem.mesh.visible = true; rainSystem.mat.opacity = 0.75; }
         if (rainGain && audioCtx) rainGain.gain.setValueAtTime(0.12, audioCtx.currentTime);
       }
+    }
+
+    // ----------------------------------------------------
+    // SISTEMA DE PERFIS DE DESEMPENHO (MOBILE / EQUILIBRADO / ULTRA)
+    // ----------------------------------------------------
+    function setPerformanceProfile(profile) {
+      WORLD_STATE.performanceProfile = profile;
+
+      ['mobile', 'balanced', 'ultra'].forEach(p => {
+        const btn = document.getElementById(`btn-perf-${p}`);
+        if (btn) btn.classList.toggle('active-weather', p === profile);
+      });
+
+      const badge = document.getElementById('badge-quality');
+      if (profile === 'mobile') {
+        if (badge) badge.textContent = 'MOBILE ⚡';
+        renderer.setPixelRatio(1.0);
+        renderer.shadowMap.enabled = false;
+        scene.traverse(obj => {
+          if (obj.isMesh) {
+            obj.castShadow = false;
+            obj.receiveShadow = false;
+          }
+        });
+      } else if (profile === 'balanced') {
+        if (badge) badge.textContent = 'EQUILIBRADO ⚖️';
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.25));
+        renderer.shadowMap.enabled = true;
+        renderer.shadowMap.type = THREE.PCFShadowMap;
+        scene.traverse(obj => {
+          if (obj.isMesh && obj.geometry && obj.geometry.type !== 'PlaneGeometry') {
+            obj.castShadow = true;
+            obj.receiveShadow = true;
+          }
+        });
+      } else if (profile === 'ultra') {
+        if (badge) badge.textContent = 'ULTRA ✨';
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.75));
+        renderer.shadowMap.enabled = true;
+        renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+        scene.traverse(obj => {
+          if (obj.isMesh) {
+            obj.castShadow = true;
+            obj.receiveShadow = true;
+          }
+        });
+      }
+      renderer.shadowMap.needsUpdate = true;
     }
 
     // ----------------------------------------------------
@@ -1713,6 +1871,7 @@
     }
 
     // ----------------------------------------------------
+    // ----------------------------------------------------
     // 3. CINE THEATRO BRASIL VALLOUREC (ART DÉCO 1932)
     // ----------------------------------------------------
     function createCineTheatroBrasil() {
@@ -1755,6 +1914,63 @@
       marqueeSign.position.set(0, 5.8, -bD / 2 - 3.8);
       group.add(marqueeSign);
 
+      // Foyer Envidraçado, Portas Art Déco e Cafeteria do Theatro no Térreo (-Z)
+      const foyerW = bW * 0.78;
+      const foyerH = 4.8;
+      const foyerGlass = new THREE.Mesh(new THREE.PlaneGeometry(foyerW, foyerH), Mat.glassFrosted);
+      foyerGlass.position.set(0, foyerH / 2, -bD / 2 - 0.05);
+      group.add(foyerGlass);
+
+      // Portas de Ferro Forjado e Divisórias Art Déco
+      for (let d = -2; d <= 2; d++) {
+        const doorFrame = makeHybrid(new THREE.BoxGeometry(2.4, 3.8, 0.2), Mat.charcoalBrutal, Mat.wireWhite);
+        doorFrame.position.set(d * 3.4, 1.9, -bD / 2 - 0.15);
+        group.add(doorFrame);
+      }
+
+      // Cartazes Iluminados de Espetáculo no Térreo
+      const makePoster = (title, sub, x) => {
+        const pCanvas = document.createElement('canvas');
+        pCanvas.width = 256; pCanvas.height = 384;
+        const pCtx = pCanvas.getContext('2d');
+        pCtx.fillStyle = '#06060c';
+        pCtx.fillRect(0, 0, 256, 384);
+        pCtx.strokeStyle = '#ffffff';
+        pCtx.lineWidth = 6;
+        pCtx.strokeRect(8, 8, 240, 368);
+        pCtx.fillStyle = '#ffffff';
+        pCtx.font = 'bold 22px "Cinzel", serif';
+        pCtx.textAlign = 'center';
+        pCtx.fillText('CINE THEATRO', 128, 60);
+        pCtx.font = '14px "JetBrains Mono", monospace';
+        pCtx.fillText('TEMPORADA OFICIAL', 128, 90);
+        pCtx.font = 'bold 20px "Cinzel", serif';
+        pCtx.fillText(title, 128, 190);
+        pCtx.font = '13px "JetBrains Mono", monospace';
+        pCtx.fillText(sub, 128, 230);
+        pCtx.strokeRect(30, 280, 196, 50);
+        pCtx.fillText('BILHETERIA', 128, 312);
+        const pTex = new THREE.CanvasTexture(pCanvas);
+        const pMesh = new THREE.Mesh(new THREE.PlaneGeometry(1.6, 2.4), new THREE.MeshBasicMaterial({ map: pTex }));
+        pMesh.position.set(x, 2.5, -bD / 2 - 0.3);
+        return pMesh;
+      };
+
+      group.add(makePoster('FILARMÔNICA', 'ORQUESTRA DE MINAS', -bW * 0.38));
+      group.add(makePoster('GRANDE TEATRO', 'ESPETÁCULO NOTURNO', bW * 0.38));
+
+      // Cafeteria do Theatro no Flanco Esquerdo
+      const cafeToldo = makeHybrid(new THREE.BoxGeometry(6.5, 0.2, 2.2), Mat.whiteBrutal, Mat.wireWhite);
+      cafeToldo.position.set(-bW * 0.36, 4.4, -bD / 2 - 2.2);
+      cafeToldo.rotation.x = 0.15;
+      group.add(cafeToldo);
+
+      [-bW * 0.42, -bW * 0.30].forEach(cx => {
+        const table = makeHybrid(new THREE.CylinderGeometry(0.65, 0.55, 0.75, 6), Mat.silverBrutal, Mat.wireWhite);
+        table.position.set(cx, 0.375, -bD / 2 - 2.4);
+        group.add(table);
+      });
+
       // Corpo Art Déco com Frisos Verticais Escalonados (Pó de Pedra)
       const towerH = bH - baseH;
       const tower = makeHybrid(new THREE.BoxGeometry(bW * 0.92, towerH, bD * 0.92), Mat.midGreyBrutal, Mat.wireWhite);
@@ -1766,6 +1982,29 @@
         const fin = makeHybrid(new THREE.BoxGeometry(0.35, towerH, 0.6), Mat.whiteBrutal, Mat.wireWhite);
         fin.position.set(f * (bW * 0.1), baseH + towerH / 2, -bD * 0.46 - 0.3);
         group.add(fin);
+      }
+
+      // Janelas Art Déco nos Vãos Entre os Frisos Verticais
+      for (let fl = 1; fl <= 8; fl++) {
+        const wy = baseH + fl * 3.8;
+        for (let b = -4; b < 4; b++) {
+          const wx = (b + 0.5) * (bW * 0.1);
+          const isLit = (fl + b) % 2 === 0;
+          const paneMat = isLit ? Mat.windowLitPure : Mat.windowDark;
+          const pane = new THREE.Mesh(new THREE.PlaneGeometry(1.6, 2.4), paneMat);
+          pane.position.set(wx, wy, -bD * 0.46 - 0.05);
+          group.add(pane);
+
+          if (isLit && (fl * b) % 3 === 0) {
+            blinkingWindows.push({
+              mesh: pane,
+              litMat: Mat.windowLitPure,
+              darkMat: Mat.windowDark,
+              phase: fl * 1.8 + b * 2.3,
+              period: 4.8 + (fl % 4) * 1.2
+            });
+          }
+        }
       }
 
       // Coroa Escalonada Ziggurat no Topo
@@ -1791,10 +2030,12 @@
       // Esquina Nordeste: Amazonas com Rio de Janeiro
       group.position.set(40, 0, 38);
 
-      const height = 82; // 25 andares
+      const height = 82; // 25 andares (82m)
       const baseR = 16;
+      const numFloors = 24;
+      const floorH = (height - 6.5) / numFloors;
 
-      // Torre Triangular com Curvas Orgânicas e Extremidades Arredondadas (Niemeyer)
+      // 1. FORMA DA TORRE (TRIANGULAR COM VÉRTICES ARREDONDADOS - TRAÇO DE NIEMEYER)
       const towerShape = new THREE.Shape();
       towerShape.moveTo(-baseR, -baseR * 0.6);
       towerShape.quadraticCurveTo(0, -baseR * 0.85, baseR, -baseR * 0.6);
@@ -1802,32 +2043,182 @@
       towerShape.quadraticCurveTo(0, baseR * 0.65, -baseR * 0.6, baseR);
       towerShape.quadraticCurveTo(-baseR * 0.85, 0, -baseR, -baseR * 0.6);
 
-      const extrudeSettings = { depth: height, bevelEnabled: true, bevelSegments: 3, steps: 1, bevelSize: 0.8, bevelThickness: 0.8 };
-      const towerGeo = new THREE.ExtrudeGeometry(towerShape, extrudeSettings);
-      towerGeo.rotateX(-Math.PI / 2);
+      const perimeterPoints = towerShape.getPoints(18);
 
-      const p7Tower = makeHybrid(towerGeo, Mat.midGreyBrutal, Mat.wireWhite);
-      group.add(p7Tower);
+      // 2. CORPO ESTRUTURAL DA TORRE COM PISOS E FAIXAS CONTÍNUAS DE VIDRO
+      const coreShape = new THREE.Shape();
+      const cR = baseR * 0.94;
+      coreShape.moveTo(-cR, -cR * 0.6);
+      coreShape.quadraticCurveTo(0, -cR * 0.85, cR, -cR * 0.6);
+      coreShape.quadraticCurveTo(cR * 0.85, 0, cR * 0.6, cR);
+      coreShape.quadraticCurveTo(0, cR * 0.65, -cR * 0.6, cR);
+      coreShape.quadraticCurveTo(-cR * 0.85, 0, -cR, -cR * 0.6);
 
-      // Grelhas Horizontais de Brise-Soleil de Concreto Branco
-      const numBrises = 22;
-      for (let b = 1; b <= numBrises; b++) {
-        const by = (b / (numBrises + 1)) * height;
-        const briseRing = new THREE.Line(
-          new THREE.BufferGeometry().setFromPoints(towerShape.getPoints(36).map(p => new THREE.Vector3(p.x * 1.04, by, -p.y * 1.04))),
+      const coreExtrude = new THREE.ExtrudeGeometry(coreShape, { depth: height - 6.5, bevelEnabled: false });
+      coreExtrude.rotateX(-Math.PI / 2);
+      const innerCore = new THREE.Mesh(coreExtrude, Mat.charcoalBrutal);
+      innerCore.position.y = 6.5;
+      group.add(innerCore);
+
+      // 3. ANDAR POR ANDAR: FAIXAS CONTÍNUAS DE JANELAS CURVAS & BRISES-SOLEIL PROJETADOS
+      for (let fl = 1; fl <= numFloors; fl++) {
+        const floorY = 6.5 + (fl - 1) * floorH;
+
+        // Laje de Concreto Branco em Balanço (Borda Escultural do Andar)
+        const slabGeo = new THREE.Line(
+          new THREE.BufferGeometry().setFromPoints(perimeterPoints.map(p => new THREE.Vector3(p.x * 1.02, floorY, -p.y * 1.02))),
           Mat.wireWhite
         );
-        group.add(briseRing);
+        group.add(slabGeo);
+
+        const slabRingGeo = new THREE.ExtrudeGeometry(towerShape, { depth: 0.38, bevelEnabled: true, bevelSegments: 2, bevelSize: 0.15, bevelThickness: 0.15 });
+        slabRingGeo.rotateX(-Math.PI / 2);
+        const slabMesh = new THREE.Mesh(slabRingGeo, Mat.whiteBrutal);
+        slabMesh.position.y = floorY;
+        group.add(slabMesh);
+
+        // Brise-Soleil Horizontal em balanço intermediário
+        const briseLine = new THREE.Line(
+          new THREE.BufferGeometry().setFromPoints(perimeterPoints.map(p => new THREE.Vector3(p.x * 1.06, floorY + floorH * 0.55, -p.y * 1.06))),
+          Mat.wireWhite
+        );
+        group.add(briseLine);
+
+        // Faixas de Janelas Curvas Envidraçadas ao Redor do Perímetro Niemeyer
+        for (let pt = 0; pt < perimeterPoints.length - 1; pt++) {
+          const p1 = perimeterPoints[pt];
+          const p2 = perimeterPoints[pt + 1];
+          const midX = (p1.x + p2.x) * 0.5 * 0.96;
+          const midZ = (-p1.y - p2.y) * 0.5 * 0.96;
+          const segDx = (p2.x - p1.x);
+          const segDz = (-p2.y + p1.y);
+          const segLen = Math.sqrt(segDx * segDx + segDz * segDz);
+          const angle = Math.atan2(segDz, segDx);
+
+          // Estado da Janela (Acesa Branca, Suave Prata, Apagada Grafite)
+          const isLit = (fl + pt) % 3 !== 0;
+          const paneMat = isLit ? ((fl * pt) % 2 === 0 ? Mat.windowLitPure : Mat.windowLitSoft) : Mat.windowDark;
+
+          const winGeo = new THREE.PlaneGeometry(segLen * 0.92, floorH * 0.72);
+          const winMesh = new THREE.Mesh(winGeo, paneMat);
+          winMesh.position.set(midX, floorY + floorH * 0.48, midZ);
+          winMesh.rotation.y = -angle + Math.PI / 2;
+          group.add(winMesh);
+
+          // Pilastra / Montante Vertical Metálico Art Déco/Modernista
+          if (pt % 3 === 0) {
+            const mullion = new THREE.Mesh(new THREE.BoxGeometry(0.18, floorH * 0.88, 0.35), Mat.charcoalBrutal);
+            mullion.position.set(midX * 1.01, floorY + floorH * 0.5, midZ * 1.01);
+            mullion.rotation.y = -angle + Math.PI / 2;
+            group.add(mullion);
+          }
+
+          // Janelas que pulsam suavemente na noite de BH
+          if (isLit && (fl + pt) % 7 === 0) {
+            blinkingWindows.push({
+              mesh: winMesh,
+              litMat: paneMat,
+              darkMat: Mat.windowDark,
+              phase: fl * 1.4 + pt * 2.2,
+              period: 5.2 + (fl % 3) * 1.5
+            });
+          }
+        }
       }
 
-      // Terraço Panorâmico na Cobertura com Marquise Escultural Sinuosa
-      const roofCanopyGeo = new THREE.CylinderGeometry(baseR * 0.7, baseR * 0.8, 1.2, 16);
+      // 4. HALL TÉRREO MONUMENTAL ENVIDRAÇADO COM PÉ-DIREITO DUPLO (6.5m)
+      const lobbyBase = makeHybrid(new THREE.CylinderGeometry(baseR * 0.88, baseR * 0.92, 6.5, 24), Mat.charcoalBrutal, Mat.wireWhite);
+      lobbyBase.position.set(0, 3.25, 0);
+      group.add(lobbyBase);
+
+      // Paredes de Vidro Curvo do Saguão
+      const lobbyGlass = new THREE.Mesh(
+        new THREE.CylinderGeometry(baseR * 0.9, baseR * 0.9, 5.8, 24, 1, true, -Math.PI * 0.75, Math.PI * 1.2),
+        Mat.glassFrosted
+      );
+      lobbyGlass.position.set(0, 3.2, 0);
+      group.add(lobbyGlass);
+
+      // Balcão de Recepção Iluminado do P7 Criativo (Interior Visível)
+      const recepDesk = makeHybrid(new THREE.BoxGeometry(4.8, 1.1, 1.4), Mat.whiteBrutal, Mat.wireWhite);
+      recepDesk.position.set(-baseR * 0.2, 0.55, -baseR * 0.2);
+      recepDesk.rotation.y = -Math.PI / 4;
+      group.add(recepDesk);
+
+      const recepGlow = new THREE.Mesh(new THREE.PlaneGeometry(4.4, 0.5), Mat.glowWhite);
+      recepGlow.position.set(-baseR * 0.2, 0.65, -baseR * 0.2 - 0.72);
+      recepGlow.rotation.y = -Math.PI / 4;
+      group.add(recepGlow);
+
+      // Catracas Eletrônicas de Segurança (Flanco do Hall)
+      for (let ct = -1; ct <= 1; ct++) {
+        const turnstile = makeHybrid(new THREE.BoxGeometry(0.35, 1.0, 0.85), Mat.silverBrutal, Mat.wireSubtle);
+        turnstile.position.set(-baseR * 0.2 + ct * 1.1, 0.5, -baseR * 0.2 + 2.2);
+        turnstile.rotation.y = -Math.PI / 4;
+        group.add(turnstile);
+      }
+
+      // Marquise Sinuosa de Entrada (Marquise Orgânica Niemeyer)
+      const canopyShape = new THREE.Shape();
+      canopyShape.moveTo(-10, -8);
+      canopyShape.quadraticCurveTo(-4, -14, 4, -10);
+      canopyShape.quadraticCurveTo(8, -6, 6, 0);
+      canopyShape.quadraticCurveTo(0, -2, -10, -8);
+      const canopyGeo = new THREE.ExtrudeGeometry(canopyShape, { depth: 0.35, bevelEnabled: true, bevelSegments: 2, bevelSize: 0.1 });
+      canopyGeo.rotateX(-Math.PI / 2);
+      const lobbyCanopy = makeHybrid(canopyGeo, Mat.whiteBrutal, Mat.wireWhite);
+      lobbyCanopy.position.set(-baseR * 0.45, 4.8, -baseR * 0.45);
+      group.add(lobbyCanopy);
+
+      // Spots de Iluminação Embutidos na Marquise
+      [-6, 0, 4].forEach(sx => {
+        const downlight = new THREE.Mesh(new THREE.CircleGeometry(0.35, 8), Mat.glowWhite);
+        downlight.rotation.x = Math.PI / 2;
+        downlight.position.set(-baseR * 0.45 + sx, 4.75, -baseR * 0.45 - 6);
+        group.add(downlight);
+      });
+
+      // Letreiro Monumental Luminoso "P7 CRIATIVO • HUB DE INOVAÇÃO DE MG"
+      const p7SignCanvas = document.createElement('canvas');
+      p7SignCanvas.width = 512; p7SignCanvas.height = 128;
+      const p7Ctx = p7SignCanvas.getContext('2d');
+      p7Ctx.fillStyle = '#06060c';
+      p7Ctx.fillRect(0, 0, 512, 128);
+      p7Ctx.strokeStyle = '#ffffff';
+      p7Ctx.lineWidth = 4;
+      p7Ctx.strokeRect(6, 6, 500, 116);
+      p7Ctx.fillStyle = '#ffffff';
+      p7Ctx.font = 'bold 36px "JetBrains Mono", monospace';
+      p7Ctx.textAlign = 'center';
+      p7Ctx.fillText('P7 CRIATIVO', 256, 50);
+      p7Ctx.font = 'bold 18px "JetBrains Mono", monospace';
+      p7Ctx.fillStyle = '#cccccc';
+      p7Ctx.fillText('HUB DE ECONOMIA CRIATIVA • MG', 256, 92);
+      const p7SignTex = new THREE.CanvasTexture(p7SignCanvas);
+      const p7SignMesh = new THREE.Mesh(new THREE.PlaneGeometry(8.5, 2.1), new THREE.MeshBasicMaterial({ map: p7SignTex }));
+      p7SignMesh.position.set(-baseR * 0.62, 5.2, -baseR * 0.62);
+      p7SignMesh.rotation.y = -Math.PI / 4;
+      group.add(p7SignMesh);
+
+      // 5. COBERTURA PANORÂMICA & COROAMENTO ESCULTURAL DE NIEMEYER (82m a 90m)
+      const roofCanopyGeo = new THREE.CylinderGeometry(baseR * 0.65, baseR * 0.75, 1.8, 20);
       const canopy = makeHybrid(roofCanopyGeo, Mat.whiteBrutal, Mat.wireWhite);
-      canopy.position.set(0, height + 2.5, 0);
+      canopy.position.set(0, height + 1.2, 0);
       group.add(canopy);
 
-      const beacon = new THREE.Mesh(new THREE.SphereGeometry(0.8, 8, 8), Mat.glowWhite);
-      beacon.position.set(0, height + 4.5, 0);
+      // Pavilhão Panorâmico de Vidro na Cobertura
+      const roofGlass = new THREE.Mesh(new THREE.CylinderGeometry(baseR * 0.58, baseR * 0.58, 2.4, 20), Mat.windowLitPure);
+      roofGlass.position.set(0, height + 2.8, 0);
+      group.add(roofGlass);
+
+      // Mastro Escultural de Telecomunicações & Luz Aeronáutica
+      const spireGeo = new THREE.CylinderGeometry(0.12, 0.45, 9.0, 6);
+      const spireMesh = makeHybrid(spireGeo, Mat.whiteBrutal, Mat.wireWhite);
+      spireMesh.position.set(0, height + 7.5, 0);
+      group.add(spireMesh);
+
+      const beacon = new THREE.Mesh(new THREE.SphereGeometry(0.75, 8, 8), Mat.glowWhite);
+      beacon.position.set(0, height + 12.0, 0);
       group.add(beacon);
 
       return group;
@@ -1905,6 +2296,60 @@
       beacon.position.y = aH + 18;
       group.add(beacon);
 
+      // 4. Pórtico Monumental de Entrada Art Déco na Avenida Afonso Pena (+Z)
+      const portalW = 16;
+      const portalH = 8.5;
+      const portalD = 1.4;
+      const portal = makeHybrid(new THREE.BoxGeometry(portalW, portalH, portalD), Mat.whiteBrutal, Mat.wireWhite);
+      portal.position.set(0, portalH / 2, aD / 2 + portalD / 2);
+      group.add(portal);
+
+      // Friso Escalonado Art Déco sobre o Pórtico
+      const portalFrieze = makeHybrid(new THREE.BoxGeometry(portalW * 0.9, 1.4, portalD * 1.2), Mat.charcoalBrutal, Mat.wireWhite);
+      portalFrieze.position.set(0, portalH + 0.7, aD / 2 + portalD / 2);
+      group.add(portalFrieze);
+
+      // Letreiro em Bronze Art Déco: "EDIFÍCIO ACAIACA • 1947"
+      const acSignCanvas = document.createElement('canvas');
+      acSignCanvas.width = 512; acSignCanvas.height = 64;
+      const acCtx = acSignCanvas.getContext('2d');
+      acCtx.fillStyle = '#06060c';
+      acCtx.fillRect(0, 0, 512, 64);
+      acCtx.strokeStyle = '#ffffff';
+      acCtx.lineWidth = 3;
+      acCtx.strokeRect(4, 4, 504, 56);
+      acCtx.fillStyle = '#ffffff';
+      acCtx.font = 'bold 24px "Cinzel", serif';
+      acCtx.textAlign = 'center';
+      acCtx.textBaseline = 'middle';
+      acCtx.fillText('EDIFÍCIO ACAIACA • 1947', 256, 32);
+      const acSignTex = new THREE.CanvasTexture(acSignCanvas);
+      const acSignMesh = new THREE.Mesh(new THREE.PlaneGeometry(portalW * 0.75, 1.2), new THREE.MeshBasicMaterial({ map: acSignTex }));
+      acSignMesh.position.set(0, portalH + 0.7, aD / 2 + portalD + 0.05);
+      group.add(acSignMesh);
+
+      // Portas Duplas Monumentais de Ferro Fundido com Laticulado Geométrico
+      const doorW = 5.2;
+      const doorH = 4.8;
+      const doorFrame = makeHybrid(new THREE.BoxGeometry(doorW, doorH, 0.4), Mat.charcoalBrutal, Mat.wireWhite);
+      doorFrame.position.set(0, doorH / 2, aD / 2 + portalD + 0.02);
+      group.add(doorFrame);
+
+      const doorGlass = new THREE.Mesh(new THREE.PlaneGeometry(doorW * 0.88, doorH * 0.88), Mat.glassFrosted);
+      doorGlass.position.set(0, doorH / 2, aD / 2 + portalD + 0.22);
+      group.add(doorGlass);
+
+      // Vitrines Comerciais Clássicas da Afonso Pena nos Flancos da Portaria
+      [-portalW * 0.35, portalW * 0.35].forEach(vx => {
+        const vitrine = makeHybrid(new THREE.BoxGeometry(3.6, 3.8, 0.3), Mat.darkGreyBrutal, Mat.wireWhite);
+        vitrine.position.set(vx, 2.2, aD / 2 + portalD + 0.05);
+        group.add(vitrine);
+
+        const vitrineGlass = new THREE.Mesh(new THREE.PlaneGeometry(3.2, 3.4), Mat.windowLitPure);
+        vitrineGlass.position.set(vx, 2.2, aD / 2 + portalD + 0.22);
+        group.add(vitrineGlass);
+      });
+
       // Matriz de Janelas Verticais Chiaroscuro do Acaiaca
       const floors = 24;
       const cols = 7;
@@ -1937,7 +2382,96 @@
       mBody.position.y = mH / 2;
       mariana.add(mBody);
 
-      // Cornija Neoclássica
+      // Arcadas e Galeria Mariana no Térreo (voltado para a Praça Sete, +Z)
+      const galeriaPortal = makeHybrid(new THREE.BoxGeometry(14, 6.5, 1.6), Mat.whiteBrutal, Mat.wireWhite);
+      galeriaPortal.position.set(0, 3.25, 14.8);
+      mariana.add(galeriaPortal);
+
+      // Letreiro da Galeria Mariana
+      const gmCanvas = document.createElement('canvas');
+      gmCanvas.width = 512; gmCanvas.height = 64;
+      const gmCtx = gmCanvas.getContext('2d');
+      gmCtx.fillStyle = '#06060c';
+      gmCtx.fillRect(0, 0, 512, 64);
+      gmCtx.strokeStyle = '#ffffff';
+      gmCtx.lineWidth = 3;
+      gmCtx.strokeRect(4, 4, 504, 56);
+      gmCtx.fillStyle = '#ffffff';
+      gmCtx.font = 'bold 22px "JetBrains Mono", monospace';
+      gmCtx.textAlign = 'center';
+      gmCtx.textBaseline = 'middle';
+      gmCtx.fillText('GALERIA MARIANA • ÓTICAS & JOIAS', 256, 32);
+      const gmTex = new THREE.CanvasTexture(gmCanvas);
+      const gmSign = new THREE.Mesh(new THREE.PlaneGeometry(12, 1.4), new THREE.MeshBasicMaterial({ map: gmTex }));
+      gmSign.position.set(0, 5.5, 15.65);
+      mariana.add(gmSign);
+
+      // Vão de Entrada Iluminado da Galeria (Passagem Pedonal)
+      const galeriaVoid = new THREE.Mesh(new THREE.BoxGeometry(5.0, 4.4, 1.8), Mat.charcoalBrutal);
+      galeriaVoid.position.set(0, 2.2, 14.8);
+      mariana.add(galeriaVoid);
+
+      const galeriaBackGlow = new THREE.Mesh(new THREE.PlaneGeometry(4.6, 4.0), Mat.windowLitPure);
+      galeriaBackGlow.position.set(0, 2.2, 14.1);
+      mariana.add(galeriaBackGlow);
+
+      // Vitrines laterais da Galeria
+      [-4.2, 4.2].forEach(vx => {
+        const vit = new THREE.Mesh(new THREE.PlaneGeometry(2.8, 3.2), Mat.windowLitSoft);
+        vit.position.set(vx, 2.2, 15.65);
+        mariana.add(vit);
+      });
+
+      // Frisos e Cornijas Neoclássicas Intermediárias do Mariana
+      [14, 26, 38].forEach(fy => {
+        const belt = makeHybrid(new THREE.BoxGeometry(28.8, 0.55, 28.8), Mat.whiteBrutal, Mat.wireWhite);
+        belt.position.y = fy;
+        mariana.add(belt);
+      });
+
+      // Pilastras Verticais Clássicas na Fachada do Mariana
+      for (let px = -12; px <= 12; px += 6) {
+        const pil = makeHybrid(new THREE.BoxGeometry(0.7, mH - 7, 0.4), Mat.whiteBrutal, Mat.wireWhite);
+        pil.position.set(px, (mH + 7) / 2, 14.2);
+        mariana.add(pil);
+      }
+
+      // Matriz de Janelas Neoclássicas com Molduras e Peitoris (Fachada Praça Sete)
+      for (let fl = 2; fl <= 8; fl++) {
+        const wy = fl * 4.4 + 1.2;
+        for (let c = -2; c <= 2; c++) {
+          const wx = c * 5.4;
+          // Moldura Externa da Janela
+          const frame = makeHybrid(new THREE.BoxGeometry(2.6, 3.0, 0.22), Mat.charcoalBrutal, Mat.wireWhite);
+          frame.position.set(wx, wy, 14.12);
+          mariana.add(frame);
+
+          // Peitoril Saliente Clássico
+          const sill = makeHybrid(new THREE.BoxGeometry(2.8, 0.22, 0.42), Mat.whiteBrutal, Mat.wireWhite);
+          sill.position.set(wx, wy - 1.5, 14.22);
+          mariana.add(sill);
+
+          // Vidro da Janela (Aceso / Apagado / Piscando)
+          const isLit = (fl + c) % 3 !== 0;
+          const litMat = (fl * c) % 2 === 0 ? Mat.windowLitPure : Mat.windowLitSoft;
+          const winMat = isLit ? litMat : Mat.windowDark;
+          const win = new THREE.Mesh(new THREE.PlaneGeometry(2.2, 2.6), winMat);
+          win.position.set(wx, wy, 14.24);
+          mariana.add(win);
+
+          if (isLit && (fl + c) % 4 === 0) {
+            blinkingWindows.push({
+              mesh: win,
+              litMat: litMat,
+              darkMat: Mat.windowDark,
+              phase: fl * 1.3 + c * 2.1,
+              period: 5.5 + (fl % 3) * 1.8
+            });
+          }
+        }
+      }
+
+      // Cornija Neoclássica Superior
       const cornice = makeHybrid(new THREE.BoxGeometry(30, 1.6, 30), Mat.whiteBrutal, Mat.wireWhite);
       cornice.position.y = mH + 0.8;
       mariana.add(cornice);
@@ -1962,6 +2496,46 @@
       lBody.position.y = lH / 2;
       lavoura.add(lBody);
 
+      // Letreiro Monumental de Metal acima dos Pilotis: "BANCO DA LAVOURA DE MINAS GERAIS"
+      const blCanvas = document.createElement('canvas');
+      blCanvas.width = 512; blCanvas.height = 64;
+      const blCtx = blCanvas.getContext('2d');
+      blCtx.fillStyle = '#06060c';
+      blCtx.fillRect(0, 0, 512, 64);
+      blCtx.strokeStyle = '#ffffff';
+      blCtx.lineWidth = 3;
+      blCtx.strokeRect(4, 4, 504, 56);
+      blCtx.fillStyle = '#ffffff';
+      blCtx.font = 'bold 20px "Cinzel", serif';
+      blCtx.textAlign = 'center';
+      blCtx.textBaseline = 'middle';
+      blCtx.fillText('BANCO DA LAVOURA DE MINAS GERAIS', 256, 32);
+      const blTex = new THREE.CanvasTexture(blCanvas);
+      const blSign = new THREE.Mesh(new THREE.PlaneGeometry(24, 1.5), new THREE.MeshBasicMaterial({ map: blTex }));
+      blSign.position.set(0, 7.2, 14.3);
+      lavoura.add(blSign);
+
+      // Sala de Autoatendimento e Caixas Eletrônicos no recuo sob os pilotis
+      const atmLobby = makeHybrid(new THREE.BoxGeometry(20, 5.0, 3.0), Mat.charcoalBrutal, Mat.wireWhite);
+      atmLobby.position.set(0, 2.5, 11.2);
+      lavoura.add(atmLobby);
+
+      // Fachada de vidro translúcido da agência
+      const atmGlass = new THREE.Mesh(new THREE.PlaneGeometry(19.2, 4.4), Mat.glassFrosted);
+      atmGlass.position.set(0, 2.5, 12.72);
+      lavoura.add(atmGlass);
+
+      // 4 Terminais de Caixas Eletrônicos com telas LED brancas
+      for (let a = -3; a <= 3; a += 2) {
+        const atm = makeHybrid(new THREE.BoxGeometry(1.2, 2.2, 0.8), Mat.darkGreyBrutal, Mat.wireWhite);
+        atm.position.set(a * 2.6, 1.1, 12.0);
+        lavoura.add(atm);
+
+        const screen = new THREE.Mesh(new THREE.PlaneGeometry(0.7, 0.5), Mat.glowWhite);
+        screen.position.set(a * 2.6, 1.5, 12.42);
+        lavoura.add(screen);
+      }
+
       // Pilotis Duplos no Térreo
       for (let p = -10; p <= 10; p += 5) {
         const pil = makeHybrid(new THREE.CylinderGeometry(0.45, 0.55, 6.5, 8), Mat.whiteBrutal, Mat.wireWhite);
@@ -1969,11 +2543,32 @@
         lavoura.add(pil);
       }
 
-      // Janelas em fita horizontal modernista
+      // Janelas em fita horizontal modernista com esquadrias e iluminação alternada
       for (let f = 3; f <= 11; f++) {
-        const ribbon = new THREE.Mesh(new THREE.BoxGeometry(28.2, 1.4, 0.2), Mat.windowLitPure);
-        ribbon.position.set(0, f * 4.2, 14.1);
-        lavoura.add(ribbon);
+        const ribbonY = f * 4.2;
+        // Moldura externa da fita
+        const ribbonFrame = makeHybrid(new THREE.BoxGeometry(28.4, 1.7, 0.28), Mat.charcoalBrutal, Mat.wireWhite);
+        ribbonFrame.position.set(0, ribbonY, 14.14);
+        lavoura.add(ribbonFrame);
+
+        // Subdivisão em módulos de vidro com iluminação dinâmica
+        for (let col = -5; col <= 5; col++) {
+          const isLit = (f + col) % 3 !== 1;
+          const paneMat = isLit ? ((f + col) % 2 === 0 ? Mat.windowLitPure : Mat.windowLitSoft) : Mat.windowDark;
+          const pane = new THREE.Mesh(new THREE.PlaneGeometry(2.3, 1.35), paneMat);
+          pane.position.set(col * 2.5, ribbonY, 14.3);
+          lavoura.add(pane);
+
+          if (isLit && (f + col) % 5 === 0) {
+            blinkingWindows.push({
+              mesh: pane,
+              litMat: Mat.windowLitPure,
+              darkMat: Mat.windowDark,
+              phase: f * 0.9 + col * 1.7,
+              period: 6.0 + (col % 3) * 1.5
+            });
+          }
+        }
       }
 
       group.add(lavoura);
@@ -1987,8 +2582,8 @@
     function createQuarteiroesFechadosBH() {
       const group = new THREE.Group();
 
-      // Bancas de Revista Tradicionais de BH
-      [ [-32, 38], [32, 38], [-32, -38] ].forEach(pos => {
+      // Bancas de Revista Tradicionais de BH (Calçadões Livres de Paredes nos Quarteirões Fechados)
+      [ [-20, 28], [20, -28], [-20, -28] ].forEach(pos => {
         const banca = new THREE.Group();
         banca.position.set(pos[0], 0.22, pos[1]);
 
@@ -2007,8 +2602,8 @@
         group.add(banca);
       });
 
-      // Postos de Engraxates da Praça Sete
-      [ [-42, 32], [42, -32] ].forEach(pos => {
+      // Postos de Engraxates da Praça Sete (Calçadões Pataxó e Krenak Livres de Paredes)
+      [ [18, 28], [-18, 18] ].forEach(pos => {
         const shine = new THREE.Group();
         shine.position.set(pos[0], 0.22, pos[1]);
 
@@ -2023,8 +2618,8 @@
         group.add(shine);
       });
 
-      // Mesinhas de Café de Rua e Guarda-Sóis
-      [ [-48, 52], [-42, 58], [48, 52], [42, 58] ].forEach(pos => {
+      // Mesinhas de Café de Rua e Guarda-Sóis (Passeio Aberto dos Quarteirões Fechados)
+      [ [18, 35], [18, 38], [-18, 35], [-18, 38] ].forEach(pos => {
         const cafe = new THREE.Group();
         cafe.position.set(pos[0], 0.22, pos[1]);
 
@@ -2132,28 +2727,791 @@
     }
 
     // ----------------------------------------------------
-    // 7.1. SISTEMA MOVE / BRT METROPOLITANO DE BH (ARTICULADO)
+    // 7.4. COMÉRCIO HISTÓRICO & LOJAS FAMOSAS DA PRAÇA SETE (19 LOJAS CLÁSSICAS DE BH)
     // ----------------------------------------------------
+    function createBHHistoricCommerce() {
+      const group = new THREE.Group();
+
+      function makeStoreSignTexture(title, sub, icon = '') {
+        const c = document.createElement('canvas');
+        c.width = 512; c.height = 128;
+        const ctx = c.getContext('2d');
+        ctx.fillStyle = '#06060c';
+        ctx.fillRect(0, 0, 512, 128);
+        ctx.strokeStyle = '#ffffff';
+        ctx.lineWidth = 4;
+        ctx.strokeRect(6, 6, 500, 116);
+        ctx.fillStyle = '#ffffff';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.font = 'bold 32px "Cinzel", serif';
+        ctx.fillText(title, 256, 42);
+        ctx.font = 'bold 17px "JetBrains Mono", monospace';
+        ctx.fillStyle = '#cccccc';
+        ctx.fillText(sub, 256, 86);
+        if (icon) {
+          ctx.font = 'bold 30px monospace';
+          ctx.fillStyle = '#ffffff';
+          ctx.fillText(icon, 44, 42);
+          ctx.fillText(icon, 468, 42);
+        }
+        const tex = new THREE.CanvasTexture(c);
+        tex.minFilter = THREE.LinearFilter;
+        return tex;
+      }
+
+      function buildHistoricStore(cfg) {
+        const store = new THREE.Group();
+        store.position.set(cfg.x, 0.22, cfg.z);
+        store.rotation.y = cfg.rotY || 0;
+
+        const w = cfg.width || 9.5;
+        const h = cfg.height || 5.2;
+        const d = cfg.depth || 4.6;
+
+        const bodyMat = cfg.bodyMat || Mat.charcoalBrutal;
+        const body = makeHybrid(new THREE.BoxGeometry(w, h, d), bodyMat, Mat.wireWhite);
+        body.position.set(0, h / 2, 0);
+        store.add(body);
+
+        const cornice = makeHybrid(new THREE.BoxGeometry(w * 1.06, 0.65, d * 1.06), Mat.silverBrutal, Mat.wireWhite);
+        cornice.position.set(0, h + 0.32, 0);
+        store.add(cornice);
+
+        const parapet = makeHybrid(new THREE.BoxGeometry(w * 0.95, 0.85, 0.3), Mat.whiteBrutal, Mat.wireWhite);
+        parapet.position.set(0, h + 1.05, -d / 2);
+        store.add(parapet);
+
+        const signTex = makeStoreSignTexture(cfg.name, cfg.sub, cfg.icon || '★');
+        const signMesh = new THREE.Mesh(new THREE.PlaneGeometry(w * 0.92, 1.8), new THREE.MeshBasicMaterial({ map: signTex }));
+        signMesh.position.set(0, h + 1.05, -d / 2 - 0.18);
+        store.add(signMesh);
+
+        const glassW = w * 0.85;
+        const glassH = h * 0.62;
+        const glass = new THREE.Mesh(new THREE.PlaneGeometry(glassW, glassH), Mat.windowLitPure);
+        glass.position.set(0, glassH / 2 + 0.35, -d / 2 - 0.08);
+        store.add(glass);
+
+        const frame = makeHybrid(new THREE.BoxGeometry(glassW + 0.4, glassH + 0.4, 0.25), Mat.darkGreyBrutal, Mat.wireWhite);
+        frame.position.set(0, glassH / 2 + 0.35, -d / 2 - 0.12);
+        store.add(frame);
+
+        [-w / 2 + 0.3, w / 2 - 0.3].forEach(px => {
+          const col = makeHybrid(new THREE.BoxGeometry(0.65, h, 0.65), Mat.whiteBrutal, Mat.wireWhite);
+          col.position.set(px, h / 2, -d / 2 - 0.05);
+          store.add(col);
+        });
+
+        if (cfg.hasAwning) {
+          const awning = new THREE.Group();
+          awning.position.set(0, h - 0.4, -d / 2 - 1.2);
+          awning.rotation.x = 0.24;
+
+          const awningBase = makeHybrid(new THREE.BoxGeometry(w * 1.02, 0.18, 2.4), Mat.whiteBrutal, Mat.wireWhite);
+          awning.add(awningBase);
+
+          if (cfg.stripedAwning) {
+            for (let s = -4; s <= 4; s += 2) {
+              const stripe = new THREE.Mesh(new THREE.BoxGeometry(0.85, 0.2, 2.42), Mat.charcoalBrutal);
+              stripe.position.set(s * 1.05, 0, 0);
+              awning.add(stripe);
+            }
+          }
+          store.add(awning);
+        }
+
+        if (cfg.type === 'gold') {
+          const counter = makeHybrid(new THREE.BoxGeometry(w * 0.72, 1.1, 1.2), Mat.charcoalBrutal, Mat.wireWhite);
+          counter.position.set(0, 0.55, -d / 2 - 0.65);
+          store.add(counter);
+
+          const secGlass = new THREE.Mesh(new THREE.PlaneGeometry(w * 0.68, 1.4), Mat.glassFrosted);
+          secGlass.position.set(0, 1.8, -d / 2 - 0.65);
+          store.add(secGlass);
+
+          const scaleGroup = new THREE.Group();
+          scaleGroup.position.set(-w * 0.2, 1.12, -d / 2 - 0.65);
+          const stem = makeHybrid(new THREE.CylinderGeometry(0.04, 0.08, 0.6, 6), Mat.whiteBrutal, Mat.wireSubtle);
+          stem.position.y = 0.3;
+          scaleGroup.add(stem);
+          const beam = makeHybrid(new THREE.BoxGeometry(0.65, 0.04, 0.04), Mat.silverBrutal, Mat.wireWhite);
+          beam.position.y = 0.58;
+          scaleGroup.add(beam);
+          [-0.28, 0.28].forEach(px => {
+            const pan = makeHybrid(new THREE.CylinderGeometry(0.12, 0.06, 0.05, 8), Mat.whiteBrutal, Mat.wireWhite);
+            pan.position.set(px, 0.38, 0);
+            scaleGroup.add(pan);
+          });
+          store.add(scaleGroup);
+
+          const jewelryCase = makeHybrid(new THREE.BoxGeometry(2.6, 0.9, 0.8), Mat.silverBrutal, Mat.wireWhite);
+          jewelryCase.position.set(w * 0.18, 1.12, -d / 2 - 0.65);
+          const caseGlass = new THREE.Mesh(new THREE.BoxGeometry(2.5, 0.3, 0.75), Mat.windowLitPure);
+          caseGlass.position.set(w * 0.18, 1.45, -d / 2 - 0.65);
+          store.add(jewelryCase, caseGlass);
+
+          const deskSign = new THREE.Mesh(new THREE.BoxGeometry(3.0, 0.35, 0.1), Mat.glowWhite);
+          deskSign.position.set(0, 0.85, -d / 2 - 1.28);
+          store.add(deskSign);
+        } else if (cfg.type === 'cafe') {
+          const counter = makeHybrid(new THREE.BoxGeometry(w * 0.75, 1.05, 1.1), Mat.charcoalBrutal, Mat.wireWhite);
+          counter.position.set(0, 0.525, -d / 2 - 0.6);
+          store.add(counter);
+
+          const espresso = makeHybrid(new THREE.BoxGeometry(1.6, 0.85, 0.7), Mat.silverBrutal, Mat.wireWhite);
+          espresso.position.set(-w * 0.22, 1.5, -d / 2 - 0.6);
+          store.add(espresso);
+
+          for (let b = -2; b <= 2; b++) {
+            const stool = new THREE.Group();
+            stool.position.set(b * 1.6, 0, -d / 2 - 1.8);
+            const leg = makeHybrid(new THREE.CylinderGeometry(0.06, 0.1, 0.72, 6), Mat.whiteBrutal, Mat.wireSubtle);
+            leg.position.y = 0.36;
+            stool.add(leg);
+            const seat = makeHybrid(new THREE.CylinderGeometry(0.35, 0.35, 0.12, 12), Mat.charcoalBrutal, Mat.wireWhite);
+            seat.position.y = 0.78;
+            stool.add(seat);
+            store.add(stool);
+          }
+
+          [-w * 0.3, w * 0.3].forEach(tx => {
+            const table = new THREE.Group();
+            table.position.set(tx, 0, -d / 2 - 3.2);
+            const tTop = makeHybrid(new THREE.CylinderGeometry(0.65, 0.6, 0.78, 8), Mat.whiteBrutal, Mat.wireWhite);
+            tTop.position.y = 0.39;
+            table.add(tTop);
+            const cup = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.05, 0.15, 6), Mat.glassFrosted);
+            cup.position.set(0.12, 0.86, 0.08);
+            table.add(cup);
+            store.add(table);
+          });
+        } else if (cfg.type === 'bakery') {
+          const counter = makeHybrid(new THREE.BoxGeometry(w * 0.75, 1.05, 1.1), Mat.silverBrutal, Mat.wireWhite);
+          counter.position.set(0, 0.525, -d / 2 - 0.5);
+          store.add(counter);
+
+          const estufa = makeHybrid(new THREE.BoxGeometry(2.2, 0.85, 0.7), Mat.charcoalBrutal, Mat.wireWhite);
+          estufa.position.set(-1.6, 1.48, -d / 2 - 0.5);
+          const estufaGlass = new THREE.Mesh(new THREE.BoxGeometry(2.1, 0.75, 0.65), Mat.windowLitPure);
+          estufa.add(estufaGlass);
+          store.add(estufa);
+        } else if (cfg.type === 'bar') {
+          [-2.2, 2.2].forEach(bx => {
+            const table = new THREE.Group();
+            table.position.set(bx, 0, -d / 2 - 2.8);
+            const top = makeHybrid(new THREE.BoxGeometry(1.1, 0.08, 1.1), Mat.silverBrutal, Mat.wireWhite);
+            top.position.y = 0.76;
+            table.add(top);
+            const leg = makeHybrid(new THREE.CylinderGeometry(0.06, 0.1, 0.74, 4), Mat.charcoalBrutal, Mat.wireSubtle);
+            leg.position.y = 0.37;
+            table.add(leg);
+            store.add(table);
+          });
+        }
+        return store;
+      }
+
+      // LOJAS POSICIONADAS PROFUNDAMENTE DENTRO DOS CALÇADÕES DOS QUARTEIRÕES FECHADOS (|X| >= 28, |Z| >= 26)
+      // TOTALMENTE FORA DAS RUAS (AFONSO PENA |X| <= 17, AMAZONAS |Z| <= 14) E LIVRES DAS FAIXAS DE PEDESTRES
+      const avenueStoresConfig = [
+        // QUARTEIRÃO PATAXÓ (Leste, Z > 0): X = 28.0 (11m longe da Afonso Pena), Z >= 26 (12m longe da Amazonas)
+        { name: 'COMPRO OURO • JOIAS BH', sub: 'PAGO NA HORA • PLATINA • CAUTELAS CAIXA', icon: '💎', x: 28.0, z: 26.0, rotY: Math.PI / 2, width: 9.0, height: 5.2, depth: 4.6, hasAwning: true, stripedAwning: true, type: 'gold', bodyMat: Mat.charcoalBrutal },
+        { name: 'CAFÉ NICE • 1939', sub: 'O CORAÇÃO POLÍTICO DE BH', icon: '☕', x: 28.0, z: 38.0, rotY: Math.PI / 2, width: 9.5, height: 5.2, depth: 4.6, hasAwning: true, stripedAwning: true, type: 'cafe', bodyMat: Mat.midGreyBrutal },
+        { name: 'BOTECO DA PRAÇA • 1951', sub: 'TIRA-GOSTOS • TORRESMO & CHOPP', icon: '🍺', x: 28.0, z: 50.0, rotY: Math.PI / 2, width: 9.5, height: 5.2, depth: 4.6, hasAwning: true, stripedAwning: true, type: 'bar', bodyMat: Mat.midGreyBrutal },
+
+        // QUARTEIRÃO KRENAK (Oeste, Z > 0): X = -28.0, Z >= 26
+        { name: 'CASA DO PÃO DE QUEIJO', sub: 'PASTELARIA CENTRAL & CALDO DE CANA', icon: '🥐', x: -28.0, z: 26.0, rotY: -Math.PI / 2, width: 9.5, height: 5.2, depth: 4.6, hasAwning: true, stripedAwning: true, type: 'bakery', bodyMat: Mat.darkGreyBrutal },
+        { name: 'DISCOS & VINIL VINTAGE', sub: 'CLÁSSICOS DO CLUBE DA ESQUINA', icon: '🎵', x: -28.0, z: 38.0, rotY: -Math.PI / 2, width: 9.5, height: 5.2, depth: 4.6, hasAwning: false, type: 'records', bodyMat: Mat.charcoalBrutal },
+
+        // QUARTEIRÃO XACRIABÁ (Oeste, Z < 0): X = -28.0, Z <= -26
+        { name: 'BARBEARIA REAL • 1942', sub: 'CORTE CLÁSSICO • NAVALHA & TOALHA', icon: '💈', x: -28.0, z: -28.0, rotY: -Math.PI / 2, width: 9.5, height: 5.2, depth: 4.6, hasAwning: true, stripedAwning: false, type: 'barber', bodyMat: Mat.midGreyBrutal },
+        { name: 'LIVRARIA TRADICIONAL', sub: 'EDIÇÕES HISTÓRICAS & RARAS', icon: '📖', x: -28.0, z: -40.0, rotY: -Math.PI / 2, width: 9.5, height: 5.2, depth: 4.6, hasAwning: true, stripedAwning: false, type: 'books', bodyMat: Mat.darkGreyBrutal },
+
+        // QUARTEIRÃO MAXAKALI (Leste, Z < 0): X = 28.0, Z <= -26
+        { name: 'EMPÓRIO DE MINAS', sub: 'QUEIJOS DA CANASTRA & CACHAÇAS', icon: '🧀', x: 28.0, z: -28.0, rotY: Math.PI / 2, width: 9.5, height: 5.2, depth: 4.6, hasAwning: true, stripedAwning: true, type: 'emporium', bodyMat: Mat.midGreyBrutal },
+        { name: 'SAPATARIA & COUROS', sub: 'CALÇADOS ARTESANAIS MINEIROS', icon: '👞', x: 28.0, z: -40.0, rotY: Math.PI / 2, width: 9.5, height: 5.2, depth: 4.6, hasAwning: false, type: 'leather', bodyMat: Mat.charcoalBrutal }
+      ];
+
+      avenueStoresConfig.forEach(cfg => {
+        group.add(buildHistoricStore(cfg));
+      });
+
+      // DROGARIA ARAÚJO (1906) - NO CALÇADÃO PATAXÓ, AFASTADA DA RUA (X = 40.0, Z = 26.0)
+      const araujo = new THREE.Group();
+      araujo.position.set(40.0, 0.22, 26.0);
+      araujo.rotation.y = 0; // Voltada para o Sul
+
+      const arW = 9.0, arH = 5.2, arD = 4.6;
+      const arBuilding = makeHybrid(new THREE.BoxGeometry(arW, arH, arD), Mat.charcoalBrutal, Mat.wireWhite);
+      arBuilding.position.set(0, arH / 2, 0);
+      araujo.add(arBuilding);
+
+      const arCanopy = makeHybrid(new THREE.BoxGeometry(arW * 1.05, 0.35, 2.2), Mat.whiteBrutal, Mat.wireWhite);
+      arCanopy.position.set(0, arH - 0.2, -arD / 2 - 1.0);
+      araujo.add(arCanopy);
+
+      const araujoTex = makeStoreSignTexture('DROGARIA ARAÚJO', 'DESDE 1906 • PLANTÃO 24 HORAS', '+');
+      const araujoSign = new THREE.Mesh(new THREE.PlaneGeometry(arW * 0.95, 2.0), new THREE.MeshBasicMaterial({ map: araujoTex }));
+      araujoSign.position.set(0, arH + 1.1, -arD / 2 - 0.05);
+      araujo.add(araujoSign);
+
+      const arGlass = new THREE.Mesh(new THREE.PlaneGeometry(arW * 0.88, 3.2), Mat.windowLitPure);
+      arGlass.position.set(0, 1.8, -arD / 2 - 0.08);
+      araujo.add(arGlass);
+
+      group.add(araujo);
+
+      // BANCA DE FLORES & ORQUÍDEAS (QUARTEIRÃO KRENAK - AFASTADA DA RUA)
+      const floricultura = new THREE.Group();
+      floricultura.position.set(-40.0, 0.22, 26.0);
+      floricultura.rotation.y = 0;
+
+      const flW = 6.2, flH = 3.6, flD = 4.0;
+      const flBuilding = makeHybrid(new THREE.BoxGeometry(flW, flH, flD), Mat.darkGreyBrutal, Mat.wireWhite);
+      flBuilding.position.set(0, flH / 2, 0);
+      floricultura.add(flBuilding);
+
+      const flCanopy = makeHybrid(new THREE.BoxGeometry(flW * 1.1, 0.15, 1.8), Mat.whiteBrutal, Mat.wireWhite);
+      flCanopy.position.set(0, flH + 0.1, -flD / 2 - 0.8);
+      flCanopy.rotation.x = 0.2;
+      floricultura.add(flCanopy);
+
+      const flSignTex = makeStoreSignTexture('FLORES DA PRAÇA', 'ROSAS • ORQUÍDEAS • ARRANJOS', '❀');
+      const flSign = new THREE.Mesh(new THREE.PlaneGeometry(flW * 0.92, 1.0), new THREE.MeshBasicMaterial({ map: flSignTex }));
+      flSign.position.set(0, flH + 0.65, -flD / 2 - 0.05);
+      floricultura.add(flSign);
+
+      for (let f = -2.0; f <= 2.0; f += 1.0) {
+        const pot = makeHybrid(new THREE.CylinderGeometry(0.22, 0.16, 0.45, 8), Mat.whiteBrutal, Mat.wireWhite);
+        pot.position.set(f, 0.225, -flD / 2 - 1.2);
+        floricultura.add(pot);
+        const flowerHead = new THREE.Mesh(new THREE.SphereGeometry(0.18, 6, 6), Mat.glowWhite);
+        flowerHead.position.set(f, 0.52, -flD / 2 - 1.2);
+        floricultura.add(flowerHead);
+      }
+      group.add(floricultura);
+
+      // VENDEDOR DE LOTERIA FEDERAL (ESPLANADA PATAXÓ, AFASTADO DA ESQUINA)
+      const loteria = new THREE.Group();
+      loteria.position.set(21.0, 0.22, 34.0);
+
+      const easel = makeHybrid(new THREE.BoxGeometry(2.4, 1.8, 0.08), Mat.whiteBrutal, Mat.wireWhite);
+      easel.position.y = 1.3;
+      loteria.add(easel);
+
+      const easelLegL = makeHybrid(new THREE.CylinderGeometry(0.04, 0.04, 1.6, 4), Mat.charcoalBrutal, Mat.wireSubtle);
+      easelLegL.position.set(-1.0, 0.8, -0.4);
+      easelLegL.rotation.x = -0.3;
+      const easelLegR = makeHybrid(new THREE.CylinderGeometry(0.04, 0.04, 1.6, 4), Mat.charcoalBrutal, Mat.wireSubtle);
+      easelLegR.position.set(1.0, 0.8, -0.4);
+      easelLegR.rotation.x = -0.3;
+      loteria.add(easelLegL, easelLegR);
+
+      const lotCanvas = document.createElement('canvas');
+      lotCanvas.width = 256; lotCanvas.height = 64;
+      const lotCtx = lotCanvas.getContext('2d');
+      lotCtx.fillStyle = '#06060c';
+      lotCtx.fillRect(0, 0, 256, 64);
+      lotCtx.strokeStyle = '#ffffff';
+      lotCtx.lineWidth = 3;
+      lotCtx.strokeRect(3, 3, 250, 58);
+      lotCtx.fillStyle = '#ffffff';
+      lotCtx.font = 'bold 20px "JetBrains Mono", monospace';
+      lotCtx.textAlign = 'center';
+      lotCtx.textBaseline = 'middle';
+      lotCtx.fillText('LOTERIA FEDERAL', 128, 22);
+      lotCtx.font = 'bold 12px "JetBrains Mono", monospace';
+      lotCtx.fillText('SORTE GRANDE HOJE!', 128, 46);
+      const lotTex = new THREE.CanvasTexture(lotCanvas);
+      const lotSign = new THREE.Mesh(new THREE.PlaneGeometry(2.2, 0.55), new THREE.MeshBasicMaterial({ map: lotTex }));
+      lotSign.position.set(0, 2.35, 0.05);
+      loteria.add(lotSign);
+
+      for (let row = 0; row < 3; row++) {
+        const wire = new THREE.Mesh(new THREE.BoxGeometry(2.2, 0.02, 0.02), Mat.glowWhite);
+        wire.position.set(0, 1.8 - row * 0.45, 0.05);
+        loteria.add(wire);
+
+        for (let col = -3; col <= 3; col++) {
+          const ticket = new THREE.Mesh(new THREE.PlaneGeometry(0.24, 0.35), Mat.windowLitPure);
+          ticket.position.set(col * 0.32, 1.65 - row * 0.45, 0.06);
+          loteria.add(ticket);
+        }
+      }
+
+      const stool = makeHybrid(new THREE.CylinderGeometry(0.22, 0.25, 0.85, 6), Mat.charcoalBrutal, Mat.wireWhite);
+      stool.position.set(-0.8, 0.425, 0.7);
+      loteria.add(stool);
+
+      group.add(loteria);
+
+      return group;
+    }
+
+    // ----------------------------------------------------
+    // 7.5. O HOMEM "COMPRO OURO" (FOLCLORE VIVO DA PRAÇA 7)
+    // ----------------------------------------------------
+    function createComproOuroCharacter() {
+      const group = new THREE.Group();
+      // Esquina da Afonso Pena com Carijós
+      group.position.set(21.0, 0.22, 26.0);
+      group.rotation.y = -Math.PI * 0.25;
+
+      // Pernas
+      const legL = makeHybrid(new THREE.BoxGeometry(0.18, 0.85, 0.2), Mat.darkGreyBrutal, Mat.wireSubtle);
+      legL.position.set(-0.15, 0.425, 0);
+      const legR = makeHybrid(new THREE.BoxGeometry(0.18, 0.85, 0.2), Mat.darkGreyBrutal, Mat.wireSubtle);
+      legR.position.set(0.15, 0.425, 0);
+      group.add(legL, legR);
+
+      // Torso com Camisa
+      const torso = makeHybrid(new THREE.BoxGeometry(0.55, 0.78, 0.36), Mat.whiteBrutal, Mat.wireWhite);
+      torso.position.set(0, 1.24, 0);
+      group.add(torso);
+
+      // Cabeça com Boné / Chapéu
+      const head = makeHybrid(new THREE.DodecahedronGeometry(0.22, 0), Mat.silverBrutal, Mat.wireWhite);
+      head.position.set(0, 1.76, 0);
+      group.add(head);
+
+      const cap = makeHybrid(new THREE.BoxGeometry(0.48, 0.12, 0.52), Mat.charcoalBrutal, Mat.wireWhite);
+      cap.position.set(0, 1.88, 0.05);
+      group.add(cap);
+
+      const visor = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.04, 0.24), Mat.charcoalBrutal);
+      visor.position.set(0, 1.84, 0.34);
+      group.add(visor);
+
+      // Braço Esquerdo segurando panfletos
+      const armL = makeHybrid(new THREE.BoxGeometry(0.16, 0.65, 0.16), Mat.darkGreyBrutal, Mat.wireSubtle);
+      armL.position.set(-0.38, 1.25, 0.12);
+      armL.rotation.x = -0.45;
+      group.add(armL);
+
+      const flyers = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.22, 0.08), Mat.glowWhite);
+      flyers.position.set(-0.38, 1.05, 0.32);
+      group.add(flyers);
+
+      // Braço Direito móvel (convidativo)
+      const armR = makeHybrid(new THREE.BoxGeometry(0.16, 0.65, 0.16), Mat.darkGreyBrutal, Mat.wireSubtle);
+      armR.position.set(0.38, 1.25, 0.08);
+      armR.rotation.x = -0.3;
+      group.add(armR);
+
+      // Placa Sanduíche: "COMPRO OURO"
+      const boardCanvas = document.createElement('canvas');
+      boardCanvas.width = 512; boardCanvas.height = 768;
+      const bCtx = boardCanvas.getContext('2d');
+
+      bCtx.fillStyle = '#06060c';
+      bCtx.fillRect(0, 0, 512, 768);
+      bCtx.strokeStyle = '#ffffff';
+      bCtx.lineWidth = 10;
+      bCtx.strokeRect(16, 16, 480, 736);
+      bCtx.lineWidth = 4;
+      bCtx.strokeRect(28, 28, 456, 712);
+
+      bCtx.fillStyle = '#ffffff';
+      bCtx.textAlign = 'center';
+      bCtx.textBaseline = 'middle';
+      bCtx.font = '900 68px "Impact", "Cinzel", sans-serif';
+      bCtx.fillText('COMPRO', 256, 110);
+      bCtx.fillText('OURO', 256, 185);
+
+      bCtx.fillStyle = '#ffffff';
+      bCtx.fillRect(40, 240, 432, 65);
+      bCtx.fillStyle = '#06060c';
+      bCtx.font = '900 36px "JetBrains Mono", monospace';
+      bCtx.fillText('★ PAGO NA HORA ★', 256, 274);
+
+      bCtx.fillStyle = '#ffffff';
+      bCtx.font = 'bold 32px "JetBrains Mono", monospace';
+      bCtx.fillText('JOIAS ANTIGAS', 256, 370);
+      bCtx.fillText('PLATINA • PRATA', 256, 435);
+      bCtx.fillText('RELÓGIOS DE MARCA', 256, 500);
+      bCtx.fillText('CAUTELAS DA CAIXA', 256, 565);
+
+      bCtx.strokeStyle = '#ffffff';
+      bCtx.lineWidth = 3;
+      bCtx.beginPath();
+      bCtx.moveTo(60, 620);
+      bCtx.lineTo(452, 620);
+      bCtx.stroke();
+
+      bCtx.font = 'bold 30px "JetBrains Mono", monospace';
+      bCtx.fillText('AVALIAÇÃO GRÁTIS!', 256, 675);
+
+      const boardTex = new THREE.CanvasTexture(boardCanvas);
+      boardTex.minFilter = THREE.LinearFilter;
+      const boardMat = new THREE.MeshBasicMaterial({ map: boardTex });
+
+      // Placa Frontal
+      const boardFront = new THREE.Mesh(new THREE.PlaneGeometry(0.78, 1.15), boardMat);
+      boardFront.position.set(0, 1.22, 0.24);
+      group.add(boardFront);
+
+      const boardFrontBacking = makeHybrid(new THREE.BoxGeometry(0.8, 1.18, 0.04), Mat.charcoalBrutal, Mat.wireWhite);
+      boardFrontBacking.position.set(0, 1.22, 0.22);
+      group.add(boardFrontBacking);
+
+      // Placa Traseira
+      const boardBack = new THREE.Mesh(new THREE.PlaneGeometry(0.78, 1.15), boardMat);
+      boardBack.position.set(0, 1.22, -0.24);
+      boardBack.rotation.y = Math.PI;
+      group.add(boardBack);
+
+      const boardBackBacking = makeHybrid(new THREE.BoxGeometry(0.8, 1.18, 0.04), Mat.charcoalBrutal, Mat.wireWhite);
+      boardBackBacking.position.set(0, 1.22, -0.22);
+      group.add(boardBackBacking);
+
+      // Alças de Lona nos Ombros
+      [-0.24, 0.24].forEach(sx => {
+        const strap = makeHybrid(new THREE.BoxGeometry(0.08, 0.04, 0.52), Mat.charcoalBrutal, Mat.wireSubtle);
+        strap.position.set(sx, 1.64, 0);
+        group.add(strap);
+      });
+
+      const initialRotY = group.rotation.y;
+      updateLoopList.push((t) => {
+        group.rotation.y = initialRotY + Math.sin(t * 0.7) * 0.18;
+        armR.rotation.x = -0.3 + Math.sin(t * 2.2) * 0.15;
+      });
+
+      return group;
+    }
+
+    // ----------------------------------------------------
+    // 7.6. POMBOS DA PRAÇA SETE (COLUMBA LIVIA NOIR)
+    // ----------------------------------------------------
+    function createPlazaPigeons() {
+      const group = new THREE.Group();
+      const pigeons = [];
+
+      function buildPigeon() {
+        const p = new THREE.Group();
+
+        const body = makeHybrid(new THREE.CylinderGeometry(0.09, 0.14, 0.32, 6), Mat.midGreyBrutal, Mat.wireSubtle, 20, false);
+        body.rotation.x = 0.55;
+        body.position.y = 0.16;
+        p.add(body);
+
+        const head = new THREE.Mesh(new THREE.SphereGeometry(0.075, 6, 6), Mat.whiteBrutal);
+        head.position.set(0, 0.28, 0.12);
+        p.add(head);
+
+        const beak = new THREE.Mesh(new THREE.ConeGeometry(0.025, 0.08, 4).rotateX(Math.PI / 2), Mat.glowWhite);
+        beak.position.set(0, 0.28, 0.2);
+        p.add(beak);
+
+        [-0.11, 0.11].forEach(wx => {
+          const wing = new THREE.Mesh(new THREE.BoxGeometry(0.03, 0.12, 0.24), Mat.charcoalBrutal);
+          wing.position.set(wx, 0.18, -0.04);
+          wing.rotation.x = 0.4;
+          p.add(wing);
+        });
+
+        [-0.05, 0.05].forEach(lx => {
+          const leg = new THREE.Mesh(new THREE.BoxGeometry(0.02, 0.08, 0.02), Mat.charcoalBrutal);
+          leg.position.set(lx, 0.04, 0);
+          p.add(leg);
+        });
+
+        return { mesh: p, head, peckTimer: Math.random() * 5 };
+      }
+
+      // 8 pombos na rotatória do Pirulito
+      for (let i = 0; i < 8; i++) {
+        const p = buildPigeon();
+        const ang = (i / 8) * Math.PI * 2 + Math.random() * 0.4;
+        const dist = 7.5 + Math.random() * 3.5;
+        p.mesh.position.set(Math.cos(ang) * dist, 0.35, Math.sin(ang) * dist);
+        p.mesh.rotation.y = Math.random() * Math.PI * 2;
+        group.add(p.mesh);
+        pigeons.push(p);
+      }
+
+      // 8 pombos no calçadão pedonal perto do Café Nice
+      for (let i = 0; i < 8; i++) {
+        const p = buildPigeon();
+        p.mesh.position.set(16 + Math.random() * 8, 0.22, 32 + Math.random() * 12);
+        p.mesh.rotation.y = Math.random() * Math.PI * 2;
+        group.add(p.mesh);
+        pigeons.push(p);
+      }
+
+      updateLoopList.push((t) => {
+        pigeons.forEach(p => {
+          p.peckTimer += 0.04 * WORLD_STATE.speedFactor;
+          if (p.peckTimer > 3.0) {
+            p.head.rotation.x = Math.sin(p.peckTimer * 12) * 0.6;
+            if (p.peckTimer > 4.2) {
+              p.peckTimer = Math.random() * 1.5;
+              p.head.rotation.x = 0;
+            }
+          }
+        });
+      });
+
+      return group;
+    }
+
+    // ----------------------------------------------------
+    // 7.7. LIXEIRAS SLU & ORELHÕES PÚBLICOS DE BELO HORIZONTE
+    // ----------------------------------------------------
+    function createSLUBinsAndPhoneBooths() {
+      const group = new THREE.Group();
+
+      // Lixeiras da SLU posicionadas exclusivamente nos calçadões pedonais (|X| >= 22, |Z| >= 20)
+      const binPositions = [
+        { x: -22.0, z: 24.0 }, { x: 22.0, z: 24.0 },
+        { x: -22.0, z: -24.0 }, { x: 22.0, z: -24.0 },
+        { x: -30.0, z: 20.0 }, { x: 30.0, z: 20.0 },
+        { x: -30.0, z: -20.0 }, { x: 30.0, z: -20.0 }
+      ];
+
+      binPositions.forEach(bp => {
+        const bin = new THREE.Group();
+        bin.position.set(bp.x, 0.22, bp.z);
+
+        const pole = makeHybrid(new THREE.CylinderGeometry(0.04, 0.04, 1.4, 6), Mat.charcoalBrutal, Mat.wireSubtle);
+        pole.position.y = 0.7;
+        bin.add(pole);
+
+        const bucket = makeHybrid(new THREE.CylinderGeometry(0.18, 0.15, 0.48, 8), Mat.silverBrutal, Mat.wireWhite);
+        bucket.position.set(0, 0.85, 0.12);
+        bin.add(bucket);
+
+        group.add(bin);
+      });
+
+      // Orelhões Públicos Tradicionais em Concha (nos Quarteirões Fechados)
+      const phonePositions = [
+        { x: -22, z: 30, rot: 0 },
+        { x: 22, z: 30, rot: -Math.PI / 2 },
+        { x: -22, z: -30, rot: Math.PI / 2 },
+        { x: 22, z: -30, rot: Math.PI }
+      ];
+
+      phonePositions.forEach(pp => {
+        const phone = new THREE.Group();
+        phone.position.set(pp.x, 0.22, pp.z);
+        phone.rotation.y = pp.rot;
+
+        const pPole = makeHybrid(new THREE.CylinderGeometry(0.06, 0.08, 2.2, 6), Mat.charcoalBrutal, Mat.wireSubtle);
+        pPole.position.y = 1.1;
+        phone.add(pPole);
+
+        const domeGeo = new THREE.SphereGeometry(0.55, 12, 12, 0, Math.PI);
+        domeGeo.rotateX(-Math.PI / 2);
+        const dome = makeHybrid(domeGeo, Mat.glassFrosted, Mat.wireWhite);
+        dome.position.set(0, 1.65, 0.25);
+        phone.add(dome);
+
+        const box = makeHybrid(new THREE.BoxGeometry(0.24, 0.35, 0.15), Mat.silverBrutal, Mat.wireWhite);
+        box.position.set(0, 1.5, 0.15);
+        phone.add(box);
+
+        group.add(phone);
+      });
+
+      return group;
+    }
+
+    // ----------------------------------------------------
+    // 7.1. SISTEMA INTELIGENTE DE TRÁFEGO, SEMÁFOROS & VEÍCULOS (IDM)
+    // ----------------------------------------------------
+    const WORLD_TRAFFIC_STATE = {
+      // 0 = Afonso Pena Verde / Amazonas Vermelho
+      // 1 = Afonso Pena Amarelo / Amazonas Vermelho
+      // 2 = Amazonas Verde / Afonso Pena Vermelho
+      // 3 = Amazonas Amarelo / Afonso Pena Vermelho
+      signalPhase: 0,
+      phaseTimer: 0,
+      isGreen: function(corridor) {
+        if (corridor.startsWith('ap_')) return WORLD_TRAFFIC_STATE.signalPhase === 0;
+        if (corridor.startsWith('am_')) return WORLD_TRAFFIC_STATE.signalPhase === 2;
+        return false;
+      },
+      isYellow: function(corridor) {
+        if (corridor.startsWith('ap_')) return WORLD_TRAFFIC_STATE.signalPhase === 1;
+        if (corridor.startsWith('am_')) return WORLD_TRAFFIC_STATE.signalPhase === 3;
+        return false;
+      },
+      crosswalks: {
+        ap_north: { z: 22, activePedestrians: 0 },
+        ap_south: { z: -22, activePedestrians: 0 },
+        am_west:  { x: -22, activePedestrians: 0 },
+        am_east:  { x: 22,  activePedestrians: 0 }
+      },
+      allVehicles: []
+    };
+
+    // Trajetória rigorosamente confinada ao leito carroçável:
+    // Afonso Pena: pista |X| <= 16.5m (margem livre das calçadas em |X| >= 17m e postes)
+    // Amazonas: pista |Z| <= 13.5m (margem livre das calçadas em |Z| >= 14m e postes)
+    function getUrbanVehicleTrajectory(corridor, laneOffset, deltaOffset, p) {
+      function computePos(sampleP) {
+        let x, z;
+        if (corridor === 'ap_north') {
+          // Afonso Pena Sul (-Z) para Norte (+Z)
+          z = sampleP;
+          if (sampleP >= -35 && sampleP <= 35) {
+            const u = (sampleP + 35) / 70;
+            // Curva com transição tangencial suave (smooth bell)
+            const bend = Math.sin(u * Math.PI);
+            x = laneOffset + deltaOffset * Math.pow(bend, 1.25);
+            // Garante teto de segurança estrito: centro nunca ultrapassa 14.2m
+            if (x > 14.2) x = 14.2;
+          } else {
+            x = laneOffset;
+          }
+        } else if (corridor === 'ap_south') {
+          // Afonso Pena Norte (+Z) para Sul (-Z)
+          z = -sampleP;
+          if (-sampleP >= -35 && -sampleP <= 35) {
+            const u = (-sampleP + 35) / 70;
+            const bend = Math.sin(u * Math.PI);
+            x = laneOffset + deltaOffset * Math.pow(bend, 1.25);
+            if (x < -14.2) x = -14.2;
+          } else {
+            x = laneOffset;
+          }
+        } else if (corridor === 'am_west') {
+          // Amazonas Leste (+X) para Oeste (-X)
+          x = -sampleP;
+          if (-sampleP >= -32 && -sampleP <= 32) {
+            const u = (-sampleP + 32) / 64;
+            const bend = Math.sin(u * Math.PI);
+            z = laneOffset + deltaOffset * Math.pow(bend, 1.25);
+            if (z > 11.2) z = 11.2;
+          } else {
+            z = laneOffset;
+          }
+        } else {
+          // Amazonas Oeste (-X) para Leste (+X)
+          x = sampleP;
+          if (sampleP >= -32 && sampleP <= 32) {
+            const u = (sampleP + 32) / 64;
+            const bend = Math.sin(u * Math.PI);
+            z = laneOffset + deltaOffset * Math.pow(bend, 1.25);
+            if (z < -11.2) z = -11.2;
+          } else {
+            z = laneOffset;
+          }
+        }
+        return { x, z };
+      }
+
+      const cur = computePos(p);
+      const next = computePos(p + 0.35);
+      const dx = next.x - cur.x;
+      const dz = next.z - cur.z;
+      const rotY = Math.atan2(dx, dz);
+      return { x: cur.x, z: cur.z, rotY };
+    }
+
+    // Atualização de física veicular (IDM - Intelligent Driver Model)
+    function updateVehicleDynamics(v, speedMul) {
+      // 1. Veículo à frente na mesma faixa
+      let frontDist = 999;
+      let frontRelSpeed = 0;
+      const vehs = WORLD_TRAFFIC_STATE.allVehicles;
+
+      for (let i = 0; i < vehs.length; i++) {
+        const other = vehs[i];
+        if (other === v || other.corridor !== v.corridor) continue;
+        if (Math.abs(other.laneOffset - v.laneOffset) < 2.2) {
+          let dPos = other.pos - v.pos;
+          if (dPos < 0 && dPos > -220) dPos += 440; // compensação do anel
+          if (dPos > 0 && dPos < frontDist) {
+            frontDist = dPos - other.length;
+            frontRelSpeed = v.currentSpeed - other.currentSpeed;
+          }
+        }
+      }
+
+      // 2. Semáforo na entrada da praça (Stop Line em pos = -27.5)
+      let signalDist = 999;
+      const isGreen = WORLD_TRAFFIC_STATE.isGreen(v.corridor);
+      const isYellow = WORLD_TRAFFIC_STATE.isYellow(v.corridor);
+
+      if (!isGreen) {
+        // Se estiver amarelo e muito perto (< 12m), passa; se vermelho ou longe, para
+        if (v.pos < -26.5 && v.pos > -75) {
+          const dToLine = -27.0 - v.pos;
+          if (!isYellow || dToLine > 14) {
+            signalDist = dToLine;
+          }
+        }
+      }
+
+      // 3. Faixa de Pedestre com transeuntes atravessando
+      let crosswalkDist = 999;
+      const cw = WORLD_TRAFFIC_STATE.crosswalks[v.corridor];
+      if (cw && cw.activePedestrians > 0) {
+        // Faixa de entrada (pos = -22, stop line = -27.0)
+        if (v.pos < -24.5 && v.pos > -70) {
+          crosswalkDist = -26.5 - v.pos;
+        }
+        // Faixa de saída (pos = 22, stop line = 16.5)
+        else if (v.pos > 0 && v.pos < 20.5) {
+          crosswalkDist = 16.5 - v.pos;
+        }
+      }
+
+      const closestObstacle = Math.min(frontDist, signalDist, crosswalkDist);
+
+      // Velocidade desejada: reduz suavemente 25% na rotatória (-35 a 35)
+      let vDesired = (v.pos > -36 && v.pos < 36) ? v.targetSpeed * 0.72 : v.targetSpeed;
+      const s0 = v.isBus ? 7.5 : 5.0; // Distância de segurança estática
+
+      let accel = 0;
+      if (closestObstacle < 80) {
+        const sStar = s0 + Math.max(0, v.currentSpeed * 1.6 + (v.currentSpeed * frontRelSpeed) / (2 * Math.sqrt(v.maxAccel * v.comfortableDecel)));
+        const ratioFree = Math.pow(v.currentSpeed / Math.max(0.01, vDesired), 4);
+        const ratioObs = Math.pow(sStar / Math.max(0.1, closestObstacle), 2);
+        accel = v.maxAccel * (1 - ratioFree - ratioObs);
+      } else {
+        const ratioFree = Math.pow(v.currentSpeed / Math.max(0.01, vDesired), 4);
+        accel = v.maxAccel * (1 - ratioFree);
+      }
+
+      // Variação orgânica de aceleração
+      v.currentSpeed = Math.max(0, Math.min(v.maxSpeed, v.currentSpeed + accel * speedMul));
+      v.pos += v.currentSpeed * speedMul;
+      if (v.pos > 220) v.pos = -220;
+
+      // Luzes de freio dinâmicas (brilham em branco puro na desaceleração)
+      const isBraking = accel < -0.002 || (closestObstacle < 45 && v.currentSpeed < 0.25);
+      if (v.mesh.tailLights) {
+        v.mesh.tailLights.forEach(tl => {
+          tl.material = isBraking ? Mat.glowWhite : Mat.windowDark;
+        });
+      }
+
+      const traj = getUrbanVehicleTrajectory(v.corridor, v.laneOffset, v.deltaOffset, v.pos);
+      v.mesh.position.set(traj.x, 0.04, traj.z);
+      v.mesh.rotation.y = traj.rotY;
+    }
+
     function createBHMovetransit() {
       const group = new THREE.Group();
 
       function buildMoveBus(routeLabel) {
         const bus = new THREE.Group();
+        const frontLength = 8.5;
+        const busW = 2.7;
+        const busH = 3.2;
 
-        // 1. Módulo Dianteiro (Cavalo do Move)
-        const frontLength = 9.2;
-        const busW = 3.2;
-        const busH = 3.4;
         const frontBody = makeHybrid(new THREE.BoxGeometry(busW, busH, frontLength), Mat.busMetal, Mat.wireWhite);
         frontBody.position.set(0, busH / 2 + 0.45, frontLength / 2);
         bus.add(frontBody);
 
-        // Para-brisa panorâmico
-        const windshield = new THREE.Mesh(new THREE.BoxGeometry(busW * 0.94, 1.6, 0.2), Mat.glassFrosted);
+        const windshield = new THREE.Mesh(new THREE.BoxGeometry(busW * 0.92, 1.4, 0.2), Mat.glassFrosted);
         windshield.position.set(0, busH / 2 + 0.8, frontLength + 0.05);
         bus.add(windshield);
 
-        // Letreiro Digital LED do Move
         const signCanvas = document.createElement('canvas');
         signCanvas.width = 256; signCanvas.height = 64;
         const sCtx = signCanvas.getContext('2d');
@@ -2165,115 +3523,82 @@
         sCtx.textBaseline = 'middle';
         sCtx.fillText(routeLabel, 128, 32);
         const signTex = new THREE.CanvasTexture(signCanvas);
-        const signMat = new THREE.MeshBasicMaterial({ map: signTex });
-
-        const destSign = new THREE.Mesh(new THREE.BoxGeometry(busW * 0.86, 0.55, 0.1), signMat);
+        const destSign = new THREE.Mesh(new THREE.BoxGeometry(busW * 0.86, 0.55, 0.1), new THREE.MeshBasicMaterial({ map: signTex }));
         destSign.position.set(0, busH + 0.05, frontLength + 0.06);
         bus.add(destSign);
 
-        // Janelas laterais
-        const sideWindowsL = new THREE.Mesh(new THREE.BoxGeometry(0.1, 1.2, frontLength * 0.75), Mat.windowLitPure);
+        const sideWindowsL = new THREE.Mesh(new THREE.BoxGeometry(0.1, 1.1, frontLength * 0.75), Mat.windowLitPure);
         sideWindowsL.position.set(-busW / 2 - 0.02, busH / 2 + 0.5, frontLength / 2);
-        const sideWindowsR = new THREE.Mesh(new THREE.BoxGeometry(0.1, 1.2, frontLength * 0.75), Mat.windowLitPure);
+        const sideWindowsR = new THREE.Mesh(new THREE.BoxGeometry(0.1, 1.1, frontLength * 0.75), Mat.windowLitPure);
         sideWindowsR.position.set(busW / 2 + 0.02, busH / 2 + 0.5, frontLength / 2);
         bus.add(sideWindowsL, sideWindowsR);
 
-        // 2. Fole de Articulação Sanfonada do Move (Accordion bellow)
-        const bellow = makeHybrid(new THREE.BoxGeometry(busW * 0.96, busH * 0.92, 1.6), Mat.charcoalBrutal, Mat.wireSubtle);
+        const bellow = makeHybrid(new THREE.BoxGeometry(busW * 0.94, busH * 0.92, 1.4), Mat.charcoalBrutal, Mat.wireSubtle);
         bellow.position.set(0, busH / 2 + 0.45, 0);
         bus.add(bellow);
 
-        // 3. Módulo Traseiro (Reboque do Move)
-        const rearLength = 8.4;
+        const rearLength = 7.5;
         const rearBody = makeHybrid(new THREE.BoxGeometry(busW, busH, rearLength), Mat.busMetal, Mat.wireWhite);
         rearBody.position.set(0, busH / 2 + 0.45, -rearLength / 2);
         bus.add(rearBody);
 
-        const rearWindowsL = new THREE.Mesh(new THREE.BoxGeometry(0.1, 1.2, rearLength * 0.75), Mat.windowLitPure);
+        const rearWindowsL = new THREE.Mesh(new THREE.BoxGeometry(0.1, 1.1, rearLength * 0.75), Mat.windowLitPure);
         rearWindowsL.position.set(-busW / 2 - 0.02, busH / 2 + 0.5, -rearLength / 2);
-        const rearWindowsR = new THREE.Mesh(new THREE.BoxGeometry(0.1, 1.2, rearLength * 0.75), Mat.windowLitPure);
+        const rearWindowsR = new THREE.Mesh(new THREE.BoxGeometry(0.1, 1.1, rearLength * 0.75), Mat.windowLitPure);
         rearWindowsR.position.set(busW / 2 + 0.02, busH / 2 + 0.5, -rearLength / 2);
         bus.add(rearWindowsL, rearWindowsR);
 
-        // Rodas do Move
-        const wheelGeo = new THREE.CylinderGeometry(0.48, 0.48, 0.4, 12);
-        wheelGeo.rotateZ(Math.PI / 2);
-        [
-          [-busW / 2, 0.48, frontLength - 1.8], [busW / 2, 0.48, frontLength - 1.8],
-          [-busW / 2, 0.48, 2.0], [busW / 2, 0.48, 2.0],
-          [-busW / 2, 0.48, -rearLength + 1.8], [busW / 2, 0.48, -rearLength + 1.8]
-        ].forEach(wp => {
-          const wheel = makeHybrid(wheelGeo, Mat.charcoalBrutal, Mat.wireWhite, 20, false);
-          wheel.position.set(wp[0], wp[1], wp[2]);
-          bus.add(wheel);
-        });
-
-        // Faróis dianteiros (LED branco puro)
-        [-busW / 2 + 0.4, busW / 2 - 0.4].forEach(hx => {
-          const hl = new THREE.Mesh(new THREE.BoxGeometry(0.45, 0.3, 0.1), Mat.glowWhite);
+        bus.tailLights = [];
+        [-busW / 2 + 0.35, busW / 2 - 0.35].forEach(hx => {
+          const hl = new THREE.Mesh(new THREE.BoxGeometry(0.4, 0.28, 0.1), Mat.glowWhite);
           hl.position.set(hx, 0.85, frontLength + 0.08);
           bus.add(hl);
-        });
 
-        // Lanternas traseiras
-        [-busW / 2 + 0.4, busW / 2 - 0.4].forEach(hx => {
-          const tl = new THREE.Mesh(new THREE.BoxGeometry(0.45, 0.35, 0.1), Mat.whiteBrutal);
+          const tl = new THREE.Mesh(new THREE.BoxGeometry(0.4, 0.28, 0.1), Mat.windowDark);
           tl.position.set(hx, 0.9, -rearLength - 0.08);
           bus.add(tl);
-        });
-
-        // Unidades de Ar-Condicionado no Teto
-        [frontLength * 0.6, -rearLength * 0.5].forEach(az => {
-          const ac = makeHybrid(new THREE.BoxGeometry(busW * 0.6, 0.4, 2.2), Mat.silverBrutal, Mat.wireSubtle);
-          ac.position.set(0, busH + 0.65, az);
-          bus.add(ac);
+          bus.tailLights.push(tl);
         });
 
         return bus;
       }
 
-      // Ônibus Move circulando pelas duas avenidas
+      // Ônibus Move BRT: faixas seguras mantidas estritamente no asfalto (X <= 13.5m, Z <= 10.0m)
       const moveBuses = [
-        { mesh: buildMoveBus('MOVE 50 • CENTRO DIRETA'), axis: 'z', dir: -1, offset: 8.5, speed: 0.44, min: -230, max: 230, pos: 90 },
-        { mesh: buildMoveBus('MOVE 83P • EST. SÃO GABRIEL'), axis: 'z', dir: 1, offset: -8.5, speed: 0.42, min: -230, max: 230, pos: -120 },
-        { mesh: buildMoveBus('MOVE 51 • HOSPITAIS'), axis: 'x', dir: -1, offset: 7.0, speed: 0.40, min: -230, max: 230, pos: 140 },
-        { mesh: buildMoveBus('MOVE 82 • CENTRO'), axis: 'x', dir: 1, offset: -7.0, speed: 0.38, min: -230, max: 230, pos: -80 }
+        // Afonso Pena Sul -> Norte (Faixa interna x = 5.2m, ápice 11.2m)
+        { mesh: buildMoveBus('MOVE 50 • CENTRO DIRETA'), corridor: 'ap_north', laneOffset: 5.2, deltaOffset: 6.0, targetSpeed: 0.42, currentSpeed: 0.42, maxSpeed: 0.48, maxAccel: 0.012, comfortableDecel: 0.022, length: 17.0, isBus: true, pos: -120 },
+        // Afonso Pena Norte -> Sul (Faixa interna x = -5.2m, ápice -11.2m)
+        { mesh: buildMoveBus('MOVE 83P • EST. SÃO GABRIEL'), corridor: 'ap_south', laneOffset: -5.2, deltaOffset: -6.0, targetSpeed: 0.40, currentSpeed: 0.40, maxSpeed: 0.46, maxAccel: 0.012, comfortableDecel: 0.022, length: 17.0, isBus: true, pos: 90 },
+        // Amazonas Leste -> Oeste (Faixa interna z = 4.5m, ápice 9.5m)
+        { mesh: buildMoveBus('MOVE 51 • HOSPITAIS'), corridor: 'am_west', laneOffset: 4.5, deltaOffset: 5.0, targetSpeed: 0.39, currentSpeed: 0.39, maxSpeed: 0.45, maxAccel: 0.012, comfortableDecel: 0.022, length: 17.0, isBus: true, pos: 110 },
+        // Amazonas Oeste -> Leste (Faixa interna z = -4.5m, ápice -9.5m)
+        { mesh: buildMoveBus('MOVE 82 • CENTRO'), corridor: 'am_east', laneOffset: -4.5, deltaOffset: -5.0, targetSpeed: 0.38, currentSpeed: 0.38, maxSpeed: 0.44, maxAccel: 0.012, comfortableDecel: 0.022, length: 17.0, isBus: true, pos: -70 }
       ];
 
       moveBuses.forEach(b => {
         group.add(b.mesh);
+        WORLD_TRAFFIC_STATE.allVehicles.push(b);
       });
 
-      updateLoopList.push((t) => {
-        moveBuses.forEach(b => {
-          b.pos += b.dir * b.speed * WORLD_STATE.speedFactor;
-          if (b.dir < 0 && b.pos < b.min) b.pos = b.max;
-          if (b.dir > 0 && b.pos > b.max) b.pos = b.min;
-
-          if (b.axis === 'z') {
-            b.mesh.position.set(b.offset, 0.04, b.pos);
-            b.mesh.rotation.y = b.dir < 0 ? Math.PI : 0;
-          } else {
-            b.mesh.position.set(b.pos, 0.04, b.offset);
-            b.mesh.rotation.y = b.dir < 0 ? -Math.PI / 2 : Math.PI / 2;
-          }
-        });
+      updateLoopList.push(() => {
+        const speedMul = WORLD_STATE.speedFactor;
+        moveBuses.forEach(b => updateVehicleDynamics(b, speedMul));
       });
 
       return group;
     }
 
     // ----------------------------------------------------
-    // 7.2. TRÁFEGO DE VEÍCULOS & TÁXIS DE BELO HORIZONTE
+    // 7.2. TRÁFEGO DE VEÍCULOS & TÁXIS DE BELO HORIZONTE (IDM)
     // ----------------------------------------------------
     function createUrbanTrafficFleet() {
       const group = new THREE.Group();
 
       function buildCar(isTaxi = false) {
         const car = new THREE.Group();
-        const cW = 1.9;
-        const cH = 1.35;
-        const cL = 4.6;
+        const cW = 1.8;
+        const cH = 1.3;
+        const cL = 4.4;
 
         const body = makeHybrid(new THREE.BoxGeometry(cW, cH * 0.55, cL), Mat.charcoalBrutal, Mat.wireWhite);
         body.position.y = cH * 0.275 + 0.25;
@@ -2284,28 +3609,28 @@
         car.add(cabin);
 
         if (isTaxi) {
-          const taxiSign = new THREE.Mesh(new THREE.BoxGeometry(0.6, 0.18, 0.25), Mat.glowWhite);
+          const taxiSign = new THREE.Mesh(new THREE.BoxGeometry(0.55, 0.16, 0.22), Mat.glowWhite);
           taxiSign.position.set(0, cH + 0.35, -0.2);
           car.add(taxiSign);
         }
 
-        // Faróis e lanternas
+        car.tailLights = [];
         [-cW / 2 + 0.25, cW / 2 - 0.25].forEach(fx => {
-          const hl = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.18, 0.1), Mat.glowWhite);
+          const hl = new THREE.Mesh(new THREE.BoxGeometry(0.3, 0.16, 0.1), Mat.glowWhite);
           hl.position.set(fx, 0.5, cL / 2 + 0.05);
           car.add(hl);
 
-          const tl = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.18, 0.1), Mat.whiteBrutal);
+          const tl = new THREE.Mesh(new THREE.BoxGeometry(0.3, 0.16, 0.1), Mat.windowDark);
           tl.position.set(fx, 0.55, -cL / 2 - 0.05);
           car.add(tl);
+          car.tailLights.push(tl);
         });
 
-        // 4 Rodas
-        const wGeo = new THREE.CylinderGeometry(0.32, 0.32, 0.25, 8);
+        const wGeo = new THREE.CylinderGeometry(0.3, 0.3, 0.22, 8);
         wGeo.rotateZ(Math.PI / 2);
         [
-          [-cW / 2, 0.32, cL / 2 - 0.8], [cW / 2, 0.32, cL / 2 - 0.8],
-          [-cW / 2, 0.32, -cL / 2 + 0.8], [cW / 2, 0.32, -cL / 2 + 0.8]
+          [-cW / 2, 0.3, cL / 2 - 0.8], [cW / 2, 0.3, cL / 2 - 0.8],
+          [-cW / 2, 0.3, -cL / 2 + 0.8], [cW / 2, 0.3, -cL / 2 + 0.8]
         ].forEach(wp => {
           const w = makeHybrid(wGeo, Mat.charcoalBrutal, Mat.wireSubtle, 20, false);
           w.position.set(wp[0], wp[1], wp[2]);
@@ -2315,49 +3640,46 @@
         return car;
       }
 
+      // Veículos com velocidades dinâmicas e posicionamento seguro estritamente confinado ao asfalto
       const cars = [
-        { mesh: buildCar(true), axis: 'z', dir: -1, offset: 13.5, speed: 0.72, min: -230, max: 230, pos: 30 },
-        { mesh: buildCar(false), axis: 'z', dir: -1, offset: 13.5, speed: 0.65, min: -230, max: 230, pos: 160 },
-        { mesh: buildCar(false), axis: 'z', dir: 1, offset: -13.5, speed: 0.68, min: -230, max: 230, pos: -40 },
-        { mesh: buildCar(true), axis: 'z', dir: 1, offset: -13.5, speed: 0.75, min: -230, max: 230, pos: -170 },
-        { mesh: buildCar(false), axis: 'x', dir: -1, offset: 11.2, speed: 0.70, min: -230, max: 230, pos: 70 },
-        { mesh: buildCar(true), axis: 'x', dir: -1, offset: 11.2, speed: 0.74, min: -230, max: 230, pos: 190 },
-        { mesh: buildCar(false), axis: 'x', dir: 1, offset: -11.2, speed: 0.66, min: -230, max: 230, pos: -20 },
-        { mesh: buildCar(false), axis: 'x', dir: 1, offset: -11.2, speed: 0.71, min: -230, max: 230, pos: -150 }
+        // Afonso Pena Sul -> Norte (Faixa Central x = 8.5m e Faixa Média x = 11.8m)
+        { mesh: buildCar(true), corridor: 'ap_north', laneOffset: 8.5, deltaOffset: 4.8, targetSpeed: 0.52, currentSpeed: 0.52, maxSpeed: 0.60, maxAccel: 0.016, comfortableDecel: 0.026, length: 4.6, isBus: false, pos: -150 },
+        { mesh: buildCar(false), corridor: 'ap_north', laneOffset: 11.8, deltaOffset: 2.2, targetSpeed: 0.48, currentSpeed: 0.48, maxSpeed: 0.56, maxAccel: 0.015, comfortableDecel: 0.025, length: 4.6, isBus: false, pos: 20 },
+        // Afonso Pena Norte -> Sul (Faixa Central x = -8.5m e Faixa Média x = -11.8m)
+        { mesh: buildCar(false), corridor: 'ap_south', laneOffset: -8.5, deltaOffset: -4.8, targetSpeed: 0.50, currentSpeed: 0.50, maxSpeed: 0.58, maxAccel: 0.015, comfortableDecel: 0.025, length: 4.6, isBus: false, pos: 160 },
+        { mesh: buildCar(true), corridor: 'ap_south', laneOffset: -11.8, deltaOffset: -2.2, targetSpeed: 0.54, currentSpeed: 0.54, maxSpeed: 0.62, maxAccel: 0.017, comfortableDecel: 0.027, length: 4.6, isBus: false, pos: -40 },
+        // Amazonas Leste -> Oeste (Faixa Central z = 7.0m e Faixa Média z = 9.8m)
+        { mesh: buildCar(false), corridor: 'am_west', laneOffset: 7.0, deltaOffset: 3.8, targetSpeed: 0.49, currentSpeed: 0.49, maxSpeed: 0.56, maxAccel: 0.015, comfortableDecel: 0.025, length: 4.6, isBus: false, pos: 140 },
+        { mesh: buildCar(true), corridor: 'am_west', laneOffset: 9.8, deltaOffset: 1.2, targetSpeed: 0.53, currentSpeed: 0.53, maxSpeed: 0.60, maxAccel: 0.016, comfortableDecel: 0.026, length: 4.6, isBus: false, pos: -30 },
+        // Amazonas Oeste -> Leste (Faixa Central z = -7.0m e Faixa Média z = -9.8m)
+        { mesh: buildCar(false), corridor: 'am_east', laneOffset: -7.0, deltaOffset: -3.8, targetSpeed: 0.47, currentSpeed: 0.47, maxSpeed: 0.55, maxAccel: 0.014, comfortableDecel: 0.024, length: 4.6, isBus: false, pos: -140 },
+        { mesh: buildCar(false), corridor: 'am_east', laneOffset: -9.8, deltaOffset: -1.2, targetSpeed: 0.51, currentSpeed: 0.51, maxSpeed: 0.58, maxAccel: 0.015, comfortableDecel: 0.025, length: 4.6, isBus: false, pos: 40 }
       ];
 
-      cars.forEach(c => group.add(c.mesh));
+      cars.forEach(c => {
+        group.add(c.mesh);
+        WORLD_TRAFFIC_STATE.allVehicles.push(c);
+      });
 
-      updateLoopList.push((t) => {
-        cars.forEach(c => {
-          c.pos += c.dir * c.speed * WORLD_STATE.speedFactor;
-          if (c.dir < 0 && c.pos < c.min) c.pos = c.max;
-          if (c.dir > 0 && c.pos > c.max) c.pos = c.min;
-
-          if (c.axis === 'z') {
-            c.mesh.position.set(c.offset, 0.04, c.pos);
-            c.mesh.rotation.y = c.dir < 0 ? Math.PI : 0;
-          } else {
-            c.mesh.position.set(c.pos, 0.04, c.offset);
-            c.mesh.rotation.y = c.dir < 0 ? -Math.PI / 2 : Math.PI / 2;
-          }
-        });
+      updateLoopList.push(() => {
+        const speedMul = WORLD_STATE.speedFactor;
+        cars.forEach(c => updateVehicleDynamics(c, speedMul));
       });
 
       return group;
     }
 
     // ----------------------------------------------------
-    // 7.3. SEMÁFOROS PROCEDURAIS DA PRAÇA SETE
+    // 7.3. SEMÁFOROS SINCRONIZADOS DA PRAÇA SETE
     // ----------------------------------------------------
     function createTrafficSignals() {
       const group = new THREE.Group();
 
       const positions = [
-        { x: -17, z: 14, rotY: 0 },
-        { x: 17, z: 14, rotY: -Math.PI / 2 },
-        { x: 17, z: -14, rotY: Math.PI },
-        { x: -17, z: -14, rotY: Math.PI / 2 }
+        { x: -17, z: 14, rotY: 0, corridor: 'ap_north' },
+        { x: 17, z: 14, rotY: -Math.PI / 2, corridor: 'am_west' },
+        { x: 17, z: -14, rotY: Math.PI, corridor: 'ap_south' },
+        { x: -17, z: -14, rotY: Math.PI / 2, corridor: 'am_east' }
       ];
 
       const signalLamps = [];
@@ -2382,27 +3704,60 @@
         box.position.set(4.5, 5.7, 0);
         mast.add(box);
 
-        // Lentes monocromáticas (Pare / Siga)
-        const lampTop = new THREE.Mesh(new THREE.CircleGeometry(0.2, 12), Mat.glowWhite);
+        // Lentes: Vermelho (Top), Amarelo (Mid), Verde (Bottom)
+        const lampTop = new THREE.Mesh(new THREE.CircleGeometry(0.18, 12), Mat.glowWhite);
         lampTop.position.set(4.5, 6.2, 0.24);
         mast.add(lampTop);
 
-        const lampBottom = new THREE.Mesh(new THREE.CircleGeometry(0.2, 12), Mat.windowDark);
+        const lampMid = new THREE.Mesh(new THREE.CircleGeometry(0.18, 12), Mat.windowDark);
+        lampMid.position.set(4.5, 5.7, 0.24);
+        mast.add(lampMid);
+
+        const lampBottom = new THREE.Mesh(new THREE.CircleGeometry(0.18, 12), Mat.windowDark);
         lampBottom.position.set(4.5, 5.2, 0.24);
         mast.add(lampBottom);
 
-        signalLamps.push({ lampTop, lampBottom });
+        signalLamps.push({ corridor: p.corridor, lampTop, lampMid, lampBottom });
         group.add(mast);
       });
 
-      let signalCycleTimer = 0;
+      // Ciclo semafórico realista de 32 segundos:
+      // 0: Afonso Pena Verde (13s)
+      // 1: Afonso Pena Amarelo (3s)
+      // 2: Amazonas Verde (13s)
+      // 3: Amazonas Amarelo (3s)
+      let rawTimer = 0;
       updateLoopList.push(() => {
-        signalCycleTimer += 0.015 * WORLD_STATE.speedFactor;
-        const phase = Math.floor(signalCycleTimer) % 2;
-        signalLamps.forEach((sl, idx) => {
-          const isGreen = (phase === 0 && (idx % 2 === 0)) || (phase === 1 && (idx % 2 === 1));
-          sl.lampTop.material = isGreen ? Mat.windowDark : Mat.glowWhite;
-          sl.lampBottom.material = isGreen ? Mat.glowWhite : Mat.windowDark;
+        rawTimer += 0.016 * WORLD_STATE.speedFactor;
+        const cycle = rawTimer % 32;
+        let phase = 0;
+        if (cycle < 13) phase = 0;
+        else if (cycle < 16) phase = 1;
+        else if (cycle < 29) phase = 2;
+        else phase = 3;
+
+        WORLD_TRAFFIC_STATE.signalPhase = phase;
+        WORLD_TRAFFIC_STATE.phaseTimer = cycle;
+
+        signalLamps.forEach(sl => {
+          const isAfonsoPena = sl.corridor.startsWith('ap_');
+          let green = false;
+          let yellow = false;
+          let red = false;
+
+          if (isAfonsoPena) {
+            if (phase === 0) green = true;
+            else if (phase === 1) yellow = true;
+            else red = true;
+          } else {
+            if (phase === 2) green = true;
+            else if (phase === 3) yellow = true;
+            else red = true;
+          }
+
+          sl.lampTop.material = red ? Mat.glowWhite : Mat.windowDark;
+          sl.lampMid.material = yellow ? Mat.glowWhite : Mat.windowDark;
+          sl.lampBottom.material = green ? Mat.glowWhite : Mat.windowDark;
         });
       });
 
@@ -2439,10 +3794,65 @@
       return group;
     }
 
-    function createCitizen(x, z, angle, speed = 0) {
+    // ----------------------------------------------------
+    // 7.4. IA COMPORTAMENTAL DOS CIDADÃOS & PEDESTRES (HFSM)
+    // ----------------------------------------------------
+    const BH_URBAN_DESTINATIONS = [
+      // Quarteirão Pataxó (Leste, Z > 0)
+      { name: 'Café Nice', x: 28.0, z: 38.0, rotY: Math.PI / 2, type: 'cafe', duration: 7.0 },
+      { name: 'Drogaria Araújo', x: 40.0, z: 26.0, rotY: 0, type: 'store', duration: 6.0 },
+      { name: 'Compro Ouro', x: 28.0, z: 26.0, rotY: Math.PI / 2, type: 'store', duration: 5.0 },
+      { name: 'Boteco da Praça', x: 28.0, z: 50.0, rotY: Math.PI / 2, type: 'bar', duration: 8.0 },
+      { name: 'Loteria Federal', x: 21.0, z: 34.0, rotY: 0, type: 'kiosk', duration: 4.5 },
+      { name: 'Mesas Café Pataxó', x: 25.0, z: 44.0, rotY: -Math.PI / 4, type: 'lounge', duration: 9.0 },
+
+      // Quarteirão Krenak (Oeste, Z > 0)
+      { name: 'Casa do Pão de Queijo', x: -28.0, z: 26.0, rotY: -Math.PI / 2, type: 'bakery', duration: 6.5 },
+      { name: 'Flores da Praça', x: -40.0, z: 26.0, rotY: 0, type: 'florist', duration: 7.5 },
+      { name: 'Discos & Vinil Vintage', x: -28.0, z: 38.0, rotY: -Math.PI / 2, type: 'store', duration: 7.0 },
+      { name: 'Mesas Café Krenak', x: -25.0, z: 32.0, rotY: Math.PI / 4, type: 'lounge', duration: 8.5 },
+
+      // Quarteirão Xacriabá (Oeste, Z < 0)
+      { name: 'Barbearia Real', x: -28.0, z: -28.0, rotY: -Math.PI / 2, type: 'barber', duration: 6.0 },
+      { name: 'Livraria Tradicional', x: -28.0, z: -40.0, rotY: -Math.PI / 2, type: 'books', duration: 8.0 },
+      { name: 'Banca Carijós', x: -22.0, z: -32.0, rotY: 0, type: 'newsstand', duration: 5.0 },
+
+      // Quarteirão Maxakali (Leste, Z < 0)
+      { name: 'Empório de Minas', x: 28.0, z: -28.0, rotY: Math.PI / 2, type: 'emporium', duration: 7.0 },
+      { name: 'Sapataria & Couros', x: 28.0, z: -40.0, rotY: Math.PI / 2, type: 'store', duration: 6.0 }
+    ];
+
+    const BH_CROSSWALK_ZONES = [
+      {
+        id: 'ap_north',
+        corridor: 'ap_north',
+        sideA: { x: 19.5, z: 22.0 }, // Calçada Leste
+        sideB: { x: -19.5, z: 22.0 } // Calçada Oeste
+      },
+      {
+        id: 'ap_south',
+        corridor: 'ap_south',
+        sideA: { x: 19.5, z: -22.0 },
+        sideB: { x: -19.5, z: -22.0 }
+      },
+      {
+        id: 'am_west',
+        corridor: 'am_west',
+        sideA: { x: -22.0, z: 16.5 }, // Calçada Norte
+        sideB: { x: -22.0, z: -16.5 } // Calçada Sul
+      },
+      {
+        id: 'am_east',
+        corridor: 'am_east',
+        sideA: { x: 22.0, z: 16.5 },
+        sideB: { x: 22.0, z: -16.5 }
+      }
+    ];
+
+    function createCitizen(initialX, initialZ, initialAngle, baseSpeed = 0.5) {
       const citizen = new THREE.Group();
-      citizen.position.set(x, 0, z);
-      citizen.rotation.y = angle;
+      citizen.position.set(initialX, 0, initialZ);
+      citizen.rotation.y = initialAngle;
 
       const legL = makeHybrid(new THREE.BoxGeometry(0.16, 0.75, 0.18), Mat.darkGreyBrutal, Mat.wireSubtle);
       legL.position.set(-0.13, 0.38, 0);
@@ -2463,24 +3873,215 @@
       visor.position.set(0, 1.55, 0.15);
       citizen.add(visor);
 
-      if (speed > 0) {
-        updateLoopList.push((t) => {
-          const walkPhase = t * speed * 6;
-          legL.rotation.x = Math.sin(walkPhase) * 0.4;
-          legR.rotation.x = -Math.sin(walkPhase) * 0.4;
-          citizen.position.z += Math.cos(citizen.rotation.y) * speed * 0.08;
-          citizen.position.x += Math.sin(citizen.rotation.y) * speed * 0.08;
+      // Estado interno da IA comportamental (HFSM)
+      const agent = {
+        state: 'WANDER', // 'WANDER' | 'VISITING_STORE' | 'APPROACH_CROSSWALK' | 'LOOKING' | 'CROSSING'
+        target: { x: initialX, z: initialZ },
+        targetAngle: initialAngle,
+        waitTimer: Math.random() * 3.0,
+        lookPhase: 0, // 0 = esquerda, 1 = direita, 2 = concluído
+        lookTimer: 0,
+        currentCrosswalk: null,
+        crossingToSide: null,
+        walkPhase: Math.random() * Math.PI * 2,
+        walkSpeed: baseSpeed > 0 ? baseSpeed : 0.45
+      };
 
-          if (Math.abs(citizen.position.x) > 160 || Math.abs(citizen.position.z) > 160) {
-            citizen.position.set(x, 0, z);
-          }
-        });
+      function pickNewDestination() {
+        const roll = Math.random();
+        if (roll < 0.45) {
+          // Visitar uma das lojas históricas da Praça Sete
+          const dest = BH_URBAN_DESTINATIONS[Math.floor(Math.random() * BH_URBAN_DESTINATIONS.length)];
+          agent.state = 'WANDER';
+          agent.target = { x: dest.x + (Math.random() - 0.5) * 1.5, z: dest.z + (Math.random() - 0.5) * 1.5 };
+          agent.nextState = 'VISITING_STORE';
+          agent.storeData = dest;
+        } else if (roll < 0.75) {
+          // Decidir atravessar a avenida por uma faixa zebrada
+          const cw = BH_CROSSWALK_ZONES[Math.floor(Math.random() * BH_CROSSWALK_ZONES.length)];
+          // Escolhe o lado mais próximo para começar
+          const distA = Math.hypot(citizen.position.x - cw.sideA.x, citizen.position.z - cw.sideA.z);
+          const distB = Math.hypot(citizen.position.x - cw.sideB.x, citizen.position.z - cw.sideB.z);
+          const startSide = distA < distB ? cw.sideA : cw.sideB;
+          const targetSide = distA < distB ? cw.sideB : cw.sideA;
+
+          agent.state = 'APPROACH_CROSSWALK';
+          agent.target = { x: startSide.x, z: startSide.z };
+          agent.currentCrosswalk = cw;
+          agent.crossingToSide = targetSide;
+        } else {
+          // Passear livremente pelos calçadões pedonais
+          const qx = (citizen.position.x > 0 ? 1 : -1) * (24.0 + Math.random() * 14.0);
+          const qz = (citizen.position.z > 0 ? 1 : -1) * (26.0 + Math.random() * 20.0);
+          agent.state = 'WANDER';
+          agent.target = { x: qx, z: qz };
+          agent.nextState = null;
+        }
       }
+
+      pickNewDestination();
+
+      updateLoopList.push((t) => {
+        const speedMul = WORLD_STATE.speedFactor;
+        const dt = 0.016 * speedMul;
+
+        // Animação da cabeça/visor
+        head.position.copy(head.position);
+
+        if (agent.state === 'WANDER' || agent.state === 'APPROACH_CROSSWALK') {
+          const dx = agent.target.x - citizen.position.x;
+          const dz = agent.target.z - citizen.position.z;
+          const dist = Math.hypot(dx, dz);
+
+          if (dist > 0.8) {
+            const targetRot = Math.atan2(dx, dz);
+            // Interpolação suave de rotação do corpo
+            citizen.rotation.y += (targetRot - citizen.rotation.y) * 0.1;
+            head.rotation.y = 0;
+            visor.rotation.y = 0;
+
+            const step = agent.walkSpeed * 0.09 * speedMul;
+            citizen.position.x += Math.sin(citizen.rotation.y) * step;
+            citizen.position.z += Math.cos(citizen.rotation.y) * step;
+
+            // Ciclo de pernas
+            agent.walkPhase += dt * agent.walkSpeed * 10;
+            legL.rotation.x = Math.sin(agent.walkPhase) * 0.4;
+            legR.rotation.x = -Math.sin(agent.walkPhase) * 0.4;
+          } else {
+            // Chegou ao destino intermediário
+            legL.rotation.x = 0;
+            legR.rotation.x = 0;
+
+            if (agent.state === 'APPROACH_CROSSWALK') {
+              // Chegou na beira da calçada da faixa: para e olha para os lados
+              agent.state = 'LOOKING';
+              agent.lookPhase = 0;
+              agent.lookTimer = 0;
+            } else if (agent.nextState === 'VISITING_STORE') {
+              agent.state = 'VISITING_STORE';
+              agent.waitTimer = agent.storeData.duration || 6.0;
+              citizen.rotation.y = agent.storeData.rotY;
+            } else {
+              agent.waitTimer = 2.0 + Math.random() * 3.0;
+              agent.state = 'IDLE';
+            }
+          }
+        } else if (agent.state === 'VISITING_STORE') {
+          // Se for café ou lounge de mesinhas, senta na cadeira confortavelmente
+          const isLounge = agent.storeData && (agent.storeData.type === 'cafe' || agent.storeData.type === 'lounge');
+          if (isLounge) {
+            legL.rotation.x = 1.35;
+            legR.rotation.x = 1.35;
+            torso.position.y = 0.78;
+            head.position.y = 1.28;
+            visor.position.y = 1.28;
+          } else {
+            legL.rotation.x = 0;
+            legR.rotation.x = 0;
+            torso.position.y = 1.05;
+            head.position.y = 1.55;
+            visor.position.y = 1.55;
+          }
+
+          // Micro-movimento de cabeça admirando a vitrine ou o café
+          head.rotation.y = Math.sin(t * 1.5) * 0.2;
+          visor.rotation.y = head.rotation.y;
+
+          agent.waitTimer -= dt;
+          if (agent.waitTimer <= 0) {
+            // Levanta da cadeira e retorna à postura bípede ereta
+            torso.position.y = 1.05;
+            head.position.y = 1.55;
+            visor.position.y = 1.55;
+            head.rotation.y = 0;
+            visor.rotation.y = 0;
+            pickNewDestination();
+          }
+        } else if (agent.state === 'LOOKING') {
+          // Olhando para a esquerda e para a direita antes de atravessar
+          legL.rotation.x = 0;
+          legR.rotation.x = 0;
+          agent.lookTimer += dt;
+
+          if (agent.lookPhase === 0) {
+            // Olhando para a esquerda
+            head.rotation.y = 0.7;
+            visor.rotation.y = 0.7;
+            if (agent.lookTimer > 1.2) {
+              agent.lookPhase = 1;
+              agent.lookTimer = 0;
+            }
+          } else if (agent.lookPhase === 1) {
+            // Olhando para a direita
+            head.rotation.y = -0.7;
+            visor.rotation.y = -0.7;
+            if (agent.lookTimer > 1.2) {
+              agent.lookPhase = 2;
+              agent.lookTimer = 0;
+              head.rotation.y = 0;
+              visor.rotation.y = 0;
+            }
+          } else {
+            // Verificação do semáforo: pedestre só atravessa se os carros naquele corredor estiverem com sinal VERMELHO
+            const cw = agent.currentCrosswalk;
+            const isAfonsoPena = cw.corridor.startsWith('ap_');
+            // Afonso Pena tem tráfego parado quando signalPhase é 2 (Amazonas Verde / AP Vermelho)
+            // Amazonas tem tráfego parado quando signalPhase é 0 (AP Verde / AM Vermelho)
+            const safeToCross = isAfonsoPena ? (WORLD_TRAFFIC_STATE.signalPhase === 2) : (WORLD_TRAFFIC_STATE.signalPhase === 0);
+
+            if (safeToCross) {
+              // Sinal verde para o pedestre! Inicia travessia segura pela faixa
+              agent.state = 'CROSSING';
+              agent.target = { x: agent.crossingToSide.x, z: agent.crossingToSide.z };
+              WORLD_TRAFFIC_STATE.crosswalks[cw.corridor].activePedestrians++;
+            }
+            // Se não for seguro, continua aguardando pacientemente na calçada
+          }
+        } else if (agent.state === 'CROSSING') {
+          // Atravessando a rua rigorosamente sobre a faixa zebrada
+          const dx = agent.target.x - citizen.position.x;
+          const dz = agent.target.z - citizen.position.z;
+          const dist = Math.hypot(dx, dz);
+
+          if (dist > 0.6) {
+            const targetRot = Math.atan2(dx, dz);
+            citizen.rotation.y = targetRot;
+            head.rotation.y = 0;
+            visor.rotation.y = 0;
+
+            const step = agent.walkSpeed * 0.11 * speedMul;
+            citizen.position.x += Math.sin(citizen.rotation.y) * step;
+            citizen.position.z += Math.cos(citizen.rotation.y) * step;
+
+            agent.walkPhase += dt * agent.walkSpeed * 11;
+            legL.rotation.x = Math.sin(agent.walkPhase) * 0.4;
+            legR.rotation.x = -Math.sin(agent.walkPhase) * 0.4;
+          } else {
+            // Travessia concluída com sucesso! Chegou à calçada do outro quarteirão
+            legL.rotation.x = 0;
+            legR.rotation.x = 0;
+            const cw = agent.currentCrosswalk;
+            if (cw && WORLD_TRAFFIC_STATE.crosswalks[cw.corridor]) {
+              WORLD_TRAFFIC_STATE.crosswalks[cw.corridor].activePedestrians = Math.max(0, WORLD_TRAFFIC_STATE.crosswalks[cw.corridor].activePedestrians - 1);
+            }
+            agent.state = 'IDLE';
+            agent.waitTimer = 1.5;
+          }
+        } else if (agent.state === 'IDLE') {
+          legL.rotation.x = 0;
+          legR.rotation.x = 0;
+          agent.waitTimer -= dt;
+          if (agent.waitTimer <= 0) {
+            pickNewDestination();
+          }
+        }
+      });
 
       return citizen;
     }
 
-    function createCyberDog(x, z, angle) {
+    function createCyberDog(x, z, angle, ownerCitizen = null) {
       const dog = new THREE.Group();
       dog.position.set(x, 0, z);
       dog.rotation.y = angle;
@@ -2489,10 +4090,12 @@
       body.position.y = 0.45;
       dog.add(body);
 
+      const dogLegs = [];
       [ [-0.28, 0.18, 0.15], [-0.28, 0.18, -0.15], [0.28, 0.18, 0.15], [0.28, 0.18, -0.15] ].forEach(pos => {
         const leg = makeHybrid(new THREE.BoxGeometry(0.1, 0.35, 0.1), Mat.midGreyBrutal, Mat.wireWhite);
         leg.position.set(pos[0], pos[1], pos[2]);
         dog.add(leg);
+        dogLegs.push(leg);
       });
 
       const head = makeHybrid(new THREE.BoxGeometry(0.32, 0.28, 0.26), Mat.whiteBrutal, Mat.wireWhite);
@@ -2508,8 +4111,38 @@
       tail.rotation.z = -0.5;
       dog.add(tail);
 
+      let trotPhase = Math.random() * Math.PI;
+
       updateLoopList.push((t) => {
-        tail.rotation.z = -0.5 + Math.sin(t * 5) * 0.2;
+        const speedMul = WORLD_STATE.speedFactor;
+        tail.rotation.z = -0.5 + Math.sin(t * 7) * 0.26;
+
+        if (ownerCitizen) {
+          // Seguir o dono a uma distância confortável de ~1.1m (companion steering)
+          const targetX = ownerCitizen.position.x + Math.cos(ownerCitizen.rotation.y) * 0.85 - Math.sin(ownerCitizen.rotation.y) * 0.45;
+          const targetZ = ownerCitizen.position.z - Math.sin(ownerCitizen.rotation.y) * 0.85 - Math.cos(ownerCitizen.rotation.y) * 0.45;
+          const dx = targetX - dog.position.x;
+          const dz = targetZ - dog.position.z;
+          const dist = Math.hypot(dx, dz);
+
+          if (dist > 0.45) {
+            const targetRot = Math.atan2(dx, dz) + Math.PI / 2;
+            dog.rotation.y += (targetRot - dog.rotation.y) * 0.14;
+            const moveStep = Math.min(dist * 0.12, 0.09 * speedMul);
+            dog.position.x += (dx / dist) * moveStep;
+            dog.position.z += (dz / dist) * moveStep;
+
+            // Trote quadrúpede sincronizado
+            trotPhase += 0.016 * speedMul * 14;
+            dogLegs[0].rotation.z = Math.sin(trotPhase) * 0.45;
+            dogLegs[1].rotation.z = -Math.sin(trotPhase) * 0.45;
+            dogLegs[2].rotation.z = -Math.sin(trotPhase) * 0.45;
+            dogLegs[3].rotation.z = Math.sin(trotPhase) * 0.45;
+          } else {
+            // Em repouso ao lado do dono
+            dogLegs.forEach(l => { l.rotation.z = 0; });
+          }
+        }
       });
 
       return dog;
@@ -2654,117 +4287,105 @@
     }
 
     // ----------------------------------------------------
-    // 10. DRONES DE PATRULHA & HOLOFOTES VOLUMÉTRICOS
-    // ----------------------------------------------------
-    function createReconPatrolDrones() {
-      const group = new THREE.Group();
-      const drones = [
-        { radius: 65, alt: 36, speed: 0.22, phase: 0.0 },
-        { radius: 95, alt: 48, speed: -0.16, phase: 1.8 },
-        { radius: 42, alt: 28, speed: 0.28, phase: 3.4 },
-        { radius: 110, alt: 54, speed: -0.12, phase: 4.9 }
-      ];
-
-      drones.forEach((cfg) => {
-        const drone = new THREE.Group();
-
-        const bodyGeo = new THREE.OctahedronGeometry(1.6, 0);
-        const body = makeHybrid(bodyGeo, Mat.charcoalBrutal, Mat.wireWhite);
-        body.scale.set(1.4, 0.6, 1.4);
-        drone.add(body);
-
-        for (let a = 0; a < 4; a++) {
-          const armAng = (a * Math.PI) / 2 + Math.PI / 4;
-          const armMesh = new THREE.Mesh(new THREE.BoxGeometry(0.3, 0.2, 2.2), Mat.darkGreyBrutal);
-          armMesh.position.set(Math.cos(armAng) * 1.5, 0, Math.sin(armAng) * 1.5);
-          armMesh.rotation.y = -armAng;
-          drone.add(armMesh);
-
-          const rotor = new THREE.Mesh(new THREE.CylinderGeometry(1.1, 1.1, 0.05, 12), Mat.glassFrosted);
-          rotor.position.set(Math.cos(armAng) * 2.5, 0.2, Math.sin(armAng) * 2.5);
-          drone.add(rotor);
-        }
-
-        const eye = new THREE.Mesh(new THREE.SphereGeometry(0.4, 8, 8), Mat.glowWhite);
-        eye.position.set(0, -0.4, 0.6);
-        drone.add(eye);
-
-        // Feixe Cônico de Holofote para Baixo
-        const coneGeo = new THREE.ConeGeometry(5.5, 26, 16, 1, true);
-        coneGeo.translate(0, -13, 0);
-        const beamCone = new THREE.Mesh(coneGeo, new THREE.MeshBasicMaterial({
-          color: 0xffffff,
-          transparent: true,
-          opacity: 0.08,
-          side: THREE.DoubleSide,
-          depthWrite: false
-        }));
-        drone.add(beamCone);
-
-        // Spot no Chão (Círculo de Luz)
-        const spotDisc = new THREE.Mesh(
-          new THREE.RingGeometry(0.1, 4.5, 16).rotateX(-Math.PI / 2),
-          new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.15, side: THREE.DoubleSide })
-        );
-        group.add(spotDisc);
-
-        group.add(drone);
-
-        updateLoopList.push((t) => {
-          const ang = t * cfg.speed + cfg.phase;
-          const dx = Math.cos(ang) * cfg.radius + Math.sin(t * 0.6 + cfg.phase) * 6;
-          const dz = Math.sin(ang) * cfg.radius;
-          const dy = cfg.alt + Math.sin(t * 1.2 + cfg.phase) * 3;
-
-          drone.position.set(dx, dy, dz);
-          drone.rotation.y = -ang + Math.PI / 2;
-          drone.rotation.x = Math.sin(t * 0.8) * 0.08;
-          drone.rotation.z = Math.cos(t * 0.8) * 0.08;
-
-          spotDisc.position.set(dx, 0.15, dz);
-        });
-      });
-
-      return group;
-    }
-
-    // ----------------------------------------------------
-    // 11. ARRANHA-CÉUS MONOCROMÁTICOS DA PERIFERIA URBANA DE BH
+    // 11. ARRANHA-CÉUS CLÁSSICOS & ART DÉCO DE BELO HORIZONTE (LOD OTIMIZADO & PROCEDURAL)
     // ----------------------------------------------------
     function createCityPerimeterTower(w, d, h, seedMod = 0) {
       const group = new THREE.Group();
       const bRng = new SeededRNG(WORLD_STATE.seed + seedMod + 101);
 
-      const tiers = 2 + Math.floor(bRng.range(1, 3.2));
+      const tiers = 3 + Math.floor(bRng.range(0, 1.8)); // 3 a 4 tiers escalonados Art Déco
       let currY = 0;
       let currW = w;
       let currD = d;
 
+      // Seleção da textura procedural de fachada Art Déco
+      const matChoice = (seedMod % 3 === 0) ? Mat.facadeTex1 : (seedMod % 3 === 1 ? Mat.facadeTex2 : Mat.facadeTex3);
+
+      // 1. TÉRREO CLÁSSICO / PLINTO COM VITRINES E ARCADAS COMERCIAIS
+      const groundH = 6.2;
+      const groundBase = new THREE.Mesh(new THREE.BoxGeometry(currW * 1.02, groundH, currD * 1.02), Mat.charcoalBrutal);
+      groundBase.position.y = groundH / 2;
+      group.add(groundBase);
+
+      // Cornija de Cantaria do Plinto
+      const plinthCornice = new THREE.Mesh(new THREE.BoxGeometry(currW * 1.06, 0.75, currD * 1.06), Mat.silverBrutal);
+      plinthCornice.position.y = groundH + 0.35;
+      group.add(plinthCornice);
+
+      // Vitrines Comerciais no Térreo (Frente e Fundo)
+      [-currD * 0.51 - 0.05, currD * 0.51 + 0.05].forEach((vz, vIdx) => {
+        const vGlass = new THREE.Mesh(new THREE.PlaneGeometry(currW * 0.76, 3.5), Mat.windowLitPure);
+        vGlass.position.set(0, 2.4, vz + (vIdx === 0 ? -0.05 : 0.05));
+        if (vIdx === 1) vGlass.rotation.y = Math.PI;
+        group.add(vGlass);
+      });
+
+      currY = groundH + 0.7;
+
+      // 2. CORPO ESCALONADO ART DÉCO COM PILASTRAS E CORNIJAS
       for (let t = 0; t < tiers; t++) {
-        const tierH = (h / tiers) * bRng.range(0.85, 1.15);
-        const mat = t === 0 ? Mat.charcoalBrutal : (t === tiers - 1 ? Mat.whiteBrutal : Mat.midGreyBrutal);
-        const box = makeHybrid(new THREE.BoxGeometry(currW, tierH, currD), mat, Mat.wireWhite);
-        box.position.y = currY + tierH / 2;
-        group.add(box);
+        const tierH = ((h - groundH) / tiers) * bRng.range(0.9, 1.12);
 
-        // Faixa de iluminação no topo do tier
-        const edgeBand = new THREE.Mesh(new THREE.BoxGeometry(currW * 1.02, 0.45, currD * 1.02), Mat.glowWhite);
-        edgeBand.position.y = currY + tierH;
-        group.add(edgeBand);
+        // Bloco do Tier com textura procedimental Art Déco rica (janelas iluminadas, esquadrias e peitoris)
+        const tierBox = new THREE.Mesh(new THREE.BoxGeometry(currW, tierH, currD), matChoice);
+        tierBox.position.y = currY + tierH / 2;
+        tierBox.castShadow = true;
+        tierBox.receiveShadow = true;
+        group.add(tierBox);
 
-        currY += tierH;
-        currW *= 0.78;
-        currD *= 0.78;
+        // Cornija Saliente Clássica no Topo do Tier (Beiral Esculpido Art Déco)
+        const topCornice = new THREE.Mesh(new THREE.BoxGeometry(currW * 1.07, 0.85, currD * 1.07), Mat.silverBrutal);
+        topCornice.position.y = currY + tierH;
+        group.add(topCornice);
+
+        // Friso Intermediário
+        const midFrieze = new THREE.Mesh(new THREE.BoxGeometry(currW * 1.03, 0.38, currD * 1.03), Mat.whiteBrutal);
+        midFrieze.position.y = currY + tierH * 0.52;
+        group.add(midFrieze);
+
+        // Pilastras Verticais Salientes nos 4 Cantos (Enfatizam o Verticalismo Art Déco)
+        [
+          [-currW / 2, -currD / 2],
+          [currW / 2, -currD / 2],
+          [-currW / 2, currD / 2],
+          [currW / 2, currD / 2]
+        ].forEach(cp => {
+          const cornerPil = new THREE.Mesh(new THREE.BoxGeometry(0.85, tierH, 0.85), Mat.whiteBrutal);
+          cornerPil.position.set(cp[0], currY + tierH / 2, cp[1]);
+          group.add(cornerPil);
+        });
+
+        currY += tierH + 0.85;
+        currW *= 0.82;
+        currD *= 0.82;
       }
 
-      // Mastro de telecomunicações no topo
-      const spireH = bRng.range(12, 22);
-      const spire = makeHybrid(new THREE.CylinderGeometry(0.18, 0.55, spireH, 4), Mat.whiteBrutal, Mat.wireWhite);
-      spire.position.y = currY + spireH / 2;
+      // 3. COROAMENTO ART DÉCO / PLATIBANDA ZIGGURAT NO TOPO
+      const crownH = 3.6;
+      const crown = new THREE.Mesh(new THREE.BoxGeometry(currW * 0.95, crownH, currD * 0.95), Mat.whiteBrutal);
+      crown.position.y = currY + crownH / 2;
+      group.add(crown);
+
+      // Pináculos Clássicos nos Cantos da Platibanda
+      [
+        [-currW * 0.45, -currD * 0.45],
+        [currW * 0.45, -currD * 0.45],
+        [-currW * 0.45, currD * 0.45],
+        [currW * 0.45, currD * 0.45]
+      ].forEach(pin => {
+        const obelisk = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.45, 2.4, 4), Mat.whiteBrutal);
+        obelisk.position.set(pin[0], currY + crownH + 1.2, pin[1]);
+        group.add(obelisk);
+      });
+
+      // Mastro de Telecomunicações / Luz Guia Aeronáutica
+      const spireH = bRng.range(14, 24);
+      const spire = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.55, spireH, 4), Mat.whiteBrutal);
+      spire.position.y = currY + crownH + spireH / 2;
       group.add(spire);
 
       const beacon = new THREE.Mesh(new THREE.SphereGeometry(0.75, 8, 8), Mat.glowWhite);
-      beacon.position.y = currY + spireH;
+      beacon.position.y = currY + crownH + spireH;
       group.add(beacon);
 
       return group;
@@ -2773,10 +4394,392 @@
     // ----------------------------------------------------
     // MONTAGEM GERAL: PRAÇA SETE DE SETEMBRO (BELO HORIZONTE)
     // ----------------------------------------------------
+    
+    // ----------------------------------------------------
+    // 8. BIBLIOTECA PROCEDURAL DE ÁRVORES (5 VARIAÇÕES DE STANDALONE-3D-CITY)
+    // ----------------------------------------------------
+    const TreeLibrary = {
+      // 1. Pinheiro Geométrico (Faceted Pine)
+      createConifer: (scale = 1.0, seedMod = 0) => {
+        const group = new THREE.Group();
+        const treeRng = new SeededRNG(WORLD_STATE.seed + seedMod + 101);
+        
+        const trunkH = 3.5 * scale;
+        const trunkR = 0.35 * scale;
+        const trunkGeo = new THREE.CylinderGeometry(trunkR * 0.7, trunkR, trunkH, 6);
+        const trunk = makeHybrid(trunkGeo, Mat.darkGreyBrutal, Mat.wireSubtle);
+        trunk.position.y = trunkH / 2;
+        group.add(trunk);
+
+        const layers = 3 + Math.floor(treeRng.range(0, 1.8));
+        let currY = trunkH * 0.7;
+        let baseRadius = 2.4 * scale;
+
+        for (let i = 0; i < layers; i++) {
+          const coneH = (3.0 - i * 0.45) * scale;
+          const coneR = (baseRadius - i * 0.5) * (0.9 + treeRng.range(0, 0.2));
+          const coneGeo = new THREE.ConeGeometry(coneR, coneH, 6);
+          const foliage = makeHybrid(coneGeo, Mat.ficusCanopy, Mat.wireWhite);
+          foliage.position.y = currY + coneH / 2;
+          foliage.rotation.y = treeRng.range(0, Math.PI);
+          group.add(foliage);
+          currY += coneH * 0.55;
+        }
+        return group;
+      },
+
+      // 2. Carvalho Geodésico (Geodesic Oak - Fícus Tradicional de BH)
+      createOak: (scale = 1.0, seedMod = 0) => {
+        const group = new THREE.Group();
+        const treeRng = new SeededRNG(WORLD_STATE.seed + seedMod + 202);
+
+        const trunkH = 4.2 * scale;
+        const trunkGeo = new THREE.CylinderGeometry(0.3 * scale, 0.6 * scale, trunkH, 5);
+        const trunk = makeHybrid(trunkGeo, Mat.darkGreyBrutal, Mat.wireSubtle);
+        trunk.position.y = trunkH / 2;
+        group.add(trunk);
+
+        const numBranches = 3;
+        for (let b = 0; b < numBranches; b++) {
+          const branchAngle = (b / numBranches) * Math.PI * 2 + treeRng.range(0, 0.5);
+          const branchGeo = new THREE.CylinderGeometry(0.18 * scale, 0.25 * scale, 2.2 * scale, 4);
+          const branch = makeHybrid(branchGeo, Mat.charcoalBrutal, Mat.wireSubtle);
+          branch.position.set(Math.cos(branchAngle) * 0.6 * scale, trunkH * 0.75, Math.sin(branchAngle) * 0.6 * scale);
+          branch.rotation.z = Math.cos(branchAngle) * 0.7;
+          branch.rotation.x = Math.sin(branchAngle) * 0.7;
+          group.add(branch);
+        }
+
+        const clusters = [
+          { x: 0, y: trunkH + 1.2 * scale, z: 0, r: 2.1 * scale, detail: 1 },
+          { x: -1.2 * scale, y: trunkH * 0.9, z: 0.8 * scale, r: 1.4 * scale, detail: 0 },
+          { x: 1.1 * scale, y: trunkH * 0.95, z: -0.7 * scale, r: 1.5 * scale, detail: 0 },
+          { x: 0.3 * scale, y: trunkH * 1.1, z: -1.1 * scale, r: 1.3 * scale, detail: 0 }
+        ];
+
+        clusters.forEach((c) => {
+          const icoGeo = new THREE.IcosahedronGeometry(c.r, c.detail);
+          const mat = c.detail === 1 ? Mat.whiteBrutal : Mat.ficusCanopy;
+          const cluster = makeHybrid(icoGeo, mat, Mat.wireWhite);
+          cluster.position.set(c.x, c.y, c.z);
+          cluster.rotation.set(treeRng.range(0, 3), treeRng.range(0, 3), 0);
+          group.add(cluster);
+        });
+
+        return group;
+      },
+
+      // 3. Salgueiro Cristalino (Cascata Angular)
+      createWillow: (scale = 1.0, seedMod = 0) => {
+        const group = new THREE.Group();
+        const treeRng = new SeededRNG(WORLD_STATE.seed + seedMod + 303);
+
+        const trunkH = 5.0 * scale;
+        const trunkGeo = new THREE.CylinderGeometry(0.25 * scale, 0.7 * scale, trunkH, 6);
+        const trunk = makeHybrid(trunkGeo, Mat.charcoalBrutal, Mat.wireSubtle);
+        trunk.position.y = trunkH / 2;
+        group.add(trunk);
+
+        const crownGeo = new THREE.DodecahedronGeometry(1.6 * scale);
+        const crown = makeHybrid(crownGeo, Mat.whiteBrutal, Mat.wireWhite);
+        crown.position.y = trunkH + 0.5 * scale;
+        group.add(crown);
+
+        const tendrilCount = 6;
+        for (let i = 0; i < tendrilCount; i++) {
+          const theta = (i / tendrilCount) * Math.PI * 2;
+          const tendrilGroup = new THREE.Group();
+          const segGeo = new THREE.CylinderGeometry(0.08 * scale, 0.15 * scale, 2.6 * scale, 4);
+          const tendril = makeHybrid(segGeo, Mat.silverBrutal, Mat.wireWhite);
+          tendril.position.y = -1.3 * scale;
+          tendrilGroup.add(tendril);
+
+          const tipGeo = new THREE.OctahedronGeometry(0.35 * scale);
+          const tip = makeHybrid(tipGeo, Mat.whiteBrutal, Mat.wireWhite);
+          tip.position.y = -2.8 * scale;
+          tendrilGroup.add(tip);
+
+          tendrilGroup.position.set(Math.cos(theta) * 1.6 * scale, trunkH + 0.3 * scale, Math.sin(theta) * 1.6 * scale);
+          tendrilGroup.rotation.z = Math.cos(theta) * 0.25;
+          tendrilGroup.rotation.x = Math.sin(theta) * 0.25;
+          group.add(tendrilGroup);
+        }
+        return group;
+      },
+
+      // 4. Bonsai Zen Minimalista (Pratos Platônicos)
+      createBonsai: (scale = 1.0, seedMod = 0) => {
+        const group = new THREE.Group();
+        const treeRng = new SeededRNG(WORLD_STATE.seed + seedMod + 404);
+
+        const potGeo = new THREE.CylinderGeometry(1.4 * scale, 1.0 * scale, 0.55 * scale, 8);
+        const pot = makeHybrid(potGeo, Mat.charcoalBrutal, Mat.wireWhite);
+        pot.position.y = 0.28 * scale;
+        group.add(pot);
+
+        let currP = new THREE.Vector3(0, 0.55 * scale, 0);
+        const segs = [
+          { dir: new THREE.Vector3(0.4, 1.0, 0.2), len: 1.4 * scale },
+          { dir: new THREE.Vector3(-0.3, 0.9, -0.2), len: 1.2 * scale },
+          { dir: new THREE.Vector3(0.25, 0.8, 0.15), len: 1.0 * scale }
+        ];
+
+        segs.forEach((s, idx) => {
+          const segGeo = new THREE.CylinderGeometry((0.28 - idx * 0.06) * scale, (0.36 - idx * 0.06) * scale, s.len, 5);
+          const segMesh = makeHybrid(segGeo, Mat.darkGreyBrutal, Mat.wireSubtle);
+          segMesh.position.copy(currP).addScaledVector(s.dir, 0.5);
+          segMesh.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), s.dir.clone().normalize());
+          group.add(segMesh);
+
+          const cloudGeo = new THREE.CylinderGeometry((1.1 - idx * 0.15) * scale, (1.25 - idx * 0.15) * scale, 0.28 * scale, 6);
+          const cloud = makeHybrid(cloudGeo, Mat.whiteBrutal, Mat.wireWhite);
+          cloud.position.copy(currP).add(s.dir);
+          group.add(cloud);
+          currP.add(s.dir);
+        });
+        return group;
+      },
+
+      // 5. Palmeira Prisma (Frondes Radiais de Polígonos)
+      createPalm: (scale = 1.0, seedMod = 0) => {
+        const group = new THREE.Group();
+        const treeRng = new SeededRNG(WORLD_STATE.seed + seedMod + 505);
+
+        const rings = 5;
+        const trunkH = 5.4 * scale;
+        for (let r = 0; r < rings; r++) {
+          const ringGeo = new THREE.CylinderGeometry((0.32 - r * 0.02) * scale, (0.38 - r * 0.02) * scale, (trunkH / rings) * 0.95, 5);
+          const ring = makeHybrid(ringGeo, Mat.charcoalBrutal, Mat.wireSubtle);
+          ring.position.y = (r + 0.5) * (trunkH / rings);
+          ring.rotation.y = r * 0.4;
+          group.add(ring);
+        }
+
+        const frondCount = 6;
+        for (let f = 0; f < frondCount; f++) {
+          const angle = (f / frondCount) * Math.PI * 2;
+          const frondGeo = new THREE.ConeGeometry(0.5 * scale, 2.8 * scale, 4);
+          frondGeo.translate(0, 1.4 * scale, 0);
+          const frond = makeHybrid(frondGeo, Mat.whiteBrutal, Mat.wireWhite);
+          frond.position.set(0, trunkH, 0);
+          frond.rotation.y = angle;
+          frond.rotation.x = 1.15 + treeRng.range(0, 0.2);
+          group.add(frond);
+        }
+        return group;
+      }
+    };
+
+    // ----------------------------------------------------
+    // 9. JARDINS URBANOS, CANTEIROS & ROCHAS PROCEDURAIS
+    // ----------------------------------------------------
+    function createPlazaBotanicalGardensAndTrees() {
+      const group = new THREE.Group();
+
+      // 1. Canteiros com Fícus Centenários e Pedras Decorativas nos Quarteirões Fechados
+      // TODAS AS ÁRVORES POSICIONADAS ESTRITAMENTE NOS CALÇADÕES DOS 4 QUARTEIRÕES (|X| >= 24, |Z| >= 24)
+      // NENHUMA ÁRVORE OU CANTEIRO NO LEITO CARROÇÁVEL DA AFONSO PENA (|X| <= 17) OU AMAZONAS (|Z| <= 14)
+      const treeLocs = [
+        // Quarteirão Pataxó (Calçadão Carijós Leste: X > 0, Z > 0)
+        { x: 26.0, z: 36.0, type: 'oak', scale: 0.95 },
+        { x: 34.0, z: 46.0, type: 'conifer', scale: 0.85 },
+        { x: 24.0, z: 56.0, type: 'oak', scale: 0.90 },
+        // Quarteirão Krenak (Calçadão Carijós Oeste: X < 0, Z > 0)
+        { x: -26.0, z: 36.0, type: 'oak', scale: 0.95 },
+        { x: -34.0, z: 46.0, type: 'conifer', scale: 0.85 },
+        { x: -24.0, z: 56.0, type: 'oak', scale: 0.90 },
+        // Quarteirão Xacriabá (Calçadão Rio de Janeiro Oeste: X < 0, Z < 0)
+        { x: -26.0, z: -36.0, type: 'willow', scale: 0.9 },
+        { x: -34.0, z: -46.0, type: 'oak', scale: 0.88 },
+        { x: -24.0, z: -56.0, type: 'willow', scale: 0.92 },
+        // Quarteirão Maxakali (Calçadão Rio de Janeiro Leste: X > 0, Z < 0)
+        { x: 26.0, z: -36.0, type: 'palm', scale: 0.92 },
+        { x: 34.0, z: -46.0, type: 'oak', scale: 0.88 },
+        { x: 24.0, z: -56.0, type: 'palm', scale: 0.90 },
+        // Calçadões Pedonais da Afonso Pena (Afastados da Pista |X| >= 24)
+        { x: -25.0, z: 72.0, type: 'oak', scale: 1.05 },
+        { x: 25.0, z: 72.0, type: 'oak', scale: 1.05 },
+        { x: -25.0, z: -72.0, type: 'oak', scale: 1.05 },
+        { x: 25.0, z: -72.0, type: 'oak', scale: 1.05 },
+        // Calçadões Pedonais da Amazonas (Afastados da Pista |Z| >= 22)
+        { x: 68.0, z: -22.0, type: 'palm', scale: 1.0 },
+        { x: 68.0, z: 22.0, type: 'palm', scale: 1.0 },
+        { x: -68.0, z: -22.0, type: 'palm', scale: 1.0 },
+        { x: -68.0, z: 22.0, type: 'palm', scale: 1.0 }
+      ];
+
+      treeLocs.forEach((tl, idx) => {
+        let treeMesh;
+        switch (tl.type) {
+          case 'oak': treeMesh = TreeLibrary.createOak(tl.scale, idx * 19); break;
+          case 'conifer': treeMesh = TreeLibrary.createConifer(tl.scale, idx * 23); break;
+          case 'willow': treeMesh = TreeLibrary.createWillow(tl.scale, idx * 31); break;
+          case 'palm': treeMesh = TreeLibrary.createPalm(tl.scale, idx * 37); break;
+          default: treeMesh = TreeLibrary.createBonsai(tl.scale, idx * 41); break;
+        }
+        treeMesh.position.set(tl.x, 0.22, tl.z);
+        group.add(treeMesh);
+
+        // Canteiro Octogonal de Cantaria de Granito ao Redor da Base da Árvore
+        const planterGeo = new THREE.CylinderGeometry(1.6 * tl.scale, 1.7 * tl.scale, 0.45, 8);
+        const planter = makeHybrid(planterGeo, Mat.charcoalBrutal, Mat.wireWhite);
+        planter.position.set(tl.x, 0.225, tl.z);
+        group.add(planter);
+
+        // Laje / Rocha Decorativa Low-Poly no Canteiro
+        const rockGeo = new THREE.DodecahedronGeometry(0.55 * tl.scale, 0);
+        const rock = makeHybrid(rockGeo, Mat.silverBrutal, Mat.wireWhite);
+        rock.position.set(tl.x + 0.65 * tl.scale, 0.42, tl.z + 0.45 * tl.scale);
+        rock.rotation.set(idx * 0.7, idx * 1.2, 0);
+        group.add(rock);
+      });
+
+      // 2. Jardins Zen em Vasos Escalonados no Centro dos Quarteirões Fechados (Livres de Vias)
+      const zenBonsais = [
+        { x: 24.0, z: 24.0 },
+        { x: -24.0, z: 24.0 },
+        { x: 24.0, z: -24.0 },
+        { x: -24.0, z: -24.0 }
+      ];
+      zenBonsais.forEach((zb, zIdx) => {
+        const bonsai = TreeLibrary.createBonsai(0.85, zIdx * 53);
+        bonsai.position.set(zb.x, 0.22, zb.z);
+        group.add(bonsai);
+      });
+
+      return group;
+    }
+
+    // ----------------------------------------------------
+    // 10. BEQUINHOS, RUAS ESTREITAS & PASSARELAS AÉREAS ELEVADAS
+    // ----------------------------------------------------
+    function createSecondaryAlleysAndWalkways() {
+      const group = new THREE.Group();
+
+      // BECO DOS ARTISTAS (ALAMEDA SECUNDÁRIA PEDONAL TOTALMENTE NO NÍVEL DO SOLO)
+      const alleyWidth = 8.0;
+      const alleyLength = 48.0;
+
+      // Piso de Lajes de Granito Chiaroscuro no solo
+      const alleyFloorGeo = new THREE.BoxGeometry(alleyLength, 0.25, alleyWidth);
+      const alleyFloor = makeHybrid(alleyFloorGeo, Mat.boulevardPave, Mat.wireSubtle);
+      alleyFloor.position.set(44.0, 0.125, 62.0);
+      group.add(alleyFloor);
+
+      // Grelhas de Drenagem no chão
+      [-16, 0, 16].forEach(gx => {
+        const grate = makeHybrid(new THREE.BoxGeometry(0.8, 0.05, alleyWidth * 0.85), Mat.charcoalBrutal, Mat.wireWhite);
+        grate.position.set(44.0 + gx, 0.26, 62.0);
+        group.add(grate);
+      });
+
+      // Postes Coloniais de Iluminação no Beco (fixos no chão)
+      [-14, 0, 14].forEach(px => {
+        const lampPost = new THREE.Group();
+        lampPost.position.set(44.0 + px, 0.22, 65.5);
+
+        const pole = makeHybrid(new THREE.CylinderGeometry(0.08, 0.12, 3.8, 6), Mat.charcoalBrutal, Mat.wireSubtle);
+        pole.position.y = 1.9;
+        lampPost.add(pole);
+
+        const lantern = new THREE.Mesh(new THREE.SphereGeometry(0.26, 8, 8), Mat.glowWhite);
+        lantern.position.y = 3.8;
+        lampPost.add(lantern);
+
+        group.add(lampPost);
+      });
+
+      return group;
+    }
+
+    // ----------------------------------------------------
+    // 11. TIPOLOGIAS ARQUITETÔNICAS EXPANDIDAS (MODULARES, ARCOLOGIAS, OBELISCOS)
+    // ----------------------------------------------------
+    function createArchitecturalExpansionBlocks() {
+      const group = new THREE.Group();
+
+      // 1. Complexo Modular Brutalista (Blocos Interconectados em Balanço) - Setor Leste
+      const modComplex = new THREE.Group();
+      modComplex.position.set(72.0, 0.22, 38.0);
+      const subBlocks = [
+        { w: 14, h: 28, d: 14, x: 0, z: 0, mat: Mat.charcoalBrutal },
+        { w: 10, h: 42, d: 11, x: -4, z: -4, mat: Mat.midGreyBrutal },
+        { w: 12, h: 22, d: 13, x: 5, z: 3, mat: Mat.silverBrutal }
+      ];
+      subBlocks.forEach(sb => {
+        const bMesh = makeHybrid(new THREE.BoxGeometry(sb.w, sb.h, sb.d), sb.mat, Mat.wireWhite);
+        bMesh.position.set(sb.x, sb.h / 2, sb.z);
+        modComplex.add(bMesh);
+
+        // Janelas em fita
+        for (let f = 2; f * 4.5 < sb.h - 2; f++) {
+          const wF = new THREE.Mesh(new THREE.PlaneGeometry(sb.w * 0.85, 1.4), Mat.windowLitPure);
+          wF.position.set(sb.x, f * 4.5, sb.z + sb.d / 2 + 0.08);
+          modComplex.add(wF);
+        }
+      });
+      // Heliponto no topo do bloco mais alto
+      const helipad = makeHybrid(new THREE.CylinderGeometry(4.5, 4.5, 0.35, 16), Mat.whiteBrutal, Mat.wireWhite);
+      helipad.position.set(-4, 42.2, -4);
+      modComplex.add(helipad);
+      group.add(modComplex);
+
+      // 2. Arcologia Piramidal em Terraços - Setor Oeste
+      const arcology = new THREE.Group();
+      arcology.position.set(-72.0, 0.22, 38.0);
+      const arcLevels = 4;
+      let currR = 14;
+      let currY = 0;
+      for (let l = 0; l < arcLevels; l++) {
+        const lH = 9.0;
+        const cyl = makeHybrid(new THREE.CylinderGeometry(currR * 0.82, currR, lH, 12), l === 0 ? Mat.charcoalBrutal : Mat.silverBrutal, Mat.wireWhite);
+        cyl.position.y = currY + lH / 2;
+        arcology.add(cyl);
+
+        // Terraço com guarda-corpo wireframe
+        const terraceGeo = new THREE.RingGeometry(currR * 0.85, currR * 1.05, 12);
+        terraceGeo.rotateX(-Math.PI / 2);
+        const terrace = new THREE.LineSegments(new THREE.WireframeGeometry(terraceGeo), Mat.wireWhite);
+        terrace.position.y = currY + lH;
+        arcology.add(terrace);
+
+        currY += lH;
+        currR *= 0.82;
+      }
+      group.add(arcology);
+
+      // 3. Obelisco Monolítico Hexagonal com Exoesqueleto - Setor Sul
+      const obelisk = new THREE.Group();
+      obelisk.position.set(-58.0, 0.22, -58.0);
+      const obH = 48.0;
+      const obGeo = new THREE.CylinderGeometry(4.5, 7.5, obH, 6);
+      const obMesh = makeHybrid(obGeo, Mat.whiteBrutal, Mat.wireWhite);
+      obMesh.position.y = obH / 2;
+      obelisk.add(obMesh);
+      // Anéis de reforço externos em wireframe
+      for (let r = 1; r <= 4; r++) {
+        const ringGeo = new THREE.TorusGeometry(6.8 - r * 0.5, 0.16, 4, 6);
+        ringGeo.rotateX(Math.PI / 2);
+        const ringMesh = new THREE.LineSegments(new THREE.WireframeGeometry(ringGeo), Mat.wireWhite);
+        ringMesh.position.y = (obH / 5) * r;
+        obelisk.add(ringMesh);
+      }
+      group.add(obelisk);
+
+      return group;
+    }
+
     function buildStructuredMetropolis() {
       worldGroup.clear();
       updateLoopList.length = 0;
       blinkingWindows.length = 0;
+      if (typeof WORLD_TRAFFIC_STATE !== 'undefined') {
+        WORLD_TRAFFIC_STATE.allVehicles.length = 0;
+        WORLD_TRAFFIC_STATE.crosswalks.ap_north.activePedestrians = 0;
+        WORLD_TRAFFIC_STATE.crosswalks.ap_south.activePedestrians = 0;
+        WORLD_TRAFFIC_STATE.crosswalks.am_west.activePedestrians = 0;
+        WORLD_TRAFFIC_STATE.crosswalks.am_east.activePedestrians = 0;
+      }
 
       rng = new SeededRNG(WORLD_STATE.seed);
 
@@ -2806,7 +4809,7 @@
 
       // 9. Arranha-Céus de Fundo e Periferia Urbana do Hipercentro de BH
       const buildingsGroup = new THREE.Group();
-      const numTowers = 24;
+      const numTowers = 18;
       for (let b = 0; b < numTowers; b++) {
         // Distribuídos em arco periférico deixando os eixos das avenidas livres
         const ang = -Math.PI * 0.88 + (b / numTowers) * Math.PI * 1.76;
@@ -2826,56 +4829,49 @@
       worldGroup.add(buildingsGroup);
 
       // 10. População e Vida Urbana nos Calçadões e Avenidas de BH
-      const popCount = WORLD_STATE.popDensity === 1 ? 22 : (WORLD_STATE.popDensity === 2 ? 45 : 75);
+      const popCount = WORLD_STATE.popDensity === 1 ? 16 : (WORLD_STATE.popDensity === 2 ? 28 : 50);
       const citizensGroup = new THREE.Group();
       for (let c = 0; c < popCount; c++) {
         const areaChoice = c % 3;
         let cx, cz, ang, spd;
 
         if (areaChoice === 0) {
-          // Caminhando ao longo da Afonso Pena
-          cx = rng.range(-12, 12);
-          cz = rng.range(-130, 130);
+          // Calçadão Pedonal da Afonso Pena (|X| >= 21)
+          cx = rng.choice([-22.0, 22.0]) + rng.range(-2.0, 2.0);
+          cz = rng.choice([rng.range(30, 120), rng.range(-120, -30)]);
           ang = cz > 0 ? 0 : Math.PI;
-          spd = rng.range(0.6, 1.2);
+          spd = rng.range(0.4, 0.9);
         } else if (areaChoice === 1) {
-          // Caminhando ao longo da Amazonas
-          cz = rng.range(-10, 10);
-          cx = rng.range(-130, 130);
+          // Calçadão Pedonal da Amazonas (|Z| >= 18)
+          cz = rng.choice([-20.0, 20.0]) + rng.range(-2.0, 2.0);
+          cx = rng.choice([rng.range(30, 120), rng.range(-120, -30)]);
           ang = cx > 0 ? -Math.PI / 2 : Math.PI / 2;
-          spd = rng.range(0.6, 1.2);
+          spd = rng.range(0.4, 0.9);
         } else {
-          // Circulando nos Quarteirões Fechados (Krenak, Pataxó, Maxakali, Xacriabá)
-          const qx = rng.choice([-44, 44]);
-          const qz = rng.choice([-44, 44]);
-          cx = qx + rng.range(-22, 22);
-          cz = qz + rng.range(-22, 22);
+          // Circulando livremente nos 4 Quarteirões Fechados (|X| >= 22, |Z| >= 24)
+          const qx = rng.choice([-28, 28]);
+          const qz = rng.choice([-34, 34]);
+          cx = qx + rng.range(-4.0, 4.0);
+          cz = qz + rng.range(-8.0, 8.0);
           ang = rng.range(0, Math.PI * 2);
-          spd = rng.range(0, 0.5);
+          spd = rng.range(0, 0.4);
         }
 
         const person = createCitizen(cx, cz, ang, spd);
         citizensGroup.add(person);
 
         if (c % 5 === 0) {
-          const dog = createCyberDog(cx + 1.2, cz + 0.6, ang);
+          const dog = createCyberDog(cx + 0.8, cz + 0.4, ang, person);
           citizensGroup.add(dog);
         }
       }
       worldGroup.add(citizensGroup);
 
       // 11. Bando de Pássaros em Formação sobre a Praça
-      worldGroup.add(createBirdFlock(28));
+      // Bando aéreo removido para evitar anomalias no céu
 
       // 12. Nuvens Baixas de Bruma sobre os Picos da Serra do Curral
-      const cloudsGroup = new THREE.Group();
-      for (let i = 0; i < 12; i++) {
-        const cloud = new THREE.Mesh(new THREE.IcosahedronGeometry(rng.range(14, 26), 1), Mat.cloudMat);
-        cloud.position.set(rng.range(-240, 240), rng.range(75, 125), rng.range(-280, -180));
-        cloudsGroup.add(cloud);
-      }
-      updateLoopList.push((t) => { cloudsGroup.rotation.y = t * 0.012; });
-      worldGroup.add(cloudsGroup);
+      // Nuvens geométricas removidas para manter o céu limpo
 
       // 13. Poeira Atmosférica / Partículas Chiaroscuro
       const snowCount = 800;
@@ -2910,11 +4906,29 @@
       // 17. Maglev Transit Elevado Monocromático
       worldGroup.add(createElevatedMaglevTransit());
 
-      // 18. Drones de Patrulha com Holofotes
-      worldGroup.add(createReconPatrolDrones());
-
-      // 19. Sistema de Chuva Noir & Reflexos de Asfalto
+      // 18. Sistema de Chuva Noir & Reflexos de Asfalto
       worldGroup.add(createRainSystem());
+
+      // 20. Comércio Histórico & Lojas Famosas (Café Nice 1939, Drogaria Araújo 1906, Pastelaria, Boteco, Loteria)
+      worldGroup.add(createBHHistoricCommerce());
+
+      // 21. O Lendário Homem "Compro Ouro" da Praça Sete
+      worldGroup.add(createComproOuroCharacter());
+
+      // 22. Pombos no Solo da Praça e Calçadões
+      worldGroup.add(createPlazaPigeons());
+
+      // 23. Mobiliário SLU e Telefones Públicos
+      worldGroup.add(createSLUBinsAndPhoneBooths());
+
+      // 24. Jardins Urbanos, Fícus Centenários & Rochedos Decorativos (5 Espécies de Árvores)
+      worldGroup.add(createPlazaBotanicalGardensAndTrees());
+
+      // 25. Bequinhos, Passarelas Elevadas Multi-Níveis & Escadas Metálicas
+      worldGroup.add(createSecondaryAlleysAndWalkways());
+
+      // 26. Tipologias Arquitetônicas Expandidas (Modulares, Arcologias e Obeliscos)
+      worldGroup.add(createArchitecturalExpansionBlocks());
 
       updateStats();
     }
@@ -2924,11 +4938,17 @@
     // ----------------------------------------------------
     const CAMERA_VIEWS = {
       general: { pos: new THREE.Vector3(45, 36, 68), target: new THREE.Vector3(0, 6.5, 0) },
-      canyon: { pos: new THREE.Vector3(0, 4.2, 22), target: new THREE.Vector3(0, 46, -95) },
-      esplanade: { pos: new THREE.Vector3(-16, 12, 68), target: new THREE.Vector3(-40, 18, 38) },
-      kiosks: { pos: new THREE.Vector3(16, 16, 68), target: new THREE.Vector3(40, 28, 38) },
+      canyon: { pos: new THREE.Vector3(0, 5.0, 22), target: new THREE.Vector3(0, 46, -95) },
+      esplanade: { pos: new THREE.Vector3(-8, 9.0, 6), target: new THREE.Vector3(-40, 16.0, 38) },
+      kiosks: { pos: new THREE.Vector3(8, 11.0, 6), target: new THREE.Vector3(40, 22.0, 38) },
       plaza: { pos: new THREE.Vector3(12, 4.8, 12), target: new THREE.Vector3(0, 5.8, 0) },
-      park: { pos: new THREE.Vector3(-14, 5.5, 20), target: new THREE.Vector3(-36, 1.8, 42) }
+      park: { pos: new THREE.Vector3(-14, 7.5, 52), target: new THREE.Vector3(-21, 2.5, 26) },
+      commerce: { pos: new THREE.Vector3(12.0, 3.2, 16.0), target: new THREE.Vector3(26.0, 2.2, 26.0) },
+      p7: { pos: new THREE.Vector3(8.0, 24.0, 4.0), target: new THREE.Vector3(40.0, 32.0, 38.0) },
+      alley: { pos: new THREE.Vector3(12.0, 5.5, 58.0), target: new THREE.Vector3(45.0, 7.5, 58.0) },
+      gardens: { pos: new THREE.Vector3(6.0, 6.5, 22.0), target: new THREE.Vector3(18.0, 3.0, 36.0) },
+      sky: { pos: new THREE.Vector3(20, 10, 30), target: new THREE.Vector3(0, 70, 0) },
+      roundabout: { pos: new THREE.Vector3(0, 95, 0.1), target: new THREE.Vector3(0, 0, 0) }
     };
 
     let isTransitioningCam = false;
@@ -2955,6 +4975,7 @@
         btn.classList.toggle('active', btn.dataset.view === viewKey);
       });
     }
+    window.setCameraView = setCameraView;
 
     function updateStats() {
       let vertices = 0;
@@ -2982,6 +5003,11 @@
         setCameraView(btn.dataset.view);
       });
     });
+
+    // Perfis de Desempenho (Mobile / Normal / Ultra)
+    document.getElementById('btn-perf-mobile')?.addEventListener('click', () => setPerformanceProfile('mobile'));
+    document.getElementById('btn-perf-balanced')?.addEventListener('click', () => setPerformanceProfile('balanced'));
+    document.getElementById('btn-perf-ultra')?.addEventListener('click', () => setPerformanceProfile('ultra'));
 
     // Seletor de Clima Noir
     document.getElementById('btn-weather-clear').addEventListener('click', () => setWeatherMode('clear'));
@@ -3059,10 +5085,13 @@
       e.target.textContent = WORLD_STATE.autoRotate ? 'Giro: ON' : 'Giro: OFF';
     });
 
-    document.getElementById('btn-drone-cam').addEventListener('click', (e) => {
-      if (walkState.active) toggleWalkMode(false);
-      WORLD_STATE.droneCam = !WORLD_STATE.droneCam;
-      e.target.textContent = WORLD_STATE.droneCam ? 'Drone: ATIVO' : 'Drone Auto';
+    document.getElementById('btn-toggle-lights').addEventListener('click', (e) => {
+      WORLD_STATE.windowLights = !WORLD_STATE.windowLights;
+      WORLD_STATE.blinkFactor = WORLD_STATE.windowLights ? 1.0 : 0.0;
+      blinkingWindows.forEach(bw => {
+        bw.mesh.material = WORLD_STATE.windowLights ? bw.litMat : bw.darkMat;
+      });
+      e.target.textContent = WORLD_STATE.windowLights ? 'Luzes Janelas: ON' : 'Luzes Janelas: OFF';
     });
 
     // ----------------------------------------------------
@@ -3140,6 +5169,24 @@
         view: 'canyon',
         desc: 'Cadeia de montanhas escarpadas que emoldura e fecha com grandiosidade o horizonte sul da Avenida Afonso Pena, integrando a natureza majestosa à malha ortogonal de Aarão Reis.',
         curiosity: 'Curiosidade: Escolhida em plebiscito popular como o símbolo visual e afetivo definitivo de Belo Horizonte.'
+      },
+      {
+        id: 'compro_ouro',
+        name: 'O Homem "Compro Ouro"',
+        badge: 'FOLCLORE URBANO DA PRAÇA 7',
+        author: 'Personagem Vivo do Cotidiano de BH',
+        view: 'commerce',
+        desc: 'Figura icônica e onipresente no cruzamento da Afonso Pena com os Quarteirões Fechados. Com suas placas de sanduíche no peito e nas costas e panfletos nas mãos, o homem-placa "Compro Ouro / Pago na Hora" é parte inseparável da paisagem sonora e visual do hipercentro mineiro.',
+        curiosity: 'Curiosidade: Há décadas os compradores de ouro mantêm seus postos diários na Praça Sete, tornando-se uma das referências populares mais citadas e queridas da capital.'
+      },
+      {
+        id: 'comercio_historico',
+        name: 'Café Nice & Comércio Tradicional',
+        badge: '1939 • MEMÓRIA DO HIPERCENTRO',
+        author: 'Café Nice, Drogaria Araújo & Pastelarias',
+        view: 'commerce',
+        desc: 'Fundado em 1939 na Avenida Afonso Pena, o Café Nice foi o lendário ponto de encontro de presidentes (como JK), governadores, poetas e jornalistas de Minas Gerais. Ao seu lado, a secular Drogaria Araújo (1906), as tradicionais pastelarias de balcão de rua e os bares de calçadão formam a alma comercial pulsante da praça.',
+        curiosity: 'Curiosidade: Dizia-se na política mineira que nenhuma eleição era vencida no estado sem antes passar pelas mesas e cafezinhos do Café Nice na Praça Sete.'
       }
     ];
 
@@ -3200,7 +5247,7 @@
 
     // Teclas de Atalho
     window.addEventListener('keydown', (e) => {
-      const map = { '1': 'general', '2': 'canyon', '3': 'esplanade', '4': 'kiosks', '5': 'plaza', '6': 'park' };
+      const map = { '1': 'general', '2': 'canyon', '3': 'esplanade', '4': 'kiosks', '5': 'plaza', '6': 'park', '7': 'commerce' };
       if (!walkState.active && map[e.key]) {
         setCameraView(map[e.key]);
         if (e.key === '5') playPirulitoChime();
@@ -3262,11 +5309,6 @@
 
       if (walkState.active) {
         updateWalkMode();
-      } else if (WORLD_STATE.droneCam) {
-        camera.position.x = Math.sin(tSec * 0.22) * 125;
-        camera.position.z = Math.cos(tSec * 0.22) * 125;
-        camera.position.y = 28 + Math.sin(tSec * 0.35) * 14;
-        controls.target.set(0, 16, 0);
       } else if (isTransitioningCam) {
         camera.position.lerp(targetCamPos, 0.08);
         controls.target.lerp(targetCamLook, 0.08);
@@ -3300,6 +5342,11 @@
     }
 
     buildStructuredMetropolis();
+    if (/Mobi|Android|iPhone|iPad|iPod/i.test(navigator.userAgent) || window.innerWidth < 768) {
+      setPerformanceProfile('mobile');
+    } else {
+      setPerformanceProfile('balanced');
+    }
     animate(performance.now());
   </script>
 </body>

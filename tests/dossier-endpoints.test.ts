@@ -11,6 +11,10 @@ process.env.GEMINI_API_KEY = '';
 process.env.GOOGLE_VISION_API_KEY = '';
 process.env.SERPAPI_KEY = '';
 
+import { MockLanguageModelV4 } from 'ai/test';
+import { createLlmGateway, type LlmGateway } from '../src/services/llm/gateway';
+import type { ModelEntry } from '../src/services/llm/catalog';
+
 let passed = 0;
 let failed = 0;
 function check(name: string, cond: boolean, detail = '') {
@@ -38,8 +42,8 @@ async function run() {
   const realFetch = globalThis.fetch;
   const { createApp } = await import('../server');
 
-  const start = async (resolveAi: any) => {
-    const app = createApp({ fetchFn: offlineFetch, wikiFetch: offlineFetch, resolveAi, env: {} });
+  const start = async (llm: LlmGateway) => {
+    const app = createApp({ fetchFn: offlineFetch, wikiFetch: offlineFetch, llm, env: {} });
     const listener = app.listen(0, '127.0.0.1');
     await new Promise<void>((r) => listener.once('listening', () => r()));
     const { port } = listener.address() as AddressInfo;
@@ -62,7 +66,22 @@ async function run() {
     return { server, post };
   };
 
-  const noAi = () => ({ ai: null, keySource: null });
+  // Gateway real (roteamento, validacao Zod, fallback) com modelo falso do AI SDK
+  const FAKE: ModelEntry[] = [
+    { id: 'groq:fake-vision', provider: 'groq', model: 'fake-vision', vision: true, strictJson: true, price: { input: 0.1, output: 0.2 } },
+    { id: 'groq:fake-text', provider: 'groq', model: 'fake-text', vision: false, strictJson: true, price: { input: 0.1, output: 0.2 } },
+  ];
+  const fakeGateway = (doGenerate: () => Promise<any>) => {
+    const model = new MockLanguageModelV4({ doGenerate });
+    return createLlmGateway({ models: () => FAKE, languageModel: () => model, log: () => {} });
+  };
+  const reply = (text: string) => async () => ({
+    content: [{ type: 'text' as const, text }],
+    finishReason: { unified: 'stop' as const, raw: 'stop' },
+    usage: { inputTokens: { total: 10, noCache: 10, cacheRead: 0, cacheWrite: 0 }, outputTokens: { total: 5, text: 5, reasoning: 0 } },
+    warnings: [],
+  });
+  const noAi = createLlmGateway({ models: () => [], languageModel: () => { throw new Error('sem modelo'); }, log: () => {} });
 
   console.log('\n[dossier-endpoints] /api/dossier/track');
   {
@@ -99,10 +118,7 @@ async function run() {
     await server.close();
   }
   {
-    const throwingAi = () => ({
-      ai: { models: { generateContent: async () => { throw new Error('quota exceeded 429'); } } },
-      keySource: 'env',
-    });
+    const throwingAi = fakeGateway(async () => { throw new Error('quota exceeded 429'); });
     const { server, post } = await start(throwingAi);
     const gen = await post('/api/dossier/generate', { imageUrl: DATA_URL, title: 'Pixel de teste' });
     const timeline = gen.json.provenanceTimeline || [];
@@ -112,22 +128,22 @@ async function run() {
     await server.close();
   }
   {
-    const jsonAi = () => ({
-      ai: {
-        models: {
-          generateContent: async () => ({
-            text: JSON.stringify({
-              entityName: 'Pixel',
-              entityConfidence: 'baixa',
-              contextSummary: 'Imagem de um pixel.',
-              provenanceTimeline: [{ period: '2020', event: 'Evento sugerido', description: 'x', sourceType: 'original' }],
-            }),
-            usageMetadata: { totalTokenCount: 10 },
-          }),
-        },
-      },
-      keySource: 'env',
-    });
+    const jsonAi = fakeGateway(
+      reply(
+        JSON.stringify({
+          entityName: 'Pixel',
+          entityConfidence: 'baixa',
+          contextSummary: 'Imagem de um pixel.',
+          category: 'Arte Digital',
+          earliestDateEstimate: '',
+          primarySourceEstimate: '',
+          detectedText: [],
+          colorPalette: ['#000000'],
+          provenanceTimeline: [{ period: '2020', event: 'Evento sugerido', description: 'x', sourceType: 'original' }],
+          publicSentimentSummary: { dominantSentiment: '', overallTone: '', summaryText: '', topicClusters: [] },
+        })
+      )
+    );
     const { server, post } = await start(jsonAi);
     const gen = await post('/api/dossier/generate', { imageUrl: DATA_URL, title: 'Pixel de teste' });
     const aiItems = (gen.json.provenanceTimeline || []).filter((t: any) => t.origin === 'ai-inference');
@@ -135,6 +151,19 @@ async function run() {
     check('modelo respondeu: itens do modelo rotulados ai-inference', aiItems.length === 1, JSON.stringify(gen.json.provenanceTimeline));
     check('modelo respondeu: entidade marcada como inferida', /Inferido/.test(gen.json.entityBasis || ''), gen.json.entityBasis);
     check('modelo respondeu: dossierV2 sem limitacao ai', !(gen.json.dossierV2?.unverifiedOrUnavailable || []).some((u: any) => u.field === 'ai'));
+    await server.close();
+  }
+  {
+    // Duas etapas: aiMode "skip" devolve as evidencias sem esperar o modelo (IA local pode levar minutos)
+    let modelCalls = 0;
+    const countingAi = fakeGateway(async () => { modelCalls++; return reply('{}')(); });
+    const { server, post } = await start(countingAi);
+    const first = await post('/api/dossier/generate', { imageUrl: DATA_URL, title: 'Pixel', aiMode: 'skip' });
+    check('etapa 1: evidencias sem chamar o modelo', first.status === 200 && modelCalls === 0 && first.json.aiUsed !== true, `chamadas=${modelCalls}`);
+    check('etapa 1: avisa que a IA vem depois e qual modelo', first.json.aiPending === true && first.json.aiPendingModel === 'groq:fake-vision');
+    check('etapa 1: sha256 ja presente', first.json.forensicMetadata?.sha256 === EXPECTED_SHA || JSON.stringify(first.json).includes(EXPECTED_SHA));
+    await post('/api/dossier/generate', { imageUrl: DATA_URL, title: 'Pixel' });
+    check('etapa 2: sem aiMode o modelo e chamado', modelCalls === 1, `chamadas=${modelCalls}`);
     await server.close();
   }
 
@@ -151,7 +180,7 @@ async function run() {
       return new Response(JSON.stringify(body), { status: 200, headers: { 'content-type': 'application/json' } });
     }) as unknown as typeof fetch;
   const startWith = async (fetchFn: typeof fetch, env: Record<string, string>) => {
-    const app = createApp({ fetchFn, wikiFetch: offlineFetch, resolveAi: noAi, env });
+    const app = createApp({ fetchFn, wikiFetch: offlineFetch, llm: noAi, env });
     const listener = app.listen(0, '127.0.0.1');
     await new Promise<void>((r) => listener.once('listening', () => r()));
     const { port } = listener.address() as AddressInfo;

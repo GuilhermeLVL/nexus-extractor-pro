@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import {
   Compass, X, RefreshCw, Calendar, Globe, Shield,
   Copy, Check, Layers, ScanSearch, BookOpen, Fingerprint,
@@ -16,7 +16,7 @@ import { DossierV2View } from './dossier/v2/DossierV2View';
 import { WebSearchActions, ENGINE_LABELS } from './dossier/WebSearchActions';
 import { useImportedResults } from '../hooks/useImportedResults';
 import { MAX_IMPORTED_LINKS } from '../services/dossier/importedLinks';
-import { limitationLabel, limitationReasonForUser } from '../services/dossier/dossierLabels';
+import { dateConfidenceLabel, limitationLabel, limitationReasonForUser } from '../services/dossier/dossierLabels';
 import {
   buildEvidenceDossier,
   extractCleanSearchKeywords,
@@ -24,7 +24,22 @@ import {
   KnowledgeLookupError,
 } from '../services/liveOsintHarvester';
 
+import { commentsToJson, commentsToMarkdown } from '../utils/commentTree';
+import type { ScrapedSourceData } from '../types';
+
 type DossierTab = 'reverse-search' | 'dossier' | 'community';
+
+/** Exporta a discussao de uma pagina lida como arvore (RF-SRC-03). */
+function downloadCommentsExport(source: ScrapedSourceData, format: 'md' | 'json') {
+  const content = format === 'md' ? commentsToMarkdown(source) : commentsToJson(source);
+  const blob = new Blob([content], { type: format === 'md' ? 'text/markdown' : 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `comentarios_${(source.domain || 'pagina').replace(/[^a-z0-9.-]+/gi, '_')}_${Date.now()}.${format}`;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
 
 export interface NexusUnifiedDossierModalProps {
   isOpen: boolean;
@@ -33,14 +48,14 @@ export interface NexusUnifiedDossierModalProps {
   croppedImageUrl?: string | null;
   dimensions?: string;
   contextTitle?: string;
-  /** 'reverse' e 'quotes' sao aceitos por compatibilidade e mapeados para abas existentes. */
-  initialTab?: DossierTab | 'reverse' | 'quotes';
+  /** Abre em Origem (resultado primeiro); 'community' abre Comentarios e 'details', Detalhes. Outros valores antigos caem em Origem. */
+  initialTab?: DossierTab | 'reverse' | 'quotes' | 'details';
   mediaList?: any[];
   item?: MediaItem | null;
 }
 
 const normalizeTab = (tab?: string): DossierTab =>
-  tab === 'reverse-search' || tab === 'reverse' ? 'reverse-search' : tab === 'community' ? 'community' : 'dossier';
+  tab === 'community' ? 'community' : tab === 'details' ? 'dossier' : 'reverse-search';
 
 const ORIGIN_LABEL: Record<string, string> = {
   'page-context': 'Página',
@@ -57,16 +72,6 @@ const TechnicalDetails: React.FC<{ children: React.ReactNode; className?: string
   </details>
 );
 
-const GEMINI_KEY_STORAGE = 'nexus_gemini_api_key';
-
-const readStoredKey = (): string => {
-  try {
-    return (typeof window !== 'undefined' && localStorage.getItem(GEMINI_KEY_STORAGE)) || '';
-  } catch {
-    return '';
-  }
-};
-
 export const NexusUnifiedDossierModal: React.FC<NexusUnifiedDossierModalProps> = ({
   isOpen,
   onClose,
@@ -74,7 +79,7 @@ export const NexusUnifiedDossierModal: React.FC<NexusUnifiedDossierModalProps> =
   croppedImageUrl,
   dimensions,
   contextTitle,
-  initialTab = 'dossier',
+  initialTab = 'reverse-search',
   item,
 }) => {
   const imageUrl = rawImageUrl || croppedImageUrl || item?.src || item?.thumbSrc || null;
@@ -84,6 +89,8 @@ export const NexusUnifiedDossierModal: React.FC<NexusUnifiedDossierModalProps> =
 
   const [activeTab, setActiveTab] = useState<DossierTab>(normalizeTab(initialTab));
   const [loading, setLoading] = useState<boolean>(true);
+  // Segunda etapa: a IA (Gemini ou Ollama local) enriquece o dossie ja exibido.
+  const [aiEnriching, setAiEnriching] = useState<string | null>(null);
   const [dossier, setDossier] = useState<NexusOriginDossier | null>(null);
   const [loadError, setLoadError] = useState<{ message: string; code?: string } | null>(null);
   const [reloadNonce, setReloadNonce] = useState(0);
@@ -103,9 +110,6 @@ export const NexusUnifiedDossierModal: React.FC<NexusUnifiedDossierModalProps> =
   // Busca reversa por upload (somente dentro da extensao, via background)
   const [uploadSearchState, setUploadSearchState] = useState<{ busy: boolean; message?: string; isError?: boolean }>({ busy: false });
 
-  const [apiKey, setApiKey] = useState<string>(readStoredKey);
-  const [showKeyModal, setShowKeyModal] = useState<boolean>(false);
-  const [tempApiKey, setTempApiKey] = useState<string>('');
   const [wikiSearchQuery, setWikiSearchQuery] = useState<string>('');
   const [wikiSearchResult, setWikiSearchResult] = useState<any>(null);
   const [searchingWiki, setSearchingWiki] = useState<boolean>(false);
@@ -117,29 +121,18 @@ export const NexusUnifiedDossierModal: React.FC<NexusUnifiedDossierModalProps> =
   // Links trazidos pelo usuario das paginas de resultado ("Importar para o Nexus"); entram no proximo "Descobrir origem"
   const { importedLinks, importSummary } = useImportedResults();
 
+  // Tempo decorrido da busca de origem (feedback visivel: a busca leva de 5 a 30 s)
+  const [elapsed, setElapsed] = useState(0);
+  const resultsRef = useRef<HTMLDivElement | null>(null);
+  const bodyRef = useRef<HTMLDivElement | null>(null);
+
   const showToast = (text: string, isError = false) => {
     setToast({ text, isError });
     setTimeout(() => setToast(null), isError ? 5000 : 2500);
   };
 
-  const authHeaders = (): Record<string, string> => {
-    const key = readStoredKey() || apiKey;
-    return key ? { 'x-gemini-api-key': key } : {};
-  };
-
-  const handleSaveApiKey = (keyToSave: string) => {
-    const trimmed = keyToSave.trim();
-    setApiKey(trimmed);
-    try {
-      if (trimmed) localStorage.setItem(GEMINI_KEY_STORAGE, trimmed);
-      else localStorage.removeItem(GEMINI_KEY_STORAGE);
-    } catch {
-      // armazenamento indisponivel
-    }
-    showToast(trimmed ? 'Chave salva neste navegador. Gerando o dossiê de novo.' : 'Chave removida deste navegador.');
-    setShowKeyModal(false);
-    setReloadNonce((n) => n + 1);
-  };
+  // Chaves de IA ficam no servidor (.env.local); o navegador nao guarda nem envia chave.
+  const authHeaders = (): Record<string, string> => ({});
 
   const handleSearchKnowledge = async (customQuery?: string) => {
     const q = (customQuery || wikiSearchQuery || dossier?.entityName || effectiveTitle).trim();
@@ -234,6 +227,27 @@ export const NexusUnifiedDossierModal: React.FC<NexusUnifiedDossierModalProps> =
     setActiveTab(normalizeTab(initialTab));
   }, [initialTab, isOpen]);
 
+  // Cada aba comeca do topo (antes herdava a rolagem da aba anterior)
+  useEffect(() => {
+    bodyRef.current?.scrollTo({ top: 0 });
+  }, [activeTab]);
+
+  const isSearching = loading || trackingWeb;
+  useEffect(() => {
+    if (!isSearching) return;
+    setElapsed(0);
+    const started = Date.now();
+    const timer = setInterval(() => setElapsed(Math.round((Date.now() - started) / 1000)), 1000);
+    return () => clearInterval(timer);
+  }, [isSearching]);
+
+  // Ao terminar um "Procurar de novo", leva o usuario ate a resposta (antes ficava abaixo da dobra)
+  const wasTracking = useRef(false);
+  useEffect(() => {
+    if (wasTracking.current && !trackingWeb) resultsRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    wasTracking.current = trackingWeb;
+  }, [trackingWeb]);
+
   useEffect(() => {
     if (!isOpen) return;
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -275,13 +289,36 @@ export const NexusUnifiedDossierModal: React.FC<NexusUnifiedDossierModalProps> =
     setOfflineReason(null);
     setCopiedMarkdown(false);
 
-    const fetchDossier = async () => {
-      const started = performance.now();
+    const enrichWithAi = async (model: string) => {
+      setAiEnriching(model);
       try {
         const res = await fetch(apiUrl('/api/dossier/generate'), {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', ...authHeaders() },
           body: JSON.stringify(requestBody()),
+        });
+        if (!isMounted || !res.ok) return;
+        const data: NexusOriginDossier = await res.json();
+        if (!isMounted) return;
+        setDossier(data);
+        const v2 = (data as NexusOriginDossier & { dossierV2?: NexusDossierV2 }).dossierV2;
+        if (v2) setDossierV2(v2);
+        if (data.knowledge?.entityName || data.entityName) setWikiSearchQuery(data.knowledge?.entityName || data.entityName || '');
+      } catch {
+        // A primeira etapa (evidencias) continua valida; o motivo da IA aparece como indisponivel.
+      } finally {
+        if (isMounted) setAiEnriching(null);
+      }
+    };
+
+    const fetchDossier = async () => {
+      const started = performance.now();
+      setAiEnriching(null);
+      try {
+        const res = await fetch(apiUrl('/api/dossier/generate'), {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', ...authHeaders() },
+          body: JSON.stringify(requestBody({ aiMode: 'skip' })),
         });
         if (!isMounted) return;
         setClientLatencyMs(Math.round(performance.now() - started));
@@ -297,6 +334,7 @@ export const NexusUnifiedDossierModal: React.FC<NexusUnifiedDossierModalProps> =
         const generatedV2 = (data as NexusOriginDossier & { dossierV2?: NexusDossierV2 }).dossierV2;
         if (generatedV2) setDossierV2(generatedV2);
         setWikiSearchQuery(data.knowledge?.entityName || data.entityName || '');
+        if (data.aiPending) void enrichWithAi(data.aiPendingModel || 'IA');
       } catch (e: any) {
         if (!isMounted) return;
         // Servidor offline: monta o dossie de evidencias no proprio navegador (Wikipedia + contexto da pagina).
@@ -477,8 +515,11 @@ export const NexusUnifiedDossierModal: React.FC<NexusUnifiedDossierModalProps> =
   const unavailable = (dossier?.unavailable || []).filter(
     (u) => !(fingerprint && ['phash', 'palette', 'sha256'].includes(u.field))
   );
-  const tokenCount = (dossier as any)?.tokenUsage?.totalTokenCount as number | undefined;
+  const tokenCount = (dossier as any)?.tokenUsage?.totalTokenCount ?? (dossier as any)?.tokenUsage?.inputTokens;
   const latency = dossier?.latencyMs ?? clientLatencyMs;
+  const searching = loading || trackingWeb;
+  const externalFound = dossierV2 ? dossierV2.stats.totalAppearancesFound : 0;
+  const earliest = dossierV2?.originProvenance.earliestDetectedDate;
 
   const originBadge = (origin?: string) =>
     origin ? (
@@ -489,13 +530,31 @@ export const NexusUnifiedDossierModal: React.FC<NexusUnifiedDossierModalProps> =
       </span>
     ) : null;
 
+  const statusText = !dossier
+    ? loading ? 'Procurando…' : ''
+    : dossier.aiUsed
+      ? `Evidências + ${dossier.aiModel || 'IA'}`
+      : aiEnriching
+        ? 'Evidências prontas · IA analisando'
+        : 'Somente evidências (sem IA)';
+
+  const sectionTitle = (icon: React.ReactNode, text: string, extra?: React.ReactNode) => (
+    <div className="flex items-center justify-between gap-2">
+      <h3 className="text-sm font-semibold text-zinc-100 flex items-center gap-1.5">
+        {icon}
+        {text}
+      </h3>
+      {extra}
+    </div>
+  );
+
   return (
     <div
       onClick={onClose}
-      className="fixed inset-0 z-[80] flex items-center justify-center p-4 sm:p-6 bg-black/80 backdrop-blur-md animate-in fade-in duration-200"
+      className="fixed inset-0 z-[80] flex items-center justify-center p-3 sm:p-6 bg-black/80 animate-in fade-in duration-200"
     >
       {toast && (
-        <div role={toast.isError ? 'alert' : 'status'} className={`absolute top-6 left-1/2 -translate-x-1/2 z-50 flex items-center gap-2 px-4 py-2 rounded-lg font-bold text-xs shadow-2xl max-w-[90vw] ${
+        <div role={toast.isError ? 'alert' : 'status'} className={`absolute top-6 left-1/2 -translate-x-1/2 z-50 flex items-center gap-2 px-4 py-2 rounded-lg font-semibold text-xs shadow-2xl max-w-[90vw] ${
           toast.isError ? 'bg-red-600 text-white' : 'bg-white text-black'
         }`}>
           {toast.isError ? <AlertCircle className="w-4 h-4" aria-hidden="true" /> : <CheckCircle2 className="w-4 h-4" aria-hidden="true" />}
@@ -505,154 +564,203 @@ export const NexusUnifiedDossierModal: React.FC<NexusUnifiedDossierModalProps> =
 
       <div
         onClick={(e) => e.stopPropagation()}
-        className="relative w-full max-w-4xl max-h-[90vh] bg-zinc-950 border border-white/15 rounded-2xl shadow-2xl flex flex-col overflow-hidden text-zinc-200 animate-in zoom-in-95 duration-200"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="nexus-investigate-title"
+        className="relative w-full max-w-3xl max-h-[92vh] bg-zinc-950 border border-white/15 rounded-2xl shadow-2xl flex flex-col overflow-hidden text-zinc-200 animate-in zoom-in-95 duration-200"
       >
-        {/* Header */}
-        <div className="p-4 border-b border-white/10 flex items-center justify-between bg-zinc-950">
-          <div className="flex items-center gap-3">
-            <div className="w-9 h-9 rounded-xl bg-white text-black flex items-center justify-center font-bold shadow-sm">
-              <Compass className="w-5 h-5 stroke-[2.5]" aria-hidden="true" />
+        {/* Cabecalho: o que esta sendo investigado e o estado, numa linha so */}
+        <header className="px-4 pt-4 pb-3 flex items-start gap-3 border-b border-white/10">
+          {targetUrl ? (
+            <img src={targetUrl} alt="Mídia investigada" className="w-12 h-12 rounded-lg object-cover border border-white/15 shrink-0 bg-zinc-900" />
+          ) : (
+            <div className="w-12 h-12 rounded-lg bg-zinc-900 border border-white/10 flex items-center justify-center text-zinc-500 shrink-0">
+              <Layers className="w-5 h-5" aria-hidden="true" />
             </div>
-            <div>
-              <h2 className="text-base font-bold text-white tracking-tight">Investigar mídia</h2>
-              <p className="text-xs text-zinc-400">Busque a imagem na web, descubra a origem e veja comentários</p>
-            </div>
+          )}
+          <div className="min-w-0 flex-1">
+            <h2 id="nexus-investigate-title" className="text-xs font-medium text-zinc-400">Investigar mídia</h2>
+            <p className="text-sm font-semibold text-white truncate" title={effectiveTitle}>{effectiveTitle || 'Mídia sem título'}</p>
+            <p className="text-xs text-zinc-400 flex items-center gap-1.5 mt-0.5 flex-wrap">
+              {effectiveDims && <span className="font-mono text-zinc-300">{effectiveDims}</span>}
+              {effectiveDims && statusText && <span aria-hidden="true">·</span>}
+              {statusText && (
+                <span className="inline-flex items-center gap-1" data-testid="dossier-status">
+                  {aiEnriching ? <RefreshCw className="w-3 h-3 animate-spin" aria-hidden="true" /> : <Shield className="w-3 h-3" aria-hidden="true" />}
+                  {statusText}
+                </span>
+              )}
+            </p>
           </div>
+          <button
+            onClick={onClose}
+            className="p-1.5 rounded-lg text-zinc-400 hover:text-white hover:bg-zinc-800 transition-colors cursor-pointer shrink-0"
+            title="Fechar (Esc)"
+            aria-label="Fechar"
+          >
+            <X className="w-5 h-5" aria-hidden="true" />
+          </button>
+        </header>
 
-          <div className="flex items-center gap-2">
-            <button
-              onClick={() => {
-                setTempApiKey(apiKey);
-                setShowKeyModal(true);
-              }}
-              className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold border border-white/15 bg-zinc-900 hover:bg-zinc-800 text-zinc-200 hover:text-white transition-all cursor-pointer"
-              title="Configurar chave do Gemini neste navegador"
-              aria-label="Configurar chave do Gemini"
-            >
-              <Key className="w-3.5 h-3.5 text-zinc-300" aria-hidden="true" />
-              <span className="hidden sm:inline">{apiKey ? 'Chave local definida' : 'Chave Gemini'}</span>
-            </button>
-
-            <button
-              onClick={onClose}
-              className="p-1.5 rounded-lg text-zinc-400 hover:text-white hover:bg-zinc-800 transition-colors cursor-pointer"
-              title="Fechar (Esc)"
-              aria-label="Fechar"
-            >
-              <X className="w-5 h-5" aria-hidden="true" />
-            </button>
-          </div>
-        </div>
-
-        {showKeyModal && (
-          <div className="absolute inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
-            <div className="bg-zinc-900 border border-white/15 rounded-xl p-5 max-w-md w-full shadow-2xl space-y-4">
-              <div className="flex items-center justify-between border-b border-white/10 pb-3">
-                <div className="flex items-center gap-2">
-                  <Key className="w-4 h-4 text-white" aria-hidden="true" />
-                  <h3 className="text-sm font-bold text-white">Chave do Gemini (opcional)</h3>
-                </div>
-                <button onClick={() => setShowKeyModal(false)} className="text-zinc-400 hover:text-white cursor-pointer" aria-label="Fechar" title="Fechar">
-                  <X className="w-4 h-4" aria-hidden="true" />
-                </button>
-              </div>
-              <p className="text-xs text-zinc-300 leading-relaxed">
-                Por padrão, o Nexus usa a chave configurada no servidor. Esta chave é uma alternativa, enviada a cada consulta.
-                Sem nenhuma chave, o dossiê usa apenas evidências reais (página de origem, Wikipedia e páginas adicionadas).
-              </p>
-              <p className="text-xs text-amber-300/90">
-                A chave fica salva sem criptografia neste navegador e pode ser lida por scripts deste site.
-              </p>
-              <TechnicalDetails>
-                <p>Servidor: variável GEMINI_API_KEY em .env.local. Esta chave vai no cabeçalho x-gemini-api-key e fica no localStorage.</p>
-              </TechnicalDetails>
-              <input
-                type="password"
-                value={tempApiKey}
-                onChange={(e) => setTempApiKey(e.target.value)}
-                aria-label="Chave do Gemini"
-                placeholder="AIzaSy..."
-                className="w-full px-3 py-2 bg-black border border-white/20 rounded-lg text-xs text-white placeholder-zinc-600 focus:outline-none focus:border-white font-mono"
-              />
-              <div className="flex items-center justify-between pt-2">
-                <button onClick={() => handleSaveApiKey('')} className="text-xs text-zinc-400 hover:text-white hover:underline cursor-pointer">
-                  Remover chave
-                </button>
-                <div className="flex gap-2">
-                  <button onClick={() => setShowKeyModal(false)} className="px-3 py-1.5 rounded-lg bg-zinc-800 text-zinc-300 hover:bg-zinc-700 text-xs font-semibold cursor-pointer">
-                    Cancelar
-                  </button>
-                  <button onClick={() => handleSaveApiKey(tempApiKey)} className="px-4 py-1.5 rounded-lg bg-white hover:bg-zinc-200 text-black font-semibold text-xs cursor-pointer">
-                    Salvar
-                  </button>
-                </div>
-              </div>
-            </div>
-          </div>
-        )}
-
-        {/* Sub-header */}
-        <div className="p-4 bg-zinc-950/80 border-b border-white/10 flex flex-col sm:flex-row gap-4 items-center justify-between">
-          <div className="flex items-center gap-3 w-full sm:w-auto">
-            {targetUrl ? (
-              <img src={targetUrl} alt="Mídia investigada" className="w-12 h-12 rounded-lg object-cover border border-white/15 shrink-0" />
-            ) : (
-              <div className="w-12 h-12 rounded-lg bg-zinc-900 border border-white/10 flex items-center justify-center text-zinc-500 shrink-0">
-                <Layers className="w-5 h-5" aria-hidden="true" />
-              </div>
-            )}
-            <div className="min-w-0 flex-1 sm:max-w-xs">
-              <p className="text-xs font-semibold text-white truncate">{effectiveTitle || 'Mídia sem título'}</p>
-              <div className="flex items-center gap-2 mt-0.5">
-                {effectiveDims && (
-                  <span className="text-xs font-mono px-1.5 rounded whitespace-nowrap bg-zinc-900 text-zinc-300 border border-white/10">{effectiveDims}</span>
-                )}
-                {dossier && (
-                  <span className="text-xs text-zinc-300 flex items-center gap-0.5 font-medium">
-                    <Shield className="w-2.5 h-2.5 text-white" aria-hidden="true" />
-                    {dossier.aiUsed ? `Evidências + ${dossier.aiModel || 'IA'}` : 'Somente evidências (sem IA)'}
-                  </span>
-                )}
-              </div>
-            </div>
-          </div>
-
-          {/* No dock da extensao (~640 px) os rotulos longos estouravam: rolagem horizontal e rotulo curto */}
-          <div className="flex p-1 rounded-xl bg-zinc-900/90 border border-white/10 gap-1 text-xs w-full sm:w-auto max-w-full overflow-x-auto shrink-0" role="tablist" aria-label="Seções da investigação">
+        <div className="px-4 py-2 border-b border-white/10">
+          <div className="flex gap-1 text-xs" role="tablist" aria-label="Seções da investigação">
             {([
-              ['reverse-search', 'Buscar na web', 'Buscar', Globe],
-              ['dossier', 'Dossiê', 'Dossiê', ClipboardList],
-              ['community', 'Comentários', 'Comentários', MessageSquare],
-            ] as const).map(([key, label, shortLabel, Icon]) => (
+              ['reverse-search', 'Origem', ScanSearch],
+              ['dossier', 'Detalhes', ClipboardList],
+              ['community', 'Comentários', MessageSquare],
+            ] as const).map(([key, label, Icon]) => (
               <button
                 key={key}
                 role="tab"
                 aria-selected={activeTab === key}
                 onClick={() => setActiveTab(key)}
-                title={label}
-                className={`flex-1 sm:flex-initial py-1.5 px-3 rounded-lg font-semibold flex items-center justify-center gap-1.5 whitespace-nowrap transition-all cursor-pointer ${
-                  activeTab === key ? 'bg-white text-black' : 'text-zinc-400 hover:text-white'
+                className={`py-1.5 px-3 rounded-lg font-semibold flex items-center gap-1.5 whitespace-nowrap transition-colors cursor-pointer ${
+                  activeTab === key ? 'bg-white text-black' : 'text-zinc-400 hover:text-white hover:bg-zinc-900'
                 }`}
               >
                 <Icon className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                <span className="hidden lg:inline">{label}</span>
-                <span className="lg:hidden">{shortLabel}</span>
+                <span>{label}</span>
+                {key === 'reverse-search' && dossierV2 && !searching && externalFound > 0 && (
+                  <span className={`px-1.5 rounded-full font-mono ${activeTab === key ? 'bg-black text-white' : 'bg-zinc-800 text-zinc-300'}`}>{externalFound}</span>
+                )}
                 {key === 'community' && comments.length > 0 && (
-                  <span className={`text-xs px-1.5 rounded-full whitespace-nowrap font-bold font-mono ${activeTab === key ? 'bg-black text-white' : 'bg-zinc-800 text-zinc-300'}`}>
-                    {comments.length}
-                  </span>
+                  <span className={`px-1.5 rounded-full font-mono ${activeTab === key ? 'bg-black text-white' : 'bg-zinc-800 text-zinc-300'}`}>{comments.length}</span>
                 )}
               </button>
             ))}
           </div>
         </div>
 
-        {/* Body */}
-        <div className="flex-1 overflow-y-auto p-5 space-y-5 custom-scrollbar">
-          {/* Buscar na web e Descobrir origem so dependem da imagem: disponiveis antes (e sem) o dossie gerado */}
+        <div ref={bodyRef} className="flex-1 overflow-y-auto px-4 py-4 space-y-6 custom-scrollbar">
+          {offlineReason && (
+            <div className="p-3 rounded-lg bg-amber-950/40 border border-amber-500/40 text-xs text-amber-100 flex items-start gap-2" data-testid="dossier-offline">
+              <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5" aria-hidden="true" />
+              <div className="flex-1">
+                <div className="font-semibold">Sem o serviço do Nexus: resultados montados no navegador</div>
+                <div className="text-amber-100/80 mt-0.5">{limitationReasonForUser(offlineReason).text}</div>
+                <TechnicalDetails className="text-amber-100/60 mt-1">
+                  <p>{offlineReason}</p>
+                </TechnicalDetails>
+              </div>
+              <button onClick={() => setReloadNonce((n) => n + 1)} className="px-2 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-semibold shrink-0 cursor-pointer">
+                Tentar de novo
+              </button>
+            </div>
+          )}
+
+          {!loading && loadError && (() => {
+            const reason = limitationReasonForUser(loadError.message);
+            return (
+              <div className="p-4 rounded-xl bg-red-950/40 border border-red-500/40 space-y-3" role="alert">
+                <div className="flex items-center gap-2 text-sm font-semibold text-red-200">
+                  <AlertTriangle className="w-4 h-4" aria-hidden="true" />
+                  Não foi possível investigar esta mídia
+                </div>
+                <p className="text-xs text-red-100/90 leading-relaxed">{reason.text}</p>
+                {(reason.technical || loadError.code) && (
+                  <TechnicalDetails className="text-red-300/80">
+                    {reason.technical && <p>{reason.technical}</p>}
+                    {loadError.code && <p className="font-mono">Código: {loadError.code}</p>}
+                  </TechnicalDetails>
+                )}
+                <button onClick={() => setReloadNonce((n) => n + 1)} className="px-3 py-1.5 rounded-lg bg-white text-black text-xs font-semibold flex items-center gap-1.5 cursor-pointer">
+                  <RefreshCw className="w-3.5 h-3.5" aria-hidden="true" /> Tentar de novo
+                </button>
+              </div>
+            );
+          })()}
+
+          {/* ABA ORIGEM: a resposta primeiro (onde a imagem aparece e desde quando), depois as buscas manuais */}
           {activeTab === 'reverse-search' && targetUrl && (
-            <div className="space-y-4">
-              <section className="p-4 rounded-xl bg-zinc-900/60 border border-white/10 space-y-3" aria-label="Buscar na web">
+            <>
+              <section className="space-y-3" aria-label="Descobrir origem" aria-busy={searching}>
+                {searching ? (
+                  <div className="p-4 rounded-xl bg-zinc-900 border border-white/10 space-y-3" role="status" data-testid="origin-progress">
+                    <div className="flex items-center justify-between gap-2">
+                      <p className="text-sm font-semibold text-white flex items-center gap-2">
+                        <RefreshCw className="w-4 h-4 animate-spin" aria-hidden="true" />
+                        Procurando onde esta imagem aparece…
+                      </p>
+                      <span className="text-xs font-mono text-zinc-400" aria-label={`${elapsed} segundos`}>{elapsed}s</span>
+                    </div>
+                    <p className="text-xs text-zinc-400">
+                      Consultando a página de origem, o Wikimedia Commons (arquivo idêntico), o Internet Archive
+                      {importedLinks.length > 0 ? ` e ${importedLinks.length} link(s) importado(s) dos buscadores` : ''}. Costuma levar de 5 a 30 segundos.
+                    </p>
+                    <div className="space-y-2" aria-hidden="true">
+                      {[0, 1, 2].map((i) => (
+                        <div key={i} className="h-14 rounded-lg bg-zinc-800/60 animate-pulse" />
+                      ))}
+                    </div>
+                  </div>
+                ) : dossierV2 ? (
+                  <div className="flex flex-wrap items-start justify-between gap-3" data-testid="origin-summary">
+                    <div className="min-w-0">
+                      <p className="text-base font-semibold text-white">
+                        {externalFound > 0
+                          ? `Encontrada em ${externalFound} ${externalFound === 1 ? 'página externa' : 'páginas externas'}`
+                          : 'Nenhuma aparição externa encontrada'}
+                      </p>
+                      <p className="text-xs text-zinc-400 mt-0.5">
+                        {earliest ? (
+                          <>
+                            Data mais antiga comprovada: <span className="text-zinc-100 font-medium">{new Date(earliest).toISOString().split('T')[0]}</span>
+                            {' · '}
+                            {dateConfidenceLabel(dossierV2.originProvenance.dateConfidenceLevel)}
+                            {dossierV2.originProvenance.primarySourceUrl && (
+                              <>
+                                {' · '}
+                                <a href={dossierV2.originProvenance.primarySourceUrl} target="_blank" rel="noopener noreferrer" className="text-zinc-200 hover:text-white underline underline-offset-2">
+                                  ver fonte
+                                </a>
+                              </>
+                            )}
+                          </>
+                        ) : (
+                          'Nenhuma data comprovada nas fontes consultadas.'
+                        )}
+                        {externalFound === 0 && ' Tente os buscadores abaixo e importe os resultados.'}
+                      </p>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => handleTrackAppearances()}
+                      disabled={trackingWeb}
+                      data-testid="modal-track-origin"
+                      title={importedLinks.length > 0 ? `Inclui ${importedLinks.length} link(s) importado(s)` : 'Consultar as fontes de novo'}
+                      className="px-3 py-1.5 rounded-lg bg-zinc-900 hover:bg-zinc-800 border border-white/15 text-zinc-100 font-semibold text-xs flex items-center gap-1.5 disabled:opacity-50 cursor-pointer shrink-0"
+                    >
+                      <RefreshCw className="w-3.5 h-3.5" aria-hidden="true" />
+                      {importedLinks.length > 0 ? `Procurar de novo (+${importedLinks.length} importados)` : 'Procurar de novo'}
+                    </button>
+                  </div>
+                ) : (
+                  <div className="flex flex-wrap items-center justify-between gap-3">
+                    <p className="text-xs text-zinc-400">A busca automática não trouxe resultados.</p>
+                    <button
+                      type="button"
+                      onClick={() => handleTrackAppearances()}
+                      data-testid="modal-track-origin"
+                      className="px-3 py-1.5 rounded-lg bg-white hover:bg-zinc-200 text-black font-semibold text-xs flex items-center gap-1.5 cursor-pointer"
+                    >
+                      <ScanSearch className="w-3.5 h-3.5" aria-hidden="true" /> Descobrir origem
+                    </button>
+                  </div>
+                )}
+
+                {dossierV2 && !searching && (
+                  <div ref={resultsRef}>
+                    <DossierV2View dossier={dossierV2} onCopied={handleV2Copied} linksFirst />
+                  </div>
+                )}
+              </section>
+
+              <section className="space-y-3 pt-5 border-t border-white/10" aria-label="Buscar na web">
+                {sectionTitle(<Globe className="w-4 h-4 text-zinc-400" aria-hidden="true" />, 'Buscar em outros buscadores')}
+                <p className="text-xs text-zinc-400 -mt-1">
+                  Google Lens, TinEye, Yandex e outros acham cópias que as fontes automáticas não cobrem. Na página de resultados, clique em
+                  “Importar para o Nexus” e depois em “Procurar de novo”.
+                </p>
                 <WebSearchActions
                   imageUrl={targetUrl}
                   directLinks={dossier?.directSearchLinks}
@@ -664,95 +772,77 @@ export const NexusUnifiedDossierModal: React.FC<NexusUnifiedDossierModalProps> =
                 />
               </section>
 
-              <section className="p-4 rounded-xl bg-zinc-900/40 border border-white/10 space-y-4" aria-label="Descobrir origem">
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-white/10 pb-3">
-                  <div>
-                    <span className="text-xs font-semibold text-zinc-300 flex items-center gap-1.5">
-                      <ScanSearch className="w-3.5 h-3.5 text-zinc-400" aria-hidden="true" /> Descobrir origem
-                    </span>
-                    <p className="text-xs text-zinc-500 mt-0.5">
-                      Procura onde a imagem aparece na web e a data mais antiga comprovada, inclusive no Internet Archive.
-                      {importedLinks.length > 0 && ` Inclui ${importedLinks.length} ${importedLinks.length === 1 ? 'link importado' : 'links importados'}.`}
-                    </p>
-                  </div>
+              <section className="space-y-3 pt-5 border-t border-white/10" aria-label="Adicionar página">
+                {sectionTitle(<Link2 className="w-4 h-4 text-zinc-400" aria-hidden="true" />, 'Adicionar uma página que você encontrou')}
+                <p className="text-xs text-zinc-400 -mt-1">
+                  Cole o endereço de uma página onde a imagem aparece (Reddit, blog, fórum). O Nexus lê a página e os comentários, com a origem indicada.
+                </p>
+                <div className="flex gap-2">
+                  <input
+                    type="url"
+                    value={newSourceUrl}
+                    onChange={(e) => setNewSourceUrl(e.target.value)}
+                    aria-label="Endereço da página"
+                    placeholder="https://..."
+                    disabled={!dossier}
+                    className="flex-1 min-w-0 px-3 py-2 bg-zinc-900 border border-white/15 rounded-lg text-xs text-white placeholder-zinc-500 focus:outline-none focus:border-white disabled:opacity-50"
+                    onKeyDown={(e) => e.key === 'Enter' && handleAddSourceUrl()}
+                  />
                   <button
-                    type="button"
-                    onClick={() => handleTrackAppearances()}
-                    disabled={trackingWeb}
-                    data-testid="modal-track-origin"
-                    className="px-3 py-1.5 rounded-lg bg-zinc-200 hover:bg-zinc-300 text-black font-bold text-xs flex items-center gap-1.5 disabled:opacity-50 cursor-pointer self-start sm:self-auto transition-colors"
+                    onClick={handleAddSourceUrl}
+                    disabled={scrapingSource || !newSourceUrl.trim() || !dossier}
+                    className="px-3 py-2 rounded-lg bg-white hover:bg-zinc-200 text-black font-semibold text-xs flex items-center gap-1.5 disabled:opacity-50 shrink-0 cursor-pointer"
                   >
-                    {trackingWeb ? <RefreshCw className="w-3.5 h-3.5 animate-spin" aria-hidden="true" /> : <ScanSearch className="w-3.5 h-3.5" aria-hidden="true" />}
-                    <span>{trackingWeb ? 'Procurando...' : 'Descobrir origem'}</span>
+                    {scrapingSource ? <RefreshCw className="w-3.5 h-3.5 animate-spin" aria-hidden="true" /> : <Plus className="w-3.5 h-3.5" aria-hidden="true" />}
+                    <span>{scrapingSource ? 'Lendo…' : 'Adicionar'}</span>
                   </button>
                 </div>
-
-                {dossierV2 ? (
-                  <DossierV2View dossier={dossierV2} onCopied={handleV2Copied} />
-                ) : (
-                  <div className="p-4 text-center border border-dashed border-zinc-800 rounded-xl space-y-2">
-                    <Clock className="w-6 h-6 mx-auto text-zinc-600" aria-hidden="true" />
-                    <p className="text-xs text-zinc-400">
-                      Clique em "Descobrir origem" para ver onde esta imagem aparece na web, a primeira publicação comprovada e a linha do tempo.
-                    </p>
-                  </div>
+                {(dossier?.scrapedSources || []).length > 0 && (
+                  <ul className="divide-y divide-white/5 rounded-lg border border-white/10">
+                    {dossier!.scrapedSources!.map((s) => (
+                      <li key={s.url} className="text-xs flex items-center justify-between gap-2 px-3 py-2">
+                        <a href={s.url} target="_blank" rel="noopener noreferrer" className="truncate text-zinc-200 hover:text-white hover:underline min-w-0">
+                          {s.title || s.url}
+                        </a>
+                        <span className="flex items-center gap-2 shrink-0">
+                          <span className={`font-mono ${s.status === 'failed' ? 'text-red-300' : 'text-zinc-400'}`}>
+                            {s.status === 'failed' ? `não foi possível ler: ${s.error}` : `${s.commentsCount} comentário(s)`}
+                          </span>
+                          {s.status !== 'failed' && s.comments?.length > 0 && (
+                            <span role="group" aria-label="Exportar comentários desta página" className="flex gap-1">
+                              <button type="button" onClick={() => downloadCommentsExport(s, 'md')} className="px-1.5 py-0.5 rounded-lg border border-white/15 text-zinc-300 hover:text-white hover:border-white/40 cursor-pointer" aria-label={`Exportar comentários de ${s.title || s.url} em Markdown`}>
+                                MD
+                              </button>
+                              <button type="button" onClick={() => downloadCommentsExport(s, 'json')} className="px-1.5 py-0.5 rounded-lg border border-white/15 text-zinc-300 hover:text-white hover:border-white/40 cursor-pointer" aria-label={`Exportar comentários de ${s.title || s.url} em JSON`}>
+                                JSON
+                              </button>
+                            </span>
+                          )}
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
                 )}
               </section>
-            </div>
+            </>
           )}
 
-          {loading && (
+          {activeTab !== 'reverse-search' && loading && (
             <div className="py-16 flex flex-col items-center justify-center text-center space-y-3" role="status">
-              <div className="w-12 h-12 rounded-full border-2 border-white/20 border-t-white animate-spin" aria-hidden="true" />
-              <p className="text-sm font-semibold text-zinc-200">Coletando evidências...</p>
-              <p className="text-xs text-zinc-400">Baixando a imagem, consultando a Wikipedia e, se configurada, a IA</p>
+              <div className="w-10 h-10 rounded-full border-2 border-white/20 border-t-white animate-spin" aria-hidden="true" />
+              <p className="text-sm font-semibold text-zinc-200">Coletando evidências…</p>
+              <p className="text-xs text-zinc-400">Baixando a imagem, consultando a Wikipédia e as fontes de origem</p>
             </div>
           )}
 
-          {!loading && loadError && (() => {
-            const reason = limitationReasonForUser(loadError.message);
-            return (
-              <div className="p-5 rounded-xl bg-red-950/40 border border-red-500/40 space-y-3" role="alert">
-                <div className="flex items-center gap-2 text-sm font-bold text-red-200">
-                  <AlertTriangle className="w-4 h-4" aria-hidden="true" />
-                  Dossiê não gerado
-                </div>
-                <p className="text-xs text-red-100/90 leading-relaxed">{reason.text}</p>
-                {(reason.technical || loadError.code) && (
-                  <TechnicalDetails className="text-red-300/80">
-                    {reason.technical && <p>{reason.technical}</p>}
-                    {loadError.code && <p className="font-mono">Código: {loadError.code}</p>}
-                  </TechnicalDetails>
-                )}
-                <button
-                  onClick={() => setReloadNonce((n) => n + 1)}
-                  className="px-3 py-1.5 rounded-lg bg-white text-black text-xs font-semibold flex items-center gap-1.5 cursor-pointer"
-                >
-                  <RefreshCw className="w-3.5 h-3.5" aria-hidden="true" /> Tentar de novo
-                </button>
-              </div>
-            );
-          })()}
-
-          {!loading && dossier && (
+          {/* ABA DETALHES: o que se sabe sobre a imagem (IA rotulada), impressao digital e limitacoes */}
+          {activeTab === 'dossier' && !loading && dossier && (
             <>
-              {offlineReason && (
-                <div className="p-3 rounded-lg bg-amber-950/40 border border-amber-500/40 text-xs text-amber-100 flex items-start gap-2" data-testid="dossier-offline">
-                  <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5" aria-hidden="true" />
-                  <div className="flex-1">
-                    <div className="font-semibold">Sem o serviço do Nexus: dossiê montado no navegador</div>
-                    <div className="text-amber-100/80 mt-0.5">{limitationReasonForUser(offlineReason).text}</div>
-                    <TechnicalDetails className="text-amber-100/60 mt-1">
-                      <p>{offlineReason}</p>
-                    </TechnicalDetails>
-                  </div>
-                  <button
-                    onClick={() => setReloadNonce((n) => n + 1)}
-                    className="px-2 py-1 rounded bg-white/10 hover:bg-white/20 text-xs font-semibold shrink-0 cursor-pointer"
-                  >
-                    Tentar de novo
-                  </button>
-                </div>
+              {aiEnriching && (
+                <p role="status" className="text-xs text-zinc-400 flex items-center gap-1.5" data-testid="dossier-ai-enriching">
+                  <RefreshCw className="w-3 h-3 animate-spin" aria-hidden="true" />
+                  A IA ({aiEnriching}) está analisando a imagem; os detalhes serão atualizados quando terminar.
+                </p>
               )}
               {dossier.aiError && (() => {
                 const reason = limitationReasonForUser(dossier.aiError);
@@ -771,406 +861,297 @@ export const NexusUnifiedDossierModal: React.FC<NexusUnifiedDossierModalProps> =
                 );
               })()}
 
-              {/* ABA: BUSCAR NA WEB */}
-              {activeTab === 'reverse-search' && (
-                <div className="space-y-4">
-                  <div className="p-4 rounded-xl bg-zinc-900/60 border border-white/10 space-y-3">
-                    <span className="text-xs font-bold text-white flex items-center gap-1.5">
-                      <BookOpen className="w-4 h-4" aria-hidden="true" /> Consultar a Wikipedia
-                    </span>
-                    <div className="flex gap-2">
-                      <input
-                        type="text"
-                        value={wikiSearchQuery}
-                        onChange={(e) => setWikiSearchQuery(e.target.value)}
-                        aria-label="Termo para consultar na Wikipedia"
-                        placeholder="Nome de pessoa, obra, produto ou lugar..."
-                        className="flex-1 px-3 py-2 bg-zinc-950 border border-white/15 rounded-lg text-xs text-white placeholder-zinc-500 focus:outline-none focus:border-white"
-                        onKeyDown={(e) => e.key === 'Enter' && handleSearchKnowledge()}
-                      />
-                      <button
-                        onClick={() => handleSearchKnowledge()}
-                        disabled={searchingWiki || !wikiSearchQuery.trim()}
-                        className="px-4 py-2 rounded-lg bg-white hover:bg-zinc-200 text-black text-xs font-semibold disabled:opacity-50 flex items-center gap-1.5 cursor-pointer"
-                      >
-                        {searchingWiki ? <RefreshCw className="w-3.5 h-3.5 animate-spin" aria-hidden="true" /> : <BookOpen className="w-3.5 h-3.5" aria-hidden="true" />}
-                        <span>Consultar</span>
-                      </button>
-                    </div>
-                    {wikiSearchResult && (
-                      <div className="p-3.5 rounded-lg bg-zinc-900 border border-white/15 space-y-2">
-                        <div className="flex items-center justify-between">
-                          <h4 className="text-xs font-bold text-white">{wikiSearchResult.entityName}</h4>
-                          <a href={wikiSearchResult.url} target="_blank" rel="noopener noreferrer" className="text-xs text-zinc-300 hover:text-white hover:underline flex items-center gap-1">
-                            Abrir artigo <ArrowUpRight className="w-3 h-3" aria-hidden="true" />
-                          </a>
-                        </div>
-                        {wikiSearchResult.titleMatch === false && (
-                          <p className="text-xs text-amber-300" data-testid="wiki-title-mismatch">
-                            Primeiro resultado da busca da Wikipedia; o título não corresponde aos termos consultados.
-                          </p>
-                        )}
-                        <p className="text-xs text-zinc-300 leading-relaxed">{wikiSearchResult.extract || wikiSearchResult.description}</p>
-                        {wikiSearchResult.via === 'navegador' && (
-                          <p className="text-xs text-zinc-500">Consultado direto do navegador (serviço do Nexus indisponível).</p>
-                        )}
-                      </div>
-                    )}
-                  </div>
-
-                  <div className="p-4 rounded-xl bg-zinc-900/60 border border-white/10 space-y-3">
-                    <span className="text-xs font-bold text-white flex items-center gap-1.5">
-                      <Fingerprint className="w-4 h-4" aria-hidden="true" /> Impressão digital
-                    </span>
-                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs">
-                      <div className="p-3 rounded-xl bg-zinc-900/80 border border-white/10 space-y-1 sm:col-span-2">
-                        <span className="text-zinc-400 text-xs font-bold block">Impressão digital do arquivo</span>
-                        <span className="text-white font-mono text-xs block break-all">
-                          {forensic?.sha256 || fingerprint?.sha256 || (fingerprintError ? `Indisponível: ${fingerprintError}` : 'Calculando...')}
-                        </span>
-                        <span className="text-zinc-500 text-xs block">Muda se qualquer parte do arquivo mudar.</span>
-                      </div>
-                      <div className="p-3 rounded-xl bg-zinc-900/80 border border-white/10 space-y-1">
-                        <span className="text-zinc-400 text-xs font-bold block">Dimensões</span>
-                        <span className="text-zinc-200 font-mono text-xs block">
-                          {forensic?.dimensions ? `${forensic.dimensions} (${forensic.aspectRatio})` : 'Não informadas'}
-                        </span>
-                        {forensic?.mimeType && (
-                          <span className="text-zinc-400 font-mono text-xs block">
-                            {forensic.mimeType}{forensic.byteLength ? ` • ${(forensic.byteLength / 1024).toFixed(0)} KB` : ''}
-                          </span>
-                        )}
-                      </div>
-                    </div>
-
-                    <div className="p-3 rounded-xl bg-zinc-900/80 border border-white/10 space-y-1 text-xs">
-                      <span className="text-zinc-400 text-xs font-bold block">Impressão digital visual</span>
-                      <span className="text-zinc-200 text-xs block">
-                        {fingerprint ? 'Calculada' : fingerprintError ? 'Indisponível' : 'Calculando...'}
-                      </span>
-                      <span className="text-zinc-500 text-xs block">
-                        Reconhece a mesma imagem mesmo redimensionada ou recomprimida.
-                      </span>
-                      <TechnicalDetails>
-                        <p>
-                          Hash perceptual (DCT, 64 bits, calculado no navegador):{' '}
-                          <span className="text-white font-mono" data-testid="dossier-phash">
-                            {fingerprint?.pHash || (fingerprintError ? 'Indisponível' : 'Calculando...')}
-                          </span>
-                        </p>
-                        <p>
-                          Hash médio (8x8):{' '}
-                          <span className="text-zinc-200 font-mono">{fingerprint?.aHash || (fingerprintError ? 'Indisponível' : 'Calculando...')}</span>
-                        </p>
-                        {fingerprint && (
-                          <p>
-                            Calculado sobre {fingerprint.width}x{fingerprint.height} px reais ({fingerprint.mimeType},{' '}
-                            {(fingerprint.byteLength / 1024).toFixed(0)} KB, via {fingerprint.fetchedVia === 'proxy' ? 'proxy do servidor' : fingerprint.fetchedVia === 'inline' ? 'dados locais' : 'download direto'}).
-                            Compare duas imagens pela distância de Hamming: até 5 bits indica a mesma imagem.
-                          </p>
-                        )}
-                        <p>Impressão digital do arquivo: SHA-256 dos bytes.</p>
-                      </TechnicalDetails>
-                    </div>
-                    {fingerprintError && <p className="text-xs text-amber-300/90">Não foi possível calcular a impressão digital no navegador: {fingerprintError}</p>}
-
-                    <div className="p-3 rounded-xl bg-zinc-900/80 border border-white/10 space-y-1 text-xs">
-                      <span className="text-zinc-400 text-xs font-bold flex items-center gap-1.5">
-                        <Shield className="w-3.5 h-3.5" aria-hidden="true" /> Proveniência C2PA
-                      </span>
-                      {c2paSummary === null ? (
-                        <span className="text-zinc-200 text-xs block">Verificando manifesto de proveniência...</span>
-                      ) : c2paSummary.error ? (
-                        <span className="text-amber-300/90 text-xs block">Indisponível: {c2paSummary.error}</span>
-                      ) : !c2paSummary.hasManifest ? (
-                        <span className="text-zinc-200 text-xs block">
-                          Sem manifesto C2PA embutido (comum — a maioria dos arquivos na web ainda não publica isso). Ausência de manifesto não indica que a imagem é falsa, só que não há proveniência C2PA verificável aqui.
-                        </span>
-                      ) : (
-                        <>
-                          <span className="text-white text-xs block">
-                            Manifesto encontrado
-                            {c2paSummary.validationState ? ` — validação: ${c2paSummary.validationState}` : ''}
-                          </span>
-                          <TechnicalDetails>
-                            {c2paSummary.claimGenerator && <p>Gerado por: {c2paSummary.claimGenerator}</p>}
-                            {c2paSummary.actions.length > 0 && <p>Ações declaradas: {c2paSummary.actions.join(', ')}</p>}
-                            {c2paSummary.signatureIssuer && <p>Assinado por: {c2paSummary.signatureIssuer}</p>}
-                            {c2paSummary.signedAt && <p>Data da assinatura: {c2paSummary.signedAt}</p>}
-                            <p>Fonte: manifesto C2PA embutido no arquivo (c2pa.org). Complementar à busca reversa e à impressão digital acima, não um substituto.</p>
-                          </TechnicalDetails>
-                        </>
-                      )}
-                    </div>
-
-                    {palette.length > 0 && (
-                      <div className="pt-2 border-t border-white/10 space-y-1.5">
-                        <div className="flex items-center justify-between text-xs text-zinc-400">
-                          <span className="flex items-center gap-1">
-                            <Palette className="w-3.5 h-3.5" aria-hidden="true" /> Paleta de cores {paletteLabel}
-                          </span>
-                          <span className="text-xs font-mono">{copiedHex ? `Copiado: ${copiedHex}` : 'Clique para copiar'}</span>
-                        </div>
-                        <div className="flex gap-2">
-                          {palette.map((hex, idx) => (
-                            <button
-                              key={idx}
-                              onClick={() => handleCopyHex(hex)}
-                              className="flex-1 h-7 rounded-lg border border-white/10 cursor-pointer"
-                              style={{ backgroundColor: hex }}
-                              title={`Copiar ${hex}`}
-                              aria-label={`Copiar cor ${hex}`}
-                            />
-                          ))}
-                        </div>
-                      </div>
-                    )}
-                  </div>
-
-                  <div className="p-4 rounded-xl bg-zinc-900/60 border border-white/10 space-y-2.5">
-                    <span className="text-xs font-bold text-white flex items-center gap-1.5">
-                      <Link2 className="w-4 h-4" aria-hidden="true" /> Adicionar página
-                    </span>
-                    <p className="text-xs text-zinc-400">
-                      Cole o endereço de uma página onde a imagem aparece (Reddit, blog, fórum). Os comentários encontrados entram no dossiê com a origem indicada.
-                    </p>
-                    <div className="flex gap-2">
-                      <input
-                        type="url"
-                        value={newSourceUrl}
-                        onChange={(e) => setNewSourceUrl(e.target.value)}
-                        aria-label="Endereço da página"
-                        placeholder="https://..."
-                        className="flex-1 px-3 py-2 bg-zinc-950 border border-white/15 rounded-lg text-xs text-white placeholder-zinc-500 focus:outline-none focus:border-white"
-                        onKeyDown={(e) => e.key === 'Enter' && handleAddSourceUrl()}
-                      />
-                      <button
-                        onClick={handleAddSourceUrl}
-                        disabled={scrapingSource || !newSourceUrl.trim()}
-                        className="px-4 py-2 rounded-lg bg-white hover:bg-zinc-200 text-black font-semibold text-xs flex items-center gap-1.5 disabled:opacity-50 shrink-0 cursor-pointer"
-                      >
-                        {scrapingSource ? <RefreshCw className="w-3.5 h-3.5 animate-spin" aria-hidden="true" /> : <Plus className="w-3.5 h-3.5" aria-hidden="true" />}
-                        <span>{scrapingSource ? 'Lendo página...' : 'Adicionar'}</span>
-                      </button>
-                    </div>
-                    {(dossier.scrapedSources || []).length > 0 && (
-                      <ul className="space-y-1 pt-1">
-                        {dossier.scrapedSources!.map((s) => (
-                          <li key={s.url} className="text-xs flex items-center justify-between gap-2">
-                            <span className="truncate text-zinc-300">{s.title || s.url}</span>
-                            <span className={`font-mono shrink-0 ${s.status === 'failed' ? 'text-red-300' : 'text-zinc-400'}`}>
-                              {s.status === 'failed' ? `não foi possível ler: ${s.error}` : `${s.commentsCount} comentário(s)`}
-                            </span>
-                          </li>
-                        ))}
-                      </ul>
-                    )}
-                  </div>
+              <section className="space-y-2" aria-label="Entidade">
+                <div className="flex items-center justify-between gap-2">
+                  <h3 className="text-lg font-semibold text-white leading-tight">{dossier.entityName}</h3>
+                  {dossier.category && (
+                    <span className="text-xs px-2 py-0.5 rounded-full bg-zinc-800 text-zinc-300 border border-zinc-700 shrink-0">{dossier.category}</span>
+                  )}
                 </div>
-              )}
-
-              {/* ABA: DOSSIE */}
-              {activeTab === 'dossier' && (
-                <div className="space-y-4">
-                  <div className="p-4 rounded-xl bg-zinc-900/80 border border-white/20 space-y-2.5">
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="text-xs font-bold text-white">Entidade</span>
-                      {dossier.category && (
-                        <span className="text-xs px-2 py-0.5 rounded-full bg-zinc-800 text-zinc-300 border border-zinc-700">{dossier.category}</span>
-                      )}
-                    </div>
-                    <h3 className="text-lg font-bold text-white leading-tight">{dossier.entityName}</h3>
-                    {dossier.entityBasis && <p className="text-xs text-zinc-400 italic">{dossier.entityBasis}</p>}
-                    <p className="text-xs text-zinc-300 leading-relaxed whitespace-pre-line">{dossier.contextSummary}</p>
-                    {(dossier.primarySourceEstimate || dossier.earliestDateEstimate) && (
-                      <div className="pt-2 border-t border-zinc-800 space-y-1 text-xs">
-                        {dossier.primarySourceEstimate && (
-                          <div className="flex justify-between gap-2">
-                            <span className="text-zinc-400">Fonte estimada (IA):</span>
-                            <span className="text-white font-semibold text-right">{dossier.primarySourceEstimate}</span>
-                          </div>
-                        )}
-                        {dossier.earliestDateEstimate && (
-                          <div className="flex justify-between gap-2">
-                            <span className="text-zinc-400">Data estimada (IA):</span>
-                            <span className="text-white font-semibold text-right">{dossier.earliestDateEstimate}</span>
-                          </div>
-                        )}
-                      </div>
+                {dossier.entityBasis && <p className="text-xs text-zinc-400">{dossier.entityBasis}</p>}
+                <p className="text-sm text-zinc-300 leading-relaxed whitespace-pre-line">{dossier.contextSummary}</p>
+                {(dossier.primarySourceEstimate || dossier.earliestDateEstimate || (dossier.detectedText || []).length > 0) && (
+                  <dl className="grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 text-xs pt-1">
+                    {dossier.primarySourceEstimate && (
+                      <>
+                        <dt className="text-zinc-400">Fonte estimada (IA)</dt>
+                        <dd className="text-zinc-100">{dossier.primarySourceEstimate}</dd>
+                      </>
+                    )}
+                    {dossier.earliestDateEstimate && (
+                      <>
+                        <dt className="text-zinc-400">Data estimada (IA)</dt>
+                        <dd className="text-zinc-100">{dossier.earliestDateEstimate}</dd>
+                      </>
                     )}
                     {(dossier.detectedText || []).length > 0 && (
-                      <p className="text-xs text-zinc-400">Texto na imagem (IA): {dossier.detectedText!.join(' | ')}</p>
+                      <>
+                        <dt className="text-zinc-400">Texto na imagem (IA)</dt>
+                        <dd className="text-zinc-100">{dossier.detectedText!.join(' | ')}</dd>
+                      </>
                     )}
-                  </div>
+                  </dl>
+                )}
+              </section>
 
-                  <div className="p-4 rounded-xl bg-zinc-950/70 border border-zinc-800 space-y-3.5">
-                    <span className="text-xs font-bold text-white flex items-center gap-1.5">
-                      <Calendar className="w-4 h-4 text-zinc-300" aria-hidden="true" /> Histórico da origem
+              <section className="space-y-3 pt-5 border-t border-white/10" aria-label="Histórico da origem">
+                {sectionTitle(<Calendar className="w-4 h-4 text-zinc-400" aria-hidden="true" />, 'Histórico')}
+                {dossier.provenanceTimeline.length === 0 ? (
+                  <p className="text-xs text-zinc-400">Sem eventos com fonte verificável. Adicione a página de origem na aba Origem.</p>
+                ) : (
+                  <ol className="relative pl-5 space-y-3 before:absolute before:left-[5px] before:top-1 before:bottom-1 before:w-px before:bg-zinc-800">
+                    {dossier.provenanceTimeline.map((step, idx) => (
+                      <li key={idx} className="relative">
+                        <span className="absolute -left-5 top-1.5 w-2.5 h-2.5 rounded-full bg-zinc-400 ring-4 ring-zinc-950" aria-hidden="true" />
+                        <div className="flex items-center gap-2 flex-wrap">
+                          <span className="text-xs text-zinc-400 font-mono">{step.period}</span>
+                          <span className="text-xs font-semibold text-zinc-100">{step.event}</span>
+                          {originBadge(step.origin)}
+                        </div>
+                        <p className="text-xs text-zinc-400 mt-0.5 break-words">{step.description}</p>
+                      </li>
+                    ))}
+                  </ol>
+                )}
+              </section>
+
+              <section className="space-y-3 pt-5 border-t border-white/10" aria-label="Impressão digital">
+                {sectionTitle(<Fingerprint className="w-4 h-4 text-zinc-400" aria-hidden="true" />, 'Impressão digital')}
+                <dl className="grid grid-cols-[auto_1fr] gap-x-3 gap-y-2 text-xs">
+                  <dt className="text-zinc-400">Arquivo (SHA-256)</dt>
+                  <dd className="text-zinc-100 font-mono break-all">
+                    {forensic?.sha256 || fingerprint?.sha256 || (fingerprintError ? `Indisponível: ${fingerprintError}` : 'Calculando…')}
+                  </dd>
+                  <dt className="text-zinc-400">Dimensões</dt>
+                  <dd className="text-zinc-100 font-mono">
+                    {forensic?.dimensions ? `${forensic.dimensions} (${forensic.aspectRatio})` : fingerprint ? `${fingerprint.width}x${fingerprint.height}` : 'Não informadas'}
+                    {forensic?.mimeType ? ` · ${forensic.mimeType}${forensic.byteLength ? ` · ${(forensic.byteLength / 1024).toFixed(0)} KB` : ''}` : ''}
+                  </dd>
+                  <dt className="text-zinc-400">Visual</dt>
+                  <dd className="text-zinc-100">
+                    {fingerprint ? 'Calculada: reconhece a mesma imagem redimensionada ou recomprimida' : fingerprintError ? 'Indisponível' : 'Calculando…'}
+                  </dd>
+                </dl>
+                <TechnicalDetails>
+                  <p>
+                    Hash perceptual (DCT, 64 bits, calculado no navegador):{' '}
+                    <span className="text-white font-mono" data-testid="dossier-phash">
+                      {fingerprint?.pHash || (fingerprintError ? 'Indisponível' : 'Calculando…')}
                     </span>
-                    {dossier.provenanceTimeline.length === 0 ? (
-                      <p className="text-xs text-zinc-400">Sem eventos com fonte verificável. Adicione o endereço da página de origem na aba Buscar na web.</p>
-                    ) : (
-                      <div className="relative pl-5 space-y-4 before:absolute before:left-2 before:top-1 before:bottom-1 before:w-[1.5px] before:bg-zinc-800">
-                        {dossier.provenanceTimeline.map((step, idx) => (
-                          <div key={idx} className="relative">
-                            <div className="absolute -left-5 top-1 w-2.5 h-2.5 rounded-full bg-zinc-400 ring-4 ring-zinc-950" />
-                            <div className="flex items-center gap-2 flex-wrap">
-                              <span className="text-xs font-bold text-zinc-400 font-mono">{step.period}</span>
-                              <span className="text-xs font-semibold text-zinc-200">{step.event}</span>
-                              {originBadge(step.origin)}
-                            </div>
-                            <p className="text-xs text-zinc-400 mt-0.5 break-all">{step.description}</p>
-                          </div>
-                        ))}
-                      </div>
-                    )}
-                  </div>
-
-                  {/* "Buscar em outras plataformas" (dossier.crossPlatformFootprint) removido daqui: repetia
-                      os mesmos links de busca ja em destaque na aba Buscar na web (WebSearchActions). */}
-                  <p className="text-xs text-zinc-400 flex items-center gap-1.5">
-                    <ScanSearch className="w-3.5 h-3.5 text-zinc-300 shrink-0" aria-hidden="true" />
-                    <button
-                      type="button"
-                      onClick={() => setActiveTab('reverse-search')}
-                      data-testid="dossier-tab-origin-link"
-                      className="text-zinc-200 hover:text-white underline underline-offset-2 cursor-pointer"
-                    >
-                      Buscar na web e ver aparições
-                    </button>
                   </p>
-
-                  {unavailable.length > 0 && (
-                    <div className="p-4 rounded-xl bg-zinc-950/70 border border-zinc-800 space-y-2">
-                      <span className="text-xs font-bold text-white flex items-center gap-1.5">
-                        <AlertCircle className="w-4 h-4 text-zinc-300" aria-hidden="true" /> Limitações desta análise
-                      </span>
-                      <ul className="space-y-1">
-                        {unavailable.map((u, idx) => {
-                          const reason = limitationReasonForUser(u.reason);
-                          return (
-                            <li key={idx} className="text-xs text-zinc-400">
-                              <span className="text-zinc-200 font-semibold">{limitationLabel(u.field)}:</span> {reason.text}
-                              {reason.technical && (
-                                <TechnicalDetails>
-                                  <p>{reason.technical}</p>
-                                </TechnicalDetails>
-                              )}
-                            </li>
-                          );
-                        })}
-                      </ul>
-                    </div>
+                  <p>
+                    Hash médio (8x8): <span className="text-zinc-200 font-mono">{fingerprint?.aHash || (fingerprintError ? 'Indisponível' : 'Calculando…')}</span>
+                  </p>
+                  {fingerprint && (
+                    <p>
+                      Calculado sobre {fingerprint.width}x{fingerprint.height} px reais ({fingerprint.mimeType}, {(fingerprint.byteLength / 1024).toFixed(0)} KB, via{' '}
+                      {fingerprint.fetchedVia === 'proxy' ? 'proxy do servidor' : fingerprint.fetchedVia === 'inline' ? 'dados locais' : 'download direto'}). Até 5 bits de
+                      distância de Hamming indica a mesma imagem.
+                    </p>
                   )}
+                  {c2paSummary && !c2paSummary.hasManifest && (
+                    <p>
+                      Proveniência C2PA: {c2paSummary.error ? `não verificada (${c2paSummary.error})` : 'sem manifesto embutido (comum; não indica que a imagem é falsa).'}
+                    </p>
+                  )}
+                </TechnicalDetails>
+
+                {/* C2PA so ganha destaque quando ha manifesto de verdade */}
+                {c2paSummary?.hasManifest && (
+                  <div className="p-3 rounded-lg bg-zinc-900 border border-white/10 text-xs space-y-1">
+                    <span className="font-semibold text-white flex items-center gap-1.5">
+                      <Shield className="w-3.5 h-3.5" aria-hidden="true" /> Manifesto C2PA encontrado
+                      {c2paSummary.validationState ? ` · validação: ${c2paSummary.validationState}` : ''}
+                    </span>
+                    {c2paSummary.claimGenerator && <p className="text-zinc-400">Gerado por: {c2paSummary.claimGenerator}</p>}
+                    {c2paSummary.actions.length > 0 && <p className="text-zinc-400">Ações declaradas: {c2paSummary.actions.join(', ')}</p>}
+                    {c2paSummary.signatureIssuer && <p className="text-zinc-400">Assinado por: {c2paSummary.signatureIssuer}</p>}
+                    {c2paSummary.signedAt && <p className="text-zinc-400">Data da assinatura: {c2paSummary.signedAt}</p>}
+                  </div>
+                )}
+
+                {palette.length > 0 && (
+                  <div className="space-y-1.5">
+                    <div className="flex items-center justify-between text-xs text-zinc-400">
+                      <span className="flex items-center gap-1">
+                        <Palette className="w-3.5 h-3.5" aria-hidden="true" /> Paleta {paletteLabel}
+                      </span>
+                      <span className="font-mono" role="status">{copiedHex ? `Copiado: ${copiedHex}` : 'Clique para copiar'}</span>
+                    </div>
+                    <div className="flex gap-1.5">
+                      {palette.map((hex, idx) => (
+                        <button
+                          key={idx}
+                          onClick={() => handleCopyHex(hex)}
+                          className="flex-1 h-7 rounded-lg border border-white/10 cursor-pointer"
+                          style={{ backgroundColor: hex }}
+                          title={`Copiar ${hex}`}
+                          aria-label={`Copiar cor ${hex}`}
+                        />
+                      ))}
+                    </div>
+                  </div>
+                )}
+              </section>
+
+              <section className="space-y-3 pt-5 border-t border-white/10" aria-label="Consultar a Wikipedia">
+                {sectionTitle(<BookOpen className="w-4 h-4 text-zinc-400" aria-hidden="true" />, 'Consultar a Wikipédia')}
+                <div className="flex gap-2">
+                  <input
+                    type="text"
+                    value={wikiSearchQuery}
+                    onChange={(e) => setWikiSearchQuery(e.target.value)}
+                    aria-label="Termo para consultar na Wikipedia"
+                    placeholder="Pessoa, obra, produto ou lugar…"
+                    className="flex-1 min-w-0 px-3 py-2 bg-zinc-900 border border-white/15 rounded-lg text-xs text-white placeholder-zinc-500 focus:outline-none focus:border-white"
+                    onKeyDown={(e) => e.key === 'Enter' && handleSearchKnowledge()}
+                  />
+                  <button
+                    onClick={() => handleSearchKnowledge()}
+                    disabled={searchingWiki || !wikiSearchQuery.trim()}
+                    className="px-3 py-2 rounded-lg bg-zinc-900 hover:bg-zinc-800 border border-white/15 text-zinc-100 text-xs font-semibold disabled:opacity-50 flex items-center gap-1.5 cursor-pointer shrink-0"
+                  >
+                    {searchingWiki ? <RefreshCw className="w-3.5 h-3.5 animate-spin" aria-hidden="true" /> : <BookOpen className="w-3.5 h-3.5" aria-hidden="true" />}
+                    <span>Consultar</span>
+                  </button>
+                </div>
+                {wikiSearchResult && (
+                  <div className="p-3 rounded-lg bg-zinc-900 border border-white/10 space-y-2">
+                    <div className="flex items-center justify-between gap-2">
+                      <h4 className="text-xs font-semibold text-white">{wikiSearchResult.entityName}</h4>
+                      <a href={wikiSearchResult.url} target="_blank" rel="noopener noreferrer" className="text-xs text-zinc-300 hover:text-white hover:underline flex items-center gap-1 shrink-0">
+                        Abrir artigo <ArrowUpRight className="w-3 h-3" aria-hidden="true" />
+                      </a>
+                    </div>
+                    {wikiSearchResult.titleMatch === false && (
+                      <p className="text-xs text-amber-300" data-testid="wiki-title-mismatch">
+                        Primeiro resultado da busca da Wikipédia; o título não corresponde aos termos consultados.
+                      </p>
+                    )}
+                    <p className="text-xs text-zinc-300 leading-relaxed">{wikiSearchResult.extract || wikiSearchResult.description}</p>
+                    {wikiSearchResult.via === 'navegador' && <p className="text-xs text-zinc-500">Consultado direto do navegador (serviço do Nexus indisponível).</p>}
+                  </div>
+                )}
+              </section>
+
+              {unavailable.length > 0 && (
+                <section className="space-y-2 pt-5 border-t border-white/10" aria-label="Limitações desta análise">
+                  {sectionTitle(<AlertCircle className="w-4 h-4 text-zinc-400" aria-hidden="true" />, 'Limitações desta análise')}
+                  <ul className="space-y-1">
+                    {unavailable.map((u, idx) => {
+                      const reason = limitationReasonForUser(u.reason);
+                      return (
+                        <li key={idx} className="text-xs text-zinc-400">
+                          <span className="text-zinc-200 font-semibold">{limitationLabel(u.field)}:</span> {reason.text}
+                          {reason.technical && (
+                            <TechnicalDetails>
+                              <p>{reason.technical}</p>
+                            </TechnicalDetails>
+                          )}
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </section>
+              )}
+            </>
+          )}
+
+          {/* ABA COMENTARIOS */}
+          {activeTab === 'community' && !loading && dossier && (
+            <>
+              {dossier.publicSentimentSummary && (
+                <section className="space-y-3" aria-label="Resumo dos comentários">
+                  {sectionTitle(<BarChart3 className="w-4 h-4 text-zinc-400" aria-hidden="true" />, 'Resumo dos comentários', originBadge(dossier.publicSentimentSummary.origin || 'ai-inference'))}
+                  <p className="text-sm text-zinc-300 leading-relaxed">{dossier.publicSentimentSummary.summaryText}</p>
+                  {dossier.publicSentimentSummary.overallTone && (
+                    <p className="text-xs text-zinc-400 flex items-start gap-2">
+                      <Quote className="w-3.5 h-3.5 text-zinc-400 shrink-0 mt-0.5" aria-hidden="true" />
+                      <span><strong className="text-zinc-200">Tom:</strong> {dossier.publicSentimentSummary.overallTone}</span>
+                    </p>
+                  )}
+                  {(dossier.publicSentimentSummary.topicClusters || []).map((tc, idx) => (
+                    <div key={idx} className="space-y-1">
+                      <div className="flex items-center justify-between text-xs">
+                        <span className="font-semibold text-zinc-200">{tc.topicName}</span>
+                        <span className="text-white font-mono">~{tc.percentage}%</span>
+                      </div>
+                      <div className="w-full h-1.5 rounded-full bg-zinc-800 overflow-hidden">
+                        <div className="h-full rounded-full bg-white" style={{ width: `${Math.max(0, Math.min(100, tc.percentage))}%` }} />
+                      </div>
+                      <p className="text-xs text-zinc-400">{tc.description}</p>
+                    </div>
+                  ))}
+                </section>
+              )}
+
+              {comments.length > 0 ? (
+                <section className="space-y-3" aria-label="Comentários coletados">
+                  {sectionTitle(<MessageSquare className="w-4 h-4 text-zinc-400" aria-hidden="true" />, `Comentários coletados (${comments.length})`)}
+                  <ul className="space-y-2">
+                    {comments.map((cmt) => (
+                      <li key={cmt.id} className="p-3 rounded-lg bg-zinc-900 border border-white/10 space-y-1.5">
+                        <div className="flex items-center justify-between text-xs gap-2">
+                          <div className="flex items-center gap-2 min-w-0">
+                            <span className="font-semibold text-zinc-100 truncate">{cmt.author || 'Autor não identificado'}</span>
+                            <span className="text-zinc-400 font-mono truncate">{cmt.platform}</span>
+                          </div>
+                          {typeof cmt.relevanceScore === 'number' && (
+                            <span className="px-2 py-0.5 rounded text-xs bg-zinc-800 text-zinc-300 shrink-0" title="Percentual de termos do título ou legenda presentes no comentário">
+                              Termos em comum {cmt.relevanceScore}%
+                            </span>
+                          )}
+                        </div>
+                        <p className="text-xs text-zinc-200 leading-relaxed">“{cmt.text}”</p>
+                        {cmt.highlightReason && <p className="text-xs text-zinc-500 break-words">{cmt.highlightReason}</p>}
+                      </li>
+                    ))}
+                  </ul>
+                </section>
+              ) : (
+                <div className="p-6 rounded-xl border border-dashed border-zinc-800 text-center space-y-2">
+                  <p className="text-sm text-zinc-300">Nenhum comentário coletado ainda</p>
+                  <p className="text-xs text-zinc-400">Adicione o endereço de uma discussão (Reddit, fórum, blog) e o Nexus lê os comentários com respostas e votos.</p>
+                  <button type="button" onClick={() => setActiveTab('reverse-search')} className="text-xs text-zinc-100 underline underline-offset-2 hover:text-white cursor-pointer">
+                    Adicionar uma página na aba Origem
+                  </button>
                 </div>
               )}
 
-              {/* ABA: COMENTARIOS */}
-              {activeTab === 'community' && (
-                <div className="space-y-4">
-                  {dossier.publicSentimentSummary && (
-                    <div className="p-4 rounded-xl bg-zinc-900/80 border border-zinc-800 space-y-3">
-                      <div className="flex items-center justify-between">
-                        <span className="text-xs font-bold text-white flex items-center gap-1.5">
-                          <BarChart3 className="w-4 h-4 text-zinc-300" aria-hidden="true" /> Resumo dos comentários
-                        </span>
-                        {originBadge(dossier.publicSentimentSummary.origin || 'ai-inference')}
-                      </div>
-                      <p className="text-xs text-zinc-300 leading-relaxed">{dossier.publicSentimentSummary.summaryText}</p>
-                      {dossier.publicSentimentSummary.overallTone && (
-                        <div className="p-2.5 rounded-lg bg-zinc-950/70 border border-zinc-800 text-xs text-zinc-400 flex items-start gap-2">
-                          <Quote className="w-3.5 h-3.5 text-zinc-300 shrink-0 mt-0.5" aria-hidden="true" />
-                          <span><strong>Tom:</strong> {dossier.publicSentimentSummary.overallTone}</span>
-                        </div>
-                      )}
-                      {(dossier.publicSentimentSummary.topicClusters || []).map((tc, idx) => (
-                        <div key={idx} className="space-y-1">
-                          <div className="flex items-center justify-between text-xs">
-                            <span className="font-semibold text-zinc-200">{tc.topicName}</span>
-                            <span className="text-white font-mono text-xs">~{tc.percentage}%</span>
-                          </div>
-                          <div className="w-full h-1.5 rounded-full bg-zinc-800 overflow-hidden">
-                            <div className="h-full rounded-full bg-white" style={{ width: `${Math.max(0, Math.min(100, tc.percentage))}%` }} />
-                          </div>
-                          <p className="text-xs text-zinc-400">{tc.description}</p>
-                        </div>
-                      ))}
-                    </div>
-                  )}
-
-                  {comments.length > 0 ? (
-                    <div className="p-4 rounded-xl bg-zinc-950/70 border border-zinc-800 space-y-3">
-                      <span className="text-xs font-bold text-white flex items-center gap-1.5">
-                        <MessageSquare className="w-4 h-4 text-zinc-300" aria-hidden="true" /> Comentários coletados ({comments.length})
-                      </span>
-                      <div className="space-y-2.5">
-                        {comments.map((cmt) => (
-                          <div key={cmt.id} className="p-3 rounded-lg bg-zinc-900/80 border border-zinc-800 space-y-1.5">
-                            <div className="flex items-center justify-between text-xs gap-2">
-                              <div className="flex items-center gap-2 min-w-0">
-                                <span className="font-bold text-zinc-200 truncate">{cmt.author || 'Autor não identificado'}</span>
-                                <span className="text-zinc-400 font-mono text-xs truncate">{cmt.platform}</span>
-                              </div>
-                              {typeof cmt.relevanceScore === 'number' && (
-                                <span
-                                  className="px-2 py-0.5 rounded text-xs font-semibold bg-zinc-800 text-zinc-300 border border-zinc-700 shrink-0"
-                                  title="Percentual de termos do título ou legenda presentes no comentário"
-                                >
-                                  Termos em comum {cmt.relevanceScore}%
-                                </span>
-                              )}
-                            </div>
-                            <p className="text-xs text-zinc-200 leading-relaxed">"{cmt.text}"</p>
-                            {cmt.highlightReason && <p className="text-xs text-zinc-500 break-all">{cmt.highlightReason}</p>}
-                          </div>
-                        ))}
-                      </div>
-                    </div>
-                  ) : (
-                    <div className="p-6 rounded-xl border border-dashed border-zinc-800 text-center text-xs text-zinc-400">
-                      Nenhum comentário real foi coletado. Adicione o endereço de uma discussão na aba Buscar na web.
-                    </div>
-                  )}
-
-                  {(dossier.audienceProfiles || []).length > 0 && (
-                    <div className="p-4 rounded-xl bg-zinc-950/70 border border-zinc-800 space-y-3">
-                      <span className="text-xs font-bold text-white flex items-center gap-1.5">
-                        <Users className="w-4 h-4 text-zinc-300" aria-hidden="true" /> Perfis de público
-                      </span>
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                        {dossier.audienceProfiles!.map((aud, idx) => (
-                          <div key={idx} className="p-3 rounded-lg bg-zinc-900/70 border border-zinc-800 text-xs space-y-1">
-                            <span className="font-bold text-zinc-200">{aud.name}</span>
-                            <p className="text-xs text-zinc-400">{aud.demographicContext}</p>
-                          </div>
-                        ))}
-                      </div>
-                    </div>
-                  )}
-                </div>
+              {(dossier.audienceProfiles || []).length > 0 && (
+                <section className="space-y-3 pt-5 border-t border-white/10" aria-label="Perfis de público">
+                  {sectionTitle(<Users className="w-4 h-4 text-zinc-400" aria-hidden="true" />, 'Perfis de público')}
+                  <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                    {dossier.audienceProfiles!.map((aud, idx) => (
+                      <li key={idx} className="p-3 rounded-lg bg-zinc-900 border border-white/10 text-xs space-y-1">
+                        <span className="font-semibold text-zinc-200">{aud.name}</span>
+                        <p className="text-zinc-400">{aud.demographicContext}</p>
+                      </li>
+                    ))}
+                  </ul>
+                </section>
               )}
             </>
           )}
         </div>
 
-        {/* Footer */}
-        <div className="p-3 border-t border-zinc-800 bg-zinc-950/90 flex flex-col sm:flex-row items-center justify-between gap-3">
-          <div className="flex items-center gap-3 text-xs text-zinc-400">
+        {/* Rodape: exportar o relatorio completo */}
+        <footer className="px-4 py-3 border-t border-white/10 flex items-center justify-between gap-3">
+          <div className="text-xs text-zinc-400 min-w-0">
             {(latency != null || tokenCount != null || dossier?.source) && (
               <TechnicalDetails>
                 {latency != null && <p className="font-mono">Tempo desta geração: {latency} ms</p>}
-                {tokenCount != null && <p className="font-mono">Tokens informados pelo Gemini: {tokenCount}</p>}
+                {tokenCount != null && <p className="font-mono">Tokens informados pelo modelo: {tokenCount}</p>}
                 {dossier?.source && <p className="font-mono">Origem dos dados: {dossier.source}</p>}
                 {offlineReason && <p>Para ativar o serviço de investigação do Nexus, rode "npm run dev" na pasta do projeto.</p>}
               </TechnicalDetails>
             )}
           </div>
-
-          <div className="flex items-center gap-2 w-full sm:w-auto">
+          <div className="flex items-center gap-2 shrink-0">
             <button
               onClick={handleCopyMarkdown}
               disabled={loading || !dossier}
-              className="flex-1 sm:flex-initial flex items-center justify-center gap-1.5 py-1.5 px-3.5 rounded-lg bg-white hover:bg-zinc-200 text-xs font-bold text-black disabled:opacity-50 cursor-pointer"
+              className="flex items-center gap-1.5 py-1.5 px-3 rounded-lg bg-white hover:bg-zinc-200 text-xs font-semibold text-black disabled:opacity-50 cursor-pointer"
             >
               {copiedMarkdown ? <Check className="w-3.5 h-3.5" aria-hidden="true" /> : <Copy className="w-3.5 h-3.5" aria-hidden="true" />}
               <span>{copiedMarkdown ? 'Copiado' : 'Copiar relatório'}</span>
@@ -1178,21 +1159,15 @@ export const NexusUnifiedDossierModal: React.FC<NexusUnifiedDossierModalProps> =
             <button
               onClick={handleDownloadMarkdown}
               disabled={loading || !dossier}
-              className="py-1.5 px-2.5 rounded-lg bg-zinc-900 hover:bg-zinc-800 text-xs font-semibold text-zinc-200 border border-zinc-800 flex items-center gap-1 disabled:opacity-50 cursor-pointer"
+              className="py-1.5 px-2.5 rounded-lg bg-zinc-900 hover:bg-zinc-800 text-xs font-semibold text-zinc-200 border border-white/10 flex items-center gap-1 disabled:opacity-50 cursor-pointer"
               title="Baixar relatório (.md)"
               aria-label="Baixar relatório (.md)"
             >
               <Download className="w-3.5 h-3.5" aria-hidden="true" />
               <span>.md</span>
             </button>
-            <button
-              onClick={onClose}
-              className="py-1.5 px-3 rounded-lg bg-zinc-900 hover:bg-zinc-800 text-xs font-medium text-zinc-300 hover:text-white border border-zinc-800 cursor-pointer"
-            >
-              Fechar
-            </button>
           </div>
-        </div>
+        </footer>
       </div>
     </div>
   );

@@ -1,6 +1,6 @@
 # Matriz de rastreabilidade — requisitos × entrega
 
-Atualizado em 2026-09-14 (auditoria de rebaseline, commit 07acb0c). As fontes são `SPEC.md`, `DOSSIE_INTELIGENCIA_PRODUTO.md`, `openspec/` e os relatórios 13–16.
+Atualizado em 2026-09-14 (auditoria de rebaseline, commit 07acb0c); última atualização 2026-09-23 (relatório 25). As fontes são `SPEC.md`, `DOSSIE_INTELIGENCIA_PRODUTO.md`, `openspec/` e os relatórios 13–16.
 
 Status:
 - **V**: implementado e verificado com evidência;
@@ -9,6 +9,21 @@ Status:
 - **F**: falso ou placeholder apresentado como real;
 - **M**: ausente;
 - **FE**: fora de escopo (decisão de 2026-09-14, change `rebaseline-product-scope`).
+
+## Atualização 2026-09-23 (change `local-ai-and-spec-gaps`, relatório 25)
+
+| Requisito | Antes | Agora | Evidência |
+|---|---|---|---|
+| `npm run build` | quebrado | V | `worker.format: 'es'`; build ok |
+| IA sem chave Gemini | 503 | V (Ollama local) | `tests/ollama-client.test.ts` 18/18; `npm run smoke:ai`; `test:e2e-ui` com dossiê gerado pela IA local |
+| RNF-04 structured outputs | P | V (análise e dossiê) | `responseSchemas.ts`; `tests/analysis-validation.test.ts` 8/8 (eco da instrução → 502). Resumo e tradução seguem em texto livre por natureza |
+| RNF-05 Langfuse | FE (código morto) | V (servidor, opcional) | `llmTracing.ts`; `tests/llm-tracing.test.ts` 10/10. Sem teste contra projeto real |
+| Busca semântica em PT-BR | P (3/8) | V (7/8) | `multilingual-e5-small`; `tests/semantic-search.test.ts` 9/9; `test:e2e-semsearch` 4/4 |
+| RF-SRC-03 árvore de comentários MD/JSON | FE | V (Reddit + Schema.org plano) | `tests/comment-tree.test.ts` 11/11 |
+| RF-DEV-03 pares LoRA | P | V | `tests/lora-caption.test.ts` 5/5; `test:e2e-creator` 5/5 |
+| RF-ART-02 presets | V (sem preset) | V (presets da SPEC) | Prompt de `/api/ai-analyze`. Qualidade não medida com VLM ≥ 7B |
+| Dossiê bloqueado pela IA | — | V (duas etapas) | `tests/dossier-endpoints.test.ts` 53/53; `ui-contract` 3/3 |
+| Código morto (`faceDetectionEngine`, `telemetryService`, `ArtConverterModal`) | presente | removido | `git rm` |
 
 ## Atualização pós-correção (2026-09-14, commits ac27fc4 e b73ca2c)
 

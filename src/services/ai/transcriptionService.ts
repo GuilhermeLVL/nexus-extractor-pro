@@ -73,6 +73,21 @@ async function decodeAudioToFloat32(url: string): Promise<Float32Array> {
   return rendered.getChannelData(0);
 }
 
+// Whisper ocupa centenas de MB: encerra o worker apos inatividade para devolver a memoria
+const TRANSCRIPTION_IDLE_MS = 60_000;
+let idleTimer: ReturnType<typeof setTimeout> | null = null;
+let activeTasks = 0;
+
+function scheduleIdleStop() {
+  if (idleTimer) clearTimeout(idleTimer);
+  idleTimer = setTimeout(() => {
+    if (activeTasks === 0 && transcriptionWorker) {
+      transcriptionWorker.terminate();
+      transcriptionWorker = null;
+    }
+  }, TRANSCRIPTION_IDLE_MS);
+}
+
 function getWorker(): Worker {
   if (!transcriptionWorker) {
     transcriptionWorker = new Worker(new URL('../../workers/transcriptionWorker.ts', import.meta.url), {
@@ -100,6 +115,11 @@ export async function transcribeAudio(
   return new Promise((resolve, reject) => {
     const worker = getWorker();
     const taskId = ++currentId;
+    activeTasks++;
+    const finish = () => {
+      activeTasks = Math.max(0, activeTasks - 1);
+      scheduleIdleStop();
+    };
 
     const handleMessage = (e: MessageEvent) => {
       const data: TranscriptionProgress & { id: number } = e.data;
@@ -109,9 +129,11 @@ export async function transcribeAudio(
         if (onProgress && data.message) onProgress(data.message);
       } else if (data.status === 'complete') {
         worker.removeEventListener('message', handleMessage);
+        finish();
         resolve(data.result!);
       } else if (data.status === 'error') {
         worker.removeEventListener('message', handleMessage);
+        finish();
         reject(new Error(data.error));
       }
     };

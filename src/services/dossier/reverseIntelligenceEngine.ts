@@ -31,6 +31,7 @@ import { queryEarliestArchiveSnapshot } from "./waybackArchiveService";
 import { scrapeForensicSource } from "./forensicSourceScraper";
 import { commonsFileNameFromUploadUrl, lookupCommonsBySha1, lookupCommonsByUploadUrl } from "./wikimediaCommonsService";
 import { diversifyBySite } from "./siteGrouping";
+import { readableExcerpt } from "../../utils/textExcerpt";
 
 const IMPORT_ENGINES = ["google_lens", "tineye", "yandex", "bing", "baidu", "lenso"] as const;
 export type UserProvidedUrl = string | { url: string; engine?: string };
@@ -492,7 +493,7 @@ export async function trackAppearancesAcrossWeb(
       platform: domain,
       matchType: candidate.matchType,
       relevanceScore: Math.round(relevanceScore * 100) / 100,
-      summaryExcerpt: scraped.mainTextExcerpt ? scraped.mainTextExcerpt.slice(0, 300) : "Sem resumo disponivel",
+      summaryExcerpt: readableExcerpt(scraped.mainTextExcerpt || "", 300) || "Sem resumo disponivel",
       author: scraped.author,
       verifiedStatus: scraped.httpStatus === 200 ? "accessible_200" : scraped.status === "failed" ? "failed" : "unverified",
       httpStatus: scraped.httpStatus,

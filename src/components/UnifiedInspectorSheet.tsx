@@ -24,6 +24,8 @@ import { convertBlobToFormat, detectAlpha } from '../utils/imageConvert';
 import { hexToHsl, paletteToAse, paletteToCssVariables } from '../utils/paletteExport';
 import { postToHostPage } from '../extension/hostMessaging';
 import { trackingParamsOf } from '../utils/linkDestination';
+import { buildLoraCaption } from '../utils/loraCaption';
+import { displayTitleOf } from '../utils/mediaTitle';
 
 /** Rotulo do link pela origem: o usuario precisa saber POR QUE aquele link esta ali. */
 const MEDIA_LINK_LABELS: Record<MediaLinkKind, string> = {
@@ -273,7 +275,8 @@ export const UnifiedInspectorSheet: React.FC<UnifiedInspectorSheetProps> = ({
   const PROMPT_UNAVAILABLE = 'Indisponível: analise esta mídia com IA para gerar a descrição.';
 
   // Legenda LoRA com dados reais: descricao da propria midia + tags da IA (sem tags inventadas)
-  const loraCaption = [item.alt || item.title, ...(item.aiAnalysis?.tags || [])].filter(Boolean).join(', ');
+  // Mesma regra do ZIP em lote (src/utils/loraCaption.ts); sem IA, cai para alt/titulo (rotulado na tela).
+  const loraCaption = buildLoraCaption(item.aiAnalysis) || item.alt || item.title || '';
 
   // Exportacao da paleta exibida (cores do conta-gotas + extraidas da imagem)
   const exportColors = [...pickedColors, ...palette].slice(0, 10).map((c) => ({ hex: c.hex }));
@@ -342,7 +345,7 @@ export const UnifiedInspectorSheet: React.FC<UnifiedInspectorSheetProps> = ({
         </div>
         <div className="flex-1 min-w-0">
           <h4 className="text-xs font-bold text-white truncate mb-1">
-            {item.title || item.alt || 'Mídia sem título'}
+            {displayTitleOf(item)}
           </h4>
           <p className="text-xs font-mono text-neutral-400 truncate mb-2">
             {item.width && item.height ? `${item.width} × ${item.height} px` : 'Dimensões desconhecidas'} • {item.sourceDomain || 'Web'}
@@ -605,7 +608,32 @@ export const UnifiedInspectorSheet: React.FC<UnifiedInspectorSheetProps> = ({
               </p>
             </div>
 
-            {/* Prompts Reversos */}
+            {/* Prompts Reversos. Sem analise: um bloco so, com a acao que resolve (antes: dois blocos
+                "Indisponivel" sem botao, um beco sem saida) */}
+            {!midjourneyPrompt && !fluxPrompt ? (
+              <div className="p-3 rounded-xl bg-neutral-900/80 border border-white/10 space-y-2" data-testid="prompts-empty">
+                <h5 className="text-xs font-bold text-white flex items-center gap-1.5">
+                  <Sparkles className="w-3.5 h-3.5 text-zinc-300" />
+                  <span>Descrições para IA de imagem (Midjourney e Flux)</span>
+                </h5>
+                <p className="text-xs text-neutral-400">
+                  A análise de IA desta imagem gera as duas descrições, com iluminação, enquadramento e parâmetros de proporção.
+                </p>
+                {onAnalyzeAI ? (
+                  <button
+                    type="button"
+                    onClick={() => onAnalyzeAI(item)}
+                    className="w-full py-2 rounded-lg bg-white hover:bg-neutral-200 text-black text-xs font-bold transition-colors cursor-pointer flex items-center justify-center gap-2"
+                  >
+                    <Sparkles className="w-3.5 h-3.5" />
+                    <span>Analisar com IA</span>
+                  </button>
+                ) : (
+                  <p className="text-xs text-neutral-500">{PROMPT_UNAVAILABLE}</p>
+                )}
+              </div>
+            ) : (
+              <>
             <div className="p-3 rounded-xl bg-neutral-900/80 border border-white/10 space-y-2">
               <div className="flex items-center justify-between">
                 <h5 className="text-xs font-bold text-white flex items-center gap-1.5">
@@ -626,7 +654,7 @@ export const UnifiedInspectorSheet: React.FC<UnifiedInspectorSheetProps> = ({
               </p>
             </div>
 
-            <div className="p-3 rounded-xl bg-neutral-900/80 border border-white/10 space-y-2">
+                <div className="p-3 rounded-xl bg-neutral-900/80 border border-white/10 space-y-2">
               <div className="flex items-center justify-between">
                 <h5 className="text-xs font-bold text-white flex items-center gap-1.5">
                   <Sparkles className="w-3.5 h-3.5 text-zinc-300" />
@@ -645,6 +673,8 @@ export const UnifiedInspectorSheet: React.FC<UnifiedInspectorSheetProps> = ({
                 {fluxPrompt || <span className="font-sans text-neutral-500">{PROMPT_UNAVAILABLE}</span>}
               </p>
             </div>
+              </>
+            )}
           </div>
         )}
 
@@ -721,7 +751,7 @@ export const UnifiedInspectorSheet: React.FC<UnifiedInspectorSheetProps> = ({
                 <span>Legenda para treino de IA (.txt)</span>
               </h5>
               <p className="text-xs text-neutral-400">
-                {item.aiAnalysis?.tags?.length
+                {item.aiAnalysis?.caption || item.aiAnalysis?.tags?.length
                   ? 'Legenda com a descrição da mídia e as tags da análise de IA:'
                   : 'Sem análise de IA: a legenda usa só a descrição da própria mídia (alt/título).'}
               </p>
@@ -731,9 +761,11 @@ export const UnifiedInspectorSheet: React.FC<UnifiedInspectorSheetProps> = ({
                 onClick={() => {
                   const blob = new Blob([loraCaption], { type: 'text/plain' });
                   const link = document.createElement('a');
-                  link.href = URL.createObjectURL(blob);
-                  link.download = `${item.title || 'asset'}.txt`;
+                  const url = URL.createObjectURL(blob);
+                  link.href = url;
+                  link.download = `${(item.title || 'asset').replace(/[\\/:*?"<>|]+/g, '_').slice(0, 80)}.txt`;
                   link.click();
+                  setTimeout(() => URL.revokeObjectURL(url), 1000);
                 }}
                 className="w-full py-1.5 rounded-lg bg-neutral-800 hover:bg-neutral-700 text-neutral-200 text-xs font-medium border border-neutral-700 transition-all flex items-center justify-center gap-1.5 cursor-pointer"
               >

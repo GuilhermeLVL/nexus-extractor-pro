@@ -24,6 +24,7 @@ import {
 } from '../utils/linkDestination';
 import { convertBlobToFormat, extensionForMime, isConvertibleModernFormat } from '../utils/imageConvert';
 import { toCsv } from '../utils/csvExport';
+import { buildLoraCaption, pairedCaptionName } from '../utils/loraCaption';
 import { hostTargetOrigin } from '../extension/hostMessaging';
 
 // Code-splitting: bibliotecas pesadas e modais so sao baixados quando usados.
@@ -44,6 +45,11 @@ const loadSemanticSearch = () =>
 const invalidateSemanticCacheIfLoaded = (id?: string | number) => {
   if (!semanticSearchModuleLoaded) return;
   import('../services/ai/semanticSearch').then((m) => m.invalidateEmbeddingCache(id));
+};
+// Desligar a IA semantica devolve na hora a memoria do modelo (worker encerrado)
+const releaseSemanticModelIfLoaded = () => {
+  if (!semanticSearchModuleLoaded) return;
+  import('../services/ai/semanticSearch').then((m) => m.releaseSemanticModel());
 };
 
 import { useOverlays } from './overlays/OverlayProvider';
@@ -528,6 +534,7 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
   const [isSearchOpen, setIsSearchOpen] = useState<boolean>(false);
   const [isSemanticSearchOn, setIsSemanticSearchOn] = useState<boolean>(false);
   const [semanticScores, setSemanticScores] = useState<Map<string | number, number>>(new Map());
+  const [semanticError, setSemanticError] = useState<string | null>(null);
   const [isSearchingSemantics, setIsSearchingSemantics] = useState<boolean>(false);
   const [showPowerMenu, setShowPowerMenu] = useState<boolean>(false);
   const [currentFilter, setCurrentFilter] = useState<string>('all');
@@ -1062,6 +1069,10 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
     if (!isSemanticSearchOn || !searchQuery.trim()) {
       setSemanticScores(new Map());
       setIsSearchingSemantics(false);
+      if (!isSemanticSearchOn) {
+        setSemanticError(null);
+        releaseSemanticModelIfLoaded();
+      }
       return;
     }
 
@@ -1070,12 +1081,17 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
       setIsSearchingSemantics(true);
       try {
         const search = await loadSemanticSearch();
-        const results = await search(searchQuery, baseFilteredList, 0.18);
+        const results = await search(searchQuery, baseFilteredList);
         if (!cancelled) {
-          setSemanticScores(new Map(results.map((r) => [r.id, r.score])));
+          setSemanticError(null);
+          setSemanticScores(new Map(results.map((r) => [r.id, r.relevance])));
         }
       } catch (err) {
         console.warn('[Semantic Search] Erro na busca vetorial:', err);
+        if (!cancelled) {
+          setSemanticScores(new Map());
+          setSemanticError('Busca por conceito indisponível (o modelo não carregou). Mostrando a busca por texto.');
+        }
       } finally {
         if (!cancelled) setIsSearchingSemantics(false);
       }
@@ -1093,9 +1109,16 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
 
     if (isSemanticSearchOn) {
       if (semanticScores.size > 0) {
+        // Busca hibrida: quem casa pela palavra digitada nunca some por causa do modelo.
+        const lexical = new Set(
+          baseFilteredList
+            .filter((m) => matchesMediaQuery(m, q, { tier: m.width && m.height ? detectResolutionTier(m.width, m.height) : '' }))
+            .map((m) => m.id)
+        );
+        const rank = (id: string | number) => (semanticScores.get(id) || 0) + (lexical.has(id) ? 1 : 0);
         return baseFilteredList
-          .filter((m) => semanticScores.has(m.id))
-          .sort((a, b) => (semanticScores.get(b.id) || 0) - (semanticScores.get(a.id) || 0));
+          .filter((m) => semanticScores.has(m.id) || lexical.has(m.id))
+          .sort((a, b) => rank(b.id) - rank(a.id));
       }
       return baseFilteredList.filter((m) =>
         matchesMediaQuery(m, q, { tier: m.width && m.height ? detectResolutionTier(m.width, m.height) : '' })
@@ -1320,6 +1343,7 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
       // Falhas por arquivo: entram no resumo final, nunca como .txt dentro do ZIP
       const failures: string[] = [];
       let packed = 0;
+      let captionPairs = 0;
       try {
         let JSZip: Awaited<ReturnType<typeof loadJSZip>>;
         try {
@@ -1374,6 +1398,14 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
             targetFolder.file(finalName, finalBlob);
             mimeById.set(item.id, finalBlob.type || '');
             packed++;
+            // RF-DEV-03: par imagem + .txt para dataset de treino, so com legenda real da IA
+            if (item.type !== 'video') {
+              const loraText = buildLoraCaption(item.aiAnalysis);
+              if (loraText) {
+                targetFolder.file(pairedCaptionName(finalName), loraText);
+                captionPairs++;
+              }
+            }
           } catch (err: any) {
             failures.push(`${labelOf(item)}: não foi possível baixar (${err?.message || 'bloqueado pelo site'})`);
           }
@@ -1409,8 +1441,9 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
         setZipSuccess(true);
         setTimeout(() => setZipSuccess(false), 3000);
         const failedDownloads = failures.filter((f) => !f.includes('mantida no formato original')).length;
+        const pairsNote = captionPairs > 0 ? ` ${captionPairs} com legenda .txt pareada (análise de IA).` : '';
         if (failures.length === 0) {
-          showDockNotice(`${packed} mídia(s) baixada(s) no arquivo ZIP.`, 'ok');
+          showDockNotice(`${packed} mídia(s) baixada(s) no arquivo ZIP.${pairsNote}`, 'ok');
         } else {
           showDockNotice(
             failedDownloads > 0 ? `${packed} baixada(s), ${failedDownloads} falharam.` : `${packed} baixada(s); algumas ficaram no formato original.`,
@@ -1595,8 +1628,9 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
             className="hidden min-[420px]:inline text-xs text-zinc-400 bg-zinc-900 border border-white/10 px-1.5 rounded-full font-mono"
             title="Mídias encontradas na página"
           >
-            {mediaList.length}
-            <span className="sr-only"> mídias na página</span>
+            {/* "63" sozinho ao lado de "Investigar" parecia contagem da aba Investigar */}
+            {mediaList.length} {mediaList.length === 1 ? 'mídia' : 'mídias'}
+            <span className="sr-only"> na página</span>
           </span>
         </div>
 
@@ -2049,8 +2083,11 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
         </div>
       )}
       {isSearchOpen && isSemanticSearchOn && searchQuery.trim() && !isSearchingSemantics && semanticScores.size === 0 && (
-        <div className="px-4 py-1 bg-neutral-950/95 border-b border-white/5 text-xs text-zinc-500 shrink-0">
-          Nenhum resultado por conceito; mostrando busca por texto exato.
+        <div
+          role="status"
+          className={`px-4 py-1 bg-neutral-950/95 border-b border-white/5 text-xs shrink-0 ${semanticError ? 'text-amber-400' : 'text-zinc-500'}`}
+        >
+          {semanticError || 'Nenhum resultado por conceito; mostrando busca por texto exato.'}
         </div>
       )}
 
@@ -2303,10 +2340,16 @@ export const NexusExtractorDock: React.FC<NexusExtractorDockProps> = ({
                           </div>
                         )}
 
-                        {/* Tipo da midia: da lugar as acoes no hover/foco */}
-                        <div className="absolute top-2 right-2 z-10 px-2 py-0.5 rounded-full bg-black/60 backdrop-blur-md border border-white/10 text-xs font-medium text-zinc-300 whitespace-nowrap shadow-sm flex items-center gap-1 pointer-events-none transition-opacity group-hover:opacity-0 group-focus-within:opacity-0">
-                          {typeLabel(item.type === 'video' ? (/\.m3u8(\?|#|$)/i.test(item.src) ? 'hls' : 'video') : item.type === 'gif' ? 'gif' : (item.src.includes('.svg') || item.type === 'svg') ? 'svg' : 'img')}
-                        </div>
+                        {/* Tipo da midia so quando informa algo (SVG, GIF, video): "Imagem" em todo cartao era ruido.
+                            Da lugar as acoes no hover/foco. */}
+                        {(() => {
+                          const kind = item.type === 'video' ? (/\.m3u8(\?|#|$)/i.test(item.src) ? 'hls' : 'video') : item.type === 'gif' ? 'gif' : (item.src.includes('.svg') || item.type === 'svg') ? 'svg' : 'img';
+                          return kind === 'img' ? null : (
+                            <div className="absolute top-2 right-2 z-10 px-2 py-0.5 rounded-full bg-black/60 backdrop-blur-md border border-white/10 text-xs font-medium text-zinc-300 whitespace-nowrap shadow-sm flex items-center gap-1 pointer-events-none transition-opacity group-hover:opacity-0 group-focus-within:opacity-0">
+                              {typeLabel(kind)}
+                            </div>
+                          );
+                        })()}
 
                         {/* Acoes fixas do card, visiveis no hover e no foco (teclado) */}
                         <div className="absolute top-1.5 right-1.5 z-20 flex items-center gap-1 opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-opacity">

@@ -1354,12 +1354,12 @@ ${currentCapture.content.slice(0, 10000)}
                   <span className={localAvailability === 'available' ? 'text-nx-ok' : 'text-nx-warn'}>{aiAvailabilityLabel(localAvailability)}</span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-nx-ink-muted">Servidor do Nexus (Gemini):</span>
+                  <span className="text-nx-ink-muted">Servidor do Nexus (Gemini ou Ollama local):</span>
                   <span className={serverAvailability === 'available' ? 'text-nx-ok' : 'text-nx-warn'}>
                     {privacyLocalOnly
                       ? 'desativado'
                       : serverAvailability === 'unavailable'
-                        ? 'sem GEMINI_API_KEY'
+                        ? 'sem GEMINI_API_KEY e sem Ollama'
                         : serverAvailability === 'error'
                           ? 'inacessível'
                           : aiAvailabilityLabel(serverAvailability)}

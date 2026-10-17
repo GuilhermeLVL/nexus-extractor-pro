@@ -195,9 +195,13 @@ export const WebSearchActions: React.FC<WebSearchActionsProps> = ({
       </div>
 
       {(links.length > 0 || (canUploadSearch && uploadEngines.length > 0)) && (
-        <div className="space-y-1">
-          <p className="text-xs text-zinc-400">Ou abra só um buscador:</p>
-          <ul className="grid grid-cols-2 sm:grid-cols-3 gap-1.5">
+        // Recolhido: o botao principal ja abre todos; a grade de 8 botoes competia com a acao principal
+        <details className="group space-y-1" data-testid="web-search-single-engines">
+          <summary className="cursor-pointer text-xs text-zinc-400 hover:text-zinc-100 list-none flex items-center gap-1 select-none">
+            <span className="transition-transform group-open:rotate-90" aria-hidden="true">›</span>
+            Escolher um buscador ({links.length + (canUploadSearch && onUploadSearch ? uploadEngines.length : 0)})
+          </summary>
+          <ul className="grid grid-cols-2 sm:grid-cols-3 gap-1.5 pt-1.5">
             {links.map(([label, href]) => (
               <li key={label} className="min-w-0">
                 <a
@@ -230,7 +234,7 @@ export const WebSearchActions: React.FC<WebSearchActionsProps> = ({
           {!canUploadSearch && onUploadSearch && (
             <p className="text-xs text-zinc-500">Baidu e Lenso (envio de arquivo) só funcionam na extensão instalada.</p>
           )}
-        </div>
+        </details>
       )}
 
     </div>

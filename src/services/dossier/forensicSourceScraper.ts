@@ -9,6 +9,8 @@ import { DateConfidenceLevel } from "../../types/dossier";
 import { isScrapingAllowed } from "../security/robotsGuard";
 import { politeFetch, ScrapeRateLimitedError } from "../security/politeScrapeFetch";
 import { extractSchemaOrgComments } from "../../utils/schemaOrgComments";
+import { flattenRedditComments } from "../../utils/commentTree";
+import { htmlToText } from "../../utils/textExcerpt";
 
 /**
  * User-Agent de navegador desktop real, usado apenas no fallback HTML abaixo quando a fonte nao
@@ -36,29 +38,18 @@ export interface ForensicScrapedSource {
     id: string;
     author: string;
     text: string;
-    platform: string;
+    platform?: string;
     upvotes?: number;
+    timestamp?: string;
+    parentId?: string;
+    depth?: number;
   }>;
   status: "scraped" | "partial" | "failed";
   error?: string;
 }
 
-const cleanHtml = (raw: string): string =>
-  raw
-    .replace(/<script\b[^<]*(?:(?!<\/script>)<[^<]*)*<\/script>/gi, " ")
-    .replace(/<style\b[^<]*(?:(?!<\/style>)<[^<]*)*<\/style>/gi, " ")
-    .replace(/<nav\b[^<]*(?:(?!<\/nav>)<[^<]*)*<\/nav>/gi, " ")
-    .replace(/<footer\b[^<]*(?:(?!<\/footer>)<[^<]*)*<\/footer>/gi, " ")
-    .replace(/<header\b[^<]*(?:(?!<\/header>)<[^<]*)*<\/header>/gi, " ")
-    .replace(/<svg\b[^<]*(?:(?!<\/svg>)<[^<]*)*<\/svg>/gi, " ")
-    .replace(/<[^>]+>/g, " ")
-    .replace(/&quot;/g, '"')
-    .replace(/&amp;/g, "&")
-    .replace(/&lt;/g, "<")
-    .replace(/&gt;/g, ">")
-    .replace(/&#39;/g, "'")
-    .replace(/\s+/g, " ")
-    .trim();
+// Remove tags respeitando atributos com JSON (Parsoid/Wikipedia): ver src/utils/textExcerpt.ts
+const cleanHtml = (raw: string): string => htmlToText(raw);
 
 /**
  * Tenta normalizar uma string de data para ISO 8601 UTC.
@@ -167,7 +158,7 @@ export async function scrapeForensicSource(
   const isReddit = domain === "reddit.com" || domain.endsWith(".reddit.com");
   if (isReddit) {
     try {
-      const jsonUrl = cleanUrl.split("?")[0].replace(/\/$/, "") + ".json?limit=15";
+      const jsonUrl = cleanUrl.split("?")[0].replace(/\/$/, "") + ".json?limit=40&depth=5";
       const resp = await fetchFn(jsonUrl, {
         headers: { "User-Agent": "NexusExtractorOSINT/2.0", Accept: "application/json" },
         signal: AbortSignal.timeout(timeoutMs),
@@ -177,20 +168,8 @@ export async function scrapeForensicSource(
         const data: any = await resp.json();
         const post = data?.[0]?.data?.children?.[0]?.data;
         const commentsChildren = data?.[1]?.data?.children || [];
-        const comments: any[] = [];
-        for (const child of commentsChildren) {
-          const c = child?.data;
-          if (c?.body && c.body !== "[deleted]" && c.body !== "[removed]") {
-            comments.push({
-              id: `reddit-${c.id}`,
-              author: c.author || "anonimo",
-              text: c.body.slice(0, 400),
-              upvotes: typeof c.score === "number" ? c.score : undefined,
-              platform: `Reddit (r/${post?.subreddit || "?"})`,
-            });
-          }
-          if (comments.length >= 10) break;
-        }
+        // Mesma arvore do servidor (RF-SRC-03): respostas aninhadas com parentId/depth
+        const comments = flattenRedditComments(commentsChildren, { maxTotal: 40, maxDepth: 4, subreddit: post?.subreddit || "?" });
 
         const utcDate = post?.created_utc ? new Date(post.created_utc * 1000).toISOString() : undefined;
 

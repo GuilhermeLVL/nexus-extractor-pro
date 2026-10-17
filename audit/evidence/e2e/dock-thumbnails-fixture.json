@@ -1,5 +1,5 @@
 {
-  "runAt": "2026-09-18T03:14:28.053Z",
+  "runAt": "2026-09-23T21:25:36.097Z",
   "checks": [
     [
       "1 srcset com virgulas carrega",
@@ -61,14 +61,14 @@
     "streamTiles": 1,
     "hlsChips": 0,
     "m3u8Imgs": 0,
-    "bodyText": "Mídias\nInvestigar\n5\nmídias na página\nTodas (5)\nVídeos (1)\nImagens (4)\nGIFs (0)\nSVGs (0)\nCtrl K\nImagem\n658×493\nImagem\n320×240\nImagem\n320×240\nImagem\n320×240\nVídeo em streaming\nStream HLS (abc123)\nStreaming\nnexus-fixture.test\nHD\n5 de 5\n•\nSelecionar todas\nBaixar todas (5)"
+    "bodyText": "Mídias\nInvestigar\n5 mídias\nna página\nTodas (5)\nVídeos (1)\nImagens (4)\nGIFs (0)\nSVGs (0)\nCtrl K\n658×493\n320×240\n320×240\n320×240\nVídeo em streaming\nStream HLS (abc123)\nStreaming\nnexus-fixture.test\nHD\n5 de 5\n•\nSelecionar todas\nBaixar todas (5)"
   },
   "served": [
-    "https://cdn.nexus-fixture.test/videos/abc123/mobile.m3u8",
     "https://cdn.nexus-fixture.test/c_fill,w_700,h_540/foto1.png",
     "https://cdn.nexus-fixture.test/foto2-700x540.png",
     "https://cdn.nexus-fixture.test/foto3.png",
     "https://img.other-origin.test/protegida.png <- page",
+    "https://cdn.nexus-fixture.test/videos/abc123/mobile.m3u8",
     "https://cdn.nexus-fixture.test/videos/abc123/sd.m3u8",
     "https://cdn.nexus-fixture.test/videos/abc123/hd.m3u8",
     "https://cdn.nexus-fixture.test/c_fill,w_700,h_540/foto1.png",

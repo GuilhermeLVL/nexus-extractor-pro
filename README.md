@@ -11,7 +11,34 @@ Pre-requisito: Node.js.
 3. `npm run dev` — servidor + app em http://localhost:3008
 4. Verifique: `http://localhost:3008/api/health` deve mostrar `"aiEnabled": true`.
 
-Sem chave o app continua funcionando, mas:
+### IA: modelos baratos, fallback e observabilidade
+
+As rotas de IA passam por um gateway (`src/services/llm/`), montado no padrão da indústria: Vercel AI SDK v7 + Zod + Langfuse via OpenTelemetry.
+
+- **Custo zero por padrão:** `AI_MODEL_POLICY=free-light` mantém só modelos gratuitos e leves.
+  - Texto: OpenRouter `liquid/lfm-2.5-2.6b:free` → `google/gemma-4-26b-a4b-it:free` → Ollama local.
+  - Imagem: OpenRouter `nex-agi/nex-n2.5-mini:free` → `nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free` → Ollama local.
+  - Sem essa política, a rota continua do mais barato ao mais caro e inclui o Groq, que é pago por token.
+  - A rota ativa aparece em `/api/health` (`routes`).
+- **Fallback e circuit breaker:** erro 429 tira o modelo da rota pelo tempo do `retry-after`, e o próximo assume.
+- **Cache:** pedido idêntico, com a mesma imagem, prompt e schema, não gasta tokens.
+- **Saída estruturada:** schemas Zod (`src/services/llm/schemas.ts`) geram o JSON Schema e validam a resposta. Saída vazia, que copia a instrução ou com acentos corrompidos cai para o próximo modelo.
+- **Prompts versionados:** ficam em `src/services/llm/prompts.ts`, e a versão vai para o trace. O conteúdo das páginas é marcado como não confiável (OWASP LLM01).
+- **Observabilidade:** com `LANGFUSE_PUBLIC_KEY` e `LANGFUSE_SECRET_KEY`, cada chamada vira um trace no Langfuse com modelo, tokens e latência. O log local traz o custo estimado em USD. Entradas não são gravadas por padrão.
+- **Avaliação:** `npm run eval:llm` roda o golden set de `evals/promptfooconfig.yaml` contra o servidor real. Mede fidelidade do resumo, resistência a prompt injection, tradução, análise de imagem e ausência de dados inventados no dossiê. Os asserts são determinísticos, mais um juiz `gpt-oss-120b`.
+- **Teste rápido:** `npm run smoke:ai`.
+
+Medições de 23/09/2026 (`npm run smoke:ai` e `npm run eval:llm`):
+
+| Tarefa | Modelo | Tempo | Custo | Eval |
+|---|---|---|---|---|
+| Resumo e tradução | `lfm-2.5-2.6b:free` | ~1,7 s | US$ 0 | passa (fidelidade, injection) |
+| Análise de imagem | `nex-n2.5-mini:free` | ~2,9 s | US$ 0 | passa (acerta 1 quadrado) |
+| Análise de imagem (antes) | Groq `qwen3.8-27b` | ~1,1 s | ~US$ 0,002 | falhava (via "três quadrados") |
+
+Limite: a chave gratuita do OpenRouter, sem crédito comprado, permite 50 requisições por dia. No erro 429, o gateway pausa o modelo e passa para o próximo.
+
+Sem nenhum provedor (Groq, Gemini ou Ollama), o app continua funcionando, mas:
 - `/api/ai-analyze` e `/api/ai/*` respondem **503 `AI_UNAVAILABLE`** (a UI mostra o motivo);
 - o dossie traz somente evidencias reais (Wikipedia, pagina de origem, fontes raspadas) e lista em `unavailable` o que nao foi possivel obter.
 

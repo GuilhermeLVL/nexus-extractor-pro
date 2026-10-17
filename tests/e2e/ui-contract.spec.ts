@@ -121,7 +121,7 @@ test('contrato 1: abas do painel Investigar sao tabs de verdade (nao botoes)', a
   `);
 });
 
-test('contrato 2 e 3: dossie de imagem tem abas "Buscar na web"/"Dossiê" distintas e pHash num <details> fechado', async () => {
+test('contrato 2 e 3: dossie de imagem abre em "Origem", tem abas distintas e pHash num <details> fechado em "Detalhes"', async () => {
   const imageSrc = await page.evaluate(() => {
     const imgs = Array.from(document.images).filter(
       (i) => /^https?:\/\//.test(i.currentSrc || i.src) && i.naturalWidth >= 100 && i.naturalHeight >= 100
@@ -152,14 +152,17 @@ test('contrato 2 e 3: dossie de imagem tem abas "Buscar na web"/"Dossiê" distin
     .getByRole('tablist', { name: 'Seções da investigação' })
     .filter({ has: dockFrame!.getByRole('tab', { name: 'Comentários' }) })
     .first();
+  // Redesenho de 2026-09-23 (resultado primeiro): abre em "Origem" (com a contagem de aparicoes
+  // quando ja houver), "Detalhes" tem impressao digital e contexto, "Comentarios" a discussao.
   await expect(tablist).toMatchAriaSnapshot(`
     - tablist "Seções da investigação":
-      - tab "Buscar" [selected]
-      - tab "Dossiê"
+      - tab /^Origem/ [selected]
+      - tab "Detalhes"
       - tab "Comentários"
   `);
 
-  // Contrato 3: o pHash fica num <details> fechado por padrao — innerText vazio antes de expandir.
+  // Contrato 3: o pHash fica na aba Detalhes, num <details> fechado por padrao — innerText vazio antes de expandir.
+  await tablist.getByRole('tab', { name: 'Detalhes' }).click();
   const phashLocator = dockFrame!.locator('[data-testid="dossier-phash"]');
   const detailsLocator = phashLocator.locator('xpath=ancestor::details[1]');
   await expect(detailsLocator).toBeAttached({ timeout: 15_000 });

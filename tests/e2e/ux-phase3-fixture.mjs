@@ -181,7 +181,8 @@ async function main() {
   await secondCard.hover();
   await secondCard.getByTestId('card-origin').click().catch((e) => (details.originClickError = e.message));
   const trackBtn = frame.getByTestId('modal-track-origin');
-  await trackBtn.waitFor({ timeout: 10000 }).catch(() => {});
+  // A busca automatica roda primeiro (redesenho de 2026-09-23); "Procurar de novo" aparece ao terminar
+  await trackBtn.waitFor({ timeout: 45000 }).catch(() => {});
   details.modalTrackVisible = await trackBtn.isVisible().catch(() => false);
   details.modalTrackEnabled = await trackBtn.isEnabled().catch(() => false);
 
@@ -267,8 +268,11 @@ async function main() {
     btn.click();
     return true;
   });
-  await frame.getByTestId('modal-track-origin').waitFor({ timeout: 10000 }).catch(() => {});
-  details.hoverOpensModal = await frame.getByTestId('modal-track-origin').isVisible().catch(() => false);
+  // Desde o redesenho de 2026-09-23 a busca de origem comeca sozinha: o modal aberto mostra o
+  // progresso ("origin-progress") e depois o resumo com "Procurar de novo" (modal-track-origin).
+  const originState = frame.locator('[data-testid="origin-progress"], [data-testid="origin-summary"], [data-testid="modal-track-origin"]').first();
+  await originState.waitFor({ timeout: 10000 }).catch(() => {});
+  details.hoverOpensModal = await originState.isVisible().catch(() => false);
 
   const checks = [
     ['0 pagina sem texto (menos de 15 caracteres)', details.pageTextLength < 15],

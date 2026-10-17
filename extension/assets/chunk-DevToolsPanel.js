@@ -1,4 +1,4 @@
-import{createLucideIcon as g,reactExports as u,fileExtension as P,jsxRuntimeExports as e,X as A,Check as o,Copy as l}from"./dock.js";import{Code as W}from"./chunk-user.js";/**
+import{createLucideIcon as g,reactExports as u,fileExtension as P,jsxRuntimeExports as e,X as A,Check as o,Copy as l}from"./dock.js";import{Code as W}from"./chunk-mediaTitle.js";/**
  * @license lucide-react v0.546.0 - ISC
  *
  * This source code is licensed under the ISC license.

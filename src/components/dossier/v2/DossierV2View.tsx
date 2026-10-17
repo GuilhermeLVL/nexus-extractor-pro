@@ -7,7 +7,8 @@
  * Agrupamento por site e filtro de outras fontes: openspec/changes/appearance-diversity-grouping.
  */
 import React, { useMemo, useState } from 'react';
-import { Archive, ArrowUpDown, ArrowUpRight, Calendar, ChevronDown, ChevronRight, Copy } from 'lucide-react';
+import { Archive, ArrowUpDown, ArrowUpRight, Calendar, Check, ChevronDown, ChevronRight, Copy } from 'lucide-react';
+import { readableExcerpt } from '../../../utils/textExcerpt';
 import type { NexusDossierV2, SortCriteria, WebAppearance } from '../../../types/dossier';
 import { sortWebAppearances } from '../../../services/dossier/dossierRankingService';
 import {
@@ -33,52 +34,109 @@ export interface DossierV2ViewProps {
   /** Chamado apos copiar o relatorio Markdown (ok=false quando a area de transferencia falha) */
   onCopied?: (ok: boolean) => void;
   compact?: boolean;
+  /**
+   * Links primeiro (modal "Investigar midia"): a lista de onde a imagem aparece vem no topo, a
+   * pagina da captura vai para o fim e data/linha do tempo ficam recolhidas (o modal ja mostra a
+   * data mais antiga no resumo). O painel lateral mantem a ordem original.
+   */
+  linksFirst?: boolean;
 }
 
-const AppearanceCard: React.FC<{ app: WebAppearance; compact: boolean }> = ({ app, compact }) => (
-  <li className="p-3 rounded-xl bg-zinc-900 border border-zinc-800 space-y-1">
-    <div className="flex flex-wrap items-start justify-between gap-2">
-      <a href={app.url} target="_blank" rel="noopener noreferrer" className="font-semibold text-zinc-50 hover:underline break-all">
-        {app.title}
-      </a>
-      <span className="text-xs px-1.5 py-0.5 rounded bg-zinc-800 text-zinc-300" data-testid="v2-match-type" data-match-type={app.matchType}>
-        {matchTypeLabel(app.matchType)}
-      </span>
-    </div>
-    <ul className="list-disc pl-4 text-xs text-zinc-400 space-y-0.5">
-      {app.source && app.source !== 'source_page' && (
-        <li data-testid="v2-appearance-source" data-source={app.source}>
-          Encontrada por: {appearanceSourceLabel(app.source)}
-        </li>
-      )}
-      <li>Domínio: {app.domain}</li>
-      {app.datePublished && (
-        <li>
-          Data: {formatDate(app.datePublished)} ({dateConfidenceLabel(app.dateConfidence)})
-        </li>
-      )}
-      {app.author && <li>Autor declarado: {app.author}</li>}
-      {isExternalAppearance(app) && <li>Relevância: {Math.round(app.relevanceScore * 100)}%</li>}
-      {app.archiveSnapshotUrl && (
-        <li>
-          <a href={app.archiveSnapshotUrl} target="_blank" rel="noopener noreferrer" className="text-zinc-300 hover:underline">
-            Cópia no Internet Archive
-          </a>
-        </li>
-      )}
-    </ul>
-    {!compact && app.summaryExcerpt && <p className="text-xs text-zinc-300 line-clamp-2">{app.summaryExcerpt}</p>}
-  </li>
-);
+/** Copia o link e mostra "Copiado" por 1,5 s. */
+const CopyLinkButton: React.FC<{ url: string }> = ({ url }) => {
+  const [copied, setCopied] = useState(false);
+  return (
+    <button
+      type="button"
+      onClick={async () => {
+        try {
+          await navigator.clipboard.writeText(url);
+          setCopied(true);
+          setTimeout(() => setCopied(false), 1500);
+        } catch {
+          setCopied(false);
+        }
+      }}
+      className="inline-flex items-center gap-1 px-2 py-1 rounded-lg text-xs text-zinc-300 hover:text-zinc-50 hover:bg-zinc-800 border border-zinc-800 transition-colors"
+      aria-label={`Copiar link ${url}`}
+    >
+      {copied ? <Check className="w-3 h-3" aria-hidden="true" /> : <Copy className="w-3 h-3" aria-hidden="true" />}
+      {copied ? 'Copiado' : 'Copiar link'}
+    </button>
+  );
+};
 
-export const DossierV2View: React.FC<DossierV2ViewProps> = ({ dossier, onCopied, compact = false }) => {
+const AppearanceCard: React.FC<{ app: WebAppearance; compact: boolean }> = ({ app, compact }) => {
+  // Paginas de arquivo do Commons trazem so texto padrao da interface ("Click on a date/time..."): sem trecho
+  const boilerplate = /(^|\.)commons\.wikimedia\.org$/i.test(app.domain || '');
+  const excerpt = !compact && !boilerplate && app.summaryExcerpt ? readableExcerpt(app.summaryExcerpt, 220) : '';
+  return (
+    <li className="p-3 rounded-xl bg-zinc-900 border border-zinc-800 space-y-1.5" data-testid="v2-appearance">
+      <div className="flex items-start justify-between gap-2">
+        <a href={app.url} target="_blank" rel="noopener noreferrer" className="font-semibold text-zinc-50 hover:underline break-words min-w-0">
+          {app.title}
+        </a>
+        <span className="text-xs px-1.5 py-0.5 rounded bg-zinc-800 text-zinc-300 shrink-0" data-testid="v2-match-type" data-match-type={app.matchType}>
+          {matchTypeLabel(app.matchType)}
+        </span>
+      </div>
+      <p className="text-xs text-zinc-400">
+        {[
+          app.domain,
+          app.datePublished ? `${formatDate(app.datePublished)} (${dateConfidenceLabel(app.dateConfidence)})` : '',
+          app.author ? `autor declarado: ${app.author}` : '',
+          app.source && app.source !== 'source_page' ? `via ${appearanceSourceLabel(app.source)}` : '',
+          isExternalAppearance(app) ? `relevância ${Math.round(app.relevanceScore * 100)}%` : '',
+        ]
+          .filter(Boolean)
+          .join(' · ')}
+        {app.source && app.source !== 'source_page' && (
+          <span className="sr-only" data-testid="v2-appearance-source" data-source={app.source}>
+            Encontrada por: {appearanceSourceLabel(app.source)}
+          </span>
+        )}
+      </p>
+      {excerpt && <p className="text-xs text-zinc-300 line-clamp-2">{excerpt}</p>}
+      <div className="flex flex-wrap items-center gap-1.5 pt-0.5">
+        <a
+          href={app.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center gap-1 px-2 py-1 rounded-lg text-xs font-semibold bg-zinc-50 text-zinc-950 hover:bg-zinc-200 transition-colors"
+        >
+          Abrir <ArrowUpRight className="w-3 h-3" aria-hidden="true" />
+        </a>
+        <CopyLinkButton url={app.url} />
+        {app.archiveSnapshotUrl && (
+          <a
+            href={app.archiveSnapshotUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1 px-2 py-1 rounded-lg text-xs text-zinc-300 hover:text-zinc-50 hover:bg-zinc-800 border border-zinc-800 transition-colors"
+          >
+            <Archive className="w-3 h-3" aria-hidden="true" /> Cópia no Internet Archive
+          </a>
+        )}
+      </div>
+    </li>
+  );
+};
+
+/** Paginas visiveis por site antes de "Ver mais" (antes: so 1, e 5 de 6 links ficavam escondidos). */
+const VISIBLE_PER_SITE = 3;
+
+export const DossierV2View: React.FC<DossierV2ViewProps> = ({ dossier, onCopied, compact = false, linksFirst = false }) => {
   const [sortCriteria, setSortCriteria] = useState<SortCriteria>('chronological_asc');
   const [groupBySite, setGroupBySite] = useState<boolean>(true);
   const [otherSourcesOnly, setOtherSourcesOnly] = useState<boolean>(false);
   const [expandedSites, setExpandedSites] = useState<Record<string, boolean>>({});
 
   const captureSite = useMemo(() => siteKeyOf(dossier.target.sourcePageUrl || ''), [dossier.target.sourcePageUrl]);
-  const sorted = useMemo(() => sortWebAppearances(dossier.webAppearances, sortCriteria), [dossier.webAppearances, sortCriteria]);
+  const sorted = useMemo(() => {
+    const all = sortWebAppearances(dossier.webAppearances, sortCriteria);
+    // A pagina de onde a midia foi capturada nao e aparicao externa: vai para o fim da lista
+    return [...all.filter(isExternalAppearance), ...all.filter((a) => !isExternalAppearance(a))];
+  }, [dossier.webAppearances, sortCriteria]);
   const isOtherSource = (app: WebAppearance) => {
     const key = siteKeyOf(app.url);
     return isExternalAppearance(app) && !isWikimediaFamily(key) && key !== captureSite;
@@ -109,8 +167,8 @@ export const DossierV2View: React.FC<DossierV2ViewProps> = ({ dossier, onCopied,
   // "nada encontrado" cada uma a sua maneira: uma linha basta (menos clutter no caso mais comum).
   const hasOriginSignal = Boolean(origin.earliestDetectedDate) || dossier.timelineOfAppearances.length > 0;
 
-  return (
-    <div className="space-y-3 text-xs" data-testid="dossier-v2-view">
+  const originSection = (
+    <>
       {!hasOriginSignal ? (
         <p className="text-xs text-zinc-400 py-2 px-3 rounded-lg bg-zinc-950 border border-zinc-800" data-testid="v2-no-origin-signal">
           Nenhuma data comprovável nem fonte na linha do tempo nas consultas feitas.
@@ -167,28 +225,33 @@ export const DossierV2View: React.FC<DossierV2ViewProps> = ({ dossier, onCopied,
         </>
       )}
 
+    </>
+  );
+
+  const appearancesSection = (
+    <>
       {/* Aparicoes: agrupadas por site (padrao) ou em lista, com ordenacao e filtro de outras fontes */}
       <section className="space-y-2" aria-label="Aparições">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <span className="text-xs text-zinc-400" data-testid="v2-site-count">
             {externalCount} aparição(ões) externa(s) em {distinctSites} site(s){hasSourcePage ? ' + página de origem da captura' : ''}
           </span>
-          <div className="flex items-center gap-1" role="group" aria-label="Ordenar aparições">
-            <ArrowUpDown className="w-3.5 h-3.5 text-zinc-400" aria-hidden="true" />
-            {(Object.keys(SORT_LABELS) as SortCriteria[]).map((criteria) => (
-              <button
-                key={criteria}
-                type="button"
-                onClick={() => setSortCriteria(criteria)}
-                aria-pressed={sortCriteria === criteria}
-                className={`px-2 py-1 rounded text-xs font-semibold border ${
-                  sortCriteria === criteria ? 'bg-zinc-50 text-zinc-950 border-zinc-50' : 'bg-zinc-900 text-zinc-300 border-zinc-700 hover:text-zinc-50'
-                }`}
-              >
-                {SORT_LABELS[criteria]}
-              </button>
-            ))}
-          </div>
+          <label className="flex items-center gap-1 text-xs text-zinc-400">
+            <ArrowUpDown className="w-3.5 h-3.5" aria-hidden="true" />
+            <span className="sr-only">Ordenar aparições</span>
+            <select
+              value={sortCriteria}
+              onChange={(e) => setSortCriteria(e.target.value as SortCriteria)}
+              aria-label="Ordenar aparições"
+              className="bg-zinc-900 border border-zinc-700 rounded-lg px-1.5 py-1 text-xs text-zinc-100 focus:outline-none focus:border-zinc-400"
+            >
+              {(Object.keys(SORT_LABELS) as SortCriteria[]).map((criteria) => (
+                <option key={criteria} value={criteria}>
+                  {SORT_LABELS[criteria]}
+                </option>
+              ))}
+            </select>
+          </label>
         </div>
 
         <div className="flex flex-wrap items-center gap-1.5">
@@ -225,7 +288,8 @@ export const DossierV2View: React.FC<DossierV2ViewProps> = ({ dossier, onCopied,
           <ul className="space-y-2" data-testid="v2-site-groups">
             {groups.map((group) => {
               const expanded = Boolean(expandedSites[group.siteKey]);
-              const [first, ...rest] = group.items;
+              const visible = expanded ? group.items : group.items.slice(0, VISIBLE_PER_SITE);
+              const rest = group.items.slice(VISIBLE_PER_SITE);
               return (
                 <li key={group.siteKey} className="rounded-xl border border-zinc-800 bg-zinc-950" data-testid="v2-site-group" data-site={group.siteKey} data-count={group.items.length}>
                   <button
@@ -248,8 +312,9 @@ export const DossierV2View: React.FC<DossierV2ViewProps> = ({ dossier, onCopied,
                     </span>
                   </button>
                   <ul className="px-2 pb-2 space-y-2">
-                    <AppearanceCard app={first} compact={compact} />
-                    {expanded && rest.map((app) => <AppearanceCard key={app.id} app={app} compact={compact} />)}
+                    {visible.map((app) => (
+                      <AppearanceCard key={app.id} app={app} compact={compact} />
+                    ))}
                   </ul>
                   {!expanded && rest.length > 0 && (
                     <button type="button" onClick={() => toggleSite(group.siteKey)} className="px-3 pb-2 text-xs text-zinc-400 hover:text-zinc-100">
@@ -268,6 +333,31 @@ export const DossierV2View: React.FC<DossierV2ViewProps> = ({ dossier, onCopied,
           </ul>
         )}
       </section>
+
+    </>
+  );
+
+  return (
+    <div className="space-y-3 text-xs" data-testid="dossier-v2-view">
+      {linksFirst ? (
+        <>
+          {appearancesSection}
+          {hasOriginSignal && (
+            <details className="group rounded-xl border border-zinc-800 bg-zinc-950" data-testid="v2-origin-details">
+              <summary className="cursor-pointer list-none px-3 py-2 flex items-center gap-1.5 font-semibold text-zinc-100 select-none">
+                <ChevronRight className="w-3.5 h-3.5 text-zinc-400 transition-transform group-open:rotate-90" aria-hidden="true" />
+                Prova da data e linha do tempo ({dossier.timelineOfAppearances.length})
+              </summary>
+              <div className="px-2 pb-2 space-y-2">{originSection}</div>
+            </details>
+          )}
+        </>
+      ) : (
+        <>
+          {originSection}
+          {appearancesSection}
+        </>
+      )}
 
       {/* "Buscar na web" com os mesmos links (dossier.manualSearchLinks) removido daqui: redundante com
          WebSearchActions, ja renderizado acima deste componente em todo lugar que o usa (painel e modal). */}

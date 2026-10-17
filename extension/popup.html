@@ -127,7 +127,8 @@
       flex-shrink: 0;
     }
     .brand-title {
-      font-size: 20px;
+      /* 20px estourava a largura do popup e colava a versao no status "Ligado" */
+      font-size: 16px;
       font-weight: 700;
       letter-spacing: -0.01em;
       white-space: nowrap;
@@ -149,7 +150,8 @@
     .live-status-tag {
       font-size: 12px;
       color: var(--text-muted);
-      font-family: var(--font-mono);
+      white-space: nowrap;
+      margin-left: 8px;
     }
 
     /* Master Toggle Card */
@@ -266,6 +268,8 @@
       align-items: center;
       gap: 6px;
       color: var(--text-muted);
+      white-space: nowrap;
+      flex-shrink: 0;
     }
     .live-dot {
       width: 5px;
@@ -283,9 +287,10 @@
       .live-dot { animation: none; }
     }
     .live-count {
-      font-family: var(--font-mono);
-      font-weight: 600;
+      /* Frases ("Clique em Abrir painel...") em monoespacada negrito ficavam pesadas e estranhas */
+      font-weight: 500;
       color: var(--text-strong);
+      line-height: 1.4;
     }
 
     /* Main High-Contrast Action Button */
