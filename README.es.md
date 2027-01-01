@@ -143,4 +143,4 @@ openspec/                  especificaciones
 
 ## Licencia
 
-Este repositorio aún no tiene archivo de licencia, así que se aplica el derecho de autor por defecto. Hecho por [Guilherme Pinheiro de Oliveira](https://full-stack-ai-portfolio.vercel.app/).
+[MIT](LICENSE). Hecho por [Guilherme Pinheiro de Oliveira](https://full-stack-ai-portfolio.vercel.app/).

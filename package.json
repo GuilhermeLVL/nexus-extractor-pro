@@ -2,6 +2,7 @@
   "name": "nexus-extractor-pro",
   "private": true,
   "version": "8.4.0",
+  "license": "MIT",
   "type": "module",
   "scripts": {
     "dev": "tsx server.ts",
