@@ -1,98 +1,146 @@
 # Nexus Extractor Pro
 
-Web app (React/Vite) + extensao Chrome MV3 (`extension/`) + servidor Express (`server.ts`, porta 3008).
+**A Chrome extension that finds and downloads the media on a page, and investigates where each image came from.**
 
-## Executar localmente
+English · [Português](README.pt-BR.md) · [Español](README.es.md)
 
-Pre-requisito: Node.js.
+![The Nexus panel open over a sample page, with eight images found and three selected for download](docs/readme/extension.webp)
 
-1. `npm install`
-2. Copie `.env.example` para `.env.local` e defina `GEMINI_API_KEY`.
-3. `npm run dev` — servidor + app em http://localhost:3008
-4. Verifique: `http://localhost:3008/api/health` deve mostrar `"aiEnabled": true`.
+*The real extension on a sample page with generated illustrations. The interface is in Brazilian Portuguese.*
 
-### IA: modelos baratos, fallback e observabilidade
+**[Try the interactive demo](https://full-stack-ai-portfolio.vercel.app/projects?p=nexus)** · [Specification](SPEC.md) · [Audit reports](audit/reports)
 
-As rotas de IA passam por um gateway (`src/services/llm/`), montado no padrão da indústria: Vercel AI SDK v7 + Zod + Langfuse via OpenTelemetry.
+Built with TypeScript, React, Chrome Manifest V3, Express, Vercel AI SDK, Zod, Langfuse and Promptfoo.
 
-- **Custo zero por padrão:** `AI_MODEL_POLICY=free-light` mantém só modelos gratuitos e leves.
-  - Texto: OpenRouter `liquid/lfm-2.5-2.6b:free` → `google/gemma-4-26b-a4b-it:free` → Ollama local.
-  - Imagem: OpenRouter `nex-agi/nex-n2.5-mini:free` → `nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free` → Ollama local.
-  - Sem essa política, a rota continua do mais barato ao mais caro e inclui o Groq, que é pago por token.
-  - A rota ativa aparece em `/api/health` (`routes`).
-- **Fallback e circuit breaker:** erro 429 tira o modelo da rota pelo tempo do `retry-after`, e o próximo assume.
-- **Cache:** pedido idêntico, com a mesma imagem, prompt e schema, não gasta tokens.
-- **Saída estruturada:** schemas Zod (`src/services/llm/schemas.ts`) geram o JSON Schema e validam a resposta. Saída vazia, que copia a instrução ou com acentos corrompidos cai para o próximo modelo.
-- **Prompts versionados:** ficam em `src/services/llm/prompts.ts`, e a versão vai para o trace. O conteúdo das páginas é marcado como não confiável (OWASP LLM01).
-- **Observabilidade:** com `LANGFUSE_PUBLIC_KEY` e `LANGFUSE_SECRET_KEY`, cada chamada vira um trace no Langfuse com modelo, tokens e latência. O log local traz o custo estimado em USD. Entradas não são gravadas por padrão.
-- **Avaliação:** `npm run eval:llm` roda o golden set de `evals/promptfooconfig.yaml` contra o servidor real. Mede fidelidade do resumo, resistência a prompt injection, tradução, análise de imagem e ausência de dados inventados no dossiê. Os asserts são determinísticos, mais um juiz `gpt-oss-120b`.
-- **Teste rápido:** `npm run smoke:ai`.
+## The problem
 
-Medições de 23/09/2026 (`npm run smoke:ai` e `npm run eval:llm`):
+Images travel without an author or a date. Whoever publishes one without checking can credit the wrong person or tell the wrong story.
 
-| Tarefa | Modelo | Tempo | Custo | Eval |
-|---|---|---|---|---|
-| Resumo e tradução | `lfm-2.5-2.6b:free` | ~1,7 s | US$ 0 | passa (fidelidade, injection) |
-| Análise de imagem | `nex-n2.5-mini:free` | ~2,9 s | US$ 0 | passa (acerta 1 quadrado) |
-| Análise de imagem (antes) | Groq `qwen3.8-27b` | ~1,1 s | ~US$ 0,002 | falhava (via "três quadrados") |
+Nexus is for designers, journalists and researchers who work with visual references. It solves the boring half, which is collecting the files, and helps with the hard half, which is finding out where they came from.
 
-Limite: a chave gratuita do OpenRouter, sem crédito comprado, permite 50 requisições por dia. No erro 429, o gateway pausa o modelo e passa para o próximo.
+## How it works
 
-Sem nenhum provedor (Groq, Gemini ou Ollama), o app continua funcionando, mas:
-- `/api/ai-analyze` e `/api/ai/*` respondem **503 `AI_UNAVAILABLE`** (a UI mostra o motivo);
-- o dossie traz somente evidencias reais (Wikipedia, pagina de origem, fontes raspadas) e lista em `unavailable` o que nao foi possivel obter.
+1. **Open any page and press `Alt+X`.** The panel lists images, videos, GIFs and SVGs, including those inside frames from other sites.
+2. **Pick what you want.** Download a file, a ZIP or a CSV with the list. None of this needs AI.
+3. **Ask where an image came from.** A local server looks for the same file on Wikimedia Commons and the Internet Archive, and reads the source page. Google Lens through SerpApi is optional.
+4. **Read the report.** It shows what was proven, with the source, and lists what could not be obtained and why.
 
-Nenhuma rota devolve dados simulados quando a IA falha.
+<p align="center"><img src="docs/readme/report.webp" width="560" alt="The report for an image with no matches. It says that no external appearance was found and lists the sources that were unavailable"></p>
 
-### Aparicoes da imagem em outros sites (gratuito)
+*A real report with no matches and no AI configured. It says so instead of filling the gap.*
 
-- **Wikimedia Commons** (sempre ativo, sem chave): acha o arquivo identico pelo SHA-1, a data de envio ao Commons e os artigos das wikis que usam a imagem. Defina `NEXUS_CONTACT` (site ou e-mail) para o User-Agent exigido pela Wikimedia.
-- **Google Lens via SerpApi** (opcional): crie uma conta gratuita em serpapi.com (250 buscas/mes, sem cartao) e defina `SERPAPI_KEY`. O Nexus consulta a cota antes de buscar e reaproveita o resultado da mesma imagem.
-- **Miniaturas da Wikipedia:** fotos de artigos (`upload.wikimedia.org/.../thumb/...`) sao ligadas ao arquivo original do Commons pelo nome, sem depender do SHA-1.
-- **Busca assistida:** no painel de proveniencia, "Buscar esta imagem nos buscadores" abre Google Lens, TinEye, Yandex e Bing em abas do seu navegador. Na pagina de resultados, clique em "Nexus: importar resultados": os links de sites externos visiveis vao para o painel e entram no dossie como "Encontrada no <buscador> pelo usuario". Nada e consultado automaticamente pelo servidor; se o buscador mudar a pagina e nao houver links, o botao avisa.
-- **Busca manual:** tambem da para colar paginas no campo "Paginas que voce encontrou"; elas entram marcadas como "Informada pelo usuario".
-- **Google Cloud Vision** (`GOOGLE_VISION_API_KEY`) continua opcional: 1.000 unidades/mes gratis, mas exige conta de faturamento com cartao.
+## Architecture
 
-## Extensao
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/readme/architecture-dark.svg">
+  <img alt="The extension sends a task to a local server. It checks the request, looks in the cache and tries models from cheapest to most expensive. If all fail it answers 503. The report separates what was proven from what is missing." src="docs/readme/architecture.svg">
+</picture>
 
-1. `npm run build:extension`
-2. `chrome://extensions` → Modo do desenvolvedor → Carregar sem compactacao → pasta `extension/`
-3. Mantenha `npm run dev` rodando: a extensao chama `http://localhost:3008`.
+The model chain above is the policy set in `.env.example`, which uses only free models. Without it, paid models on Groq join the chain. When Chrome offers built-in AI, the panel can use it and skip the server.
 
-IA local do navegador (Chrome/Edge Built-in AI: `LanguageModel`, `Summarizer`, `Translator`, `LanguageDetector`) e usada quando disponivel; caso contrario o painel usa o servidor, se o modo "Local-First" estiver desligado.
+## Design decisions
 
-## Testes
+| Decision | Why | What it costs |
+| :-- | :-- | :-- |
+| Routes ask for a task, a gateway picks the model | Changing provider is a change in one catalog file. The rest of the code does not know which model answered. | One more layer to follow when debugging. |
+| Cheapest suitable model first | A small free model handles a summary. In my image test, the free model was right where a paid one was wrong. | Free tiers have a daily limit, so the chain needs alternatives. |
+| Fail out loud | When no model answers, the API returns 503 with the reason. No route returns made-up data. | People see an error where others show a guess. |
+| The server runs on your computer | Your pages and keys stay with you. | You have to start it. The extension alone only collects and downloads. |
+| Reverse search in your own browser | Lens, TinEye, Yandex and Bing open in tabs, and you import the results with a click. The server does not query them. | It takes a few clicks. |
 
-- `npm run lint` — TypeScript
-- `npm test` — suites unitarias e de integracao sem rede (inclui os endpoints do dossie via `createApp`, CSV, paleta `.ase`, controles de video e tokens de design)
-- `npm run test:e2e` — extensao real no Chromium do Playwright em sites publicos (requer `npm run build:extension` e `npm run dev`)
-  - `E2E_SITES=pinterest,x` repete sites especificos; `E2E_ONLY=upload HEADED=1` testa so a busca reversa por upload com janela
-- Fixtures com a extensao real e paginas ficticias (sem rede externa; requerem `npm run build:extension`):
+## Patterns in the code
 
-| Comando | O que verifica |
-|---|---|
-| `npm run test:e2e-thumbs` | miniaturas do dock (srcset, hi-res, HLS, pixel de rastreamento) |
-| `npm run test:e2e-frames` | midias em iframes de outra origem, Alt+X com foco no dock, tamanho minimo, toggle do Dock |
-| `npm run test:e2e-creator` | ZIP com conversao WebP→PNG, `mimeType` no manifesto, estilos computados |
-| `npm run test:e2e-video` | HUD de video: quadro nativo, passo de quadro, boost seguro |
-| `npm run test:e2e-import` | busca assistida: abas dos buscadores, botao de importar resultados e origem no dossie (requer `npm run dev`) |
-| `npm run test:e2e-pseudo` | fundos em `::before`/`::after` e com várias camadas `url(...)` |
-| `npm run test:e2e-lens` | Lens com shadow DOM fechado (aberto so com a flag de teste `nexus_e2e`) |
-| `npm run test:e2e-ui` | Sniper, transparencia no Inspector, proveniencia no painel lateral, limitacoes do Lens (requer `npm run dev`) |
+| Pattern | Where |
+| :-- | :-- |
+| Gateway with ports and adapters | [`src/services/llm/gateway.ts`](src/services/llm/gateway.ts), [`providers.ts`](src/services/llm/providers.ts) |
+| Fallback chain with a circuit breaker per model | [`gateway.ts`](src/services/llm/gateway.ts) (`classifyError`, `generate`) |
+| Model catalog with price and abilities | [`src/services/llm/catalog.ts`](src/services/llm/catalog.ts) |
+| Structured output validated with Zod | [`src/services/llm/schemas.ts`](src/services/llm/schemas.ts) |
+| Versioned prompts, with page text marked as untrusted | [`src/services/llm/prompts.ts`](src/services/llm/prompts.ts) |
+| SSRF guard that connects to the address it validated | [`src/services/security/urlGuard.ts`](src/services/security/urlGuard.ts) |
+| One adapter per site for feeds and galleries | [`src/services/capture/socialAndMediaPlatformAdapters.ts`](src/services/capture/socialAndMediaPlatformAdapters.ts) |
 
-Depois de alterar `src/` ou `extension/`, rode `npm run build:extension` e clique em "Recarregar" na extensao em `chrome://extensions`.
+## Where AI is used, and where it is not
 
-Especificacoes e mudancas: `openspec/` (`openspec validate --all --strict`).
+**AI** summarizes, translates and describes an image. Everything it returns goes through a schema and a business rule. An empty answer, or one that copies the instruction, is dropped and the next model tries.
 
-## Benchmarks (criterios de aceitacao do SPEC)
+**Code** finds the media, downloads, converts, hashes, compares images, queries the archives and puts the report together. The page text enters the prompt marked as untrusted, against hidden instructions.
 
-Requerem `npm run dev` rodando (exceto `bench:zip`). Resultados em `audit/evidence/`.
+## How it was measured
 
-| Comando | Criterio | O que mede |
-|---|---|---|
-| `npm run bench:zip` | CA-01 | ZIP de 300 imagens reais (STORE x DEFLATE, Node e Chromium) |
-| `npm run bench:hls` | CA-02 | HLS → MP4: duracao, reproducao, seek, audio e desfasagem A/V |
-| `npm run bench:svg` / `npm run bench:svg-integrity` | CA-03 | SVGs reais: validade XML, viewBox, reducao e integridade visual (raster) |
-| `npm run bench:phash` | CA-05 | pHash DCT em ~1000 imagens reais com transformacoes |
+Models, measured on 23 September 2026 with `npm run smoke:ai` and `npm run eval:llm`:
 
-Relatorios de auditoria: `audit/reports/13` a `15`.
+| Task | Model | Time | Cost | Result |
+| :-- | :-- | --: | --: | :-- |
+| Summary and translation | `lfm-2.5-2.6b:free` | ~1.7 s | US$ 0 | Faithful, resisted the injection |
+| Image reading | `nex-n2.5-mini:free` | ~2.9 s | US$ 0 | Right: one square |
+| Image reading, before | `qwen3.8-27b` on Groq | ~1.1 s | ~US$ 0.002 | Wrong: saw three squares |
+
+It is a set of five cases, enough to choose a route and too small to rank models.
+
+Image fingerprint, on 872 real images from Wikimedia Commons ([report](audit/evidence/phash/README.md)):
+
+| The copy was | Recognized |
+| :-- | --: |
+| Resized to 50% | 99.9% |
+| Recompressed as JPEG | 99.7% |
+| Watermarked | 93.7% |
+| Brightened by 20% | 92.4% |
+| Cropped by 5% | 5.0% |
+
+There were no false matches in 4,360 pairs of different images. Cropping is the weak spot, and a flipped or rotated copy is not recognized.
+
+SVG cleanup, on 223 files: a median of 33.7% fewer bytes, with 98.2% looking the same after rendering ([report](audit/evidence/svg-integrity/README.md)).
+
+`npm run lint`, `npm test` and `npm run build` passed on 1 January 2027. The suite has more than 950 checks and uses no network.
+
+## Run it
+
+You need Node 22.22 or newer and Chrome, Edge or Brave.
+
+```bash
+npm install
+cp .env.example .env.local   # optional: add a free OpenRouter key for the AI features
+npm run dev                  # server and site at http://localhost:3008
+```
+
+Load the extension:
+
+1. Run `npm run build:extension`.
+2. Open `chrome://extensions` and turn on developer mode.
+3. Choose "Load unpacked" and select the `extension/` folder.
+
+Check the server at <http://localhost:3008/api/health>. It shows which models are in the route. Ollama also works, with no key.
+
+```bash
+npm run lint
+npm test
+npm run eval:llm             # needs a model
+```
+
+## Known limits
+
+- It installs in developer mode. It is not in the Chrome Web Store.
+- A free OpenRouter key without credit allows 50 requests a day.
+- A date on Wikimedia or the Internet Archive proves that the image existed by then. It does not prove when it was made.
+- Streams with audio in a separate track cannot be joined into an MP4.
+- The interface exists only in Portuguese.
+
+## Project structure
+
+```text
+extension/                 Manifest V3 extension, with its build output
+src/components/            panel, report, editor and site
+src/services/llm/          model gateway
+src/services/dossier/      evidence and the report
+src/services/security/     URL guard and robots.txt
+server.ts                  Express API
+evals/                     Promptfoo cases
+tests/                     unit, integration and browser tests
+audit/                     audits and measured evidence
+openspec/                  specifications
+```
+
+## License
+
+This repository has no license file yet, so the default copyright applies. Built by [Guilherme Pinheiro de Oliveira](https://full-stack-ai-portfolio.vercel.app/).

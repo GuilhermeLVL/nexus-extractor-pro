@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800" role="img" aria-labelledby="t d" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif"><title id="t">Nexus Extractor Pro architecture</title><desc id="d">The extension reads the page, a local server routes each task through a chain of models, and the report lists what was proven and what was not found.</desc><rect width="1200" height="800" rx="28" fill="#fff8dc"/><rect x="40" y="44" width="350" height="420" rx="26" fill="#ffffff" stroke="#1d1a10" stroke-width="2.5"/>
+<path d="M40 92H390" stroke="#1d1a10" stroke-width="2.5"/>
+<circle cx="70" cy="68" r="7" fill="#f3e6b3"/>
+<circle cx="92" cy="68" r="7" fill="#f3e6b3"/>
+<circle cx="114" cy="68" r="7" fill="#f3e6b3"/>
+<text x="146" y="75" font-size="20" font-weight="700" fill="#1a1710">Chrome extension</text>
+<rect x="66" y="114" width="88" height="66" rx="14" fill="#ffd21f" stroke="none" stroke-width="2"/>
+<g transform="translate(94 131) scale(1.3333333333333333)" fill="none" stroke="#231a00" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></g>
+<rect x="166" y="114" width="88" height="66" rx="14" fill="#f3e6b3" stroke="none" stroke-width="2"/>
+<rect x="266" y="114" width="88" height="66" rx="14" fill="#f3e6b3" stroke="none" stroke-width="2"/>
+<rect x="66" y="192" width="88" height="66" rx="14" fill="#f3e6b3" stroke="none" stroke-width="2"/>
+<rect x="166" y="192" width="88" height="66" rx="14" fill="#ffd21f" stroke="none" stroke-width="2"/>
+<g transform="translate(194 209) scale(1.3333333333333333)" fill="none" stroke="#231a00" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></g>
+<rect x="266" y="192" width="88" height="66" rx="14" fill="#f3e6b3" stroke="none" stroke-width="2"/>
+<rect x="62" y="284" width="306" height="72" rx="18" fill="#f3e6b3" stroke="#f3e6b3" stroke-width="2.5"/>
+<text x="84" y="313" font-size="20" font-weight="700" fill="#1a1710">Finds the media</text>
+<text x="84" y="338" font-size="17" fill="#54503f">even inside frames</text>
+<rect x="62" y="370" width="306" height="72" rx="18" fill="#f3e6b3" stroke="#f3e6b3" stroke-width="2.5"/>
+<text x="84" y="399" font-size="20" font-weight="700" fill="#1a1710">Saves ZIP or CSV</text>
+<text x="84" y="424" font-size="17" fill="#54503f">works without AI</text>
+<rect x="450" y="44" width="710" height="420" rx="30" fill="#ffeda0" stroke="none" stroke-width="2"/>
+<text x="480" y="92" font-size="26" font-weight="700" fill="#1a1710">Local server</text>
+<text x="480" y="120" font-size="18" fill="#54503f">you ask for a task, it picks the model</text>
+<rect x="476" y="142" width="262" height="88" rx="20" fill="#ffffff" stroke="#1d1a10" stroke-width="2.5"/>
+<text x="498" y="179" font-size="20" font-weight="700" fill="#1a1710">Safety checks</text>
+<text x="498" y="204" font-size="17" fill="#54503f">public URLs, robots.txt</text>
+<rect x="476" y="250" width="262" height="88" rx="20" fill="#ffffff" stroke="#1d1a10" stroke-width="2.5"/>
+<text x="498" y="287" font-size="20" font-weight="700" fill="#1a1710">Exact cache</text>
+<text x="498" y="312" font-size="17" fill="#54503f">same request, no tokens</text>
+<rect x="476" y="358" width="262" height="88" rx="20" fill="#ffffff" stroke="#1d1a10" stroke-width="2.5"/>
+<text x="498" y="395" font-size="20" font-weight="700" fill="#1a1710">Validation</text>
+<text x="498" y="420" font-size="17" fill="#54503f">schema and business rule</text>
+<path d="M390 186 L467.0 186.0" fill="none" stroke="#3a3420" stroke-width="3" stroke-linecap="round"/>
+<path d="M476.0 186.0 L462.0 194.0 L462.0 178.0Z" fill="#3a3420" stroke="#3a3420" stroke-width="2" stroke-linejoin="round"/>
+<path d="M607 230 L607.0 241.0" fill="none" stroke="#3a3420" stroke-width="3" stroke-linecap="round"/>
+<path d="M607.0 250.0 L599.0 236.0 L615.0 236.0Z" fill="#3a3420" stroke="#3a3420" stroke-width="2" stroke-linejoin="round"/>
+<rect x="804" y="138" width="320" height="52" rx="18" fill="#ffd21f" stroke="#ffd21f" stroke-width="2.5"/>
+<text x="822" y="170" font-size="19" font-weight="700" fill="#231a00">1. Small free model</text>
+<path d="M980 190 L980.0 211.0" fill="none" stroke="#3a3420" stroke-width="3" stroke-linecap="round" stroke-dasharray="2 8"/>
+<path d="M980.0 220.0 L972.0 206.0 L988.0 206.0Z" fill="#3a3420" stroke="#3a3420" stroke-width="2" stroke-linejoin="round"/>
+<text x="996" y="211" font-size="16" fill="#54503f">fails</text>
+<rect x="816" y="220" width="320" height="52" rx="18" fill="#ffd21f" stroke="#ffd21f" stroke-width="2.5"/>
+<text x="834" y="252" font-size="19" font-weight="700" fill="#231a00">2. Next free model</text>
+<path d="M980 272 L980.0 293.0" fill="none" stroke="#3a3420" stroke-width="3" stroke-linecap="round" stroke-dasharray="2 8"/>
+<path d="M980.0 302.0 L972.0 288.0 L988.0 288.0Z" fill="#3a3420" stroke="#3a3420" stroke-width="2" stroke-linejoin="round"/>
+<text x="996" y="293" font-size="16" fill="#54503f">fails</text>
+<rect x="828" y="302" width="320" height="52" rx="18" fill="#ffd21f" stroke="#ffd21f" stroke-width="2.5"/>
+<text x="846" y="334" font-size="19" font-weight="700" fill="#231a00">3. Local, on Ollama</text>
+<path d="M980 354 L980.0 375.0" fill="none" stroke="#3a3420" stroke-width="3" stroke-linecap="round" stroke-dasharray="2 8"/>
+<path d="M980.0 384.0 L972.0 370.0 L988.0 370.0Z" fill="#3a3420" stroke="#3a3420" stroke-width="2" stroke-linejoin="round"/>
+<text x="996" y="375" font-size="16" fill="#54503f">fails</text>
+<path d="M738 294 L750.0 294.0 Q762 294 762.0 278.0 L762.0 180.0 Q762 164 778.0 164.0 L795.0 164.0" fill="none" stroke="#3a3420" stroke-width="3" stroke-linecap="round"/>
+<path d="M804.0 164.0 L790.0 172.0 L790.0 156.0Z" fill="#3a3420" stroke="#3a3420" stroke-width="2" stroke-linejoin="round"/>
+<path d="M816 246 L800.0 246.0 Q784 246 784.0 262.0 L784.0 386.0 Q784 402 768.0 402.0 L747.0 402.0" fill="none" stroke="#3a3420" stroke-width="3" stroke-linecap="round"/>
+<path d="M738.0 402.0 L752.0 394.0 L752.0 410.0Z" fill="#3a3420" stroke="#3a3420" stroke-width="2" stroke-linejoin="round"/>
+<rect x="828" y="384" width="320" height="66" rx="18" fill="#ffd9d3" stroke="#ffd9d3" stroke-width="2.5"/>
+<text x="846" y="410" font-size="19" font-weight="700" fill="#7c1408">None left: 503</text>
+<text x="846" y="435" font-size="16" fill="#7c1408">the app says AI is unavailable</text>
+<rect x="40" y="524" width="300" height="190" rx="20" fill="#f3e6b3" stroke="#f3e6b3" stroke-width="2.5"/>
+<text x="62" y="600" font-size="22" font-weight="700" fill="#1a1710">Evidence</text>
+<text x="62" y="627" font-size="18" fill="#54503f">Wikimedia, Wayback, source</text>
+<text x="62" y="651" font-size="18" fill="#54503f">page, reverse search</text>
+<rect x="400" y="524" width="760" height="190" rx="28" fill="#ffd21f" stroke="none" stroke-width="2"/>
+<text x="430" y="570" font-size="26" font-weight="700" fill="#231a00">The report</text>
+<rect x="430" y="592" width="340" height="98" rx="20" fill="#fffdf3" stroke="none" stroke-width="2"/>
+<rect x="790" y="592" width="340" height="98" rx="20" fill="none" stroke="#231a00" stroke-width="2.5" stroke-dasharray="7 7"/>
+<text x="452" y="632" font-size="20" font-weight="700" fill="#1a1710">What was proven</text>
+<text x="452" y="662" font-size="18" fill="#54503f">each item with its source</text>
+<text x="812" y="632" font-size="20" font-weight="700" fill="#231a00">What is missing</text>
+<text x="812" y="662" font-size="18" fill="#231a00">and why it is missing</text>
+<path d="M340 619 L391.0 619.0" fill="none" stroke="#3a3420" stroke-width="3" stroke-linecap="round"/>
+<path d="M400.0 619.0 L386.0 627.0 L386.0 611.0Z" fill="#3a3420" stroke="#3a3420" stroke-width="2" stroke-linejoin="round"/>
+<path d="M607 446 L607.0 515.0" fill="none" stroke="#3a3420" stroke-width="3" stroke-linecap="round"/>
+<path d="M607.0 524.0 L599.0 510.0 L615.0 510.0Z" fill="#3a3420" stroke="#3a3420" stroke-width="2" stroke-linejoin="round"/>
+<rect x="44" y="750" width="24" height="18" rx="7" fill="#ffd21f" stroke="#ffd21f" stroke-width="2"/>
+<text x="77" y="765" font-size="17" fill="#54503f">Language model</text>
+<rect x="239.97265625" y="750" width="24" height="18" rx="7" fill="#ffffff" stroke="#1d1a10" stroke-width="2"/>
+<text x="272.97265625" y="765" font-size="17" fill="#54503f">Fixed code</text>
+<rect x="390.28671875" y="750" width="24" height="18" rx="7" fill="#f3e6b3" stroke="#f3e6b3" stroke-width="2"/>
+<text x="423.28671875" y="765" font-size="17" fill="#54503f">Data or service</text>
+<rect x="573.2984375" y="750" width="24" height="18" rx="7" fill="#ffd9d3" stroke="#ffd9d3" stroke-width="2"/>
+<text x="606.2984375" y="765" font-size="17" fill="#54503f">Blocked</text></svg>
